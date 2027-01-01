@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, second gable from the open end",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "windows": "The taller paired light faces the end gable of w1302322112. The short casement is towards the first recessed link. Both openings sit over a wide bronze frame."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Eddington 30. The eastern return and the row of rearmost pitches appear in an undated elevated view."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "The aerial view distinguishes this narrow plot by the change in depth of the houses on its left. The roof valley and the end of the garden align. The tall light now faces the open end of the row, as on w1302322112.",
+    "The photograph conceals the entrance towards the common paving. Its narrow recess and short approach follow the plan of the end pair. The garden furniture is omitted."
+  ],
+  "photoViews": [
+    "ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"
+  ]
+}

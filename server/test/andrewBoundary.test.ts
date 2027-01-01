@@ -1,14 +1,29 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
+import { Box3 } from 'three'
 import { cityBoundary, withinCity, insetCityPoint, terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../client/src/geo'
+import { region } from '../../client/src/geo/region'
 import { inCity } from '../../client/src/geo/walkingRoute'
 import { andrewShelters } from '../../client/src/three/AndrewStops'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { clearLanding, safeLanding } from '../../client/src/three/navigation'
-import { perimeter } from '../../client/src/three/Perimeter'
+import { Kit } from '../../client/src/three/kit'
+import { paintPerimeter, perimeter } from '../../client/src/three/Perimeter'
+
+test('The city limit marks the road surface without fencing off traffic on Trumpington High Street', () => {
+  const highStreet = region.roads.find((f) => f.id === 'w45132758')!
+  const edges = perimeter.filter(([a, b]) => a[1] >= 3235 && b[1] <= 3262 && a[0] < -327 && a[0] > -329)
+  const spans = highStreet.points.slice(1).map((_, index) => ({ f: highStreet, index, rail: false }))
+  const street = { left: -350, right: -300, back: 3200, forward: 3300, spans, grass: [] }
+  const k = new Kit('building')
+  paintPerimeter(k, edges, new Map([['High Street', street]]))
+  const bounds = new Box3().setFromObject(k.finish())
+  assert(!bounds.isEmpty(), 'The limit of travel still needs a visible cue')
+  assert(bounds.max.y < 0.1, 'No posts or rails along the centre line')
+})
 
 test('St Andrew the Great excludes the three projecting piers from landings and keeps both doors clear', () => {
   // Inside the new stonework but 43 cm outside the mapped church wall.

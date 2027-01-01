@@ -7,7 +7,7 @@ import { sashWindow, type SashLights } from '../blocks/sashWindow'
 
 // Shared joinery and surfaces for Nos 21–28a Magdalene Street and the timber
 // range in Benson Court. The west side of the street was photographed on
-// 14 August 2022. Shop fascias keep their street numbers and no trading names.
+// 14 August 2022. Later tenant views are recorded with the individual shops.
 // https://commons.wikimedia.org/wiki/File:21-22_Magdalene_Street,_Cambridge.jpg
 // https://commons.wikimedia.org/wiki/File:23_Magdalene_Street,_Cambridge.jpg
 // https://commons.wikimedia.org/wiki/File:24_Magdalene_Street,_Cambridge.jpg
@@ -205,7 +205,9 @@ export type ShopLight = {
 export function shopWindow(k: Kit, s: ShopLight) {
   const { x, w, sill, top, foot } = s,
     y = (sill + top) / 2
-  k.at(x, 0, -0.33, 0, () => displayCase(k, w - 0.03, top, '#e8e4d9', s.stock, s.seed))
+  // In a full room only the photographed divisions cross the pane.
+  if (s.stock === 'clear') wall(k, [x - w / 2, -0.021], [x + w / 2, -0.021], sill, top, 'plateGlass:#a1b7be')
+  else k.at(x, 0, -0.33, 0, () => displayCase(k, w - 0.03, top, '#e8e4d9', s.stock, s.seed))
   k.box(x, (foot - 0.35 + sill) / 2, -0.06, w, sill - foot + 0.35, 0.16, s.riser)
   k.box(x, sill - 0.02, 0.04, w + 0.05, 0.07, 0.2, s.ledge)
   for (const t of both) {
@@ -226,6 +228,8 @@ export type Door = {
   leaves?: number
   /** Height above the threshold where the glass starts. Omit for a solid leaf. */
   glass?: number
+  /** See through the glazing into a fitted room. The door stays closed. */
+  clear?: boolean
   /** Depth of the leaf. Yard doors stand proud of an uncut wall. */
   z?: number
 }
@@ -237,7 +241,15 @@ export function streetDoor(k: Kit, d: Door) {
     n = d.leaves ?? 1,
     z = d.z ?? -0.12
   k.box(x, foot - 0.12, z + 0.1, w + 0.1, 0.24, 0.3, 'stone:#d3ccbe')
-  k.box(x, (foot + top) / 2, z - 0.03, w, top - foot, 0.05, paint)
+  if (d.clear && d.glass !== undefined) {
+    const cut = foot + d.glass
+    if (z < 0)
+      for (const side of both)
+        k.box(x + side * (w / 2 - 0.025), (foot + top) / 2, z / 2, 0.05, top - foot, -z, paint)
+    k.box(x, (foot + cut) / 2, z - 0.03, w, cut - foot, 0.05, paint)
+    k.box(x, (top + head) / 2 - 0.02, z - 0.03, w, top - head + 0.04, 0.05, paint)
+    wall(k, [x - w / 2, z - 0.021], [x + w / 2, z - 0.021], cut, head, 'plateGlass:#8d999c')
+  } else k.box(x, (foot + top) / 2, z - 0.03, w, top - foot, 0.05, paint)
   if (top - head > 0.18) {
     k.box(x, (head + top) / 2 + 0.03, z + 0.005, w - 0.14, top - head - 0.13, 0.03, 'glass:#3c4854')
     k.box(x, head + 0.03, z + 0.03, w, 0.09, 0.1, paint)
@@ -251,7 +263,7 @@ export function streetDoor(k: Kit, d: Door) {
       k.box(c + s * (leaf / 2 - 0.05), (foot + head) / 2, z + 0.02, 0.1, head - foot, 0.05, paint)
     for (const y of [foot + 0.09, cut, head - 0.07])
       k.box(c, y, z + 0.02, inner, y < cut ? 0.18 : 0.13, 0.05, paint)
-    if (d.glass !== undefined)
+    if (d.glass !== undefined && !d.clear)
       k.box(c, (cut + head) / 2, z + 0.004, inner, head - cut - 0.2, 0.03, 'glass:#39434d')
     k.box(
       c + (n > 1 && i === 0 ? 1 : -1) * (leaf / 2 - 0.06),

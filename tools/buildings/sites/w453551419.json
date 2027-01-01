@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Detached house at the bend",
+      "address": "10 Otter Close, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "windows": "A red brick gable marks the change from Avalon Way. Two grey dormers face the park beside a lower roof with one bedroom window above two garage doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562213. Across the meadow the red detached house and the lower pair lead to the pale terrace and two sets of balconies on the higher return."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562211. Looking down the gravel path the brick houses on Avalon Way have two dormers each. Three lower wings face the park."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-22-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated elevated view. The garage links, divided roofs, narrow planting beds and stepped groups overlook the park."
+    }
+  ],
+  "issues": [
+    "The corner building had the same stone-coloured hipped roof as its neighbours. The panorama distinguishes the red gable and two grey roof windows before the lower pair.",
+    "The lower garage roof follows the stepped outline in the field panorama. The Juliet window and entrance screen are inferred from similar houses opposite.",
+    "The Environment Agency one-metre surface survey constrains the ridges and eaves. Rear windows, screen depth and individual planting positions are estimates. The house and garage remain private."
+  ],
+  "photoViews": [
+    "geograph-7562213#streets-cd/pax1"
+  ]
+}

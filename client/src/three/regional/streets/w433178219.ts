@@ -8,9 +8,13 @@ import type { StreetStudy } from '../streetStudies'
 // Environment Agency 1 m height survey flown on 11 December 2019.
 //
 // Seen in photographs:
-// - w176178449 and the back of w176178448 from a roof in Pearce Close, 2025: one of orange
-//   brick with small white windows and a tiled porch, the other red with a brown roof, a broad
-//   stack and wide windows. https://www.rightmove.co.uk/properties/162067718
+// - w176178449 and the rear of w176178448 from Pearce Close. The broad chimney,
+//   wide white windows and brown roof of the red house stand out.
+//   https://www.rightmove.co.uk/properties/162067718
+// - The paler corner house w176178449, Cheffins, October 2026 listing.
+//   The white porch, climbing plants, open cart lodge, kitchen bay and solar
+//   modules are in ../stukeleyCornerParts.ts. Its principal roof is unchanged.
+//   https://www.rightmove.co.uk/properties/93934206
 // - The family flats: smooth buff brick, slates over wide white eaves, white sashes.
 //   https://www.wolfson.cam.ac.uk/sites/default/files/2025-08/wolfson_accommodation_guide_2025-2026.pdf
 //
@@ -18,7 +22,6 @@ import type { StreetStudy } from '../streetStudies'
 // follow those of the same years further north in w3997891.ts. The estate dates from about 1965:
 // https://capturingcambridge.org/newnham/gough-way/larchfield-gough-way-estate-newnham/
 const buff = 'gault:#b09c7c'
-const orange = 'brick:#a97c5d'
 const brick = 'brick:#9c6852'
 const hung = 'tile:#5b4138'
 const white = '#e6e4dc'
@@ -57,20 +60,61 @@ export default {
             eaves: 5.1,
             ridge: 7.6,
             depth: 7.6,
-            wall: orange,
+            wall: 'gault:#c3a179',
+            cover: 'pantile:#685343',
+            gutter: '#40372f',
+            trim: white,
+            glazing: 'plain',
+            garden: 'none',
             door: 1.35,
+            doorStyle: 'panel',
+            paint: '#846241',
             porch: 'lean',
+            porchSize: [2.61, 1.276],
+            porchFoot: 'far',
+            porchBase: 'board:#e5e2d6',
             hood: tiles,
-            lower: [[0.81, 2.2, 3]],
+            lower: [[0.71, 2.357, 4, 2.22, 1.325]],
             upperWindows: [
-              [0.49, 1.05, 2],
-              [0.86, 1.2, 2],
+              [0.263, 1.075, 2, 4.422, 0.792],
+              [0.752, 1.382, 2, 4.487, 1.148],
             ],
+            walls: {
+              right: {},
+              rear: {
+                lower: [],
+                upper: [
+                  [0.14, 1.16, 2, 4.643, 1.09],
+                  [0.381, 1.293, 2, 4.641, 1.104],
+                  [0.615, 1.408, 2, 4.64, 1.148],
+                  [0.833, 2.426, 4, 4.635, 1.141],
+                ],
+              },
+            },
             stack: 'far',
             pots: 2,
-            rear: [2.6, 3.5, 'lean'],
-            front: { eaves: 2.5, ridge: 4.1, roof: 'hip', garage: true, paint: white },
-            add: [{ at: [-4.72, 0.06, -5.6, 0], wing: [5, 6.6, 'gable'] }],
+            rear: { eaves: 2.579, ridge: 3.417, roof: 'lean', walls: { rear: {}, left: {}, right: {} } },
+            // The survey combines the cart lodge with the two-storey
+            // return. Its open timber face looks south over the drive.
+            front: { eaves: 2.443, ridge: 3.992, roof: 'hip', walls: { front: {}, left: {}, right: {} } },
+            add: [
+              {
+                at: [-4.712, 0.155, -6.296, 0],
+                wing: {
+                  eaves: 4.911,
+                  ridge: 6.617,
+                  roof: 'gable',
+                  walls: {
+                    front: {},
+                    left: {},
+                    right: {
+                      lower: [[0.521, 3.636, 4, 2.209, 1.412]],
+                      upper: [[0.509, 1.819, 3, 4.808, 1.106]],
+                    },
+                  },
+                },
+              },
+            ],
           },
         ],
         // Rooms in a steep roof over one floor. Its rear wing is as high as the front.
@@ -321,7 +365,10 @@ export default {
     },
   ],
   blocks: [
-    // Five family flats of the college.
+    // Wolfson's five Family Flats. The garden photograph on p. 18 of
+    // the guide shows plain white sashes, a small gable by the return
+    // and a timber screen on the sheltered side. Rear openings estimated.
+    // https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=18
     [
       'w117302485',
       'councilFlats',
@@ -331,24 +378,33 @@ export default {
         eaves: 5.5,
         ridge: 7.1,
         roof: 'hip',
-        overhang: 0.5,
-        wall: 'gault:#b3905c',
-        cover: 'slate:#5a5e63',
-        trim: '#e8e6de',
-        gutter: '#2b2d2f',
+        overhang: 0.41,
+        wall: 'gault:#ad9069:#aa956f:0.25',
+        cover: 'slate:#565962',
+        trim: '#e0dfd6',
+        gutter: '#252728',
         frame: '#efeee8',
-        sill: '#6d6b66',
-        glazing: 'top',
-        sizes: { w: [1.05, 1.45, 1] },
-        street: ['www', 'www'],
-        usual: ['w'],
+        sill: '#595959',
+        glazing: 'plain',
+        door: '#49392f',
+        head: 2.4,
+        sizes: { W: [0.92, 1.38, 1], w: [0.72, 1.27, 1], L: [1.22, 2.15, 0] },
+        usual: ['W'],
         pitch: 3.4,
-        walls: { 9: ['..', 'D.'] },
+        walls: {
+          1: ['WwW', 'WwW'],
+          2: ['..W', '..W'],
+          5: ['.wW', '.WL'],
+          9: ['..', 'D.'],
+        },
+        widths: { 1: [4.7, 2.75, 3.355], 5: [3.13, 1.66, 1.683] },
+        displayWindows: { 1: [1.075, 2.49] },
         bars: [
-          { at: [0, 10.9, 0, 15] },
-          { at: [-3.6, 10.9, 6, 14.6] },
-          { at: [5.8, 15.4, 10.2, 19.2], roof: 'flat', eaves: 5.9 },
+          { at: [-0.03, 10.92, -0.02, 15.9] },
+          { at: [-3.6, 10.9, 5.92, 15.73] },
+          { at: [5.32, 16.02, 9.67, 19.87], roof: 'flat', eaves: 5.38 },
         ],
+        gablets: [[5, 0.835, 2.37, 0.74]],
         paths: false,
       },
     ],

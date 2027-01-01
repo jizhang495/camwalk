@@ -1,0 +1,54 @@
+{
+  "id": "ref-cc5f44c5e6844754",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ccf0a8f1-3414-4a19-872c-8ca1f0153717",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6e35a3772/162619442/6e35a37728d400e61ae63ec40d4bd4a6_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "df699297c5427b3c4f436198a3c427c20dff9260080c23ad49f163c481ce09f7",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bl/riverstair": {
+      "name": "Renard Way, the glazed staircase at 58–82",
+      "targets": [
+        "w694358322"
+      ],
+      "context": [
+        "w694358316",
+        "w694358317",
+        "w500805696"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Public CB2 9EW index thumbnail for 74 Renard Way. Low resolution. Exposure date unknown. Head-on view of the glazed stair, four main storeys, vertical window bays and vent brickwork. Fit uses the four corners. The view through the glass is interpretive. Source credit Rightmove · 74 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-977.596,3800.566],
+        "view": [-985.9024639599004,3793.3547132574777],
+        "heading": 310.963,
+        "pitch": 0.00809,
+        "rollDeg": 0,
+        "vfov": 70.546,
+        "zoom": 1.0848183686943613,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.4866137328147904,
+        "eyeY": 10.787
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa08e2a6928e65b202843c1c772d44e7d450fd44144d37c159ef06216842a9b4",
+          "elevation": 9.30038626718521,
+          "absoluteEye": 10.787
+        },
+        {
+          "version": "after",
+          "sha256": "48057abde69ce0ad78ee3bfe8ec9c1012ac200b01b92e5c2c081bbdfcb972679",
+          "elevation": 9.30038626718521,
+          "absoluteEye": 10.787
+        }
+      ]
+    }
+  }
+}

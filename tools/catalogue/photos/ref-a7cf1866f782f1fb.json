@@ -1,0 +1,50 @@
+{
+  "id": "ref-a7cf1866f782f1fb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c89221633/147719003/c8922163340f4e2cc188a775d7737319.png"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0a0108d125ca3da2934f239121b52f5cd49dae0a3618f7e76acf33687dfbdf5c",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/obu2": {
+      "name": "Buttercup Road · pink carport and corner canopy",
+      "targets": [
+        "w262226518",
+        "w262226516",
+        "w262269426"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Fit to the corner door, carport lintel and left garage block. The east end of the curved terrace and the flats are visible behind. The projecting box and corner splay are absent from the map. The source has corrected verticals. Source credit 2 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [17.415996,-3144.699297],
+        "view": [23.85843998627194,-3153.6152891199913],
+        "heading": 35.850812,
+        "pitch": 0.087876,
+        "vfov": 67.779442,
+        "zoom": 1.1423456667795766,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650010999767169,
+        "eyeY": 8.642185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a854b4f4e11ba094c1ab9040dd5a91c5ecedc9db0a7b3eaca8678a1e5d74bfc",
+          "elevation": 6.977183900023283,
+          "absoluteEye": 8.642185
+        },
+        {
+          "version": "after",
+          "sha256": "31537d1e4978b220b922f754260704332b82210026d282d6beb8b0c0f92ddd4a",
+          "elevation": 6.977183900023283,
+          "absoluteEye": 8.642185
+        }
+      ]
+    }
+  }
+}

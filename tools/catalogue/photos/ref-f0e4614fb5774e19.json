@@ -1,0 +1,89 @@
+{
+  "id": "ref-f0e4614fb5774e19",
+  "url": "https://www.onthemarket.com/details/19017133/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19017133/1609576815/image-0-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3b028143923d7aacd0d9acc34dff3f01d2b1ce7ebd3a44682d40e912c065ec63",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bz/deacon48": {
+      "name": "48 and 50 Deacon Drive",
+      "targets": [
+        "w995663214",
+        "w995663215",
+        "w995663213",
+        "w995663216"
+      ],
+      "cameraBlock": "B856",
+      "fit": "estimated",
+      "note": "The property link identifies 48. The EV socket and shuttered lights set the centre, with an ochre house beyond 50. The photograph has nearly upright verticals. The Cheffins floor plan shows 3.91 m of internal width, wider than the mapped exterior. Allow for an estimated brick skin and a deeper rear. Source credit Cheffins · 48 Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-861.385,4204.997],
+        "view": [-864.0317946304973,4194.320180333828],
+        "heading": 346.077,
+        "pitch": 0.22669,
+        "rollDeg": 0,
+        "vfov": 53.654,
+        "zoom": 1.5172721953139932,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.4917569005489462,
+        "eyeY": 13.053
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "693739f075aba382039a8478cd5f63b38f5250eb762eded84d298822958ef92c",
+          "elevation": 11.561243099451055,
+          "absoluteEye": 13.053
+        },
+        {
+          "version": "after",
+          "sha256": "65ee510fc56f1c44115c64bc0e5e1b6a9b63d0e6f697890b65679daeb02bc30b",
+          "elevation": 11.561243099451055,
+          "absoluteEye": 13.053
+        }
+      ]
+    },
+    "streets-bz/deacon48-4x": {
+      "name": "48 Deacon Drive study and canopy",
+      "targets": [
+        "w995663214"
+      ],
+      "role": "support",
+      "cameraBlock": "B856",
+      "status": "Zoom control",
+      "note": "Detail from the same position as the gable view at No. 48. Check the shuttered ground floor, lead hood, brick return, meter plate and door reveal. Source credit Cheffins · 48 Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-861.385,4204.997],
+        "view": [-865.7958754449456,4194.920086890859],
+        "heading": 336.36,
+        "pitch": 0.02709,
+        "rollDeg": 0,
+        "vfov": 14.412,
+        "zoom": 6.068907421218881,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.4917569005489462,
+        "eyeY": 13.053
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdac5b77d5e7314188bda1e80b6318dce8aac04d274181b803480e83fb19d4ce",
+          "elevation": 11.561243099451055,
+          "absoluteEye": 13.053
+        },
+        {
+          "version": "after",
+          "sha256": "85bc11cf834b408e76cf508b39c2cd55e4405be0131f8826e00e8a7e0df3fe96",
+          "elevation": 11.561243099451055,
+          "absoluteEye": 13.053
+        }
+      ]
+    }
+  }
+}

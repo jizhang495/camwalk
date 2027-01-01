@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "162 Green End Road",
+      "address": "162 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/91b8f4fc-50fa-435d-8232-85ffa46e14fd",
+      "windows": "A brick soldier course spans a short side light and black entrance. The buff brick front, red corner and low tiled bay overlook a block drive with a clipped hedge and boarded side gate."
+    }
+  ],
+  "issues": [
+    "The May and September 2019 listings show the two halves from opposite drives. The timber behind the gate, depth of the bay and the private rear are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5609d75e-8f6d-47a6-a746-72d01313d9cd",
+      "description": "The view from the other drive shows the gate, hedge and line of tiles."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The ridge is shared with the next house but offset from the pair to its north."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-8b561c84e6e0441f#streets-bz/ger-162"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ref-a4863e6134e10e02",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/IMG_1128-1024x768.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1604dbd14fd8907bfc4a03b352fb2aaed0e3ab5a9f527bfc50678b6fa01c9a9d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/gc-rec-ladder": {
+      "name": "Grantchester · overhead ladder and exercise bars",
+      "targets": [
+        "w4159720"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated from the edge beside the private garden looking east across the ladder and pull-up bars. Equipment positions inferred from the overlapping tower and bench, with more uncertainty at the far end. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1844.35237,2789.26385],
+        "view": [-1833.7184990183005,2786.449460555632],
+        "heading": 75.17583,
+        "pitch": -0.14684,
+        "rollDeg": -1.27138,
+        "vfov": 63.96444,
+        "zoom": 1.2288282451467156,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.686482471424334,
+        "eyeY": 14.72158
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d8ab63df5b8b5c1b7344bcc290ed72a29b93a4eaf6913d03e90749fe906aac1",
+          "elevation": 13.035097528575665,
+          "absoluteEye": 14.72158
+        },
+        {
+          "version": "after",
+          "sha256": "b595457b863ad0e794051fa006ab8d0070e8bcbdc2736095f3f6a7a71763d2e1",
+          "elevation": 13.035097528575665,
+          "absoluteEye": 14.72158
+        }
+      ]
+    }
+  }
+}

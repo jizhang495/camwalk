@@ -1,0 +1,49 @@
+{
+  "id": "ref-97945d9fb633236a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7b9ed04d-17bf-4ed1-826c-10d1f742c854",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/131908759/157633196/131908759a9cc029b24dbbb22987841c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4e7d8f8cc213493af7837b5f470f4226804c3a916e0770f1c43ccbb400c6ea79",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/ofn153": {
+      "name": "Chieftain Way · west entrance and recessed drive",
+      "targets": [
+        "w262206619",
+        "w262206621"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The door under the return gable and the open drive beneath the double balconies place the camera near the opposing corner. The low railing and the trees at the right are partly obscured by glare. Source credit 153 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-63.82251,-3378.945866],
+        "view": [-56.55501805190048,-3370.6885322424055],
+        "heading": 138.648163,
+        "pitch": 0.200111,
+        "vfov": 55.652605,
+        "zoom": 1.45374711092127,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.600002219565571,
+        "eyeY": 9.038575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a366656278e294060e31cf47ba92b2abea05563fd69ac9d9ab2a3d1a085ae7f7",
+          "elevation": 7.438572780434429,
+          "absoluteEye": 9.038575
+        },
+        {
+          "version": "after",
+          "sha256": "ad0a2a84deb24d1be55e00b90502dd9d53733ee471ec4467e7752d7e79ddb032",
+          "elevation": 7.438572780434429,
+          "absoluteEye": 9.038575
+        }
+      ]
+    }
+  }
+}

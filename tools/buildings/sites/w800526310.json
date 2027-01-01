@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "6 Church Street, Willys Almshouses",
+      "address": "6 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127432",
+      "windows": "The centre dwelling keeps the two original doorways, red jambs and the pair of white transomed casements either side of a pale plaque. Two angled chimney shafts rise over the middle of this section."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4293906",
+      "photographer": "Alan Murray-Rust",
+      "date": "2014-12-25",
+      "description": "The southern gable has a scalloped verge above the low garden wall. Each of the three stacks has a pair of shafts. The white end of the Old Bakery can be seen beyond. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5045002",
+      "photographer": "N Chadwick",
+      "date": "2016-04-08",
+      "description": "Closer view along the railings towards the pub. Dark doors sit below projecting tile roofs and braces. A stone plaque divides each pair of transomed casements. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7692046",
+      "photographer": "John Sutton",
+      "date": "2024-01-19",
+      "description": "The bright south gable and two pots rise just beyond the almshouses, opposite the church wall. This view also shows how close the railings are to the road. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127432",
+      "description": "Historic England 1127432. The Grade II group consists of three homes in the former six almshouses, with four surviving wrought iron gates. The list records the rebuild in 1877 and the paired diagonal flues."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=16",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.43. The council identifies small plain tiles, the reddened eaves course and projecting porch roofs."
+    }
+  ],
+  "issues": [
+    "The original two-storey blocks obscured the difference in height between the almshouses and the Old Bakery. The oblique views show a low continuous range behind shallow, railed gardens.",
+    "The council survey and the 2014 and 2016 views show flat tile courses. They take precedence over the earlier reference to pantiles. The later church photograph shows the end of the group only.",
+    "Plaques carry relief marks in place of unverified lettering. The depth of the hoods, individual gate spans, planting and rear windows are estimates. All three dwellings and their front gardens remain private."
+  ],
+  "photoViews": [
+    "geograph-4293906#streets-bo/fdwillys"
+  ]
+}

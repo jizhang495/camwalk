@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 3 Carisbrooke Road, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2ab5e83e-4c0e-4472-8ef9-8d47cf9437ea",
+      "windows": "Pale upper wall with a small central light and wide windows at both ends. The flat-roofed garage projects under the left window. Conifers stand beside the drive.",
+      "address": "3 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, No. 3",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The elevated strip extends across the full width, reaching about 7.3 m. Behind the ridge the section falls to a lower roof near 3.2 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The old photograph is undated. The extent of later alterations, the conifers and the rear openings are uncertain. Private house."
+  ],
+  "photoViews": [
+    "ref-bb8acc4583e461a3#streets-ca/pcaris3"
+  ]
+}

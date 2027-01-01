@@ -1,0 +1,53 @@
+{
+  "id": "ref-b4233d135231181d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/15edf5a0-e92e-4e0e-9a55-752f09716e25",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f3d1d0725/129522359/f3d1d0725b5750915f5709f6f60b751b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8a1513fa95d9b148ceee654b37779176eec0f52ce2d6d8f637bda444be644b72",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bp-current/oa51": {
+      "name": "Aster Way · the path turning by no. 63",
+      "targets": [
+        "w262521916",
+        "w262521917",
+        "w262521915",
+        "w262521914",
+        "w232635647",
+        "w1024286497"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Second angle over the green. Fit to the balcony rails, white stair and brick fins, blue lamp, end gable and the turn of the red footway. Nos. 65 to 69 provide context for the nearer no. 67 view. Source credit 51 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [270.554749,-3265.158486],
+        "view": [259.55504008155856,-3265.2385091813917],
+        "heading": 270.416821,
+        "pitch": 0.034684,
+        "vfov": 76.519404,
+        "zoom": 0.9730107119148149,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6650052331126357,
+        "eyeY": 8.952383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ad14545788de16dc8048fec245781e924dc78d6396b7e149e443b117b7703d1",
+          "elevation": 7.287377766887364,
+          "absoluteEye": 8.952383
+        },
+        {
+          "version": "after",
+          "sha256": "29faa5165c935e8ac4593e8f0694903d6b171c56618b87bb2ac45a6dde87ab48",
+          "elevation": 7.287377766887364,
+          "absoluteEye": 8.952383
+        }
+      ]
+    }
+  }
+}

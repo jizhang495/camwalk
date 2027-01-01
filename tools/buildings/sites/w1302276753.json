@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Detached house beside 205 Green End Road",
+      "address": "Green End Road, Cambridge CB4 1RJ",
+      "source": "https://www.onthemarket.com/details/15752959/",
+      "windows": "A low two-light window sits under a dark ribbed slope. A single tall upper light with a low transom faces the road above the black door and its side light. A gap in the low boards opens onto the front path."
+    }
+  ],
+  "issues": [
+    "The photograph shows a larger gap beside No. 205 than the mapped wall. Its front corners follow the visible gate and the return of the taller white gable. Gable heights, garden depth, rear openings and parking layout are estimates. No house number is visible. The dwelling is closed."
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/9997945/1337734220/document-0.pdf",
+      "description": "The older brochure shows the narrow path and green gate beside No. 205 before the new front was built."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-62e1f5ba223bdbd4#streets-cc/ger-207"
+  ]
+}

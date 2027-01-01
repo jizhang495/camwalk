@@ -1,0 +1,55 @@
+{
+  "id": "ref-399a921589c8a64b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/eda4a19c-1d4f-42b1-aa13-60187f339082",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/63c14f3b2/150789248/63c14f3b26d3860c887636b73e66658f_max_296x197.jpeg"
+  ],
+  "date": "2023-03-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5c57bd3daa37f7bb9beca0a6ee2a627c8258f662d0b805c1d253ac99c45ccbd3",
+  "width": 296,
+  "height": 196,
+  "views": {
+    "streets-bz/deacon5": {
+      "name": "5–13 Deacon Drive",
+      "targets": [
+        "w1165311977",
+        "w1165311978",
+        "w1165311976",
+        "w1165311975",
+        "w1165311974",
+        "w1165311973"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Exposure date from EXIF. The single garage and railing beside 5 and the next gables are visible. The roof pitches and foreshortening down the gentle slope are estimates. Source credit Rightmove · 5 Deacon Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-777.786,4272.874],
+        "view": [-783.9993696937419,4263.796883880389],
+        "heading": 325.608,
+        "pitch": 0.12393,
+        "rollDeg": 0,
+        "vfov": 41.715,
+        "zoom": 2.0139119313002913,
+        "viewSize": [1184,784],
+        "eyeHeight": 1.5112326209545142,
+        "eyeY": 13.9
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3f79de11d242aba02a7c11a50ead6c82c619cdd107bbf5e11cb975b29bdd3ef",
+          "elevation": 12.388767379045486,
+          "absoluteEye": 13.9
+        },
+        {
+          "version": "after",
+          "sha256": "36b5072fa25800fa9b2ed087dd12be5681b05c220555827a71634786a9736066",
+          "elevation": 12.388767379045486,
+          "absoluteEye": 13.9
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cb413937-bb55-43cd-88ea-eac58ce27c9e",
+      "description": "4 Chambers Drive via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/910bf229-38b1-4d86-8092-c27432de931d",
+      "description": "16 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928253",
+      "description": "Mapped footprint of w869928253. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 2 Chambers Drive. The brick return at the left of no. 4 and the lower roof along Chambers Drive suggest a smaller neighbour with a red-brown roof. The surveyed ridge is about 7.55 m.",
+    "The garage arrangement and casements borrow from other two-storey service fronts. There is no complete direct view. Leave the house and garage shut."
+  ]
+}

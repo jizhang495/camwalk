@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "10 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/77f86121-2026-46c1-9f6b-9813d28e1e3e",
+      "windows": "White front door on a red step and a shallow roof with a sloping triangular side. A low brick enclosure and narrow passage lead past a brick store, with a timber gate further back."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The March 2025 advert for 10a includes a view dated 20 January 2025 in the image metadata. The rear entrance and division of the two flats are unverified."
+  ],
+  "photoViews": [
+    "ref-6d518a1ed36d9fad#streets-bz/whitehill-close-10a"
+  ]
+}

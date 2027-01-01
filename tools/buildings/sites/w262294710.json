@@ -1,0 +1,45 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c78e06c8-e1d8-45a9-af40-99acf5e73e85",
+      "description": "Visum, 21 Foxglove Way, Cambridge via Rightmove. EXIF 3 July 2019. The gated drive, dark paired bay panels and the garage connection fix the location. The hedge largely hides the front door and the upper gable is cropped. The bars remain closed. The rear annex is independently described in the letting particulars."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/24dedb006/81700627/24dedb00666cf9918b165195791571d1.jpg",
+      "description": "21 Foxglove Way via Rightmove. EXIF 3 July 2019. An extension with a low tiled roof and a pair of glazed doors appears in the rear garden."
+    },
+    {
+      "url": "https://www.visum.co.uk/portfolio/view-property-to-let/44056/3-bedroom-semi-detached-house-to-let-in-cambridge",
+      "description": "Visum, letting 44056, Foxglove Way. The listing records an annex built in 2019. The agency reference matches the street and rear views."
+    },
+    {
+      "url": "https://www.scambs.gov.uk/media/12766/copy-of-weekly-list-of-planning-decisions-and-appeals-10122018.pdf#page=2",
+      "description": "South Cambridgeshire District Council, December 2018, S/3620/18/FL. Approval for a rear extension, roof alterations and annex at 21 Foxglove Way."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b6f26295-f6c6-4995-b79b-899c24eacca6",
+      "description": "141 Chieftain Way, Cambridge via Rightmove. Undated. The corner light, twin roof tips, louvred service door and street blade identify the east end from the road junction. Foxglove Way’s two-storey houses recede at left. Some vertical correction affects the upper roof edges."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262294710",
+      "description": "Mapped footprint of w262294710. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 21 Foxglove Way. The July 2019 views show white casements and paired timber bays in front and a tiled addition with glazed doors behind. The planning decision and letting particulars support the annex. The frontage includes a clipped hedge and a barred drive on the right.",
+    "The porch colour beneath the foliage, roof join and precise setback of the annex are estimated. Keep the front drive and the rear garden private."
+  ],
+  "photoViews": [
+    "ref-95ce9b37d958da81#streets-cf/off21"
+  ]
+}

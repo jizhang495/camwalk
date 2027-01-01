@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "123 Green End Road",
+      "address": "123 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/043d1ae6-fe26-4a7d-bfac-fdeec2963815",
+      "windows": "The grey roughcast face has a blue-grey entrance and short hall light. A broad single pane turns into the angled sides of the tiled bay. Two low metal stands sit between the hedges."
+    }
+  ],
+  "issues": [
+    "The June 2022 sale listing places two rooflights at different heights. They share a slope position in the model. The stand spacing, hedge lengths, depth of the hardstanding and rear are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof survey supports a single ridge along the row angled towards the path."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-a6ef1181b60513d7#streets-bw-current/ger-123"
+  ]
+}

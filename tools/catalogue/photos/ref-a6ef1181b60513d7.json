@@ -1,0 +1,55 @@
+{
+  "id": "ref-a6ef1181b60513d7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/043d1ae6-fe26-4a7d-bfac-fdeec2963815",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6eb047e16/124181687/6eb047e16cbb7a678c5918a9ed59db29_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5ac1dfdca4eaff5af9ba720fb35cc055529467c2877956df0668933aea2b59cb",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-123": {
+      "name": "A grey frontage and two rooflights at 123 Green End Road",
+      "targets": [
+        "w430102097",
+        "w430102100",
+        "w130125950"
+      ],
+      "context": [
+        "w49061987",
+        "w430102103",
+        "w244849032",
+        "w4008212"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The June 2022 sale listing looks along a narrow driveway between clipped hedges. The central doorway, rooflights and two chimney stacks place the camera by the curving path. The row angles away from the main carriageway. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2082.3466,-2067.1462],
+        "view": [2078.067633742865,-2077.2798295457405],
+        "heading": 337.1079,
+        "pitch": 0.06786,
+        "vfov": 50.2749,
+        "zoom": 1.6352843890212725,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.139667183548213
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5a15ee81655b0dea6eef9470309bc67285dd2d9edf3f101e2e12fa6f212d9c4",
+          "elevation": 2.519667183548213
+        },
+        {
+          "version": "after",
+          "sha256": "5a3f4afaa3d949654c07a1b013095a28eae7eb65d5d08c8614d80c61d64b29a0",
+          "elevation": 2.519667183548213,
+          "absoluteEye": 4.139667183548213
+        }
+      ]
+    }
+  }
+}

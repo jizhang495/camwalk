@@ -1,0 +1,88 @@
+{
+  "id": "ref-50215c035e4c7ef4",
+  "url": "https://otherfabrications.com/annie-cattrell-transformation/",
+  "aliases": [
+    "https://images.squarespace-cdn.com/content/v1/5221dbf0e4b0b8e1a35431b7/1532426547126-QLP4V91E8WVW643Z82DI/IMG_4799.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "99d180a3f4a995e8dd413e067a0ac6acb37bc38deafd5938aa909e7a10a73d42",
+  "width": 1200,
+  "height": 1600,
+  "views": {
+    "streets-bf/anu-lab": {
+      "name": "Science Centre and Mumford, campus passage",
+      "targets": [
+        "w135077615",
+        "w1211304443"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "Fabricator’s view along the passage from the Ashcroft side towards the courtyard. Fitted to the framed screen by the science laboratory and the brick corner over the Mumford arcade. The position of the raised bed is an estimate. Source credit Other Fabrications · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1186.585,46.241],
+        "view": [1195.7363888195584,52.34444842472362],
+        "heading": 123.701,
+        "pitch": 0.26036,
+        "rollDeg": 0.596,
+        "vfov": 63.651,
+        "zoom": 1.2363427781512124,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.8224176720380783,
+        "eyeY": 8.575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cd79657e668d52468351f7df5807b6aafa45c2e6fc69180bfa210bbbab54add1",
+          "elevation": 6.752582327961921,
+          "absoluteEye": 8.575
+        },
+        {
+          "version": "after",
+          "sha256": "2b8b62ed3c72ced6086ffd13634f4f6b1e2d4351ba73837bbca0c7eff914c395",
+          "elevation": 6.752582327961921,
+          "absoluteEye": 8.575
+        }
+      ]
+    },
+    "streets-bf/anu-lab-4x": {
+      "name": "Science Centre and Mumford, campus passage (4×)",
+      "targets": [
+        "w135077615",
+        "w1211304443"
+      ],
+      "role": "support",
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "Fabricator’s view along the passage from the Ashcroft side towards the courtyard. Fitted to the framed screen by the science laboratory and the brick corner over the Mumford arcade. The position of the raised bed is an estimate. Detail crop from the same eye. Source credit Other Fabrications · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1186.585,46.241],
+        "view": [1195.7750845871876,52.28602649128487],
+        "heading": 123.336,
+        "pitch": 0.00456,
+        "rollDeg": 0.596,
+        "vfov": 17.64,
+        "zoom": 4.945212342865409,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.8224176720380783,
+        "eyeY": 8.575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec6a8759121a5a349e3c845ebaeaea72bfe39c5f99e41cc74d9eef411fbff88d",
+          "elevation": 6.752582327961921,
+          "absoluteEye": 8.575
+        },
+        {
+          "version": "after",
+          "sha256": "eef778f9387298ddaeb0923f8205f92cb48d658626b248c695bf5222288fa9f2",
+          "elevation": 6.752582327961921,
+          "absoluteEye": 8.575
+        }
+      ]
+    }
+  }
+}

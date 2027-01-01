@@ -1,0 +1,98 @@
+{
+  "id": "geograph-7359529",
+  "url": "https://www.geograph.org.uk/photo/7359529",
+  "photographer": "Hugh Venables",
+  "date": "2022-09-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "90394437818810010e506b81fa97554cccc85475376bc08f7d21009c14204bff",
+  "download": "https://s0.geograph.org.uk/geophotos/07/35/95/7359529_8ad207b7.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cf/trailcut": {
+      "name": "Chisholm Trail under Newmarket Road from Coldham’s Common",
+      "targets": [
+        "w923024318",
+        "w508703893"
+      ],
+      "context": [
+        "w1010295551",
+        "w9678055",
+        "w1012633544"
+      ],
+      "cameraBlock": "G028",
+      "fit": "estimated",
+      "note": "Looking north from the left edge of the shared path. The two springing points, opening, coping and footway give the fit. The stepped soil profile, wing lengths and camera height are estimates. The earlier earthworks fences are omitted. The fixed camera sits low over the previous uncut ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2398.365595,-1034.615311],
+        "view": [2403.0716434211095,-1044.5578010431518],
+        "heading": 25.329455,
+        "pitch": -0.003757,
+        "rollDeg": 0.673004,
+        "vfov": 60.119897,
+        "zoom": 1.3258437244215173,
+        "viewSize": [1280,854],
+        "eyeHeight": 0.39918418298243363,
+        "eyeY": 3.365277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f12ab36345b3c3b81a00086cfff9e5ea02ae7622d45048953b90f69b2ddb45d4",
+          "elevation": 2.966092817017566,
+          "absoluteEye": 3.365277
+        },
+        {
+          "version": "after",
+          "sha256": "957fc094dd16bc0398de19bbed4c26a15ee54021f83bfcf0139213844d0f390d",
+          "elevation": 1.6422857037767704,
+          "absoluteEye": 3.365277
+        }
+      ]
+    },
+    "streets-cf/trailcut-4x": {
+      "name": "South portal and stone wings",
+      "targets": [
+        "w923024318"
+      ],
+      "role": "support",
+      "context": [
+        "w1010295551",
+        "w9678055",
+        "w1012633544"
+      ],
+      "cameraBlock": "G028",
+      "status": "Zoom control",
+      "note": "Same station at 4×. Check the visible span, separate concrete cap, rail and light line. The far entrance is a partial view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2398.365595,-1034.615311],
+        "view": [2404.0681836798185,-1044.0217174524562],
+        "heading": 31.226137,
+        "pitch": -0.025448,
+        "rollDeg": 0.673004,
+        "vfov": 16.465593,
+        "zoom": 5.303374959184566,
+        "viewSize": [1280,854],
+        "eyeHeight": 0.39918418298243363,
+        "eyeY": 3.365277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5621be7a96592ed741ce71054637c783f0cdddfd8672bfa9bfc6bed41567e2e",
+          "elevation": 2.966092817017566,
+          "absoluteEye": 3.365277
+        },
+        {
+          "version": "after",
+          "sha256": "1c2145611a183c2864d7bee8e7a1e583aa0be2ee809fcdeebc473ba7ba747fad",
+          "elevation": 1.6422857037767704,
+          "absoluteEye": 3.365277
+        }
+      ]
+    }
+  }
+}

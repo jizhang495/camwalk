@@ -1,0 +1,95 @@
+{
+  "id": "ref-ea412e6b0a5fff08",
+  "url": "https://media.rightmove.co.uk/property-photo/6bda6b03f/96365559/6bda6b03fddc751153751219075deaaf.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/properties/96365559"
+  ],
+  "date": "2026-12-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "536e8bf69207042c39a92e208a499b54759f7220168fb629c21f5da85797bc91",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bg/pac3": {
+      "name": "Elm and Cedar Cottages, 14 and 15 Church Lane",
+      "targets": [
+        "w430553221",
+        "w150907267"
+      ],
+      "context": [
+        "w4079967"
+      ],
+      "cameraBlock": "B808",
+      "fit": "estimated",
+      "note": "Trumpington Group, Church Lane property reference 15Churchlane. Original EXIF gives 2 December 2026. Fitted to contrasting end stacks, central pipe, two blue doors and sash openings. Cars are transient. Link only. Source credit Trumpington Group via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-453.08,3280.681],
+        "view": [-444.46772602793095,3287.5241525651577],
+        "heading": 128.47,
+        "pitch": 0.11783,
+        "rollDeg": 0.12,
+        "vfov": 35.904,
+        "zoom": 2.368338890828584,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8603641839623393,
+        "eyeY": 12.285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cfc3f0722fcb3b82ef0c4dbc500694e76bf595a4943ce73dc413d443c533a442",
+          "elevation": 10.42463581603766,
+          "absoluteEye": 12.285
+        },
+        {
+          "version": "after",
+          "sha256": "8fe315c94ce2cc5e70b1c25a8386b921bf77e99256cea0318f2cbbe055d59631",
+          "elevation": 10.42463581603766,
+          "absoluteEye": 12.285
+        }
+      ]
+    },
+    "streets-bg/pac3-4x": {
+      "name": "Elm and Cedar Cottages, 14 and 15 Church Lane · 4×",
+      "targets": [
+        "w430553221",
+        "w150907267"
+      ],
+      "role": "support",
+      "context": [
+        "w4079967"
+      ],
+      "cameraBlock": "B808",
+      "status": "Zoom control",
+      "note": "Trumpington Group, Church Lane property reference 15Churchlane. Original EXIF gives 2 December 2026. Fitted to contrasting end stacks, central pipe, two blue doors and sash openings. Cars are transient. Link only. Same position, 4× diagnostic. Source credit Trumpington Group via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-453.08,3280.681],
+        "view": [-444.46772602793095,3287.5241525651577],
+        "heading": 128.47,
+        "pitch": 0.11783,
+        "rollDeg": 0.12,
+        "vfov": 9.2615,
+        "zoom": 9.473374322615308,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8603641839623393,
+        "eyeY": 12.285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a46fb3c06d218e1d4dd77302787856582685829be0618bc89e9dea83d48d37d1",
+          "elevation": 10.42463581603766,
+          "absoluteEye": 12.285
+        },
+        {
+          "version": "after",
+          "sha256": "d48c0535a1bcf57aa1aca8ec2a9f9d7e03a7386d5ba35b4eadb63efb0046d1b2",
+          "elevation": 10.42463581603766,
+          "absoluteEye": 12.285
+        }
+      ]
+    }
+  }
+}

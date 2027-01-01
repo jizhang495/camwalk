@@ -1,0 +1,52 @@
+{
+  "id": "ref-111483b71259a09f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/57964836c/157881086/57964836c0e7d8fc520a2648034acffa_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8ad6f5827c7180c1d9508f712c2fa42b1d7382814d65074442c6dfabb965e6c7",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bm-current/ger-12": {
+      "name": "Green End Road at No. 12",
+      "targets": [
+        "w131210486",
+        "w430251481",
+        "w430251495"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B148",
+      "fit": "estimated",
+      "note": "The white rendered run opposite. A block of three visible roofs over low bays and a blue door with a flat hood fix this angle. The listing ran from February to November 2025. The image is undated. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1979.6094,-2532.0321],
+        "view": [1984.9385441208308,-2541.6550009627767],
+        "heading": 28.9776,
+        "pitch": 0.04302,
+        "vfov": 68.6085,
+        "zoom": 1.1246800846472504,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 6.232600260430575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ba18fcea364342cf31da223aa6913395fdbb42b572370a06ca8de3c656c8054a",
+          "elevation": 4.6126002604305745
+        },
+        {
+          "version": "after",
+          "sha256": "1c4cbe7d9dd74df0ec65b9b4fc7dd12a57c762ba0efe012144d5a2ea679aa9fc",
+          "elevation": 4.6126002604305745,
+          "absoluteEye": 6.232600260430575
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "40 Church Street",
+      "address": "40 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.onthemarket.com/details/15397962/",
+      "windows": "The larger pane in each white-framed window has a top light. The upper one tilts out. A diamond pane, small plaque and white surround distinguish the door in the grey wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/15397962/",
+      "description": "Haart’s exterior view shows the two rendered homes at the footway with different window patterns, a dark stack cap, the boarded gate left of the grey house and an iron gate beside its yellow neighbour. No. 42 has a red hipped roof, a sheltered entrance and an open drive to the right."
+    },
+    {
+      "url": "https://www.onthemarket.com/uk-house-prices/church-street-cambridge-cb5/?property-type-prices=terraced",
+      "description": "The street list identifies two neighbouring homes at Nos. 38 and 40 and a separate dwelling at No. 42."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The original brick and tall green door obscured the difference between the pair. The photograph shows grey render, a smaller diamond light and paired upper and lower windows.",
+    "The plaque carries the mapped house number. Its inscription is unclear in the photograph. The long side passage, roof behind the stack and rear openings are estimated.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-4ce2b50ee468226f#streets-ce-next/fdgrey"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 37 Lingholme Close sale archive, photograph undated",
+      "address": "37 Lingholme Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7a635d03-2df9-4926-adf1-99adf724e297",
+      "windows": "The end house has a dark boarded store, pale door, narrow glazed side panel and light wall. A low metal fascia extends over the entrance."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The end bay is about 6.3 m wide. First returns confirm the low store and taller planting at the garden edges."
+    },
+    {
+      "name": "OS Open UPRN, 37 Lingholme Close",
+      "source": "https://uprns.io/uprns/200004192403",
+      "windows": "The public address point helps identify this building. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Rightmove listing reduced 20 April 2026",
+      "source": "https://www.rightmove.co.uk/properties/172779875",
+      "windows": "The listing identifier matches the numbered archive image. Only the listing date is known."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, PDF page 68",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=68",
+      "windows": "Orders 123036 and 123044 record a black pine and a Sorbus beside the end house. The canopy and exact positions are estimates."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Depths at the end of the clipped planting and placement of the two trees are estimated. Preserve the path round the gable."
+  ],
+  "photoViews": [
+    "ref-52fb06bb5d991ada#streets-cg/pling37"
+  ]
+}

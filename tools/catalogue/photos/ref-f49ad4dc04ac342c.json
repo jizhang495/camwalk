@@ -1,0 +1,55 @@
+{
+  "id": "ref-f49ad4dc04ac342c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/91424be4-68b1-439d-bfb2-958f12f8ae02",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d093ac657/67488440/d093ac65775bbe46985d62b461a32ac0_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "33e0353093a066b78777338d1fdf54991a33096da66273607540af67544e9688",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-cd/pbad3": {
+      "name": "Badminton Close, tiled terraces either side of the step",
+      "targets": [
+        "w190432065",
+        "w190432064",
+        "w190432063",
+        "w190432068"
+      ],
+      "context": [
+        "w4076120",
+        "w190432062"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The two middle bays end at a projecting brick strip. A short pitched addition obscures the outer door on the left. The archive supplies no capture date. Source credit Rightmove, 3 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-404.9913,-2274.5376],
+        "view": [-413.29227402904905,-2281.7552055703436],
+        "heading": 311.0066,
+        "pitch": 0.0462,
+        "vfov": 47.7424,
+        "zoom": 1.7339242679398046,
+        "viewSize": [1152,764],
+        "eyeHeight": 1.4748504278481036,
+        "eyeY": 9.9696
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ecd17077233378136f3c348adbefebc5cf14461207d8006806684109c4361136",
+          "elevation": 8.494749572151896,
+          "absoluteEye": 9.9696
+        },
+        {
+          "version": "after",
+          "sha256": "3d0448bb845429a1bc11370c4f410f2cc047495bdf279fe54b223c9da0caef3e",
+          "elevation": 8.494749572151896,
+          "absoluteEye": 9.9696
+        }
+      ]
+    }
+  }
+}

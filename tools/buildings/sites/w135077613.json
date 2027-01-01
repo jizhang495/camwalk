@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Swinhoe House",
+      "source": "https://www.aru.ac.uk/student-life/accommodation/accommodation-in-cambridge/swinhoe-hall",
+      "windows": "The entrance projects from the two-tone brick wall between the gabled returns. A blue-framed glass canopy shelters the hall doors. Pale security grilles sit behind the lower lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aru.ac.uk/-/media/Images/landing-and-content-pages/accommodation/976x472_new/swinhoe-house/entrance_976x472.jpg?w=1920&h=1080&hash=6C297246FF3B6A5BC45A2EF4C9299316",
+      "description": "Anglia Ruskin University, reception photograph. Blue noticeboards, tiled floor border, pale columns and the lift opposite the doors."
+    },
+    {
+      "url": "https://www.studentcrowd.com/hall-l1001035-s1043304-swinhoe-house-hall-anglia-ruskin-university-aru-cambridge",
+      "description": "StudentCrowd accommodation listing. A second angle on the planted entrance and blue canopy, undated."
+    },
+    {
+      "url": "https://coulson.co.uk/project/2025-residential-summer-works-anglia-ruskin-university/",
+      "description": "Coulson, summer 2025. Swinhoe was among the residential sites in a programme of internal refurbishment."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "Students’ Union campus map, 2026. The Swinhoe entrance faces Mumford, with the west wing of Ruskin just east of the hall."
+    }
+  ],
+  "issues": [
+    "The university still shows Chris Reeve’s 6 June 2018 photograph. The model follows the mapped wall line and the 2022 Environment Agency 1 m surface composite, TL4555, for the gabled roofs and shorter rear wings. The two sources disagree slightly on the roof positions.",
+    "The main doors remain closed. The lobby is a partial study. Bed positions, tree crowns and rear windows are estimated, and the residents’ rooms remain private."
+  ],
+  "photoViews": [
+    "ref-9873489584b0798d#streets-bj/anu-swin",
+    "ref-9873489584b0798d#streets-bj/anu-swin-4x"
+  ]
+}

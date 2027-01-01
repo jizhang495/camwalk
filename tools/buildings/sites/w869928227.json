@@ -1,0 +1,39 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.krispyhouse.com/adverts/room-in-shared-accommodation-room-2-chambers-drive-cambridge-aHAwajttoWLnwGFY",
+      "date": "2015-01-22",
+      "description": "Chambers Drive, exterior via Krispyhouse. Capture date from EXIF. The widths and paired openings fit nos. 10–14. Later growth hides the sapling guards."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5810d1c2-049a-4749-9e1f-f732c1abbde3",
+      "description": "2 Chadwick Court via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928227",
+      "description": "Mapped footprint of w869928227. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882130",
+      "description": "Footway along the guided busway. Its centreline is about a metre from the row."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205970396",
+      "description": "Cross path between the two deeper end houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 12 Chadwick Court. The deeper house forms the west side of the cross path. The surveyed roof continues towards the rear above a footprint almost ten metres deep.",
+    "The transverse ridge is inferred from the survey. Openings and masonry follow nearby examples, with the entrance shut. No exact photograph of the turn."
+  ]
+}

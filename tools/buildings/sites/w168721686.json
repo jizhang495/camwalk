@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "27 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/64a6f6eb-8c76-43a5-80f3-0d9e6dffc822",
+      "windows": "The distant end of the terrace in the view from 33 has a white-framed upper window and the end stack."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["Only the rhythm and shared roof are clear. The door and garden use neighbouring stock."],
+  "photoViews": [
+    "ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33"
+  ]
+}

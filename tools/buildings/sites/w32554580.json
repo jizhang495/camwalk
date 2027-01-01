@@ -1,0 +1,44 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-406/",
+      "description": "Cambridge Science Park, Unit 406. The property photograph shows the brick piers, high-level strip of windows, three white columns under a shallow curve, lower glazed wing and planted visitor bays. The image was uploaded in February 2026. Its capture date is unknown."
+    },
+    {
+      "url": "https://www.novaloca.com/office-space/to-let/cambridge/406-cambridge-science-park/291092",
+      "description": "DTRE via NovaLoca, 406 Cambridge Science Park, updated 20 March 2026. The letting identifies a recently upgraded atrium and service core. Image IMG_0075 shows the timber screen, seating, lights, lift doors and upper balustrade."
+    },
+    {
+      "url": "https://dtre.com/search/properties/299193-406-cambridge-science-park-cambridge",
+      "description": "DTRE, 406 Cambridge Science Park. The letting confirms the full-height entrance and three storeys."
+    },
+    {
+      "url": "https://www.gbuild.co.uk/post/dilapidations-surveys-of-nine-office-buildings-at-cambridge-science-park",
+      "description": "GBDC, science park dilapidations surveys. The surveyors identify 406 as a three-storey office and describe the fit-out completed in January 2016."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, planning submission dated May 2026. The schedule gives a smaller two-storey footprint for 406. This model follows the taller frontage visible in the photographs and laser survey."
+    },
+    {
+      "url": "https://www.vennershipley.com/contact/cambridge/",
+      "description": "Venner Shipley, Cambridge office directions. The address and visitor parking correspond to 406. Locations of electric charging points are not established."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The brick returns frame a glazed entrance three storeys high. Environment Agency TL4560 samples put the main roof near 12–13.5 m with a lower rear wing near 8.5–9 m. Roof pitch, the less visible ends and window patterns on the return are estimates.",
+    "The visible reception includes the timber seating enclosure, dark office doors, glass balustrade and lift. Depth, stair layout and position behind the glazing are inferred. Only the hall is furnished. The private entrance stays closed.",
+    "The visitor drive, parking and planted edge follow the estate photograph. Positions of cars, clipped shrubs and young trees are approximate. The two approaches remain open."
+  ],
+  "photoViews": [
+    "ref-24e99aafdb3a7614#streets-bw-next/cy-406",
+    "ref-24e99aafdb3a7614#streets-bw-next/cy-406-4x",
+    "ref-6a217fe2da7bf880#streets-bx/cy-406-foyer"
+  ]
+}

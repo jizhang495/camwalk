@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Florey Terrace, house beyond the stone bed",
+      "windows": "A wide light lies to the left of the door marked 8. The upper opening beside the high terrace is narrower and the screen in front of the first-floor doors is dark.",
+      "source": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/"
+    },
+    {
+      "name": "Garden side towards the garage court",
+      "windows": "The large upper window and lower glazing continue beyond the right-hand fence. The return behind the parapet is partly in shadow.",
+      "source": "https://www.bidwells.co.uk/globalassets/reapit/cb3/florey-terrace-cambridge_cal250166/picture-no.-01.jpg?height=900&width=1600"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/",
+      "description": "Bidwells, Florey Terrace, Cambridge, reference CAL250166. Photograph 02 looks along the planted walk towards the east. No exposure date supplied."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/reapit/cb3/florey-terrace-cambridge_cal250166/picture-no.-01.jpg?height=900&width=1600",
+      "description": "Bidwells, Florey Terrace, CAL250166, photograph 01. The undated garden view shows the backs of three similar houses. The exact garden is uncertain."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/knights-park-reconnaisance-eddington-cambridge/",
+      "description": "Alison Brooks Architects, 25 August 2023. Early photographs of Knights Park, used for the planted strip and bridges."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, June 2023 brochure, page 6. The site plan distinguishes the two runs of Florey Terrace on either side of Milne Avenue. This illustration is a design reference."
+    }
+  ],
+  "issues": [
+    "The second bridge is seen nearly end-on with a pale raised stone planter beside it. The railings stop short of both the path and common apron. This house has a near-level roof at about 10 m in the survey.",
+    "The photograph partly conceals the upper screen behind the next house. The railing spacing and the depth of the entry are estimated from the nearer pair.",
+    "The rear door and first-floor terrace follow the repeated bays in the garden photograph. Its exact address cannot be established from the listing."
+  ],
+  "photoViews": [
+    "ref-43d9037c3f27b667#streets-by/pff-bridge"
+  ]
+}

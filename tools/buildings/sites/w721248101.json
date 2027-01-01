@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/33c8b93a-cce2-40be-af9c-c560b85b83e5",
+      "description": "21 Ring Fort Road, Cambridge via Rightmove. Undated. Oblique pavement view facing back along the pairs. The raised brick bay, downpipe and four-pane light above the opening are the main anchors. The far end is foreshortened and the brown shutter is clipped on the right."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6d65c080-f9bb-44a3-a937-6da86e39c9e3",
+      "description": "25 Ring Fort Road, Cambridge via Rightmove. Undated. Pavement view across the white garage pair. Fit to the projecting bay, two pitched eaves and foreground street light. The nearest end of No. 23 is cropped at left."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721248101",
+      "description": "Mapped footprint of w721248101. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 15 Ring Fort Road. The distant plain eaves on the approach agree with the upper brick lift in the survey.",
+    "Door, roller face and side bay use the corresponding end house at No. 27. The house, garage and garden remain private."
+  ],
+  "photoViews": [
+    "ref-6bb9a6df3bf7674c#streets-cd/orf21"
+  ]
+}

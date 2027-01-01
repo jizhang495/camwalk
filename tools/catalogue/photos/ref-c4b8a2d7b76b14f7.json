@@ -1,0 +1,49 @@
+{
+  "id": "ref-c4b8a2d7b76b14f7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ca579bf9-c738-4a66-941e-a335e20123ae",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/3df3a482d/157299437/3df3a482dcf93298faedbc0cff826fbd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8122fed9db30e412f5d890afcb90f454da6e865f98d7a2fba5928ec68218d537",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/obu1": {
+      "name": "Buttercup Road · gable light and street blade",
+      "targets": [
+        "w262423580",
+        "w262226516"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. Fit across the corner to the canopy, plate, pale-blue gable panel and left-hand garages. Shrubs screen the garden wall and the garage end behind it. Roof margins are approximate. Only the gable with the canopy and the left end of the four garages are securely identified. The more distant roof margin is uncertain. Source credit 1 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.211201,-3192.932813],
+        "view": [-29.128314672819855,-3185.471784342912],
+        "heading": 132.709018,
+        "pitch": 0.094903,
+        "vfov": 31.969523,
+        "zoom": 2.6786758255434937,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6499964989739322,
+        "eyeY": 8.78254
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6cc79d745fa8ed9a711aa88e7fd5147686b671847f8b3c6c867578e6a9910ac0",
+          "elevation": 7.132543501026067,
+          "absoluteEye": 8.78254
+        },
+        {
+          "version": "after",
+          "sha256": "b3142ba903e54bb6d94715e9a712832e01f3bea0f4312fe920de363b7d87a7cb",
+          "elevation": 7.132543501026067,
+          "absoluteEye": 8.78254
+        }
+      ]
+    }
+  }
+}

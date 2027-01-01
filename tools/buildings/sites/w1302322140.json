@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, adjoining gables at the downpipe",
+      "source": "https://www.presentmade.com/neighbourhoods/eddington",
+      "windows": "The short upper casement is nearest the joint with w1302322138. There is a single taller opening with a bronze rail towards the next flat link."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The operator’s photograph shows two nearly flush gables with a rainwater pipe between them. Their roof levels and common wall line were already convincing. The former pair of equal rails disrupted the change of sill height at the pipe.",
+    "The oblique view foreshortens the entrance on the far side. The recess follows the mapped return. Glazing behind the rail and the private rear elevation are inferred from the nearer pair."
+  ],
+  "photoViews": [
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne",
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne-4x"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-8e030ca2f6eb353c",
+  "url": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8e030ca2f6eb353c211c5fbd0699935f50aae723532fb8669e009ad6b6c93445",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-cb/ctn-lane-garage": {
+      "name": "Timber range by Symonds Lane",
+      "targets": [
+        "w179316408"
+      ],
+      "role": "support",
+      "cameraBlock": "B786",
+      "status": "Supplementary view",
+      "note": "Lower photograph, page 4 of the brochure created on 11 June 2026. Exposure date unknown. The private garden camera looks at the outbuilding 29 m south of the cottages. The measured range is modelled with the cottage site. Only the west bay is attributed to No. 3. No separate mapped footprint exists. The gable, side window and neighbouring doors constrain the estimated orientation. Camera height is about 1.64 m above the lawn. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1851.05089,2492.61163],
+        "view": [-1843.3296906296302,2500.4463654954075],
+        "heading": 135.41817,
+        "pitch": -0.007156,
+        "rollDeg": -0.07621,
+        "vfov": 57.87615,
+        "zoom": 1.387829853916584,
+        "viewSize": [960,640],
+        "eyeHeight": 1.6352556645155083,
+        "eyeY": 13.75414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9994767470b4c34d5c4f357cf23cb9e3ffcf65666cb8d1759f3ea343db660e30",
+          "elevation": 12.118884335484491,
+          "absoluteEye": 13.75414
+        },
+        {
+          "version": "after",
+          "sha256": "a93c7bbb869c612e4518cbd7048110667e33e187db8b02cdf887635c8614c6fc",
+          "elevation": 12.118884335484491,
+          "absoluteEye": 13.75414
+        }
+      ]
+    }
+  }
+}

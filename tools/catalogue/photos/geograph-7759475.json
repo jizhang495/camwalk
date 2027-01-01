@@ -1,0 +1,59 @@
+{
+  "id": "geograph-7759475",
+  "url": "https://www.geograph.org.uk/photo/7759475",
+  "photographer": "HelenK",
+  "date": "2024-03-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a10c8ad6d63d52cb3e21d09e50dd6e324ef7ae417bb4d5c2bf1d539f5904499e",
+  "download": "https://s0.geograph.org.uk/geophotos/07/75/94/7759475_3397b51c.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-cg/northentry": {
+      "name": "Cambridge North along the square",
+      "targets": [
+        "w464096021"
+      ],
+      "context": [
+        "w495036682",
+        "w496339887",
+        "w1072416447",
+        "w1435215303",
+        "w1435215304",
+        "n4592511848",
+        "n9044405558"
+      ],
+      "cameraBlock": "B067-U10",
+      "fit": "estimated",
+      "note": "The published pin falls behind the station. The two ends of the fascia, the recessed glass, roof lights and sculpture fit this low view at the edge of the paved square. Check the deep return ahead of the station doors.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2722.741016,-2243.163255],
+        "view": [2728.0931716371697,-2233.5531337710295],
+        "heading": 150.885296,
+        "pitch": -0.170876,
+        "rollDeg": -0.284505,
+        "vfov": 56.802081,
+        "zoom": 1.4190799798354807,
+        "viewSize": [640,480],
+        "eyeHeight": 1.3353564795066117,
+        "eyeY": 3.576792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21b253344255e8d275952a88aba6d33cd1f200e2b11a3e5856e1cfa3ed32c82f",
+          "elevation": 2.2414355204933885,
+          "absoluteEye": 3.576792
+        },
+        {
+          "version": "after",
+          "sha256": "b3f6a7dac49a8f6a20949f865d0d6bb2c7e789000a91d00e481e4b88ad37a894",
+          "elevation": 2.2414355204933885,
+          "absoluteEye": 3.576792
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "ref-b2eb74de8094a893",
+  "url": "https://grub.cam/photos/west-cambridge/occidente/9699ff02-960.webp",
+  "aliases": [
+    "https://grub.cam/west-cambridge/occidente"
+  ],
+  "photographer": "Giulio Orlandi",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "2a1146b9f7f17da5960613ccd6034d57ff13db6317ad6e8ba39e95e625181b8b",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "streets-ce/occidente": {
+      "name": "Occidente, West Hub restaurant towards the corner café bar",
+      "targets": [
+        "w1064052676"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "The exposure date is unknown. University Estates announced Occidente for 15 April 2026 after a refit. The single door, adjacent lights and suspended lamps suggest a sightline to the existing JJ Thomson Avenue corner. Ceiling edges, hatch, window divisions and door constrain the estimate. The room depth, eye level and lens are approximate. This diagnostic is inside a closed footprint. The old shallow room may obscure the view. Source credit Giulio Orlandi · grub.cam · CC BY 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1870.35838944,-718.13741953],
+        "view": [-1860.3573270409797,-713.5571628897123],
+        "heading": 114.60669083,
+        "pitch": -0.0234428,
+        "rollDeg": -0.06147495,
+        "vfov": 67.95052222,
+        "zoom": 1.1386692548412225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.440131134256042,
+        "eyeY": 14.56615357
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7af9e624cfacef26ffb10dd78b16f359256c081c2663194743f64b2f262549a0",
+          "elevation": 13.126022435743959,
+          "absoluteEye": 14.56615357
+        },
+        {
+          "version": "after",
+          "sha256": "76a61ef0ec88af7282a8c9323e0e15a3ffd2ae28c1ef654245916dc9e2e2c832",
+          "elevation": 13.126022435743959,
+          "absoluteEye": 14.56615357
+        }
+      ]
+    },
+    "streets-ce/occidente-4x": {
+      "name": "Occidente, West Hub restaurant towards the corner café bar at 4×",
+      "targets": [
+        "w1064052676"
+      ],
+      "role": "support",
+      "cameraBlock": "B420",
+      "status": "Zoom control",
+      "note": "The exposure date is unknown. University Estates announced Occidente for 15 April 2026 after a refit. The single door, adjacent lights and suspended lamps suggest a sightline to the existing JJ Thomson Avenue corner. Ceiling edges, hatch, window divisions and door constrain the estimate. The room depth, eye level and lens are approximate. This diagnostic is inside a closed footprint. The old shallow room may obscure the view. Fourfold detail from the same spot. Source credit Giulio Orlandi · grub.cam · CC BY 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1870.35838944,-718.13741953],
+        "view": [-1860.3573270409797,-713.5571628897123],
+        "heading": 114.60669083,
+        "pitch": -0.0234428,
+        "rollDeg": -0.06147495,
+        "vfov": 19.12566063,
+        "zoom": 4.5546770190399455,
+        "viewSize": [960,720],
+        "eyeHeight": 1.440131134256042,
+        "eyeY": 14.56615357
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f10afd8642dbb3502bc3d259b060fc3d9b2b2b116dbec431a3efb1bc3bf8c230",
+          "elevation": 13.126022435743959,
+          "absoluteEye": 14.56615357
+        },
+        {
+          "version": "after",
+          "sha256": "063022a5a7a94a2ea4e269b4cb47d7e8590b9b2b74a30a1ce6fd07388444d992",
+          "elevation": 13.126022435743959,
+          "absoluteEye": 14.56615357
+        }
+      ]
+    }
+  }
+}

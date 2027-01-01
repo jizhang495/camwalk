@@ -1,0 +1,54 @@
+{
+  "id": "ref-93aafb7e40e86d2e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d4167d0c-1240-467d-840b-7f05eba7d6d7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/791f50bf0/54344199/791f50bf0eb10389a82ee73d914109d9_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "02fa733245c30aa734adb69cbb41b669dce1989a80c8554722ebf7a0026eb965",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cb/rawlyn-35": {
+      "name": "Rawlyn Road · Round window in the projecting porch",
+      "targets": [
+        "w430080331",
+        "w169584642",
+        "w54202525"
+      ],
+      "context": [
+        "w169584660"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The pale render and round window distinguish the porch from the lower side wing. The camera fit uses the brick ring, roof edges and upper openings. The gallery gives May 2018 as the last listing date. Exposure date unknown. Estimated lens height 1.10 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2959.5620167918746,-791.4714824703299],
+        "view": [2949.525980748764,-786.9683745944975],
+        "heading": 245.8345184366588,
+        "pitch": 0.1833316184689994,
+        "rollDeg": 0.11952938334124001,
+        "vfov": 45.72207744585603,
+        "zoom": 1.819968946290364,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.0483508843709801,
+        "eyeY": 6.344196534741933
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f6b77bedb76d84ea4bc5944900f228c83b5a05e3d10c9b81e6e87c24d30d75f",
+          "elevation": 5.295845650370953,
+          "absoluteEye": 6.344196534741933
+        },
+        {
+          "version": "after",
+          "sha256": "242221913301a2d0890409108912a0d7b30c121ffcc78ea16c9ebc96357887be",
+          "elevation": 5.295845650370953,
+          "absoluteEye": 6.344196534741933
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Fen Ditton Gallery",
+      "address": "23 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.fendittongallery.com/the-gallery",
+      "windows": "The former school building retains its tall arched windows. The small public gallery has white exhibition walls beneath a hanging and lighting system."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.fendittongallery.com/the-gallery",
+      "description": "The gallery identifies the building as the former Victorian National School. Its photographs show the converted gallery, surviving period window and ceiling fittings."
+    },
+    {
+      "url": "https://www.fendittongallery.com/contact",
+      "description": "A photograph on the contact page looks through the panelled entrance to the arched garden window. The gallery welcomes visitors during advertised exhibitions and by appointment."
+    },
+    {
+      "url": "https://www.fendittongallery.com/exhibitions-1",
+      "description": "The exhibition programme includes public weekends and preview events. No particular artist, exhibition or price list is reproduced."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "The 2006 conservation area appraisal dates the former National School to 1844 and records gault brick, slate and tall sash windows."
+    },
+    {
+      "url": "https://www.fendittongallery.com/about",
+      "description": "The operator confirms this is a home as well as a gallery and dates its public programme to May 2018."
+    },
+    {
+      "url": "https://www.fendittongallery.com/exhibitions-1/objects-and-artworks",
+      "description": "The exhibition of objects and artworks ran from 18 November to 20 December 2026. The dates refer to the exhibition, as the installation photographs are undated."
+    },
+    {
+      "url": "https://www.fendittongallery.com/ancient-shepherds",
+      "description": "The gallery’s page about its collaboration with Ancient Shepherds has a view along the school frontage, including the central entrance and roses."
+    }
+  ],
+  "issues": [
+    "The earlier building was a rendered house with an off-centre door and a bare lawn. Both installation views looked into an empty grass-floored shell. The doorway photograph shows a sightline from the central entrance to the arched iron window.",
+    "Only the street entrance and the exhibition room with the arched window are accessible. The domestic rooms, return and upstairs remain closed.",
+    "At the estimated doorway camera the near jamb still masks the left edge of the open leaf and the arched window. The two installation views show the room more clearly.",
+    "Interior fittings follow the operator’s installation views. Room proportions and unseen elevations use estimates based on the doorway view and 2022 Environment Agency surface. The prints, textiles and objects are original examples to suggest a changing exhibition."
+  ],
+  "photoViews": [
+    "ref-27230057899b926a#streets-bu/fdgside",
+    "ref-5159c8971f81324a#streets-bu/fdgnov",
+    "ref-5ef62caeb06f0342#streets-bu/fdgdoor",
+    "ref-6dd05d9fced009ad#streets-bu/fdgnovsq"
+  ]
+}

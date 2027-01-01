@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "71 Green End Road",
+      "address": "71 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fe919f19-e145-46ce-9f44-3d531848b40e",
+      "windows": "A rendered flank and a chimney are just visible to the left of No. 69. The height survey shows a lower ridge along the street and a steeper end running back into the plot."
+    }
+  ],
+  "issues": [
+    "The hedge in the photograph of No. 73 conceals this house. The walking check establishes the approach only. The door, casements, porch and garden are estimates. The house remains private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The 1 m surface and terrain models suggest ridges near 6.8 and 7 m. The front eaves drop towards the left."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3",
+      "description": "The side gate and hedge mark the boundary of the approach from the south."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

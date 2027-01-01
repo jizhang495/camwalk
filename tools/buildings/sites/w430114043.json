@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 19 Lexington Close, photograph undated",
+      "address": "19 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/772d44b4-e083-466e-8e22-742a5b0f40b3",
+      "windows": "The pale doorway sits beneath the red tile band, beside the small high window. The lower room has a low sill and two end panes. A short hedge separates the lawns."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof between this and No. 18 is continuous. The returns drop away quickly beyond the rear wall, with no similar low room here."
+    },
+    {
+      "name": "Rightmove, 20 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/62aeaa0f-9cdf-4270-9c65-f726ce874302",
+      "windows": "The adjacent photograph includes the hedge, pier and first upper casement from the path."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The winter branches indicate a small tree, with its exact position and size estimated. Neither the front nor rear door provides entry."
+  ],
+  "photoViews": [
+    "ref-3ef4420762901501#streets-cf/plex18",
+    "ref-de6136a4b6ed369a#streets-cf/plex19"
+  ]
+}

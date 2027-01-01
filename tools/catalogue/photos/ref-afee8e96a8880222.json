@@ -1,0 +1,50 @@
+{
+  "id": "ref-afee8e96a8880222",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-46-800x1200.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "332c4322ae9c7c3b1f01f0507fdc76ff67629bc5d4f89fe2b5df629aeafe664b",
+  "width": 800,
+  "height": 1200,
+  "views": {
+    "streets-cg/cy-334-desk": {
+      "name": "334 Cambridge Science Park, the reception desk from the half-landing",
+      "targets": [
+        "w32554635"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The landing, return flight, far doors and seating give a reverse check of the private reception. The camera height, lens and angle are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1747.067,-3287.706],
+        "view": [1756.124207214281,-3281.463644877326],
+        "heading": 124.57516,
+        "pitch": -0.3385,
+        "rollDeg": 0.5204,
+        "vfov": 76.928311,
+        "zoom": 0.9659019517483469,
+        "viewSize": [800,1200],
+        "eyeHeight": 3.8320166859686378,
+        "eyeY": 9.8916
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "962bc3dde16b094a0a356e93be6968f2870c4171f14d0e6754e2d4281cc945a2",
+          "elevation": 6.059583314031363,
+          "absoluteEye": 9.8916
+        },
+        {
+          "version": "after",
+          "sha256": "fd7b2c86cc2e88c71843006bf78ce2a2300e49ace0bce5cba6e16a2e8ebb4670",
+          "elevation": 6.059583314031363,
+          "absoluteEye": 9.8916
+        }
+      ]
+    }
+  }
+}

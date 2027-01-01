@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bf8bf8b9-5d86-452a-9651-587eed7552d7",
+      "description": "24 Circus Drive, Cambridge via Rightmove. Undated. The angled entrance, small stair lights and three stacked corner windows place this view across the end of the footway. The existing tree at left and terminal bollards locate the brick projections of Nos. 2 and 4 Chariot Way. The kerb curve, roof pitch and hidden wall joins are approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0fb18ea8-5719-43db-932c-e911788af307",
+      "description": "28 Circus Drive, Cambridge via Rightmove. Undated. The timber panel, wraparound windows, returning pink stair and crest fix this long view across Circus Drive. The existing street tree aligns the path at left. Other branches obscure the adjoining houses and the bottom of the rail."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206623",
+      "description": "OpenStreetMap footprint of w262206623."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1288641140",
+      "description": "The east face looks over the planted pavement between the path and Circus Drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. Apartments at Circus Drive and Chariot Way. A low hipped roof covers the corner above three stacked dark windows. The timber projection and its two glass rails face Chariot Way, while the coral stair and two-storey return address Circus Drive. The photographs agree on a bench, ironwork and a blue lamp near the end of the walk.",
+    "The hip, rear strip and partially obscured ground floor are approximate. The posts are slightly apart at the junction to keep both public footways clear. No entry into the flats or private garden."
+  ],
+  "photoViews": [
+    "ref-6616689fdf96fe51#streets-ch/ocd24",
+    "ref-f62e093fa90ec454#streets-ch/ocd28"
+  ]
+}

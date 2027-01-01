@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Jasmine Cottage",
+      "address": "21 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127397",
+      "windows": "One casement dormer breaks the thatch above the pale plaster wall and lower pantiled return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127397",
+      "description": "Historic England 1127397, early nineteenth-century pair. Shared straw thatch and tall ridge stack, lower pantiled end sections, a dormer at No. 21 and a horizontal shuttered sash and boarded entrance at No. 19."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.12 and the photograph of Ashtree and Jasmine Cottages show an attic under thatch, beside the former National School."
+    }
+  ],
+  "issues": [
+    "The first view across the road showed a two-storey brown brick block under a shallow hipped roof. The council image shows a whitewashed cottage with a steep thatch, one eyebrow dormer and a low red-tiled end section.",
+    "The ridge spans Nos. 19 and 21 in the listing. The entire steep roof lies over the polygon tagged No. 21 in the 2022 Environment Agency surface. Dormer shape, roof repairs and rear openings remain uncertain.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-27ce703908dc211f#streets-bw-current/fdjasmine"
+  ]
+}

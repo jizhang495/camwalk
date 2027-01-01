@@ -1,0 +1,53 @@
+{
+  "id": "ref-6bb9a6df3bf7674c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/33c8b93a-cce2-40be-af9c-c560b85b83e5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7c4f7ea02/90685725/7c4f7ea02abba9e410fe8de641c6b643.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8dcd54db207c890e8076fb1c3e0a5b2d88a07cf554c306d6712907555397ecbc",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orf21": {
+      "name": "Ring Fort Road · covered drive by the blue door",
+      "targets": [
+        "w721248104",
+        "w721248103",
+        "w721248102",
+        "w721248101",
+        "w552133303",
+        "w721248105"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Oblique pavement view facing back along the pairs. The raised brick bay, downpipe and four-pane light above the opening are the main anchors. The far end is foreshortened and the brown shutter is clipped on the right. Source credit 21 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-243.091929,-3170.779462],
+        "view": [-247.14581966143072,-3181.005212363918],
+        "heading": 338.374673,
+        "pitch": -0.003503,
+        "vfov": 58.901955,
+        "zoom": 1.3589575059543395,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.634006002279012,
+        "eyeY": 8.979382
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3752846fd188608aa1bb2f043f39f509c50d00d46877107f3eae6ce3681ebdd",
+          "elevation": 7.345375997720987,
+          "absoluteEye": 8.979382
+        },
+        {
+          "version": "after",
+          "sha256": "f433c6176696b0d10d1e9a94294a60538bc151678b6dec6fd2c272062a96d172",
+          "elevation": 7.345375997720987,
+          "absoluteEye": 8.979382
+        }
+      ]
+    }
+  }
+}

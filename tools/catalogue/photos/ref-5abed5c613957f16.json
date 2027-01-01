@@ -1,0 +1,54 @@
+{
+  "id": "ref-5abed5c613957f16",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dc354b43-0661-4d07-94e7-8f839bda3ca0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/edd1ed542/147510722/edd1ed54270abbd16d710249471332c9_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "520ab4520c463b6655f20af7db7f44822966b290a9e488c4de99f88d124293c9",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-158": {
+      "name": "The green gutters and short bay over the lawn at 158 Green End Road",
+      "targets": [
+        "w135922245",
+        "w430102138"
+      ],
+      "context": [
+        "w49061987",
+        "w430102125",
+        "w135922254",
+        "w430102140"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The stated date of the listing is May 2024. The close view is oblique across the drive, with the unusual green fascia and door of the left house visible but the right entrance concealed. The later photograph of 160 resolves that entrance. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2037.4922,-1948.1572],
+        "view": [2043.420942807623,-1938.8916720214627],
+        "heading": 147.386,
+        "pitch": -0.03039,
+        "vfov": 72.0441,
+        "zoom": 1.055280715577889,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9668175986230394
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6faec214750445d9fae3920ceb4a580542e21965e8b22db20eb5b047b448d4a4",
+          "elevation": 2.3468175986230393
+        },
+        {
+          "version": "after",
+          "sha256": "73ef61719dd5fbd7b342bdcd553e8d46a939ab829aa0246a915d63a09db1dea9",
+          "elevation": 2.3468175986230393,
+          "absoluteEye": 3.9668175986230394
+        }
+      ]
+    }
+  }
+}

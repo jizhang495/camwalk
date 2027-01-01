@@ -1,0 +1,132 @@
+{
+  "id": "ref-9873489584b0798d",
+  "url": "https://www.aru.ac.uk/student-life/accommodation/accommodation-in-cambridge/swinhoe-hall",
+  "aliases": [
+    "https://www.aru.ac.uk/-/media/Images/1152x648---16-9-variant/campuses/cambridge/swinhoe-hall-of-residence_1152x648.jpg?w=1152&h=648&hash=FEAEAD78EA1C081A38C8383A32EC2B4D"
+  ],
+  "photographer": "Chris Reeve",
+  "date": "2018-06-06",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0e7516bdfcd52497f53b49d36b822e1d00bfb4d682711c007a5d638f5a2643cd",
+  "width": 1152,
+  "height": 648,
+  "views": {
+    "streets-bj/anu-swin": {
+      "name": "Swinhoe House entrance and Ruskin return",
+      "targets": [
+        "w135077613",
+        "w135077612"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "Chris Reeve’s camera metadata gives 6 June 2018. The file was edited in December 2026. The current university accommodation page identifies the hall and shows the lobby. Fitted to the far gable, projecting entrance, porch and grid windows of the Ruskin return. The shift lens and cropped view are approximated with pitch and a small roll. Source credit Chris Reeve · Anglia Ruskin University.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1139.194,98.271],
+        "view": [1145.6085871109492,107.2070546213664],
+        "heading": 144.328,
+        "pitch": 0.11513,
+        "rollDeg": -0.615,
+        "vfov": 33.017,
+        "zoom": 2.589041989547561,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.8378860701322512,
+        "eyeY": 9.569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ad50f7f818172fb6a8cc10deb5b0a89f0c3bcc55474de2dab2dd74bc406f542",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        },
+        {
+          "version": "after",
+          "sha256": "6b88adeddce9daa864403bb8b7df23dc2a212d50b20029d9b379a9f1750c46ee",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        }
+      ]
+    },
+    "streets-bj/anu-swin-4x": {
+      "name": "Swinhoe House glass canopy (4×)",
+      "targets": [
+        "w135077613"
+      ],
+      "role": "support",
+      "context": [
+        "w135077612"
+      ],
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "Chris Reeve’s camera metadata gives 6 June 2018. The file was edited in December 2026. The current university accommodation page identifies the hall and shows the lobby. Fitted to the far gable, projecting entrance, porch and grid windows of the Ruskin return. The shift lens and cropped view are approximated with pitch and a small roll. Detail crop from the same eye. Source credit Chris Reeve · Anglia Ruskin University.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1139.194,98.271],
+        "view": [1145.6658490035886,107.16567090311653],
+        "heading": 143.96,
+        "pitch": 0.02579,
+        "rollDeg": -0.615,
+        "vfov": 8.475,
+        "zoom": 10.356202710452811,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.8378860701322512,
+        "eyeY": 9.569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87994b9202d1d32f9ff75475f4c79054a3a0e022d5cbde9112eb15a3ee9c42c4",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        },
+        {
+          "version": "after",
+          "sha256": "cebd4ce60d6cef8090c910781a06fa67fc3222792139ff54adc4bbe9f020210c",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        }
+      ]
+    },
+    "streets-bj/anu-ruskin-4x": {
+      "name": "Ruskin grid lights beyond Swinhoe House (4×)",
+      "targets": [
+        "w135077612"
+      ],
+      "role": "support",
+      "context": [
+        "w135077613"
+      ],
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "The gridded west lights of Ruskin at the end of the Swinhoe approach. The building’s upper wall, flue and two tiers of pale frames fix the bay spacing here. Cropped from the same 2018 university photograph. Detail crop from the same eye. Source credit Chris Reeve · Anglia Ruskin University.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1139.194,98.271],
+        "view": [1148.6483538609164,103.89373892978975],
+        "heading": 120.741,
+        "pitch": 0.10818,
+        "rollDeg": -0.615,
+        "vfov": 8.475,
+        "zoom": 10.356202710452811,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.8378860701322512,
+        "eyeY": 9.569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7293ca52e739b4294a2b2775287bcad9a9bdd16df99451a0b16c920350969bb1",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        },
+        {
+          "version": "after",
+          "sha256": "c8be781885fabd7182e0661aa270c47fe454cdded446f809a3e4da60bdf06c64",
+          "elevation": 7.73111392986775,
+          "absoluteEye": 9.569
+        }
+      ]
+    }
+  }
+}

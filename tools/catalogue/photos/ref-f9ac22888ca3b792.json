@@ -1,0 +1,89 @@
+{
+  "id": "ref-f9ac22888ca3b792",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/aedf8acf9/87131152/aedf8acf976804b5c0fe8340a38c85d2_max_656x437.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bfa78b3c0bf0ab202a12df34bf61b3d67961800efd1b93b000f6125678a81433",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/gc03-west": {
+      "name": "3 Bridle Way · west gable",
+      "targets": [
+        "w179425597"
+      ],
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Additional angle of the pink house, from the lane. The photograph from the May 2020 sale record is undated. Approximate wide fit from the west verge, upper lights, chimney and forward eaves. The camera is kept out of the opposite hedge. Check the paired lights and the hedge without changing the front dormers. Source credit Redmayne Arnold & Harris · sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1996.28124,2507.24156],
+        "view": [-1986.0535488315686,2511.2905516477053],
+        "heading": 111.59788,
+        "pitch": 0.05567,
+        "rollDeg": -1.76317,
+        "vfov": 56.82046,
+        "zoom": 1.4185361489724435,
+        "viewSize": [655,437],
+        "eyeHeight": 2.0404554315328483,
+        "eyeY": 14.0715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2efd51532eb601085cf8d82143ef1247425b4dad5971afa4ccca54593991153",
+          "elevation": 12.031044568467152,
+          "absoluteEye": 14.0715
+        },
+        {
+          "version": "after",
+          "sha256": "7573885f3f8317b5694e8a5205c2a3483e83139d652274b3ce005ee8512b7595",
+          "elevation": 12.031044568467152,
+          "absoluteEye": 14.0715
+        }
+      ]
+    },
+    "streets-bw-current/gc03-west-4x": {
+      "name": "3 Bridle Way · west windows · 4×",
+      "targets": [
+        "w179425597"
+      ],
+      "role": "support",
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the west windows from the same position. The sale photograph is undated. Retain the cream muntins, lower sash bars and narrow verge. Source credit Redmayne Arnold & Harris · sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1996.28124,2507.24156],
+        "view": [-1989.064425503558,2515.5432217929147],
+        "heading": 138.99886,
+        "pitch": 0.17684,
+        "rollDeg": -1.76317,
+        "vfov": 15.40303,
+        "zoom": 5.674142834378441,
+        "viewSize": [655,437],
+        "eyeHeight": 2.0404554315328483,
+        "eyeY": 14.0715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75af41a84ecfe3366e735ecc40349e9879b1637d1d210ece42caa467f3409c58",
+          "elevation": 12.031044568467152,
+          "absoluteEye": 14.0715
+        },
+        {
+          "version": "after",
+          "sha256": "a703d31dac27c5b534bc1bb3da4624dfa060e7989d7c48f21c94232c5f5a3204",
+          "elevation": 12.031044568467152,
+          "absoluteEye": 14.0715
+        }
+      ]
+    }
+  }
+}

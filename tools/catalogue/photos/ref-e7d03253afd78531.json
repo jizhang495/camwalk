@@ -1,0 +1,55 @@
+{
+  "id": "ref-e7d03253afd78531",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/422bbdbb-b2b1-4b4f-9dc9-6ca54ce61f5a",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2977d941c3137c970bf3889dacc08695b9bcc2a2f76666d38f310a96dbec5da6",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/cebscreen": {
+      "name": "CEB inner screen and view of reception",
+      "targets": [
+        "w429862379"
+      ],
+      "role": "support",
+      "context": [
+        "w603618789"
+      ],
+      "cameraBlock": "B449",
+      "status": "Supplementary view",
+      "note": "AccessAble survey. Photographer and licence unstated. iPhone 7 EXIF 11:12:07, 28 mm equivalent. Fitted view of the closed vestibule. Fit the second single leaf, round column and paired handles. The booth, seats and central atrium lie behind. The distance between the screens is estimated. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2174.06940946,-598.20936588],
+        "view": [-2173.0697172286687,-587.2548866389491],
+        "heading": 174.78570117,
+        "pitch": -0.05851305,
+        "rollDeg": -0.001972,
+        "vfov": 50.2964768,
+        "zoom": 1.634484021322502,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.7214522755682093,
+        "eyeY": 14.59397464
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67e6d1db299ceafde5416f98f2a639d0667d29beb188c142b1ccb9557f660552",
+          "elevation": 11.872522364431791,
+          "absoluteEye": 14.59397464
+        },
+        {
+          "version": "after",
+          "sha256": "1fca076b28d072b18c3c164de0528b4d861979abd7ae755e52e6fa3f6100948a",
+          "elevation": 11.872522364431791,
+          "absoluteEye": 14.59397464
+        }
+      ]
+    }
+  }
+}

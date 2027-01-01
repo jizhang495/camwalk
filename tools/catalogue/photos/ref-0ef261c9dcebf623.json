@@ -1,0 +1,46 @@
+{
+  "id": "ref-0ef261c9dcebf623",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/39495424-df71-478a-99bc-602e0db5f6c4/b59a3edb982eb34c5e990b9ac99c6b03/BROCHURE_20018900.pdf#page=3",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e3c544697bc20711dd4565346009c778c5a825196330b86fa662d30f765daed0",
+  "width": 722,
+  "height": 1075,
+  "views": {
+    "streets-cc/cy-allia-hall": {
+      "name": "Allia, Building 1 shared atrium",
+      "targets": [
+        "w262729747"
+      ],
+      "cameraBlock": "B011",
+      "fit": "estimated",
+      "note": "Carter Jonas, Allia Future Business Centre office T02, PDF p. 3. File created 9 April 2026, capture date unknown. The balcony colours, concrete column and high timber frames set the view. The location of the atrium furniture, direction and levels are approximate. The camera is in the lobby without changing access.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [826.354,-3428.456],
+        "view": [819.2514289159523,-3436.8556121336674],
+        "heading": 319.7827,
+        "pitch": 0.295398,
+        "rollDeg": 0.7234,
+        "vfov": 81.38062,
+        "zoom": 0.8924051637870121,
+        "viewSize": [722,1075],
+        "eyeHeight": 1.8215771689414968,
+        "eyeY": 9.0355
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0c628c3b8d05282d5721e943e557fd02f6fa9dd6eaa3835d58b7598d29ff09f4",
+          "elevation": 7.213922831058504,
+          "absoluteEye": 9.0355
+        },
+        {
+          "version": "after",
+          "sha256": "20c79297856458f07abb348a80c4ddfe8c3d28085905a992ef2eb88d7942ab3b",
+          "elevation": 7.213922831058504,
+          "absoluteEye": 9.0355
+        }
+      ]
+    }
+  }
+}

@@ -4,11 +4,13 @@ import { fenceBoards, fenceLight } from '../materials'
 import { coat, dim, sheet } from './homeFinish'
 import type { HomePlan, Item } from './homePlan'
 import { paintPiers, paintTiledPath } from './homeVilla'
+import { gravelUV } from './placeParts'
 import { studies } from './streetStudies'
 
 const paving = {
   block: 'herringbone:#b9a493',
   gravel: 'aggregate:#cdb892',
+  shingle: 'looseGravel:#c29f77',
   concrete: 'asphalt:#e6dfd0',
   tarmac: 'asphalt:#8f8c88',
   flags: 'flags:#cfc8ba',
@@ -43,12 +45,16 @@ export function paintGarden(k: Kit, plan: HomePlan) {
       ? 'asphalt:#aaa6a0'
       : 'pavement:#cbc5b9'
     : paving[options.paving ?? surfaces[(seed >>> 3) % surfaces.length]]
-  for (const ring of garden.paving)
-    k.convexGround(
-      ring.map(([u, v]): Vec2 => [u, -v]),
-      forecourt ? 0.03 : -0.014,
-      finish
-    )
+  for (const ring of garden.paving) {
+    const points = ring.map(([u, v]): Vec2 => [u, -v])
+    if (finish === paving.shingle) {
+      // A loose pea-shingle drive needs a coarser grain than rolled aggregate.
+      const face = points.map(([x, z]): Corner => [x, -0.014, z])
+      const uv = points.map(gravelUV)
+      for (let i = 2; i < points.length; i++)
+        k.tri(face[0], face[i - 1], face[i], finish, [uv[0], uv[i - 1], uv[i]])
+    } else k.convexGround(points, forecourt ? 0.03 : -0.014, finish)
+  }
   if (options.paving === 'tiles' && !forecourt) for (const ring of garden.paving) paintTiledPath(k, ring)
   for (const item of garden.items) paintItem(k, plan, item, seed)
   paintPiers(k, plan)
@@ -149,7 +155,7 @@ export function paintItem(k: Kit, plan: HomePlan, { kind, a, b, thick, height, c
       return
     }
     if (kind === 'picket') {
-      const tone = colour ?? (seed % 2 ? '#e4e1d7' : '#8a8a86')
+      const tone = colour ?? paint.pickets ?? (seed % 2 ? '#e4e1d7' : '#8a8a86')
       const count = Math.max(2, Math.round(long / 0.17))
       for (const y of [0.24, height - 0.22]) k.box(0, y, -0.01, long, 0.07, 0.035, tone)
       for (let i = 0; i < count; i++) {

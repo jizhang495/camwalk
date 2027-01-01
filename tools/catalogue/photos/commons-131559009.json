@@ -1,0 +1,61 @@
+{
+  "id": "commons-131559009",
+  "url": "https://commons.wikimedia.org/wiki/File:Railway_Bridge_over_River_Cam_-_geograph.org.uk_-_4718444.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4718444"
+  ],
+  "page": 131559009,
+  "photographer": "Kim Fyson",
+  "date": "2015-10-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4ea0e422186b5f32c48b31fd41b0d72e1b5d8de3e43cda90177c067fac81ad2f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Railway_Bridge_over_River_Cam_-_geograph.org.uk_-_4718444.jpg",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "streets-bw-current/fenlinejetty": {
+      "name": "Chesterton Railway Bridge from the Chisholm Trail Jetty",
+      "targets": [
+        "w4276086",
+        "w208455524",
+        "w3693992",
+        "w208455499"
+      ],
+      "context": [
+        "w38503098",
+        "w586715859",
+        "w304067419"
+      ],
+      "cameraBlock": "B321",
+      "fit": "estimated",
+      "note": "River-level detail from the south jetty. Estimate position, eye height and angle from the abutment, green uprights and projecting crossbeams. The geotag is displaced along the bank. The rowing eight and painted inscriptions are historical context. Sutton 7813072 and Heaton 7854023 confirm the truss and coloured plates in 2024. The 1 m Environment Agency surface returns for TL4560 constrain the two steelwork lines. Their height above the paths is estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2667.44,-1787.3],
+        "view": [2668.0271985873464,-1798.2843159923145],
+        "heading": 3.06,
+        "pitch": 0.143,
+        "vfov": 52.1,
+        "zoom": 1.569775166090739,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.007063430845773,
+        "eyeY": 3.16
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10d12abe02c2b1cfe1fbafabde68682d6ba0a9d26da23c3fa851c5aac89c4350",
+          "elevation": 1.1529365691542273,
+          "absoluteEye": 3.16
+        },
+        {
+          "version": "after",
+          "sha256": "92bd4ffa3542dc8410ab77ae5e5de9a1b39770a70b18ae8ab85ab569a51ceaf1",
+          "elevation": 1.1529365691542273,
+          "absoluteEye": 3.16
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "frontages": [
+    {
+      "name": "Prestige Building and Brickwork, two-storey addition to No. 7",
+      "source": "https://prestigebuildingandbrickwork.co.uk/project/carisbrooke-road-extension/",
+      "windows": "The number plate identifies the completed right gable. Warm brick piers flank horizontal cream boards and an off-centre three-light casement over paired dark aluminium doors with tall slit panes. The builder refers to a November 2025 finishing programme. The photograph itself is undated.",
+      "address": "7 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Rightmove, 7 Carisbrooke Road, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8e755ad9-4ab7-49a8-958f-8edb64a75b33",
+      "windows": "The earlier wide view shows a low white dormer above the projecting brick room, a tall stack, a dark door and low shrubs beside the drive. It predates the removal of the garage.",
+      "address": "7 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Sale particulars for No. 7, pages 2–4",
+      "source": "https://fs-03.apex27.co.uk/data_cd43/listing_493633_0034_9458d7fc.pdf#page=3",
+      "windows": "The brochure identifies permission 23/00834/HFUL for the side extension. The old garage was nearly six metres deep."
+    },
+    {
+      "name": "No. 7, public address index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3lp",
+      "windows": "The entry for No. 7 identifies UPRN 200004192518."
+    },
+    {
+      "name": "OS Open UPRN 200004192518",
+      "source": "https://uprns.io/uprns/200004192518",
+      "windows": "The address point falls at the rear of the second house from Farringford Close. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, No. 7",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main ridge reaches about 7.3 m. The lower roof in this survey belonged to the former garage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The replacement gable and glazed doors follow the builder’s completed front. The rear, rooflights, remaining front garden and surviving left dormer are estimated. Private rooms remain closed."
+  ],
+  "photoViews": [
+    "ref-797cb732304fa9de#streets-ca/pcaris7wide",
+    "ref-c1e89a84baaf6eb9#streets-ca/pcaris7"
+  ]
+}

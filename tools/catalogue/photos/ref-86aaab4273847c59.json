@@ -1,0 +1,53 @@
+{
+  "id": "ref-86aaab4273847c59",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e4fd74ae-6693-4b19-9090-f2915067322e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9059a7b26/148768208/9059a7b26aa17edf42de965b031fb7e5.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "704636f3b3cf184599e4cf0515ce436178412bf6bcda2f7e18db9f908196a77c",
+  "width": 1024,
+  "height": 687,
+  "views": {
+    "streets-be/ow28": {
+      "name": "Chieftain Way · timber band and glazed bridge at the court entrance",
+      "targets": [
+        "w262729090"
+      ],
+      "context": [
+        "w8066477",
+        "w870571510",
+        "w870571512"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Fit to the ends of the west wing, timber spandrel, full-height window and two jambs at the covered service way. Perspective-corrected marketing image, so the nearer pier and outer roofline remain approximate. The no. 32 corner photograph independently shows a low bridge between separate ranges. Source credit Redmayne Arnold & Harris via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [400.67485,-3335.806659],
+        "view": [404.4877350109196,-3346.1246969866284],
+        "heading": 20.281079,
+        "pitch": 0.169578,
+        "vfov": 45.314408,
+        "zoom": 1.8382096516387492,
+        "viewSize": [1024,687],
+        "eyeHeight": 1.665005073424604,
+        "eyeY": 8.726742
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "36676d903768b7f7ace2b8bd23adef343c726ae528db54d37b760d5b3fc476cc",
+          "elevation": 7.061736926575396,
+          "absoluteEye": 8.726742
+        },
+        {
+          "version": "after",
+          "sha256": "5716cfb81da4d9b1a4b7513dffd4e520dad22df74339467a6acf68e54a7402bc",
+          "elevation": 7.061736926575396,
+          "absoluteEye": 8.726742
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5372761",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Park_and_Ride_facility_-_geograph.org.uk_-_5372761.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5372761"
+  ],
+  "photographer": "Christopher Hilton",
+  "date": "2017-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e656fa779e177ff313991e872eee0ad87a6941a84d64e2facafed5bb43fe9155",
+  "width": 1600,
+  "height": 1064,
+  "views": {
+    "streets-by/pap1": {
+      "name": "Trumpington Park & Ride from the turning loop",
+      "targets": [
+        "w32857850"
+      ],
+      "context": [
+        "w46722142",
+        "w1051966737",
+        "w44605899"
+      ],
+      "cameraBlock": "B845-T1",
+      "fit": "estimated",
+      "note": "Telephoto view across the south verge. The pyramid apex and west eave set the fit, checked against the passenger shelter, solar panels and twin lamps. The buses and passengers are temporary. The camera is farther west than the approximate contributor pin. Source credit Christopher Hilton / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-729.314,4075.913],
+        "view": [-721.0498411140483,4068.6532701215715],
+        "heading": 48.702,
+        "pitch": 0.02316,
+        "rollDeg": 0.629,
+        "vfov": 19.134,
+        "zoom": 4.552654548083609,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.8026788743734397,
+        "eyeY": 13.841
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a5d1e047879578d686d1dba0a497394aa5589fb9ef86ab995a490503b255917",
+          "elevation": 12.03832112562656,
+          "absoluteEye": 13.841
+        },
+        {
+          "version": "after",
+          "sha256": "e1e761dd095646c4fc23f1931d4b34e4cc15f576afa7fd9ad9caf91460434e73",
+          "elevation": 12.03832112562656,
+          "absoluteEye": 13.841
+        }
+      ]
+    }
+  }
+}

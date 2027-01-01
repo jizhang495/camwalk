@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, 13/1799/FUL, March 2014",
+      "source": "https://democracy.cambridge.gov.uk/documents/g2396/Public%20reports%20pack%2006th-Mar-2014%2019.00%20West%20Central%20Area%20Committee.pdf?T=10#page=31",
+      "windows": "The site description identifies paired red brick bungalows at the end of the close."
+    },
+    {
+      "name": "Holyrood Close, turning head, detached rear roof (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The outer bungalow shares a roughly 4.5 m crest with its neighbour. A second low pitched roof sits back at the end of the right-hand drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The use of the detached roof as a garage, front openings and paving are estimates."
+  ]
+}

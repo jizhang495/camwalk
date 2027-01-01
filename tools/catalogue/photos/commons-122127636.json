@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127636",
+  "url": "https://commons.wikimedia.org/wiki/File:25_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127636,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "5904cf8e727ba93aac91d589b68b7185f41aad0908e47cecf710109c6159ef30",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/25_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cg/ms-jetty": {
+      "name": "Bowns · 25 Magdalene Street",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Framed on the carriage doors, both canted bays and the two shops under the jetties. The mapped street line and exact projection of each storey differ slightly from the photograph. Source credit Smb1001 · 25 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-103.609,-689.968],
+        "view": [-114.45540432620493,-688.1361940079574],
+        "heading": 260.414,
+        "pitch": 0.16192,
+        "vfov": 41.001,
+        "zoom": 2.052254658127576,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.621254508571242,
+        "eyeY": 3.547
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1dbe980ebf689e16a6c60722360c8edcefdfb32f1404bcd05f06c2014737b00",
+          "elevation": 1.9257454914287582,
+          "absoluteEye": 3.547
+        },
+        {
+          "version": "after",
+          "sha256": "97bc9d3e7391b6ae67282374d09094f3d8b3d47e3fe70ca05e1d9c408816424a",
+          "elevation": 1.9257454914287582,
+          "absoluteEye": 3.547
+        }
+      ]
+    },
+    "streets-cg/ms-bowns-4x": {
+      "name": "Bowns · shop windows and doorway",
+      "targets": [
+        "w137983081"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "Fourfold detail looking towards the tan double doors and window display beneath the timber bays. Newer stock is estimated. Source credit Smb1001 · 25 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-103.609,-689.968],
+        "view": [-114.6017314441789,-689.5681807956583],
+        "heading": 267.917,
+        "pitch": 0.00792,
+        "vfov": 10.68,
+        "zoom": 8.209218514435099,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.621254508571242,
+        "eyeY": 3.547
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "308aa398480b7fcf682c36b1ddaeaac326336ce8c893ceab80b3b8222234e54d",
+          "elevation": 1.9257454914287582,
+          "absoluteEye": 3.547
+        },
+        {
+          "version": "after",
+          "sha256": "8a05d297d5c36ae3dfbfca34ee79240ac7441e77126b273f9f80fc35a7bf2a55",
+          "elevation": 1.9257454914287582,
+          "absoluteEye": 3.547
+        }
+      ]
+    }
+  }
+}

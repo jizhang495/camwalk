@@ -265,6 +265,101 @@
           "status": "local"
         }
       ]
+    },
+    "streets-bc/slbfield": {
+      "name": "Schlumberger Gould Research Centre from the east paddock",
+      "targets": [
+        "w164348238"
+      ],
+      "context": [
+        "w511023103"
+      ],
+      "cameraBlock": "B416",
+      "fit": "estimated",
+      "note": "Reuse the December 2022 regional-second/p090 camera across the paddock. Verify the geometry of the four paired frames, top cables, skirt folds and glazed triangular trusses. Winter snow, horses and leaf cover are incidental.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2307.462,
+          -787.341
+        ],
+        "view": [
+          -2316.3328906469424,
+          -793.8454061319994
+        ],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 28.92,
+        "zoom": 2.975601571194634,
+        "viewSize": [
+          1180,
+          817
+        ],
+        "eyeHeight": 1.6200052690428741,
+        "eyeY": 17.2729494
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88dfb31be4462c925e92ec56f15a946d5ecf139f1ed422e424ab3dcd33ef9fef",
+          "elevation": 15.652944130957128,
+          "absoluteEye": 17.2729494
+        },
+        {
+          "version": "after",
+          "sha256": "6c650816c901828eaacd866d60512d5b0e4be67c205166f101a56119d0524409",
+          "elevation": 15.652944130957128,
+          "absoluteEye": 17.2729494
+        }
+      ]
+    },
+    "streets-bc/slbfield-4x": {
+      "name": "Schlumberger Gould Research Centre from the east paddock · 4×",
+      "targets": [
+        "w164348238"
+      ],
+      "role": "support",
+      "context": [
+        "w511023103"
+      ],
+      "cameraBlock": "B416",
+      "status": "Zoom control",
+      "note": "Reuse the December 2022 regional-second/p090 camera across the paddock. Verify the geometry of the four paired frames, top cables, skirt folds and glazed triangular trusses. Winter snow, horses and leaf cover are incidental.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2307.462,
+          -787.341
+        ],
+        "view": [
+          -2316.3328906469424,
+          -793.8454061319994
+        ],
+        "heading": 306.25,
+        "pitch": 0.023,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [
+          1180,
+          817
+        ],
+        "eyeHeight": 1.6200052690428741,
+        "eyeY": 17.2729494
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb54bc9c845a2a3227b26be1088053819ac2de75e6e85776922dc052345d1a74",
+          "elevation": 15.652944130957128,
+          "absoluteEye": 17.2729494
+        },
+        {
+          "version": "after",
+          "sha256": "75046eb315a88717d76a93ac25cb249246a6a060a7a47ddb89a24d275e2a1d49",
+          "elevation": 15.652944130957128,
+          "absoluteEye": 17.2729494
+        }
+      ]
     }
   }
 }

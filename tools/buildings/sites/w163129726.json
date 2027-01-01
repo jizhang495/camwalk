@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 7 Belmore Close, photograph undated",
+      "address": "7 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a3043af5-fe97-4c30-b3ad-d06a435680cb",
+      "windows": "The dark hanging tiles pass between wide windows to the left of the gable. The small high casement, entrance and white garage door are to the right. The taller flat roof at the side is set well back."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A crest around 6.7 m runs towards the path, flanked by low eaves. The side steps up from about 3.4 m to 5.5 m behind the garage."
+    },
+    {
+      "name": "Belmore Close address index, CB4 3NN",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3nn",
+      "windows": "Property numbers cross-checked with OS Open UPRN and neighbouring gables."
+    },
+    {
+      "name": "OS Open UPRN, 7 Belmore Close",
+      "source": "https://uprns.io/uprns/200004192821",
+      "windows": "The address point supports the sequence along this part of the street. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, pages 17 and 18",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The Sorbus groups are listed against Nos. 7, 19, 22, 23, 26 and 27. Positions are estimated from the distinct crowns on the green in the first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The exact pitch of the small hip and the forecourt dimensions are estimates. The door and garage are closed."
+  ],
+  "photoViews": [
+    "ref-ac5c025d98105336#streets-ce/pbel7"
+  ]
+}

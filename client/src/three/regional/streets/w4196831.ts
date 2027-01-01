@@ -17,7 +17,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/Data/East%20Area%20Committee/20040930/Agenda/Item%207.5%20-%20102%20Cherry%20Hinton%20Road%2C%20Cambridge%2C%20CB1%204AJ.pdf
 // https://nolte-kitchens.co.uk/showrooms/cambridge/
 // Shop divisions, paint, blinds, stairs and yard extensions inferred.
-// No lettering or assumed current traders. No height sample for w172917612.
+// The named frontage at 56–58 is fitted in cherryHospices. No height sample for w172917612.
 
 const parade: HomeChange = {
   road: 'w44367572',
@@ -61,29 +61,26 @@ export default {
       type: 'shopRow',
       ...parade,
       depth: 10.8,
-      eaves: 5.7,
-      ridge: 9.3,
-      roof: 'hip',
-      stack: 'far',
-      stackIn: 1.67,
+      eaves: 6,
+      ridge: 9.67,
+      roof: 'gable',
+      stack: 'middle',
+      stackLong: 2.14,
+      stackWall: 'brick:#8f5746',
+      pots: 7,
+      trim: '#232733',
+      cover: 'plain:#635451',
       heads: [2.69, 5.22],
-      wall: 'brick:#97624b',
-      coat: 'painted:#e7dec8',
+      wall: 'gault:#c9bb91',
       rear: [
         [6.4, [4.8, 6.32, 'cross']],
         [12.5, 3.45],
       ],
       upperWindows: [
-        [0.15, 1.61, 2],
-        [0.39, 1.49, 2],
-        [0.61, 1.49, 2],
-        [0.85, 1.61, 2],
+        [0.255, 2.26, 2],
+        [0.745, 2.26, 2],
       ],
-      dormers: [
-        { at: 0.31, wide: 1.85, roof: 'gable', up: 0.28 },
-        { at: 0.69, wide: 1.85, roof: 'gable', up: 0.28 },
-      ],
-      shop: { paint: '#374449', fascia: '#354d65', stall: 0.36, door: 'middle', high: 3.04, round: 2.25 },
+      shop: { paint: '#f2efe6', fascia: '#cf5a25', stall: 0.36, door: 'right', high: 3.04 },
       homes: [['w172917596', 'L']],
     },
     {

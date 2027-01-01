@@ -1,0 +1,49 @@
+{
+  "id": "ref-937e8c734b3f6b7b",
+  "url": "https://rhpartnership.co.uk/Content/Images/Project%20images/Swirles%20Court%20-%20Eddington/rhp-Eddington_Copyright_Richard-Chivers%282%29_750x510.jpg",
+  "photographer": "Richard Chivers",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5aa90bbaa6e9680ca301a8432fac3b97d0036ee28c1303c2467aef290d347554",
+  "width": 750,
+  "height": 510,
+  "views": {
+    "streets-cg/psw-corner": {
+      "name": "Swirles Court C at the Turing Way bend",
+      "targets": [
+        "w501347168"
+      ],
+      "context": [
+        "w501347173"
+      ],
+      "cameraBlock": "G069",
+      "fit": "estimated",
+      "note": "Link only. Approximate standing camera fitted to the mapped corners and roof heights. Undated on the RHP project page. The fitted camera favours the five-storey corner, three-storey link and start of the four-storey façade. Vertical perspective has been corrected in the source and the young roadside trees are smaller. Source credit Richard Chivers for R H Partnership, Swirles Court Eddington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2280.37755,-1731.74986],
+        "view": [-2272.1088158757407,-1724.495341685025],
+        "heading": 131.261878,
+        "pitch": 0.2832209,
+        "vfov": 51.666645,
+        "zoom": 1.584939049899014,
+        "viewSize": [1000,680],
+        "eyeHeight": 1.6618159651553643,
+        "eyeY": 14.54265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9b95fec54e5e0577f6912da31b8266a4dcc507f806478a499d94031a515329b",
+          "elevation": 12.880834034844636,
+          "absoluteEye": 14.54265
+        },
+        {
+          "version": "after",
+          "sha256": "f5ca3caa2c51864fd50002455a08af44cdd907f4591e58ea1e248df4a33bd150",
+          "elevation": 12.880834034844636,
+          "absoluteEye": 14.54265
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2d73208c-b022-4fe8-872d-e7cbf794c782",
+      "description": "7 Cranesbill Close, Cambridge via Rightmove. Undated. The right end wall and narrow path fix the terrace. The daylight and vegetation are incompatible with its January 2015 03:08 EXIF time, so date unknown. No. 7 had a green door in this exposure. The No. 5 view takes precedence on colour."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/92dd29e9-cb02-4d54-a325-143e33b6e631",
+      "description": "Hockeys via Rightmove, 5 Cranesbill Close, Cambridge. Undated. The low return walls and four dormers identify the group. The green door at No. 5 is the centre anchor. No. 1 is clipped at far left. The more recent marketing record shows a purple door at No. 7."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/1d9ab2c55/147864968/1d9ab2c5570379499d66924391b91ea9.jpeg",
+      "description": "Hockeys via Rightmove, 5 Cranesbill Close, Cambridge. Undated aerial photograph with surrounding plots desaturated in the supplied image. The back slope, four pairs of lights and the two parked bays locate the frontage. Camera height inferred. No garden access."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696704",
+      "description": "Mapped footprint of w868696704. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 3 Cranesbill Close. The green-side photograph fixes the navy left door, panel on the right and white fascia. Aerial evidence fixes two rooflights, windows and short garden division.",
+    "Small shed and ridge layout estimated from the back slope and EA returns. The service lane is clear. The homes and back gardens remain private."
+  ],
+  "photoViews": [
+    "ref-334b77c85d9587d2#streets-cd/orc5a",
+    "ref-8e94617d1fa97202#streets-cd/orc5",
+    "ref-f74d34a181d26e05#streets-cd/orc7"
+  ]
+}

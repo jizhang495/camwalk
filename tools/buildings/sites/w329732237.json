@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Rank Building, West Court",
@@ -9,6 +15,65 @@
   ],
   "issues": [
     "The first-floor infill in the second bay, the west returns, the roof plant and the depth of the oak lantern are estimates. The split faces of the fins are drawn from an irregular pattern, not copied stone by stone. Heights follow the Environment Agency surface.",
-    "The mapped footprint is about 2.4 m shallower than the surveyed roof on the court side. The model stays within the map."
+    "The mapped footprint is about 2.4 m shallower than the surveyed roof on the court side. The Rank Building follows its mapped outline. The reception between it and No. 22 has its own ground plan.",
+    "Both tiers of the tall oak frames were opaque, losing the depth visible at the first bay in the garden photograph. Two strips of the foyer and the window end of the Frankopan balcony are visible through glass. The hall interior, stage, private stairs and accommodation remain closed. Positions of furniture and interior lights are estimates.",
+    "The completed entrance and Frankopan Hall correspond to areas 1 and 2 on the published plan. The existing paving between w103654296 and w329732237 covers the entrance, with no mapped tower outline. The model keeps the through route clear under the lantern. The central leaves are shown open. https://www.archdaily.com/888128/jesus-college-niall-mclaughlin-architects/5a722060f197cc7f6e00012f-jesus-college-niall-mclaughlin-architects-site-plan",
+    "The Environment Agency 1 m surface gives a lantern about 15.6 m tall, brick cheeks about 10 m tall and a low crown north of the lawn about 4 m high. The roof and canopy survey here sits 1–2 m east of the mapped walls. The positions of the stems, growth since survey, the rise of the larger tree in the photograph and the yard paving are estimated. The low crown has a weeping habit. The species is unknown."
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2017/P62019564.html",
+      "date": "2017-06-20",
+      "description": "The nine frames from the east end of Jesus Lane. This view catches the refacing just after completion. The stone blades, timber pergola, shutters and balcony rails already follow the photograph."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes12.jpg",
+      "photographer": "Nick Kane",
+      "description": "The junction of the four long panes with the boarded bays over the two sets of slit windows. The sections of the fins and sill run through."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes37.jpg",
+      "photographer": "Nick Kane",
+      "description": "The six frames on the lawn, deep side panels and two levels of clear lower glazing beside Staircase 5. The warm points of light and curtains are visible through some panes."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/conferences-and-events/events/frankopan-hall",
+      "description": "The college’s Frankopan Hall gallery shows the corner seen over the lawn. Other views show the rear balcony, oak rail, acoustic battens, strip lights, upholstered benches and tables against four groups of full-height windows."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/articles/fresh-look-frankopan-hall",
+      "description": "The article dated 5 February 2020 identifies the former lecture theatre as Frankopan Hall."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/styles/gallery/public/img_5249.jpg?itok=T4RBl0QN",
+      "description": "The college shows the lantern, dark-framed entrance, carved West Court lintel and brick returns, with the louvred Rank service door alongside. Date unknown."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes40.jpg",
+      "photographer": "Nick Kane",
+      "description": "The timber uprights, first-floor rail, tiled floor, brick hall and pools of light at the entrance. Fit to the two mapped flanks is approximate."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes43.jpg",
+      "photographer": "Nick Kane",
+      "description": "Looking straight up through the light well. Four lights to each side of the oak lantern, red brick reveals, a square ceiling grid and eight pendant cylinders hanging at different heights."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/college/life-jesus/accessibility/west-court",
+      "description": "The college’s access guide gives the location of the reception point, the 1.22 m and 0.75 m counters, and movable upholstered benches on the first floor of the Frankopan Hall."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/styles/gallery/public/courtyard_1.jpg?itok=Rqvwr13k",
+      "description": "The lawn in the undated venue gallery has mowing stripes, paved edges and two distinctive crowns in front of the Webb Building."
+    }
+  ],
+  "photoViews": [
+    "ref-8515c357d29945ab#streets-bi/jwc-reception",
+    "ref-a2706ffad2a18143#streets-bh/jwc-rank-court",
+    "ref-a2706ffad2a18143#streets-bh/jwc-rank-court-4x",
+    "ref-e853e3d890e175fe#streets-bk/jwc-lantern",
+    "ref-fb4f85d4959c4722#streets-bj/jwc-lawn",
+    "ref-fbb863463e5182c1#streets-bh/jwc-rank",
+    "ref-fbb863463e5182c1#streets-bh/jwc-rank-4x"
   ]
 }

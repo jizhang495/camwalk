@@ -1,0 +1,102 @@
+{
+  "id": "geograph-4124265",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops,_Newnham_rd_-_geograph.org.uk_-_4124265.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4124265"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "710cf978ec54a4e61217aec42842635395a331234bd187d675d0563195d4eee0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Shops%2C_Newnham_rd_-_geograph.org.uk_-_4124265.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-ca/newnham-parade": {
+      "name": "45 and 47 Newnham Road · bowed shopfronts",
+      "targets": [
+        "w143469325",
+        "w143469327"
+      ],
+      "context": [
+        "w143469317",
+        "w143469276",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-03",
+      "fit": "estimated",
+      "note": "N Chadwick, 28 May 2014. Match the pairs of separate doors, two curved display windows at each shop, upper shutters and the dormers. The gallery on the right lies outside this study. Current barber and salon names supersede old signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-304.374553,580.634886],
+        "view": [-293.86434421114296,577.389040776544],
+        "heading": 72.837855,
+        "pitch": 0.050985,
+        "rollDeg": 0.260919,
+        "vfov": 36.733309,
+        "zoom": 2.3111600284082665,
+        "viewSize": [1152,774],
+        "eyeHeight": 1.6636085253773025,
+        "eyeY": 4.299602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cd9390889b71256e3b76a3bee034f78c16727f79b741b98df860d2c407cd6b2d",
+          "elevation": 2.6359934746226976,
+          "absoluteEye": 4.299602
+        },
+        {
+          "version": "after",
+          "sha256": "3e597f23e3d5d85cb1662199c556c3e1ca77ce9d01250fee10d917549b20e3e8",
+          "elevation": 2.6359934746226976,
+          "absoluteEye": 4.299602
+        }
+      ]
+    },
+    "streets-ca/newnham-parade-4x": {
+      "name": "45 and 47 Newnham Road · bowed shopfronts · 4×",
+      "targets": [
+        "w143469325",
+        "w143469327"
+      ],
+      "role": "support",
+      "context": [
+        "w143469317",
+        "w143469276",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-03",
+      "status": "Zoom control",
+      "note": "N Chadwick, 28 May 2014. Match the pairs of separate doors, two curved display windows at each shop, upper shutters and the dormers. The gallery on the right lies outside this study. Current barber and salon names supersede old signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-304.374553,580.634886],
+        "view": [-293.86434421114296,577.389040776544],
+        "heading": 72.837855,
+        "pitch": 0.050985,
+        "rollDeg": 0.260919,
+        "vfov": 9.489618,
+        "zoom": 9.244639792427604,
+        "viewSize": [1152,774],
+        "eyeHeight": 1.6636085253773025,
+        "eyeY": 4.299602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2934e09b76304b2d1bfd11f870687d7ea15298208d6c410875d1e2f0306b4e89",
+          "elevation": 2.6359934746226976,
+          "absoluteEye": 4.299602
+        },
+        {
+          "version": "after",
+          "sha256": "19be0b6610716d541129474113124496d85989488616d35846b400d139fb9238",
+          "elevation": 2.6359934746226976,
+          "absoluteEye": 4.299602
+        }
+      ]
+    }
+  }
+}

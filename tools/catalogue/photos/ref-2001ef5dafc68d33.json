@@ -1,0 +1,50 @@
+{
+  "id": "ref-2001ef5dafc68d33",
+  "url": "https://www.visitsouthcambs.co.uk/media/r2nlu4k4/a9198634-bff9-4100-b7db-52fe5549eb65.jpg?height=1000&rmode=max&v=1dbaec261d614b0&width=1000",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f8a592df73bde4fc75454749b2ba0dbb852df11e37c3769a4c9439599d2b459e",
+  "width": 1000,
+  "height": 577,
+  "views": {
+    "streets-bh/pgr-road": {
+      "name": "Premier Inn and the former Travellers Rest across Huntingdon Road",
+      "targets": [
+        "w151609812",
+        "w151609776"
+      ],
+      "context": [
+        "w1032682146",
+        "w119245523",
+        "w141699667"
+      ],
+      "cameraBlock": "B215",
+      "fit": "estimated",
+      "note": "Link only. The tourism page shows the former Beefeater fascia and opening board. Exposure predates the July 2024 closure. Walking height fitted to the three upper sashes and to both ends of the two-storey hotel. The offset between the measured and pictured eaves is approximate. Source credit Visit South Cambridgeshire, Premier Inn Cambridge North Girton exterior.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1586.6209,-2046.6063],
+        "view": [-1596.5236802492611,-2041.817255905941],
+        "heading": 244.19131,
+        "pitch": 0.132429,
+        "vfov": 29.2841,
+        "zoom": 2.9369755161962177,
+        "viewSize": [1200,692],
+        "eyeHeight": 1.62,
+        "eyeY": 20.410258498227687
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96f052b43781cebc752569e9e1a7ef2fc86ecfea10ef512e0b6e53bb00a97fe3",
+          "elevation": 18.790258498227686
+        },
+        {
+          "version": "after",
+          "sha256": "d47146be9e7d687f8ae88f9cee94b4a6a3f9fdbda3036c2d817cda584e8ca96b",
+          "elevation": 18.790258498227686,
+          "absoluteEye": 20.410258498227687
+        }
+      ]
+    }
+  }
+}

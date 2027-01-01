@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "27 Frank’s Lane",
+      "address": "27 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d64fee1c-0ff3-4345-92cb-15718b75ca3f",
+      "windows": "The light brick end wall appears at the left of the photograph, below brown tiles and a prominent stack. A much lower roof covers the garden side."
+    }
+  ],
+  "issues": [
+    "The preceding pair is seen obliquely from outside No. 31. The ground floor window and drive are partly obscured. The boundary and the window divisions are inferred."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

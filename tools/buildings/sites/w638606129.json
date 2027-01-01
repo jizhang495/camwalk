@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "30 Renard Way",
+      "address": "30 Renard Way, Trumpington, Cambridge CB2 9EW",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+      "windows": "The near end of the short pair behind the flats. A broad upstairs light with a lower metal panel, a slender inner light and a sectional garage door stand beside the projecting porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, printed pp. 24–25. Sections 8.16 to 8.23 identify four-storey Villa A, two-storey Villa B, tall glazed entrances, the green corridors and brick changes around the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface against bare terrain. Upper samples near 6.8 m above ground. The shared parapet absorbs the small difference between the two footings. Footprints follow the map where the rasters differ."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 46 Renard Way, cover, undated. The upper oriel, perforated ground floor panels, projecting hood and metal stair screen repeat along the court. The two smaller homes behind share a brick porch and dark garage leaves."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/V7AbLo_MGkClvUbqGU3uFw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 56 Renard Way, front cover. The shaded apartment entrance faces away from the green. A taller balcony stack with a slatted canopy turns towards the park. Includes a picnic table and young trees. Exposure date unknown."
+    }
+  ],
+  "issues": [
+    "The earlier shell had a shallow hip roof and regular grid windows. Keep the shared party wall and both private entrances closed. Rear windows, side elevations and the layout behind the porch are estimates.",
+    "The cover locates the dark parked car outside this half. The centre screen, timber colour and canopy depth are inferred from the two oblique views. Keep the lamp and driveway clear of the public aisle."
+  ],
+  "photoViews": [
+    "ref-280ee5cf6d6f39da#streets-bl/riverfront"
+  ]
+}

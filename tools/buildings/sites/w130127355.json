@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "33 Frank’s Lane",
+      "address": "33 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge follows the curve and reaches a shared chimney. The outer wall continues back beneath a lower roof near the left side of the garden."
+    }
+  ],
+  "issues": [
+    "Only the outer edge of this pair appears behind the passage at No. 31. The casements and door colour follow earlier neighbours. The insulation specification does not establish the present wall colour."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d64fee1c-0ff3-4345-92cb-15718b75ca3f",
+      "description": "No. 31 and the adjoining rendered house appear together in the property history, with the end wall of the preceding pair at the left."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

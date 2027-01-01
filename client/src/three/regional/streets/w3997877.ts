@@ -337,9 +337,9 @@ export default {
   blocks: [
     // Set behind the bend, opening out towards the fields. The architects
     // describe protected upper rooms and full-height glass to the west.
-    // Brick, timber, render and PV from the surveyors. Approximate panel
-    // divisions, PV count and door on the return to the private drive.
-    // The recessed court and green roof are not resolved by the footprint.
+    // Brick, timber and render from the surveyors. The six solar modules
+    // in this street study are an estimate. The private painter in
+    // places/yHouse.ts adds the court, raised deck and planting.
     // https://www.cambridge2000.com/cambridge2000/html/2019/P31116076m.html
     // https://cdcstudio.co.uk/projects/y-house/
     // https://www.woodleycoles.com/projects/y-house/

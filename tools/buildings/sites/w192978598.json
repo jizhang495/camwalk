@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Clare Court entrance",
+      "source": "https://cv-arch.co.uk/clare-college-cambridge/",
+      "windows": "Cottrell & Vermeulen, 2014 project, photograph by Tom Cronin. The covered drive has three narrow upper lights, white painted brick, a deep dark lintel and a metal gate inside. The pale pier and black base appear beside the original shopfronts in N Chadwick’s photograph of 17 February 2017. https://www.geograph.org.uk/photo/5396670"
+    },
+    {
+      "name": "Former retail bay",
+      "source": "https://democracy.cambridge.gov.uk/documents/s34232/160317FUL%20-%20Report.pdf#page=2",
+      "windows": "The plans for 36 Newnham Road show a domestic window in matching brick to replace a short-lived retail frontage. The project photograph predates the proposal. Later residential records and the college guide support private student use across the site. https://mcr.clare.cam.ac.uk/freshers/MCR%20Freshers%20Guide%202025-2026.pdf#page=19"
+    }
+  ],
+  "issues": [
+    "The planning committee approved 16/0317/FUL in June 2016. The exact position of the replacement window and completion of that alteration remain unconfirmed. No current trading use was established. https://democracy.cambridge.gov.uk/mgDecisionDetails.aspx?IId=16964&Opt=1",
+    "Depth of the gates, widths of the openings, gallery, rear doors and roof junctions are estimates. No change to access. The drive and service court remain private."
+  ],
+  "photoViews": [
+    "geograph-5396670#streets-cb/newnham-clare-court"
+  ]
+}

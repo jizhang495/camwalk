@@ -1,0 +1,49 @@
+{
+  "id": "ref-ec23c48c16d66e82",
+  "url": "https://cdn.worldofplaygrounds.com/wp-content/uploads/2025/08/Fen_Ditton_Recreation_Ground_20250808_180448_004.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6f2a616731d28ee4be21085a932d0efb61756affe0ca7a531aaa2d3eec13c709",
+  "width": 384,
+  "height": 512,
+  "views": {
+    "streets-cf/fdnet": {
+      "name": "From the wooden ramp towards the climbing net",
+      "targets": [
+        "w367700642"
+      ],
+      "context": [
+        "w94342170",
+        "w367700633"
+      ],
+      "cameraBlock": "B202",
+      "fit": "estimated",
+      "note": "Gallery photograph 4 on https://worldofplaygrounds.com/playgrounds/united-kingdom/england/cambridge-6/fen-ditton-recreation-ground/ The filename suggests publication in August 2025. The date of photography is unconfirmed. Look along the climbing bars past the ramp to the bin and hedge. The ramp, net and steel pole are also visible in photograph 18. Source credit World of Playgrounds · Fen Ditton Recreation Ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3580.5892,-2332.0991],
+        "view": [3588.7214973620903,-2324.691958877101],
+        "heading": 132.3282,
+        "pitch": -0.17486,
+        "vfov": 61.81103,
+        "zoom": 1.2818299546424272,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.7090347453147157,
+        "eyeY": 6.9294
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5a4c9f1f4da994279ec6991da78c55afda9abdab5eb960e391869e8f8c0cbe1",
+          "elevation": 5.220365254685285,
+          "absoluteEye": 6.9294
+        },
+        {
+          "version": "after",
+          "sha256": "df4d356e720ea387d987ddae761bc3f61ca923f48d0a4d269e5b49ddca9409f4",
+          "elevation": 5.220365254685285,
+          "absoluteEye": 6.9294
+        }
+      ]
+    }
+  }
+}

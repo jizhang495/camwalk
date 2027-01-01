@@ -1,0 +1,52 @@
+{
+  "id": "ref-64eabdc938242ecb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d7d77ae2-48c1-4ae3-b6f3-56b02b8483c1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/15bedbcdb/160333856/15bedbcdbffeb8283c33a56e1bf7743e_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "df7367db35c5b3e18dc70a4d1820f40c2d6f9fbb14db9f932fc88010de1634e0",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-br-current/kinsmanwest": {
+      "name": "Kinsman Way, garage elevation",
+      "targets": [
+        "w620818160"
+      ],
+      "context": [
+        "w500805699"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Fit to the outer corners, rooftop duplex and brown garage doors. The foreground beyond Kinsman Way was undeveloped at the time of the image. Rightmove listing view. Exposure date unknown. Source credit Rightmove · 41 Kinsman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1133.767,3922.367],
+        "view": [-1124.2076808442218,3927.8093723942757],
+        "heading": 119.654,
+        "pitch": 0.15093,
+        "rollDeg": 0,
+        "vfov": 58.874,
+        "zoom": 1.3597321679273346,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.7117369061112395,
+        "eyeY": 10.056
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7391e90ba810b926a74020622227fb3ac59c1e312721f44a300c2909751e2c6d",
+          "elevation": 8.34426309388876,
+          "absoluteEye": 10.056
+        },
+        {
+          "version": "after",
+          "sha256": "91ed140731f5933846c5423ddf863735fe652d9d0ad9f5df67821d206de31a30",
+          "elevation": 8.34426309388876,
+          "absoluteEye": 10.056
+        }
+      ]
+    }
+  }
+}

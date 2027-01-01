@@ -1,0 +1,60 @@
+{
+  "id": "geograph-8381249",
+  "url": "https://www.geograph.org.uk/photo/8381249",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton,_Green_End_on_a_Sunday_morning_-_geograph.org.uk_-_8381249.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2026-08-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1f8e37ab3af0e7aa2b6a31e403418b61e98294299d4f228fd7ae3ff211d5933a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Fen_Ditton%2C_Green_End_on_a_Sunday_morning_-_geograph.org.uk_-_8381249.jpg",
+  "width": 1280,
+  "height": 1086,
+  "views": {
+    "streets-bq-current/fdsunday": {
+      "name": "From Wright’s Close to Harvest House and April Cottage",
+      "targets": [
+        "w211724317",
+        "w211724320",
+        "w211724283"
+      ],
+      "context": [
+        "w607106573",
+        "w211724289",
+        "w3702216",
+        "w3702163"
+      ],
+      "cameraBlock": "B159",
+      "fit": "estimated",
+      "note": "Line up the slate roofs and stacks on Nos. 39 and 41, the steep gable of Harvest House and the visible part of No. 4 at the bend. The recovered camera is near Wright’s Close, farther north than the Geograph pin. Parked cars hide most thresholds.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3572.3516,-2473.2695],
+        "view": [3564.5041497310576,-2465.5612236507454],
+        "heading": 225.5126,
+        "pitch": 0.0636,
+        "vfov": 42.90213,
+        "zoom": 1.952862598299199,
+        "viewSize": [1280,1086],
+        "eyeHeight": 1.6731504884555934,
+        "eyeY": 3.8696
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7bb2c3a0725c422d543c41cec20014a129d985220e24009c172ec6ce7c103e3",
+          "elevation": 2.1964495115444067,
+          "absoluteEye": 3.8696
+        },
+        {
+          "version": "after",
+          "sha256": "a63ab648e04726dfbb5a8cae5756e0188b4380e19137eb0cf0ce52a1e1b34401",
+          "elevation": 2.1964495115444067,
+          "absoluteEye": 3.8696
+        }
+      ]
+    }
+  }
+}

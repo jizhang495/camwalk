@@ -1,0 +1,54 @@
+{
+  "id": "geograph-7029531",
+  "url": "https://www.geograph.org.uk/photo/7029531",
+  "photographer": "John Sutton",
+  "date": "2021-11-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "41675bec4bf76dbf2dee541ed64fa82d69d24f952953e2a566d7e8c727f8ce87",
+  "download": "https://s0.geograph.org.uk/geophotos/07/02/95/7029531_b00948e0.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-cd/ctnvergeeast": {
+      "name": "The western boundary beside Broadway",
+      "targets": [
+        "w4159702"
+      ],
+      "context": [
+        "w179316457",
+        "w201115570"
+      ],
+      "cameraBlock": "B788",
+      "fit": "estimated",
+      "note": "The cabinet, casements in the barn, oriel and pole constrain the northward view from the east verge at approximately 1.9 m. Compare the boundary and pavement. The parked cars and winter vegetation vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1602.82181,2401.62853],
+        "view": [-1602.956438893736,2390.6293538917193],
+        "heading": 359.29874,
+        "pitch": 0.021654,
+        "rollDeg": -0.37904,
+        "vfov": 33.55698,
+        "zoom": 2.5449622086790837,
+        "viewSize": [1120,1120],
+        "eyeHeight": 1.8612926075367469,
+        "eyeY": 11.69574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb2c161a2b59680a4efacb8ffb67e3b0eaf572ce2d0a10c7e5c0098884896563",
+          "elevation": 9.834447392463254,
+          "absoluteEye": 11.69574
+        },
+        {
+          "version": "after",
+          "sha256": "501b973d38e4872f6eaddb66ff5f01a360dc5c60e8087dfe9e1f2717a79da7ad",
+          "elevation": 9.834447392463254,
+          "absoluteEye": 11.69574
+        }
+      ]
+    }
+  }
+}

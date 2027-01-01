@@ -1,0 +1,53 @@
+{
+  "id": "ref-7a03fb92a98ec466",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f3a62838-e5f8-4f99-9ad4-4083112a541a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/7c75a4f62/103672988/7c75a4f62d78672a20f9785dd07a9505_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f91111e71ad08337e8d0f9b2829d4421a9eb827dffd113c636474f55054da4a7",
+  "width": 654,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-168": {
+      "name": "Rendered bays and a side store at 166 and 168 Green End Road",
+      "targets": [
+        "w430102141",
+        "w135922239"
+      ],
+      "context": [
+        "w49061987",
+        "w430102140",
+        "w135922240"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The March 2021 archive confirms the short side store and block-paved front, the chimneys and the red brick corners. The close perspective is estimated from the roof and the windows on both sides of the shared downpipe. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2015.8939,-1912.6197],
+        "view": [2026.7555429518786,-1910.8805299721114],
+        "heading": 99.097,
+        "pitch": 0.06126,
+        "vfov": 60.038,
+        "zoom": 1.3280320923703244,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.62,
+        "eyeY": 4.039799111808272
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89b3abe2c54e5400b36ee1818e65b09209fcab956668b1a18ffb02735006522a",
+          "elevation": 2.4197991118082722
+        },
+        {
+          "version": "after",
+          "sha256": "ecc7a528b92b9b973b8f532a9615e38dbce424da11406618cb7a0315241a48c6",
+          "elevation": 2.4197991118082722,
+          "absoluteEye": 4.039799111808272
+        }
+      ]
+    }
+  }
+}

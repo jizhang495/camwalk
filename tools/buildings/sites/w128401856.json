@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Co-op, 414 Milton Road",
+      "address": "414 Milton Road, Cambridge CB4 1SU",
+      "source": "https://www.coop.co.uk/store-finder/CB4-1SU/414-milton-road",
+      "windows": "The branch directory confirms coffee, bakery and groceries. OpenStreetMap recorded the Co-operative Food at this address on 10 September 2026. The short shopfront faces Milton Road across the new crossing, with the long side towards Green End Road."
+    },
+    {
+      "name": "Green End Road Co-op",
+      "address": "King’s Hedges junction, south-east corner",
+      "source": "https://www.greatercambridge.org.uk/news/milton-road-update-january-2024",
+      "windows": "The Greater Cambridge Partnership bulletin for January 2024, published on 2 February, shows a ribbed charcoal fascia with a blue emblem, dark uprights, fruit panels, low covered racks, cycle stands and a tree bed. The photograph is undated. The adjacent pale house belongs to w128405031."
+    }
+  ],
+  "issues": [
+    "The generic warehouse wall had no shop windows or forecourt. The new roof height follows the Environment Agency 1 m surface model. The 2006 council report describes one existing storey. The contemporary photograph does not show the proposed upper flats. https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20060817/Agenda/Item%2010.2%20-%20414%20Milton%20Road.pdf#page=1",
+    "The shop remains closed in play. Part of the sliding entrance is beyond the photograph. Shelf locations, displays, covered rack contents and the rear walls are estimates. The service yard and the rest of the sales floor are outside this view.",
+    "The crossing remains on w1327899791. The narrow planting strip follows the existing tree n12285718305. The in-game crown is larger than the recent planting shown. Temporary roadworks, sign copy and cones are omitted."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-1253a36537ad9ab3#streets-bc/ger-coop"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-c49487918a29472e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2014da95-0d79-41f7-8b67-d3dc9e39ca71",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1eeba4b09/11875902/1eeba4b097d592be9f4e29e65daf4498_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8a15731a5522684e205530054601ca53f96f14d2e62c33d7da1109a7d3cfe7a3",
+  "width": 600,
+  "height": 400,
+  "views": {
+    "streets-cb/rawlyn-43": {
+      "name": "Rawlyn Road · Concrete panels beside the corner",
+      "targets": [
+        "w430080393",
+        "w54202525"
+      ],
+      "context": [
+        "w169584632"
+      ],
+      "cameraBlock": "B415",
+      "fit": "estimated",
+      "note": "January 2009 advert. The blue door, low hood and end gable of 43 are clearer in this older view. The front and party wall at 41 changed in the later April 2024 listing. Exposure date unknown. Estimated lens height 1.43 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2960.757980617633,-824.4788010902054],
+        "view": [2949.931675450365,-822.5317221433756],
+        "heading": 259.80451538312576,
+        "pitch": 0.07526992943238017,
+        "rollDeg": 0.05264718144565281,
+        "vfov": 37.27074121593884,
+        "zoom": 2.2754183534018666,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.3822703400018526,
+        "eyeY": 7.3798737787525095
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "596b3a069f8f648f2b6e16261a37bbddb13ef6247687c9eff6e60ce460696914",
+          "elevation": 5.997603438750657,
+          "absoluteEye": 7.3798737787525095
+        },
+        {
+          "version": "after",
+          "sha256": "0d7989c2f417da0b689958dbd5b6970acb7179b88ef0cd177b5b922053bbdd57",
+          "elevation": 5.997603438750657,
+          "absoluteEye": 7.3798737787525095
+        }
+      ]
+    }
+  }
+}

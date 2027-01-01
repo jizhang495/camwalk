@@ -1,0 +1,49 @@
+{
+  "id": "ref-6d0aca0254dda873",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=93,242,263,198",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f5909a6c11150d446737a3f0acea34a7729c5cc7b99c4dd0e65dc5fb73224db7",
+  "width": 772,
+  "height": 579,
+  "views": {
+    "streets-cf/phf-sheds": {
+      "name": "Small sheds on the edge of the concrete court",
+      "targets": [
+        "w155194956",
+        "w155194946"
+      ],
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated survey photograph in the September 2025 report. Figure 3 on PDF p.106 locates the farm buildings. Standing camera estimated within the private yard. The low front gable and side boarding identify the nearer shed. Use the paired window on the taller return as the second anchor. The parked car is temporary. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.114, sheet 25, the two stores seen across the concrete apron.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2697.97463,-2846.63854],
+        "view": [-2695.1643855005373,-2836.003572870138],
+        "heading": 165.198162,
+        "pitch": 0.0397359,
+        "vfov": 37.801204,
+        "zoom": 2.241101895171235,
+        "viewSize": [772,579],
+        "eyeHeight": 1.6837409340405465,
+        "eyeY": 12.85726
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ea21fc7818d717cd07bf02c9f288549f90b706a8b1df37e38a2df308838b734",
+          "elevation": 11.173519065959454,
+          "absoluteEye": 12.85726
+        },
+        {
+          "version": "after",
+          "sha256": "e6343ea96008fcbe740d5d53223a83cc2430b5a2989dedf9783b8bb182999535",
+          "elevation": 11.173519065959454,
+          "absoluteEye": 12.85726
+        }
+      ]
+    }
+  }
+}

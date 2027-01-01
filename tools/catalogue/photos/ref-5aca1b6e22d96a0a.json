@@ -1,0 +1,90 @@
+{
+  "id": "ref-5aca1b6e22d96a0a",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/B1876_N169_medium.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/unit-1-21-cambridge-science-park/"
+  ],
+  "photographer": "Richard Franklin",
+  "date": "2021-04-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fe3813fcc1c1eda0d5f2d4cec968c01f419b3af8636e0f5f4db2addb2f17f601",
+  "width": 1500,
+  "height": 1000,
+  "views": {
+    "streets-bn-next/cy-gate2": {
+      "name": "2 Cambridge Science Park, colonnade from the west",
+      "targets": [
+        "w860340588",
+        "w860340587"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Exposure date from image metadata. Fit to the shared curved roofline and fin centres. Tilt-shift perspective is approximate. Compare architecture only, before fit-out and mature planting. Source credit Richard Franklin for SDC, Cambridge Science Park Unit 1–21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2037.64,-3012],
+        "view": [2048.0126402824817,-3008.338260854424],
+        "heading": 109.444,
+        "pitch": -0.0809,
+        "rollDeg": 1.114,
+        "vfov": 74.902,
+        "zoom": 1.0017727360507385,
+        "viewSize": [1200,800],
+        "eyeHeight": 5.048240582942968,
+        "eyeY": 9.18
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b1d13b978cfb55a3e9a9fb83b7cf72d040758139f6d0c02d98aca7551ee09db",
+          "elevation": 4.131759417057031,
+          "absoluteEye": 9.18
+        },
+        {
+          "version": "after",
+          "sha256": "69df5f1282dd092cf80c25109563e61f2b0b31688c43b5e6bd75469b2a98a729",
+          "elevation": 4.131759417057031,
+          "absoluteEye": 9.18
+        }
+      ]
+    },
+    "streets-bn-next/cy-gate2-4x": {
+      "name": "2 Cambridge Science Park, central fin detail",
+      "targets": [
+        "w860340588",
+        "w860340587"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the freestanding fins by the two entrance halls. Source credit Richard Franklin for SDC, Cambridge Science Park Unit 1–21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2037.64,-3012],
+        "view": [2048.0126402824817,-3008.338260854424],
+        "heading": 109.444,
+        "pitch": -0.0809,
+        "rollDeg": 1.114,
+        "vfov": 21.680934,
+        "zoom": 4.007090884144379,
+        "viewSize": [1200,800],
+        "eyeHeight": 5.048240582942968,
+        "eyeY": 9.18
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60a1330123a4fb496543bd88fb88b7065f70a80b8d69b7fcf9379b0095c89510",
+          "elevation": 4.131759417057031,
+          "absoluteEye": 9.18
+        },
+        {
+          "version": "after",
+          "sha256": "b04b68bc4499f96151f9961c5cd340f9899d3a579118151b502a7d7e6af1222b",
+          "elevation": 4.131759417057031,
+          "absoluteEye": 9.18
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-447dc989e818bc40",
+  "url": "https://www.rightmove.co.uk/house-prices/details/65046298-3024-4af6-a448-bd24aedb98a4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8186c736a/72039012/8186c736afc5394c85841e9a76173dac_max_656x437.jpg"
+  ],
+  "date": "2020-07-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "688bce1f4e28142e6f32c2233a2a02fd4c0ddbb9f3af891a64aed4f0f1f4b93a",
+  "width": 601,
+  "height": 437,
+  "views": {
+    "streets-cg/pling35": {
+      "name": "Lingholme Close, glazed porch on the lower terrace",
+      "targets": [
+        "w885693265",
+        "w885693264",
+        "w885693266"
+      ],
+      "context": [
+        "w885693270",
+        "w4076107",
+        "w1443079206"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "Image timestamp in EXIF. The plaque on the closed entrance identifies No. 35. Both neighbouring porches show the terrace pattern. The perspective of the oblique board and dimensions at its right are estimated. Source credit Rightmove, 35 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-515.7423,-1924.9855],
+        "view": [-507.7654949963613,-1932.5598370623393],
+        "heading": 46.4825,
+        "pitch": 0.13758,
+        "vfov": 50.522,
+        "zoom": 1.6261567399018149,
+        "viewSize": [1152,838],
+        "eyeHeight": 1.4732071508824784,
+        "eyeY": 12.3258
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de4a78d0f59934ce832a3885f940e4767478ded8bdfb9ffab63507deab56a376",
+          "elevation": 10.85259284911752,
+          "absoluteEye": 12.3258
+        },
+        {
+          "version": "after",
+          "sha256": "bf34d08a4c6f0c8a875bf303ac2437c3b72d97c5e4a34cbfb523c508ab300065",
+          "elevation": 10.85259284911752,
+          "absoluteEye": 12.3258
+        }
+      ]
+    }
+  }
+}

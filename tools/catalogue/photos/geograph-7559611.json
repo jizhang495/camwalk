@@ -1,0 +1,94 @@
+{
+  "id": "geograph-7559611",
+  "url": "https://commons.wikimedia.org/wiki/File:Bowling_green_on_Lammas_Land_-_geograph.org.uk_-_7559611.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7559611"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-08-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eb5cadddb63d816e77d723482e909797511d114cbcf31caa5b9d7185badf5ab9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Bowling_green_on_Lammas_Land_-_geograph.org.uk_-_7559611.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bs-current/lammas-green": {
+      "name": "Lammas Land bowling green from the southeast corner",
+      "targets": [
+        "w31875113"
+      ],
+      "context": [
+        "w3997856"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Looking diagonally over the green towards the timber store. The dark verge, far gate and both ends of the shed constrain the view. The high summer canopy extends out over the fence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.313644,765.541908],
+        "view": [-237.7963997310158,756.6551831740599],
+        "heading": 323.889712,
+        "pitch": -0.024098,
+        "vfov": 50.194529,
+        "zoom": 1.6382713244054325,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6295281171532885,
+        "eyeY": 4.282915
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6e781951d1df46d9270dc4d487da9de53432df682f27bc9413af2bec7bacad0",
+          "elevation": 2.6533868828467115,
+          "absoluteEye": 4.282915
+        },
+        {
+          "version": "after",
+          "sha256": "260bcf149f64babfb211142eae60d291f4b4006313c28c01c217421a6190e93c",
+          "elevation": 2.6533868828467115,
+          "absoluteEye": 4.282915
+        }
+      ]
+    },
+    "streets-bs-current/lammas-green-4x": {
+      "name": "Lammas Land bowling green from the southeast corner · 4×",
+      "targets": [
+        "w31875113"
+      ],
+      "role": "support",
+      "context": [
+        "w3997856"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Looking diagonally over the green towards the timber store. The dark verge, far gate and both ends of the shed constrain the view. The high summer canopy extends out over the fence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.313644,765.541908],
+        "view": [-236.62962298095871,755.9117279666879],
+        "heading": 331.100757,
+        "pitch": -0.004328,
+        "vfov": 13.357159,
+        "zoom": 6.553085421090508,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6295281171532885,
+        "eyeY": 4.282915
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1939b00996c7634d0cc227ef5c2fa24533a5cbc27cdac69f80e214a2ab57314",
+          "elevation": 2.6533868828467115,
+          "absoluteEye": 4.282915
+        },
+        {
+          "version": "after",
+          "sha256": "2bbc4c9e7688c5b9d604739f4ba16b62f8ca5849e13dd1d41fe01ad84cbb851f",
+          "elevation": 2.6533868828467115,
+          "absoluteEye": 4.282915
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-6bc8d9c9e2f32930",
+  "url": "https://www.onthemarket.com/details/13159121/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/13159121/1571081974/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d9214350f2fa557140a3cc54c0516992e6ffd3cd8a7638b38f6ff198cb5086f9",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/norton-21": {
+      "name": "Norton Close · 21 by the green",
+      "targets": [
+        "w430080163",
+        "w3752185"
+      ],
+      "context": [
+        "w3752180",
+        "w462654946"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The Pocock and Shaw advert for November 2025 shows a peach end terrace beside the covered passage. Number 21 appears to extend east of the mapped outline. The earlier 2015 approach photograph shows the same passage and low rail. Estimated lens height 1.65 m above game terrain. No private access implied. Source credit Pocock and Shaw via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3076.62664,-762.34428],
+        "view": [3078.336184957882,-773.2106251094184],
+        "heading": 8.94076,
+        "pitch": 0.13921,
+        "rollDeg": 0.27976,
+        "vfov": 47.29812,
+        "zoom": 1.752250816761104,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6495460810017502,
+        "eyeY": 7.08667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dd1fcd8e6335d70c2d3e4a7c0dfc5a58567abaf94ae828c493688886cf7cc9dd",
+          "elevation": 5.43712391899825,
+          "absoluteEye": 7.08667
+        },
+        {
+          "version": "after",
+          "sha256": "7884445d999e8f115f632d125c07db1e70351eaaba6e6f96425329e3d0acbe69",
+          "elevation": 5.43712391899825,
+          "absoluteEye": 7.08667
+        }
+      ]
+    }
+  }
+}

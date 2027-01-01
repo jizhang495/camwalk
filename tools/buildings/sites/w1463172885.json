@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, middle pair between recessed entrances",
+      "source": "https://www.presentmade.com/neighbourhoods/eddington",
+      "windows": "Two four-light windows on the adjoining houses meet near the downpipe. The taller first-floor opening on this house is towards the recessed entrance at w1463172884."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The two ridges near the centre of the terrace read correctly in the first model. The double Juliet rails and a planting bed against the window did not agree with the view down the pavement. The light gravel strip follows the existing wall line.",
+    "The farther door is partly concealed by a projecting gable. Its surround and the garden windows use the matching plan from the same private range."
+  ],
+  "photoViews": [
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne",
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne-4x"
+  ]
+}

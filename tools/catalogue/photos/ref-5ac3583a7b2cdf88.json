@@ -1,0 +1,50 @@
+{
+  "id": "ref-5ac3583a7b2cdf88",
+  "url": "https://www.theedkins.co.uk/jo/walks/scroundb.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/sculpture.htm#round"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2022-09-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "25d229a553109643a46dbf38308d2ba7d48223efa5e36d3a57cbb4bcf998587a",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-bu/csvpa-relief": {
+      "name": "Bridge House · carved wood and school plaque",
+      "targets": [
+        "w1288750541"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "EXIF date. The photographer identifies the relief beside the Round Church Street entrance as carved wood by Richard Bray, quoting Cambridge Sculpture Trails. The heading also mentions Thompson Lane, but the school plaque and 2017 view establish the location. Source credit Jo Edkins · Walks round Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [98.351,-525.32],
+        "view": [92.52400481956245,-534.6498514011296],
+        "heading": 328.013,
+        "pitch": 0.10977,
+        "vfov": 35.485,
+        "zoom": 2.3982099737052978,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.385738483145838,
+        "eyeY": 3.574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c66aec2fe05cfde06500d313d31a649a724bc6917c4896156fa499ed12d45f7",
+          "elevation": 2.188261516854162,
+          "absoluteEye": 3.574
+        },
+        {
+          "version": "after",
+          "sha256": "149cc577c69205466b76a455c2461d1b5e0c3bf27ac9eb58387baf92fde0f1ed",
+          "elevation": 2.188261516854162,
+          "absoluteEye": 3.574
+        }
+      ]
+    }
+  }
+}

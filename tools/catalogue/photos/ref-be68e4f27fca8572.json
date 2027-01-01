@@ -1,0 +1,93 @@
+{
+  "id": "ref-be68e4f27fca8572",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b1bc829f8257942ca920c92ce97b5d409652177a785491371a1969edee0fa844",
+  "width": 793,
+  "height": 594,
+  "views": {
+    "streets-bd/pac1": {
+      "name": "Nos 17–19 Church Lane with Elm and Cedar cottages beyond",
+      "targets": [
+        "w150907258"
+      ],
+      "context": [
+        "w4079967",
+        "w430553221",
+        "w150907267"
+      ],
+      "cameraBlock": "B808-U5",
+      "fit": "estimated",
+      "note": "Greater Cambridge draft appraisal, published October 2025. No date of photography. Estimate based on the varying door and window intervals, the shared stacks and the white gable beyond the garden gate. Link only. Source credit © Greater Cambridge Shared Planning.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-476.838,3314.701],
+        "view": [-466.6932696851097,3310.4484188028746],
+        "heading": 67.257,
+        "pitch": 0.06952,
+        "rollDeg": 1.539,
+        "vfov": 25.562,
+        "zoom": 3.382594035036157,
+        "viewSize": [1189,891],
+        "eyeHeight": 1.8017934848666197,
+        "eyeY": 12.223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2359f7eb47bd96be18c6bb92e518052d455d9c9ba3bfaf38410a443d94fb03d",
+          "elevation": 10.421206515133381,
+          "absoluteEye": 12.223
+        },
+        {
+          "version": "after",
+          "sha256": "caff589a1a654a022341122a86448a0b1e711b66a9099c6ee8d0807b364d88fc",
+          "elevation": 10.421206515133381,
+          "absoluteEye": 12.223
+        }
+      ]
+    },
+    "streets-bd/pac1-4x": {
+      "name": "Nos 17–19 Church Lane with Elm and Cedar cottages beyond · 4×",
+      "targets": [
+        "w150907258"
+      ],
+      "role": "support",
+      "context": [
+        "w4079967",
+        "w430553221",
+        "w150907267"
+      ],
+      "cameraBlock": "B808-U5",
+      "status": "Zoom control",
+      "note": "Greater Cambridge draft appraisal, published October 2025. No date of photography. Estimate based on the varying door and window intervals, the shared stacks and the white gable beyond the garden gate. Link only. Same position, 4× diagnostic. Source credit © Greater Cambridge Shared Planning.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-476.838,3314.701],
+        "view": [-466.6932696851097,3310.4484188028746],
+        "heading": 67.257,
+        "pitch": 0.06952,
+        "rollDeg": 1.539,
+        "vfov": 6.4917,
+        "zoom": 13.530371350672086,
+        "viewSize": [1189,891],
+        "eyeHeight": 1.8017934848666197,
+        "eyeY": 12.223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6be5d112eac11126c5fe3ed094e5a4c1c3f116e0c538a0a4e3ea732ac8b225e9",
+          "elevation": 10.421206515133381,
+          "absoluteEye": 12.223
+        },
+        {
+          "version": "after",
+          "sha256": "2af4d427f1191fc1c9ce6251d0675c3a094f438c34df5006012b96a2cec3594a",
+          "elevation": 10.421206515133381,
+          "absoluteEye": 12.223
+        }
+      ]
+    }
+  }
+}

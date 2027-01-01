@@ -1,0 +1,87 @@
+{
+  "id": "ref-e6c8cb429b3472c6",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2015/P6073529m.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2015/P6073529m.jpg"
+  ],
+  "date": "2015-06-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d056d0221010bef5b5397e2b0ccbf73385b7d0d3c00150f73ae7c835d6155808",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-cg/gc-rugby-stand": {
+      "name": "Cambridge Rugby · Clubhouse from the pitch",
+      "targets": [
+        "w3997835"
+      ],
+      "cameraBlock": "B713",
+      "fit": "estimated",
+      "note": "Historical 2015 photograph fitted to the eaves, ridge ends, north office and raised seating. The later changing wing supersedes the low building at left. Sponsorship has changed. Pitch viewpoint for comparison only. Match tickets and private access remain unchanged. Source credit Cambridge 2000 Project · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1296.57353,1046.4421],
+        "view": [-1307.198192169024,1049.2910566149926],
+        "heading": 254.9895,
+        "pitch": 0.0175,
+        "rollDeg": -0.90784,
+        "vfov": 22.33737,
+        "zoom": 3.886431486075067,
+        "viewSize": [800,600],
+        "eyeHeight": 1.638314384623171,
+        "eyeY": 6.31818
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dc75b4032f2868bce9aa0c49511764500ca806f9f5a44877a42cefaa10ae8652",
+          "elevation": 4.679865615376829,
+          "absoluteEye": 6.31818
+        },
+        {
+          "version": "after",
+          "sha256": "787d8d13363343ab647fac1d28c545b2f6bb203bf9ddfe357313ce46d0d73925",
+          "elevation": 4.679865615376829,
+          "absoluteEye": 6.31818
+        }
+      ]
+    },
+    "streets-cg/gc-rugby-stand-4x": {
+      "name": "Cambridge Rugby · Seats and glazed gallery at 4×",
+      "targets": [
+        "w3997835"
+      ],
+      "role": "support",
+      "cameraBlock": "B713",
+      "status": "Zoom control",
+      "note": "Same viewpoint. Check the rake, upper windows, rail, supports and shaded lower row. Board sponsors change over time. Source credit Cambridge 2000 Project · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1296.57353,1046.4421],
+        "view": [-1307.1872785555481,1049.3314496845483],
+        "heading": 254.77156,
+        "pitch": 0.03316,
+        "rollDeg": -0.90784,
+        "vfov": 5.65158,
+        "zoom": 15.54572196811847,
+        "viewSize": [800,600],
+        "eyeHeight": 1.638314384623171,
+        "eyeY": 6.31818
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0caf241161a50f1ddcc816cb2b687bf62b7fb830b357dd1da354d4fb02bad059",
+          "elevation": 4.679865615376829,
+          "absoluteEye": 6.31818
+        },
+        {
+          "version": "after",
+          "sha256": "6c13c57fb4ad3bdf3d8f5d733c60baea983974ecf1527f65779bfe5d94732db9",
+          "elevation": 4.679865615376829,
+          "absoluteEye": 6.31818
+        }
+      ]
+    }
+  }
+}

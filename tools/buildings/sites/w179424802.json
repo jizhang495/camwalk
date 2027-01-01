@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "North terrace of Widnall Close",
+      "address": "Widnall Close, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/34aea4c1-bc8d-4d6a-8f7f-31757a37cbd9",
+      "windows": "A long stepped run of buff and ochre brick with short stacks, narrow store doors and broad white casements. The western garage and paling fence sit below the low brown pantiles."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34aea4c1-bc8d-4d6a-8f7f-31757a37cbd9",
+      "description": "Rightmove sale history, No. 12 Widnall Close. Western end with a low paling fence, light-coloured garage door, shallow brown roof and white porch. The photograph is undated."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/e2721b704/157429835/e2721b704c1ec48c59cf2f5a9762906e_max_296x197.jpeg",
+      "description": "Rightmove sale history, No. 4 Widnall Close. Undated photograph of the small white store door, broad porch slab, dark entrance and three-light sitting room window."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pFmwxFyU1keP29T4obEXgw.pdf#page=1",
+      "description": "Cheffins, Stulpfield Road, page 1. Undated view of the white door between short brick walls, its flat hood, a single handrail, exposed lawn and paired casements. The front of the terrace is visible across Widnall Close."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5005672",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Looking down Stulpfield Road, past the lamp and low hedge to the small hall window on the gable beyond Widnall Close. The shallow roof and short upper lights of the terrace are visible through the gap. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The building under the original three-storey frontage has a stepped roof about 6.4 m high. The projected lengths and repeated chimney peaks suggest six modest homes with the eastern pair set back."
+    }
+  ],
+  "issues": [
+    "The ends and the break in the roof are better documented than the middle. Six entrances, the inner party walls, minor doors and central forecourts are estimates. The sale photographs establish the type without a full dated view of the row.",
+    "The revised walls and garden edges also define the walking boundary. The homes are private with no public interior."
+  ],
+  "photoViews": [
+    "geograph-5005672#streets-bg/ctnstulpsouth",
+    "geograph-5005672#streets-bg/ctnstulpsouth-4x"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Low red brick wing beside the garden of 5 Pearce Close",
+      "source": "https://www.onthemarket.com/details/17123497/",
+      "windows": "A pale casement looks onto the gravel drive. The north gable has two pale courses and no opening above the fence."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17123497/",
+      "description": "Bidwells photographs 37, 38 and 42 of the adjoining house show this gable, the drive, the pale courses and the cedar fence between the gardens. Photographs undated."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/lfcornfk/greater-cambridge-housing-trajectory-and-housing-land-supply-report-2025.pdf#page=450",
+      "description": "Greater Cambridge housing report, 2025, p. 450. The new building next door occupies land adjacent to No. 6."
+    }
+  ],
+  "issues": [
+    "The photographs establish the wing beside the new garden. They do not establish the address of the older house, so no number is assigned.",
+    "The former map outline extends into the present lawn. The shortened wing and its guard follow the fence. The setback, gable dimensions, utility boxes and unseen faces are estimates. All doors remain closed."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired",
+    "ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired-4x"
+  ]
+}

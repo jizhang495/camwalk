@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "175 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/430102159",
+      "windows": "Red-brown window frames and a red bay hood next to the lighter joinery at No. 173. The upper corner window and the red hood are visible through the cordylines."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. April 2019 view towards the turning between Nos. 170–172 and 173–175. The pole, kerb and shared roof ends constrain the camera."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ef290e67-cbe8-492c-b59d-06456c9816b1",
+      "description": "Rightmove archive for 173 Kendal Way. April 2010 listing, photograph undated. The angled view includes the flank, high landing windows, entry trellis and the joinery of No. 175. Compare with Geograph 6128683 for the hedge on the bend."
+    }
+  ],
+  "issues": [
+    "The close-up of No. 173 confirms the colour change at the party line. The April 2019 photograph gives a better view of the flank, satellite dish and planting at the footway. The exact return, parking and fence breaks are estimates.",
+    "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
+  ],
+  "photoViews": [
+    "geograph-6128683#streets-be/kwbend",
+    "geograph-6128683#streets-be/kwbend-4x",
+    "ref-3ef644197014790b#streets-cb/kendal-173",
+    "ref-3ef644197014790b#streets-cb/kendal-173-4x"
+  ]
+}

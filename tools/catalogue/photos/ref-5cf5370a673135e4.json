@@ -1,0 +1,53 @@
+{
+  "id": "ref-5cf5370a673135e4",
+  "url": "https://media.onthemarket.com/properties/8186401/1285052572/document-0.pdf#page=1",
+  "aliases": [
+    "https://media.onthemarket.com/properties/8186401/1285052572/document-0.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "abe2d4630ef27b6192537d1965c1c0882f5634edec7d56564147c6b178cb1772",
+  "width": 4764,
+  "height": 3372,
+  "views": {
+    "streets-ce/pae7": {
+      "name": "The terrace at the Charger Road bend",
+      "targets": [
+        "w453551412"
+      ],
+      "context": [
+        "w453551424",
+        "w389554555"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "The photograph on page one of the undated No 20 brochure shows four dormers along the angled frontage. Fit the corner, door, plate and eaves from about 1.7 m, with some vertical correction in the original. The current Bidwells plan of No 24 confirms the four houses and the turn beside Greenway House. Panel layout and later planting are uncertain. Source credit Redmayne Arnold & Harris via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-856.007,3619.741],
+        "view": [-854.8787647244347,3608.7990127416006],
+        "heading": 5.887,
+        "pitch": 0.168634,
+        "rollDeg": -0.339,
+        "vfov": 46.767,
+        "zoom": 1.7745899773513774,
+        "viewSize": [1152,815],
+        "eyeHeight": 1.7340830462574939,
+        "eyeY": 11.184
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "307ce715475524bef9eabb3d177c868fdda97cd3b50b61bbdccf23378a62d356",
+          "elevation": 9.449916953742505,
+          "absoluteEye": 11.184
+        },
+        {
+          "version": "after",
+          "sha256": "dcc2226ebdd572968f1175138dff0a972ef00f5f3758884d23674f9e2eb44beb",
+          "elevation": 9.449916953742505,
+          "absoluteEye": 11.184
+        }
+      ]
+    }
+  }
+}

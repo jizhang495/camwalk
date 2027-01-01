@@ -1,0 +1,65 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, Cambridge, April 2021 sale particulars, cover. The stone inscription reads Charterhouse Terrace 1878. Nos. 79 and 81 can be read on the doors. The same view appears in the August 2019 particulars. Exposure undated."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4264014",
+      "photographer": "N Chadwick",
+      "description": "N Chadwick, 5 October 2014. Looking north past the low brick walls, small tables, planted window boxes, painted lintels and sash windows."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4059893",
+      "photographer": "N Chadwick",
+      "description": "N Chadwick, 28 May 2014. The reverse view to the Blue Ball shows varied chimney pots, paired stacks and the taller planting at the north end."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7944484",
+      "photographer": "Mr Ignavy",
+      "description": "Mr Ignavy, 31 March 2024. The approach from the north shows the line of roofs, gable and vegetation in the distance. Individual doors and windows are not clear at this scale."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=9",
+      "description": "Greater Cambridge Planning, Grantchester Conservation Area Appraisal 1999, printed page 8. The study describes the rhythm of closely spaced doors and windows along Nos. 39 to 81 and the views to the meadow."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7496261/1142173851/document-0.pdf#page=1",
+      "description": "Earlier particulars for No. 81 from the same agent, August 2019. The exterior photographs match the ones reproduced in the 2021 particulars. The floor plan gives 3.67 m across the front sitting room."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite survey, TL4055. A single slate ridge extends along the twelve bays. Five inner stacks rise above both slopes. The rear ranges are lower. The outline is kept on the mapped street and party lines, which differ from the survey by several metres."
+    }
+  ],
+  "frontages": [
+    {
+      "name": "Charterhouse Terrace",
+      "address": "59–81 Broadway, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/4264014",
+      "windows": "Twelve narrow cottages share a roof with paired chimney pots. The sashes are set behind white lintels. A small table and red flowers stand near the south end."
+    },
+    {
+      "name": "Stone date plaque",
+      "address": "79 and 81 Broadway, Grantchester",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=1",
+      "windows": "A pale plaque between the upper lights records the name of the terrace and the year 1878. Ivy climbs by the glazed door of No. 79. A trained plant arches over the timber door at No. 81."
+    }
+  ],
+  "issues": [
+    "Use the photographed sash rhythm, end plaque and doors with the continuous ridge measured in the survey. Colour, planting, door positions and later changes across the middle bays are estimates. The rear openings and low kitchen roofs are approximate.",
+    "Private homes. Keep the front doors closed, the public pavement open and the side passage beside the Blue Ball clear."
+  ],
+  "photoViews": [
+    "geograph-4059893#streets-cc/ctnterracesouth",
+    "geograph-4264014#streets-cc/ctnterraceflowers",
+    "geograph-4264014#streets-cc/ctnterracenorth",
+    "ref-aca49c5f012f3960#streets-cc/ctnterraceend"
+  ]
+}

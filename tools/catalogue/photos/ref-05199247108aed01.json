@@ -1,0 +1,49 @@
+{
+  "id": "ref-05199247108aed01",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/K6P3k9tn_UGlM6Oj9ZBkVA.pdf#page=1",
+  "aliases": [
+    "https://www.onthemarket.com/details/14262115/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0bc7519a5c201d17793044bf990bdcce88815906bf8ce8817dd02ba6ffda195",
+  "width": 1160,
+  "height": 820,
+  "views": {
+    "streets-bu/ctnsladwellrear": {
+      "name": "No. 4 Sladwell Close from the garden",
+      "targets": [
+        "w179424801"
+      ],
+      "cameraBlock": "B802",
+      "fit": "estimated",
+      "note": "The agency brochure identifies the adjoining extended house as No. 4. Its full cover retains the agency strip across the foreground grass. Fit to the two upper casements, rear folding doors, gable, eaves and neighbouring chimney, checked against the floor plan and 1 m roof survey. Estimated camera height 1.33 m in the private back garden. This is a restricted comparison station. Gates and doors remain closed in play. Exposure date unknown. Source credit Redmayne Arnold & Harris.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1866.00884,2715.87726],
+        "view": [-1868.5364144359742,2726.5829298749127],
+        "heading": 193.28409,
+        "pitch": 0.00222,
+        "rollDeg": -0.17813,
+        "vfov": 56.85422,
+        "zoom": 1.4175380372388715,
+        "viewSize": [1160,820],
+        "eyeHeight": 1.3323515291452388,
+        "eyeY": 14.80041
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "366fa9b181a618042cfb6be25a7c2959abdf0d5cae5a73f689596caaba3ebad2",
+          "elevation": 13.46805847085476,
+          "absoluteEye": 14.80041
+        },
+        {
+          "version": "after",
+          "sha256": "cc15dcf95b85a2edecfc729510ff39c3a5a39858b595c5b8b6c2b433aca396b1",
+          "elevation": 13.46805847085476,
+          "absoluteEye": 14.80041
+        }
+      ]
+    }
+  }
+}

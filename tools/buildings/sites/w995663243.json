@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "257–271 Osprey Drive",
+      "address": "257–271 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+      "windows": "Eight three-storey frontages with double and single dark-framed lights. Parapets, plate hoods and low brick garden walls across the corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+      "description": "Hockeys via Rightmove · 271 Osprey Drive, Cambridge. The three-level corner house has a flat parapet, narrow return lights, a broad canopy and low garden walls. From across Osprey Drive the lower hipped roof rises above the garden wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/163458560",
+      "description": "Hockeys, 271 Osprey Drive. Detached house with an upper studio over the double garage, rear patio, kitchen and dining area, solar panels and additional front parking."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+      "date": "2024-09-19",
+      "description": "Cooke Curtis & Co via Rightmove · 281 Osprey Drive, Cambridge. Exposure date from EXIF. Three storeys of pale brick with high dark casements and a continuous parapet over each pair. Low garden walls, a supported young tree, pavement, lamp and a short parking bay."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The original corner had the right three levels. A single hipped roof, one door on the return and a continuous run of white sashes obscured the individual street entrances, flank windows and private garden wall.",
+    "The attached outline includes the detached house at 271. The doorway, parapet, small return windows and garden wall are visible from the junction. Lower gated breaks, three intervening pairs and the detached western end are an estimate from the spacing and the continuation across w953168164.",
+    "The roof panels at the corner follow the sales description. The visibility and orientation of the concealed rear windows, solar modules and planting are estimated. Private side gates and the house doors remain closed."
+  ],
+  "photoViews": [
+    "ref-e5a08901544a21de#streets-ca/may271"
+  ]
+}

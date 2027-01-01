@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "19 and 21 Norton Close",
+      "source": "https://www.onthemarket.com/details/13159121/",
+      "windows": "A peach end wall with three upper lights continues the cream frontage. The white door sits under a slim pale canopy and a covered passage opens on its left. The drive is red block paving."
+    },
+    {
+      "name": "19 and 21 Norton Close",
+      "source": "https://www.geograph.org.uk/photo/4298617",
+      "windows": "The view from Barnwell Road on 2 January 2015 shows a terrace, a dark entrance to the passage and a low timber rail beyond the parking."
+    },
+    {
+      "name": "19 and 21 Norton Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/34a76573-69bd-460f-b841-7e28c72d16bd",
+      "windows": "The August 2012 advert records the earlier end elevation of 19 and a low store on the plot beside it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The advert offering 21 for November 2025 shows the end home missing from the outline of 19. The 2019 Environment Agency surface gives 48 samples over four metres high immediately east of that outline. Extend the front by 6.45 m on the same alignment. The rear passage gate is an estimate and remains private."
+  ],
+  "photoViews": [
+    "commons-127917022#streets-ce/norton-grove",
+    "ref-6bc8d9c9e2f32930#streets-ce/norton-21"
+  ]
+}

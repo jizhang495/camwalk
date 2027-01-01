@@ -1,0 +1,54 @@
+{
+  "id": "ref-db2f844af088f780",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/300-cambridge-science-park-cambridge_295263/projects-3-03.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/300-cambridge-science-park-cambridge/295263/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1a7b88f014ae240cb0c47d31d56d346bfa2f30ed8f6de2a4266b066d3e240a6c",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-ce/cy-300-west": {
+      "name": "300 and 302 Cambridge Science Park, shared parking court",
+      "targets": [
+        "w33831192",
+        "w33831196"
+      ],
+      "context": [
+        "w32491185",
+        "w543015665"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells Building 300 gallery. The glazed stair and projecting brick corner fill the foreground. The entrance to 302 is visible beyond. Lens correction and the foyer position are estimates. The old tenant name predates the April 2026 change of registered office and is omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1638.86,-3157.78],
+        "view": [1648.9399131621528,-3162.1840152864697],
+        "heading": 66.399,
+        "pitch": -0.024277,
+        "rollDeg": -0.1895,
+        "vfov": 70.78971,
+        "zoom": 1.0799393253232032,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.66268891823292,
+        "eyeY": 7.127
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "995b32dfd9034cc3af78a01f21678efa4a724d5243895d423fbceebbe7707d6a",
+          "elevation": 5.46431108176708,
+          "absoluteEye": 7.127
+        },
+        {
+          "version": "after",
+          "sha256": "7e254c696bc7064f45b3b64b2c741e5cfa6319ef426de5befc46a7ec9667f1a0",
+          "elevation": 5.46431108176708,
+          "absoluteEye": 7.127
+        }
+      ]
+    }
+  }
+}

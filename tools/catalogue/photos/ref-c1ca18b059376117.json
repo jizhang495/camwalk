@@ -1,0 +1,53 @@
+{
+  "id": "ref-c1ca18b059376117",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281931.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0007/P7281931.jpg"
+  ],
+  "date": "2000-07-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "da402b13592a4ef51c245240772355bc840e7c64950474728220c7f6ea9effbd",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bd/girtonearly": {
+      "name": "Girton College, Emily Davies Court",
+      "targets": [
+        "w155223723",
+        "w155223722"
+      ],
+      "context": [
+        "w155223765",
+        "w155223721"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, July 2000. Approximate station on the lawn, using the meeting of the two ranges and the cross gable. Check the eaves level, paired sashes, dormers and chimneys. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2379.477,-2751.187],
+        "view": [-2383.2864489820063,-2761.506307072352],
+        "heading": 339.738,
+        "pitch": 0.1433,
+        "vfov": 52.824,
+        "zoom": 1.5449576472018953,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.16999839782715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b27f4e4a38448acb34b7e1d948601ab9b3b21f2351b9c4a7ae03b0901e646e6e",
+          "elevation": 18.54999839782715
+        },
+        {
+          "version": "after",
+          "sha256": "6398f9fa160e41548ac92e4495fc91081fbadd7d70e7e411211b69245abb7c25",
+          "elevation": 18.54999839782715,
+          "absoluteEye": 20.16999839782715
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-e8a4eb7beac68c64",
+  "url": "https://fs-03.apex27.co.uk/data_ab80/listing_68380_0076_13cdab4a.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e8a4eb7beac68c641a0d0f8f2ddbaddc1207df4d415d0cb51c473c4a3ebe76cb",
+  "width": 1606,
+  "height": 1071,
+  "views": {
+    "streets-cb/ctn-lane-west": {
+      "name": "The oriel and gravel court at 1 Symonds Lane",
+      "targets": [
+        "w179316408"
+      ],
+      "context": [
+        "w4159762"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The brochure created on 12 March 2025 gives a January 2024 availability date. Shutter date unknown. Fitted to both gables, corner, entrance and triangular oriel at an estimated 1.32 m above the approach. The wide lens leaves some uncertainty at the sides. The June 2026 brochure takes precedence for the middle garden and east wing. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1865.38943,2474.98119],
+        "view": [-1856.983061955415,2467.8866162778527],
+        "heading": 49.83723,
+        "pitch": -0.037467,
+        "rollDeg": 0.68051,
+        "vfov": 72.90811,
+        "zoom": 1.038723881222653,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.321576860618583,
+        "eyeY": 13.09316
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "33dc02241f26dc9abf220c124674d60363caed761e0b890610e52683b2a5492e",
+          "elevation": 11.771583139381416,
+          "absoluteEye": 13.09316
+        },
+        {
+          "version": "after",
+          "sha256": "4bee94b2225b4e39ebac51ce0907ca5e0c89ec91480dbddbec3afe8d4f55d8d3",
+          "elevation": 11.771583139381416,
+          "absoluteEye": 13.09316
+        }
+      ]
+    }
+  }
+}

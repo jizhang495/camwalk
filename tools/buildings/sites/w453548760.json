@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick pair",
+      "address": "8 Otter Close, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "windows": "A broad upper casement and a narrow landing window light the taller half. The room above the lower garage has a separate window. The roof panels face the parking court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562213. Across the meadow the red detached house and the lower pair lead to the pale terrace and two sets of balconies on the higher return."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-22-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated elevated view. The garage links, divided roofs, narrow planting beds and stepped groups overlook the park."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-21-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated view towards the meadow. The panel arrays, paired roof lights and Juliet rails are visible above the rear gardens."
+    }
+  ],
+  "issues": [
+    "The wide hipped block in the park view obscured the drop between the bedroom over the garage and the main ridge.",
+    "The eaves continue past the garage. The ridge steps lower next to the taller detached house at No 10.",
+    "The Environment Agency one-metre surface survey constrains the ridges and eaves. Rear windows, screen depth and individual planting positions are estimates. The house and garage remain private."
+  ],
+  "photoViews": [
+    "geograph-7562213#streets-cd/pax1"
+  ]
+}

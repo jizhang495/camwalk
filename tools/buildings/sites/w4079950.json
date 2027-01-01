@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "John Lewis Distribution Centre",
+      "address": "40 Hauxton Road, Trumpington",
+      "source": "https://www.johnlewis.com/our-shops/events/warehouse-cambridge",
+      "windows": "The timber-framed west bays sit behind a long bank of metal sunshades. Two glazed doors serve the taller end, under a glass canopy and three slender columns."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.johnlewis.com/our-shops/events/warehouse-cambridge",
+      "description": "John Lewis identifies its Cambridge warehouse on Hauxton Road. The clearance event concerns temporary public access."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington,_John_Lewis_Customer_Collection_-_geograph.org.uk_-_6415431.jpg",
+      "date": "2020-03-16",
+      "photographer": "John Sutton",
+      "description": "From the service road. The entrance has a pale nameboard on the glazed tower, twin doors, a thin canopy and protective bollards. A darker freestanding sign marks collections. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:John_Lewis_service_building_-_geograph.org.uk_-_645386.jpg",
+      "date": "2007-12-24",
+      "photographer": "Sebastian Ballard",
+      "description": "Reverse angle along the sunshades. Timber around the lower glazing, projecting blades, a narrow metal canopy and formerly separate lettering. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Park_and_Ride_-_geograph.org.uk_-_767854.jpg",
+      "date": "2008-04-15",
+      "photographer": "Sebastian Ballard",
+      "description": "From beyond the parking. The raised corner of the warehouse is the prominent break in the roofline. Geograph, CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The former red-brick box and high ribbon window missed the collection entrance, timber glazing and silver fins. The folded warehouse roof, glazed corner, east canopy and parking layout follow the one-metre Environment Agency return and the two oblique photographs. The rear cladding and loading elevations are estimates.",
+    "The 2020 pale nameboard takes precedence over the 2007 lettering. The collection counter, parcels and display layout are estimates. Both entrance pairs and the warehouse remain closed.",
+    "Bays are partly occupied for scale. The gate arm stands up beside the drive to keep the mapped way clear."
+  ],
+  "photoViews": [
+    "geograph-6415431#streets-bz/paj1",
+    "geograph-645386#streets-bz/paj2"
+  ]
+}

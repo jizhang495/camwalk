@@ -1,0 +1,146 @@
+{
+  "id": "ref-99828b93088fabee",
+  "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/64041c9a-1e2b-4fea-9a94-8ac5e90e80c9/1792752976937-372a13054723ac5a961875a5d6504cb5.jpeg",
+  "aliases": [
+    "https://www.trumpingtongroup.com/property/residential/flat-3-34-38-high-street-cambridge-cb2-9ls-united-kingdom"
+  ],
+  "date": "2026-10-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68d993aa360645c437c9b05e9c9cc83602654d8040ad2362f6c418efb1efefd4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bj/pas1b": {
+      "name": "Sloane Court, 34–38 High Street from the east",
+      "targets": [
+        "w150898911"
+      ],
+      "context": [
+        "w45132758",
+        "w150907269",
+        "w150898910"
+      ],
+      "fit": "estimated",
+      "note": "Trumpington Group, Flat 3 Sloane Court. Camera date from original EXIF. Fit from the broad door screen, casements, ridge, gate rails and eaves. Agent photograph across High Street beyond the playable perimeter. Link only. Refit to the mapped Trumpington Mews opening, about five metres north of the height survey.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-318.056,3250.05],
+        "view": [-329.05432464672026,3250.24197647081],
+        "heading": 269,
+        "pitch": 0.07002,
+        "rollDeg": 0.02,
+        "vfov": 35.558,
+        "zoom": 2.392956711653877,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.772593947887417,
+        "eyeY": 14.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9058f8291b90b65b6f769dc63fa67247561a2bd4219fc5f78ec30dad5d2fedd",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        },
+        {
+          "version": "after",
+          "sha256": "cf2d6d2eea1e517dcc85627939049a578e850b69d54b929700d4df9d99d81237",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        }
+      ]
+    },
+    "streets-bj/pas1b-4x": {
+      "name": "Sloane Court, 34–38 High Street from the east · 4×",
+      "targets": [
+        "w150898911"
+      ],
+      "role": "support",
+      "context": [
+        "w45132758",
+        "w150907269",
+        "w150898910"
+      ],
+      "status": "Zoom control",
+      "note": "Trumpington Group, Flat 3 Sloane Court. Camera date from original EXIF. Fit from the broad door screen, casements, ridge, gate rails and eaves. Agent photograph across High Street beyond the playable perimeter. Link only. Refit to the mapped Trumpington Mews opening, about five metres north of the height survey. Same position, 4× diagnostic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-318.056,3250.05],
+        "view": [-329.05432464672026,3250.24197647081],
+        "heading": 269,
+        "pitch": 0.07002,
+        "rollDeg": 0.02,
+        "vfov": 9.1666,
+        "zoom": 9.571876502710829,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.772593947887417,
+        "eyeY": 14.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "132259b399a8ed96a416f79c65fc764e3008132aecb4a49dfdc8afd444d47080",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        },
+        {
+          "version": "after",
+          "sha256": "dbe7c770041f5e74ad7c105e84d23fc0ec3b513920ecd96fff832515a128d69f",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        }
+      ]
+    },
+    "streets-bp-current/pam1": {
+      "name": "40B Trumpington Mews through the Sloane Court gap",
+      "targets": [
+        "w150898912"
+      ],
+      "role": "support",
+      "context": [
+        "w4079992",
+        "w871616212",
+        "w150898910",
+        "w150898911"
+      ],
+      "status": "Detail control",
+      "note": "Control from the same eye as pas1b. A tighter view turned towards the office in the left margin of the October 2026 Sloane Court exterior. The gap, paired openings, downpipe and roof glazing are visible here. Source credit Trumpington Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -318.056,
+          3250.05
+        ],
+        "view": [
+          -328.0126342391871,
+          3254.726049040274
+        ],
+        "heading": 244.8433,
+        "pitch": 0.02638,
+        "rollDeg": 0,
+        "vfov": 10.8,
+        "zoom": 8.11747163143565,
+        "viewSize": [
+          1024,
+          683
+        ],
+        "eyeHeight": 1.772593947887417,
+        "eyeY": 14.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46bb3ed09c05fce53fcfe3db57bca2ba9562574589e6b670bb9093af4dc95544",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        },
+        {
+          "version": "after",
+          "sha256": "19ba204b6dfdaeee4419cf479288a7ed8bd1f62c0e4902e9b3681c0ff4d67621",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        }
+      ]
+    }
+  }
+}

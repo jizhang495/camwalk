@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Northern studio on the Porter Road bend",
+      "address": "Northern studio on the Porter Road bend, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "windows": "A wide private sectional door and a narrow entrance under two upper casements. Grey hip and narrow rainwater goods on pale brick."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Hipped garage with an upper floor at the other end of Porter Road. This provides a local example of the materials and door types."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "From the bend the original massing and two levels agreed with the survey. A domestic door and regular sash grid faced the kerb. The shallow hip and broad lower opening are inferred from matching studios on Porter Road.",
+    "The last returns reach about 6.5 m above the ground. The upstairs room use and width of the door remain uncertain. Both openings are private. No entrance crosses the public route on w650349222."
+  ]
+}

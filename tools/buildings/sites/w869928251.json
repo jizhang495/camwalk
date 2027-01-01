@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cb413937-bb55-43cd-88ea-eac58ce27c9e",
+      "description": "4 Chambers Drive via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928251",
+      "description": "Mapped footprint of w869928251. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 4 Chambers Drive. The left-hand house in the pair has a red two-light door at the outer end and a brick panel between the paired white casements near the party line. A flat-capped dormer breaks the clay roof.",
+    "The paved apron and planted margin leave the service lane clear. The hip lengths, door shade and rear glazing are approximate."
+  ],
+  "photoViews": [
+    "ref-fb4dba8cba9b6f69#streets-be/oc4"
+  ]
+}

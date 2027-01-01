@@ -1,0 +1,58 @@
+{
+  "id": "geograph-7106414",
+  "url": "https://www.geograph.org.uk/photo/7106414",
+  "photographer": "John Sutton",
+  "date": "2022-02-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "15021dc101b532a11e434637bd0eda71b887fbd56ff1f0401175a334c1ff5a6c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/10/64/7106414_efe115f4.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-bk/fdgreen": {
+      "name": "Green End by the Plough turning, Nos. 3, 5 and 7",
+      "targets": [
+        "w211724220",
+        "w607106569",
+        "w607106570"
+      ],
+      "context": [
+        "w3702216",
+        "w588359438",
+        "w1349236518",
+        "w211724252",
+        "w588359439"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Winter view from the recreation ground side of the road. Fit the end stacks, shared white front, gutter and doors. The thatch and later garage are more oblique and partly obscured. Private houses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3490.12,-2203.27],
+        "view": [3481.0807895050743,-2197.0016131558086],
+        "heading": 235.26,
+        "pitch": 0.0281,
+        "vfov": 42.18,
+        "zoom": 1.9896082184975747,
+        "viewSize": [1200,857],
+        "eyeHeight": 1.8940923829674778,
+        "eyeY": 6.323
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d508962f28807429eedef25ccf660c032f1f486ea3a52aefa06dfe2ec4732159",
+          "elevation": 4.428907617032523,
+          "absoluteEye": 6.323
+        },
+        {
+          "version": "after",
+          "sha256": "53c40c33a0495df877afa3187495e17b39cfcb103ac5f92fa1f3cd6a5c7e5008",
+          "elevation": 4.428907617032523,
+          "absoluteEye": 6.323
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-d496ef800f9a5b0a",
+  "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-22-1024x1024.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c2c422bd246e86cda0b2915ed0c2a457a91a81dcc907486f716bbbb71942c516",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/psr-patio": {
+      "name": "Spens Avenue, sheltered garden at the bend",
+      "targets": [
+        "w176193814"
+      ],
+      "context": [
+        "w192964748"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Fit to the roofline, lower doors, windows and brick corners. Black boarding and roof panels on the neighbour to the west. The trees and camera position are approximate. Private garden. Source credit Hockeys, Cambridge, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1217.85,544.68],
+        "view": [-1223.106072397492,535.0169930688049],
+        "heading": 331.45657,
+        "pitch": 0.01616,
+        "vfov": 57.887027,
+        "zoom": 1.3875188143013621,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.5900323977470476,
+        "eyeY": 7.670875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "959674e1b380b833bb93a2e739e103a9e9f9f6bfd6cff4d0cd709a0233bc7c79",
+          "elevation": 6.080842602252952,
+          "absoluteEye": 7.670875
+        },
+        {
+          "version": "after",
+          "sha256": "132bf85c3417b53cecede945ac006c01bbb0f75e188b90f8c7edc4fbd0178c3e",
+          "elevation": 6.080842602252952,
+          "absoluteEye": 7.670875
+        }
+      ]
+    },
+    "streets-cf/psr-patio-4x": {
+      "name": "Spens Avenue, sheltered garden at the bend at 4×",
+      "targets": [
+        "w176193814"
+      ],
+      "role": "support",
+      "context": [
+        "w192964748"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Check the opening divisions, terrace and glimpse of the room. Source credit Hockeys, Cambridge, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1217.85,544.68],
+        "view": [-1223.106072397492,535.0169930688049],
+        "heading": 331.45657,
+        "pitch": 0.01616,
+        "vfov": 15.743083,
+        "zoom": 5.550075128493638,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.5900323977470476,
+        "eyeY": 7.670875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7f8263712f320164e18fa0e67e0a088bd1fd17087f0f25f8217e1fb3d8612fe",
+          "elevation": 6.080842602252952,
+          "absoluteEye": 7.670875
+        },
+        {
+          "version": "after",
+          "sha256": "95ad0537cfeda9bb2b845d1ed61bb4f2e5362760cd9d934f07da53decf8142e0",
+          "elevation": 6.080842602252952,
+          "absoluteEye": 7.670875
+        }
+      ]
+    }
+  }
+}

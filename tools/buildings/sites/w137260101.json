@@ -1,18 +1,42 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
-      "name": "Front Court side",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "name": "Lee Court side, staircases P to M",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=11",
+      "windows": "Above the projecting brick porches, dark casements sit in stepped lead boxes. The lower windows have split bronze frames and long pale curtains."
     },
     {
-      "name": "Lee Court side",
-      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf"
+      "name": "East Court side at staircase M",
+      "source": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3774-1024x683.jpg",
+      "windows": "A recessed stair entrance, lamp and small red plate sit between brick piers. A narrow vertical stair light rises between wider bedroom windows."
     },
     {
       "name": "Roof",
       "source": "https://www.wolfson.cam.ac.uk/about/our-history"
     }
   ],
-  "issues": ["Both ends are estimated."],
-  "lastVerified": "2026-12-25"
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "description": "Cambridge Colleges gallery. The view looking north towards Bredon House includes the western entrance at M. The dates of exposure are not confirmed."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf",
+      "description": "Wolfson College, Accommodation Guide 2026–27, pp. 11–12. Staircases M to P are independent and have entrances on both sides of the range. The guide identifies rooms facing Lee Court and East Court."
+    }
+  ],
+  "issues": [
+    "The EA survey of December 2019 informs the roof levels. The end windows, rear entrances away from M and details of the two roof lights are estimated.",
+    "Desk, lamp and bookshelf positions in the private rooms are estimates. The stairs and circulation remain closed. The low beds along both courts are approximate."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-161ccadcbe87b3af#streets-bk/wbp-east-b",
+    "ref-161ccadcbe87b3af#streets-bk/wbp-east-b-4x"
+  ]
 }

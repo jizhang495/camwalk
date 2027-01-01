@@ -149,8 +149,21 @@ test('Magdalene Bridge carries both mapped pavements on the same deck, with rail
     const f = way(id)
     const path = regionalDeck(f, 0)!
     assert.equal(path.length, road.length)
+    if (side === 1) {
+      // The last piece of iron meets the north pier. Leave the rest
+      // of the dry approach open to the shops on the west side.
+      const last = path.filter((strip) => strip.rails).at(-1)!
+      near(last.d[0], -73.89, 0.15)
+      near(last.d[2], -652.96, 0.15)
+      assert.ok(last.end < path.at(-1)!.end - 7)
+      // Shoppers can walk back up from the forecourt without jumping.
+      for (const { start, a } of path) {
+        if (start < 20) continue
+        assert.ok(a[1] - terrainHeight(a[0], a[2]) < 0.2)
+      }
+    }
     for (const [i, strip] of path.entries()) {
-      assert.equal(strip.rails, side)
+      assert.equal(strip.rails, side === 1 && strip.start > 17.4 ? 0 : side)
       assert.ok(streetClear((strip.a[0] + strip.b[0]) / 2, (strip.a[2] + strip.b[2]) / 2))
       assert.equal(road[i].rails, 0)
       assert.deepEqual(side === 1 ? strip.b : strip.a, side === 1 ? road[i].a : road[i].b)

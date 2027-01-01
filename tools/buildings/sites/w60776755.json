@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=6",
+      "description": "Bidwells, 161 Cambridge Science Park, March 2026. The aerial looking north shows the two pale hips of 163 and the marked upper deck beside the parking aisle. Photograph date unknown."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=12",
+      "description": "Bidwells, March 2026. The oblique view includes the short west gable at 163, the tree belt and the foreground deck with white rails, a corner planter and an array over the stair."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, May 2026 submission, existing development schedule. Units 161, 162 and 163 are all one storey. The adjacent parking provision is recorded separately."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier flat roof was unmarked. The 2022 Environment Agency TL4560 surface puts the open parking deck about 2.7 m above the foundation. There is a sloping return over a 20 m run parallel to w125505907, and a raised corner structure with a roof around 5.4 m.",
+    "Only the upper rail, markings and part of the corner roof are clear in the oblique photograph. The exposed lower structure, stair enclosure, panels, barriers and parking layout are estimates. The deck remains closed within the original building boundary. The service roads w125421079, w125505907, w543015666 and w125505911 are unchanged."
+  ]
+}

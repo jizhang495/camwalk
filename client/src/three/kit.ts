@@ -821,7 +821,7 @@ export class Kit {
       pixelsPerMetre?: number
       raised?: boolean
       smallCaps?: boolean
-      vertical?: boolean
+      vertical?: boolean | 'up'
     }
   ) {
     const width = Math.max(
@@ -881,7 +881,7 @@ export class Kit {
     }
     const mesh = new T.Mesh(new T.PlaneGeometry(w, h), material)
     mesh.rotation.y = yaw
-    if (style?.vertical) mesh.rotateZ(-Math.PI / 2)
+    if (style?.vertical) mesh.rotateZ(style.vertical === 'up' ? Math.PI / 2 : -Math.PI / 2)
     mesh.position.set(x, y, z)
     this.mountSign(mesh)
   }

@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5a68e8e9-977d-456e-9db0-1332a45ff2fe",
+      "description": "haart Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ecb48f3c-b8ab-4374-818e-2092e45c2ab1",
+      "description": "27 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928197",
+      "description": "Mapped footprint of w869928197. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/207099944",
+      "description": "Walk from Graham Road to the entrance on the splay."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 17–27 Graham Road. The angled front has a deeper blue central projection between pale returns, two columns of small square lights and a narrow brick spandrel. Cross-braced glass guards appear around the corner in the view from the east.",
+    "The first comparison had an undifferentiated corner and unplanted lawn. The folded roof, rear lights and iron rail positions are estimated. Keep the footway to the communal door clear and the private staircase closed."
+  ],
+  "photoViews": [
+    "ref-527265e1cc65ffb1#streets-be/og27",
+    "ref-9bd31ad90e14defa#streets-bc/og23"
+  ]
+}

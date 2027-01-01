@@ -1,0 +1,51 @@
+{
+  "id": "ref-8bff8c4850b5fb68",
+  "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Witherford-Watson-Mann-Ryle-Yard-ph-David-Grandorge-03.jpg",
+  "photographer": "David Grandorge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a5f34545c22a1f546c2dff77d9aea7714bb29a327f98221f93058fc30139b498",
+  "width": 1200,
+  "height": 1616,
+  "views": {
+    "streets-ce/pry-ridgeway": {
+      "name": "Ridgeway Corner, the cycle store and recessed entrance",
+      "targets": [
+        "w501347120",
+        "w501347122"
+      ],
+      "context": [
+        "w501350501",
+        "w501347162"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Published in Architecture Today, 6 March 2018. No exposure date. The calibrated camera approximates straightened verticals at a standing eye height, with about 34 px RMS at source width. Use the left corner, dense two-light upper openings, barred cycle store and recessed red-brick base. The photograph predates the hotel behind the yard. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2108.47242,-1628.18577],
+        "view": [-2109.5641455871805,-1639.1314602588322],
+        "heading": 354.304144,
+        "pitch": 0.2714271,
+        "vfov": 50.255196,
+        "zoom": 1.6360158485973886,
+        "viewSize": [900,1212],
+        "eyeHeight": 1.609863305605053,
+        "eyeY": 17.47
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66e496adf48b6167374faef5afb206dd3466658c505398f40fb1bfb1dbef006a",
+          "elevation": 15.860136694394946,
+          "absoluteEye": 17.47
+        },
+        {
+          "version": "after",
+          "sha256": "781787c72a349921e6a6497676dbf02516b7f1f64b3ed2e6a8d6cd590b461e1a",
+          "elevation": 15.860136694394946,
+          "absoluteEye": 17.47
+        }
+      ]
+    }
+  }
+}

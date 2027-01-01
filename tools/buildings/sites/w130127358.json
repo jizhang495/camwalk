@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "29 Frank’s Lane",
+      "address": "29 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d64fee1c-0ff3-4345-92cb-15718b75ca3f",
+      "windows": "Pale render surrounds the canted bay. A single broad casement breaks the upper wall. The central pipe marks the change to the brick half of the pair."
+    }
+  ],
+  "issues": [
+    "The photograph shows only the upper part of the entrance behind a white wall. The door and lower sill are estimated. The shallow roof in the rear survey is treated as a flat extension."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-a3bcb8d1a1b66c85#streets-cg/ger-franks-31"
+  ]
+}

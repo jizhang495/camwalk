@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "8 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/60f89949-fd3f-41f1-8998-14105d8545c9",
+      "windows": "The right half of a pair has a white door, a shallow concrete hood and a square lower window in the sloping brick store. A gravel apron sits behind two short stretches of hedge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The roof over the side store and the concealed half of the hedge are estimated."],
+  "photoViews": [
+    "ref-6588f4f79c5b0f55#streets-bu/stanesfield-8"
+  ]
+}

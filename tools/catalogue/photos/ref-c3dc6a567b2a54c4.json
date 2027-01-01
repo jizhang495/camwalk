@@ -1,0 +1,55 @@
+{
+  "id": "ref-c3dc6a567b2a54c4",
+  "url": "https://www.onthemarket.com/details/16306114/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16306114/1553276668/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba362663e6b5c5a2e20410366627c9bd4fa226972a0da6ab3b6d028ce038699e",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cg/rawlyn-close-4": {
+      "name": "Rawlyn Close · 4 and 2",
+      "targets": [
+        "w430080372",
+        "w169584651",
+        "w3752186"
+      ],
+      "context": [
+        "w169584639",
+        "w54202525"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "Number 4 is legible on the cream wall and the brown door. The black garage and slab hood belong to the existing house. The 2026 side and rear extension application does not establish construction. The northward change in grade and the ridge return constrain the view. Estimated lens height 1.64 m above game terrain. No private access implied. Source credit Hockeys via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3002.99478,-821.5754],
+        "view": [2999.0479348758754,-811.3078582510625],
+        "heading": 201.02677,
+        "pitch": 0.0975,
+        "rollDeg": 0.27133,
+        "vfov": 50.8151,
+        "zoom": 1.6154374677178016,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.6412959781628862,
+        "eyeY": 7.81179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f58454f374ccf4941ddbc9c19d65fe8280bff849d3446f920011ca964dd602af",
+          "elevation": 6.170494021837114,
+          "absoluteEye": 7.81179
+        },
+        {
+          "version": "after",
+          "sha256": "b112e19d6bf63328a2cb083794efa5e673dc654b10dc91d830ab56272cb56a70",
+          "elevation": 6.170494021837114,
+          "absoluteEye": 7.81179
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "ref-4973ce1d2968d065",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/e3c1313d-3d20-5e45-aabb-e4018b6c836f",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a8cef5850e5129885f23eb1b6af7d900fea995cbc8101d6ff8c08784f195bac9",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-ca/mathslink": {
+      "name": "Pavilion A on the walkway from B",
+      "targets": [
+        "w12861748"
+      ],
+      "context": [
+        "w12861611",
+        "w135774045"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey identifies neither the individual photographer nor the reuse terms. Pixel 7 EXIF 12:38:54, 24 mm equivalent. Fit against the two steel doors, closer bars, pulls and sill. Looking from B toward A inferred from survey order and the gallery through the glass. Deck level and doorway recess estimated. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1100.01298566,-696.40832699],
+        "view": [-1090.1426912365714,-691.5526820282222],
+        "heading": 116.19466277,
+        "pitch": -0.09282333,
+        "rollDeg": -0.64307035,
+        "vfov": 52.83101241,
+        "zoom": 1.5447203636552536,
+        "viewSize": [1195,900],
+        "eyeHeight": 4.638141705358897,
+        "eyeY": 6.94987549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deeabace050e1ab6c54e52963f1a72bf23a1dea83e368b79ad3c76dfa73c01a7",
+          "elevation": 2.3117337846411035,
+          "absoluteEye": 6.94987549
+        },
+        {
+          "version": "after",
+          "sha256": "5815a163d7d0d2777feba06bcd783613703bebafed2f4a7b8e20c8b7254b2efb",
+          "elevation": 5.580000114440918,
+          "absoluteEye": 6.94987549
+        }
+      ]
+    },
+    "streets-ca/mathslink-4x": {
+      "name": "Pavilion A on the walkway from B, closer and pulls at 4×",
+      "targets": [
+        "w12861748"
+      ],
+      "role": "support",
+      "context": [
+        "w12861611",
+        "w135774045"
+      ],
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "The survey identifies neither the individual photographer nor the reuse terms. Pixel 7 EXIF 12:38:54, 24 mm equivalent. Fit against the two steel doors, closer bars, pulls and sill. Looking from B toward A inferred from survey order and the gallery through the glass. Deck level and doorway recess estimated. Fourfold crop for the meeting stiles and pulls. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1100.01298566,-696.40832699],
+        "view": [-1090.1426912365714,-691.5526820282222],
+        "heading": 116.19466277,
+        "pitch": -0.09282333,
+        "rollDeg": -0.64307035,
+        "vfov": 14.15811556,
+        "zoom": 6.178881454929947,
+        "viewSize": [1195,900],
+        "eyeHeight": 4.638141705358897,
+        "eyeY": 6.94987549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2727981a4d1554a4b2564c067b1b31af9dcde0b80db631264ccba4ca7892cf66",
+          "elevation": 2.3117337846411035,
+          "absoluteEye": 6.94987549
+        },
+        {
+          "version": "after",
+          "sha256": "b8212a83fcd1201e50254bdfe8e00ccdb056a6f2495ae5db046b882749f0ca98",
+          "elevation": 5.580000114440918,
+          "absoluteEye": 6.94987549
+        }
+      ]
+    }
+  }
+}

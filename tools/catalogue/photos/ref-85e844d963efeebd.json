@@ -1,0 +1,46 @@
+{
+  "id": "ref-85e844d963efeebd",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/IMG_1134-2-1024x768.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "05c06360ed5eb094a4d67b3ab51427f7618ad9170421f0560780d965ecaa1d8c",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/gc-rec-jumps": {
+      "name": "Grantchester · inset trampolines",
+      "targets": [
+        "w4159720"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated from the two flush circles and three uprights looking towards the ramp. Rubber mat height and parallel bars viewed from the path side. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1818.35563,2792.40436],
+        "view": [-1807.4060224226268,2791.3526500107296],
+        "heading": 84.51357,
+        "pitch": -0.37066,
+        "rollDeg": -1.79562,
+        "vfov": 49.94049,
+        "zoom": 1.6477716352648186,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.695728261273505,
+        "eyeY": 14.35792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3161e1a47bda491ad302ed14835d73a49d63a0aa1763fe01a53d34fa28b7803",
+          "elevation": 12.662191738726495,
+          "absoluteEye": 14.35792
+        },
+        {
+          "version": "after",
+          "sha256": "73506e554f2bb3db3d65c50611c45ff644e0c8be3d1b48ee06c3e244f0f5c4db",
+          "elevation": 12.662191738726495,
+          "absoluteEye": 14.35792
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "6 Galfrid Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/053d6015-59bb-43cd-bd7d-8de5d6795e43",
+      "windows": "The side gable, a stair casement and the flat utility connection with a narrow upper light are visible beyond 4. The photograph dates to 15 June 2023."
+    },
+    {
+      "name": "6 Galfrid Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Barnwell,_Galfrid_Road_-_geograph.org.uk_-_6518384.jpg",
+      "windows": "The 2020 street view shows a white fanlight door under a short tiled canopy, two slim lower windows and two matching upper casements. A silver birch stands beside the broad concrete drive."
+    },
+    {
+      "name": "6 Galfrid Road",
+      "source": "https://www.cambridge.gov.uk/media/wptjq1k2/schedule-2569-cambridge-city-council.pdf",
+      "windows": "Galfrid sites and trees page 155. Rawlyn page 181, Rawlyn Court page 180. Avoid treating tree work as completed."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2023 view supersedes the 2020 view of the utility connection at the garage of 4. Setbacks of the drive and the tree are estimates. The house and its rear stay private."
+  ],
+  "photoViews": [
+    "commons-150717539#streets-cd/galfrid-school"
+  ]
+}

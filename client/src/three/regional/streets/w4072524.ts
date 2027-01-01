@@ -1,0 +1,360 @@
+import type { StreetStudy } from '../streetStudies'
+
+// Low ridge ends and two short garage links behind the front line.
+// TL4555 gives 6.1–6.2 m below the ridge tiles, 2.5–2.6 m over the links.
+// The inset doors face the drives. No photograph looks down the entire passage.
+// https://www.rightmove.co.uk/house-prices/details/296c0919-75be-49fe-ab5d-14bfc5b6b0f6
+// https://www.rightmove.co.uk/house-prices/details/6c0557d6-f6c8-4405-a5b2-6f76ddf6cbaf
+const garage = {
+  eaves: 2.58,
+  roof: 'flat',
+  cover: 'felt:#656066',
+  wall: 'brick:#957663',
+  trim: '#292c2d',
+  garage: true,
+  paint: '#e3dfd2',
+} as const
+
+// The rendered pair beside the end of Ascham Road. Cambridge Carbon
+// Footprint's 2014 Open Eco Homes study shows the left semi from the
+// corner and both rear pitches. TL4555 confirms the stepped back roofs.
+// https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/Redfern-Ascham-Road-Case-Study-FINAL.pdf
+export default {
+  // The grass breaks at the garden walk and at the side lane.
+  // West Chesterton tree consultation 2571 (May 2026), sheet 46.
+  verges: [
+    [0, 1, 26.34, 35.83],
+    [0, 1, 37.53, 41.54],
+    [0, 1, 56.45, 61.68],
+    [0, 1, 65.36, 66.83],
+    [0, 1, 68.54, 75.9],
+    [0, -1, 103.58, 109.09],
+    [0, -1, 116.47, 122.29],
+    [0, -1, 123.96, 131.26],
+  ],
+  homes: [
+    {
+      type: 'timberedSemi',
+      edge: 1,
+      flatBacks: false,
+      eaves: 5.59,
+      ridge: 8.66,
+      ridgeAt: 4.24,
+      overhang: 0.32,
+      wall: 'render:#e2dbcb',
+      upper: 'render:#e2dbcb',
+      cover: 'plain:#604337',
+      frame: '#89958b',
+      trim: '#808d84',
+      gutter: '#383332',
+      door: 1.866,
+      porchSize: [1.78, 0.27],
+      heads: [2.61, 5.09],
+      tall: [1.76, 1.45],
+      upperWindows: [[0.23, 1.04, 2, 5.03, 1.27]],
+      bay: {
+        at: 0.668,
+        wide: 3.19,
+        out: 0.817,
+        apron: 'tile:#985b43',
+        base: 'render:#ded8c9',
+        paint: '#879489',
+      },
+      gables: [{ wide: 3.41, out: 0.971, top: 7.02, low: 5.323, wall: 'dash:#c3b9a4', timber: '#7c8983' }],
+      stack: 'far',
+      stackWall: 'brick:#7a4c39',
+      stackHigh: 0.87,
+      pots: 5,
+      footway: 6.52,
+      crossing: 4.45,
+      garden: 'open',
+      dividerHigh: 0.51,
+      screen: false,
+      bins: false,
+      drive: 'none',
+      homes: [
+        [
+          'w179453979',
+          'L',
+          {
+            paint: '#8c5b35',
+            paving: 'flags',
+            depth: 7.52,
+            loft: ['light'],
+            roofLights: [0.459],
+            walls: {
+              left: { lower: [[0.28, 0.84, 1]], upper: [[0.54, 0.55, 1, 4.42, 1.75]] },
+              rear: {
+                lower: [],
+                upper: [
+                  [0.226, 2.12, 3, 5.07, 1.15],
+                  [0.694, 1.31, 2, 5.07, 1.15],
+                ],
+              },
+            },
+            rear: {
+              eaves: 2.71,
+              ridge: 3.69,
+              roof: 'lean',
+              cover: 'plain:#8d4633',
+              walls: {
+                rear: {
+                  lower: [
+                    [0.25, 2.29, 3, 2.38, 2.21],
+                    [0.693, 2.29, 3, 2.38, 2.21],
+                  ],
+                },
+              },
+            },
+            fences: [
+              ['wall', [-2.88, 0.12], [-0.11, 0.12], 1.81],
+              ['wall', [-2.88, 0.12], [-2.88, 8.46], 1.81],
+            ],
+          },
+        ],
+        [
+          'w179453984',
+          'R',
+          {
+            paint: '#5b6557',
+            paving: 'concrete',
+            drive: 'side',
+            wall: 'render:#dedfd8',
+            upper: 'render:#dedfd8',
+            depth: 8.13,
+            garden: 'hedge',
+            leaves: '#5f6a45',
+            rear: [2.66, 3.11, 'lean'],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'lowSemi',
+      edge: 3,
+      ridges: 'across',
+      roof: 'gable',
+      eaves: 5.31,
+      ridge: 6.28,
+      cover: 'concrete:#65554a',
+      overhang: 0.13,
+      trim: '#ebe8df',
+      gutter: '#34393a',
+      pipe: '#dedfd5',
+      wall: 'brick:#725044',
+      upper: 'tile:#994e43',
+      sides: 'brick:#b48261',
+      quoins: 'brick:#b68764',
+      split: 2.26,
+      frame: '#f2f2ee',
+      glazing: 'mixed',
+      heads: [2.19, 4.96],
+      tall: [1.65, 1.21],
+      lower: [
+        [0.214, 1.31, 1],
+        [0.722, 2.28, 2],
+      ],
+      upperWindows: [
+        [0.214, 1.31, 1],
+        [0.722, 2.28, 2],
+      ],
+      doorStyle: 'none',
+      door: -0.74,
+      porch: 'none',
+      garden: 'open',
+      paving: 'concrete',
+      drive: 'side',
+      footway: 6.27,
+      crossing: 4.45,
+      screen: false,
+      bins: false,
+      homes: [
+        [
+          'w166075630',
+          'R',
+          {
+            add: [{ at: [5.91, 8.4, 4.18, 10.15], wing: garage }],
+            walls: {
+              left: { upper: [[0.39, 0.83, 1]] },
+              right: { door: 0.206, upper: [[0.62, 0.92, 1]] },
+            },
+            fences: [['hedge', [-1.14, -6.48], [2.04, -6.48], 0.65]],
+            paving: 'gravel',
+            stack: 'middle',
+            stackWall: 'brick:#89614e',
+            stackHigh: 0.82,
+            pots: 1,
+          },
+        ],
+        [
+          'w166075647',
+          'L',
+          {
+            upper: 'tile:#574a40',
+            add: [{ at: [-2.47, 0, 4.24, 10.84], wing: garage }],
+            walls: {
+              left: { door: 0.79, upper: [[0.43, 0.85, 1]] },
+              right: { upper: [[0.68, 0.82, 1]] },
+              rear: {
+                lower: [
+                  [0.264, 2.53, 3, 2.21, 2.14],
+                  [0.784, 1.24, 1, 2.14, 0.91],
+                ],
+                upper: [
+                  [0.266, 2.53, 3],
+                  [0.784, 1.24, 1],
+                ],
+              },
+            },
+            stack: 'middle',
+            stackWall: 'brick:#88614c',
+            stackHigh: 0.79,
+            pots: 1,
+          },
+        ],
+        [
+          'w166075658',
+          'L',
+          {
+            add: [
+              {
+                at: [-2.39, 0, 4.25, 9.98],
+                wing: { ...garage, garage: false, walls: { front: { lower: [] } } },
+              },
+            ],
+            walls: {
+              left: { door: 0.808, upper: [[0.37, 0.77, 1]] },
+              right: { lower: [], upper: [] },
+            },
+            fences: [['fence', [-2.43, 0], [-1.49, 0], 1.68]],
+            garden: 'beds',
+            drive: 'none',
+          },
+        ],
+      ],
+    },
+    // Corner with Gurney Way. Two shallow cross-ridges with a lower
+    // recessed link, in front of the much higher hipped house next door.
+    // https://www.rightmove.co.uk/house-prices/details/eecbd940-3ef2-4844-9c73-55643667a9c0
+    {
+      type: 'detached',
+      edge: 1,
+      footway: 6.55,
+      crossing: 4.45,
+      screen: false,
+      bins: false,
+      porch: 'none',
+      garden: 'hedge',
+      drive: 'none',
+      frame: '#efede6',
+      trim: '#d4cec1',
+      pipe: '#3b3734',
+      gutter: '#393431',
+      homes: [
+        [
+          'w166075652',
+          'L',
+          {
+            depth: 5.21,
+            eaves: 5.33,
+            ridge: 6.88,
+            ridgeAt: 2.57,
+            roof: ['hip', 'gable'],
+            overhang: 0.26,
+            wall: 'brick:#98654e',
+            upper: 'dash:#c9b89d',
+            split: 3.26,
+            cover: 'plain:#655349',
+            doorStyle: 'none',
+            door: 1.48,
+            paint: '#273650',
+            drive: 'front',
+            garden: 'open',
+            gardenWall: 'brick:#995f47',
+            leaves: '#98ac53',
+            paving: 'concrete',
+            heads: [2.4, 5.03],
+            tall: [1.61, 1.28],
+            lower: [[0.166, 2.35, 0]],
+            upperWindows: [[0.172, 1.46, 2]],
+            walls: {
+              right: { lower: [], upper: [] },
+              left: { upper: [[0.438, 0.78, 1]] },
+            },
+            stack: 'right',
+            pots: 2,
+            stackHigh: 1.12,
+            stackIn: 0.21,
+            stackLong: 0.6,
+            stackWall: 'brick:#83523f',
+            bay: {
+              at: 0.7,
+              storeys: 2,
+              top: 'roof',
+              wide: 3.26,
+              out: 0.79,
+              lights: 2,
+              apron: 'tile:#88745d',
+              base: 'brick:#985b44',
+            },
+            rear: [
+              [
+                2.88,
+                {
+                  roof: 'gable',
+                  eaves: 5.19,
+                  ridge: 6.77,
+                  walls: { right: { door: 0.53, upper: [[0.62, 0.87, 1]] } },
+                },
+              ],
+              [
+                5.11,
+                {
+                  roof: 'cross',
+                  eaves: 5.29,
+                  ridge: 6.87,
+                  walls: { right: { lower: [[0.202, 1.01, 1]], upper: [] } },
+                },
+              ],
+            ],
+            fences: [
+              ['hedge', [-0.56, -7.56], [-0.56, -0.78], 1.24],
+              ['hedge', [3.64, -7.54], [11.42, -7.54], 1.28],
+              ['wall', [11.79, -7.68], [11.79, 5.89], 0.81],
+              ['hedge', [11.41, -7.68], [11.41, 5.83], 1.21],
+              ['wall', [11.79, 7.27], [11.79, 14.42], 0.81],
+              ['hedge', [11.41, 7.33], [11.41, 14.14], 1.21],
+              ['fence', [11.79, 14.42], [11.79, 15.67], 1.79, '#304669'],
+              ['wall', [11.79, 15.67], [11.6, 28.13], 1.88],
+            ],
+          },
+        ],
+        [
+          'w166075661',
+          'R',
+          {
+            eaves: 5.47,
+            ridge: 8.84,
+            ridges: 'across',
+            cover: 'plain:#795646',
+            wall: 'brick:#8b684d',
+            upper: 'render:#e4e0cd',
+            split: 2.65,
+            heads: [2.33, 5.03],
+            tall: [1.41, 1.4],
+            upperWindows: [
+              [0.22, 1.83, 3],
+              [0.722, 1.65, 3],
+            ],
+            glazing: 'top',
+            bay: false,
+            lower: [[0.73, 2.0, 3]],
+            stack: 'left',
+            stackWall: 'brick:#9b664d',
+            leaves: '#526238',
+          },
+        ],
+      ],
+    },
+  ],
+} satisfies StreetStudy

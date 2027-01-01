@@ -1,0 +1,56 @@
+{
+  "id": "ref-524ba0913551c4b7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bef00893-f145-47f9-9f48-806bdd12167b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c04f07452/86910942/c04f0745286e4352644805fa3da46c12_max_296x197.jpg"
+  ],
+  "date": "2024-06-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "266a2c4771cf9570c96053b11df474a5f6d3dd111a96c4842ba14d9026ae54e1",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bv/oxbowseven": {
+      "name": "7 Forester Road",
+      "targets": [
+        "w953104315",
+        "w953104316",
+        "w953104317"
+      ],
+      "context": [
+        "w838298602",
+        "w837853506"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "From the field side of the road. Exposure date from EXIF. The 16 mm equivalent phone lens and upright lines leave some residual width error on the three closest elevations. Source credit Rightmove · 7 Forester Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1052.517,4144.133],
+        "view": [-1041.5583911138822,4145.086357897696],
+        "heading": 94.972,
+        "pitch": 0.20673,
+        "rollDeg": 0,
+        "vfov": 79.667,
+        "zoom": 0.9198802745813776,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.6595448868274758,
+        "eyeY": 13.035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9511c7852f54b97a59fede37fabdf2d368369d02d17f26c30c3b08ba55e25f54",
+          "elevation": 11.375455113172524,
+          "absoluteEye": 13.035
+        },
+        {
+          "version": "after",
+          "sha256": "20605e71a328d9f10c125a5a72990cb44632cde1d56705532211c36e47057918",
+          "elevation": 11.375455113172524,
+          "absoluteEye": 13.035
+        }
+      ]
+    }
+  }
+}

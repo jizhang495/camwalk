@@ -1,0 +1,49 @@
+{
+  "id": "ref-a5293c8c42545b42",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10&zoom=215,296,609",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "efca93614b83efbe6c2db147e2ae8cc1af03d210a25f7f283263786e78e41cef",
+  "width": 230,
+  "height": 164,
+  "views": {
+    "streets-bw-current/fdmusgrave": {
+      "name": "Musgrave Farmhouse from the west",
+      "targets": [
+        "w211724327"
+      ],
+      "context": [
+        "w3702267",
+        "w211724292"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Image Im3 (48 0 R), PDF page 10 of the 2006 appraisal. Align the jettied gable, three casement openings and ridge stack against the 2022 roof profile. The near wall and the right-hand roof are partly obscured. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3736.6323,-1840.7513],
+        "view": [3747.058125989347,-1844.2587424357152],
+        "heading": 71.4061,
+        "pitch": 0.1225,
+        "vfov": 35.2992,
+        "zoom": 2.4116754737043897,
+        "viewSize": [1072,764],
+        "eyeHeight": 1.7445241476744435,
+        "eyeY": 9.3762
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4de15dda2f64ac4b031acd0dd78bf4fe0067a4a8d3df7c8679d39a8766e2c057",
+          "elevation": 7.631675852325557,
+          "absoluteEye": 9.3762
+        },
+        {
+          "version": "after",
+          "sha256": "f2cbc37c7300dee6371a482ab915d8f279ece958b5f8bbf5cb7422bd790b162b",
+          "elevation": 7.631675852325557,
+          "absoluteEye": 9.3762
+        }
+      ]
+    }
+  }
+}

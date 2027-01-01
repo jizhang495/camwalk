@@ -1,0 +1,44 @@
+{
+  "id": "ref-b6016d87aee476cf",
+  "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,311,200,417,280",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c2201109144f7e6c592b67f88ff01d337948b9e2ff8ae5c859d3e9b673e25d86",
+  "width": 221,
+  "height": 166,
+  "views": {
+    "streets-bm-current/oapavilion3": {
+      "name": "Former Roger Ascham School, third open-air classroom",
+      "targets": [
+        "w166075635"
+      ],
+      "cameraBlock": "B245-S4",
+      "fit": "estimated",
+      "note": "Restricted link only. Nearly axial view of the third pavilion. Fitted to the eaves, brick piers and paired doors. The register does not date this image or identify the roof finish after the phased works. Source credit Cambridge Planning Register 21/02408/LBC, via Thalo Concept, Heritage Statement p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [658.61,-1736.49],
+        "view": [659.7500749823723,-1747.4307599843232],
+        "heading": 5.949,
+        "pitch": 0.01488,
+        "vfov": 37.7395,
+        "zoom": 2.2450458278438075,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.30876185536384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3fa7aef2b726c4cdd2d12cee674c801d3b15e2cee7c3fa8fd3d8bcd146abdb25",
+          "elevation": 7.688761855363841
+        },
+        {
+          "version": "after",
+          "sha256": "b1426a35810ff3644761c48ea89a43d20ab4d7e24681749afe702cd246098f18",
+          "elevation": 7.68876185536384,
+          "absoluteEye": 9.30876185536384
+        }
+      ]
+    }
+  }
+}

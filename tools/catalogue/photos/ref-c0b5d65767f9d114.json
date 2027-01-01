@@ -1,0 +1,52 @@
+{
+  "id": "ref-c0b5d65767f9d114",
+  "url": "https://media.onthemarket.com/properties/16080934/1587414398/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/16080934/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "148a9e47b2d3bb5bac5cf26ec9486af664bf06cc3a54aa8ad11e97d4d541816e",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-be/pac2": {
+      "name": "Segmental brick arches and casements at 17 and 18 Church Lane",
+      "targets": [
+        "w150907258"
+      ],
+      "context": [
+        "w4079967"
+      ],
+      "cameraBlock": "B808-U3",
+      "fit": "estimated",
+      "note": "No capture date given. A 2026 letting advert names No. 17 on the image. Check the stepped chimneys, jack arches and blue doors against the October 2025 appraisal. Minor vertical correction in the agent photograph is possible. Link only. Source credit © Saint Andrews Bureau / OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-462.967,3295.322],
+        "view": [-454.11921021332495,3301.857794970071],
+        "heading": 126.453,
+        "pitch": 0.12795,
+        "rollDeg": 0.066,
+        "vfov": 40.862,
+        "zoom": 2.059868138653243,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8191266664382457,
+        "eyeY": 12.336
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e39f51b053656807218b74fc4fba2d99a456512e6c0c3675ee74f7c1122e2377",
+          "elevation": 10.516873333561755,
+          "absoluteEye": 12.336
+        },
+        {
+          "version": "after",
+          "sha256": "398a586ebb4a18746fba07c00224999adf4b7be3d4c2b42bf5048c18b787fd2e",
+          "elevation": 10.516873333561755,
+          "absoluteEye": 12.336
+        }
+      ]
+    }
+  }
+}

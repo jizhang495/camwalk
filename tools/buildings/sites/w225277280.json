@@ -4,24 +4,48 @@
       "name": "University of Cambridge Sports Centre",
       "address": "Philippa Fawcett Drive, Cambridge",
       "source": "https://www.sdc.co.uk/projects/university-sports-centre/",
-      "windows": "SDC describes the domed roof with north-facing glazed gills, completed August 2013. The January 2012 Cambridge planning report and Michaelmas 2013 Hawk photograph support pale flanks, timber fins and glazing. The front faces north across the drive, with the bowed rear towards Coton Path."
+      "windows": "SDC describes the domed roof with north-facing glazed gills, completed August 2013. The January 2012 Cambridge planning report and Michaelmas 2013 Hawk photograph support pale flanks, timber fins and glazing. The front faces north across the drive, with the bowed rear towards Coton Path. The lobby looks through glass into the gym, as the builder and club directions describe. https://www.cutc.org.uk/about-the-club/find-us"
     },
     {
       "name": "Sports hall · east end and north screen",
       "address": "Philippa Fawcett Drive, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:Cambridge_University_Sports_Hall_-_geograph.org.uk_-_4124424.jpg",
       "windows": "Hugh Venables, 26 June 2014, CC BY-SA 2.0. A dark wedge of glazing sits under the deep silver edge where the cream end meets the recessed red bay. Small vents, flush doors and lights break the smooth wall. Pale full-height timber uprights support a sloping screen below the standing seams and high roof glazing."
+    },
+    {
+      "name": "North entrance and cycle court",
+      "source": "https://commons.wikimedia.org/wiki/File:Sports_Centre_Exterior_2.jpg",
+      "windows": "LaurenTho 31, 23 April 2014, CC BY-SA 3.0. Long timber blades continue to ground on either side of seven shorter fins over two pairs of doors. Silver casements and a burgundy band rise behind them. Slatted seats on concrete feet turn towards the cycle stands."
+    },
+    {
+      "name": "Sports Centre reception",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/university-of-cambridge-sports-centre",
+      "windows": "The access survey records a 1.48 m automatic entrance, a manual pair alongside and no canopy. The 76 cm reception desk is 5 m in on the left. The 1.20 m and 57 cm gates beyond control access."
+    },
+    {
+      "name": "Blue & Brew",
+      "source": "https://grub.cam/west-cambridge/blue-and-brew",
+      "windows": "Giulio Orlandi, CC BY 4.0, photograph undated. A pair of inset cases flank a timber counter under round lights. The October 2024 survey places this open café on the right and records a 90 cm counter. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/cafe-philippa-fawcet-drive"
+    },
+    {
+      "name": "Sports café fit-out",
+      "source": "https://www.layrddesign.co.uk/projects/cambridge-university-sports-cafe",
+      "windows": "Layrd Design describes an 80 m² refit completed in March 2024, with green slats, timber and planting. The university lists the current service as Blue & Brew. https://www.sport.cam.ac.uk/about-us/plan-your-visit/university-cambridge-sports-centre/blue-brew-cafe"
     }
   ],
   "issues": [
     "No regional height fit. The crown, eaves, number of northlights, service leaves, metalwork and larch spacing are estimates. The cycle court paving follows the gap to the kerb.",
-    "The east recess depth, soffit, glazing tint and rise across the front are estimated from one oblique photograph. Trees hide the transition from posts to fins. The meadow predates the neighbouring workshop."
+    "The east recess depth, soffit, glazing tint and rise across the front are estimated from one oblique photograph. Trees hide the transition from posts to fins. The meadow predates the neighbouring workshop.",
+    "The old generic canopy and window strips hid the entrance. Blade spacing, profiles, desk angles, café position and sightlines beyond the doors are estimates. The west return is unverified. The building remains closed.",
+    "The four middle shelter roofs follow peaks of about 13.3 m above game water in the 2019 surface survey. Shorten the stands at the game pavement and omit a tree in the older view that would fall in the carriageway. Bench positions, cycle occupancy and bollard details are estimates. Preserve the front drop-off and service drive."
   ],
   "photoViews": [
     "commons-126545986#architecture/a04",
     "commons-126545986#architecture/a04-b",
     "commons-126545986#finishes/a04",
     "commons-126545986#finishes/fs-end",
-    "commons-126545986#finishes/fs-sports"
+    "commons-126545986#finishes/fs-sports",
+    "ref-f5b709dcab621c9d#streets-cc/sporthall",
+    "ref-f5b709dcab621c9d#streets-cc/sporthall-4x"
   ]
 }

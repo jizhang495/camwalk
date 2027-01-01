@@ -1,0 +1,56 @@
+{
+  "id": "ref-1ae19cc92e2d7b7d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/59b7952a-6a35-48da-8cfe-426b03a8b67d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/314ff3797/90705141/314ff3797348c2c2770933e702b5da8d_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e7440850a1884fde5c6c12f6405fb4625f5786958736283b668672efafc279ad",
+  "width": 582,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-11": {
+      "name": "Stanesfield Road · Brick terrace at the block drive",
+      "targets": [
+        "w168706440",
+        "w430080078"
+      ],
+      "context": [
+        "w168706431",
+        "w430080566",
+        "w430080120",
+        "w3752198"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The paired hoods, red panel, paired slim casements and change in the roofline beyond are clear. Strong lens distortion at the edge leaves the left neighbour approximate. The listing shows July 2026. The photograph is undated. Estimated lens height 1.95 m above game terrain. No private access implied. Source credit Leaders via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2764.9110699712246,-701.1105037407449],
+        "view": [2757.915112238737,-709.599118198078],
+        "heading": 320.5060931765401,
+        "pitch": 0.05170353997825032,
+        "rollDeg": 0.022327788353471434,
+        "vfov": 82.36741846533046,
+        "zoom": 0.8770135700696844,
+        "viewSize": [1200,901],
+        "eyeHeight": 1.9545430602972864,
+        "eyeY": 5.00454288863591
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "40235d2edda4e474411174c0e2ea3d3928cb6536916d7dc319549ba26b59e5cb",
+          "elevation": 3.049999828338623,
+          "absoluteEye": 5.00454288863591
+        },
+        {
+          "version": "after",
+          "sha256": "54d349b12a8765d4667a9b90a557228b33d878ca025c2d7aba067c43707a49e6",
+          "elevation": 3.049999828338623,
+          "absoluteEye": 5.00454288863591
+        }
+      ]
+    }
+  }
+}

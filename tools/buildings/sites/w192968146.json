@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "1 Pearce Close and the covered side gate",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/I1CYSec3FUqffs7_i6ilHQ.pdf#page=1",
+      "windows": "White casements interrupt the dark horizontal boards on the upper floor. The boarding continues over the blank gable beside the covered gate. A tiled canopy shelters the blue door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/I1CYSec3FUqffs7_i6ilHQ.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 1 Pearce Close. The undated cover photograph shows the blue door, side gate, paved drive and planted beds."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15174924/",
+      "description": "The property description dates No. 1 to 1983 and confirms the refurbishment, planted front garden and covered lean-to."
+    }
+  ],
+  "issues": [
+    "The existing roof, stack and lower brickwork agree with the photograph. The return of the lean-to, paving extent and species in the front garden are estimates. The private interior is not modelled."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-06773f5a28a5a51e#streets-ca/ppc-one",
+    "ref-06773f5a28a5a51e#streets-ca/ppc-one-4x"
+  ]
+}

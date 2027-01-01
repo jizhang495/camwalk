@@ -1,0 +1,45 @@
+{
+  "id": "ref-b1d484d377765486",
+  "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,170,107,276,187",
+  "date": "2014-10-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c4e4dbd93c566734ef641692d68b755997763596505aedbf7485e16ab9fe738",
+  "width": 221,
+  "height": 166,
+  "views": {
+    "streets-bm-current/oagym": {
+      "name": "Former Roger Ascham School, gymnasium west corner",
+      "targets": [
+        "w166075663"
+      ],
+      "cameraBlock": "B245-S4",
+      "fit": "estimated",
+      "note": "Restricted link only. The caption dates this image after reroofing. Fitted to the corner pier, low lean-to and first glazed openings. The later EA survey supports the ridge scale. Source credit Cambridge Planning Register 21/02408/LBC, via Thalo Concept, Heritage Statement p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [687.55,-1747.21],
+        "view": [698.4882466914577,-1746.046058714189],
+        "heading": 96.074,
+        "pitch": 0.07648,
+        "vfov": 39.9609,
+        "zoom": 2.1104538851962844,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.40274547100067
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b93e0d2cd6436c24b5aadb9ed7babf1fab0182797c9c0611e761a858631df4a9",
+          "elevation": 7.782745471000671
+        },
+        {
+          "version": "after",
+          "sha256": "5356f829d411b612b5f327290fef64ad9458086c2a6c42adcf72c0abcffaf82f",
+          "elevation": 7.78274547100067,
+          "absoluteEye": 9.40274547100067
+        }
+      ]
+    }
+  }
+}

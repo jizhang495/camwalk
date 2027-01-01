@@ -1,0 +1,52 @@
+{
+  "id": "ref-94457b4445f1447e",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/44f57163-0178-cd4c-9b71-1a8fd4771a5d",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-f"
+  ],
+  "photographer": "AccessAble",
+  "date": "2019-05-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e8f0fe4413d9685cd1de54e31be432d9b39e746e6160b2e511f28b2951c695a1",
+  "width": 200,
+  "height": 150,
+  "views": {
+    "streets-bv/pavfentry": {
+      "name": "Pavilion F front door",
+      "targets": [
+        "w12861717"
+      ],
+      "role": "support",
+      "cameraBlock": "B440",
+      "status": "Supplementary view",
+      "note": "The survey does not name the photographer or state a reuse licence. This 200 × 150 doorway image is an approximately 3.08× crop of the same lawn exposure, recorded on 29 May 2019 at 10:59:43. The game approximates the crop from a point about 10 m closer. Use the lintel, jambs and sill for detail only. Perspective and depth differ. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1044.28551127,-629.63960712],
+        "view": [-1039.9793291191909,-639.7617015319315],
+        "heading": 23.04606684,
+        "pitch": -0.07174,
+        "rollDeg": -0.07165,
+        "vfov": 58.31607434,
+        "zoom": 1.3753342826162847,
+        "viewSize": [960,720],
+        "eyeHeight": 1.5561959150478044,
+        "eyeY": 6.62134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9372fff86dd772eb415180779aa12affd7440678f0f27de189bba7bb779a8a2d",
+          "elevation": 5.065144084952196,
+          "absoluteEye": 6.62134
+        },
+        {
+          "version": "after",
+          "sha256": "f3828ed8bc256c655ebbd44448ad8d5fdeefa49ee0d6faa7086210da65ba5f98",
+          "elevation": 5.065144084952196,
+          "absoluteEye": 6.62134
+        }
+      ]
+    }
+  }
+}

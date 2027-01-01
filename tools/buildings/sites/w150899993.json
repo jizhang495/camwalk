@@ -1,0 +1,53 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Shell Trumpington",
+      "address": "58 High Street, Trumpington",
+      "source": "https://find.shell.com/gb/fuel/10019188-shell-trumpington/en_GB",
+      "windows": "White brick, a yellow fascia and a dark glazed screen face down the line of four pump islands. The brick projection on the right holds the cash machine."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://find.shell.com/gb/fuel/10019188-shell-trumpington/en_GB",
+      "description": "Shell currently lists the High Street shop, Select, deli by Shell, Costa Express, cash machine and air facilities."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=18",
+      "description": "The October 2025 draft conservation area appraisal, section 4.3.15, describes the broad, high canopy and open tarmac."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shell_garage_-_Trumpington_-_geograph.org.uk_-_7563429.jpg",
+      "description": "Mr Ignavy, 8 August 2023, Geograph 7563429. The camera looks north along High Street. It shows two pairs of pump islands, low white roadside walls, woven hurdles behind the approach and the yellow shop fascia with SELECT lettering."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s12732/Additional%20Information%20Supplied%20by%20the%20Applicant.pdf#page=3",
+      "description": "Shell UK Oil Products, licence application photographs, page 3, image A. A wider view of the shop and forecourt, with the 4.2 metre height notices and white barriers. The exact date is unknown. The older deli2go sign and offers have changed."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s12598/HEARING%20REPORT%20Shell%20Trumpington.pdf#page=1",
+      "description": "The council hearing report dates the licence application to 2012 and gives 58 High Street. A locator map in the supporting photographs gives 56."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s12732/Additional%20Information%20Supplied%20by%20the%20Applicant.pdf#page=5",
+      "description": "Shell UK Oil Products, licence application photographs, pages 4 and 5. E and F show the coffee machine, low shelves of packets, ceiling lights and four refrigerator doors. D shows the shelves of motor oil. Use the fittings as historical evidence only."
+    }
+  ],
+  "issues": [
+    "The previous three-storey brick block stood across the service drive. The 2023 photograph and the 2025 appraisal both show the open forecourt. The one-metre Environment Agency surface grid puts the canopy near 5.1 metres and the hipped kiosk roof slightly lower. The narrower link stops above the shop.",
+    "The marked 4.2 metre clearance, two supports at each dispenser and the spacing of the four islands are estimated from the 2012 application and the 2023 view. The full mapped width of w4079897 stays clear. The pump lanes are open under the roof. Only the shop, fixtures, low walls and islands stop a walker.",
+    "The south tree, woven screen, wall, coffee cup and sign are approximate. The planter is set back to clear the mapped pavement. The street direction signs and signal opposite are outside this study. No historical prices or promotions are reproduced.",
+    "The shop stays closed. A partial room behind the glass takes the refrigerator, shop stock and counter arrangement from the earlier application. Current operator information confirms the services. The precise layout, rear walls, stock and fittings may have changed."
+  ],
+  "photoViews": [
+    "geograph-7563429#streets-bq-current/pag1",
+    "geograph-7563429#streets-bq-current/pag1-4x",
+    "ref-160340a4a8c8445a#streets-bq-current/pag2"
+  ]
+}

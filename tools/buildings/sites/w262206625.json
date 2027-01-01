@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2af99a52-e48b-4b1b-902c-e9076d176be5",
+      "description": "Sharman Quinney, 14 Chariot Way, Cambridge via Rightmove. Undated. The numerals at 16, 14 and 12 identify the first three houses. The nearest brick projection, the canopy soffit and the iron gate align the centre of the photo. Trees obscure the far terrace and a Sharman Quinney board hides part of the rail."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/599f653a-16c2-4a5a-a45b-960b98e85104",
+      "description": "Hockeys, 26 Chariot Way, Cambridge via Rightmove. Undated. The coral stair, white reveal, deep eaves and corner windows locate this view across the junction. The gabled houses at left and first bays behind the stair at right are partial context. The Hockeys mark covers part of the paving."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206625",
+      "description": "OpenStreetMap footprint of w262206625."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26115693",
+      "description": "The pedestrian route follows the curve of the eight house fronts between the two apartment buildings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 14 Chariot Way. Sharman Quinney’s front view fixes the pale side reveal, brick cheek on the left of the upper terrace, tall door recess and open ironwork beside the entrance.",
+    "The projection depth and boundary at No. 16 are fitted to the photo. The downpipe and hedge are retained in place of temporary sales furniture. The rear remains fenced."
+  ],
+  "photoViews": [
+    "ref-69ca09b6a10fe75e#streets-cg/och14",
+    "ref-6cae66c8d0454950#streets-cg/och26"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-597d8e26d2f6aea7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6c839bee-73b9-4cf7-bf74-492132c5d243",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1a17fde4b/137712911/1a17fde4bde13d590cd56225b7fdab6e_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "53d768ae3c581b6a0dcd016fb4158df9f7a4e06079d6e9ac2f3536dbccb2fb1d",
+  "width": 582,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel11": {
+      "name": "Belmore Close, end terrace beside the footpath",
+      "targets": [
+        "w163129722",
+        "w430114030"
+      ],
+      "context": [
+        "w4076109",
+        "w163129699",
+        "w28621564"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "A pale brick projection on the left and low rails divide the forecourts. The dark tile strip runs up to the bedroom windows. Position estimated from the building line and wall ends. Source credit Rightmove, 11 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-405.4896,-2080.516],
+        "view": [-394.49552476730474,-2080.876984456504],
+        "heading": 88.1194,
+        "pitch": 0.0169,
+        "vfov": 53.456,
+        "zoom": 1.5238042948262898,
+        "viewSize": [1152,865],
+        "eyeHeight": 1.6040030599117276,
+        "eyeY": 10.9977
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4caa2e45c0a534ed411b5d245c1d9d113e4239466de7a04cb4a6c11c7cd85da1",
+          "elevation": 9.393696940088272,
+          "absoluteEye": 10.9977
+        },
+        {
+          "version": "after",
+          "sha256": "b68e4cc8fdd4f0e7b48ea65ae50e7e970a25ee6e03d098617be28a786612ac94",
+          "elevation": 9.393696940088272,
+          "absoluteEye": 10.9977
+        }
+      ]
+    }
+  }
+}

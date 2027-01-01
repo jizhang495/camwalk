@@ -1,0 +1,56 @@
+{
+  "id": "ref-8c6d2197b4de0115",
+  "url": "https://www.rightmove.co.uk/house-prices/details/343e4dea-702c-46f0-9ff9-e25d5146eb16",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e4a0d397e/64547482/e4a0d397eafe2d3ddb21189c13d27d82_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7e48fcfec4538d731f90b750cdb25024121473dfab5f4ba2b72185cedfac4995",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cg/pling24": {
+      "name": "Lingholme Close, end block beyond the bend",
+      "targets": [
+        "w126946577"
+      ],
+      "context": [
+        "w126946655",
+        "w430114075",
+        "w126946556",
+        "w4076107",
+        "w4076108",
+        "w885693275"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "Open UPRN places the property in the longest block. The low view is approximate. Its foreground tree hides the stair. The photograph shows the pair of balconies and extra upper lights. Seasonal daffodils have no assumed year-round presence. Source credit Rightmove, 24 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-472.1787,-1935.2335],
+        "view": [-477.47375028480934,-1925.591796702276],
+        "heading": 208.7748,
+        "pitch": 0.05537,
+        "vfov": 36.9044,
+        "zoom": 2.299672705247573,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.711642080467941,
+        "eyeY": 12.7201
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0e11bc641d239f6c4ea24ee3b35fbe5d65e9e634c167413aa36833f68e14e8e",
+          "elevation": 11.00845791953206,
+          "absoluteEye": 12.7201
+        },
+        {
+          "version": "after",
+          "sha256": "c007055d989d042edbb4575d05cb10000c771cde621e631b1a5c8a533163e608",
+          "elevation": 11.00845791953206,
+          "absoluteEye": 12.7201
+        }
+      ]
+    }
+  }
+}

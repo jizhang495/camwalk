@@ -1,0 +1,50 @@
+{
+  "id": "ref-8b4f26640ea56e29",
+  "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6314a4ce497780bfb2b19cfcc92eb06d63b75f861f73f1766ba206d2e4e8ed78",
+  "width": 665,
+  "height": 910,
+  "views": {
+    "streets-bn-next/cy-gate-sign": {
+      "name": "MathWorks sign beside the forecourt path",
+      "targets": [
+        "w860340587"
+      ],
+      "context": [
+        "w916823785",
+        "w916823784"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Sign X003 documented for retention in November 2025. Exposure date unavailable. Pose estimated from the pylon, paving, trees and shared colonnade behind. Source credit Place Marque, Cambridge Science Park signage and wayfinding survey, November 2025, p. 21, X003.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2107.33,-3059.14],
+        "view": [2104.936420320748,-3048.4035771171643],
+        "heading": 192.568,
+        "pitch": -0.0209,
+        "rollDeg": -0.023,
+        "vfov": 58.161,
+        "zoom": 1.379719308474744,
+        "viewSize": [665,910],
+        "eyeHeight": 1.6003768354654317,
+        "eyeY": 5.02
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7d777e89ab98482fd33a32fb038d53a1c5e7349aa1e5b258829442908c3c62e",
+          "elevation": 3.419623164534568,
+          "absoluteEye": 5.02
+        },
+        {
+          "version": "after",
+          "sha256": "caa390cfa76c337fe6de9eaf9db76bc9be0dc9ba0c86a6b273e412551af5026e",
+          "elevation": 3.419623164534568,
+          "absoluteEye": 5.02
+        }
+      ]
+    }
+  }
+}

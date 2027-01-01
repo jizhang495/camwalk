@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "30 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6926f5e2-532e-4e57-bfc9-5ec0aff07dbc",
+      "windows": "The darker brick end carries a chimney close to the gable. The white link has a timber door. A narrow slab covers two entrances beside a low picket fence and gravel."
+    },
+    {
+      "name": "30 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c418a0f2-4838-4fd1-a05c-4adb8fc4c311",
+      "windows": "The view of 24 establishes the opposite end roof and the dark apron of the adjacent shallow wing."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2014 view takes priority over the earlier oblique view at 24. The upper windows are clearer than the utility range and planting. The car and loose bins are temporary."
+  ],
+  "photoViews": [
+    "ref-5ca0b840907beb35#streets-bz/thorleye-30"
+  ]
+}

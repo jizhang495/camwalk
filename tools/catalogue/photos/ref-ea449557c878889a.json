@@ -1,0 +1,56 @@
+{
+  "id": "ref-ea449557c878889a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e4419026-f243-48fe-b4db-043fbcba4797",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e776d8267/29938685/e776d82676219dd3e73933d7d020e919_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8a33c02add9a7b4c9488e3a9ac9ca52f19268ebc10af8ccfc1cb25de266cc780",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bz/gerard-road-8": {
+      "name": "Gerard Road · Dark bay and enclosed entrance",
+      "targets": [
+        "w430080535",
+        "w430080005"
+      ],
+      "context": [
+        "w168707220",
+        "w430080055",
+        "w3752199",
+        "w3752200"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The upper window groups, roof seam, paired stacks and shared pipe above the dark brick return locate this elevation. The division of the paved area and the finishes are estimates from an older advert. The advert is dated May 2010. Estimated lens height 1.73 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2826.4182224469537,-630.3309564789537],
+        "view": [2836.991957375005,-633.3634685846692],
+        "heading": 73.99728421642908,
+        "pitch": 0.056275361448594484,
+        "rollDeg": 0.7947169417773122,
+        "vfov": 49.745324231668654,
+        "zoom": 1.6551319209586142,
+        "viewSize": [1200,796],
+        "eyeHeight": 1.73133715912852,
+        "eyeY": 5.059208915139315
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6eb625013048f78693656c6eed470174162ce4b6a06e0862a549c42696bf64ff",
+          "elevation": 3.3278717560107953,
+          "absoluteEye": 5.059208915139315
+        },
+        {
+          "version": "after",
+          "sha256": "855450c010cf9d3c8bf6bcbc647646c376b0e2fa7adf64bfc9959aae3e6c7904",
+          "elevation": 3.3278717560107953,
+          "absoluteEye": 5.059208915139315
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "17 Ploughman Way",
+      "address": "17 Ploughman Way, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "windows": "A low metal parapet over three floors of light brick. Two vertical groups of upper casements over the study window and a hooded entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "description": "OnTheMarket, Ploughman Way sales archive. Undated views at Nos. 15 and 23. Tall front gables stand either side of the lower flat parapets at 17 and 19. Upper rooms over recessed dark garage doors. Pale stone heads, small planting beds, block paving, a lamp and collectors on a side slope."
+    },
+    {
+      "url": "https://www.openrent.co.uk/property-to-rent/trumpington-cambridge/4-bed-end-terrace-ploughman-way-cb2/3100404",
+      "description": "OpenRent, 7 Ploughman Way. Undated photograph of the corner house. The dark door and study light are under a thin metal canopy. Two upper pairs of vertical casements sit below a gable. To the left the setback garage has an upper floor and hipped end."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_derivations/",
+      "description": "Trumpington Local History Group, local street names. Ploughman Way is also the spelling used by the local agents."
+    }
+  ],
+  "issues": [
+    "The existing pair already shares a parapet line. Contrasting bricks, two floors and a gap to the next house miss the three-storey light stock brick and recessed side bays visible in both oblique views.",
+    "The two oblique street views show the unbroken parapet and matching tall lights at 17 and 19. The lower flat roof over the recessed garage is also visible in the one-metre surface data. The back door, upper room curtains and garage doors are estimates.",
+    "Private home and garage. No through route crosses the side bay. The pavement and the Porter Road junction remain open."
+  ],
+  "photoViews": [
+    "ref-9b3295be5f79f829#streets-by/ploughfifteen",
+    "ref-cca8ad995416ae90#streets-by/ploughtwentythree"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ref-af800c34d31f2021",
+  "url": "https://www.onthemarket.com/details/14565097/",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/4e72c3b2-ac21-4576-abeb-03785871e657",
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/7hpR7r1Sb0SL0yy0fhojcA.pdf#page=1"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8ad99bcca94ffc32a97553ccf39cbb3320da59b4ca0192c4981d6598a26611dc",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-cb/kendal-178": {
+      "name": "The gravel drive and curved entrance of 178 Kendal Way",
+      "targets": [
+        "w131054965",
+        "w430102167"
+      ],
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "Match the doorstep, party drain, house corners and pitched roof. The archive for No. 178 records marketing from March 2024 to December 2024. The exposure date and exact gravel margins are unknown. Source credit Radcliffe & Rust, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1948.915697613289,-2113.7175339359287],
+        "view": [1952.3870957798295,-2103.2796512593827],
+        "heading": 161.60406887291987,
+        "pitch": 0.05128487084727465,
+        "rollDeg": 0.3060994149175519,
+        "vfov": 48.90034260066812,
+        "zoom": 1.6876332861505738,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.6127134720867877,
+        "eyeY": 4.627721218074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c25ea2cf3a40f4e01a4361f96d749f887b35a9118cbacaeb44b94c1584747c05",
+          "elevation": 3.015007745987212,
+          "absoluteEye": 4.627721218074
+        },
+        {
+          "version": "after",
+          "sha256": "c961295f7a187bf80fdae2cc43d1f5091c598810a58e3bf205b408d89db201cc",
+          "elevation": 3.015007745987212,
+          "absoluteEye": 4.627721218074
+        }
+      ]
+    },
+    "streets-cb/kendal-178-4x": {
+      "name": "The gravel drive and curved entrance of 178 Kendal Way · 4× detail",
+      "targets": [
+        "w131054965",
+        "w430102167"
+      ],
+      "role": "support",
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "status": "Zoom control",
+      "note": "Match the doorstep, party drain, house corners and pitched roof. The archive for No. 178 records marketing from March 2024 to December 2024. The exposure date and exact gravel margins are unknown. Detail from the same station. Source credit Radcliffe & Rust, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1948.915697613289,-2113.7175339359287],
+        "view": [1951.9377288224268,-2103.140798741598],
+        "heading": 164.05406887291986,
+        "pitch": -0.062,
+        "rollDeg": 0.3060994149175519,
+        "vfov": 12.969850204118957,
+        "zoom": 6.750533144602296,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.6127134720867877,
+        "eyeY": 4.627721218074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "27c4d19600a3fd458850722ccb760cc408a87b0781e2e6dadf870e00c7651ba0",
+          "elevation": 3.015007745987212,
+          "absoluteEye": 4.627721218074
+        },
+        {
+          "version": "after",
+          "sha256": "206a73cb013d19c45987d09aa343a1e1795bea9cf13f6008b4db545873f8f2f6",
+          "elevation": 3.015007745987212,
+          "absoluteEye": 4.627721218074
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5044965",
+  "url": "https://www.geograph.org.uk/photo/5044965",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Car_park_entrance,_The_Plough_-_geograph.org.uk_-_5044965.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3486c2a2a594079e01625904529d37e9f6546149615ba93210a06876daee5ca3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/59/Car_park_entrance%2C_The_Plough_-_geograph.org.uk_-_5044965.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bd/fdpassage": {
+      "name": "The Plough, covered entrance and exit to car park",
+      "targets": [
+        "w211724247",
+        "w211724316"
+      ],
+      "context": [
+        "w211724267",
+        "w1471739699",
+        "w1471739700"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Looking north across the entrance court. Match the two separate vehicular passages and slate eaves. The 2022 surface and 2026 map still show the roof and traffic aisles. Exact clearance, paint and signs may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3465.597,-2236.478],
+        "view": [3464.0398640959897,-2247.367229898227],
+        "heading": 351.862,
+        "pitch": -0.00937,
+        "vfov": 52.61,
+        "zoom": 1.552227141017058,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4426901861578
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8e8bf4d1bf56916a7f5282b83a53d5b201e50ef01ceddcaa519dcadab26e47f3",
+          "elevation": 2.8226901861578
+        },
+        {
+          "version": "after",
+          "sha256": "37e80b61fdfadf7fdea95b2df7626b25f84e4f6362b3f4bd2eb8b15ed9dce68e",
+          "elevation": 2.8226901861578,
+          "absoluteEye": 4.4426901861578
+        }
+      ]
+    }
+  }
+}

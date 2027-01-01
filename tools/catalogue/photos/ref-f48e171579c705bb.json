@@ -1,0 +1,48 @@
+{
+  "id": "ref-f48e171579c705bb",
+  "url": "https://eddington-cambridge.co.uk/shops-and-services",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1c1120f2eb0bd5e24eebe36c7c1de3031d56bdc4b35966270a909ecaeb7295f",
+  "width": 363,
+  "height": 312,
+  "views": {
+    "streets-cb/peds-produce": {
+      "name": "The Green Nest market display and awning",
+      "targets": [
+        "w1265651365"
+      ],
+      "context": [
+        "w501347148"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Small University photograph fitted to the two display windows and right-hand jamb. The precise lens, crop and distance are estimates. Compare the produce stand, planted troughs, awning and visible shop interior. Source credit Eddington Cambridge, Shops and Services, Green Nest.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2085.55501,-1598.91384],
+        "view": [-2077.9494337664974,-1606.8608652394453],
+        "heading": 43.742304,
+        "pitch": -0.0013935,
+        "vfov": 20.258873,
+        "zoom": 4.294967117494707,
+        "viewSize": [1089,936],
+        "eyeHeight": 1.799574139018059,
+        "eyeY": 17.5894
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00388d831fc900e66bc7e29d832e26198399af4c2b3c3330052cd197996ec614",
+          "elevation": 15.789825860981942,
+          "absoluteEye": 17.5894
+        },
+        {
+          "version": "after",
+          "sha256": "8992e1939ce6e0a94eb080e98f35b029dd0374ca7061db9a2b5f4220eb4d871e",
+          "elevation": 15.789825860981942,
+          "absoluteEye": 17.5894
+        }
+      ]
+    }
+  }
+}

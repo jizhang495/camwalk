@@ -6,6 +6,52 @@
     "commons-138836883#finishes/ni-seat-4x",
     "commons-138836883#finishes/ni-slot-end",
     "commons-138836883#finishes/ni-slots",
-    "commons-138836883#photo-first/p086"
+    "commons-138836883#photo-first/p086",
+    "ref-758866b82322ad20#streets-cc/pem-dulcedo",
+    "ref-758866b82322ad20#streets-cc/pem-dulcedo-4x"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Dulcedo Social",
+      "address": "1–2 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://dulcedo.social/",
+      "windows": "Three bronze portals, turquoise lower panes and white lettering face the square. The long pastry counter, lamps and café tables are visible from outside."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://indiecambridge.com/wp-content/uploads/2025/07/The-Indie-16-Digital.pdf#page=17",
+      "description": "The Indie, issue 16, Spring/Summer 2025, page 17. The main window photograph shows the bronze pillars, window divisions, low blue-green panels, logos and pavement seats. No exposure date is given."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/new-opening-dulcedo-social",
+      "description": "Eddington Cambridge, 27 March 2024. Opening photographs by Phil Mynott place the café on this side of the public passage."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/dulcedo-social-brunch-and-local-retail-highlights-vibrant-neighbourhood",
+      "description": "Eddington Cambridge, January 2026. The neighbourhood update confirms brunch service at Dulcedo Social."
+    },
+    {
+      "url": "https://dulcedo.social/",
+      "description": "Dulcedo Social. Interior views show a fluted timber counter, pendants, the geometric floor and café furniture."
+    },
+    {
+      "url": "https://www.riba.org/media/dekfrvv5/east_2021_keyworker_groundfloor.jpg?autoorient=true&format=webp",
+      "description": "Stanton Williams, RIBA East 2021. The drawn stair core and three bays mark the frontage east of the 3.15 m covered walk."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2026/10/14/dulcedo-social-bakery-eddington-square/",
+      "description": "Simon Tompkins, The Cambridge Foodies, 14 October 2026. The bakery remained in use with a bright, glazed dining room."
+    }
+  ],
+  "issues": [
+    "Retain the recessed upper lights, precast sills and the public connection between the square and Eddington Place. The former shallow ground windows hid the room visible in the café photograph.",
+    "The exact door width, table positions and room depth are estimates. Café access remains closed, and the private apartments and service rooms stay screened."
   ]
 }

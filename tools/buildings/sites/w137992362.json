@@ -3,10 +3,48 @@
     {
       "name": "31 Magdalene Street",
       "source": "https://www.geograph.org.uk/photo/7906682",
-      "windows": "N Chadwick’s view of 28 July 2023 shows pink render under a tall parapet, a red canted oriel towards the bridge, three sashes in dark red frames to the street and two white shop windows with a door between them."
+      "windows": "N Chadwick’s view of 28 July 2023 shows pink render under a tall parapet, a red canted oriel towards the bridge, three sashes in dark red frames to the street and two white shop windows with a door between them. Husk & Honey’s feature published on 17 August 2021 shows the lettered Frédéric’s board, a glazed door, four lights at left and three at right. https://huskandhoney.co.uk/blogs/our-journal/meet-the-stockists-frederics"
     }
   ],
   "issues": [
-    "The number is inferred from the place beyond No. 30. What stands below the oriel is in shade in the photograph, so the window and door there are estimates. The two rear walls are blank. The parapet follows the 2022 lidar surface."
+    "The original pink walls, red river oriel, sashes and parapet follow the photograph and 2022 lidar surface. The 23 May 2026 views from the Cam show two storeys of canted sashes and a longer pink parapet than this outline. Its remaining 4.66 m, pipe and low sash follow the adjoining edge on w137992306. The hidden party walls remain estimates. https://historicengland.org.uk/listing/the-list/list-entry/1126161",
+    "Frédéric’s confirms No. 31 and the deli’s produce and wines. https://www.fredericsontheriver.com/ The former shallow displays obscured the shop. The central produce table, exposed timbers and spotlights follow the supplier’s interior photograph. Arrangement and scale are estimates. The shelves follow the operator’s wine photograph, dated 15 March 2025 in the image data. https://www.fredericsontheriver.com/about",
+    "The door stays closed. The threshold, views around the corner and full room depth are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126161_II_31,_MAGDALENE_STREET_Cambridge_20260523_0002.jpg",
+      "photographer": "Tilman2007",
+      "date": "2026-05-23",
+      "description": "The two projecting sashes, low side sash and tall flue seen from the Cam."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126161_II_31,_MAGDALENE_STREET_Cambridge_20260523_0001.jpg",
+      "photographer": "Tilman2007",
+      "date": "2026-05-23",
+      "description": "A white river range adjoins the small pink return. The bridge hides much of this wall from the opposite direction."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7906682",
+      "photographer": "N Chadwick",
+      "date": "2023-07-28",
+      "description": "No. 31 at the head of the bridge, with the return oriel and low shop windows."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0423/2622/9152/files/frederics_1024x1024.jpg",
+      "description": "Husk & Honey, published August 2021. Painted fascia, window subdivisions, central entrance and hanging lamps."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-170008359#streets-cf/ms-bridge",
+    "commons-199924975#streets-cg/ms-oriel",
+    "ref-ce8d685ede8fb43d#streets-cf/ms-deli"
   ]
 }

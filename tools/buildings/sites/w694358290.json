@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Falcon Road studios behind 41–43 Renard Way",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1e4dbbd2-b4a1-466f-9d45-2cb8be5756c7",
+      "windows": "Rightmove CB2 9EW index, No. 37, undated. The farther range ends near Renard Way. The gabled slate roof and projecting Juliet dormers repeat the arrangement of the nearest building."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33855/Trumpington%20Meadows.pdf#page=30",
+      "description": "Joint Development Control Committee report S/0107/16/RM, 20 April 2016. Drawings 445_09_RM09_204 and 205 cover the studios above garages for Piper Green plots 516–523. Section 8.60 describes the wide vehicle entrances."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. The ridge line near this range is about 7.4 m above local ground. The surveyed ridges sit a few metres beyond the mapped centres. Keep the mapped footprints."
+    }
+  ],
+  "issues": [
+    "Keep the four vehicle spaces and the existing access from w500991134. The former shallow flat lock-ups lacked the studio level and had multicoloured shutters. The new doors and dormer windows remain closed.",
+    "The exact door divisions, rear garden exits, studio window spacing and height of the roof cheeks are estimates. Leave the tenant routes clear."
+  ],
+  "photoViews": [
+    "ref-c226a07e3be69e5e#streets-bh/pipergarage"
+  ]
+}

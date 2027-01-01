@@ -1,0 +1,85 @@
+{
+  "id": "ref-771af25750ca65d5",
+  "url": "https://commons.wikimedia.org/wiki/File:Roger_Ascham_School_main_building,_Cambridge.jpg",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Roger_Ascham_School_main_building%2C_Cambridge.jpg"
+  ],
+  "photographer": "Smb1001",
+  "date": "2021-10-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "2e0243b60f5035617fc0e2b34f24117e2ab58a2020f0c9b7a9154a8d24c28302",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bm-current/oafront": {
+      "name": "Olive AP Academy, former Roger Ascham School reception",
+      "targets": [
+        "w166075628"
+      ],
+      "cameraBlock": "B245-S4",
+      "fit": "estimated",
+      "note": "Oblique reception view from the forecourt. The geotag is approximate. Fitted to the gable, two blind arches and green reception doors, with eaves and ridge estimates from the EA surface model.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [674.65,-1695.52],
+        "view": [685.5917901775413,-1694.389855004585],
+        "heading": 95.897,
+        "pitch": 0.07102,
+        "vfov": 46.8105,
+        "zoom": 1.7727423696983589,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.236562741696833
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e1ef16c3f9bff2c6f9111cc10ce97f2d3f37177ea624e57d83529b1067271009",
+          "elevation": 7.616562741696833
+        },
+        {
+          "version": "after",
+          "sha256": "9bc5045579c7c7d373e4d44ea6edbbc8cff07abb5daabf00487c649ed4bbcd67",
+          "elevation": 7.616562741696832,
+          "absoluteEye": 9.236562741696833
+        }
+      ]
+    },
+    "streets-bm-current/oafront-4x": {
+      "name": "Olive AP Academy, reception arch and doors",
+      "targets": [
+        "w166075628"
+      ],
+      "role": "support",
+      "cameraBlock": "B245-S4",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the right arch and divided fanlight from the 2021 forecourt camera.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [674.65,-1695.52],
+        "view": [685.2134447664931,-1692.451835293657],
+        "heading": 106.196,
+        "pitch": 0.10797,
+        "vfov": 12.3521,
+        "zoom": 7.0909704436320435,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.236562741696833
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dfe432dbdbb41a9b7d4673078a67b97a839b8654243f071dd3acdb2d37599dd5",
+          "elevation": 7.616562741696833
+        },
+        {
+          "version": "after",
+          "sha256": "c20fd8b1cc9212ee8e35cf44c536e83cb88125f0da23f191d3aa6408a144fafd",
+          "elevation": 7.616562741696832,
+          "absoluteEye": 9.236562741696833
+        }
+      ]
+    }
+  }
+}

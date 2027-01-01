@@ -1,0 +1,100 @@
+{
+  "id": "geograph-4124247",
+  "url": "https://commons.wikimedia.org/wiki/File:Causewayside_-_geograph.org.uk_-_4124247.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4124247"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "63e6b99f7e1fbe24db1a9846df40289a7d1d3c5cdadd1b4087ec469a58d9e488",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Causewayside_-_geograph.org.uk_-_4124247.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-bu/fen-west": {
+      "name": "Causewayside from the Newnham roundabout",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "context": [
+        "w3993089",
+        "w53456163",
+        "w1494372472"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "estimated",
+      "note": "Fit the western corner and end lettering, roof line, tall twin pots and nearest bow from the west footway of the roundabout. The foreground island, vehicles and traffic signs are context. Crown cover in May differs from the remaining views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-342.96,626.956942],
+        "view": [-331.98226561417795,627.6564759551019],
+        "heading": 93.646128,
+        "pitch": 0.066861,
+        "vfov": 29.012203,
+        "zoom": 2.965730396597392,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.6037128569076957,
+        "eyeY": 4.79345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc078211c260074392cc9b083a7d4778890bc721141bcfb0da42921f171decd1",
+          "elevation": 3.1897371430923043,
+          "absoluteEye": 4.79345
+        },
+        {
+          "version": "after",
+          "sha256": "bf2769933dcce7014b115552ea8bc702471e4f501caee63c1ca87d0b9196806b",
+          "elevation": 3.1897371430923043,
+          "absoluteEye": 4.79345
+        }
+      ]
+    },
+    "streets-bu/fen-west-4x": {
+      "name": "Causewayside from the Newnham roundabout · 4×",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "role": "support",
+      "context": [
+        "w3993089",
+        "w53456163",
+        "w1494372472"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "status": "Zoom control",
+      "note": "Fit the western corner and end lettering, roof line, tall twin pots and nearest bow from the west footway of the roundabout. The foreground island, vehicles and traffic signs are context. Crown cover in May differs from the remaining views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-342.96,626.956942],
+        "view": [-331.98706401513,626.1857896986061],
+        "heading": 85.979996,
+        "pitch": 0.088201,
+        "vfov": 7.401792,
+        "zoom": 11.862921140303317,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.6037128569076957,
+        "eyeY": 4.79345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0934eceae1c951e9ef48c9bbe96b83f23a7242182498bf949a726bcf2de390f4",
+          "elevation": 3.1897371430923043,
+          "absoluteEye": 4.79345
+        },
+        {
+          "version": "after",
+          "sha256": "d66e4833bc15249ddbbc4037ad1880ed29643f8db79118bb798868361650cf9e",
+          "elevation": 3.1897371430923043,
+          "absoluteEye": 4.79345
+        }
+      ]
+    }
+  }
+}

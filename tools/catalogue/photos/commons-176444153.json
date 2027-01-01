@@ -1,0 +1,103 @@
+{
+  "id": "commons-176444153",
+  "url": "https://commons.wikimedia.org/wiki/File:Cattle_by_the_Cam_-_geograph.org.uk_-_8139468.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8139468"
+  ],
+  "page": 176444153,
+  "photographer": "John Sutton",
+  "date": "2025-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "028c26266191b80ed31d2644ed237fa6097ba4a69006e30dcffb28a3662612fd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/49/Cattle_by_the_Cam_-_geograph.org.uk_-_8139468.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ce/dittonbankcattle": {
+      "name": "Ditton Meadows grazing at the timber footbridge",
+      "targets": [
+        "w143619731"
+      ],
+      "context": [
+        "w147142349",
+        "w147142340",
+        "w147142347",
+        "w148820820",
+        "w211713408"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Looking east over the meadow along w147142349. Fit the approach posts, near bank, grass paths and bearing to the church tower from the original 11.362 mm EXIF. The estimated station is about 15 m from the pin. The church may lie beyond draw range. Keep the existing rail span and both landings open.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2773.279441,-1788.241038],
+        "view": [2783.646002953619,-1791.9199499671156],
+        "heading": 70.461114,
+        "pitch": 0.025221,
+        "rollDeg": 0.299878,
+        "vfov": 23.198304,
+        "zoom": 3.7384065085933513,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6108772490345018,
+        "eyeY": 2.659146
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a76fd3bd93ecdd121caaf2618de1e63ce5a43ea65df726c995def77654aa00ee",
+          "elevation": 1.048268750965498,
+          "absoluteEye": 2.659146
+        },
+        {
+          "version": "after",
+          "sha256": "5f415441e69d71f06af74e7d5483232e344d35b539c6583d3f3f0780b61a5c49",
+          "elevation": 1.048268750965498,
+          "absoluteEye": 2.659146
+        }
+      ]
+    },
+    "streets-ce/dittonbankcattle-4x": {
+      "name": "Near-bank grazer at Ditton Meadows",
+      "targets": [
+        "w143619731"
+      ],
+      "role": "support",
+      "context": [
+        "w148820820",
+        "w147142340",
+        "w147142349"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "View towards the nearer of the grazing cattle. Check the bent head and cream face, ankle markings, legs at grade and separation from the grass path.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2773.279441,-1788.241038],
+        "view": [2783.2460621862824,-1792.895762710351],
+        "heading": 64.96595,
+        "pitch": -0.035764,
+        "rollDeg": 0.299878,
+        "vfov": 5.87497,
+        "zoom": 14.953632451592961,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6108772490345018,
+        "eyeY": 2.659146
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edf4d0dbe53ea04497b00ba84c298f86de027c5057b0c205a02b13d82015dc83",
+          "elevation": 1.048268750965498,
+          "absoluteEye": 2.659146
+        },
+        {
+          "version": "after",
+          "sha256": "fcd1cacff1177243c582f3ca964cc0aea0ea31764a9c02be5e8245751814ed0c",
+          "elevation": 1.048268750965498,
+          "absoluteEye": 2.659146
+        }
+      ]
+    }
+  }
+}

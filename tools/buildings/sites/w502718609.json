@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "81–85 Osprey Drive",
+      "address": "81–85 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf#page=1",
+      "windows": "Three pointed gables, each with two tall openings per upper floor and one narrow casement. Metal guards, small flat canopies, timber screens and paired sitting room lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf#page=1",
+      "description": "Cheffins Cambridge, 83 Osprey Drive, p. 1. Three gables with paired French windows, single slots and timber porches. Smaller photograph shows the sitting room and armchair against the two front windows. The brochure was created in November 2020. The front photograph’s EXIF date predates construction and is unreliable."
+    },
+    {
+      "url": "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf#page=4",
+      "description": "Cheffins Cambridge, 83 Osprey Drive, p. 4. The garden is between timber fences with a paved path, rear gate, double store doors and a slatted enclosure for bins. A garage dormer and other gables stand beyond. Interior view confirms steel guards outside the upper French windows. Exposure dates unknown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/85cbdaaf-ef8e-4d73-8386-f0eb6b0d64f0",
+      "description": "Rightmove house history at 89 Osprey Drive. View along the drive. Two gables at the nearer end and three beyond the path, with timber returns at the porches, dark rainwater pipes, steel guards and small enclosed front beds."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c33174f9-177f-4a0c-915d-b774d7d197dd",
+      "date": "2026-06-22",
+      "description": "Rightmove house history at 91 Osprey Drive. Drone view, EXIF 22 June 2026. The dark parapet steps around two angled wings. Three-storey gables stand across the paths, with clipped planting alongside the pedestrian routes."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-9fu.html",
+      "description": "Sold house history on the southern arm of Osprey Drive. Addresses on the gabled pair, the corner and the two blocks by Dove Drive follow the mapped groups."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m LIDAR composite, 2022, TL4050. Last returns above the ground surface resolve the distinct gable, eaves and flat roof heights."
+    },
+    {
+      "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "description": "OS OpenMap Local, October 2026. Generalised street and building outlines, used for independent checks. Contains OS data © Crown copyright and database rights 2026."
+    }
+  ],
+  "issues": [
+    "The earlier frontage was a two-storey red row with four entrances, two chimney stacks and a continuous ridge. The photograph shows three pale gables with a narrow recess at each apex and the door on the right of each pair of windows.",
+    "The former open lawn overlooked a small hipped building. The garden seen from No. 83 has a gated timber fence, a lawn between flagstones, a store and the dormer of the building behind Dove Drive. This is a private survey position.",
+    "The five gables on this side of the drive follow measured ridge positions and the confirmed path breaks. Garden depth, individual paving joints and tree age are approximate. The room visible through the closed windows at No. 83 uses the brochure arrangement. The other curtains and room colours are estimates."
+  ],
+  "photoViews": [
+    "ref-67da92eb4f4d6824#streets-ch/ospreyshed",
+    "ref-83b47946f5211eee#streets-ch/ospreyfive",
+    "ref-d1c11d5ec127e070#streets-ch/ospreyeighty",
+    "ref-d1c11d5ec127e070#streets-ch/ospreyeighty-4x"
+  ]
+}

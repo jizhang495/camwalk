@@ -1,0 +1,49 @@
+{
+  "id": "ref-2a91e6f6f9a94011",
+  "url": "https://www.openrent.co.uk/property-to-rent/trumpington-cambridge/4-bed-end-terrace-ploughman-way-cb2/3100404",
+  "aliases": [
+    "https://imagescdn.openrent.co.uk/listings/1326406/o_1hohqdio86uf2btn1k1rin1n661.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "993c5ef86eff31e354023de55df2355358ee7d8559af254a2a57b44a4dd3816a",
+  "width": 720,
+  "height": 960,
+  "views": {
+    "streets-by/ploughseven": {
+      "name": "7 Ploughman Way",
+      "targets": [
+        "w650349242"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "The front corners, roof edges and lower window heads set this handset view. Number 7, the right-hand entrance and left-hand garage identify the end. Wide-angle distortion and the clipped ridge limit precision. Source credit OpenRent · Ploughman Way, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-886.992,4052.855],
+        "view": [-876.4669389601492,4056.052356737591],
+        "heading": 106.898,
+        "pitch": 0.22791,
+        "rollDeg": 0,
+        "vfov": 72.692,
+        "zoom": 1.0428332986030429,
+        "viewSize": [720,960],
+        "eyeHeight": 1.5816431350111984,
+        "eyeY": 12.599
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15c38c68bb5d02299afd63706c06fbddfa61bf1702f40e530638d2fc628e3bca",
+          "elevation": 11.017356864988802,
+          "absoluteEye": 12.599
+        },
+        {
+          "version": "after",
+          "sha256": "d95d297ec2522e6980eaaa9bdce5fd2e8bedd8451654eb8bc1baae6648b78685",
+          "elevation": 11.017356864988802,
+          "absoluteEye": 12.599
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-d90d284aad538d84",
+  "url": "https://www.fresha.com/a/r-i-studio-hairdressers-tattoos-piercings-cambridge-40b-green-end-road-bvk793j3",
+  "aliases": [
+    "https://images.fresha.com/locations/location-profile-images/451884/5915823/3b395747-0589-4ca5-93b2-73b8b7942897-RIStudio-HairdressersTattoosPiercings-GB-England-Cambridge-Fresha.jpg?class=venue-gallery-mobile&f_quality=75&f_width=1920"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e03c871fdc91e5a169e166bac8c9b5010c3c5661d776909f54b15f639049f362",
+  "width": 1056,
+  "height": 758,
+  "views": {
+    "streets-be/ger-studio": {
+      "name": "R.I Studio, 40B Green End Road",
+      "targets": [
+        "w131219885"
+      ],
+      "context": [
+        "n12303111869",
+        "w192556656"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Fresha gallery of the operator at 40B. Matched to the return, door transom, left pier and wooden fascia. Crop and door dimensions are inferred. December 2026 reviews corroborate the use. Omit the temporary sale notice. Source credit R.I Studio via Fresha.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2055.9272,-2423.9582],
+        "view": [2065.9667760791976,-2428.4534099116727],
+        "heading": 65.8796,
+        "pitch": 0.02047,
+        "vfov": 22.3117,
+        "zoom": 3.8910181367643863,
+        "viewSize": [1056,758],
+        "eyeHeight": 1.62,
+        "eyeY": 5.569741296559573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46d0b222b047a16109ff9c78355d548e99e941684645b004219f1baccc496b34",
+          "elevation": 3.949741296559573
+        },
+        {
+          "version": "after",
+          "sha256": "218910479c80b1b9cdecae9b0c1d2fc05f95f3c3df37c8d8aa361d77b598cf67",
+          "elevation": 3.949741296559573,
+          "absoluteEye": 5.569741296559573
+        }
+      ]
+    }
+  }
+}

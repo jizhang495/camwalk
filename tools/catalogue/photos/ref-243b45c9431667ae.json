@@ -1,0 +1,54 @@
+{
+  "id": "ref-243b45c9431667ae",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/a1ba3a84-5fb5-7649-8e93-262afe6a4c8f",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3ef4c8e344528f55a304dc17ef4a02a2edbf505f625adba861c1cef0d9afa100",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/cebramp": {
+      "name": "CEB planted bed and bypass ramp",
+      "targets": [
+        "w429862379"
+      ],
+      "context": [
+        "w603618789"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. iPhone 7 EXIF 11:08:17, 28 mm equivalent. The side ramp and glazed balustrade run between the road and the bed. Match the foot, crest and adjacent stair rail. Exact length, grade and lower rail returns remain approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2182.94453621,-611.60281329],
+        "view": [-2184.653258732481,-600.7363388230366],
+        "heading": 188.93642351,
+        "pitch": -0.29325976,
+        "rollDeg": 2.42775931,
+        "vfov": 49.97666496,
+        "zoom": 1.6464132808966745,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3846899485318591,
+        "eyeY": 14.00467125
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed0fed0c9bacbb605ae5358fc276fd63df3b7f69c76be0b9d1780479ff0f5a86",
+          "elevation": 12.61998130146814,
+          "absoluteEye": 14.00467125
+        },
+        {
+          "version": "after",
+          "sha256": "e9bc2937416fa00dbc5e62dc9735e72f1102467262ef589eeb8597da238dedc1",
+          "elevation": 12.61998130146814,
+          "absoluteEye": 14.00467125
+        }
+      ]
+    }
+  }
+}

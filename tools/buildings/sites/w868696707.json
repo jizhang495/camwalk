@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd6c840f-ad63-47b9-84ef-3b8692781f4d",
+      "description": "51 Cranesbill Close, Cambridge via Rightmove. Undated. Oblique pavement fit on the green door, tall gable return, open carport and shared cream bays. The lower return at No. 59 is foreshortened and the first dormer is clipped. The apron colour is estimated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696707",
+      "description": "Mapped footprint of w868696707. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 53 Cranesbill Close. The receding view shows the other half of the first cream bay, with opening casements, a high screen and the second covered drive. Its mirrored window spacing and upper floor follow the clearer half at No. 51.",
+    "The position of the private rear gate and the door colour are inferred. The drive has about 2.65 m clear width under a nominal 2.31 m soffit. No public route through the garden."
+  ],
+  "photoViews": [
+    "ref-904204a9e7e49bf9#streets-cd/orc51"
+  ]
+}

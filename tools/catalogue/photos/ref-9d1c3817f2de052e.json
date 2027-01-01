@@ -1,0 +1,48 @@
+{
+  "id": "ref-9d1c3817f2de052e",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,63",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "62f057f7d1cc398a8e3a6de764a35b00a8d485b5cf5e557c1ac6b63fd054193d",
+  "width": 228,
+  "height": 167,
+  "views": {
+    "streets-ce/fdlawn": {
+      "name": "The split-level house on the bend at Green End",
+      "targets": [
+        "w211724307"
+      ],
+      "context": [
+        "w3702216"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "PDF page 22, Im0 (153 0 R). Compare the gable over the upper windows and the step down to the red garage. The ground falls more sharply in the survey than in the walking terrain. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 20.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3508.6688,-2176.5247],
+        "view": [3503.8182656684694,-2166.6518930689067],
+        "heading": 206.165,
+        "pitch": -0.01421,
+        "vfov": 44.47063,
+        "zoom": 1.8769695502071873,
+        "viewSize": [1140,835],
+        "eyeHeight": 1.6014670595556755,
+        "eyeY": 6.8252
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d74de03126068bd42e38be01afe1e6095f1fe4c4788cd0b0c42aafe1edcabbf",
+          "elevation": 5.223732940444324,
+          "absoluteEye": 6.8252
+        },
+        {
+          "version": "after",
+          "sha256": "c2ae069fc5ca3d9793051f676a0d997a93d609dfb100c1eb3791ea770ec250de",
+          "elevation": 5.223732940444324,
+          "absoluteEye": 6.8252
+        }
+      ]
+    }
+  }
+}

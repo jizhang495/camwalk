@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/de5c1d2a-3861-4741-b36a-ce86da7a5e08",
+      "description": "85 Cranesbill Close, Cambridge via Rightmove. Undated. The lamp and red coping line lead to the white door of No. 85. The left pair is green and the rightmost entrance is cropped. The estate board is temporary and the roof is only partly shown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a602d7af-afe4-4e19-a2e7-e786eb197058",
+      "description": "79 Cranesbill Close, Cambridge via Rightmove. EXIF 21 June 2021. The lintels, four dormers and gap beside No. 81 locate this wide photograph. The exterior now has a different door at No. 73 according to the December 2026 letting. The upper-right dormer is cropped."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721087503",
+      "description": "Mapped footprint of w721087503. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 81 Cranesbill Close. The second terrace steps towards the road across the narrow paved passage. The first green door is paired with No. 83. The June 2021 photo confirms the gable corner, small stacked window and dark weatherboards beside the passage.",
+    "The dormer profile and the closed rear garden use the matched row and measured roof."
+  ],
+  "photoViews": [
+    "ref-89766965f89ee8d1#streets-ce/occ85",
+    "ref-d7dacb43929332a3#streets-ce/occ79"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "137 Green End Road",
+      "address": "137 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d3652532-8775-448a-a471-fb42d146b3f0",
+      "windows": "The end bay and upper casements stand beneath a shared roof. Two side windows face the shop, above a low flat-roofed room. A picket fence meets the shop forecourt."
+    }
+  ],
+  "issues": [
+    "The May 2026 listing at No. 139 shows a paler front and a clipped hedge. The older shop photographs give the door, fence and roughcast return. The hedge conceals the small windows below it. The depth of the side room is estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2794956",
+      "description": "A clear view of the front, the picket fence and both upper side openings beside the off-licence."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6754202",
+      "description": "The later shop photograph confirms the gate and low room on the side."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and ground models show a shared roof over all six homes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-112908596#streets-bo/ger-mace-road",
+    "ref-c0ec0f37b7d5fcd2#streets-bu/ger-139"
+  ]
+}

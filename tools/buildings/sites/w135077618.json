@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Helmore Building, east return on Bradmore Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+      "windows": "Tall dark-framed lights above a projecting low wing. Its glazing stops at a bank of horizontal vents returning to the service gate."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aru.ac.uk/arts-humanities-education-and-social-sciences/mumford-theatre/plan-your-visit",
+      "description": "University directions distinguish the Bradmore Street approach from the main Helmore entrance on East Road."
+    }
+  ],
+  "issues": [
+    "The original roof level was close to the Environment Agency’s 2022 TL4555 1 m composite. The 21 August 2026 photograph shows the projection crossing a step in the main building. Its depth, the screen and the gate alignment are estimates. The closed gate and parking edge leave the public pavement clear.",
+    "The upper floors follow the existing East Road model. Glimpses of the internal passage are indicative and the rear layout is uncertain. These rooms remain closed."
+  ],
+  "photoViews": [
+    "geograph-8389178#streets-bn-next/anu-brad",
+    "geograph-8389178#streets-bn-next/anu-brad-4x"
+  ]
+}

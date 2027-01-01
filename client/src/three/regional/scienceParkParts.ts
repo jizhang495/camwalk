@@ -1,6 +1,41 @@
 import type { Vec2 } from '../../geo'
 import { rigid, type Kit } from '../kit'
 import { yawOf } from '../roadPlan'
+import { cycleStand, sheet } from './placeParts'
+
+// A curved translucent roof over four Sheffield stands. The shelters
+// share a bay depth and leave the front rail open for access.
+export function curvedStore(k: Kit, l: number, r: number, centre: number) {
+  const zinc = 'metal:#b3b6b8'
+  rigid(k, k.ground((l + r) / 2, centre - 0.02), () => {
+    k.box((l + r) / 2, -0.081, centre, r - l, 0.26, 2.334, 'castConcrete:#ada99b')
+    const arc = (i: number): Vec2 => [
+      0.277 + 1.812 * Math.sin((i * Math.PI) / 12),
+      centre + 1.124 - 2.231 * Math.cos((i * Math.PI) / 12),
+    ]
+    for (let i = 0; i < 6; i++) {
+      const [y, z] = arc(i),
+        [h, v] = arc(i + 1)
+      sheet(
+        k,
+        [
+          [l, y, z],
+          [r, y, z],
+          [r, h, v],
+          [l, h, v],
+        ],
+        'plateGlass:#91b0b2'
+      )
+      for (const x of [l, (l + r) / 2, r]) k.rod(x, y, z, x, h, v, 0.033, zinc, 6)
+    }
+    for (const x of [l, (l + r) / 2, r]) {
+      k.rod(x, 0.044, centre + 1.124, x, 2.113, centre + 1.124, 0.031, zinc, 6)
+      k.rod(x, 0.044, centre - 1.107, x, 0.29, centre - 1.107, 0.031, zinc, 6)
+    }
+    k.box((l + r) / 2, 2.089, centre + 1.124, r - l, 0.069, 0.073, zinc)
+    for (let i = 0; i < 4; i++) cycleStand(k, l + 0.494 + i * 0.947, centre + 0.015)
+  })
+}
 
 // Operator reports a rolling change to the Park's wayfinding. Use only
 // the unit numbers. The replacement colours and sizes are estimates.

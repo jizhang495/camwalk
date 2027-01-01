@@ -1,0 +1,139 @@
+{
+  "id": "geograph-7958711",
+  "url": "https://www.geograph.org.uk/photo/7958711",
+  "photographer": "John Sutton",
+  "date": "2025-01-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "75db987ab572f04f1220759aa05e50660f6016398abc26e8f7a1ae9a4ac96125",
+  "download": "https://s0.geograph.org.uk/geophotos/07/95/87/7958711_caf66f31.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-cf/chshop": {
+      "name": "Cherry Hinton Road · Eddie’s and the EACH shop",
+      "targets": [
+        "w172917596",
+        "w172917610"
+      ],
+      "context": [
+        "w44367572",
+        "w466367334",
+        "w172917616",
+        "w172917600"
+      ],
+      "cameraBlock": "B737-U1",
+      "fit": "estimated",
+      "note": "The estimated station along the path opposite No. 54 is fitted to the two shopfronts, the gables, the return wall beside the private drive and the club at the east end. The venue name and shops are documented on the date of the photograph. Businesses and parked vehicles can change.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1464.5938,1670.9115],
+        "view": [1472.544289520756,1678.5134547736322],
+        "heading": 133.7162,
+        "pitch": 0.032619,
+        "rollDeg": -0.3065,
+        "vfov": 27.43555,
+        "zoom": 3.143463308866658,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.7424003166258313,
+        "eyeY": 13.414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c76c9404514d4bb4d5f5447172cda5eb5768e51f09b544a3ec0ff8b4a212fb93",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        },
+        {
+          "version": "after",
+          "sha256": "96cdc09420beb98a100a833b6dde921d54e0cbc7a3f839c95361f12cbbd11821",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        }
+      ]
+    },
+    "streets-cf/chshop-4x": {
+      "name": "Cherry Hinton Road · half-timbered gables, 4× detail",
+      "targets": [
+        "w172917596"
+      ],
+      "role": "support",
+      "context": [
+        "w44367572",
+        "w466367334"
+      ],
+      "cameraBlock": "B737-U1",
+      "status": "Zoom control",
+      "note": "Matched detail of the two gables and the exposed pale brick return from the same station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1464.5938,1670.9115],
+        "view": [1472.862870658644,1678.1656347135518],
+        "heading": 131.25922,
+        "pitch": 0.109702,
+        "rollDeg": -0.3065,
+        "vfov": 6.98436,
+        "zoom": 12.573848702492194,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.7424003166258313,
+        "eyeY": 13.414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "69ce686aaac471b75b491c275cf7ec9b369559dc37c390f91acc546196f60456",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        },
+        {
+          "version": "after",
+          "sha256": "b172a219d5f7b369b6401f804f66d10b308c9278d244121dfabda41e2239cba7",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        }
+      ]
+    },
+    "streets-cf/chshop-eddie": {
+      "name": "Cherry Hinton Road · the projecting bay and shop sign",
+      "targets": [
+        "w172917610"
+      ],
+      "role": "support",
+      "context": [
+        "w44367572",
+        "w466367334"
+      ],
+      "cameraBlock": "B737-U1",
+      "status": "Zoom control",
+      "note": "4× detail of the first-floor bay, striped pole and sign from the original station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1464.5938,1670.9115],
+        "view": [1471.3392812860927,1679.6004862595685],
+        "heading": 142.1769,
+        "pitch": 0.071694,
+        "rollDeg": -0.3065,
+        "vfov": 6.98436,
+        "zoom": 12.573848702492194,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.7424003166258313,
+        "eyeY": 13.414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ecd18377e26ec4320bc75a964f0aa40d0bd56ae53e9db246836573ec7084b5ca",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        },
+        {
+          "version": "after",
+          "sha256": "51e1788d38d502e49dde30e07696fe16361e8d5dc0bf4a03fbe4e207d6dd9ffd",
+          "elevation": 11.671599683374168,
+          "absoluteEye": 13.414
+        }
+      ]
+    }
+  }
+}

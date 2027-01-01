@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Feature, Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { regionalApproaches } from '../../client/src/geo/regionalApproaches'
 import cameras from '../../client/src/geo/regionalBlockViews.json'
 import { Kit } from '../../client/src/three/kit'
 import { buildingLayout } from '../../client/src/three/regional/layout'
@@ -65,7 +66,20 @@ test('Every regional outline has one model or an applicable elevation, even with
       if (b.tags.height) assert.equal(h, Math.min(62, Math.max(1.8, Number.parseFloat(b.tags.height))), b.id)
     }
   }
-  for (const row of cameras) assert.ok(row.connected, row.id)
+})
+
+test('Every regional model has a connected public approach, including wings behind private gates', () => {
+  // A wing's survey camera can be in a closed court. Players arrive at
+  // its primary building, never at an isolated review position.
+  const entrances = new Map(cameras.filter((row) => !row.partOf).map((row) => [row.id, row]))
+  const stops = new Map(regionalApproaches.map((stop) => [stop.name, stop.pos]))
+  for (const row of cameras) {
+    const entrance = entrances.get(row.partOf ?? row.id)
+    assert.ok(entrance?.connected, row.id)
+    assert.deepEqual(stops.get(entrance.name), entrance.pos, row.id)
+    if (!row.connected)
+      assert.ok(!regionalApproaches.some(({ pos }) => pos[0] === row.pos[0] && pos[1] === row.pos[1]), row.id)
+  }
 })
 
 test('Map use and storey evidence override area estimates without changing shared tags', () => {

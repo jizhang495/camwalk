@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The gable facing Burnt Close",
+      "address": "6a Burnt Close, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5341fcb3-4b4c-4fc9-ae95-5c31ab970dae",
+      "windows": "A projecting dormer and two roof lights sit over the drive. A taller light and narrow timber trellis face the road. Diagonal leads cross the kitchen corner windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5341fcb3-4b4c-4fc9-ae95-5c31ab970dae",
+      "description": "Rightmove archive of 6a Burnt Close. The rental listing is dated August 2009 and the photographs are undated. The first view shows the broken roof slope, dormer, chimney, gate and gravel. Photos 2 and 6 show the kitchen corner and dark ceiling beams."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface survey. The ridge and low return distinguish this gable from the hipped pairs to the north. The two upper pitches meet about 26.11 m above datum."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sn3bzmws/grantchester-conservation-area-boundary-map.pdf",
+      "description": "Greater Cambridge Shared Planning, Grantchester Conservation Area boundary map, February 2019. The property has a detached outbuilding on the north side of the house. Its size and roof slopes were estimated separately from the EA surface survey."
+    }
+  ],
+  "issues": [
+    "The mapped outline projects into the drive and garden. The measured gable sits about 3.1 m south and 2.7 m east of the earlier corner. The low return on the far side is estimated from the surface survey.",
+    "The gate, trellis, planting and kitchen glimpse follow an older photograph. The car is illustrative. The tree hides the detached building at the end of the drive. Its door and cladding are estimates. Both buildings remain private."
+  ],
+  "photoViews": [
+    "ref-0113b1db4af27d68#streets-cf/ctnburnt6a"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "52 Church Street",
+      "address": "52 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.onthemarket.com/details/19215839/",
+      "windows": "The northern end steps back under a lower ridge. A small gable caps the broad first-floor window. Brick piers support the dark canopy in front of the door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19215839/",
+      "description": "Cooke Curtis & Co’s street photograph shows a lower house at the northern end, a single triangular upper window head, dark porches, upper brick sills and planting around the birch. A buff brick upper floor and two rainwater pipes of the next pair are visible on the right."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19215839/1656601583/image-16-1024x1024.webp",
+      "description": "The two rear elevations in the same sale gallery show buff brick, three-light windows, patio doors with soldier courses and the small shed by the fence. Another angle shows the hipped roof and divided upper light of No. 46."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/88162917",
+      "description": "The agent describes one of the three as a 1993 terraced home with a silver birch by the footway, a front kitchen, an enclosed back garden and parking behind. This is a second publication of the same sale particulars."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The former one-storey end house had two large sashes and no entrance. The new upper gable and porch identify the corner at Stanbury Close.",
+    "The garden and side openings are less certain. The low rear projection follows the mapped return. The northern turn into Stanbury Close stays open.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-6923a0254a41c521#streets-cf/fdbirchroad"
+  ]
+}

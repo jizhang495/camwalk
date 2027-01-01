@@ -1,0 +1,54 @@
+{
+  "id": "ref-aab8f61fd5b3d972",
+  "url": "https://www.rightmove.co.uk/house-prices/details/492772fd-549a-4e73-bef3-e0bf8b695ee4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/346e9539f/157567985/346e9539f4c3d9c149656309a8227386_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "99ce266f2251846826bbf0ba8b5381fe1d9aa4efecb4009604a273f179f9b7d6",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cb/galfrid-16": {
+      "name": "Galfrid Road · Low brick link at the side gate",
+      "targets": [
+        "w430080130",
+        "w168714089",
+        "w5535162"
+      ],
+      "context": [
+        "w168714087"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The near end of the brick pair, green door and two single lights place 16 beside its narrow timber gate. The house corner, paired ridge and chimney constrain this oblique view. The January 2025 advert does not date the exposure. Estimated lens height 1.58 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2937.949592543036,-477.74351480743167],
+        "view": [2929.215694632109,-484.43074347718],
+        "heading": 307.43996979115735,
+        "pitch": 0.043333113893134316,
+        "rollDeg": 0.33210264855287996,
+        "vfov": 66.80139930912117,
+        "zoom": 1.1636815395104545,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5830087104573156,
+        "eyeY": 6.183297972985631
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d900d391c81196088943af2aee43fc681e8bede07c4e83d106a8638574d1ae9f",
+          "elevation": 4.600289262528316,
+          "absoluteEye": 6.183297972985631
+        },
+        {
+          "version": "after",
+          "sha256": "40da96f1c8cdb309a6da398d2435a7f64538bec204c4a49587f9298589b5a180",
+          "elevation": 4.600289262528316,
+          "absoluteEye": 6.183297972985631
+        }
+      ]
+    }
+  }
+}

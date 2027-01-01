@@ -1,0 +1,41 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7728783",
+      "description": "Hugh Venables, Geograph 7728783, 14 March 2024, CC BY-SA 2.0. The road view shows the brick and glass offices, Astex board, cycle shelters, timber rails and external stair."
+    },
+    {
+      "url": "https://www.brocktoneverlast.com/portfolio/building-436-cambridge-science-park/",
+      "description": "Brockton Everlast, Building 436, Cambridge Science Park. The undated elevated view shows the window spacing, roof profiles, lamp positions and planted edges of the car park."
+    },
+    {
+      "url": "https://www.cambridgenetwork.co.uk/news/taiho-and-astex-extend-strategic-oncology-collaboration-msd",
+      "description": "Cambridge Network, published 13 January 2021. The entrance photograph shows three rows of glazing, projecting horizontal rails, the stair landing and the link roof."
+    },
+    {
+      "url": "https://www.spiral.uk.com/case-studies/astex-pharmaceuticals-cambridge/",
+      "description": "Spiral UK, Astex Pharmaceuticals, Cambridge. The contractor gives a 2.5 m diameter, a rise of 5.345 m over 29 steps and an intermediate landing."
+    },
+    {
+      "url": "https://astx.com/contact/",
+      "description": "Astex Pharmaceuticals lists the site at 436 Cambridge Science Park, Milton Road."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The previous three-storey brick bands followed the curved footprint but hid the recessed entrance, sloping west roof and barrel profile. The new stair, timber rails, five arched cycle bays and clipped hedges follow the road and elevated views.",
+    "Environment Agency TL4560 samples put the main roof near 9.2–12.7 m with six raised boxes near 15.2 m. Panel joints, roof slopes, rear elevations, stair guards, parking, planting and the angles of the lamps are approximate.",
+    "Only the entrance is visible from the drive. The lobby, lighting, desk and seat are inferred behind the glass. The private entrance and exterior stair remain closed. The kerb, yellow lines, parking symbols and short paved walk are estimated. Both drives and the path through the hedges stay clear."
+  ],
+  "photoViews": [
+    "geograph-7728783#streets-bu/cy-436",
+    "geograph-7728783#streets-bu/cy-436-4x",
+    "ref-759f2990884ec6c8#streets-bu/cy-436-court",
+    "ref-77c7c0553de0accf#streets-bu/cy-436-high"
+  ]
+}

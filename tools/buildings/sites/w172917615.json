@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House beside the barber shop",
+      "address": "52 Cherry Hinton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7173038",
+      "windows": "Pale brick, dark eaves, a two-storey bay and a steep front gable. Hedge partly conceals the ground floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7173038",
+      "date": "2022-05-15",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. The opposite approach shows the paired bays at 52 and 54, the two shop entrances and the display glazing."
+    }
+  ],
+  "issues": [
+    "The front repeats the bay and gable of the attached barber shop. Keep the existing doorway and rooflight. Window divisions and the part behind the hedge are inferred. The 2025 view shows only the nearer bay and hedge. The house and rear garden stay private."
+  ],
+  "photoViews": [
+    "geograph-7173038#streets-ch-next/chshop-opposite0"
+  ]
+}

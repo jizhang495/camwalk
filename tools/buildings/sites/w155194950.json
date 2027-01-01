@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Modern stable block",
+      "address": "307 Huntingdon Road, Girton",
+      "windows": "A long low roof and pale shaded bays appear beyond the right end of the steel frame. The central roof stands above the ranges at either side.",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=93,252,297,223"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=93,252,297,223",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.115, sheet 27, the steel posts, open hay barn and roof behind. Most of the modern stable frontage is distant or hidden behind hay and steelwork. Figure 3 identifies the long building across the open yard. The survey report gives no exposure date."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=106",
+      "description": "MD Ecology, Figure 3. This plan distinguishes the farm buildings from the two houses at 301 and 303 Huntingdon Road."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. Two broad runs near 4.9 m flank a higher central section reaching about 5.7 m. A narrow outer strip steps down to about 3.5 m."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/university-of-cambridge-welcomes-approval-for-up-to-3800-new-homes-at-eddington",
+      "description": "University of Cambridge, 16 September 2026. The committee approved an outline scheme for future phases of Eddington, subject to agreement. The survey remains the most recent direct evidence here."
+    }
+  ],
+  "issues": [
+    "Use the ridge lengths and step in the survey to fit the building silhouette. The wall materials, door rhythm and depth of the covered edge are estimates.",
+    "The survey does not give a clear view of the interior. Keep private access and avoid adding an operating name."
+  ]
+}

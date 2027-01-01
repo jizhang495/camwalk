@@ -1,0 +1,94 @@
+{
+  "id": "ref-c7e629fd54e32ee2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e160f961-0444-4e75-b39e-b6669229589c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/07d7f1d93/173933381/07d7f1d93c238f0e141445a434c4d87c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c7e629fd54e32ee2d7c623e8a489b11d0e4f34f7788f48093d81ca788ac1e0bd",
+  "width": 1024,
+  "height": 714,
+  "views": {
+    "streets-ce/highfieldnine": {
+      "name": "9 and 11 Highfield Avenue, brick arches and garage gates",
+      "targets": [
+        "w170739012",
+        "w430531369",
+        "w430531639"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Current finishes at Nos. 9 and 11 and the adjoining orange garage. The archive names the marketing period only. Fit uses the roof corners, paired arches, bays and upper casements. Source credit Rightmove, 9 Highfield Avenue, March to November 2026 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [725.25,-2125.11],
+        "view": [714.9894641547608,-2129.0750225937013],
+        "heading": 291.12824,
+        "pitch": 0.025698,
+        "rollDeg": -0.621218,
+        "vfov": 46.89184,
+        "zoom": 1.7692962365351643,
+        "viewSize": [1024,714],
+        "eyeHeight": 1.8878998855590812,
+        "eyeY": 9.3879
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab2c59a092d04adf8a0710360318022d5f8186708c62863e456f68a2dd05e544",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.3879
+        },
+        {
+          "version": "after",
+          "sha256": "abf2a85f3b2541bc94ce875527d57abb625adc1e04934b8a78baaa828524a753",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.3879
+        }
+      ]
+    },
+    "streets-ce/highfieldnine-4x": {
+      "name": "No. 9 entrance surround and square bay",
+      "targets": [
+        "w170739012"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Rightmove, 9 Highfield Avenue, March to November 2026 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [725.25,-2125.11],
+        "view": [714.9894641547608,-2129.0750225937013],
+        "heading": 291.12824,
+        "pitch": 0.025698,
+        "rollDeg": -0.621218,
+        "vfov": 12.375974,
+        "zoom": 7.077184894798794,
+        "viewSize": [1024,714],
+        "eyeHeight": 1.8878998855590812,
+        "eyeY": 9.3879
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f103b702701567cc7226adf52e2a90c11795295ef63c4a4df8204cc1d97c029",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.3879
+        },
+        {
+          "version": "after",
+          "sha256": "7f7196dbcd0eb6dd0aef11b584e7a4ebde5610f28d6b77225349eb55f6705428",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.3879
+        }
+      ]
+    }
+  }
+}

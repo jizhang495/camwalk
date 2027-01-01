@@ -1,0 +1,52 @@
+{
+  "id": "ref-ee5bf5136e4d675f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/df6608ba-e5ba-4620-9322-ff466c5d9deb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/13f4b6787/26378493/13f4b6787a39a1085f311e767ae01a5c_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8b7e027c671cff4aea5b305833fdc7b4423017ff9a02b2df306cc4a5c8f5ebea",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-99": {
+      "name": "The gravel drive and screen at 99 Green End Road",
+      "targets": [
+        "w430102662"
+      ],
+      "context": [
+        "w49061987",
+        "w130125961",
+        "w130125958"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The older photograph is from a March 2013 listing. The July 2026 view of No. 97 supports retaining the dividing hedge. The roof and bay are the useful scale references here. The car is temporary. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2120.95,-2174.9733],
+        "view": [2111.055149572654,-2179.7787068527496],
+        "heading": 295.9034,
+        "pitch": 0.05964,
+        "vfov": 37.6328,
+        "zoom": 2.251895174024326,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.62,
+        "eyeY": 4.370000114440918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2c69b6a1ca162c5dce3c94f1275ff9b4f276bc474168e1ef2da898a869817a8",
+          "elevation": 2.750000114440918
+        },
+        {
+          "version": "after",
+          "sha256": "93b87d2645aea33bbb67616748e4863fbb36fe1e76db9537178b88c4eb8a674d",
+          "elevation": 2.750000114440918,
+          "absoluteEye": 4.370000114440918
+        }
+      ]
+    }
+  }
+}

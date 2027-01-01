@@ -1,4 +1,5 @@
 import { pavilion } from '../regional/mathsCentreParts'
+import { courtHall } from './mathsCourtHalls'
 import type { BuildingDetail } from './types'
 
 // Pavilion E, 2002, on the north side of the lawn.
@@ -12,7 +13,7 @@ const model: BuildingDetail = {
   eaves: 7.9,
   roofRise: 0,
   mass(k, site) {
-    pavilion(k, site, true)
+    pavilion(k, site, courtHall('E'))
     return true
   },
 }

@@ -1,0 +1,49 @@
+{
+  "id": "ref-1a0e23593c6caa38",
+  "url": "https://www.rightmove.co.uk/house-prices/details/207743f2-15c2-4387-87cb-b027fe06595a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/28842dc74/37841807/28842dc74d21242565ebf200a9df3c4d.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cbe10bb9ce2081a08e6d9c741fd5bcdb97966d62d4f7ce765a361bd3136dac09",
+  "width": 620,
+  "height": 465,
+  "views": {
+    "streets-ca/oie38": {
+      "name": "Iceni Way · red door at the northern end",
+      "targets": [
+        "w192671079",
+        "w868757919"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Fit across the side road to the left gutter, continuous white canopies, young tree and red and green doors. The frontage beyond the second door is cropped, leaving the southern end unconfirmed. Source credit 38 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-100.129464,-3177.015486],
+        "view": [-90.97064087368979,-3170.923199159989],
+        "heading": 123.631147,
+        "pitch": 0.100133,
+        "vfov": 24.793752,
+        "zoom": 3.4909108346255815,
+        "viewSize": [620,465],
+        "eyeHeight": 1.5988444575003413,
+        "eyeY": 8.769251
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e10ad719d114291fb94d8923cd22abcf003d9e0c706d906fbfd145bb223b4c60",
+          "elevation": 7.170406542499659,
+          "absoluteEye": 8.769251
+        },
+        {
+          "version": "after",
+          "sha256": "598e0f0986a0c9ee8311bf47dcadf5101e68cc196c5d4f8474c1f9812d9e8cd2",
+          "elevation": 7.170406542499659,
+          "absoluteEye": 8.769251
+        }
+      ]
+    }
+  }
+}

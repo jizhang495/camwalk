@@ -1,14 +1,88 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Garden front",
-      "source": "https://commons.wikimedia.org/wiki/File:Bredon_House,_Wolfson_College_Cambridge_(13760253093).jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Bredon_House,_Wolfson_College_Cambridge_(13760253093).jpg",
+      "windows": "Low red gables to either side of a timbered oriel. The west gable has a glazed arch and a shallow panel below the first floor. The central dormer is larger than the outer pair."
     },
     {
       "name": "Yard and porch",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "A tall stair light rises beside the gabled porch. Smaller leaded windows and a lean-to canopy face the yard beside the cycle stands."
+    },
+    {
+      "name": "Lee Court passage",
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "The upper floor of the eastern link bridges a covered path to Lee Court. Two brick jambs frame the garden and the corner of Selwyn Gardens House."
     }
   ],
-  "issues": ["Windows of the yard side east of the stair are estimated."],
-  "lastVerified": "2026-12-25"
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3774-1024x683.jpg",
+      "description": "Cambridge Colleges gallery. Garden face, mullions, dormers, arch, garden door and gable ornaments. Undated exposure in the December 2020 directory."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3839-1024x683.jpg",
+      "description": "Cambridge Colleges gallery. Northern yard, entrance, canopy, wall, mirror and row of parked bicycles. Undated exposure in the December 2020 directory."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/college-timeline/bredon-house",
+      "description": "The college identifies the 1914 house, part of the old drawing room, the loggia and the additional dormers."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-main-buildings",
+      "description": "The guide places the common rooms on the ground floor and describes the approach from the northern yard."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/library",
+      "description": "Wolfson describes soft seating and tables in the Karen Spärck Jones Room and the Old Combination Room."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2024-11/wolfson_fellows_handbook_1.pdf#page=9",
+      "description": "The Fellows’ handbook lists Karen’s books and newspapers in the KSJ Room."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/spring-blooms-wolfson",
+      "date": "2024-04-03",
+      "description": "Spring blooms at Wolfson shows the terracotta flower pots and planting outside the garden front."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/facilities/safety-security",
+      "description": "The college shows bicycle racks behind Bredon House."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg",
+      "description": "Cambridge Colleges, Wolfson College gallery. An undated photograph in the December 2020 directory shows the brick opening, bench, bronze and white bay at the corner of Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-visitors",
+      "description": "The college describes concrete paths and benches on the step-free route through East Court and Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "description": "College guide to the connection between East Court and the Lee Library and Hall."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=25",
+      "description": "The map of Wolfson College marks a covered way between the College Office and M staircase, with Selwyn Gardens House to the east."
+    }
+  ],
+  "issues": [
+    "The EA survey from December 2019 informs the ridge levels. The eastern part of the yard and the east office windows remain estimates. The display of flower pots changes with the seasons.",
+    "The furnished recesses behind the larger windows suggest the communal rooms described by Wolfson. The placement of furniture, the slope and the number and colours of bicycles are illustrative. Entrances stay closed.",
+    "The opening follows the two mapped footways and the college plan. The 1.50 m width, 2.30 m headroom and brick finish are estimates. The path crosses under the offices. The doors into the buildings remain closed."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-04cb4a01b22de03f#streets-bk/wbp-bredon-garden",
+    "ref-04cb4a01b22de03f#streets-bk/wbp-bredon-garden-4x",
+    "ref-3c4442ea6874101c#streets-bo/wbp-selwyn-link",
+    "ref-be604dad510b3dc8#streets-bk/wbp-bredon-yard",
+    "ref-be604dad510b3dc8#streets-bk/wbp-bredon-yard-4x"
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Fontwell Avenue, bungalow with a forward room on the left (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The mapped front runs straight across the site. A strip roughly 3.5 m wide projects 3.8 m from the eaves in the survey, with a small roof reaching nearly 4 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The recessed window and door into the side passage follow the neighbouring pair type. The outer face and window frame colours are estimates."
+  ]
+}

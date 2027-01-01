@@ -1,0 +1,55 @@
+{
+  "id": "ref-9b28ed8ece21bf7b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/418a6495-10a3-41d6-bea8-985582831c42",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e0454d971/18229428/e0454d971382c3c006324577ea12aaa9_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68985b3a1bea01aa4b5fc3bb6912d078889a4d45b29c0e6cfc82ac2ce7e45f8f",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-3": {
+      "name": "Thorleye Road · Long canopy on the opposite arc",
+      "targets": [
+        "w430080283"
+      ],
+      "context": [
+        "w430080415",
+        "w430080001",
+        "w3752195",
+        "w718122879"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "This older, frontal image establishes the tiled shelter, low side trellis and gravel. The extent of the turn and the ridge join are less certain. The page shows a last listing date of March 2011. The listing supplies no date for the photograph. Estimated lens height 1.55 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2705.2758244241454,-555.7779204466443],
+        "view": [2709.3763232296233,-565.9850703694325],
+        "heading": 21.886713810078675,
+        "pitch": 0.028870220454130294,
+        "rollDeg": -0.004801404746102837,
+        "vfov": 43.30950836432024,
+        "zoom": 1.9326486706003039,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.554913520503658,
+        "eyeY": 4.694473623668555
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0abc31c81a121b6b699315d8ae22c35d99fd5c1c06b9eb32154f97d6a27a5748",
+          "elevation": 3.1395601031648974,
+          "absoluteEye": 4.694473623668555
+        },
+        {
+          "version": "after",
+          "sha256": "2c27c9f94a441aa935a2ac56ef027b229ebac55e821da8790ee3501a128e09f3",
+          "elevation": 3.1395601031648974,
+          "absoluteEye": 4.694473623668555
+        }
+      ]
+    }
+  }
+}

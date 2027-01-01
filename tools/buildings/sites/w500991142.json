@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "31 Renard Way",
+      "address": "31 Renard Way, Trumpington, Cambridge CB2 9EW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4f171fbc-1b6b-4326-b56f-f93af9d1f7a2",
+      "windows": "Rightmove CB2 9EW index at No. 31, undated. Beside No. 29, the open upper window strips and projecting first-floor rails continue past a grey rainwater pipe. Keep the pale front door and dark side window beside the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33855/Trumpington%20Meadows.pdf#page=18",
+      "description": "Joint Development Control Committee report S/0107/16/RM, 20 April 2016, sections 8.19–8.22. The eight Phase 9 houses on Piper Green face the corresponding three-storey Phase 8 plots across the grass."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. The upper samples here reach about 9.3 m above local ground. Survey edges are offset from the mapped plots. Keep the paired roof levels continuous and use the mapped outline."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf#page=1",
+      "description": "Cheffins, Renard Way, p. 1, undated. Porch and pale aluminium windows at Nos. 21 and 23. The Rightmove CB2 9EW index identifies the same photo at No. 21."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf#page=7",
+      "description": "Cheffins, Renard Way, p. 7, undated. The long view shows the gap between pairs, path and two lines of staked trees. The rear view at No. 21 shows opaque panels, Juliet rails and upright timber garden fencing."
+    },
+    {
+      "url": "https://www.flickr.com/photos/16497759@N07/52714541727/",
+      "date": "2023-02-27",
+      "description": "london road, CC BY 2.0. Looking over the south end of the grass towards the primary school. Short wooden bollards line the verge and a young staked tree stands by Osprey Drive."
+    }
+  ],
+  "issues": [
+    "Retain the linked footprints and the public asphalt path w500991133. The old two-storey model had a pitched roof, chimneys and small gridded windows. The open lawn w453552380 remains accessible from both ends.",
+    "Private doors remain closed. The rear glazing, garden boundaries, planting and ground levels are approximate. Keep access between the houses and the rear garages on Falcon Road."
+  ],
+  "photoViews": [
+    "ref-4e39f3644176246a#streets-bh/piperwest"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "ref-76cb2b1b531caca8",
+  "url": "https://www.saundersboston.co.uk/our-work/view%2Cscience-centre-at-anglia-ruskin-university_50.htm",
+  "aliases": [
+    "https://www.saundersboston.co.uk/ugc-1/fullnews/news/50/184_banner.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6f85c6a1235fd93d8cc00ff3f36099dca6b569e2ec4e518adc37d12e3dc2c0eb",
+  "width": 1920,
+  "height": 1080,
+  "views": {
+    "streets-bd/anu-broad": {
+      "name": "Science Centre projecting bays, Broad Street",
+      "targets": [
+        "w135077615"
+      ],
+      "context": [
+        "w135077616"
+      ],
+      "cameraBlock": "B543",
+      "fit": "estimated",
+      "note": "Architect’s photograph after completion, capture date unknown. Camera fitted to Broad Street bay corners, alley mouth and adjacent Ashcroft edge. Vertical shift approximated by pitch. Cars, contractor vans and gate state can change. Source credit Saunders Boston Architects · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1177.257,-8.437],
+        "view": [1181.9685216857893,1.5028975550222743],
+        "heading": 154.639,
+        "pitch": 0.10444,
+        "rollDeg": 0.069,
+        "vfov": 68.681,
+        "zoom": 1.1231530779969001,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.7287533690403958,
+        "eyeY": 8.419
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5057fb1fded2de4450f1fd938bd3992beb643116e26288659948f100e55c6955",
+          "elevation": 6.690246630959605,
+          "absoluteEye": 8.419
+        },
+        {
+          "version": "after",
+          "sha256": "dea5aa7907455235a56aef5056a7d1ecb56ecaad4e39a83a40482c48d612f999",
+          "elevation": 6.690246630959605,
+          "absoluteEye": 8.419
+        }
+      ]
+    },
+    "streets-bd/anu-broad-4x": {
+      "name": "Science Centre projecting bays, Broad Street (4×)",
+      "targets": [
+        "w135077615"
+      ],
+      "role": "support",
+      "context": [
+        "w135077616"
+      ],
+      "cameraBlock": "B543",
+      "status": "Zoom control",
+      "note": "Architect’s photograph after completion, capture date unknown. Camera fitted to Broad Street bay corners, alley mouth and adjacent Ashcroft edge. Vertical shift approximated by pitch. Cars, contractor vans and gate state can change. Detail crop from the same eye. Source credit Saunders Boston Architects · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1177.257,-8.437],
+        "view": [1181.49257757704,1.7148413398198503],
+        "heading": 157.353,
+        "pitch": 0.19261,
+        "rollDeg": 0.069,
+        "vfov": 19.385,
+        "zoom": 4.492588615870406,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.7287533690403958,
+        "eyeY": 8.419
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea5b8a0807047ab0bce6ba506cd48fc99b1829bf893a050c4568ee639e5e63ea",
+          "elevation": 6.690246630959605,
+          "absoluteEye": 8.419
+        },
+        {
+          "version": "after",
+          "sha256": "19af352849f27e04091ac3e04a61fd337d137458f767054dd84d5da96ddeffc0",
+          "elevation": 6.690246630959605,
+          "absoluteEye": 8.419
+        }
+      ]
+    }
+  }
+}

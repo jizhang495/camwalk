@@ -4,7 +4,8 @@ import type { StreetLife } from '../districtRoster'
 // pace are estimates.
 export default {
   walks: [
-    [16, -1.6, 44, 1, 1.37, 1.17, 2],
+    // Pass on the square side of the produce stand and café planters.
+    [16, -6.2, 44, 1, 1.37, 1.17, 2],
     [11, 2, 11.3, 1, 0.93, 1.1, 1],
     [8, -1, 1, 37.8, 1.41, 1.28, 1],
     [1, -0.6, 1, 34.3, 1.08, 1.31, 1],

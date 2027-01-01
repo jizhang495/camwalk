@@ -1,0 +1,93 @@
+{
+  "id": "ref-95294ee3516ec44c",
+  "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "95294ee3516ec44c9da772207b961fca8365e0f2d9161721c575a2fffe0a4087",
+  "width": 880,
+  "height": 494,
+  "views": {
+    "streets-bq-current/cy-296": {
+      "name": "296 Cambridge Science Park, planted entrance",
+      "targets": [
+        "w36538255"
+      ],
+      "context": [
+        "w36539910",
+        "w4013847",
+        "w898112258"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Lower left image in the 5 March 2025 report, repeated on page 10. Approximate fit to the 18 m wide east return, glazed porch and the adjoining three-storey core of 270. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1690.35,-3570.78],
+        "view": [1687.615155066323,-3581.4346057265743],
+        "heading": 345.604,
+        "pitch": 0.0923,
+        "rollDeg": 0.123,
+        "vfov": 32.484,
+        "zoom": 2.6339485290046674,
+        "viewSize": [980,550],
+        "eyeHeight": 2.0146694448432516,
+        "eyeY": 8.528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a3fa969bf52a16d36ba63bc21a8f16145d5f67eff4627200f6e58765ea8aecc",
+          "elevation": 6.513330555156749,
+          "absoluteEye": 8.528
+        },
+        {
+          "version": "after",
+          "sha256": "e6559a081ba04904085b8b5ffa4c55e6adbd7e2dc6c744709c04ed1d969e9620",
+          "elevation": 6.513330555156749,
+          "absoluteEye": 8.528
+        }
+      ]
+    },
+    "streets-bq-current/cy-296-4x": {
+      "name": "296 Cambridge Science Park, planted entrance (4×)",
+      "targets": [
+        "w36538255"
+      ],
+      "role": "support",
+      "context": [
+        "w36539910",
+        "w4013847",
+        "w898112258"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold check on the canopy and projecting stair glazing. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1690.35,-3570.78],
+        "view": [1687.615155066323,-3581.4346057265743],
+        "heading": 345.604,
+        "pitch": 0.0923,
+        "rollDeg": 0.123,
+        "vfov": 8.331049,
+        "zoom": 10.53579468332145,
+        "viewSize": [980,550],
+        "eyeHeight": 2.0146694448432516,
+        "eyeY": 8.528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "98b970c4ee1983c1a1eec26fba94027fb243f91f2dda0728c7eec89eebaf0fbe",
+          "elevation": 6.513330555156749,
+          "absoluteEye": 8.528
+        },
+        {
+          "version": "after",
+          "sha256": "1e3f847dfe4ada7b02461c03f03d25dd7c3eb19991b8d8f93908e194e2b89c00",
+          "elevation": 6.513330555156749,
+          "absoluteEye": 8.528
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import type { Feature, Vec2 } from '../../geo'
-import { at, elevation, masonry, mix, opening, type Opening, type Point } from '../blocks/botolphMasonry'
+import { at, elevation, masonry, mix, opening, panel, type Opening, type Point } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { dressings, flat, joinery } from './maltingHouse'
@@ -75,7 +75,7 @@ function dormer(k: Kit, { x, w, d, foot, top, roof, cheeks, rise = 0, lights }: 
 
 const twoOverTwo = { cols: 2, rows: 2, sash: true }
 /** Gauged bricks of a low arch over an opening. */
-function voussoirs(k: Kit, o: Opening, rise: number, tint: string) {
+export function voussoirs(k: Kit, o: Opening, rise: number, tint: string) {
   const n = 9
   for (let i = 0; i < n; i++) {
     const t = (i + 0.5) / n - 0.5,
@@ -298,12 +298,12 @@ export function number26(k: Kit, site: Feature) {
   k.rod(mast[0] - 0.45, 12.2, mast[1] - 0.2, mast[0] + 0.45, 12.2, mast[1] + 0.2, 0.012, 'metal:#8d9497', 5)
 }
 
-/** White painted front, one window wide, under a slate mansard that runs on over no. 30. */
-export function number28(k: Kit, site: Feature) {
-  const [south, north, corner, side, far, end] = site.points as Vec2[],
-    eave = 5.55
-  const deep = length(north, corner),
-    back = mix(south, end, deep / length(south, end))
+// Both halves of the same mansard. The gault coping is only raised at
+// the two outer ends. The roof runs uninterrupted across the party wall.
+const slates = 'slate:#a3a29e'
+export function maltingMansard(k: Kit, south: Vec2, north: Vec2, corner: Vec2, back: Vec2, no30: boolean) {
+  const eave = 5.55,
+    deep = no30 ? length(south, back) : length(north, corner)
   // Metres behind the front, and height.
   const profile: Vec2[] = [
     [0, eave],
@@ -312,53 +312,16 @@ export function number28(k: Kit, site: Feature) {
     [5.75, 7.6],
     [deep, 5.2],
   ]
-  elevation(k, site, south, north, (w, base, grade) => {
-    const ground = opening(-0.55, 0.98, 0.72, 2.42, 0.14),
-      above = opening(-0.55, 0.94, 3.42, 5.04, 0.12),
-      step = grade(1.28) + 0.09,
-      door = opening(1.28, 0.9, base, step + 2.36, 0.2)
-    masonry(k, w, base, eave, painted, [ground, above, door], '#e4e1d7')
-    for (const o of [ground, above]) {
-      arched(k, o, 0.12, painted, false, '#e4e1d7')
-      joinery(k, o, twoOverTwo)
-      k.box(o.x, o.sill - 0.045, 0.0, o.w + 0.2, 0.09, 0.26, slab)
-    }
-    arched(k, door, 0.12, painted, false, '#e4e1d7')
-    const z = -door.depth,
-      top = step + 1.98
-    k.box(door.x, (base + step) / 2, -0.08, door.w, step - base, 0.3, 'stone:#a39c8e')
-    k.box(door.x, (step + top) / 2, z + 0.03, 0.78, top - step, 0.05, '#efede5')
-    for (const [y, h] of [
-      [step + 0.48, 0.58],
-      [step + 1.38, 0.84],
-    ])
-      for (const s of [-1, 1]) k.box(door.x + s * 0.18, y, z + 0.06, 0.24, h, 0.014, '#dbd8ce')
-    for (const s of [-1, 1])
-      k.box(door.x + s * 0.42, (step + door.head) / 2, z + 0.05, 0.06, door.head - step, 0.1, white)
-    k.box(door.x, top + 0.035, z + 0.06, 0.78, 0.07, 0.12, white)
-    k.box(door.x, (top + door.head) / 2 + 0.03, z + 0.02, 0.78, door.head - top - 0.06, 0.02, 'glass:#6b7a83')
-    k.box(door.x - 0.28, step + 1, z + 0.07, 0.04, 0.12, 0.03, iron)
-    // Black painted foot of the wall, left open at the door.
-    const [l, r] = [door.x - door.w / 2, door.x + door.w / 2]
-    for (const [a, b] of [
-      [-w / 2, l],
-      [r, w / 2],
-    ])
-      k.box((a + b) / 2, (base + 0.24) / 2, 0.006, b - a, 0.24 - base, 0.02, '#2b2b2a')
-    pipe(k, w / 2 - 0.1, base, eave - 0.1)
-  })
-  // The brick ends of the mansard, seen over the lower roof of no. 26.
+  // Brick flank above No.26 and white cheek beside the former shop.
   const ends = (w: number, turned: boolean): Vec2[] => {
     const line = profile.map(([d, y]): Vec2 => [(d / deep - 0.5) * w * (turned ? -1 : 1), y + 0.12])
     return turned ? [[-w / 2, 0], [w / 2, 0], ...line] : [[-w / 2, 0], [w / 2, 0], ...line.reverse()] // prettier-ignore
   }
-  upright(k, north, corner, (w) => face(k, ends(w, false), gault))
-  upright(k, back, south, (w) => face(k, ends(w, true), gault))
-  // Inner faces and coping of both raised ends.
-  for (const [a, b, s] of [
-    [north, corner, 1],
-    [south, back, -1],
-  ] as const) {
+  if (no30) upright(k, back, south, (w) => face(k, ends(w, true), painted))
+  else upright(k, north, corner, (w) => face(k, ends(w, false), gault))
+  // Inner face and coping of the raised end.
+  const [a, b, s]: [Vec2, Vec2, number] = no30 ? [south, back, -1] : [north, corner, 1]
+  {
     const inside = outwards([a, b], -0.22 * s)
     profile.slice(1).forEach(([d, y], i) => {
       const [e, h] = profile[i]
@@ -369,7 +332,6 @@ export function number28(k: Kit, site: Feature) {
       flat(k, [at(u, h - 0.05), at(v, y - 0.05), at(v, y + 0.12), at(u, h + 0.12)], gault, out)
     })
   }
-  const slates = 'slate:#a3a29e'
   profile.slice(1).forEach(([d, y], i) => {
     const [e, h] = profile[i]
     const over = i ? 0 : 0.14
@@ -377,6 +339,32 @@ export function number28(k: Kit, site: Feature) {
       head = [mix(south, back, d / deep), mix(north, corner, d / deep)]
     const drop = over * ((profile[1][1] - eave) / profile[1][0])
     flat(k, [at(foot[0], h - drop), at(foot[1], h - drop), at(head[1], y), at(head[0], y)], slates, up)
+    if (no30 && !i) {
+      // Paler replacement slates are clustered around this dormer.
+      const patch = (u: number, v: number): Point =>
+        at(mix(mix(foot[0], head[0], v), mix(foot[1], head[1], v), u), h - drop + (y - h + drop) * v + 0.024)
+      for (const [col, row] of [
+        [1, 6],
+        [1, 8],
+        [5, 3],
+        [5, 4],
+        [6, 5],
+        [5, 6],
+        [5, 9],
+        [4, 3],
+        [3, 3],
+        [3, 2],
+      ]) {
+        const u = (col + (row % 2) * 0.5) / 12,
+          v = row / 11
+        flat(
+          k,
+          [patch(u, v), patch(u + 0.079, v), patch(u + 0.079, v + 0.086), patch(u, v + 0.086)],
+          'slate:#d4d4d2',
+          up
+        )
+      }
+    }
     if (i < 3)
       k.rod(
         ...at(head[0], y + 0.01),
@@ -391,16 +379,76 @@ export function number28(k: Kit, site: Feature) {
     k.box(0, eave - 0.14, -0.02, w, 0.32, 0.1, '#dfdcd2')
     const roof = (d: number) => (d < 0.95 ? eave + (d * 2.15) / 0.95 : 7.7 + ((d - 0.95) * 1.15) / 2.4)
     dormer(k, {
-      x: 0.05,
-      w: 0.98,
+      x: no30 ? -0.553 : -0.634,
+      w: no30 ? 1.055 : 0.98,
       d: 0.28,
       foot: 6.35,
       top: 7.95,
       roof,
       cheeks: 'matte:#5f656a',
-      lights: twoOverTwo,
+      lights: no30 ? { cols: 4, rows: 4, sash: true, frame: 0.078 } : { cols: 1, rows: 1, frame: 0.081 },
     })
   })
+}
+
+// Thin, evenly spaced slats behind the meeting rail. The tilt of
+// the blind is visible in the two front views of 28–32 Newnham Road.
+export function venetian(k: Kit, o: Opening, colour: string) {
+  const height = o.head - o.sill - 0.138,
+    w = o.w - 0.138,
+    z = 0.027 - o.depth
+  panel(k, o.x, (o.sill + o.head) / 2, z, w, height, colour)
+  const n = Math.ceil(height / 0.059)
+  for (let i = 1; i < n; i++) panel(k, o.x, o.sill + 0.069 + (height * i) / n, z + 0.006, w, 0.015, '#bac1be')
+}
+
+/** White painted front, one window wide, under a slate mansard that runs on over no. 30. */
+export function number28(k: Kit, site: Feature) {
+  const [south, north, corner, side, far, end] = site.points as Vec2[],
+    eave = 5.55
+  const deep = length(north, corner),
+    back = mix(south, end, deep / length(south, end))
+  elevation(k, site, south, north, (w, base, grade) => {
+    const ground = opening(-0.696, 1.213, 0.745, 2.482, 0.149),
+      above = opening(-0.696, 0.971, 3.387, 4.875, 0.141),
+      step = grade(1.1) + 0.071,
+      door = opening(1.1, 0.912, base, step + 2.283, 0.87)
+    masonry(k, w, base, eave, 'paintedStock:#eee3cf', [ground, above, door], '#e4e1d7')
+    for (const o of [ground, above]) {
+      arched(k, o, 0.12, painted, false, '#e4e1d7')
+      joinery(k, o, { cols: 1, rows: 1, frame: 0.071 })
+      k.box(o.x, o.sill - 0.045, 0.0, o.w + 0.2, 0.09, 0.26, slab)
+    }
+    arched(k, door, 0.12, painted, false, '#e4e1d7')
+    // The Redmayne Arnold & Harris frontals of No.30 show the deep
+    // white opening and a darker glazed leaf at the back of the recess.
+    const z = -door.depth
+    k.box(door.x, (base + step) / 2, z / 2, door.w, step - base, -z, 'matte:#ab7954')
+    k.box(door.x, (step + door.head) / 2, z + 0.019, 0.91, door.head - step, 0.04, white)
+    for (const [height, size] of [
+      [0.439, 0.696],
+      [1.534, 1.177],
+    ]) {
+      panel(k, door.x, step + height, z + 0.051, 0.721, size, 'glass:#333333')
+    }
+    k.box(door.x + 0.34, step + 0.899, z + 0.081, 0.041, 0.157, 0.049, iron)
+    k.box(door.x + door.w / 2 - 0.012, step + 0.849, z / 2, 0.024, 0.052, 0.36, 'metal:#695b45')
+    venetian(k, ground, '#768486')
+    // The two pots nearer the centre rise from behind this ridge.
+    stack(k, [-0.184, -4.919], [0.951, 0.589], [7.614, 9.656], gault, [
+      [0.462, '#8c573e'],
+      [0.426, '#ae6847'],
+    ])
+    // Black painted foot of the wall, left open at the door.
+    const [l, r] = [door.x - door.w / 2, door.x + door.w / 2]
+    for (const [a, b] of [
+      [-w / 2, l],
+      [r, w / 2],
+    ])
+      k.box((a + b) / 2, (base + 0.24) / 2, 0.006, b - a, 0.24 - base, 0.02, '#2b2b2a')
+    pipe(k, w / 2 - 0.1, base, eave - 0.1)
+  })
+  maltingMansard(k, south, north, corner, back, false)
   // Rear wall over the lower back addition.
   elevation(k, site, corner, side, (w, base) => {
     const [o, u] = [opening(0, 0.95, 3, 4.4, 0.1), opening(0, 1, 0.9, 2.1, 0.1)]
@@ -444,6 +492,16 @@ export function number28(k: Kit, site: Feature) {
     up
   )
   eaves(k, [side, far], lower - 0.04, 0.12)
+}
+
+// Brass lamps on swan necks along both eaves of No. 35.
+export function brassLamps(k: Kit, eave: number, positions: number[]) {
+  const gold = 'metal:#d9ae4a'
+  for (const x of positions) {
+    k.rod(x, eave + 0.02, 0.32, x, eave + 0.14, 0.45, 0.014, gold, 6)
+    k.rod(x, eave + 0.14, 0.45, x, eave + 0.07, 0.62, 0.014, gold, 6)
+    k.cyl(x, eave - 0.01, 0.65, 0.05, 0.12, 0.13, gold, 10)
+  }
 }
 
 /** One-storey corner of the restaurant at no. 35: brick piers, plate glass and a tiled pyramid. */
@@ -523,12 +581,7 @@ export function number35(k: Kit, site: Feature) {
     }
     k.box(window.x, window.sill - 0.03, 0.0, window.w + 0.1, 0.07, 0.24, timber)
     k.box(0, eave - 0.2, 0.03, w + 0.06, 0.34, 0.08, timber)
-    // Brass lamps on swan necks along the eaves.
-    for (const x of [-1.15, 0.05, 1.25]) {
-      k.rod(x, eave + 0.02, 0.32, x, eave + 0.14, 0.45, 0.014, gold, 6)
-      k.rod(x, eave + 0.14, 0.45, x, eave + 0.07, 0.62, 0.014, gold, 6)
-      k.cyl(x, eave - 0.01, 0.65, 0.05, 0.12, 0.13, gold, 10)
-    }
+    brassLamps(k, eave, [-1.15, 0.05, 1.25])
   })
   for (const [a, b] of [
     [yard, notch],
@@ -544,7 +597,7 @@ export function number35(k: Kit, site: Feature) {
     )
   upright(k, end, yard, (w) => face(k, [[-w / 2, -0.3], [w / 2, -0.3], [w / 2, flatTop], [-w / 2, flatTop]], brown)) // prettier-ignore
 
-  // Pyramid over the shop. Its ridge runs back into the gable of no. 37.
+  // Pyramid over the shop. Its ridge runs back to the adjoining half-timbered gable.
   const half = mix(end, yard, 0.27),
     foot = mix(end, yard, 0.54),
     over = 0.26,

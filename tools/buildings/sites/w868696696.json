@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/25430b3b-51f0-4e87-a2ac-f759e46b70de",
+      "description": "4 Cranesbill Close, Cambridge via Rightmove. Undated. Fitted to the undercroft, green door and two projecting bays. No. 29 Ring Fort Road is visible beyond the boundary wall. The footway and rear gate depth are estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/39118162-51b7-4252-9d0b-19c87138e87d",
+      "description": "29 Ring Fort Road, Cambridge via Rightmove. Undated. Fit from the corner pavement to the hip and two ranks of three slit windows. Hedge depth is estimated. The cream return appears only beyond the timber wall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696696",
+      "description": "Mapped footprint of w868696696. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 2 Cranesbill Close. The second half of the cream projection belongs to this end unit. The main house is shorter than the mapped outline. A lower roof in the survey and the visible timber truss from Ring Fort Road place a separate carport in the same outline.",
+    "The boundary between Nos. 2 and 4 moves to the middle of the photographed cream projection. Door position, parking posts, boundary wall lengths and the rear are estimates. The open side of the carport stops at the private boundary. The continuous footway is unchanged."
+  ],
+  "photoViews": [
+    "ref-bbc10fed65b18acd#streets-cd/orce4"
+  ]
+}

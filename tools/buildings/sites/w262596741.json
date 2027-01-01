@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6472f28b-2670-40b2-a750-5d7528b5d610",
+      "description": "49 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Light bay and top-floor render at the eastern end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596741",
+      "description": "Mapped footprint of w262596741. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/70091053",
+      "description": "Sweetpea Way passes close to the pale bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/42582139",
+      "description": "Separate cycle track along the busway."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 49 Sweetpea Way. The white door separates a shallow rendered projection and a smaller light. A pale render band runs below the eaves, with the small square window over the entrance, and a high brick parapet stands over the gate.",
+    "The opposite verge is visible at the bottom only. The car and small planting are illustrative, with the public path clear."
+  ],
+  "photoViews": [
+    "ref-b9e64f1ca2a4b5f9#streets-bq-current/osp49"
+  ]
+}

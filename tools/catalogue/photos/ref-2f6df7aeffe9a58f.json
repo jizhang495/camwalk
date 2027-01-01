@@ -1,0 +1,51 @@
+{
+  "id": "ref-2f6df7aeffe9a58f",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11&zoom=215,321,115",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e6ff66f9c2512a094e05ed920c204a9aa20fa76b2d160cde40fa927cf61a77a3",
+  "width": 234,
+  "height": 193,
+  "views": {
+    "streets-bz/fdjubilee": {
+      "name": "Jubilee Cottages from the opposite side of High Street",
+      "targets": [
+        "w211724230",
+        "w677150660",
+        "w677150659"
+      ],
+      "context": [
+        "w677150658",
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Image Im1 (56 0 R), PDF page 11 of the 2006 appraisal. The plaque and the adjacent doorway locate the two eastern houses. Compare the first-floor band, red heads, stone keys and casements. Door colours, later changes and the western end are uncertain. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 9.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3625.1245,-1887.8284],
+        "view": [3629.0038859049505,-1898.1216193700743],
+        "heading": 20.6508,
+        "pitch": 0.1516,
+        "vfov": 45.50647,
+        "zoom": 1.829577504279137,
+        "viewSize": [1074,886],
+        "eyeHeight": 1.646556240794073,
+        "eyeY": 8.1954
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8bf265bb6067eaf0e2a0c7ffe61f349488184236d7222b37c76f066953b24a85",
+          "elevation": 6.548843759205926,
+          "absoluteEye": 8.1954
+        },
+        {
+          "version": "after",
+          "sha256": "29e93d58ea491fac503e82cc3a621550d15314f34f28bdadeb44cf22e76bb34f",
+          "elevation": 6.548843759205926,
+          "absoluteEye": 8.1954
+        }
+      ]
+    }
+  }
+}

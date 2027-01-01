@@ -1,0 +1,52 @@
+{
+  "id": "ref-3ff53ac50b2bc88c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/382a0c36-194f-436f-9177-841a291cb57b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3ca9c573a/163389449/3ca9c573a65d17837f29a4c0d8839321_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "45b352e93664b7378670474bd2e3d3c3ccde80be62d7fc745fa6e5b2c91b9770",
+  "width": 546,
+  "height": 437,
+  "views": {
+    "streets-ca/ger-178": {
+      "name": "The picket fence and two cottage entrances nearest Enniskillen Road",
+      "targets": [
+        "w135931069"
+      ],
+      "context": [
+        "w49061987",
+        "w4008221",
+        "n533791154"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The June 2025 archive includes this separate view of the green door at No. 178, the porch of 180 and the white frontage at 182. The end wall and first two chimney positions anchor the walking-height fit. The garage depth and lens are approximate. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1989.8005,-1890.2654],
+        "view": [1994.9901980955876,-1880.566583903349],
+        "heading": 151.8494,
+        "pitch": 0.11551,
+        "vfov": 33.2925,
+        "zoom": 2.566378697805154,
+        "viewSize": [1200,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.058955846183002
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f43d1efe9ee91401285951b3d43144a52f450a179f9b75fda4648717cf472217",
+          "elevation": 2.438955846183002
+        },
+        {
+          "version": "after",
+          "sha256": "dd9bda9d558ef07b2da46dcf869dd3c43062bce7fd686130a9601a0a05dfb968",
+          "elevation": 2.438955846183002,
+          "absoluteEye": 4.058955846183002
+        }
+      ]
+    }
+  }
+}

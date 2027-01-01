@@ -162,6 +162,20 @@ const walton: HomeChange = {
 // The stepped flank of w1127507077 is visible opposite w993665359
 // in the February 2026 view. The far end by Florey faces the 2022 camera.
 const stickfastEnd: WallPlan = {
+  // The dark room at the end of the run projects into the planted
+  // strip, below the first tall upper light. The bay owns its solid.
+  bay: {
+    at: 0.175,
+    shape: 'square',
+    storeys: 1,
+    top: 'parapet',
+    wide: 3.49,
+    out: 1.71,
+    lights: 1,
+    walls: 'board:#5a5051',
+    paint: '#4d4645',
+    lowerGlass: '#919688',
+  },
   lower: [
     [0.55, 0.9, 1, 2.56, 1.73],
     [0.84, 0.89, 1, 2.17, 1.47],
@@ -267,7 +281,16 @@ export default {
         ['w1127507073', 'L', { main: [-0.4, 5.62], walls: { rear, left: flank, right: byDeck(true) } }],
         ['w1127507074', 'R', { main: [1.8, 8], walls: { rear, left: byDeck(false) } }],
         ['w1127507075', 'L', { main: [-0.4, 5.62], walls: { rear, right: byDeck(true) } }],
-        ['w993665359', 'R', { main: [1.8, 8], walls: { rear, left: byDeck(false), right: courtEnd } }],
+        [
+          'w993665359',
+          'R',
+          {
+            main: [1.8, 8],
+            cover: 'felt:#b4a794',
+            gutter: '#887d6f',
+            walls: { rear, left: byDeck(false), right: courtEnd },
+          },
+        ],
       ],
     },
     {
@@ -280,7 +303,11 @@ export default {
       knee: [3.42, 1.6],
       patches: [[0.52, 3.16, 0, 2.57, 'board:#23292b']],
       homes: [
-        ['w1127507077', 'L', { main: [-0.4, 5.96], walls: { rear, left: stickfastEnd, right: byDeck(true) } }],
+        [
+          'w1127507077',
+          'L',
+          { main: [-0.4, 5.96], tall: [1.84, 2.19], walls: { rear, left: stickfastEnd, right: byDeck(true) } },
+        ],
         ['w860345161', 'R', { main: [1.81, 8.1], walls: { rear, left: byDeck(false), right: floreyEnd } }],
       ],
     },

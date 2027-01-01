@@ -1,0 +1,58 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-300/",
+      "description": "Cambridge Science Park, Unit 300. The operator shows the recently refurbished two-storey office, upper-floor accommodation, passenger lift and cycle storage."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0e37ad266834be488fba9a5fa0dc49c5-300-brochure-070525-rhe.pdf#page=1",
+      "description": "Bidwells letting brochure for Building 300. The photograph shows the light brickwork, full-height windows and gabled entrance overlooking a parking court."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0e37ad266834be488fba9a5fa0dc49c5-300-brochure-070525-rhe.pdf#page=6",
+      "description": "Bidwells, PDF p. 6. Refurbishment plans locate the reception and office cores."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0e37ad266834be488fba9a5fa0dc49c5-300-brochure-070525-rhe.pdf#page=7",
+      "description": "Bidwells, PDF p. 7. The two windows in different planes and the line of sight behind the central core match the first-floor west wing."
+    },
+    {
+      "url": "https://cpsbuildingservices.co.uk/case-studies/building-300-cambridge-science-park/",
+      "description": "CPS Building Services. The refurbishment included new lighting and a revised reception area."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/01/Unit-300.jpg",
+      "description": "Thierry Cardineau for Cambridge Science Park, 30 April 2025 by EXIF. The refurbished space has a grey carpet, dark-edged windows, floor outlets and a suspended grid with recessed lighting."
+    },
+    {
+      "url": "https://cpsbuildingservices.co.uk/wp-content/uploads/2025/06/Projects-3-01.jpg",
+      "description": "Thierry Cardineau, CPS Building Services refurbishment gallery. The 30 April 2025 exposure shows the projecting brick corner and end stair beside the access road."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/300-cambridge-science-park-cambridge_295263/projects-3-03.jpg",
+      "description": "Bidwells, opposite stair and shared parking court. The older tenant lettering at 302 is omitted."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026, PDF p. 29. The existing building schedule confirms two storeys. The area in the schedule differs from the mapped outline and is not used to scale the walls."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Environment Agency TL4560 samples locate the raised entrance ridge, flatter wing tops and two rear roof levels. The stepped ends and roof slopes are fitted to the mapped corners. The smaller vents, frames and brick bands are estimates.",
+    "The upper floor uses the west wing proportions and post-refit finishes. The exact bay, reception fittings and flights behind the end glass are estimates. Both stair ends are kept inside the mapped outline, clear of w237378904. The entrance leaves stay closed.",
+    "The two wider parking bays, cycle shelter, bollards, lamp, mirror, hedge ends and tree positions are estimated from the three exterior views. The mapped vehicle approaches w32491185 and w53011168 remain clear."
+  ],
+  "photoViews": [
+    "ref-47ce246e40501504#streets-ce/cy-300-office",
+    "ref-69efa151095c0a72#streets-ce/cy-300-rear",
+    "ref-bc56f55be8ffd88b#streets-ce/cy-300-front",
+    "ref-bc56f55be8ffd88b#streets-ce/cy-300-front-4x",
+    "ref-db2f844af088f780#streets-ce/cy-300-west"
+  ]
+}

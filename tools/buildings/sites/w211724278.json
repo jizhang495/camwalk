@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Flendyshe House",
+      "address": "16 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127398",
+      "windows": "The inner angle of the frontage contains two sash windows upstairs, a smaller dormer above them and a door under a curved iron canopy."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127398",
+      "description": "Historic England 1127398 records the listed former Rectory. Gault brick covers the older work on the main range. Each gable stack supports three diagonal shafts. The front faces into the angle of the L, with hung sashes, one dormer and an iron door canopy."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "The conservation area appraisal calls No. 16 Flendyshe House. Its photograph shows the sash windows, curved canopy and projecting gable with patterned brickwork."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6464173",
+      "date": "2020-05-05",
+      "photographer": "John Sutton",
+      "description": "The oblique view from the west shows the dormer, brick chimneys, iron gate, plinth and garden wall. The crown of a large tree partly screens the return. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1157197",
+      "description": "The listed eighteenth-century boundary east of the former Rectory is red brick with a projecting plinth and half-round gault copings."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1157174",
+      "description": "The listing for the wall west of the former Rectory dates the chequered red and yellow brickwork to the late seventeenth century. It describes later work near the top and half-round gault copings."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-december-2026/",
+      "description": "The parish agenda in December 2026 records application 26/1317/TTCA for work to a walnut and a pair of limes. It does not establish which work took place."
+    }
+  ],
+  "issues": [
+    "The first views retained the L-shaped corner but showed three full storeys under shallow hips. They lacked the pitched gables and stacks, dormer and garden wall. The street door was on the end of the wing instead of inside the angle.",
+    "High Street is the principal reference. The garden, the north service wing and the unseen side openings are estimates. The map uses the older name Rectory.",
+    "The home remains private.",
+    "The position of the larger crowns comes from the 2022 Environment Agency surface. The December 2026 proposals for tree works are not proof of a change to the street view."
+  ],
+  "photoViews": [
+    "geograph-6464173#streets-bz/fdflendyshe",
+    "ref-ca40be6eef84de78#streets-bz/fdrectory"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Ruskin Building, south entrance",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0005/P5160924.html",
+      "windows": "Pale steel windows flank a deep round brick arch. A narrow iron balcony sits below the central window, above the closed timber doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s66477/24%2BJuly%2BPlans%2BPack.pdf#page=60",
+      "description": "Cambridge planning committee, July 2024. The south elevation retains the low entrance and shows the taller roof beyond. Used for the relative positions of these older elements only."
+    },
+    {
+      "url": "https://www.aru.ac.uk/about-us/new-spaces/cambridge-new-developments/creative-quarter-construction",
+      "description": "ARU’s phased programme starts with internal work at Coslett. External works are scheduled from March 2027."
+    },
+    {
+      "url": "https://www.aru.ac.uk/blogs/exploring-the-art-of-film-making",
+      "description": "University student account of drawing and filming facilities in Ruskin. The locations of individual rooms within the block are uncertain."
+    }
+  ],
+  "issues": [
+    "The earlier study treated the front as three continuous floors. The Environment Agency’s 2022 1 m surface composite, TL4555, shows the lower range projecting about 4.5 m in front of the mapped outline. The parapet height, projecting apron and lantern are rounded estimates.",
+    "Cambridge 2000’s 16 May 2000 photograph predates the current Creative Quarter programme. The rail, plaque and secondary doors may have changed. The worktable and displays behind one window are indicative. The entrance remains closed and the gallery approach along the service drive stays clear."
+  ],
+  "photoViews": [
+    "ref-41d8bf178432688e#streets-bl/anu-arch",
+    "ref-41d8bf178432688e#streets-bl/anu-arch-4x"
+  ]
+}

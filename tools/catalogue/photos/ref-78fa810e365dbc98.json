@@ -1,0 +1,87 @@
+{
+  "id": "ref-78fa810e365dbc98",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=113&viewrect=670,228,294,221",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fb18eb6fc8b108183c6b7c6ee00e3858b805059b00b053b9ab0a957d99958a2f",
+  "width": 862,
+  "height": 646,
+  "views": {
+    "streets-cf/phf-brick": {
+      "name": "Yellow brick outbuilding, looking along the stepped roof",
+      "targets": [
+        "w155194959"
+      ],
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated survey photograph in the September 2025 report. Figure 3 on PDF p.106 locates the farm buildings. Standing camera estimated within the private yard. The change in roof level and narrow boarded doors identify this face. Camera tilt and keystone distortion are approximate. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.113, sheet 24, the yellow brick outbuilding with two roof heights.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2680.92715,-2824.05777],
+        "view": [-2680.167172547336,-2835.0314856091927],
+        "heading": 3.961656,
+        "pitch": 0.1348487,
+        "vfov": 50.517942,
+        "zoom": 1.6263059646802025,
+        "viewSize": [862,646],
+        "eyeHeight": 1.5594539820206137,
+        "eyeY": 13.24137
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0216f72fcab21daf20a4f220d18de49870fdb613f741855d75aca0e1b10c58f7",
+          "elevation": 11.681916017979386,
+          "absoluteEye": 13.24137
+        },
+        {
+          "version": "after",
+          "sha256": "377e58e0033588bb5c13af290cb58499a0e1af57c06eb2453851c8fdd52f8c08",
+          "elevation": 11.681916017979386,
+          "absoluteEye": 13.24137
+        }
+      ]
+    },
+    "streets-cf/phf-brick-4x": {
+      "name": "Disused outbuilding B, 4×",
+      "targets": [
+        "w155194959"
+      ],
+      "role": "support",
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. Compare the cable across the pale brickwork, folded lintel, boarded door and drainage. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.113, sheet 24, the yellow brick outbuilding with two roof heights.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2680.92715,-2824.05777],
+        "view": [-2680.167172547336,-2835.0314856091927],
+        "heading": 3.961656,
+        "pitch": 0.1348487,
+        "vfov": 13.454536,
+        "zoom": 6.505223642653182,
+        "viewSize": [862,646],
+        "eyeHeight": 1.5594539820206137,
+        "eyeY": 13.24137
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc4cd9ee5afabb008fed239592d602f522758f13ad64c0247b6bb5b0946a3bac",
+          "elevation": 11.681916017979386,
+          "absoluteEye": 13.24137
+        },
+        {
+          "version": "after",
+          "sha256": "423934b9680761eacf6b5ab4a37abfdca9bc1ea6f91e32dd0edd5a800eb83471",
+          "elevation": 11.681916017979386,
+          "absoluteEye": 13.24137
+        }
+      ]
+    }
+  }
+}

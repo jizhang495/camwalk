@@ -1,0 +1,56 @@
+{
+  "id": "ref-46c6d883c00f7922",
+  "url": "https://www.rightmove.co.uk/house-prices/details/73f9a181-c83e-4814-a180-384e9fff0978",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0f8c89254/71271181/0f8c89254efb932cb7b6b49fb0640abc_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cafdfa00c9e9aff9182586371494444b0ea77555bbb6e4f7b75058626f4ae0bb",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-35": {
+      "name": "Elfleda Road · Arched porches and box bays",
+      "targets": [
+        "w168721694",
+        "w430080336"
+      ],
+      "context": [
+        "w168721692",
+        "w168721693",
+        "w808168135",
+        "w3752203"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The second arch, small end light and shared chimney help place the two box bays. The camera is on the far side of Elfleda Road. The central fence hides the garden line. The listing shows November 2019. The photograph is undated. Estimated lens height 1.31 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2795.5860124248093,-836.9610597054808],
+        "view": [2795.911789659433,-825.9658848913452],
+        "heading": 178.30287360588144,
+        "pitch": 0.13703415397171576,
+        "rollDeg": 0.17825733101172161,
+        "vfov": 34.21201014674582,
+        "zoom": 2.4933055023281754,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.3059045174788269,
+        "eyeY": 6.757550274704035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5d71261a464ad5498e841d92303088b7be139a81e75421cdf1219eb7b5fb8ae",
+          "elevation": 5.451645757225208,
+          "absoluteEye": 6.757550274704035
+        },
+        {
+          "version": "after",
+          "sha256": "1622be19191a0c93ec54c098080927f623dbb13f17d42b32962ebbed19d7a95b",
+          "elevation": 5.451645757225208,
+          "absoluteEye": 6.757550274704035
+        }
+      ]
+    }
+  }
+}

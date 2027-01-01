@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, outer half of the deep chalet pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The last 7.2 m frontage in this group shares an 8.3 m main depth with w190440687. The crest reaches about 7.1 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The dormer width, opening positions and paving follow the local chalet type. A lower rear addition is insufficiently clear in the survey to place with confidence."
+  ]
+}

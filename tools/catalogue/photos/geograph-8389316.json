@@ -1,0 +1,100 @@
+{
+  "id": "geograph-8389316",
+  "url": "https://commons.wikimedia.org/wiki/File:Palmers_Walk_-_geograph.org.uk_-_8389316.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8389316"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c013abfe04aba647387bd1e0571e61a30f640eeb4726b0c548baa6c7adffdbf8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Palmers_Walk_-_geograph.org.uk_-_8389316.jpg",
+  "width": 5598,
+  "height": 4225,
+  "views": {
+    "streets-bt/anu-palm": {
+      "name": "Palmers Walk beside Bradmore Court",
+      "targets": [
+        "w134555064"
+      ],
+      "context": [
+        "w145125459",
+        "w134555062",
+        "w3987035"
+      ],
+      "cameraBlock": "B558",
+      "fit": "estimated",
+      "note": "From the Petersfield end, looking north-east. The long pale wall, hipped eaves, lower bands, downpipes and west garden wall establish the camera. The geotag is approximate. The painted road bends towards Bradmore Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1069.57,103.253],
+        "view": [1077.1812189212037,95.31137884726859],
+        "heading": 43.783,
+        "pitch": -0.0341,
+        "rollDeg": -0.183,
+        "vfov": 52.963,
+        "zoom": 1.540265091234356,
+        "viewSize": [1200,906],
+        "eyeHeight": 1.6342082607746171,
+        "eyeY": 9.614
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7435c7e2bfe85ae6695a1efcbcb3938928d32ba04cf3e004a00ef67f339b663a",
+          "elevation": 7.979791739225384,
+          "absoluteEye": 9.614
+        },
+        {
+          "version": "after",
+          "sha256": "aa948e384a732f115c7de9c53d07612c33693f0ce07b4ceb904cc7ec5c7b4ba7",
+          "elevation": 7.979791739225384,
+          "absoluteEye": 9.614
+        }
+      ]
+    },
+    "streets-bt/anu-palm-4x": {
+      "name": "Palmers Walk beside Bradmore Court (4×)",
+      "targets": [
+        "w134555064"
+      ],
+      "role": "support",
+      "context": [
+        "w145125459",
+        "w134555062",
+        "w3987035"
+      ],
+      "cameraBlock": "B558",
+      "status": "Zoom control",
+      "note": "From the Petersfield end, looking north-east. The long pale wall, hipped eaves, lower bands, downpipes and west garden wall establish the camera. The geotag is approximate. The painted road bends towards Bradmore Street. Detail of the stair recess and coursed façade from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1069.57,103.253],
+        "view": [1079.0412881461416,97.65883331918343],
+        "heading": 59.432,
+        "pitch": 0.04447,
+        "rollDeg": -0.183,
+        "vfov": 14.199,
+        "zoom": 6.160907430131692,
+        "viewSize": [1200,906],
+        "eyeHeight": 1.6342082607746171,
+        "eyeY": 9.614
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a429ad5c16f4682210208eed936eca9a073a91dad33c9674695d9bffd0e33e84",
+          "elevation": 7.979791739225384,
+          "absoluteEye": 9.614
+        },
+        {
+          "version": "after",
+          "sha256": "eb2ebc8de380da2eb173c36444e686bb5698c5c0b921008c0f0245392a7a99c2",
+          "elevation": 7.979791739225384,
+          "absoluteEye": 9.614
+        }
+      ]
+    }
+  }
+}

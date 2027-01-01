@@ -4,7 +4,7 @@
       "name": "18 Magdalene Street",
       "address": "18 Magdalene Street, Cambridge",
       "source": "https://britishlistedbuildings.co.uk/101126158-17-and-18-magdalene-street-cambridge-castle-ward",
-      "windows": "Early 19th-century gault brick, three storeys and four windows wide. Later photographs show a pale painted front, dark red sashes, a bare brick flank and two stacks. https://www.geograph.org.uk/photo/6939675 https://www.geograph.org.uk/photo/3969012"
+      "windows": "Early 19th-century gault brick, three storeys and four windows wide. Later photographs show a pale painted front, dark red sashes, a bare brick flank and two stacks. https://www.geograph.org.uk/photo/6939675 https://www.geograph.org.uk/photo/3969012 The larger openings, white fascia, thin sash bars, glazing pattern and dark red sills follow the August 2022 photograph."
     },
     {
       "name": "18A Magdalene Street",
@@ -16,7 +16,29 @@
   "issues": [
     "The list entry gives No. 18 a hipped slate roof. The view from the south shows a raking brick gable to the passage, so the model has a gable there. The far side was not seen.",
     "The lawn front of 18A is scaled from the 2010 and 2024 views, to about 0.2 m. The passage hides most of its south front, so window positions there are estimates. The depth of the slate roofs, the lead flat, the rear of the wing and the flue pots are estimates. The passage and court are private.",
-    "Shop contents are illustrative and no occupier is named."
+    "Country Traditionals lists the Cambridge shop at No. 18. https://countrytraditionals.co.uk/shops-poster/ The operator’s photograph confirms red joinery, blue and white ceramics and fitted shelving. The bunting and flowers vary between the two photographs. Door depth, stock and room dimensions beyond the display are estimated. The shop and college access stay restricted."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:18_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "Country Traditionals. Red trim, narrow central door, dishes, pennants and tall, divided windows."
+    },
+    {
+      "url": "https://countrytraditionals.co.uk/shops-poster/",
+      "description": "Operator photographs of the frontage and fitted pottery shop."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "photoViews": [
+    "commons-122127626#streets-ch/ms-pottery",
+    "commons-122127626#streets-ch/ms-pottery-4x"
+  ]
 }

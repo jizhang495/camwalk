@@ -1,0 +1,46 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8dfe1b30-5410-4c75-aed2-6d085dd2c1f5",
+      "description": "70 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Overhanging penthouse and paved verge."
+    },
+    {
+      "url": "https://www.sharmanquinney.co.uk/properties/22114950/sales/ORP102426",
+      "description": "Sharman Quinney, Orchard Park. Current sale listing, exposure date unknown. Cycle shelter below the south front."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Photograph undated. South front and cycle stand."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ed1074bd-e178-48b6-a2b3-24419d37fe85",
+      "description": "32 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Tinted boarding and curved balconies."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262298760",
+      "description": "Mapped footprint of w262298760. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/44221366",
+      "description": "Chariot Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928292",
+      "description": "Path between the two hedges."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Sweetpea Way corner at Chariot Way. The cream corner stands higher than the slate slopes on either side. The timber-clad upper floor steps behind a broad cap. Pale steel balcony edges, split lights, narrow square windows and a clipped hedge turn towards the busway. A dark stair bay leads to the run of dormers.",
+    "The roof joints and rear setback are estimated. The aerial view gives the relative heights and sequence along the south face. Its perspective is approximate. The corner entrance stays closed."
+  ],
+  "photoViews": [
+    "ref-aa1459e102233d36#streets-br-next/osp70",
+    "ref-ef1c09547b65635c#streets-bs-next/osp48sq"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garages behind 140 and 142 Osprey Drive",
+      "address": "Garages behind 140 and 142 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=6",
+      "windows": "Dark sectional doors below a flat roof with fine metal guards. The garden side has two smaller doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=6",
+      "description": "Cheffins, 146 Osprey Drive. Undated garden photograph. The back of the studio has a door and a drainpipe. Steps up the side meet the first floor. Paving and a narrow path lead between the beds."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avocet_Road_-_Hornet_Road_-_geograph.org.uk_-_7675770.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675770, CC BY-SA 2.0. Looking east along Hornet Road w650349226. The studio and garden wall at 146 lead to a three-storey end wall. Across the road the pale bands continue around the flats. The carriageway changes from asphalt to small dark paving blocks."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The garage row did not distinguish the low double plot behind 140 and 142. The survey supports a much lower top than on either side.",
+    "The low return extends across two gardens. The shutters, terrace guards and division between plots are inferred. No public stair or access is shown.",
+    "The survey distinguishes a low roof around 2.9 m from the taller studios on either side. The plot association is approximate. Doors stay closed and the passage along Avocet Road w694358300 is clear."
+  ]
+}

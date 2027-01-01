@@ -1,0 +1,48 @@
+{
+  "id": "ref-fa66ebd8a046638e",
+  "url": "https://images.squarespace-cdn.com/content/v1/64d93342691d7c340f0eac99/5f4bd179-3f18-471d-8153-103e53c1f592/shop+7.jpeg?format=750w",
+  "aliases": [
+    "https://www.whatthefleur.co.uk/about"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3199a71bb1ea37374b0df7ac0681bef7c09448e9a6721c3784043cecbffb3449",
+  "width": 750,
+  "height": 500,
+  "views": {
+    "streets-cg/ms-fleur": {
+      "name": "What the Fleur · flower displays",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B457-01",
+      "fit": "estimated",
+      "note": "Fit the door and four-light display in the operator’s undated photograph. The shop stays closed in the game. Pots, boxes and stock are seasonal. Source credit What the Fleur · Magdalene Street gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-120.973,-700.563],
+        "view": [-127.06174615115968,-691.4018226571724],
+        "heading": 213.609,
+        "pitch": -0.04563,
+        "vfov": 32.546,
+        "zoom": 2.628651352437386,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.6054062236323934,
+        "eyeY": 3.769
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "efe49d4b78d52e6a64b1b0297f25ba4acef2f8e01beea83d66e53257d6f5288d",
+          "elevation": 2.1635937763676067,
+          "absoluteEye": 3.769
+        },
+        {
+          "version": "after",
+          "sha256": "c1c53c1dc15223794648cedb55895a04ceb8a6409e36db02faa7032ccf499d53",
+          "elevation": 2.1635937763676067,
+          "absoluteEye": 3.769
+        }
+      ]
+    }
+  }
+}

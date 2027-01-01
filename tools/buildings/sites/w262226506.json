@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3b353cbb-3958-47a4-b7b9-a22718fa504a",
+      "description": "2 Iceni Way, Cambridge via Rightmove. Undated raised view across the lane, including the cream and pale green bases of the first pair and their parking gap."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226506",
+      "description": "Mapped footprint of w262226506. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 4 Iceni Way. A pale green ground storey, central pale door and black casements continue across the drive. The parking entrance separates the tall brick gables.",
+    "Bin position and paint are provisional. The shared view shows only two elevations. The house remains private."
+  ],
+  "photoViews": [
+    "ref-ab9fd01e1bde5823#streets-ca/oie2"
+  ]
+}

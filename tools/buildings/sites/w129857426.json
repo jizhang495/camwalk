@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "The Queen's Veterinary School Hospital",
@@ -9,7 +15,7 @@
     {
       "name": "Small Animal Hospital Reception",
       "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/hospital-wing-department-of-veterinary-medicine",
-      "windows": "The access guide gives a level approach, no canopy, a 79 cm automatic leaf with a fixed extension and a push pad at 92 cm. The hospital directions put client parking in front of reception at https://www.hospital.vet.cam.ac.uk/files/qvsh_location_brochure_for_gp.pdf. The view stays on w129857444 east of the lawn, clear of the private path w164348380."
+      "windows": "The guide identifies the Hospital sign, a level approach, a 79 cm automatic leaf with a locked extension and a push pad at 92 cm. The counter 6 m ahead is 1.23 m tall with a 75 cm low section. The waiting room has mixed seating and a second manual door beyond."
     },
     {
       "name": "Hospital crescent and rear extensions",
@@ -20,10 +26,21 @@
       "name": "Roof sections",
       "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
       "windows": "The Environment Agency 2022 1 m surface and terrain composites (terrain at https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc) show the crescent at about 3.3 m, a higher north-west parapet, the drum rising to about 7 m and a distinct ridge just over 8 m along the west service lane. The square end at w28103209 rises to about 14 m. These local profiles explain the wider range than the single regional height pair."
+    },
+    {
+      "name": "Reception lawn and client bays",
+      "source": "https://www.hospital.vet.cam.ac.uk/files/qvsh_location_brochure_for_gp.pdf#page=2",
+      "windows": "The hospital directs clients to the parking immediately in front. The 2009 view shows two benches by the wings, shrubs, short blue markers and white bay lines. Yellow hatching separates the facing row from the drive. The camera in the directory stays on w129857444, clear of private w164348380."
     }
   ],
   "issues": [
     "The front glazing proportions, bar count, door details and colour are estimates from the photograph and access guide. The two door jambs cut a short chord across the mapped corner within 20 cm of the footprint.",
-    "The southern hip, west return, rear roof steps and association of the tall northern section with the adjoining school are inferred from the footprint and profiles. Windows and entrances outside the photographed curve are estimates. The joins to w28103209 and w164348256 are blank."
+    "The southern hip, west return, rear roof steps and association of the tall northern section with the adjoining school are inferred from the footprint and profiles. Windows and entrances outside the photographed curve are estimates. The joins to w28103209 and w164348256 are blank.",
+    "Only the waiting area is visible through the lower glazing. Counter width, furniture positions, finishes and the door beyond are estimates. The building stays closed in play and clinical areas are omitted.",
+    "The drum, lantern and fanlight profiles already align closely. The higher west roof is more prominent than in 2009 and follows the later surface profiles. Bay spacing, blue marker positions and planting are approximate. The parked car represents an occupied bay. The photograph does not confirm current signs or allocation."
+  ],
+  "photoViews": [
+    "geograph-1290016#streets-bh/vetdrum",
+    "geograph-1290016#streets-bh/vetdrum-4x"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "39 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e5ce5094-c1b7-4d48-8e79-7c4a167c1ad8",
+      "windows": "The four-house red brick terrace has orange tiles, a bank of solar panels, a shared porch and pale paving on the first plot. The two-door link at the end also appears from 37."
+    },
+    {
+      "name": "39 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/420e3ecf-2781-4656-ac35-c6165da58415",
+      "windows": "The photograph associated with 37 shows how the low utility rooms join the terrace."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The arrangement of the four houses and the far side of the roof are inferred. The red side door in the 2019 listing appears white in the 2023 advert."
+  ],
+  "photoViews": [
+    "ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37",
+    "ref-e63c2c05f1c0e928#streets-bu/stanesfield-39"
+  ]
+}

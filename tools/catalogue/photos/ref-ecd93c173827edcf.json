@@ -1,0 +1,53 @@
+{
+  "id": "ref-ecd93c173827edcf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d4127c11-a55b-45a7-8a16-4c9725cda397",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/400da6f2e/156433649/400da6f2ea76e644d5104e961e6ddf8f_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8bdb5ab4eb347a2dfefa804320f80b4edb6b41003b4f664b40120980158f3ecb",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-160": {
+      "name": "The pale blue door and dark tile covers at 160 Green End Road",
+      "targets": [
+        "w135922245",
+        "w430102138"
+      ],
+      "context": [
+        "w49061987",
+        "w430102125",
+        "w135922254"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The January 2025 listing shows the street side looking back towards the garden tree at 156. The leading listing photograph is indoors. This comparison uses its separate exterior image, where the bay corners and party wall are clearly visible. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2029.1974,-1938.636],
+        "view": [2040.1960293532277,-1938.8096443212942],
+        "heading": 89.0955,
+        "pitch": -0.03328,
+        "vfov": 59.8133,
+        "zoom": 1.3340642010316592,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0142606801164105
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "471a56e95d0bf83063d9afa4d7035a0343bece44b71debe78a75c65c7b6fda3c",
+          "elevation": 2.3942606801164104
+        },
+        {
+          "version": "after",
+          "sha256": "5b03061262bbc9b323130f3d69324fc04c0bf899e567537f34e9d2eab0a9fcdd",
+          "elevation": 2.3942606801164104,
+          "absoluteEye": 4.0142606801164105
+        }
+      ]
+    }
+  }
+}

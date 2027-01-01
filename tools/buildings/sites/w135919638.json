@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "167 Green End Road",
+      "address": "167 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c0047ae2-79a6-4519-8741-697c10b324bb",
+      "windows": "The right edge of the garden photograph shows No. 167’s pale render, hipped red tiles and small upper windows on the return. A lower tiled roof continues behind the two-storey front."
+    }
+  ],
+  "issues": [
+    "The earlier model extended one roof line along the entire 35.7 m plan. The survey indicates a short, taller front, a narrower middle roof and a single-storey rear. The division of the lower rooms and the street openings are inferred.",
+    "CamSight announced its move in April 2026. No new occupier has been verified. The entrance carries the number only. The street view checks the approach and bus stop. The archive establishes the return only."
+  ],
+  "references": [
+    {
+      "url": "https://www.camsight.org.uk/news/we-have-moved",
+      "description": "CamSight announces its new location on King’s Hedges Road."
+    },
+    {
+      "url": "https://www.camsight.org.uk/faqs",
+      "description": "The charity’s timeline also records the move from Green End Road."
+    },
+    {
+      "url": "https://cambridgeshireinsight.org.uk/wp-content/uploads/2019/10/cambridge-digital-directory-2019.pdf#page=12",
+      "description": "The 2019 directory describes parking at the front and rear via a side drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Surface heights fall from about 7.9 m at the street to around 6.2 m along the middle and under 4 m near the rear."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-b237e70a0619822a#streets-bp-current/ger-165"
+  ]
+}

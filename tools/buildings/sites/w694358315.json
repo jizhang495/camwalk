@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "140 Renard Way",
+      "address": "140 Renard Way, Trumpington, Cambridge CB2 9FZ",
+      "source": "https://www.rightmove.co.uk/house-prices/details/769607a5-4837-42dc-b70b-502f68d9ab9a",
+      "windows": "The farther half has a pale brick parapet, paired upper lights and a timber-screened entrance beside the garage. The low silhouette sits between two taller stair towers."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, sections 8.16–8.23. Eight principal Villa A blocks alternate with four pairs of two-storey Villa B houses. Brick colours change along the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface less bare terrain. Returns near 6.5 m confirm the two-storey pair. The footprint is wider and deeper than the corresponding pair on Charger Road."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/769607a5-4837-42dc-b70b-502f68d9ab9a",
+      "description": "Rightmove CB2 9FZ photograph for 164 Renard Way. Date unknown. Low planted bed, address plate, broad glazing and the paired houses on the right beyond the yellow apartment block. The houses share one canopy."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cfafe156-1e4d-4adc-a60c-b24672d666c6",
+      "description": "Rightmove CB2 9FZ image for 160 Renard Way. Date unknown. Distant survey of the lower house pair between larger apartment blocks viewed across the green."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02ab5f02-e5bf-410c-a61c-0cfd9099c631",
+      "description": "Rightmove CB2 9EA photograph for 54 Charger Road. Exposure date unknown. The projecting light in the end elevation, dark garage doors, brick and timber canopy and upper Juliet rails distinguish the pair."
+    }
+  ],
+  "issues": [
+    "The two-storey mass fitted between the taller blocks but a second entrance rhythm and the dark garage openings were missing from the distant bend view.",
+    "The nearest view is oblique and small. Detailed glazing, canopy supports and joinery use No. 54 Charger Road as the closest clear example of the same house type. The rear openings are estimated. Keep homes and garages closed.",
+    "Leave the footway w921305030 and the approach from the service court w921305033 open."
+  ],
+  "photoViews": [
+    "ref-20e73d91c796579f#streets-bo/renardbend"
+  ]
+}

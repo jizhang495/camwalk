@@ -1,0 +1,54 @@
+{
+  "id": "ref-defe603765fc1a0d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/baec0404-f301-4d5a-9fbe-bdd3f956ccf3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f7bcae7f3/89060796/f7bcae7f319fbd953e636153e60d390c_max_656x437.jpeg"
+  ],
+  "date": "2023-03-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc101c3544b0468849f340b2985f43ec951e4d6d0d1de74bccda4e064be9e543",
+  "width": 537,
+  "height": 437,
+  "views": {
+    "streets-ca/pfarr4": {
+      "name": "Farringford Close, garden at No. 4",
+      "targets": [
+        "w1005437544",
+        "w1005437545"
+      ],
+      "context": [
+        "w1005437539",
+        "w929225842"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The March 2023 photograph independently confirms the single door, narrow return, paving grid, topiary and flat garage beside the tiled bays in the older letting view. Matched on the garden side. Distances to the end of the garage are estimated. Source credit Rightmove, 4 Farringford Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-479.2867,-2235.161],
+        "view": [-477.89333122135884,-2246.0723942027],
+        "heading": 7.2772,
+        "pitch": 0.1143,
+        "vfov": 55.7707,
+        "zoom": 1.4501249784896704,
+        "viewSize": [1104,898],
+        "eyeHeight": 1.5091512207090858,
+        "eyeY": 9.8918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4fec0d9f09485da1f99d52cb25ebd8194e47de0b73245d88f411fd4d1628f0be",
+          "elevation": 8.382648779290914,
+          "absoluteEye": 9.8918
+        },
+        {
+          "version": "after",
+          "sha256": "b7d5f8f7975ef20546a37aa3f2e2a4a0a98c5b0b81993e5d644904ba3f73a50b",
+          "elevation": 8.382648779290914,
+          "absoluteEye": 9.8918
+        }
+      ]
+    }
+  }
+}

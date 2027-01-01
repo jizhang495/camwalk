@@ -1,0 +1,48 @@
+{
+  "id": "ref-59bb90aba7c7a5ed",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3ee75d76-229b-4cf4-82ad-df4fcf2c4680",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2ebf3bb52/155185637/2ebf3bb52d884fac48b6a742b3763eed.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7cff6fc3ea3665384e62dc06d74763c3f56f2fb740e9a74052011f93878d9900",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orf5": {
+      "name": "Ring Fort Road · balconies between street and guideway",
+      "targets": [
+        "w192671053"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Matched to the hip, stacked glass balconies and the line of the corner. Foreground bramble height and tripod position estimated. No date established. Source credit 5 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-164.497731,-3148.629929],
+        "view": [-153.51067882382293,-3148.0963706826974],
+        "heading": 92.78024,
+        "pitch": -0.055934,
+        "vfov": 54.316716,
+        "zoom": 1.4957297582826872,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8160002420703165,
+        "eyeY": 8.941413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "41f60ec117917c2400673b84bde3914d5ac409330668bc560ec90eedc757bf13",
+          "elevation": 7.125412757929684,
+          "absoluteEye": 8.941413
+        },
+        {
+          "version": "after",
+          "sha256": "ef7aceba4770c31ca9a7fb36f31fb45324f3c3ef243849d5df1d11520ece4199",
+          "elevation": 7.125412757929684,
+          "absoluteEye": 8.941413
+        }
+      ]
+    }
+  }
+}

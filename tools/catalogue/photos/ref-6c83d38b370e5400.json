@@ -1,0 +1,48 @@
+{
+  "id": "ref-6c83d38b370e5400",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=93,461,264,199",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c9fda679b997589ca60387f12f47d277a196ce84c059f871a0c4951a768888a0",
+  "width": 775,
+  "height": 581,
+  "views": {
+    "streets-cf/phf-yard": {
+      "name": "Yard beside the taller boarded shed",
+      "targets": [
+        "w155194946"
+      ],
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated survey photograph in the September 2025 report. Figure 3 on PDF p.106 locates the farm buildings. Standing camera estimated within the private yard. The high strip of glass, paired end casement and pale brick return set the shape of the walls. The storage bay on the left has a partly open front. No public access. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.114, sheet 25, the end of the second shed beyond the first.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2684.27832,-2829.80721],
+        "view": [-2682.1325256766854,-2819.018532290381],
+        "heading": 168.751058,
+        "pitch": 0.0744193,
+        "vfov": 51.609135,
+        "zoom": 1.586969244387724,
+        "viewSize": [775,581],
+        "eyeHeight": 1.6354698310190408,
+        "eyeY": 13.16834
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afd06a0b9bf41277dc78f413b72d4cfd9fb6af9855d417f0026882777c7c7084",
+          "elevation": 11.53287016898096,
+          "absoluteEye": 13.16834
+        },
+        {
+          "version": "after",
+          "sha256": "fb65aa29932a1063d980d43b09e8301e753e23a8b0ccf9eb444fe6fb73ba9458",
+          "elevation": 11.53287016898096,
+          "absoluteEye": 13.16834
+        }
+      ]
+    }
+  }
+}

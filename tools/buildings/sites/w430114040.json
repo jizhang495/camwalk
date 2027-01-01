@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 15 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2d83abf4-44ff-46b4-b4aa-63f444ff9ba0",
+      "windows": "The white upper wall of the end house in the next terrace provides the local comparison. This house shares the same eaves. A separate lower roof projects behind it."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A secondary roof behind the terrace rises to about 3.3 m in the centre and extends for almost three metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The profile of the back room is visible in the survey. The construction below it and individual frames are estimated."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "geograph-4059893",
+  "url": "https://www.geograph.org.uk/photo/4059893",
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a82a09bd39d5510f3a453058d27043b71caf2e4989824f7b5ba4be773b93a109",
+  "download": "https://s0.geograph.org.uk/geophotos/04/05/98/4059893_d4221b5a.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-cc/ctnterracesouth": {
+      "name": "Broadway towards the Blue Ball",
+      "targets": [
+        "w179316407"
+      ],
+      "context": [
+        "w4159702",
+        "w201115621"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The upper windows and five stacks locate this view south towards the Blue Ball. The camera sits near the kerb at about 1.8 m above the road. The pub sign fixes the far end. Ivy and gardens are seasonal. Later evidence covers only the northern end.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1584.16695,2251.11169],
+        "view": [-1590.927419554804,2259.789019738956],
+        "heading": 217.922,
+        "pitch": 0.090988,
+        "rollDeg": 1.40384,
+        "vfov": 36.33705,
+        "zoom": 2.338166507246699,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.7788800483256573,
+        "eyeY": 8.8794
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "144feede532887994f17e08869ea5b6ba04319c1e9d5bd8d0599ca534e44eede",
+          "elevation": 7.100519951674343,
+          "absoluteEye": 8.8794
+        },
+        {
+          "version": "after",
+          "sha256": "89dd66d4085c82dfb1eb212bdd09f6649d2fe00311872483205db4fb6dfb3b0c",
+          "elevation": 7.100519951674343,
+          "absoluteEye": 8.8794
+        }
+      ]
+    }
+  }
+}

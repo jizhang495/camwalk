@@ -6,9 +6,8 @@ import type { BlockOptions } from '../homeBlocks'
 // ground floor and set-back top behind it. Preserve the alternating
 // solid and glazed returns, and the inward arcs of the Ashcroft range.
 // https://www.aru.ac.uk/about-us/new-spaces/cambridge-new-developments/science-centre
-// 2009 masterplan, Science Centre opened 2018. No EA sample on the
-// southern arc, continue the height from its north half. Roof plant,
-// inner court doors, dormer details and colours are estimates.
+// Science Centre opened 2018. Roof plant, dormer details and
+// unphotographed doors and colours are estimates.
 const faculty: BlockOptions = {
   paths: false,
   frame: '#4b4d50',
@@ -21,18 +20,19 @@ const faculty: BlockOptions = {
   pitch: 3.31,
   usual: ['P'],
 }
+// TL4555, EA 1 m composite 2022. Shared low drum line, set-back
+// teaching wings and a single-height link back to the dining room.
+// https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building_at_ARU_Cambridge.jpg
 const ashcroft: BlockOptions = {
   ...faculty,
-  eaves: 14.5,
-  ridge: 14.5,
-  wall: 'brick:#b17b56',
-  frame: '#3d4549',
-  bands: [
-    [3.51, 0.14, 'render:#dbd6c9'],
-    [7.09, 0.14, 'render:#ded8cc'],
-    [10.69, 0.14, 'render:#d5d0c6'],
-  ],
-  usual: ['F'],
+  eaves: 15.02,
+  ridge: 15.02,
+  parapet: 0.25,
+  wall: 'gault:#dacfb2',
+  base: 'gault:#c5b999',
+  frame: '#414854',
+  head: 2.86,
+  usual: ['.'],
 }
 export default {
   blocks: [
@@ -41,38 +41,46 @@ export default {
       'studentRooms',
       {
         ...faculty,
-        front: 10,
-        floors: 3,
-        eaves: 11.4,
-        ridge: 11.4,
-        ground: 3.42,
-        sizes: { W: [2.8, 2.37, 3] },
-        head: 2.98,
-        piers: 0.13,
+        // Broad Street is half a floor above the offices. The 7.15 m
+        // eaves rise in three pitches to the 15.3 m high ridge. Survey
+        // samples (TL4555) put the side of the lab at about 13 m.
+        // https://www.richardmurphyarchitects.co.uk/viewItem.php?id=7494
+        front: 7,
+        floors: 4,
+        eaves: 12.97,
+        ridge: 15.28,
+        roof: 'flat',
+        ground: 3.33,
+        storey: 3.17,
+        base: 'brick:#985946',
+        wall: 'brick:#a26451',
+        frame: '#282e32',
+        trim: '#42474f',
+        parapet: 0.25,
+        cover: 'zinc:#565b64',
+        bars: [
+          { at: [-7, 71, -5, -0.52], eaves: 6.91, parapet: 0.09 },
+          { at: [-7, 71, -0.52, 4.3], roof: 'mono', eaves: 7.491, ridge: 10.19 },
+          { at: [-7, 71, 4.3, 9.58], roof: 'mono', eaves: 10.78, ridge: 12.94 },
+          { at: [-7, 71, 9.58, 15.06], roof: 'mono', eaves: 13.48, ridge: 15.27 },
+          { at: [-7, 71, 15.06, 16.29], eaves: 15.24, parapet: 0.09 },
+          { at: [9.62, 43.94, 16.29, 20.46], eaves: 15.17, parapet: 0.12 },
+          { at: [-7, 71, 16.29, 47] },
+        ],
+        sizes: { W: [2.8, 1.54, 3] },
+        head: 2.695,
+        usual: ['.'],
         walls: {
-          0: ['WW.n'],
-          1: ['WggWggW', 'WDDWggW'],
           2: ['.'],
           3: ['WnWnWnn'],
           4: ['WW.W'],
           5: ['.'],
           6: ['n.n'],
           7: ['WWgWWWWgWW', 'WWdWWWWdWW'],
-          9: ['.n'],
-          10: ['XX'],
-          11: ['.n'],
-          12: ['XX'],
-          13: ['.n'],
-          14: ['XX'],
-          15: ['WWPPgWWP', 'WWPPdWWP'],
+          8: ['.'],
+          15: ['..nnWWW.'],
           16: ['XWXXgXWXXgXX', 'XWXXDXWXXDXX'],
         },
-        bands: [
-          [3.19, 0.21, 'render:#d8d0bb'],
-          [7.16, 0.23, 'render:#d8d0bb'],
-          [11.07, 0.24, 'render:#d8d0bb'],
-        ],
-        top: { back: 3.72, high: 3.94, wall: 'zinc:#8d908c', usual: ['W'] },
       },
     ],
     [
@@ -81,6 +89,12 @@ export default {
       {
         ...ashcroft,
         front: 14,
+        bars: [
+          { at: [-2, 55, -1, 38], eaves: 7.55, parapet: 0.17 },
+          { at: [-2, 55, -1, 24.67] },
+          { at: [-2, 11, 24.67, 32] },
+          { at: [41.03, 55, 24.67, 38] },
+        ],
         walls: {
           0: ['FF'],
           1: ['X'],
@@ -108,6 +122,13 @@ export default {
       {
         ...ashcroft,
         front: 3,
+        bars: [
+          { at: [-25, 32, -2, 65], eaves: 3.79, parapet: 0.17 },
+          { at: [-25, 7.5, 18.5, 35], eaves: 7.41, parapet: 0.18 },
+          { at: [-25, -12, 35, 48], eaves: 6.23 },
+          { at: [-11, 17, -2, 19.66], eaves: 10.25 },
+          { at: [15.2, 32, -2, 65] },
+        ],
         walls: {
           0: ['n.n'],
           1: ['Wn'],
@@ -120,10 +141,18 @@ export default {
           8: ['XX'],
           9: ['.'],
           15: ['FFgFF', 'FFdFF'],
-          16: ['WWW'],
+          16: ['WgW', 'WDW'],
           17: ['WW'],
           18: ['gg', 'gD'],
+          20: ['F'],
+          22: ['X'],
+          23: ['X'],
+          24: ['X'],
+          25: ['X'],
+          26: ['X'],
+          28: ['F'],
           31: ['XFXFXF'],
+          32: ['FFggFF', 'FFDDFF'],
           33: ['.'],
           34: ['WWWW'],
         },
@@ -134,18 +163,32 @@ export default {
       'studentRooms',
       {
         ...faculty,
+        // Three levels face the laboratory. A short open bay shelters
+        // the first two spans at the north end of the passage.
+        // https://otherfabrications.com/annie-cattrell-transformation/
         front: 2,
-        floors: 2,
+        floors: 3,
         eaves: 8.9,
         ridge: 8.9,
-        wall: 'brick:#a47859',
-        head: 3.11,
-        base: 'brick:#986446',
+        ground: 2.836,
+        storey: 2.813,
+        wall: 'brick:#9b5a42',
+        base: 'brick:#8c4f3b',
+        trim: '#766459',
+        frame: '#c4b8a1',
+        head: 2.155,
+        parking: 2.32,
+        sizes: { W: [2.631, 1.466, 2], n: [0.624, 1.662, 1], U: [6, 2.472, 0] },
         usual: ['.'],
+        recesses: { 2: { deep: 0.187, sill: 0.064 } },
+        widths: {
+          2: [3.276, 3.367, 3.367, 3.367, 3.367, 3.661, 3.661, 3.367, 3.367, 3.367, 3.367, 0.948, 0.948, 1.827],
+          4: [2.314, 2.314, 2.963, 3.649, 3.649, 3.649, 3.649, 3.649, 3.649, 3.649, 1.712],
+        },
         walls: {
           0: ['WW.nn'],
-          2: ['XWWWWggWWWWX', 'XWWWWDDWWWWX'],
-          4: ['.WWWW..WW.'],
+          2: ['XWWWWggWWWWnn.', 'XWWWWDDWWWWXX.'],
+          4: ['..WWWW..WW.', 'UU.WWW..WW.'],
           7: ['.nn.'],
           8: ['WWgWW.gWWgWW', 'WWdWW.dWWdWW'],
         },
@@ -159,31 +202,51 @@ export default {
       'w134557064',
       'councilFlats',
       {
-        front: 5,
-        eaves: 5.7,
-        ridge: 9.8,
+        // The original waterworks has a gabled return. A much lower
+        // clad wing meets it at the barrel of the glass stair.
+        // https://woodvineblog.wordpress.com/locations/ (photo 14 May 2016)
+        front: 9,
+        eaves: 6.722,
+        ridge: 9.986,
         floors: 2,
+        ground: 3.129,
+        storey: 3.106,
         paths: false,
-        wall: 'gault:#bda780',
-        cover: 'slate:#636264',
-        roof: 'hip',
-        crown: 6.56,
+        wall: 'gault:#c9af7c',
+        cover: 'pantile:#8c5842',
+        trim: '#574c3e',
+        frame: '#514339',
+        roof: 'flat',
+        bars: [
+          { at: [-2, 8.78, -1, 29], eaves: 5.785, parapet: 1.405, cover: 'zinc:#847b67' },
+          { at: [5.73, 8.795, 7.36, 24.712], eaves: 7.406, parapet: 0.052, cover: 'zinc:#525e62' },
+          { at: [8.766, 14.295, 11, 21.016], roof: 'gable', ridges: 'across', eaves: 6.716, ridge: 8.683 },
+          { at: [8.766, 31.862, 19.69, 29.02], roof: 'hip', eaves: 6.762, ridge: 8.916 },
+        ],
         glazing: 'bars',
         usual: ['w'],
-        walls: { 5: ['wWwWw', 'wWDWw'], 7: ['wwnwwnwwnw', 'wdnwwnwwnw'], 8: ['wWwwWwwW'] },
-        roofLights: 5.48,
+        walls: { 5: ['wWwWw', 'wWDWw'], 7: ['wwnwwnwwnw', 'wdnwwnwwnw'], 8: ['wWwwWwwW'], 9: ['.'] },
       },
     ],
     [
       'w135077612',
       'studentRooms',
       {
+        // Keep the measured flat roof, existing studios and paired
+        // approaches. The Swinhoe view looks along the passage to edge 8.
         ...faculty,
         front: 4,
         eaves: 9.9,
         ridge: 9.9,
         floors: 3,
-        wall: 'brick:#a77955',
+        wall: 'brick:#a16047',
+        base: 'brick:#94523f',
+        frame: '#dfdacf',
+        trim: '#714335',
+        sizes: { W: [1.697, 2.145, 4] },
+        head: 2.72,
+        glazing: 'bars',
+        recesses: { 4: { deep: 0.172, sill: 0.054 } },
         usual: ['W'],
         walls: { 4: ['WWWWgWWWWgWWW', 'WWWWDWWWWdWWW'], 5: ['nWn.'], 8: ['WWWWgWWWWgWWWW', 'WWWWdWWWWdWWWW'] },
         plant: [
@@ -196,13 +259,43 @@ export default {
       'w135077613',
       'councilFlats',
       {
+        // The two returns and the narrower light well at the entrance
+        // have gables, all close to 14 m in the 2022 EA composite.
+        // https://www.aru.ac.uk/student-life/accommodation/accommodation-in-cambridge/swinhoe-hall
         front: 7,
-        eaves: 10,
-        ridge: 13.7,
+        eaves: 9.37,
+        ridge: 14.017,
+        ground: 2.94,
+        storey: 3.124,
         floors: 3,
         paths: false,
-        roof: 'hip',
-        wall: 'gault:#bda080',
+        roof: 'gable',
+        bars: [
+          { at: [-10.69, 44.61, 0, 11.402], ridges: 'along', ridgeAt: 4.993 },
+          { at: [-10.684, 0.416, -2.395, 15.297], ridges: 'across', eaves: 9.316, ridge: 14.084 },
+          { at: [33.028, 44.593, -2.395, 15.297], ridges: 'across', eaves: 9.316, ridge: 13.981 },
+          { at: [11.84, 21.17, -0.15, 11.46], ridges: 'across', eaves: 9.379, ridge: 14.29 },
+          {
+            at: [-10.684, 0.584, 14.1, 23.721],
+            ridges: 'across',
+            roof: 'hip',
+            gableEnd: 'front',
+            eaves: 6.815,
+            ridge: 10.816,
+          },
+          {
+            at: [32.918, 44.61, 14.1, 23.721],
+            ridges: 'across',
+            roof: 'hip',
+            gableEnd: 'front',
+            eaves: 6.815,
+            ridge: 10.822,
+          },
+        ],
+        wall: 'gault:#c3a883',
+        base: 'brick:#9d513c',
+        sizes: { w: [1.107, 1.419, 1] },
+        head: 2.187,
         cover: 'slate:#5f626a',
         usual: ['w'],
         frame: '#f0e9d7',
@@ -210,15 +303,17 @@ export default {
         walls: {
           1: ['wwwwgwwwwww', 'wwwwdwwwwww'],
           4: ['wwwwnwwww'],
-          7: ['wwwgwwwwgww', 'wwwDwwwwDww'],
+          6: ['n'],
+          7: ['wwwwwggwwwww', 'wwwwwDDwwwww'],
+          8: ['n'],
           9: ['nwn', 'ndn'],
           10: ['wwwwgwwww', 'wwwwdwwww'],
         },
         roofLights: 5.76,
         glazing: 'top',
         bands: [
-          [3.28, 0.15, 'brick:#9b604e'],
-          [6.66, 0.15, 'brick:#9b604e'],
+          [2.73, 0.17, 'brick:#9b604e'],
+          [5.675, 0.17, 'brick:#9b604e'],
         ],
       },
     ],

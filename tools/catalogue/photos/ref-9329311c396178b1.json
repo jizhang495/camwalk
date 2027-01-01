@@ -1,0 +1,54 @@
+{
+  "id": "ref-9329311c396178b1",
+  "url": "https://media.onthemarket.com/properties/17076578/1545924262/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/17076578/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "03afce7ff399be1d11ced8e7ca29af980068a22220afd0057d59cf4374470ff7",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/pav3": {
+      "name": "Avalon Way, paired dormers",
+      "targets": [
+        "w389554554",
+        "w389554552"
+      ],
+      "context": [
+        "w389554565",
+        "w375514456"
+      ],
+      "cameraBlock": "B818",
+      "fit": "estimated",
+      "note": "The Avalon Way listing shows both frontages, adjoining garages and a shared porch. The location follows from the roof profile, garages, left red gable and other two dated views. The image has straighter verticals than a pinhole camera can reproduce at this angle. No exposure date or exact garage depth is known. Source credit Cooke Curtis & Co / OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-808.1472,3515.9044],
+        "view": [-806.0029388202387,3526.6933825281612],
+        "heading": 168.7592,
+        "pitch": 0.21277,
+        "rollDeg": 0.1513,
+        "vfov": 53.1405,
+        "zoom": 1.5343059159980263,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.4315169894695234,
+        "eyeY": 11.769
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "62c98ea247f18b9d81164913a5572da34748490ef090deda21b092a0ce58c4ab",
+          "elevation": 10.337483010530477,
+          "absoluteEye": 11.769
+        },
+        {
+          "version": "after",
+          "sha256": "4dd576b9860f2931fcacc117f9ac27896416b0b42d660714e4f41f955a10e9af",
+          "elevation": 10.337483010530477,
+          "absoluteEye": 11.769
+        }
+      ]
+    }
+  }
+}

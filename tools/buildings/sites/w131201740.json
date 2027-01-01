@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "23 Green End Road",
+      "address": "23 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/131201740",
+      "windows": "The narrow plot abuts the end house at No. 21 under the second terrace ridge. A left-hand entry and paired lower openings continue the end house pattern."
+    }
+  ],
+  "issues": [
+    "The mapped party walls and Environment Agency ridge near 7.8 m are supported. The entrance, dark paint and low boundary are inferred. The photograph shows the neighbouring end of the row at https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

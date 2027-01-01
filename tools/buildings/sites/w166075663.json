@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Olive AP Academy, gymnasium and attached classroom",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331961",
+      "windows": "The western classroom has a three-part front and white folding lights on the return. Glazing fills six former open bays behind the timber posts. Small service doors adjoin the end window."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite DTM and last returns, 2022, TL4560. The hipped roof rises to about 5.2 m and the long edge falls to about 3.3 m. The depth of the eaves and rear service range is estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,170,107,276,187",
+      "date": "2014-10-08",
+      "description": "Cambridge Planning Register 21/02408/LBC, via the 2025 heritage statement, page 8. The west corner after roof replacement has darker grey covering and two painted doors. The adjacent 2013 view shows the former red roof."
+    },
+    {
+      "url": "https://oliveacademies.org.uk/academies/oa-cambridge",
+      "description": "The academy confirms that the gym remains in school use."
+    }
+  ],
+  "issues": [
+    "The west corner has the strongest photographic support. Hidden elevations and the depth of the recessed glazing are estimates. The roof follows the newer photograph. The school gym remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-b1d484d377765486#streets-bm-current/oagym"
+  ]
+}

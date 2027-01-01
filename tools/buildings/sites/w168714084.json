@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "36 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e3cd09bc-21b4-432f-bbc7-0d94533071ad",
+      "windows": "The white garage and entrance share a flat roof behind a strong horizontal fascia. Two narrow ground-floor windows sit below a shallow ridge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The January 2011 advert is the closest exterior found. The 2019 survey independently supports a low range in the gap. The garage setback and present opening finish remain uncertain."
+  ],
+  "photoViews": [
+    "ref-80a71de2c26bfbc6#streets-bz/thorleye-36"
+  ]
+}

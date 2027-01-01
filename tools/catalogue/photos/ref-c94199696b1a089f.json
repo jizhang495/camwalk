@@ -1,0 +1,47 @@
+{
+  "id": "ref-c94199696b1a089f",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=3",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9252c0f1753853247d93a08acab3ee47bc32e555fd4dde5f581e828282137c22",
+  "width": 945,
+  "height": 700,
+  "views": {
+    "streets-bo/cy-101-atrium": {
+      "name": "101 Cambridge Science Park, atrium from the gallery",
+      "targets": [
+        "w28875290"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "Control on the publicised pre-refit atrium, seen from the first-floor gallery. The current furniture and 2026–27 phasing of this private space are unverified. Source credit JLL, 101 Cambridge Science Park, July 2023 letting brochure 156016, p. 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2197.23,-3179.8],
+        "view": [2197.749321593497,-3190.787734301599],
+        "heading": 2.706,
+        "pitch": 0.0138,
+        "rollDeg": -0.269,
+        "vfov": 63.03,
+        "zoom": 1.2514283217401514,
+        "viewSize": [945,700],
+        "eyeHeight": 5.3406849702000585,
+        "eyeY": 9.058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d95a709ad088c428253060bc9972dfea2ab31fea17219807cca31b738ebdb24",
+          "elevation": 3.7173150297999413,
+          "absoluteEye": 9.058
+        },
+        {
+          "version": "after",
+          "sha256": "e3738772012b0683e4b97814a7405f717f2757761dc6d4742e6115b56974914a",
+          "elevation": 3.7173150297999413,
+          "absoluteEye": 9.058
+        }
+      ]
+    }
+  }
+}

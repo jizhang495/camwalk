@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. The shallow stepped range behind Stulpfield Road is about 2.2 to 2.4 m high."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008383502-W1ED8OYAYGU2ERCZ6C4D/IMG_9942.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, IMG_9942. Undated view of the adjacent Stulpfield Road gable, low brick boundary and timber gate. The rest of the range lies out of sight."
+    }
+  ],
+  "issues": [
+    "The existing low brick enclosure has a coping, grilles, a pipe and a setback corresponding to the survey. The available corner views do not establish which wall contains the garage doors. Keep the existing enclosure and clear footway until the frontage can be checked directly."
+  ]
+}

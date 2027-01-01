@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "77 Green End Road",
+      "address": "77 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ded63cad-b432-4d1d-af3f-acffa9f5b17c",
+      "windows": "The low bungalow has a slate hip, red quoins and plinth, brown frames and two front windows. The narrow drive leads to the entrance in the return and the white garage door."
+    }
+  ],
+  "issues": [
+    "The earlier model had a second storey and a front door. The 2017 listing photograph is undated. The gate leaves stand open in the model to preserve the side approach. The angle and detail of the side entrance are inferred. The private rooms remain closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f68d4469-c708-4c19-91d9-b5c14a43b4b4",
+      "description": "The later listing confirms the red quoins, flanking stack and the lighter replacement fence."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-2a95645f62a748e8#streets-bo/ger-75",
+    "ref-cfd5d378726ebd2c#streets-bo/ger-77"
+  ]
+}

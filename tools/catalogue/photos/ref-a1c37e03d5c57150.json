@@ -1,0 +1,50 @@
+{
+  "id": "ref-a1c37e03d5c57150",
+  "url": "https://www.rightmove.co.uk/house-prices/details/96ab948b-feff-463c-ba49-70b3e0aea3dd",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d5d260901/163736939/d5d26090107b9662eee3317a90f1514c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7d67caf6939d80f023798844c05775554c1be541132eacfacaf242d82058ee6b",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cg/oex2": {
+      "name": "Foxglove Way · dark bays and twin iron gates",
+      "targets": [
+        "w262289384",
+        "w262289383",
+        "w262206622"
+      ],
+      "cameraBlock": "B027",
+      "fit": "estimated",
+      "note": "Link only. The end gable and rail, dark blue boards and the two closed parking gates identify this row. The return of No. 6 appears beyond the car. The archive image for No. 4 depicts a different house type and is excluded. The viewpoint was kept on the clear strip by No. 11. Source credit 2 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-16.085458,-3275.939306],
+        "view": [-5.274112742763686,-3277.967806364514],
+        "heading": 79.373315,
+        "pitch": 0.136912,
+        "vfov": 67.157496,
+        "zoom": 1.15584985934213,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6280024200146794,
+        "eyeY": 8.778534
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9687786b338f7b1cae72a2972d49710b54cd0bcd6efe7aa6975b49564e7feb97",
+          "elevation": 7.150531579985321,
+          "absoluteEye": 8.778534
+        },
+        {
+          "version": "after",
+          "sha256": "2ccfbd6d52e79215473fe0da2b91346803af80af16697249d3162be7606fa761",
+          "elevation": 7.150531579985321,
+          "absoluteEye": 8.778534
+        }
+      ]
+    }
+  }
+}

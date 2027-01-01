@@ -1,0 +1,56 @@
+{
+  "id": "ref-8ee7a49bf6f25582",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/ad3e8dab-bdcc-0246-8c3c-67cb80ab4d54",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "31ce80c3239be49a536f4fe7910a74c8c503274836ea7e532460f1b4e4d2b62b",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bu/inicourt": {
+      "name": "Isaac Newton Institute, north wall from the campus",
+      "targets": [
+        "w12861842"
+      ],
+      "context": [
+        "w135774065",
+        "w37686743",
+        "w37715966"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 5 September 2024 at 11:01, Pixel 7, 24 mm equivalent. Fit the near eaves, blue blinds, upper lights and service court. The roof cap and distant roof corner miss the survey framing. Path w135774065 is offset from the recess. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-995.14319779,-659.27153865],
+        "view": [-994.4237183310701,-648.2950934463752],
+        "heading": 176.24976491,
+        "pitch": 0.16836,
+        "rollDeg": 0.56994,
+        "vfov": 56.39423529,
+        "zoom": 1.4312316666187421,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.279541087146712,
+        "eyeY": 6.62102
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2edeb46a259859c91231f8046ab01872a33c7a706c6647026f294fbe7dbb52ee",
+          "elevation": 5.341478912853288,
+          "absoluteEye": 6.62102
+        },
+        {
+          "version": "after",
+          "sha256": "d7f6368e5ec85e0a15657a1c7ac24d3b27cc98604e63b1723f4af3e2fab76864",
+          "elevation": 5.341478912853288,
+          "absoluteEye": 6.62102
+        }
+      ]
+    }
+  }
+}

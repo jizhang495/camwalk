@@ -2,7 +2,9 @@ import type { Kit } from '../kit'
 import { endWall } from '../regional/goughWayParts'
 import { panel } from '../regional/hughesHall'
 import { sheet, type P3 } from '../regional/placeParts'
-import { brick, cap, deck, frame, from, lead, metal, pipe, range, shell, stone } from '../regional/wolfsonParts'
+import { buff as brick } from '../regional/wolfsonCourtEastParts'
+import { fieldWall } from '../regional/wolfsonFieldParts'
+import { cap, deck, frame, from, lead, metal, pipe, range, shell, stone } from '../regional/wolfsonParts'
 import type { BuildingDetail } from './types'
 
 // S, T and V Blocks round the Western Field of Wolfson College, by Brewer Smith and Brewer in
@@ -10,6 +12,8 @@ import type { BuildingDetail } from './types'
 // Seen: the corner of the court with its door, both walls beside it and the octagon in a
 // photograph of 21 July 2000 and in the college guide of 2025, which also has the corner of T
 // and V towards Fuchs House and a plan with the letters.
+// https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=17
+// https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3851-1024x683.jpg
 // https://www.cambridge2000.com/cambridge2000/html/0007/P7211799.html
 // https://www.wolfson.cam.ac.uk/sites/default/files/2025-08/wolfson_accommodation_guide_2025-2026.pdf
 // Seen: the west end of S Block above the garden wall of a new house in Pearce Close, 2025.
@@ -40,6 +44,8 @@ function octagon(k: Kit) {
     const [r, R] = [0.62, 2.9]
     sheet(k, [ring(R, top, i), ring(R, top, i + 1), ring(r, 14.95, i + 1), ring(r, 14.95, i)], metal)
     sheet(k, [ring(0.72, 16.2, i), ring(0.72, 16.2, i + 1), [0, 17.05, 0]], metal)
+    k.rod(...ring(R + 0.018, top, i), ...ring(r + 0.01, 14.969, i), 0.018, lead, 4)
+    k.rod(...ring(R, top, i), ...ring(R, top, i + 1), 0.056, lead, 5)
   }
   k.cyl(0, 15.02, 0, 0.72, 0.72, 0.16, lead, 8)
   k.cyl(0, 15.65, 0, 0.5, 0.5, 1.1, 'glass:#87979c', 8)
@@ -48,9 +54,26 @@ function octagon(k: Kit) {
     k.box(x, 15.65, z, 0.09, 1.1, 0.09, lead)
   }
   k.rod(0, 17, 0, 0, 18.3, 0, 0.03, frame, 5)
-  k.box(0.1, 18.05, 0, 0.75, 0.16, 0.03, 'metal:#d8d2bd')
-  k.box(0, 17.75, 0, 0.6, 0.03, 0.03, frame)
-  k.box(0, 17.75, 0, 0.03, 0.03, 0.6, frame)
+  // Two small pennants above a brass ball and the compass arms.
+  k.ball(0, 17.279, 0, 0.104, 0.104, 0.104, 'metal:#b3873c')
+  k.box(0, 17.537, 0, 1.318, 0.038, 0.038, frame)
+  k.box(0, 17.537, 0, 0.038, 0.038, 1.318, frame)
+  for (const [y, w] of [
+    [18.204, 0.617],
+    [17.757, 0.801],
+  ]) {
+    const finish = 'metal:#d0c7ae'
+    k.box(-w * 0.37, y, 0, w * 0.74, 0.17, 0.039, finish)
+    for (const side of [-1, 1]) {
+      for (const z of [-0.018, 0.018]) {
+        const a: P3 = [-w * 0.739, y, z],
+          b: P3 = [-w, y + side * 0.085, z],
+          c: P3 = [-w * 0.739, y + side * 0.085, z]
+        if (z * side < 0) k.tri(a, b, c, finish)
+        else k.tri(c, b, a, finish)
+      }
+    }
+  }
 }
 
 const model: BuildingDetail = {
@@ -76,11 +99,11 @@ const model: BuildingDetail = {
     shell(k, p, [-0.35, h], brick, [
       wall('wswws', 0.205),
       null,
-      wall('swwsw', 0.195, 0.79),
-      wall('ewwwwww', 0.42, 0.71),
+      null,
+      null,
       end,
-      wall('wwwwwwe', 0.29, 0.58),
-      wall('wwswwwwsww', 0.1, 0.3, 0.6),
+      null,
+      null,
       plain,
       plain,
       plain,
@@ -92,6 +115,19 @@ const model: BuildingDetail = {
       end,
       wall('wsw'),
     ])
+    // V faces across the lower lawn. The two entrances to T serve V as
+    // well. Both are card-controlled, set just around the corner from the
+    // longer walls. S adjoins R at the far end of the northern lawn.
+    from(k, p[2], p[3], (w) => fieldWall(k, w, 1, { count: 5, bays: [0, 3], studies: [2], pipes: [2] }))
+    from(k, p[3], p[4], (w) =>
+      fieldWall(k, w, 4, { count: 7, bays: [], entry: 0, studies: [2, 4], pipes: [3, 5] })
+    )
+    from(k, p[5], p[6], (w) =>
+      fieldWall(k, w, 7, { count: 7, bays: [], entry: 6, studies: [1, 4], pipes: [2, 4] })
+    )
+    from(k, p[6], p[7], (w) =>
+      fieldWall(k, w, 3, { count: 10, bays: [2, 7], studies: [4, 8], pipes: [1, 5, 9] })
+    )
     deck(k, p, h, metal)
     // X runs west along the north side of T Block, Z north from it.
     from(k, p[5], p[6], () => {

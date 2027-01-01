@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "61 Green End Road",
+      "address": "61 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/71381c49-1be8-410b-8cf0-28d7f136e698",
+      "windows": "The left edge of the No. 59 view shows a blank buff brick gable, a dark red-brown roof with a small rooflight and planting along the boundary."
+    }
+  ],
+  "issues": [
+    "Sales records identify flats at this address. The undated photograph and Environment Agency heights show two main storeys and a steep attic instead of three full storeys. Doorway, street windows and the unseen part of the roof are estimates. The flats remain private. https://www.rightmove.co.uk/house-prices/details/6cf5a3ae-ec99-46dc-88aa-e22fcac75f4e",
+    "The 2026 listing at No. 63 shows the other end above a tall side fence. A pale panel and a broad casement are visible there. The change of material across the upper floor and the exact front garden division are estimates. https://www.rightmove.co.uk/house-prices/details/d34354e8-b38e-49c2-844b-3f02abe9c22c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0d6e33439f46d5aa#streets-bh/ger-59"
+  ]
+}

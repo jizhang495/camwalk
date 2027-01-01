@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/61260df6-6ec3-478b-970b-a8f4086615b7",
+      "description": "4 Aster Way via Rightmove. Undated. Oblique view of the gable and the door facing the turn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262520956",
+      "description": "Mapped footprint of w262520956. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596851",
+      "description": "Footway between the two gables leading towards Central Avenue."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 4 Sweetpea Way. The ridge turns at right angles to the front and extends almost twelve metres back from the street. Keep a pale front gable and red side elevations, continuing the palette visible down the lane beyond no. 2.",
+    "The distant strip from Aster Way does not resolve the windows. Their position and the projecting boards are estimates. The private house stays closed and the route beside the western wall remains clear."
+  ]
+}

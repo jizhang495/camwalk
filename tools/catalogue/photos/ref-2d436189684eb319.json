@@ -1,0 +1,51 @@
+{
+  "id": "ref-2d436189684eb319",
+  "url": "https://www.rightmove.co.uk/house-prices/details/999fb41e-b636-4e06-a5a4-efd82b5f34ba",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/396db593e/119020979/396db593ecfede0f3f26f63d61ac7c18.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3eb4a967f50c964a57357fee7ce73333a01491541ffae1ca1a106593af3afae1",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bm-next/oh13a": {
+      "name": "Cornell Court · boarded porches off Chieftain Way",
+      "targets": [
+        "w870571523"
+      ],
+      "context": [
+        "w262723097"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The principal elevation at 13A faces Cornell Court. Fit to the curved corner, blade of boarding over the door, inset balcony rails and rear parking. The small outbuilding appears only in the right margin. Receding projections have an uncertain depth. Source credit 13a Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [365.90098,-3354.375752],
+        "view": [375.530313838341,-3349.058240379911],
+        "heading": 118.908362,
+        "pitch": 0.146166,
+        "vfov": 43.852339,
+        "zoom": 1.9062694911662743,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649996948242176,
+        "eyeY": 8.715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2470aeaed76775d63e80e843f5a1c1f6c215f56ecfe8caea91c0e0820c7580e",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 8.715
+        },
+        {
+          "version": "after",
+          "sha256": "1c7916118624ec1309aafcce1fe155d8665e83efc5d059fdccc1655d298c8038",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 8.715
+        }
+      ]
+    }
+  }
+}

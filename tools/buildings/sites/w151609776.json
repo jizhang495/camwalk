@@ -1,0 +1,63 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Former Travellers Rest, Huntingdon Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Travellers_Rest_-_geograph.org.uk_-_5151238.jpg",
+      "windows": "Three twelve-pane upper sashes over projecting white-painted bays with a shared slate canopy. Arches and a pair of lanterns flank the lower windows."
+    },
+    {
+      "name": "Hotel dining room, car park side",
+      "source": "https://commons.wikimedia.org/wiki/File:Beefeater_Restaurant_entrance_-_geograph.org.uk_-_3535963.jpg",
+      "windows": "Tall conservatory glazing between a brick base and a metal-framed lean-to roof. A square timber turret marks the glazed entrance beside a lower return with two small windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://camra.org.uk/pubs/travellers-rest-cambridge-131299",
+      "description": "CAMRA records the public closure on 4 July 2024. Its suggestion of conversion to bedrooms is unconfirmed."
+    },
+    {
+      "url": "https://www.premierinn.com/gb/en/hotels/england/cambridgeshire/cambridge/cambridge-north-girton.html",
+      "description": "Premier Inn lists the hotel, on-site dining and guest parking. An October 2026 review on the page describes meals for residents."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473768",
+      "description": "The Food Standards Agency records the 4 August 2026 inspection under Premier Inn at the Travellers Rest address."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Travellers_Rest_-_geograph.org.uk_-_5151238.jpg",
+      "description": "N Chadwick, Geograph 5151238, 3 June 2016, CC BY-SA 2.0. Two bays, gault brickwork, slate hips, door surrounds and timber tables."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Beefeater_Restaurant_entrance_-_geograph.org.uk_-_3535963.jpg",
+      "description": "Stanley Howe, Geograph 3535963, 29 June 2013, CC BY-SA 2.0. Restaurant entrance, covered return and chimney."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Beefeater_and_Premier_Inn_-_panoramio.jpg",
+      "description": "kevincrwang, Panoramio via Wikimedia Commons, 15 January 2008, CC BY-SA 3.0. Swept garden wall and rope boundary."
+    },
+    {
+      "url": "https://www.visitsouthcambs.co.uk/hospitality/premier-inn-cambridge-north-girton/",
+      "description": "Visit South Cambridgeshire, undated exterior and dining room photographs. The former Beefeater branding places them before closure. Reference only."
+    }
+  ],
+  "issues": [
+    "The public pub has closed. The hotel still offers dining here. Its exact post-closure layout and the fate of the old lettering are unknown. The model keeps the last documented structure and omits the old pub signs.",
+    "The earlier generic frontage had a convincing café scene behind a central door. The model retains that interior depth behind the two projecting bays. Tables, lighting, counter and framed art in the side room are estimates. Both entrances remain closed.",
+    "The 1 m Environment Agency composite supports a low wing around a higher core near 6.2 m. Roof junctions, the rear service yard, gate infill, exterior seating and planting are approximate."
+  ],
+  "photoViews": [
+    "geograph-3535963#streets-bh/pgr-door",
+    "geograph-5151238#streets-bh/pgr-front",
+    "geograph-5151238#streets-bh/pgr-front-4x",
+    "ref-2001ef5dafc68d33#streets-bh/pgr-road",
+    "ref-7d6d7af26937ed1d#streets-bi/pgr-ramp",
+    "ref-eaf96a166aac9910#streets-bh/pgr-hotel"
+  ]
+}

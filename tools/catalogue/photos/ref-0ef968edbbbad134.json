@@ -1,0 +1,55 @@
+{
+  "id": "ref-0ef968edbbbad134",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/bde34c5c-7bf4-7b41-9046-79a02205a2ec",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8e21a5d8826c68e92c111da6d1a930a2cf45c65ae7fe90809d1122e4c290bee5",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bu/inirear": {
+      "name": "Isaac Newton Institute, rear entrance",
+      "targets": [
+        "w12861842"
+      ],
+      "context": [
+        "w135774065",
+        "w135774066"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 5 September 2024 at 11:07, Pixel 7, 24 mm equivalent. Fit the lintel, two brick jambs and asymmetric white door. This is the manual entrance from the campus, with a second timber door inside. The service fence and planting positions are estimates. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-986.09114802,-640.76071002],
+        "view": [-987.914505683772,-629.9128822729364],
+        "heading": 189.54137491,
+        "pitch": 0.00311,
+        "rollDeg": -1.57106,
+        "vfov": 57.30490545,
+        "zoom": 1.4043168026773205,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.6576262710478549,
+        "eyeY": 6.98085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2a8cf591c253dce92e6322e071c0dd3d1db4957b76ba92ecc4294053fa8b0a6",
+          "elevation": 5.323223728952145,
+          "absoluteEye": 6.98085
+        },
+        {
+          "version": "after",
+          "sha256": "825b5ca15bd6ec6b2331885437deb85c739b31f07b23723d62971b2613d73d63",
+          "elevation": 5.323223728952145,
+          "absoluteEye": 6.98085
+        }
+      ]
+    }
+  }
+}

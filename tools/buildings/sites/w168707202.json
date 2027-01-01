@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "1 Gerard Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/05747704-658d-4f03-a2a7-8c617225ec11",
+      "windows": "A long band of tiles covers the garage, dark entrance and pale glazed projection. A low brick enclosure turns beside the gravel."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The front is shown in a small March 2007 advert. The 2019 survey supports a low piece along this face, though the depth of the projection and current garage colour are uncertain."
+  ],
+  "photoViews": [
+    "ref-8ab32a4be6e4863b#streets-bz/gerard-road-1"
+  ]
+}

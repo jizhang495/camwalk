@@ -1,0 +1,45 @@
+{
+  "id": "ref-d80fe1adbce6bc91",
+  "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery3.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e4f6bc6389e88b5c96e861caf69aabe03bdec3f96f6ebd7dc3e88c134d547552",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-bd/fddining": {
+      "name": "The Plough, dining room overlooking the forecourt",
+      "targets": [
+        "w211724267"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Public operator gallery at https://www.theploughfenditton.co.uk/aboutus, image 3. The 2026 series follows the refurbishment. Exact photo date unknown. Fit the gridded black window, deep blue bench, hanging shades, teal tiled pier and partial screen. Room position inferred from the roof heights and parked cars outside. Source credit The Plough, Fen Ditton · Premium Country Pubs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3456.093,-2230.971],
+        "view": [3466.362632357344,-2234.9124021927473],
+        "heading": 69.0036,
+        "pitch": 0,
+        "vfov": 65.3479,
+        "zoom": 1.1964308066635958,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4151855775267026,
+        "eyeY": 3.43
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3cd3970b763ba4d5d81b115c5b6ebfe8baddaa1dbd536eecf6e7edc5a6603c0",
+          "elevation": 2.0148144224732976,
+          "absoluteEye": 3.43
+        },
+        {
+          "version": "after",
+          "sha256": "90897b0b375002dc9f1dadd9d79e8ea79ebec981be726975e3c3eeb55e6a4fc2",
+          "elevation": 2.0148144224732976,
+          "absoluteEye": 3.43
+        }
+      ]
+    }
+  }
+}

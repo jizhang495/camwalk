@@ -1,0 +1,48 @@
+{
+  "id": "ref-a3718242d73a25cf",
+  "url": "https://cdn.shopify.com/s/files/1/0681/3076/7126/files/cambridge-shop-front.png?v=1772809282",
+  "aliases": [
+    "https://www.footballfinery.co.uk/pages/visit-us-in-store"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f43ea35e76e66d0493951c22acb2bbc252c3c792644326451d58c1ac5eac1bce",
+  "width": 1080,
+  "height": 1080,
+  "views": {
+    "streets-cf/ms-finery": {
+      "name": "Football Finery · Magdalene Street",
+      "targets": [
+        "w137983092"
+      ],
+      "cameraBlock": "B457-01",
+      "fit": "estimated",
+      "note": "The operator’s undated close view shows the striped display garments, ring of miniature shirts, green door and white board. Framing and the height of the sill are estimates. Source credit Football Finery · Cambridge shop photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-99.818,-677.476],
+        "view": [-110.7884029798369,-676.6696139510225],
+        "heading": 265.796,
+        "pitch": 0.01931,
+        "vfov": 39.96,
+        "zoom": 2.11050550199632,
+        "viewSize": [882,882],
+        "eyeHeight": 1.6357377778213729,
+        "eyeY": 3.463
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "121fe0341a0e115958a252316e19d5560fd89fdf37a8e58c8710236391772f14",
+          "elevation": 1.8272622221786272,
+          "absoluteEye": 3.463
+        },
+        {
+          "version": "after",
+          "sha256": "587ac2639edd747ad0108cd70b987617de9a9ae11b0f6efdf2820c4e71185850",
+          "elevation": 1.8272622221786272,
+          "absoluteEye": 3.463
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ref-f43d766b939dfea6",
+  "url": "https://cambsedition.co.uk/food-drink/cambridge-food-news-september26/",
+  "aliases": [
+    "https://api.cambsedition.co.uk/wp-content/uploads/2026/08/Cambridge-Union-Garden-Image-Large-1024x682.jpeg"
+  ],
+  "photographer": "Bartlomiej Fajer",
+  "date": "2025-05-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4664de53d317131501b73e9ea4a7f21ec006a0278cb0d546923e9f6a62ee1b6b",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-br-current/ora-garden": {
+      "name": "The Orator · pergola and Union pavilion",
+      "targets": [
+        "w132297255"
+      ],
+      "cameraBlock": "B465-U2",
+      "fit": "estimated",
+      "note": "Published in the September 2026 edition. The photographer stood close to the hanging sign. Estimated camera height and distance using the sign, dormers and the head of the fountain. Mobile planters and seats vary. The original photograph’s EXIF records 14 May 2025 at 11:59:20. Source credit Bartlomiej Fajer · Cambridge Edition.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [119.176,-489.156],
+        "view": [122.32096376198739,-499.69683502080295],
+        "heading": 16.613,
+        "pitch": 0.13012,
+        "vfov": 51.651,
+        "zoom": 1.585490926353258,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.2569293837547297,
+        "eyeY": 5.109
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5579a11a428ec6834f7a8e4b3dff0d3ac941f3e4d9611c85a12ce86cd1663730",
+          "elevation": 3.8520706162452703,
+          "absoluteEye": 5.109
+        },
+        {
+          "version": "after",
+          "sha256": "a5c6c1d9810c083786e516deae66219865c3e43cbf2283b8cae62ea6fe5c36cb",
+          "elevation": 3.8520706162452703,
+          "absoluteEye": 5.109
+        }
+      ]
+    },
+    "streets-br-current/ora-garden-4x": {
+      "name": "The Orator · timber sign and festoon · 4×",
+      "targets": [
+        "w132297255"
+      ],
+      "role": "support",
+      "cameraBlock": "B465-U2",
+      "status": "Zoom control",
+      "note": "Close control from the same point. Compare the grain and lettering on the hanging timber board. Only part of the board fills the zoom. The original photograph’s EXIF records 14 May 2025 at 11:59:20. Cambridge Edition published the photograph in September 2026. Source credit Bartlomiej Fajer · Cambridge Edition.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [119.176,-489.156],
+        "view": [126.1798207085888,-497.6381280043361],
+        "heading": 39.547,
+        "pitch": 0.17438,
+        "vfov": 13.798,
+        "zoom": 6.341776598376786,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.2569293837547297,
+        "eyeY": 5.109
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d81eed4192395a9d5b0e3afedc972e61a7cd656b194adb1e340c1c3420da14ee",
+          "elevation": 3.8520706162452703,
+          "absoluteEye": 5.109
+        },
+        {
+          "version": "after",
+          "sha256": "46316665635383e078600c0fe607106eab9110f855e15f5c93382033de25aceb",
+          "elevation": 3.8520706162452703,
+          "absoluteEye": 5.109
+        }
+      ]
+    }
+  }
+}

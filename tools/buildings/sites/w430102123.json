@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "152 Green End Road",
+      "address": "152 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fecbf380-821b-4c9b-bad9-0e517f299a6e",
+      "windows": "A tall side window, exposed yellow brick and a red brick corner stand beyond the gate beside No. 154. The front follows the smaller bayed houses on this part of the bend."
+    }
+  ],
+  "issues": [
+    "The March 2024 view from No. 154 shows the return. The front door, bay, upper windows and private rear are estimates from the adjoining houses."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+      "description": "The foreground at No. 148 includes the opposite corner of the pair."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey maintains the shared hip with No. 150."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

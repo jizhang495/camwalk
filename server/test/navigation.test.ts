@@ -330,6 +330,22 @@ test('Pins along the private Bridge of Sighs lead to its public viewpoint', () =
   assert.ok(path.every((p) => distance(p, middle) > 8))
 })
 
+test('Fen Road crosses both rails at grade without opening the track beyond the road', () => {
+  const west: Vec2 = [2672.93, -1874.74]
+  const east: Vec2 = [2702.69, -1894.95]
+  const route = walkingRoute(west, east)
+  assert.ok(route.length > 1 && distance(route.at(-1)!, east) < 1.5)
+  assert.ok(route.slice(1).reduce((sum, p, i) => sum + distance(route[i], p), 0) < 50)
+  // Sample along each track, in the carriageway and ten metres either side.
+  for (const [x, z] of [
+    [2684.2, -1882.8],
+    [2689.1, -1886.5],
+  ]) {
+    assert.ok(streetClear(x, z, radius))
+    for (const side of [-1, 1]) assert.ok(!streetClear(x - side * 2.9, z + side * 9.57, radius))
+  }
+})
+
 test('Rail reserves are fenced below an overpass with the upper deck open to arrivals', () => {
   // Outer track under Hills Road, a siding under Mill Road, Coldhams
   // Lane and Carter Bridge. The outward rays meet the restored fences.
@@ -1332,6 +1348,13 @@ test('Regional aliases follow the published map and keep the main railway statio
     assert.ok(withinCity(...pin, 1), query)
     assert.deepEqual(publicApproach(pin), stop.pos, query)
   }
+})
+test('A village view does not redirect a walk to the driveway in the distance', () => {
+  const drive = region.roads.find((f) => f.id === 'w211736230')!
+  const end = drive.points.at(-1)!
+  assert.deepEqual(publicApproach(end), end)
+  const route = walkingRoute(drive.points[0], end)
+  assert.ok(route.length && distance(route.at(-1)!, end) < 1.5)
 })
 test('Homerton College faces Mary Allan from Hills Road and keeps its street namesake distinct', () => {
   const stop = resolveWaypoint('Homerton')!

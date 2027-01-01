@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/456bc6fd-f0cc-467c-9919-413d13b28d36",
+      "description": "7 Chambers Drive via Rightmove. Open bays, one closed garage, green door and blue neighbour. EXIF capture date.",
+      "date": "2021-05-06"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882122",
+      "description": "Mapped footprint of w206882122. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. Garage between 3 and 5 Chambers Drive. This mapped garage is attached to the eastern end of no. 5. The roof peak near 4.6 m is well below the taller neighbour in the no. 7 photograph.",
+    "Two service doors and the roof colour are inferred from adjacent examples. No direct photograph of the full garage face. Keep the stores shut."
+  ]
+}

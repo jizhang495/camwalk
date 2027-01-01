@@ -1,0 +1,53 @@
+{
+  "id": "ref-47c60fd9a876f7bc",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/45270a9d0/75952312/45270a9d08025ec96da747d2a07ebff9_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/6be58154-ad55-45c8-9e70-cece2f8fd268"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a552d2f1e4a5153ea68eca1a76a1302d547c0d1311f880d38306dd97731aecd6",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bg/ctnstulp2": {
+      "name": "Stulpfield Road, the gabled hood at No. 2",
+      "targets": [
+        "w201593325",
+        "w201593318"
+      ],
+      "context": [
+        "w4159703"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Undated Rightmove sale-history thumbnail. A sale was recorded in October 2021. The camera is estimated from the angled ridge, the northern return and the casement over the canopy. The reference shows some replacement joinery and a garden gate. Source credit Rightmove sale history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1853.11,2540.572],
+        "view": [-1864.036092957338,2541.844985737394],
+        "heading": 263.3545,
+        "pitch": 0.161106,
+        "rollDeg": -0.1617,
+        "vfov": 51.5453,
+        "zoom": 1.5892276624399537,
+        "viewSize": [888,591],
+        "eyeHeight": 1.660529205551958,
+        "eyeY": 13.659
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eec448705392b5396306b539022b6e352420429236caeea84378579545986c09",
+          "elevation": 11.998470794448043,
+          "absoluteEye": 13.659
+        },
+        {
+          "version": "after",
+          "sha256": "1a666bd576864066d200ec0b26ec1dba2232a4a4a423140e78bce61930d6053e",
+          "elevation": 11.998470794448043,
+          "absoluteEye": 13.659
+        }
+      ]
+    }
+  }
+}

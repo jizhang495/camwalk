@@ -1,0 +1,57 @@
+{
+  "id": "commons-153215908",
+  "url": "https://commons.wikimedia.org/wiki/File:Girton_College_entrance_-_geograph.org.uk_-_6766997.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6766997"
+  ],
+  "page": 153215908,
+  "photographer": "Matthew Chadwick",
+  "date": "2021-01-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "848337f4c8b03348ddd2aead56ff7fbce733d7fa3116c3644b0cf0f156390191",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Girton_College_entrance_-_geograph.org.uk_-_6766997.jpg",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-bc/girtontower": {
+      "name": "Girton College from Tower Drive",
+      "targets": [
+        "w155223719"
+      ],
+      "context": [
+        "w628412554",
+        "w4195899",
+        "w889221195"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Matthew Chadwick, 24 January 2021. Fitted the photographed geotag and the local EA profile across the central gate, using the carriage threshold and the upper parapet. Match the asymmetrical turrets, oriel, triple lights, gabled dormers and approach. Seasonal foliage and signs may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2364.017,-2650.158],
+        "view": [-2357.2200913956963,-2658.806816880056],
+        "heading": 38.163,
+        "pitch": 0.11736,
+        "vfov": 37.2542,
+        "zoom": 2.276503576344864,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 21.220834108710292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c065c4409ed1656de81e235a152fa71b63088d63205ca9f3a6acb2b655794ea",
+          "elevation": 19.60083410871029
+        },
+        {
+          "version": "after",
+          "sha256": "4393fdcc76315fabd82b77f9e86b7d1b028307b629b4652612262155bff8e008",
+          "elevation": 19.60083410871029,
+          "absoluteEye": 21.220834108710292
+        }
+      ]
+    }
+  }
+}

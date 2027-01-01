@@ -1,0 +1,81 @@
+{
+  "id": "ref-79b130ff06ff7d29",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3833-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fbdf2da9eaba03ea64d5661d7160a2b881f870cc5d807eaaa0c511b5b4a9ca9b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bq-current/wbp-lee-hall": {
+      "name": "Lee Seng Tee Hall, looking past the raised beds to the roof and double doors",
+      "targets": [
+        "w24620646"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Cambridge Colleges, https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 directory. Exposure undated. Camera estimated from the edge of the tiled roof, small gable, double doors and lion bases. Relative depths of the columns, beds and planting remain approximate. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.046,573.283],
+        "view": [-1065.06826160975,572.5835288889255],
+        "heading": 86.3542,
+        "pitch": 0.03441,
+        "vfov": 37.9923,
+        "zoom": 2.2289659262816888,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6199958516719324,
+        "eyeY": 7.253019
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6514b4ee952d9510b178a941640e8ad429a4fdf4dda8c565de9ac12775ab6ed",
+          "elevation": 5.633023148328068,
+          "absoluteEye": 7.253019
+        },
+        {
+          "version": "after",
+          "sha256": "8313ec63826daf8326c39abdcf68ce79659e7ec9cf1fd7c71c13d7d2cbcf3291",
+          "elevation": 5.633023148328068,
+          "absoluteEye": 7.253019
+        }
+      ]
+    },
+    "streets-bq-current/wbp-lee-hall-4x": {
+      "name": "Lee Seng Tee Hall, looking past the raised beds to the roof and double doors at 4×",
+      "targets": [
+        "w24620646"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Central 4× crop from the same estimated position. Cambridge Colleges, https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 directory. Exposure undated. Camera estimated from the edge of the tiled roof, small gable, double doors and lion bases. Relative depths of the columns, beds and planting remain approximate. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.046,573.283],
+        "view": [-1065.06826160975,572.5835288889255],
+        "heading": 86.3542,
+        "pitch": 0.03441,
+        "vfov": 9.8379,
+        "zoom": 8.915831726065992,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6199958516719324,
+        "eyeY": 7.253019
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e5d7a92f64f4d9eaa0d6d1d703c7dbb8fd90a2e86bfea127a93a7b4a23e3686",
+          "elevation": 5.633023148328068,
+          "absoluteEye": 7.253019
+        },
+        {
+          "version": "after",
+          "sha256": "f9a2c769dd2688b739574f7c95a137381247ba2a20a5e7180bd39b03ee3709aa",
+          "elevation": 5.633023148328068,
+          "absoluteEye": 7.253019
+        }
+      ]
+    }
+  }
+}

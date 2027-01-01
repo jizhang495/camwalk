@@ -1,0 +1,74 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Ancient Shepherds by Mark Poynton",
+      "address": "5 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://ancientshepherds.com/about/",
+      "windows": "Three gabled dormers and stock-brick chimney stacks rise over a long, pale frontage. A canted bay and the two separate doors interrupt the window line."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1157152",
+      "description": "Historic England 1157152, The Ancient Shepherd. The listing identifies a late eighteenth- and early nineteenth-century inn, horizontal sashes under brick arches, a canted bay and a pair of hung sashes beyond the second door."
+    },
+    {
+      "url": "https://ancientshepherds.com/",
+      "description": "The current operator offers a tasting menu, Sunday lunch and five letting rooms. The public space is a restaurant. The guest rooms and private accommodation have separate access."
+    },
+    {
+      "url": "https://everardcole.co.uk/portals/0/documents/properties/property-details/a3cf9d20-8762-42eb-af2e-7d14f2351a21.pdf?v=2-4-2025-17-0#page=2",
+      "description": "The sale details describe a front lounge, two dining rooms, a second approach from the car park, a visible kitchen and a private upstairs flat. They predate the 2025 refurbishment. The number of covers and exact room boundaries cannot be inferred from the listing."
+    },
+    {
+      "url": "https://www.greatbritishfoodawards.com/best-british-food-and-drink/review-ancient-shepherds-by-mark-poynton-fen-ditton-cambridge",
+      "description": "A review after refurbishment describes a curtain beside the bar, two dining areas with open fireplaces, painted beams, pale stone-effect tabletops and a view of the kitchen."
+    },
+    {
+      "url": "https://www.fendittongallery.com/ancient-shepherds",
+      "description": "The 2025 collaboration with Fen Ditton Gallery placed changing exhibitions in the restaurant. The display uses original abstract motifs."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "Across the crossroads. The inn is on the left. The photograph looks west along High Street after the 2025 interior refurbishment. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346691",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "The service drive, the wide base of the eastern chimney, its offset upper sash and the dormers are clear in this earlier photograph. Sign details changed between this view and 2025. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://visitsouthcambs.co.uk/hospitality/ancient-shepherds-by-mark-poynton/",
+      "description": "An undated photograph from the east drive shows the two sashes, hanging baskets, projecting bay and dormers. The old sign lettering is superseded."
+    },
+    {
+      "url": "https://www.squaremeal.co.uk/restaurants/the-ancient-shepherds-by-mark-poynton_27961",
+      "description": "A photograph of the dining room shows the hearth, painted beams and support, circular wall lamps, place settings and low blue chairs."
+    },
+    {
+      "url": "https://www.sainsburysmagazine.co.uk/lifestyle/food/taking-orders-the-ancient-shepherds-cambridge",
+      "description": "Sainsbury’s Magazine shows a close view across place settings toward a brick fireplace and painted framing."
+    }
+  ],
+  "issues": [
+    "The earlier building rose three full storeys over a continuous dark shopfront. Its display showed dining tables and framed work, but the interior view found bare walls over grass and a strip of the drive. The new dining room keeps tables and framed studies visible through separate sashes and a bay.",
+    "The entrance sign on the east wall directs visitors down the drive to the car park. The restaurant uses that entrance. Both historic street doors remain closed, as do the kitchen, space behind the counter, upper rooms, staff and guest areas.",
+    "The 2022 Environment Agency surface constrains the roofs and returns. The position of the lobby, hearth, curtain and dining groups is an estimate. Décor and table settings use the recent dining photographs. The changing display is represented by original studies."
+  ],
+  "photoViews": [
+    "geograph-7346129#streets-bw-current/fdwalled",
+    "geograph-8191797#streets-bu/fdcross",
+    "ref-1172f5a3d8950f38#streets-bu/fdspub",
+    "ref-844fc9715f7e580e#streets-bu/fdsroom"
+  ]
+}

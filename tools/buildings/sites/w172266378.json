@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · gable and attic",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "windows": "A row of white casements is divided by dark timbers across the upper floor. A long low dormer sits above. A substantial chimney rises from the near gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "description": "Rightmove, Long Road CB2 8PP. No. 11, recorded sale 19 February 2010. The exposure is undated. Use the brick base, white upper floor and chimney for the enduring form."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/f48a899c0/24789943/f48a899c0d1b79abb14f6839a662e9ab_max_296x197.jpg",
+      "description": "Rightmove historical lead image, No. 11. Small exterior view from the west of the approach."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4655. Regional eave and ridge estimates are about 6.8 m and 9.2 m."
+    }
+  ],
+  "issues": [
+    "Retain the mapped side drive and the two-storey scale. The earlier shallow hip and five repeated window bays missed the exposed gable, central door, west chimney and timber courses.",
+    "The small, oblique photograph leaves the lower openings, timber spacing, drive outline and rear windows uncertain. Retain the mapped service drive w1562947906 and the cycleway.",
+    "This is a private home. Retain the closed envelope."
+  ]
+}

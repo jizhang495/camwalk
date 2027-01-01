@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Terrace at the bend",
+      "address": "18 to 24 Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/20772409/1659134221/image-0-1024x1024.jpg",
+      "windows": "Four dormers span two pairs with a change in direction at the centre. Timber screens, narrow side windows, a steel rail and the Charger Road plate face the footpath."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/20772409/1659134221/image-0-1024x1024.jpg",
+      "description": "Ensum Brown via OnTheMarket. The letting for November 2026 shows Nos 24 and 22, the metal dormers, split solar groups, timber door panels and low silver shrubs. The photograph itself is undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/8186401/1285052572/document-0.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, No 20 sales brochure, page one. Four metal dormers follow the turn beneath the end gable of Greenway House. A screen marks each front door. The photograph is undated."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/reapit/cb2/charger-road-trumpington-cambridge_cam260351/picture-no.-17.jpg?height=900&width=1600",
+      "description": "Bidwells, parcel plan for No 24. The paired lines round the bend separate four homes from the three with rear wings. Parking is behind the houses."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/charger-road-trumpington-cambridge3/rps_bid-CAM260351/",
+      "description": "Bidwells identifies No 24 as the 2016 end home with a rear garden and an allocated parking space."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_3736_0916-397x261-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-09-24",
+      "description": "Trumpington Residents Association. The paired dormer roofs and long front together close the view from the southern asphalt arm. The street was still under construction."
+    }
+  ],
+  "issues": [
+    "The old straight brick elevation had neither the turn in the roof nor the four dormers visible from the green.",
+    "The Bidwells parcel plan and Environment Agency surface survey confirm a turn between the middle pair. The row stays under its single map ID, keeping the side path past No 24 clear.",
+    "The No 20 brochure shows the younger planting. The low shrubs across Nos 22 and 24 follow the later letting photographs. Panel sizes and garden windows are estimates. Rear gardens and house interiors are private."
+  ],
+  "photoViews": [
+    "ref-5cf5370a673135e4#streets-ce/pae7"
+  ]
+}

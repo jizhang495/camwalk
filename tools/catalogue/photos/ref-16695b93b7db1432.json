@@ -1,0 +1,83 @@
+{
+  "id": "ref-16695b93b7db1432",
+  "url": "https://sherbournelodge.co.uk/",
+  "aliases": [
+    "https://sherbournelodge.co.uk/wp-content/uploads/Sherbourne_Lodge_Care_Home-30.jpg"
+  ],
+  "date": "2024-12-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2789f369f96b581d33513c49db879d9b3d15cef746fc684219d80867777cd748",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-bd/ger-lodge": {
+      "name": "Sherbourne Lodge garden court",
+      "targets": [
+        "w131200418"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal 24 December 2024. Fit to the bay windows, corner, roof lantern and door, allowing for a corrected wide-angle photograph. The courtyard orientation comes from the wing lengths and heights. The garden view does not imply public access. Source credit Sherbourne Lodge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1924.3456,-2331.6752],
+        "view": [1935.3307052002945,-2331.1029555256114],
+        "heading": 92.982,
+        "pitch": -0.01615,
+        "vfov": 63.6248,
+        "zoom": 1.2369739064056604,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 6.151974072313296
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0369e608c5d20dd3b9b876f7dbb0498f2c1d4e2f27625bbf5ab213082d89661b",
+          "elevation": 4.531974072313296
+        },
+        {
+          "version": "after",
+          "sha256": "f28798ed1e356e262c4578fe3669043cc13ccd96b04018dc185568f84653b974",
+          "elevation": 4.531974072313296,
+          "absoluteEye": 6.151974072313296
+        }
+      ]
+    },
+    "streets-bd/ger-lodge-4x": {
+      "name": "Sherbourne Lodge bays and pantile eaves",
+      "targets": [
+        "w131200418"
+      ],
+      "role": "support",
+      "cameraBlock": "B185",
+      "status": "Zoom control",
+      "note": "Fourfold detail check of the garden photograph, centred on the window bays beneath the pantiles. Source credit Sherbourne Lodge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1924.3456,-2331.6752],
+        "view": [1935.3307052002945,-2331.1029555256114],
+        "heading": 92.982,
+        "pitch": -0.01615,
+        "vfov": 17.6306,
+        "zoom": 4.947891058701681,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 6.151974072313296
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f368546a4352514e671ba158ef44ccb8af0fc59f51759015ec02ce94f10df01",
+          "elevation": 4.531974072313296
+        },
+        {
+          "version": "after",
+          "sha256": "d2b38144630a8c067979537977841ee65beb9238031134e7592cef25f5b8e0e6",
+          "elevation": 4.531974072313296,
+          "absoluteEye": 6.151974072313296
+        }
+      ]
+    }
+  }
+}

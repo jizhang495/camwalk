@@ -1,0 +1,53 @@
+{
+  "id": "ref-67fb54d6e65272bb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9eca8854-6d51-4614-b372-5a9a750ff388",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/911c1dfaf/81955711/911c1dfafdf7b37441a55459a4a98d5e_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fa1c87358f51a3da52fc62474858f85b6897ddb08de2d79797096958fd7de62a",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bu/osprey145": {
+      "name": "145 Osprey Drive",
+      "targets": [
+        "w860629754",
+        "w860629752"
+      ],
+      "context": [
+        "w833358848"
+      ],
+      "cameraBlock": "B847",
+      "fit": "estimated",
+      "note": "The single narrow bay and the start of the adjoining pair. Tall windows above a broad ground opening and continuous railings. Small sales photograph. Vertical perspective and camera height are approximate. Exposure date unknown. Source credit Rightmove · 145 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-985.287,4038.911],
+        "view": [-974.7593196946851,4042.0997219052597],
+        "heading": 106.851,
+        "pitch": 0.12891,
+        "rollDeg": 0,
+        "vfov": 41.3,
+        "zoom": 2.0360436919325604,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.6082153553366645,
+        "eyeY": 11.573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e4eca9a751fcafd4e3b15e9cee7f5157322168c3a425583d6dad078b83af07f",
+          "elevation": 9.964784644663336,
+          "absoluteEye": 11.573
+        },
+        {
+          "version": "after",
+          "sha256": "1df6b21ff5437f3a1c26590e1fb0df41778668eeffded0021d6ea683bf0559c1",
+          "elevation": 9.964784644663336,
+          "absoluteEye": 11.573
+        }
+      ]
+    }
+  }
+}

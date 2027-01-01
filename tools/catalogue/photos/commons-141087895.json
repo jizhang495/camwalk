@@ -1,0 +1,98 @@
+{
+  "id": "commons-141087895",
+  "url": "https://commons.wikimedia.org/wiki/File:Roger_Needham_Building,_West_Cambridge_site_-_geograph.org.uk_-_5766443.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5766443"
+  ],
+  "page": 141087895,
+  "photographer": "Ben Harris",
+  "date": "2018-05-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [2560,1920],
+  "sha256": "b1ff2e1c879156b46ba37ac4f6cae2a0224dab261b6370e94cd8774844196505",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Roger_Needham_Building%2C_West_Cambridge_site_-_geograph.org.uk_-_5766443.jpg/1280px-Roger_Needham_Building%2C_West_Cambridge_site_-_geograph.org.uk_-_5766443.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-bo/rnwest": {
+      "name": "Roger Needham Building across J J Thomson Avenue",
+      "targets": [
+        "r2834133"
+      ],
+      "context": [
+        "w161871536",
+        "w4195855"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Fit the north wing corner, the recessed atrium, the terracotta band at the south end and the high edges of three curving roof canopies. The estimated station falls in the Geograph TL4308 5907 square. The lens is recorded as 28 mm equivalent. Parked cars and planting may differ. Temporary cones and tape are excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1689.85047423,-816.46680301],
+        "view": [-1680.2583442423188,-811.0824699687194],
+        "heading": 119.30672604,
+        "pitch": 0.1922,
+        "rollDeg": -1.19,
+        "vfov": 48.82340099,
+        "zoom": 1.6906451584098658,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.660421529593869
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "780ae67a9a75e04389590c2fb8a73ba3569c0fc7999283d0602a9011a2db4d0f",
+          "elevation": 12.040421529593868
+        },
+        {
+          "version": "after",
+          "sha256": "26666d1529e2a217da319ee1c6b3529d68daae630405002ca0f738d224035661",
+          "elevation": 12.040421529593868,
+          "absoluteEye": 13.660421529593869
+        }
+      ]
+    },
+    "streets-bo/rnwest-4x": {
+      "name": "Roger Needham Building, atrium and oversailing roof · 4×",
+      "targets": [
+        "r2834133"
+      ],
+      "role": "support",
+      "context": [
+        "w161871536",
+        "w4195855"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "Zoom from the same spot. Check the tall silver entrance surround, recessed glass, roof curvature, suspension rods and tall canopy post.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1689.85047423,-816.46680301],
+        "view": [-1679.8536777240836,-811.8772431597206],
+        "heading": 114.66,
+        "pitch": 0.137,
+        "rollDeg": -1.19,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 13.660421529593869
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf6d87f92ee9bc8b9d4e65db9233afc3cf7ef2a60b800a56924ad46d2f5c5f48",
+          "elevation": 12.040421529593868
+        },
+        {
+          "version": "after",
+          "sha256": "193998ab0ab19abc7465f9aa0d114dc0c1c61d465e15ac51fb2fe966559a96e2",
+          "elevation": 12.040421529593868,
+          "absoluteEye": 13.660421529593869
+        }
+      ]
+    }
+  }
+}

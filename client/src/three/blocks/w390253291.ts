@@ -1,4 +1,7 @@
 import { region } from '../../geo/region'
+import { foundationLevel } from '../foundations'
+import { maxwellLevel } from '../regional/places/plans/maxwellGrounds'
+import { maxwellReception } from './maxwellReception'
 import type { Kit } from '../kit'
 import { threshold } from '../regional/placeParts'
 import { panel, reveal, sheet, type Point } from '../regional/westCambridgeLabs'
@@ -24,8 +27,10 @@ const zinc = 'metal:#777375',
   light = 'metal:#d5d8d5',
   pale = '#e3e0d8',
   glass = 'glass:#607987',
-  floor = 4.26,
-  sill = 1.79,
+  // The lowest blades clear the timber ramp. Keep the folded sill at
+  // the same level on the north return.
+  floor = 3.91,
+  sill = 4.4,
   portal = 11.9
 const site = region.buildings.find((b) => b.id === 'w390253291')!
 
@@ -135,7 +140,7 @@ function stair(k: Kit, x: number, side: number, head: Height, foot = 0) {
     k.at(x + (s * w) / 2, 0, 0.308, (s * Math.PI) / 2, () =>
       courses(k, -0.306, 0.306, foot + 0.023, top, 0.004)
     )
-  for (const y of [3.659, 7.919, 12.179])
+  for (const y of side > 0 ? [6.17, 10.08, 13.99] : [3.659, 7.919, 12.179])
     reveal(k, x + side * 1.054, y, 0.652, 1.716, 1.134, 0.157, mullion, 'glass:#506570')
   panel(k, x, top - 1.338, 0.654, 3.637, 0.868, mullion)
   for (let j = 0; j < 11; j++) panel(k, x, top - 1.722 + 0.071 * j, 0.691, 3.58, 0.024, 'metal:#67656a')
@@ -144,7 +149,8 @@ function stair(k: Kit, x: number, side: number, head: Height, foot = 0) {
   const a = x + (side * w) / 2,
     b = a + side * 3.203
   courses(k, Math.min(a, b), Math.max(a, b), 0.033, Math.min(head(a), head(b)) - 0.053, 0.049)
-  for (const y of [5.137, 9.397, 13.657]) reveal(k, (a + b) / 2, y, 0.081, 1.687, 1.074, 0.094, mullion, glass)
+  for (const y of side > 0 ? [7.34, 11.25] : [5.137, 9.397, 13.657])
+    reveal(k, (a + b) / 2, y, 0.081, 1.687, 1.074, 0.094, mullion, glass)
 }
 
 // Each two-course sill folds out below the glass and back to the wall.
@@ -220,7 +226,7 @@ function ribbon(k: Kit, l: number, r: number, head: Height, west: boolean) {
         panel(k, a, y + 1.939, 0.076, step - 0.099, 1.408, 'glass:#8f9695')
         panel(k, a, y + 1.247, 0.104, step - 0.136, 0.081, charcoal)
       }
-      if ((2 * j + i) % 3 !== 1) continue
+      if ((2 * j + i) % 3 !== 1 || y + 3.7 > head(a)) continue
       // Top-hung ventilators, some left ajar above the spandrel.
       const b = a - step / 2 + 0.066,
         c = a + step / 2 - 0.066
@@ -309,43 +315,65 @@ function spectrum(k: Kit, l: number, head: Height) {
 // projecting cheek above head height to leave the existing ramp clear.
 function jamb(k: Kit, x: number) {
   k.box(x, 1.993, 0.176, 0.216, 4.013, 0.424, charcoal)
-  courses(k, x - 0.11, x + 0.11, 0, 2.347, 0.391)
+  courses(k, x - 0.11, x + 0.11, 0, 2.49, 0.391)
   const left = x - 0.113,
     right = x + 0.113,
     back = 0.373,
     nose = 1.771
   for (const u of [left, right]) {
-    sheet(k, [u, 2.308, back], [u, 2.852, nose], [u, 3.971, nose], [u, 3.971, back], charcoal)
+    sheet(k, [u, 2.45, back], [u, 2.852, nose], [u, 3.971, nose], [u, 3.971, back], charcoal)
     const seam = u + Math.sign(u - x) * 0.004
     for (const y of [2.917, 3.478])
       sheet(k, [seam, y, back], [seam, y, nose], [seam, y + 0.017, nose], [seam, y + 0.017, back], mullion)
   }
-  sheet(k, [left, 2.308, back], [right, 2.308, back], [right, 2.852, nose], [left, 2.852, nose], mullion)
+  sheet(k, [left, 2.45, back], [right, 2.45, back], [right, 2.852, nose], [left, 2.852, nose], mullion)
   courses(k, left, right, 2.852, 3.971, nose)
 }
 
+const galleryHead = 10.151
+
 function lobby(k: Kit, l: number, r: number, head: Height, step: number) {
+  const fanlight = step + 2.732
+  // Reuse the upper curtain and transoms. The lower lights and leaves
+  // look into a real foyer. No passage opens through the door.
   for (let i = 0; i < 7; i++) {
     const a = l + ((r - l) * i) / 7,
       b = l + ((r - l) * (i + 1)) / 7
     sheet(
       k,
-      [a, 0, 0.029],
-      [b, 0, 0.029],
+      [a, galleryHead, 0.029],
+      [b, galleryHead, 0.029],
       [b, head(b), 0.029],
       [a, head(a), 0.029],
       i % 3 ? 'glass:#6a889c' : 'glass:#5c7689'
     )
-    k.box(a, head(a) / 2, 0.084, 0.07, head(a), 0.096, mullion)
-    for (const y of [5.892, 10.151]) {
-      panel(k, (a + b) / 2, y, 0.071, b - a - 0.118, 0.444, 'glass:#3e4d57')
-      if (i % 2) panel(k, (a + b) / 2, y - 0.367, 0.076, 1.085, 0.047, '#dbdcca')
-    }
+    const foot = i >= 2 && i <= 5 ? fanlight : 0
+    k.box(a, (head(a) + foot) / 2, 0.084, 0.07, head(a) - foot, 0.096, mullion)
+    panel(k, (a + b) / 2, galleryHead, 0.071, b - a - 0.118, 0.444, 'glass:#3e4d57')
+    if (i % 2) panel(k, (a + b) / 2, galleryHead - 0.367, 0.076, 1.085, 0.047, '#dbdcca')
   }
-  for (const y of [3.987, 5.513, 9.776, 11.127, 13.592, 14.867])
+  panel(k, (l + r) / 2, step / 2, 0.029, r - l, step, 'glass:#5c7689')
+  panel(
+    k,
+    (l + r) / 2,
+    (galleryHead + fanlight) / 2,
+    0.029,
+    r - l,
+    galleryHead - fanlight,
+    'plateGlass:#96b2c2'
+  )
+  for (const [a, b] of [
+    [l, portal - 2.44],
+    [portal + 2.44, r],
+  ])
+    panel(k, (a + b) / 2, step + 1.366, 0.029, b - a, 2.732, 'plateGlass:#99b5c3')
+  for (const y of [step + 0.036, fanlight, step + 4.2, 9.776, 11.127, 13.592, 14.867])
     k.box((l + r) / 2, y, 0.123, r - l, 0.061, 0.101, mullion)
   for (const a of [4.408, 14.72]) column(k, a, 0.232, head(a))
-  k.at(0, step, 0, 0, () => doorway(k))
+  k.at(0, step, 0, 0, () => {
+    doorway(k)
+    maxwellReception(k)
+  })
 }
 
 function doorway(k: Kit) {
@@ -354,9 +382,6 @@ function doorway(k: Kit) {
   const x = portal
   for (const s of [-1, 1]) {
     jamb(k, x + s * 2.558)
-    panel(k, x + s * 1.828, 1.366, 0.152, 1.205, 2.732, 'glass:#4f656c')
-    panel(k, x + s * 1.694, 1.202, 0.173, 0.538, 2.19, 'glass:#7d746a')
-    panel(k, x + s * 0.611, 1.353, 0.172, 1.195, 2.686, 'glass:#405665')
     panel(k, x + s * 0.881, 1.356, 0.207, 0.076, 2.643, charcoal)
     panel(k, x + s * 0.496, 2.429, 0.214, 0.536, 0.034, '#c7c5ad')
     k.box(x + s * 1.22, 1.366, 0.266, 0.083, 2.732, 0.169, mullion)
@@ -564,6 +589,14 @@ const model: BuildingDetail = {
   roofRise: 0,
   wall: charcoal,
   roof: zinc,
+  shopOpenings: [
+    {
+      from: [-1804.7, -723],
+      to: [-1813, -690.3],
+      span: [0.5 + 6.922 / Math.hypot(32.7, 8.3), 1],
+      head: galleryHead,
+    },
+  ],
   facade(k, face) {
     const { a, w, h } = face
     const head = roofline(face)
@@ -573,7 +606,7 @@ const model: BuildingDetail = {
       ribbon(k, -w / 2, -1.219, head, true)
       spectrum(k, -w / 2, head)
       stair(k, 1.25, 1, head)
-      lobby(k, 6.922, w / 2, head, threshold(k, site, face, portal))
+      lobby(k, 6.922, w / 2, head, maxwellLevel - foundationLevel(site))
     } else if (near(a, -1757.6, -710.7)) {
       ribbon(k, -w / 2, w / 2, head, false)
       for (let i = 0; i < 7; i++) {

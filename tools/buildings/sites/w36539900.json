@@ -1,0 +1,44 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/innovation-centre-unit-321-323/",
+      "description": "Cambridge Science Park, Innovation Centre, units 321 to 323. The operator photograph places seating, a meeting pod and glass-fronted offices along a common corridor."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/cambridge-science-park-milton-road/142370/",
+      "description": "Bidwells, Building 320 to 329. The entrance photograph shows horizontal glazing bars, pale piers and the upper tier behind sloping tiles."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/219a34e4a0be1e550856a71457f3ea0e-2026-09-01-320-329-csp-marketing-brochure.pdf#page=1",
+      "description": "Bidwells, September 2026 brochure, PDF p. 1. The aerial view shows the junction of the roofs and the planted turning circle. The building opposite is 330."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/219a34e4a0be1e550856a71457f3ea0e-2026-09-01-320-329-csp-marketing-brochure.pdf#page=2",
+      "description": "Bidwells, September 2026 brochure, PDF p. 2. The entrance photograph confirms the narrow glazed doorway and accessible bays. The text places the Innovation Centre on the ground floor."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240521/179/SDSA5VDXIUB00/hjn9loulfzm4u2fj.pdf#page=1",
+      "description": "Bidwells, Unit 330 application, May 2024. The plan labels the three-armed outline 319 to 329. The project name uses the newer operator and agent numbering."
+    },
+    {
+      "url": "https://www.brighthorizons.co.uk/our-nurseries/csp-day-nursery-and-preschool",
+      "description": "Bright Horizons gives 319 Cambridge Science Park as the separate nursery address. The Innovation Centre listing uses 320 to 329."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two three-storey wings, lower entrance wing and stepped roof follow the footprint and Environment Agency TL4560 heights. Bay sizes, end walls, the rear projections and the exact roof junction are estimates.",
+    "The glazed lobby gives a view of the check-in area. The hall layout and the location of the photographed seating on the ground floor are inferred. The offices and laboratories remain closed.",
+    "The low hedge, trees, bollards and marked spaces follow the approach photographs. Their exact locations are approximate. The drive, accessible approach and footway to the main doors remain clear."
+  ],
+  "photoViews": [
+    "ref-0c9ab593f18bac1f#streets-cf/cy-320-lounge",
+    "ref-480e24c425fab8b7#streets-cf/cy-320-front",
+    "ref-480e24c425fab8b7#streets-cf/cy-320-front-4x"
+  ]
+}

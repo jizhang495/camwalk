@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "27 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dc376e84-50a2-40f6-bbcd-038ba32192a8",
+      "windows": "A lighter hood and part of a wide window stand behind a mature clipped hedge, with a row of white casements under the shared roof."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The hedge hides the entrance. The drive and concealed lower opening are inferred."],
+  "photoViews": [
+    "ref-ba3d1b18bc771155#streets-bu/stanesfield-29"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "ref-0698dbdf83c91ffd",
+  "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=8",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2e7a0ddad974553456f7da668664b1894e967ff7ff22cb2dc3d7538c4f6e4561",
+  "width": 793,
+  "height": 588,
+  "views": {
+    "streets-bq-current/cy-270": {
+      "name": "270 Cambridge Science Park, across the forecourt",
+      "targets": [
+        "w36539910"
+      ],
+      "context": [
+        "w4013848",
+        "w237346551"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Position estimated from the corner posts of the low wing and high central roof in the report dated 5 March 2025. A wide lens and the offset between mapped and surveyed edges introduce some drift at the ends. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1753.62,-3599.63],
+        "view": [1743.0880438682668,-3602.8045708433187],
+        "heading": 286.774,
+        "pitch": 0.2292,
+        "rollDeg": 0.814,
+        "vfov": 75.43,
+        "zoom": 0.9922681143898332,
+        "viewSize": [980,727],
+        "eyeHeight": 2.3209445685744257,
+        "eyeY": 8.566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a18fa27c62aaa36782cdaf259c5874ac33ce10092463ecf6028600214c1e5b4f",
+          "elevation": 6.245055431425575,
+          "absoluteEye": 8.566
+        },
+        {
+          "version": "after",
+          "sha256": "5f220977a19cabe1aeceabe6cd48ca42565e28345e0b7ea0a0dcc9d5e11f876c",
+          "elevation": 6.245055431425575,
+          "absoluteEye": 8.566
+        }
+      ]
+    },
+    "streets-bq-current/cy-270-4x": {
+      "name": "270 Cambridge Science Park, across the forecourt (4×)",
+      "targets": [
+        "w36539910"
+      ],
+      "role": "support",
+      "context": [
+        "w4013848",
+        "w237346551"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control along the low wing towards the glazed atrium. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1753.62,-3599.63],
+        "view": [1743.0880438682668,-3602.8045708433187],
+        "heading": 286.774,
+        "pitch": 0.2292,
+        "rollDeg": 0.814,
+        "vfov": 21.883619,
+        "zoom": 3.969072422941549,
+        "viewSize": [980,727],
+        "eyeHeight": 2.3209445685744257,
+        "eyeY": 8.566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef9af7abbac1f9cf6d21a01ef9dc44b753e553e93ba29b356d8c067d877f2621",
+          "elevation": 6.245055431425575,
+          "absoluteEye": 8.566
+        },
+        {
+          "version": "after",
+          "sha256": "01bcc769890405e541de0ac1a7e8b6179b12908c4eac4dcb5851420b36961283",
+          "elevation": 6.245055431425575,
+          "absoluteEye": 8.566
+        }
+      ]
+    }
+  }
+}

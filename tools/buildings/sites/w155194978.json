@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,411,197,148",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, sheet 22. The two stepped gables, boarded walls and service screen are visible. The report dates the survey to 2024. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. The two ridges and recessed yard align with the photograph. Several older map outlines extend into the present apron."
+    },
+    {
+      "url": "https://www.admin.cam.ac.uk/reporter/2013-14/weekly/6353/section4.shtml",
+      "description": "Cambridge University Reporter, 25 June 2014, report seeking clearance of six older buildings at 307 Huntingdon Road. Historical context only. The present model uses the later height survey."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+    }
+  ],
+  "issues": [
+    "The 1 m height grid places a continuous pitched roof behind an open apron. The range steps down from the photographed gable to the north-west. The old outline extended roughly 17 m into this yard.",
+    "The photograph chiefly establishes the adjoining range and its junction. The lower eaves, rear notches and private service doors follow the grid or are estimated. The exact current use is unknown."
+  ],
+  "photoViews": [
+    "ref-d77a76cce3431e0e#streets-bo/pyf-hall",
+    "ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x"
+  ]
+}

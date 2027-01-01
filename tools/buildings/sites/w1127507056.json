@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, western terrace at No. 1",
+      "source": "https://www.onthemarket.com/details/17778159/",
+      "windows": "The balcony sits above a dark sectional garage door. A smaller bathroom light and a tall glazed pair overlook the entrance. Two black Juliet rails stand within the pale folded metal of the upper floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "At the path end the original brick tint, garage position, wall line and block paving match the view. The plain end wall missed glazing on all three storeys. The first-floor opening above the garage sits at the back of a deep balcony recess.",
+    "Pairs of Juliet windows stand within a single band of folded metal. The earlier dormers projected too far above it. No. 1 has the clearest view of the small intermediate pane, two large bays and dark entrance surround. The plan supports eight houses through to the next footway.",
+    "The photograph has strongly corrected verticals. The top corner, side panel depth, rear roof pitch and garden openings are estimates. The listing describes a private house."
+  ],
+  "photoViews": [
+    "ref-fa806eb39736bc6e#streets-bu/pgi-west",
+    "ref-fa806eb39736bc6e#streets-bu/pgi-west-4x"
+  ]
+}

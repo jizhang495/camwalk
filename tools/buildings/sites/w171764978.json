@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Huntingdon Road, behind the verge trees",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=22",
+      "windows": "A two-light casement and a wider three-light casement show below the eaves. Dense foliage screens the entrance and most of the pale wall. The dark tiled hip ends beside a short chimney."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=22",
+      "description": "Eddington Landscape and Visual Impact Assessment, part 4, viewpoint 33, 1 April 2025, PDF p.22. The preceding sheet gives the measured camera location, height and exposure time. Reference only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. A full-height ridge reaches the east end. The other end steps down to a low link and a separate short ridge."
+    }
+  ],
+  "issues": [
+    "The earlier model carried two full storeys nearly to the north-west corner. Both the short visible hip and the 1 m height grid place the end of the main house much farther east. The lower roof forms are interpretations of the grid.",
+    "The photograph is heavily shaded. The mapped outline and private approach are retained. Casement spacing, stem depths, tree heights under winter cover, the use of the low wing and rear joinery are estimates."
+  ],
+  "photoViews": [
+    "ref-589ce12f606a37a7#streets-bo/pvr-33",
+    "ref-589ce12f606a37a7#streets-bo/pvr-33-4x"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6791436",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_Lane_at_the_junction_of_High_Street,_Trumpington_-_geograph.org.uk_-_6791436.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6791436"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-03-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c623c64229b2e4b1665c51f13d260ca906238e9ea06c140830a391dd9a56bfbe",
+  "width": 1918,
+  "height": 1276,
+  "views": {
+    "streets-bm-next/pat1": {
+      "name": "Church Lane at High Street, Stonecross at the right",
+      "targets": [
+        "w150907269"
+      ],
+      "context": [
+        "w1067405206",
+        "w1067405207",
+        "w45132758"
+      ],
+      "cameraBlock": "B808",
+      "fit": "estimated",
+      "note": "David Howard / Geograph 6791436, 30 March 2021. Fit to the northern hipped roof, recessed dormer and flint wall. The building is at the right, and the opposite houses lie outside today's playable area. New tenant S&W confirmed by the operator. The traffic signals and approach are context.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-344.862,3189.957],
+        "view": [-339.51902220745325,3199.572226898433],
+        "heading": 150.94,
+        "pitch": 0.07606,
+        "rollDeg": 0.04,
+        "vfov": 45.469,
+        "zoom": 1.8312561551396818,
+        "viewSize": [1198,797],
+        "eyeHeight": 1.5795422652363786,
+        "eyeY": 13.682
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "690f478495d187d9a06db212a9a8fce816070a0a8bfd406fc77e186705b7dc16",
+          "elevation": 12.102457734763622,
+          "absoluteEye": 13.682
+        },
+        {
+          "version": "after",
+          "sha256": "8b139559fd9e18779b559244b986def041736b6917d683e3c9ec7e49d18aefb2",
+          "elevation": 12.102457734763622,
+          "absoluteEye": 13.682
+        }
+      ]
+    }
+  }
+}

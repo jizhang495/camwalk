@@ -1,0 +1,54 @@
+{
+  "id": "ref-08bea8423535bc00",
+  "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/16972819/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fd0c196450b0ae3b742f8a28b27ea1c0b3d4df42846486360c97ab0b05672084",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/pax5": {
+      "name": "Otter Close terrace and Greenway House from the north",
+      "targets": [
+        "w453551420",
+        "w453551424"
+      ],
+      "context": [
+        "w449183915",
+        "w834619899"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Undated elevated marketing view. Fit at approximately 8.3 m above the meadow for the end entrance, four metal dormers, step in the ridge, side gable and two banks of corner balconies. Compare the 29 July 2023 panorama for street-level scale. The far end of the park is context. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-864.572,3522.538],
+        "view": [-867.3265517849281,3533.1875278986513],
+        "heading": 194.502,
+        "pitch": -0.063425,
+        "rollDeg": -0.238,
+        "vfov": 56.467,
+        "zoom": 1.4290518538641608,
+        "viewSize": [1152,864],
+        "eyeHeight": 8.307713305234909,
+        "eyeY": 17.647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "625c74acfa52f98acb5427f00ac20878a29252221a217f5b25e140388ea4e1eb",
+          "elevation": 9.33928669476509,
+          "absoluteEye": 17.647
+        },
+        {
+          "version": "after",
+          "sha256": "222a625d9c3865fcab0c0ea13f01dea9b0511a4d4e4bf65d333959affd68cca1",
+          "elevation": 9.33928669476509,
+          "absoluteEye": 17.647
+        }
+      ]
+    }
+  }
+}

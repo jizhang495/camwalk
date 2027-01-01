@@ -1,0 +1,55 @@
+{
+  "id": "ref-5ca0b840907beb35",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6926f5e2-532e-4e57-bfc9-5ec0aff07dbc",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/840e71295/46704436/840e712958511164aaff7e1d1c555d0e_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3204d5c0b299c9a9858fc294f04b451e2fde4040372f853a54be737ab48de3cc",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-30": {
+      "name": "Thorleye Road · Gravel strip at the end of four",
+      "targets": [
+        "w430080295",
+        "w430080260"
+      ],
+      "context": [
+        "w168714060",
+        "w430080238",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The end chimney, white side link and the matching hood over a cream adjoining front constrain the view. The planting and precise driveway remain uncertain. The advert is dated October 2014. Estimated lens height 1.77 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2847.6025099020817,-563.1438729078162],
+        "view": [2844.6414474380167,-552.5499072157863],
+        "heading": 195.61592390280703,
+        "pitch": 0.08373880002593768,
+        "rollDeg": -0.5382335869479054,
+        "vfov": 56.41003509074366,
+        "zoom": 1.4307579132197705,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.7027028910639723,
+        "eyeY": 5.960543927898802
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "630705ebb57f55a2992ebd83f23bcf9841c042c51575690cfb8f08fe6b022a87",
+          "elevation": 4.257841036834829,
+          "absoluteEye": 5.960543927898802
+        },
+        {
+          "version": "after",
+          "sha256": "c031bb97fedb2046c62728f3d6e7eb9ef7d147d1cc9f290abc367e13044d204b",
+          "elevation": 4.257841036834829,
+          "absoluteEye": 5.960543927898802
+        }
+      ]
+    }
+  }
+}

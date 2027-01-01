@@ -1,0 +1,53 @@
+{
+  "id": "ref-7f7ce39c5abfd2ff",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "048ad63a27b91a7b0527eb72536270fc96ef472bdb334253b1fb17c67dc904fb",
+  "width": 1100,
+  "height": 778,
+  "views": {
+    "streets-bv/oxbowgallery": {
+      "name": "Osprey Drive gallery and balconies",
+      "targets": [
+        "w995663269"
+      ],
+      "role": "support",
+      "context": [
+        "w500805698"
+      ],
+      "cameraBlock": "B855",
+      "status": "Detail control",
+      "note": "The entire first page is retained, including the lower caption. The asymmetric corner loggias and three-storey return match the view from 196. The camera lies in the green beyond the last mapped frontage. Source credit Cheffins · Osprey Drive particulars, page 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-970.716,4219.627],
+        "view": [-973.3620492414206,4208.949995578723],
+        "heading": 346.081,
+        "pitch": 0.05282,
+        "rollDeg": 0,
+        "vfov": 60.236,
+        "zoom": 1.3227505843067748,
+        "viewSize": [1100,778],
+        "eyeHeight": 1.1323378334045344,
+        "eyeY": 13.114
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a874c6acc526b58946263d2d8686afbced12386691af37e9b491ab40d0c879b",
+          "elevation": 11.981662166595466,
+          "absoluteEye": 13.114
+        },
+        {
+          "version": "after",
+          "sha256": "4270a6169310a1c51b289876bddfe7ba6767a94859875a849c7c5a5c57a886fe",
+          "elevation": 11.981662166595466,
+          "absoluteEye": 13.114
+        }
+      ]
+    }
+  }
+}

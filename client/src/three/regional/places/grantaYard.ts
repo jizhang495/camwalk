@@ -96,6 +96,65 @@ function punt(k: Kit, x: number, z: number, yaw: number, hull: string, y = 0.06)
   })
 }
 
+// December 2024, Geograph 7940899 by John Sutton. Two narrow feather
+// signs clipped to the outside of the handrail, clear of both landings.
+function feather(k: Kit, x: number, foot: number, word: string, cloth: string, lettering: string) {
+  k.at(x, foot, 1.56, -0.46, () => {
+    k.rod(0, 0, 0, 0, 3.6, 0, 0.021, iron, 6)
+    sheet(
+      k,
+      [
+        [0, 0.61, 0],
+        [0.61, 0.85, 0],
+        [0.61, 3.55, 0],
+        [0.16, 3.68, 0],
+        [0, 3.6, 0],
+      ],
+      cloth
+    )
+    k.sign(0.31, 2.14, 0.007, 2.1, 0.51, word, 'transparent', lettering, 0, {
+      font: 'Arial,sans-serif',
+      height: 0.88,
+      vertical: true,
+      weight: 800,
+    })
+  })
+}
+
+// Granta Moorings hires 15-foot open canoes. Keep the red hull alongside
+// the existing row of punts, tied to the outside of the lower rail.
+function canoe(k: Kit) {
+  k.at(6, 0, 4.35, Math.PI / 2 - 0.14, () => {
+    const red = '#ae3d37',
+      rail = '#26272a'
+    const rib = (t: number, side: number): [P3, P3] => {
+      const x = 2.3 * t
+      const z = side * (0.455 - 0.445 * t * t)
+      return [
+        [x, 0.04 + 0.09 * t ** 4, z * 0.69],
+        [x, 0.27 + 0.18 * t ** 4, z],
+      ]
+    }
+    for (const side of [-1, 1]) {
+      for (let j = -5; j < 5; j++) {
+        const [a, b] = rib(j / 5, side),
+          [c, d] = rib((j + 1) / 5, side)
+        sheet(k, [a, c, d, b], red)
+        k.rod(...b, ...d, 0.017, rail, 4)
+        sheet(k, [a, [a[0], -0.06, 0], [c[0], -0.06, 0], c], '#792f30')
+      }
+      const [a, b] = rib(side, -1),
+        [c, d] = rib(side, 1)
+      sheet(k, [a, b, d, c], red)
+      k.box(side * 1.06, 0.208, 0, 0.26, 0.022, 0.55, rail)
+      for (const offset of [-0.145, 0.145])
+        k.box(side * 1.06 + offset, 0.208, 0, 0.038, 0.034, offset * side > 0 ? 0.61 : 0.71, timber)
+    }
+    k.box(0, 0.244, 0, 0.063, 0.038, 0.91, timber)
+  })
+  k.rod(6.32, 0.445, 2.07, 4.98, 0.53, 1.52, 0.012, '#d4cab2', 4)
+}
+
 function ground(k: Kit) {
   // Pavement up to the walls, the open way and the yard behind.
   const back: Vec2 = [-266.75, 468.2]
@@ -317,6 +376,9 @@ function* terraces(k: Kit) {
       }
       flight(half + 0.25, 1, 9, terraceTop, 0.26)
       flight(-half - 0.1, -1, 3, 1.05, 0.28)
+      feather(k, -half - 0.94, 1.05, 'RIVER', '#502d3e', '#f6f3ea')
+      feather(k, half + 0.25, top, 'BOAT', '#f4eee7', '#502d3e')
+      canoe(k)
       // Pallets against the wall.
       for (const [x, h] of [
         [-0.4, 0.9],

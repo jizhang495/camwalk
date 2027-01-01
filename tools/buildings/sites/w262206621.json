@@ -1,0 +1,48 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b6f26295-f6c6-4995-b79b-899c24eacca6",
+      "description": "141 Chieftain Way, Cambridge via Rightmove. Undated. The corner light, twin roof tips, louvred service door and street blade identify the east end from the road junction. Foxglove Way’s two-storey houses recede at left. Some vertical correction affects the upper roof edges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8f9faa0d-cc4f-4af0-a6d0-48cdc6506dfc",
+      "description": "135 Chieftain Way, Cambridge via Rightmove. Undated. The stacked balconies above an unobstructed approach, timber panels and the gable tips locate this close view from the opposite side. A brick wall visible across the court marks the far boundary beyond the open drive."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/df2aa6fa-7e05-4974-b87b-674a0b392c1d",
+      "description": "139 Chieftain Way via Rightmove. Undated. A lower view along the middle arch confirms the vertical boards, brick piers and dark sill rail. The parked car obscures the gate floor."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b3f8def1-1533-4265-acab-7c240bc27316",
+      "description": "155 Chieftain Way, Cambridge via Rightmove. Undated. The corner downpipe, paired stair lights, two projecting balcony bays and deep eaves locate the west end. The east wing and detached row on Ring Fort Road are distant. The wide angle stretches the outer roof corners."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7b9ed04d-17bf-4ed1-826c-10d1f742c854",
+      "description": "153 Chieftain Way, Cambridge via Rightmove. Undated. The door under the return gable and the open drive beneath the double balconies place the camera near the opposing corner. The low railing and the trees at the right are partly obscured by glare."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206621",
+      "description": "Mapped footprint of w262206621. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/53247270",
+      "description": "The road passes the outside corners of both wings. The centre drive opens onto the southern pavement."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. Chieftain Way, eastern block. An angled stair light wraps the east end. The louvred store, vertical boards, red window strip and low iron rail continue towards the two-level balcony bridging the drive. A brick boundary is visible across the back of the court.",
+    "The exact roof valleys, rear openings, car positions and boundary depth are estimates. Retain the open route beneath the balconies with the store and flat entrances closed."
+  ],
+  "photoViews": [
+    "ref-40fb02ac71b94aed#streets-cf/ofn141",
+    "ref-4c318201b4da125e#streets-cf/ofn135",
+    "ref-97945d9fb633236a#streets-cf/ofn153",
+    "ref-e3f2b5dfbc46bfbf#streets-cf/ofn155"
+  ]
+}

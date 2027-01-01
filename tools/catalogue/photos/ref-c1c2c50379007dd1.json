@@ -1,0 +1,49 @@
+{
+  "id": "ref-c1c2c50379007dd1",
+  "url": "https://thepark-cambridge.co.uk/wp-content/uploads/2025/11/the-park-website-images-11-980x754.png",
+  "aliases": [
+    "https://thepark-cambridge.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "74a37c6cafdcbdcfcab4421709334fe5acc139060884bbbcda23b27c2a220494",
+  "width": 980,
+  "height": 754,
+  "views": {
+    "streets-bz/cy-crc-dine": {
+      "name": "The Park Restaurant, Cambridge Regional College",
+      "targets": [
+        "w191274825"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "A college image from the November 2025 upload directory. The table edges, chair backs, display cabinet and window wall constrain this private camera. Room position behind the courtyard glazing and scale are inferred. This does not add indoor player access. Source credit The Park, Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1281.05,-3547.96],
+        "view": [1281.1390806313198,-3558.959639295955],
+        "heading": 0.464,
+        "pitch": -0.344,
+        "rollDeg": 3.817,
+        "vfov": 46.637,
+        "zoom": 1.7801309507093728,
+        "viewSize": [980,754],
+        "eyeHeight": 2.0659996948242174,
+        "eyeY": 9.116
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d5157d42e505da1a2182f1c6d80dc717f9752290bceabbd417b00c1829b11f1",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 9.116
+        },
+        {
+          "version": "after",
+          "sha256": "0e76cdd3d135976584915569b4b38bd3d0df1e94f7bf789c920ebf12d2182249",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 9.116
+        }
+      ]
+    }
+  }
+}

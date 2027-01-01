@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7106414",
+      "photographer": "John Sutton",
+      "date": "2022-02-27",
+      "description": "The pair of slate roofs and painted gables near the entrance to The Plough. The thatched house faces the service spur further back. A pale gable shows beyond the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7344497",
+      "photographer": "John Sutton",
+      "date": "2022-11-18",
+      "description": "The tree belt between the garden of The Plough and the cottages. The canopy screens much of the building line. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraphs 7.69–7.70. Nos. 3 and 5 are a nineteenth-century brick pair under slate. The former barn is a single-storey dwelling. A photograph shows the white gables from the entrance to the spur."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=29",
+      "description": "The appraisal key identifies the pair (T), the converted barn (U) and Riverside Cottage (25). The barn is just north of the thatched house."
+    }
+  ],
+  "issues": [
+    "The original two-storey shell contradicted the council photograph and the shallow building profile on the 2022 Environment Agency surface. The gable ridge is about 4.5 m. The view through the trees from the river also favours a low building.",
+    "The lane camera checks the group. No close photograph establishes all elevations. The end is screened in the 2022 view. Door, windows and roof finish remain approximate. The house and court remain private."
+  ],
+  "frontages": [
+    {
+      "name": "The Barn",
+      "address": "Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "windows": "The white end gable and dark doorway face the shared lane. The low brick building was already in residential use by the 2006 appraisal. No separate street number is assumed."
+    }
+  ]
+}

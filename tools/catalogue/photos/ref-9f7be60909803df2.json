@@ -1,0 +1,50 @@
+{
+  "id": "ref-9f7be60909803df2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/65acdff5-9928-4800-a168-0e96cb02dad1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/01c90fa85/166268246/01c90fa85a78bfb6500c7442fb98fc0f.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "946a6f19b31a3ada71136ac90f905df00035780341d7f2fb4bf193dedc2e491b",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cg/och8": {
+      "name": "Chariot Way · bay windows at the path bend",
+      "targets": [
+        "w262206628",
+        "w262206629",
+        "w262206627"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The upper glass rail, party-wall coping and dark door at No. 8 line up from the inside of the bend. No. 6 is cut off by the right edge. Leaves hide part of the neighbouring bay at left. Wide-angle perspective leaves the nearest porch approximate. Source credit 8 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [31.308155,-3258.859052],
+        "view": [21.365191575027637,-3263.564100175063],
+        "heading": 295.323691,
+        "pitch": 0.182607,
+        "vfov": 58.49209,
+        "zoom": 1.3703828043114266,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5869969903812677,
+        "eyeY": 8.716969
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "300e1c728a46e6ab1fbc7faf27ca08b99e777fa0df9d4d7cf4f56d61bbf987bf",
+          "elevation": 7.129972009618733,
+          "absoluteEye": 8.716969
+        },
+        {
+          "version": "after",
+          "sha256": "05e9ea7e19053c5f409762aa61213b646e93b44d1e7e4a7e9d8fb64db3a4d866",
+          "elevation": 7.129972009618733,
+          "absoluteEye": 8.716969
+        }
+      ]
+    }
+  }
+}

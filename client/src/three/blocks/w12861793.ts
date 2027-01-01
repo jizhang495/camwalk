@@ -19,13 +19,14 @@ import {
   zinc,
 } from '../regional/mathsCentreParts'
 import { sheet, type P3 } from '../regional/placeParts'
+import { mooreEntrance } from './mooreEntrance'
 import type { BuildingDetail } from './types'
 
 // Betty and Gordon Moore Library by Edward Cullinan Architects, 2001: a drum of
 // brick and stone under two rings of zinc, with a glass reading room on top.
 // Measured: levels, set-backs and the fold of the top roof, Environment Agency
 // 1 m lidar, December 2019.
-// Courses, windows and entrance: Betty_Gordon_Moore_Lib_Cambridge.jpg, Wikimedia
+// Courses and window finishes: Betty_Gordon_Moore_Lib_Cambridge.jpg, Wikimedia
 // Commons, and cms.cam.ac.uk/history-construction-cms-buildings (2001).
 // Estimated: the north and east sides, which repeat the photographed south-west.
 const middle: [number, number] = [-975.07, -691.37],
@@ -45,63 +46,77 @@ function brackets(k: Kit, r: number, y: number, count: number, over: number) {
 function base(k: Kit) {
   const low = 5.05,
     deep = wall - 0.26,
-    pier = 0.105
+    pier = 0.105,
+    half = 0.109,
+    stop = (y: number) => (y < 8 ? 0.143 : half)
+  const masonry = (a: number, b: number) => {
+    // Keep the corners of each flat pier behind the curved stone bands.
+    const radius = wall * Math.cos((b - a) / 2)
+    k.at(0, 0, 0, (a + b) / 2, () =>
+      k.box(
+        0,
+        (low + brickTop) / 2,
+        radius - 0.17,
+        2 * radius * Math.tan((b - a) / 2),
+        brickTop - low,
+        0.36,
+        brick
+      )
+    )
+  }
+  const lights = (a: number, b: number) => {
+    for (const [y, Y, finish] of [
+      [8.84, 9.5, panel],
+      [8, 8.63, dark],
+      [6.32, 7.79, glass],
+      [low, 6.13, panel],
+    ] as const)
+      arc(k, deep, a, b, y, Y, finish)
+    const n = Math.max(1, Math.round((b - a) / 0.075))
+    for (let j = 1; j < n; j++)
+      k.at(0, 0, 0, a + ((b - a) * j) / n, () => k.box(0, 7.48, deep + 0.03, 0.07, 2.4, 0.08, steel))
+  }
+  // The recess interrupts both floors. First a single light next to
+  // each shoulder, then a wider three-light bay on either side.
+  // https://www.geograph.org.uk/photo/3346725 (22 September 2012).
+  for (const s of [-1, 1]) {
+    const span = (l: number, r: number): [number, number] =>
+      s > 0 ? [door + l, door + r] : [door - r, door - l]
+    masonry(...span(half, 0.19))
+    lights(...span(0.19, 0.265))
+    masonry(...span(0.265, 0.35))
+    lights(...span(0.35, 0.557))
+    masonry(...span(0.557, turn * 1.5 + pier))
+    // The two low bands end short of the book box and the automatic door.
+    for (const y of [9.6, 8.735, 7.895, 6.225])
+      k.at(0, 0, 0, door + s * stop(y), () => k.cyl(0, y, wall - 0.095, 0.164, 0.164, 0.188, stone, 10))
+  }
   for (let i = 0; i < bays; i++) {
     const mid = door + i * turn,
       [a, b] = [mid - turn / 2, mid + turn / 2]
-    k.at(0, 0, 0, a, () =>
-      k.box(0, (low + brickTop) / 2, wall - 0.17, 2 * pier * wall, brickTop - low, 0.36, brick)
-    )
-    // Beside the doors a narrow window at each side of the tall opening
-    const open: [number, number][] = i
-      ? [[a + pier, b - pier]]
-      : [
-          [a + pier, a + pier + 0.055],
-          [b - pier - 0.055, b - pier],
-        ]
-    for (const [p, q] of open) {
-      for (const [y, Y, finish] of [
-        [8.84, 9.5, panel],
-        [8, 8.63, dark],
-        [6.32, 7.79, glass],
-        [low, 6.13, panel],
-      ] as const)
-        arc(k, deep, p, q, y, Y, finish)
-      const n = Math.max(1, Math.round((q - p) / 0.075))
-      for (let j = 1; j < n; j++)
-        k.at(0, 0, 0, p + ((q - p) * j) / n, () => k.box(0, 7.48, deep + 0.03, 0.07, 2.4, 0.08, steel))
+    if (i >= 2 && i < bays - 1) {
+      if (i > 2) masonry(a - pier, a + pier)
+      lights(a + pier, b - pier)
     }
-    if (!i) {
-      for (const s of [-1, 1])
-        k.at(0, 0, 0, mid + s * 0.075, () =>
-          k.box(0, (low + brickTop) / 2, wall - 0.17, 0.55, brickTop - low, 0.36, brick)
-        )
-    }
+    const runs = (gap: number) =>
+      i
+        ? [[a, b]]
+        : [
+            [a, mid - gap],
+            [mid + gap, b],
+          ]
     for (const y of [9.6, 8.735, 7.895, 6.225])
-      if (i) hoop(k, deep, wall + 0.07, a, b, y - 0.095, y + 0.095, stone)
-      else
-        for (const [p, q] of [
-          [a, mid - 0.058],
-          [mid + 0.058, b],
-        ])
-          hoop(k, deep, wall + 0.07, p, q, y - 0.095, y + 0.095, stone)
-    // Glass of the first floor
-    arc(k, wall - 0.1, a, b, 9.75, 11.3, glass)
-    for (let j = 0; j < 5; j++)
-      k.at(0, 0, 0, a + (turn * j) / 5, () =>
-        k.box(0, 10.52, wall - 0.06, j ? 0.08 : 0.55, 1.56, 0.12, j ? steel : panel)
-      )
+      for (const [p, q] of runs(stop(y))) hoop(k, deep, wall + 0.07, p, q, y - 0.095, y + 0.095, stone)
+    for (const [p, q] of runs(half)) arc(k, wall - 0.1, p, q, 9.69, 11.3, glass)
+    for (let j = 0; j < 5; j++) {
+      const angle = a + (turn * j) / 5
+      if (Math.abs(angle - door) < half) continue
+      k.at(0, 0, 0, angle, () => k.box(0, 10.5, wall - 0.06, j ? 0.08 : 0.55, 1.6, 0.12, j ? steel : panel))
+    }
   }
   hoop(k, wall - 0.3, wall, 0, around, 11.3, 11.9, panel)
-  // Entrance, two floors high and set back between brick piers
-  k.at(0, 0, 0, door, () => {
-    const y = ground(middle[0] + 16.2 * Math.sin(door), middle[1] + 16.2 * Math.cos(door))
-    k.box(0, (y + 9.7) / 2, wall - 0.75, 1.9, 9.7 - y, 0.06, dark)
-    for (const x of [-0.9, 0, 0.9]) k.box(x, (y + 9.7) / 2, wall - 0.7, 0.07, 9.7 - y, 0.1, steel)
-    k.box(0, y + 2.5, wall - 0.68, 1.9, 0.4, 0.12, panel)
-    for (const s of [-1, 1]) k.box(s * 0.12, y + 1.1, wall - 0.62, 0.04, 0.8, 0.06, edge)
-    k.box(0, y - 0.01, wall - 0.1, 1.9, 0.06, 1.3, stone)
-  })
+  const y = ground(middle[0] + 16.2 * Math.sin(door), middle[1] + 16.2 * Math.cos(door))
+  k.at(0, y, 0, door, () => mooreEntrance(k, 11.3 - y))
 }
 
 /** Zinc ring from its eaves to the drum above, with standing seams. */

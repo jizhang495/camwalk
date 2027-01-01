@@ -1,0 +1,55 @@
+{
+  "id": "ref-42ab997f0ddaa117",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e9cc66c6-9c77-4343-be0b-7c71947b023b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9835a8af3/28326212/9835a8af35fc579dd47a8b5feebef173_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3cc2993bd17eadac80031a538076b683f4b037ab5e0e6d974ae8fda1ba480f9",
+  "width": 400,
+  "height": 300,
+  "views": {
+    "streets-cg/pling30": {
+      "name": "Lingholme Close, garage pair beside the lane to the garden",
+      "targets": [
+        "w430114084",
+        "w430114079"
+      ],
+      "context": [
+        "w126946672",
+        "w430114078",
+        "w4076107",
+        "w885693276"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "Older archive view. Use the porch, dark spandrel boards and garage opening to fit the pair. Differences on No. 30a are resolved with its 2026 listing. Exact archive date unknown. Source credit Rightmove, 30 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-522.7963,-1925.1904],
+        "view": [-527.7683214999939,-1915.378213586993],
+        "heading": 206.8722,
+        "pitch": 0.20007,
+        "vfov": 74.6636,
+        "zoom": 1.0061017659022926,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7155861019313328,
+        "eyeY": 12.517
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8b13bd67b8a30fcb3c2194a8029c754557f601479ee19d14deb6c8bc6711387",
+          "elevation": 10.801413898068667,
+          "absoluteEye": 12.517
+        },
+        {
+          "version": "after",
+          "sha256": "f05295a93abca48a1d8db6abac9076c1549c6dbaa3c48c341ad49860d9a3f125",
+          "elevation": 10.801413898068667,
+          "absoluteEye": 12.517
+        }
+      ]
+    }
+  }
+}

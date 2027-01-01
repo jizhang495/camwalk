@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, three-storey houses facing the podium",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "A tall bedroom window and a smaller casement repeat across the two upper floors. Glazed doors occupy the lower opening. The narrower neighbouring link stops a floor below the top roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=47",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §§10.138–139. Block C faces the houses across a gap of about 22 m. Its fourth storey recedes by about 7 m."
+    }
+  ],
+  "issues": [
+    "The first study correctly located the eight flat-roofed houses but treated both upper rear windows as equally tall. The view also shows small solar arrays, gravel roofs, individual patios and timber screens.",
+    "The exposure date, panel layout, unseen entrance details and length of the garden screens are uncertain. The adjacent service lane stays clear. The terraces and houses are private.",
+    "The eight three-storey houses between w1463230917 and w1463230898 have paired roofs separated by low links. The two gables to the west and three to the east keep their pitched roofs. Four similar flat-roofed houses between w1302322144 and w1302322147 facing Milne Gardens share the window pattern by analogy."
+  ],
+  "photoViews": [
+    "ref-905e5ed903c76146#streets-br-current/pay-terraces"
+  ]
+}

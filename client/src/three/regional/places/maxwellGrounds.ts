@@ -1,10 +1,20 @@
 import { rng } from '../../../art/pixel'
 import { terrain, type Kit } from '../../kit'
+import { maxwellDeck } from '../maxwellDeck'
 import type { Place } from '../placePainters'
-import { along, cycleStand } from '../placeParts'
+import { cycleStand, hedge } from '../placeParts'
 import { facing, lay } from './jjThomson'
 import { at, type UV } from './plans/jjThomson'
-import { bin, bowls, longTables, smallTables, stands } from './plans/maxwellGrounds'
+import {
+  avenueHedge,
+  hedgeDepth,
+  hedgeHeight,
+  bin,
+  bowls,
+  longTables,
+  smallTables,
+  stands,
+} from './plans/maxwellGrounds'
 
 // Ground around the Maxwell Centre and the William Gates cycle park, and the
 // West Hub forecourt across the road, set out on the avenue grid. Paths, the
@@ -21,65 +31,7 @@ import { bin, bowls, longTables, smallTables, stands } from './plans/maxwellGrou
 const lawn = 'grass:#78a556',
   blocks = 'pavement:#b4b0a7',
   buff = 'pavement:#cfc6b4',
-  timber = 'pavement:#b9a48c',
-  beam = 'matte:#6b5b4b',
-  steel = 'metal:#8f9696'
-
-/** Offsets of the approach from the mapped line, kept clear of the folded sills. */
-const outer = (u: number) => -30.5 + 0.1256 * (u + 64.4),
-  inner = (u: number) => Math.max(-35.1, outer(u) - 2.3)
-const top = -65,
-  landing = -95.4,
-  end = -102.9
-
-// Pull the joint free width of one paving scan along the boards. Its three
-// rows then give boards of about 15 cm across the walking line.
-const boards = ([u, v]: UV): UV => [0.19 + (0.35 * (v + 36)) / 6, (u * 1.74) / 0.45]
-
-function deck(k: Kit) {
-  lay(
-    k,
-    [
-      [top, outer(top)],
-      [landing, outer(landing)],
-      [landing, -30.6],
-      [end, -30.6],
-      [end, -36],
-      [landing, -36],
-      [landing, inner(landing)],
-      [-87.6, inner(-87.6)],
-      [top, inner(top)],
-    ],
-    -0.003,
-    timber,
-    boards
-  )
-  const sides: UV[][] = [
-    [
-      [-66.6, outer(-66.6)],
-      [landing, outer(landing)],
-      [landing, -32],
-    ],
-    [
-      [-66.6, inner(-66.6)],
-      [-87.6, inner(-87.6)],
-      [landing, inner(landing)],
-    ],
-    [
-      [end, -31.6],
-      [end, -35.6],
-    ],
-  ]
-  for (const side of sides)
-    along(k, side.map(at), 1.5, (size, _, last) => {
-      k.box(0, -0.05, 0, size + 0.02, 0.2, 0.12, beam)
-      for (const x of last ? [-size / 2, size / 2] : [-size / 2]) k.box(x, 0.53, 0, 0.05, 1.1, 0.05, steel)
-      for (const y of [0.24, 0.42, 0.6, 0.78]) k.box(0, y, 0, size, 0.014, 0.014, steel)
-      k.box(0, 1.09, 0, size + 0.02, 0.05, 0.08, 'matte:#8d6f52')
-    })
-}
-
-const red = 'metal:#a8352c'
+  red = 'metal:#a8352c'
 const placed = (k: Kit, [u, v, turn]: [number, number, number], paint: () => void) => {
   const [x, z] = at([u, v])
   terrain(k, () => k.at(x, 0, z, facing + turn, paint))
@@ -329,7 +281,8 @@ const place: Place = {
       )
     }
     yield
-    deck(k)
+    maxwellDeck(k)
+    hedge(k, avenueHedge, hedgeHeight, hedgeDepth, '#6a7c43')
     yield
     forecourt(k)
   },

@@ -1,0 +1,50 @@
+{
+  "id": "ref-77d5590ff7d767ba",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,62",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b1e6c1d38a89bec7e93dca6c6a06e6ffbdfcaa3914ce01034669b0613b4bd942",
+  "width": 232,
+  "height": 165,
+  "views": {
+    "streets-ce/fdwesttower": {
+      "name": "The bungalow under the west tower",
+      "targets": [
+        "w211713403"
+      ],
+      "context": [
+        "w211713420",
+        "w67191891",
+        "w51044676"
+      ],
+      "cameraBlock": "B276",
+      "fit": "estimated",
+      "note": "PDF page 12, Im1 (63 0 R). Match the stepped flat roof, gateway and west tower above. The August 2026 proposal to extend the bungalow does not establish whether work has begun. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 10.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3464.4822,-1945.4142],
+        "view": [3475.021645276904,-1948.5638179538382],
+        "heading": 73.3617,
+        "pitch": 0.13845,
+        "vfov": 38.83995,
+        "zoom": 2.1765208434169083,
+        "viewSize": [1160,825],
+        "eyeHeight": 1.7640024777918883,
+        "eyeY": 4.9586
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9954852f6a2d6c2aaf7196e124ce4592bb8485fd34ee35324891cebc91c1c55f",
+          "elevation": 3.1945975222081113,
+          "absoluteEye": 4.9586
+        },
+        {
+          "version": "after",
+          "sha256": "7085e89361de0718292e26b4fc9b64740ca95a50084262f13b5c7bdf58c5823d",
+          "elevation": 3.1945975222081113,
+          "absoluteEye": 4.9586
+        }
+      ]
+    }
+  }
+}

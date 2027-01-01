@@ -6,6 +6,7 @@ import type { BuildingDetail } from './types'
 const model: BuildingDetail = {
   id: 'w143469303',
   name: '31 Newnham Road',
+  aliases: ['Bean Theory', 'Bean Theory Newnham'],
   view: [-265.2, 520.5, -255.6, 528.6, 5.4],
   eaves: 7.98,
   roofRise: 2.6,

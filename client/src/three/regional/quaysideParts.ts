@@ -76,9 +76,27 @@ export function leaf(
   cols: number,
   rows: number,
   paint = white,
-  stile = 0.05
+  stile = 0.05,
+  clear = false
 ) {
-  k.box(x, y, z, w - 0.01, h - 0.01, 0.02, pane)
+  if (clear) {
+    const l = x - w / 2,
+      r = x + w / 2,
+      low = y - h / 2,
+      high = y + h / 2
+    plate(
+      k,
+      [
+        [l, low],
+        [r, low],
+        [r, high],
+        [l, high],
+      ],
+      [],
+      'plateGlass:#88979b',
+      z
+    )
+  } else k.box(x, y, z, w - 0.01, h - 0.01, 0.02, pane)
   for (const s of sides) {
     k.box(x + s * (w / 2 - stile / 2), y, z + 0.022, stile, h, 0.05, paint)
     k.box(x, y + s * (h / 2 - stile / 2), z + 0.021, w - stile, stile, 0.048, paint)
@@ -239,6 +257,8 @@ export type Shop = {
   /** Awning cloth above it, or none. */
   awning?: string
   fascia?: string
+  /** A furnished shop with a separate room behind the glazing. */
+  clear?: boolean
 }
 
 /** Glazing for a shop opening that is lined to a depth of 0.34 m, with a dim room behind it. */
@@ -250,7 +270,20 @@ export function glassFront(k: Kit, s: Shop) {
     door = s.door ?? Math.floor(bays / 2),
     z = -0.34,
     head = top - 0.42
-  k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, 'shopWindow:#7a7468')
+  if (s.clear)
+    plate(
+      k,
+      [
+        [l, foot],
+        [r, foot],
+        [r, head],
+        [l, head],
+      ],
+      [],
+      'plateGlass:#839595',
+      z - 0.05
+    )
+  else k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, 'shopWindow:#7a7468')
   k.box(x, top - 0.21, z + 0.12, w, 0.42, 0.24, fascia)
   k.box(x, foot + 0.02, z + 0.05, w, 0.1, 0.2, 'stone:#a8a092')
   for (let i = 0; i <= bays; i++)

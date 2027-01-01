@@ -1,0 +1,56 @@
+{
+  "id": "ref-69e0359f1ac7625c",
+  "url": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+  "aliases": [
+    "https://www.onthemarket.com/details/20505751/",
+    "https://www.rightmove.co.uk/properties/94092396"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "522422213d8e5da256c095dfbdb377afdbbb4c21dcbb70080d1af82af7c1638b",
+  "width": 2000,
+  "height": 1327,
+  "views": {
+    "streets-bp-current/ctncrome": {
+      "name": "The paddock end of Cromeditch Close",
+      "targets": [
+        "w201629961"
+      ],
+      "context": [
+        "w179424804",
+        "w4159717",
+        "w201629981",
+        "w4159723"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "No. 7 on the cover of the October 2026 brochure. The exposure date is unknown. The porch fanlight and house number, downpipe between the two sitting rooms, front roof panels and adjoining paddock confirm the easternmost pair. Camera fitted to the central recess and three sets of casements using the floor plan and measured roofline. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1766.94443,2747.71843],
+        "view": [-1758.0812481273763,2741.2035234701416],
+        "heading": 53.68215,
+        "pitch": 0.00295,
+        "rollDeg": 0.15012,
+        "vfov": 54.28143,
+        "zoom": 1.4968645129646996,
+        "viewSize": [1200,796],
+        "eyeHeight": 1.6225393600845326,
+        "eyeY": 13.98953
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "69e56b3d2ae74e07b65696891409170149d07f7ec7a9cbc63cd7dd23fcb0358c",
+          "elevation": 12.366990639915468,
+          "absoluteEye": 13.98953
+        },
+        {
+          "version": "after",
+          "sha256": "ece7bc4854e3a50b155d921399562e895260f6611fdd4567c0dbcd0d2c6689c5",
+          "elevation": 12.366990639915468,
+          "absoluteEye": 13.98953
+        }
+      ]
+    }
+  }
+}

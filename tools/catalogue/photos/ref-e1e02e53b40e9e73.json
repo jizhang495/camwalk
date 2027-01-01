@@ -1,0 +1,95 @@
+{
+  "id": "ref-e1e02e53b40e9e73",
+  "url": "https://www.onthemarket.com/details/17149609/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17149609/1565985278/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1e02e53b40e9e7314b0f2cc3b7da257b832e5c0bd0dcf4c06a49f93567cab19",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/highfieldloft": {
+      "name": "45 Highfield Avenue, twin bays and loft roof lights",
+      "targets": [
+        "w170739142",
+        "w170739114",
+        "w170739093"
+      ],
+      "context": [
+        "w4075971",
+        "w4075970"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Highfield Avenue footway aligned to the projecting windows, white door, paired chimneys and four roof lights. The agency describes a 2025 conversion and the property sold in September 2025. Photograph date unknown. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [591.95,-2012.63],
+        "view": [581.706611577046,-2016.6391138193487],
+        "heading": 291.374655,
+        "pitch": 0.084162,
+        "rollDeg": 0.12994,
+        "vfov": 49.731489,
+        "zoom": 1.6556557417167594,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9164590569855413,
+        "eyeY": 9.262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9493c63afbc4da497a254dacf91ca172ff87f5caf8bb6de223d9b25d284b49bb",
+          "elevation": 7.345540943014459,
+          "absoluteEye": 9.262
+        },
+        {
+          "version": "after",
+          "sha256": "6f1a8b3af0cced0b2428bf5c59523b44e54e2990c7ab1fd522ff1bd5ee246af2",
+          "elevation": 7.345540943014459,
+          "absoluteEye": 9.262
+        }
+      ]
+    },
+    "streets-cd/highfieldloft-4x": {
+      "name": "Stone door surround and white timber glazing",
+      "targets": [
+        "w170739142"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same footway view. Photograph date unknown. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [591.95,-2012.63],
+        "view": [581.706611577046,-2016.6391138193487],
+        "heading": 291.374655,
+        "pitch": 0.084162,
+        "rollDeg": 0.12994,
+        "vfov": 13.218156,
+        "zoom": 6.622623009809633,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9164590569855413,
+        "eyeY": 9.262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89c746d97ba5758385fb3f67292dd9ca18b3dc94b6fe062675dd107d6cbd3a9b",
+          "elevation": 7.345540943014459,
+          "absoluteEye": 9.262
+        },
+        {
+          "version": "after",
+          "sha256": "b7e770b26126dd66354ecd1204bda574c2c93e015628a31e2bb01cbe0efa690a",
+          "elevation": 7.345540943014459,
+          "absoluteEye": 9.262
+        }
+      ]
+    }
+  }
+}

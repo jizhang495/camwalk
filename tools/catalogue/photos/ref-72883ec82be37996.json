@@ -1,0 +1,48 @@
+{
+  "id": "ref-72883ec82be37996",
+  "url": "https://smapse.com/the-perse-school/",
+  "aliases": [
+    "https://smapse.com/storage/2017/08/converted/825_585_the-perse-school.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "75b3aead4108a1e5a95f5fbb9d085c555afa5070dd7c3df4e2a1bd8f5d7799b2",
+  "width": 825,
+  "height": 585,
+  "views": {
+    "streets-bi/perse-gables": {
+      "name": "The Perse · hall glazing and entrance canopy",
+      "targets": [
+        "w1513761944"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "Elevated framing from eye level on the east approach. The archive does not date this exposure. Compare the stepped verge, continuous window strip, deep entrance and evergreen screen. The canopy has the greatest residual parallax. Source credit SMAPSE · The Perse School, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1513.202,2512.179],
+        "view": [1504.6365050426978,2519.0806154729476],
+        "heading": 231.14,
+        "pitch": 0.26738,
+        "rollDeg": 0.611,
+        "vfov": 34.73914,
+        "zoom": 2.453108341904543,
+        "viewSize": [1100,780],
+        "eyeHeight": 1.62,
+        "eyeY": 11.804976010918615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1794ad6ae131b008ab65ba73dd501e4a6aa801dcb0fde7a06e2eae02233cfb4f",
+          "elevation": 10.184976010918614
+        },
+        {
+          "version": "after",
+          "sha256": "e194e3dfbe539224c347468bd3951cd6da1fea40c17a9e00437a841a0bb4145f",
+          "elevation": 10.184976010918614,
+          "absoluteEye": 11.804976010918615
+        }
+      ]
+    }
+  }
+}

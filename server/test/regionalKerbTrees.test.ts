@@ -8,6 +8,7 @@ import { placeTrees } from '../../client/src/three/regional/places'
 import { farEnd, lamps, pits } from '../../client/src/three/regional/places/plans/brookgate'
 import { roadSection } from '../../client/src/three/regional/roadSection'
 import { occupies, regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
+import { clearHeight } from '../../client/src/three/vegetation/headroom'
 
 const way = (id: string) => region.roads.find((f) => f.id === id)!
 const stem = (id: number) => regionalTreePoint(region.trees[id - 1])
@@ -27,6 +28,19 @@ function lanes(f: Feature) {
     })
   })
 }
+
+test('Constant kerbs leave tree clearance over the Avalon and Hereward lanes and both pavements', () => {
+  for (const id of ['w375514456', 'w389554559']) {
+    const f = way(id)
+    for (let i = 0; i < f.points.length - 1; i++) {
+      const { point } = roadSection(f, i)
+      for (const r of [-3.6, 0, 3.6]) {
+        const [x, , z] = point(0.5, r, 0)
+        assert.ok(clearHeight(x, z) >= (r === 0 ? 4.2 : 3), id + ' at ' + x + ', ' + z)
+      }
+    }
+  }
+})
 
 test('Mapped stems and their walking guards stay off the fitted carriageways and cycle tracks', () => {
   for (const [ids, markers] of [

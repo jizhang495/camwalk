@@ -1,0 +1,50 @@
+{
+  "id": "ref-333f027011ffb184",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cf69ea27-711b-485b-9ce7-e8aa8b8dd57e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b623bcaea/42840815/b623bcaea68c4ca57dcb5b5c0ec28f29.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "17f5e80c0c6d33f5cf9db396358daa98c331e59864fad2c52f50798ee0f277ad",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/obu26": {
+      "name": "Buttercup Road · four open carports",
+      "targets": [
+        "w262600691",
+        "w868477872",
+        "w262226518"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Fit the four piers and small front gate from the paved service court. Wide lens and corrected verticals leave some uncertainty in the setback of the pink box just at right. The rear of the carports is dark. Source credit 26 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [39.765995,-3134.813677],
+        "view": [28.776361986675774,-3134.336218905028],
+        "heading": 267.512279,
+        "pitch": 0.193721,
+        "vfov": 77.270058,
+        "zoom": 0.9600095689296343,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5320022218044684,
+        "eyeY": 8.478293
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88307835f8af57e0e84b997dbbd6bf27835dc8472575eb1db907baea9526411b",
+          "elevation": 6.946290778195532,
+          "absoluteEye": 8.478293
+        },
+        {
+          "version": "after",
+          "sha256": "6953c08e45e0ed81ecd9cc72d2a1f0762f989bb65fdea9c64cb52ec55b8fc8fe",
+          "elevation": 6.946290778195532,
+          "absoluteEye": 8.478293
+        }
+      ]
+    }
+  }
+}

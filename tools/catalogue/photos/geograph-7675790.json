@@ -1,0 +1,63 @@
+{
+  "id": "geograph-7675790",
+  "url": "https://commons.wikimedia.org/wiki/File:Jupiter_Way_-_edge_of_Cambridge_-_geograph.org.uk_-_7675790.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675790"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fc5cf8d861f16ec2c0c12057783e98a2e8937a76544e4cdd5ef2efe9a33e8e05",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/be/Jupiter_Way_-_edge_of_Cambridge_-_geograph.org.uk_-_7675790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 3950,
+  "height": 2962,
+  "views": {
+    "streets-cd/jupiterway": {
+      "name": "The bend at 8 Jupiter Way",
+      "targets": [
+        "w995663252",
+        "w995663246",
+        "w995663247",
+        "w995663251",
+        "w1165510858"
+      ],
+      "context": [
+        "w995663253",
+        "w995663199",
+        "w995663200",
+        "w953164782"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "At No. 8. Camera fitted to the actual four western house fronts and both straight sections of the road. The three meter cupboard doors, entrance and upper lights identify the first houses. The temporary boards give way to a hedge in the 2026 photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-985.2291,4270.2221],
+        "view": [-975.8150048484629,4275.911986859842],
+        "heading": 121.1488,
+        "pitch": -0.021277,
+        "rollDeg": -0.8946,
+        "vfov": 53.4202,
+        "zoom": 1.5249901383586415,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.4855571120798583,
+        "eyeY": 13.7702
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44389e951f14d381acc686de9d0df597aeb35ea8e04db38b6b4c593a6d0975dd",
+          "elevation": 12.284642887920143,
+          "absoluteEye": 13.7702
+        },
+        {
+          "version": "after",
+          "sha256": "c0e5f066d1a82f6e3dca8271f6cb7c036261c7a3772a7aed8cdabbe667dc81ed",
+          "elevation": 12.284642887920143,
+          "absoluteEye": 13.7702
+        }
+      ]
+    }
+  }
+}

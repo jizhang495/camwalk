@@ -1,0 +1,52 @@
+{
+  "id": "ref-241ea6ca0ef3f03c",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281929.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0007/P7281929.jpg"
+  ],
+  "date": "2000-07-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "808ded27ea3a438ecc820c5ae63ae378bf2f848cddf462d27fca48707f3c7617",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bg/girtonwood": {
+      "name": "Girton College, Chapel Wing from Woodlands Court",
+      "targets": [
+        "w155223732"
+      ],
+      "context": [
+        "w155223735",
+        "w155223740"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, 28 July 2000. Station fitted from the two projecting bays in Woodlands Court. Assess the paired upper windows, steep gables and white-trimmed attic dormers. The 2026 college aerial confirms these gables remain. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2241.836,-2675.177],
+        "view": [-2245.059615418546,-2685.694048237662],
+        "heading": 342.959,
+        "pitch": 0.1659,
+        "vfov": 41.744,
+        "zoom": 2.0123810981919252,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.39595089542866
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb3b353ca31360e04dc2c1945aeaaed550da08b01791be56cdbfd19bead03fbf",
+          "elevation": 18.775950895428657
+        },
+        {
+          "version": "after",
+          "sha256": "98f91fb78907cecb12709046ff6fc5a3637a9da7eaad7372ec74309f22ecddfd",
+          "elevation": 18.775950895428657,
+          "absoluteEye": 20.39595089542866
+        }
+      ]
+    }
+  }
+}

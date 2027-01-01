@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "141 Green End Road",
+      "address": "141 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d3652532-8775-448a-a471-fb42d146b3f0",
+      "windows": "A white entrance and two upper windows appear at the left of No. 139’s listing. The tiled bay, square paving and planted boundary are visible from the other direction."
+    }
+  ],
+  "issues": [
+    "Photos from Nos. 139 and 143 establish this middle frontage. Lower details of the door are screened and the far end of the drive and the rear are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6d41dfb2-08fb-460e-bae5-d5dad0a3b098",
+      "description": "The May 2025 listing shows the other side of the bay, the pale paving and front hedge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and ground models show a shared roof over all six homes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-c0ec0f37b7d5fcd2#streets-bu/ger-139",
+    "ref-c7630f53c54fdab8#streets-bu/ger-143"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "geograph-7072165",
+  "url": "https://www.geograph.org.uk/photo/7072165",
+  "photographer": "John Sutton",
+  "date": "2022-01-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4612f9bfa026ce4a3a342510d04f67a212ba3e44d1265fffa8cf0107ea00e0f8",
+  "download": "https://s0.geograph.org.uk/geophotos/07/07/21/7072165_ec14bdb8.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-cf/trailover": {
+      "name": "Over the south portal towards Barnwell Lake",
+      "targets": [
+        "w1010295551",
+        "w508703893"
+      ],
+      "role": "support",
+      "context": [
+        "w923024318",
+        "w9678055"
+      ],
+      "cameraBlock": "G028",
+      "status": "Supplementary view",
+      "note": "Down from the southern Newmarket Road footway, looking along the shared path towards the bend by Barnwell Lake. Estimate the crossing position and pitch from the opening, far bend and terrace. Temporary construction cabins and mesh fences in the photograph have gone. The distant lake edge is outside this study. The near rail is closer to the camera and higher across the path in the game. The banks remain sparsely planted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2416.948846,-1056.095643],
+        "view": [2411.392264960866,-1046.6022554509982],
+        "heading": 210.340894,
+        "pitch": -0.162898,
+        "rollDeg": 0.023757,
+        "vfov": 42.572405,
+        "zoom": 1.9694931919464036,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.8430501169042772,
+        "eyeY": 5.379139
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2faf0df58009676ce9a7e68e08e73758f8de6f38efbf3ec79503db70e879ed03",
+          "elevation": 3.536088883095723,
+          "absoluteEye": 5.379139
+        },
+        {
+          "version": "after",
+          "sha256": "ae5abf70803c6fde8a5c179ee0c704bfaed5845dd0729e9dee643e4a6646b468",
+          "elevation": 3.676174189185099,
+          "absoluteEye": 5.379139
+        }
+      ]
+    }
+  }
+}

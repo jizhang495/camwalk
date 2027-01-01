@@ -1,0 +1,90 @@
+{
+  "id": "commons-8146498",
+  "url": "https://commons.wikimedia.org/wiki/File:IfM.JPG",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/30/IfM.JPG"
+  ],
+  "page": 8146498,
+  "photographer": "Rwh26",
+  "date": "2009-05-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "93a112e5f061ab867ef76d2d913d007cb8ebf6b9f5c9e86076b7ba6c0dd11b39",
+  "width": 500,
+  "height": 333,
+  "views": {
+    "streets-ce/ifmnorth": {
+      "name": "Alan Reece Building from the Charles Babbage Road approach",
+      "targets": [
+        "r2192008"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "The Commons file page dates the photograph to 1 May 2009. There is no separate EXIF date. Fit the orange edge, roof corner, return window and narrow lights using the 2019 survey levels. The modern access guide corroborates the recessed entrance. The small source and nearly parallel verticals limit the lens fit. Planting and the lower edge are less certain. Source credit Rwh26 · Wikimedia Commons · CC BY-SA 3.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2024.74053,-635.32006078],
+        "view": [-2034.7777611627093,-630.8196174033606],
+        "heading": 245.84972917,
+        "pitch": 0.2449016,
+        "rollDeg": -0.18545115,
+        "vfov": 52.36714836,
+        "zoom": 1.5605435344793743,
+        "viewSize": [1000,666],
+        "eyeHeight": 1.8921850866793974,
+        "eyeY": 14.57326085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bf9d46ad1851ec2c0b004a9f16f64cd35b5c77461e110c940454485b85796d7",
+          "elevation": 12.681075763320603,
+          "absoluteEye": 14.57326085
+        },
+        {
+          "version": "after",
+          "sha256": "fe39a69258aa2b72a1164ff73e4313b356d8e3bf00a21687ad89d73aea957cd5",
+          "elevation": 12.681075763320603,
+          "absoluteEye": 14.57326085
+        }
+      ]
+    },
+    "streets-ce/ifmnorth-4x": {
+      "name": "IfM upper return and front windows at 4×",
+      "targets": [
+        "r2192008"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "The Commons file page dates the photograph to 1 May 2009. There is no separate EXIF date. Fit the orange edge, roof corner, return window and narrow lights using the 2019 survey levels. The modern access guide corroborates the recessed entrance. The small source and nearly parallel verticals limit the lens fit. Planting and the lower edge are less certain. Fourfold detail from the same point. Source credit Rwh26 · Wikimedia Commons · CC BY-SA 3.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2024.74053,-635.32006078],
+        "view": [-2034.7777611627093,-630.8196174033606],
+        "heading": 245.84972917,
+        "pitch": 0.2449016,
+        "rollDeg": -0.18545115,
+        "vfov": 14.01599368,
+        "zoom": 6.242174136980835,
+        "viewSize": [1000,666],
+        "eyeHeight": 1.8921850866793974,
+        "eyeY": 14.57326085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6eb3404d2c3a83a44828c21ca7b9344808595fde3ad614e720b69d731705681",
+          "elevation": 12.681075763320603,
+          "absoluteEye": 14.57326085
+        },
+        {
+          "version": "after",
+          "sha256": "38f45ff1860b850fe3bc112abc3d3df63e3dd57f3d7319278520986c8c126368",
+          "elevation": 12.681075763320603,
+          "absoluteEye": 14.57326085
+        }
+      ]
+    }
+  }
+}

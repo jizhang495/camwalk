@@ -1,0 +1,52 @@
+{
+  "id": "ref-0ea32b1ba4081538",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3341219c5c82cd06d6d2d30a40cda086454f67d035f126657058b4eb1dacc05",
+  "width": 229,
+  "height": 142,
+  "views": {
+    "streets-cd/fdhorngables": {
+      "name": "The tiled pair between slate gables",
+      "targets": [
+        "w211733153",
+        "w211733118",
+        "w211733122",
+        "w211733108"
+      ],
+      "context": [
+        "w3702266",
+        "w98957831",
+        "w1238553435"
+      ],
+      "fit": "estimated",
+      "note": "PDF page 23, Im2 (163 0 R). Compare the roofline and hedge. The nearest house had permission for further extensions in 2025. Their completion is uncertain. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3847.1539,-1859.3567],
+        "view": [3843.391245447441,-1869.693161228008],
+        "heading": 339.9976,
+        "pitch": 0.02303,
+        "vfov": 30.70855,
+        "zoom": 2.7944718772302695,
+        "viewSize": [1145,710],
+        "eyeHeight": 1.7907259502649353,
+        "eyeY": 10.0826
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c491b6d546d14e96750762a67996f121118ae405ea61df51228f9ae8632add74",
+          "elevation": 8.291874049735064,
+          "absoluteEye": 10.0826
+        },
+        {
+          "version": "after",
+          "sha256": "e67cd7a04e4ca8a17e20e401bbcf61884a8de5a5d379a1989f8c730b0ee6669d",
+          "elevation": 8.291874049735064,
+          "absoluteEye": 10.0826
+        }
+      ]
+    }
+  }
+}

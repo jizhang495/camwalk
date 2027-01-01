@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cosmex Clinic",
+      "address": "The Gate House, Anstey Hall, Maris Lane, Trumpington",
+      "source": "https://www.cosmexclinic.co.uk/contact/",
+      "windows": "A tiled gable and four white leaded lights rise over the lime canopy between two low wings. Through the glass are white seating, a turquoise reception desk and shelves below exposed timbers."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cqc.org.uk/location/1-18976325128/contact",
+      "description": "Care Quality Commission. The Gate House at Anstey Hall is the address of Cosmex Clinic."
+    },
+    {
+      "url": "https://www.cosmexclinic.co.uk/contact/",
+      "description": "The operator identifies Cosmex Clinic and Cosmex Vein Clinic at this address, with patient parking adjacent to Waitrose."
+    },
+    {
+      "url": "https://assets-global.website-files.com/6144601a12e4fb3c79b252f7/651447ca17d3b97201eb3126_UKVC_Cambridge.jpg",
+      "description": "Undated photograph of the gate and forecourt from the former UK Vein Clinic listing. The tiled gable, diagonal leads, lime COSMEX panel, open outer leaf and tall square pots are visible."
+    },
+    {
+      "url": "https://www.cosmexclinic.co.uk/about/",
+      "description": "Cosmex describes a vaulted interior on the ground floor."
+    },
+    {
+      "url": "https://www.cosmexclinic.co.uk/wp-content/uploads/2023/09/Cosmex-VideoFallback.jpg",
+      "description": "Undated photograph in the current Cosmex home page. The file path indicates September 2023. The three display cabinets, buttoned sofas, curved white table and desk face one another beneath a timber ceiling."
+    },
+    {
+      "url": "https://www.cqc.org.uk/location/1-18827462295",
+      "description": "The UK Vein Clinic entry at this address was archived on 15 April 2026. Its older exterior view supports the appearance of the building only."
+    }
+  ],
+  "issues": [
+    "The earlier building stood across the court. The forecourt camera faced a continuous wall of gridded windows. Inside, the former model had grass between the backs of brick walls and no reception fittings.",
+    "The map still names Ultralase. The current operator and register both identify Cosmex. The separate UK Vein Clinic name does not appear on the frontage.",
+    "The Environment Agency one-metre survey shows four ridges and a recess behind the drive. The depth and paving of the court, roof junctions, rear lights and current canopy colour are estimates.",
+    "The outer leaf appears open in the photograph. A closed glazed inner door keeps the model private. The seating area and desk are visible from outside. Their dimensions, lighting and layout are estimates from one interior view. Treatment rooms stay closed."
+  ],
+  "photoViews": [
+    "ref-e54fa0a439dd1dd3#streets-cg/pacz1"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "178–186 Green End Road",
+      "address": "178–186 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/382a0c36-194f-436f-9177-841a291cb57b",
+      "windows": "A cream end wall and green panelled door stand beside the black door in the deeper porch. A pair of lean-to hoods follows, then pale brick at the takeaway end. Gravel, pickets and a clipped hedge leave a short path to each door."
+    }
+  ],
+  "issues": [
+    "The June 2025 archive shows the first three houses and the garage drive. The June 2022 archive shows the remainder from above. Neither listing dates its photograph.",
+    "Five equal widths, the hedge depths, rear windows and the garage door height are estimates. The private rooms stay closed. The side drive continues to the garage and past the footpath behind the houses."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b1017b35-60ba-4ddd-b990-6abb03c6884e",
+      "description": "The elevated view shows the adjoining hoods, brown frames at No. 184 and the last short run of pale brick."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/5T0ip-F4Zkm5pHm6k1xGpw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris shows the cottage at No. 178, the adjoining studio and garage plan and the path across the back."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model separates the long outbuilding behind No. 178 from the square structure farther down the plots. Its earlier survey helps place the shared pitched roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-1e552ee110f37837#streets-ca/ger-184",
+    "ref-3ff53ac50b2bc88c#streets-ca/ger-178"
+  ]
+}

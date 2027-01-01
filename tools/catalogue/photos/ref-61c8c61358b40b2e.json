@@ -1,0 +1,55 @@
+{
+  "id": "ref-61c8c61358b40b2e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/69393e8a-46b4-4dec-a690-aa7ebbbe869f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4bccf5e27/113178812/4bccf5e277cf5bf6c5905020e2531ddb_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "442b6cb802797c5fbff05b79dc94ea7393dd98e0251c1aedf8d75b4f69d32eac",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad8": {
+      "name": "Badminton Close, side entrance and front bay by the green",
+      "targets": [
+        "w190432060",
+        "w163129689"
+      ],
+      "context": [
+        "w4076120",
+        "w163129712",
+        "w932155228",
+        "w4076157"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The painted number at the bay confirms the house. A side door and timber gate face the short path. Hedge height and tree growth are estimates. Source credit Rightmove, 8 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-429.0717,-2248.9919],
+        "view": [-429.9550555062369,-2259.9563736786404],
+        "heading": 355.3939,
+        "pitch": 0.12411,
+        "vfov": 64.2768,
+        "zoom": 1.221404813382025,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.8023885367155081,
+        "eyeY": 10.3292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ab665b91d0e296ae3a41db829a5afb5caa1ea88904123add3abe2ea5cecf5ff",
+          "elevation": 8.526811463284492,
+          "absoluteEye": 10.3292
+        },
+        {
+          "version": "after",
+          "sha256": "b73d378564e0352a8e5ac0b71ea780fa222d18805e19f9e4a885676516239ff0",
+          "elevation": 8.526811463284492,
+          "absoluteEye": 10.3292
+        }
+      ]
+    }
+  }
+}

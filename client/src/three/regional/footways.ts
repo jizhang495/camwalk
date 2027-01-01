@@ -30,6 +30,8 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  // n20962817. The shared path crosses the east kerb at Lammas Land.
+  w3997872: [[], [166, 218]],
   // Barton Road. Level entrance to Newnham College sports ground
   // w3997853, then the signal crossing n11420016212 on both sides.
   w44960951: [
@@ -81,6 +83,11 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
   ],
   w434890578: [[], [0, 46]],
   w87281293: [[], [99, 134]],
+  // Drop both kerbs onto the flush surface between the Fen Road barriers.
+  w58739416: [
+    [629, 859],
+    [629, 859],
+  ],
 }
 function stationsAt(cuts: number[], extra: number[] = []) {
   const openings = cuts.map((s) => [s - clearance, s + clearance])

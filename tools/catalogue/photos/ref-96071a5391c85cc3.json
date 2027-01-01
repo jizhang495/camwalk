@@ -1,0 +1,79 @@
+{
+  "id": "ref-96071a5391c85cc3",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0edeaa5e0ee12de0e11c84d82b23ad88d1c2ba9a1ad190a36e8111cc00813c9f",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bi/wbp-flats": {
+      "name": "Wolfson College, Family Flats garden",
+      "targets": [
+        "w117302485"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "November 2026 guide p. 18, exposure date unknown. The garden, picnic table and south-east corner of the southern wing face the camera. Use the corner, two-storey return and relative sizes of the recessed and nearest windows to estimate position. Trees obscure parts of the roof and right wing. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1262.679,670.144],
+        "view": [-1263.4969120748203,659.1744503356855],
+        "heading": 355.7358,
+        "pitch": 0.09597,
+        "vfov": 31.5824,
+        "zoom": 2.713266624535504,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 6.881592235565185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec51bf0ea8688fa72fd0574ecf3ffc4e2672d71b25d298692b025b57133ac67d",
+          "elevation": 5.2615922355651845
+        },
+        {
+          "version": "after",
+          "sha256": "b85b49b4fafa7aec0a7d6f8dc217ae471d36d4bb667a0bd117c2dac15350357a",
+          "elevation": 5.2615922355651845,
+          "absoluteEye": 6.881592235565185
+        }
+      ]
+    },
+    "streets-bi/wbp-flats-4x": {
+      "name": "Wolfson College, Family Flats garden at 4×",
+      "targets": [
+        "w117302485"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "November 2026 guide p. 18, exposure date unknown. The garden, picnic table and south-east corner of the southern wing face the camera. Use the corner, two-storey return and relative sizes of the recessed and nearest windows to estimate position. Trees obscure parts of the roof and right wing. Same lens axis, 4× control. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1262.679,670.144],
+        "view": [-1263.4969120748203,659.1744503356855],
+        "heading": 355.7358,
+        "pitch": 0.09597,
+        "vfov": 8.0883,
+        "zoom": 10.85309946108875,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 6.881592235565185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c4a4696de2f17dd62a7bf003b66478b58428a49defc102effb05faf760a2159",
+          "elevation": 5.2615922355651845
+        },
+        {
+          "version": "after",
+          "sha256": "c6359b8fd9da7b289f806c8d1803da6c3b3fa2d7b2615c931fa08fceaafd3944",
+          "elevation": 5.2615922355651845,
+          "absoluteEye": 6.881592235565185
+        }
+      ]
+    }
+  }
+}

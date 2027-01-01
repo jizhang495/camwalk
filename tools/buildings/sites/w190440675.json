@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, narrow bungalow with the short return",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). A 6.2 m front lies beneath the 4.6 m ridge shared with w162797851. The rectangular right half stops short of its neighbour’s rear extension."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The painted wall and drive-side entrance are inferred. A low detached rear structure cannot be placed with confidence."
+  ]
+}

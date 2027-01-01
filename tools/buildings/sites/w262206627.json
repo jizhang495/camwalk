@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/65acdff5-9928-4800-a168-0e96cb02dad1",
+      "description": "8 Chariot Way, Cambridge via Rightmove. Undated. The upper glass rail, party-wall coping and dark door at No. 8 line up from the inside of the bend. No. 6 is cut off by the right edge. Leaves hide part of the neighbouring bay at left. Wide-angle perspective leaves the nearest porch approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2af99a52-e48b-4b1b-902c-e9076d176be5",
+      "description": "Sharman Quinney, 14 Chariot Way, Cambridge via Rightmove. Undated. The numerals at 16, 14 and 12 identify the first three houses. The nearest brick projection, the canopy soffit and the iron gate align the centre of the photo. Trees obscure the far terrace and a Sharman Quinney board hides part of the rail."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206627",
+      "description": "OpenStreetMap footprint of w262206627."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26115693",
+      "description": "The pedestrian route follows the curve of the eight house fronts between the two apartment buildings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 10 Chariot Way. Between two tree crowns on the curve, only part of the dark glazing, coping and repeated cream wall is visible from the wider views. The continuous slate ridge follows the measured roof.",
+    "The intervening frontage and planting are estimates between numbered neighbours. Retain the covered approach and closed house and garden."
+  ],
+  "photoViews": [
+    "ref-69ca09b6a10fe75e#streets-cg/och14",
+    "ref-9f7be60909803df2#streets-cg/och8"
+  ]
+}

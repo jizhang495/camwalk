@@ -1,0 +1,91 @@
+{
+  "id": "ref-d612de954d2aea14",
+  "url": "https://homes.bidwells.co.uk/globalassets/kato/cb3/final-unit-remainingunit-6-7_341190/image-7.jpeg?height=900&width=1600",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "84c886fc6bc3e0c6e571ca2f7c6d7996731587f858aa8d1bc088c0d61c2d2af5",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-cc/pem-wileman": {
+      "name": "Eddington Square from Wileman Way",
+      "targets": [
+        "w501347108"
+      ],
+      "context": [
+        "w501347148",
+        "w501347175",
+        "w1153597166"
+      ],
+      "cameraBlock": "B299-U2",
+      "fit": "estimated",
+      "note": "Link only. Compare the four bronze portals and the recessed upper windows in brick piers. The outer corners fit within about 3 px RMS at source width. This photograph predates the current tenants, so ignore the vacant window films. No. 5 The Skin Clinic and R3FORM now occupy the retail bays. Source credit Bidwells, Eddington Square units 6–7, listing 341190, Image 7.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2092.20691,-1569.52803],
+        "view": [-2100.6975609898095,-1576.521515952602],
+        "heading": 309.477225,
+        "pitch": 0.0256196,
+        "vfov": 63.126765,
+        "zoom": 1.2490601816659188,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7069976078456612,
+        "eyeY": 17.22611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea28468b2220a158f3613433aab509ae7c814aed261a604f7ba5fa0b93301f3a",
+          "elevation": 15.519112392154337,
+          "absoluteEye": 17.22611
+        },
+        {
+          "version": "after",
+          "sha256": "99552afadb62c8b2266439c1b13862dbdb856b0bb99acad4a9fa30c4e31bb7e9",
+          "elevation": 15.519112392154337,
+          "absoluteEye": 17.22611
+        }
+      ]
+    },
+    "streets-cc/pem-wileman-4x": {
+      "name": "Wileman Way, the recessed fronts at the corner, 4×",
+      "targets": [
+        "w501347108"
+      ],
+      "role": "support",
+      "context": [
+        "w501347148",
+        "w501347175",
+        "w1153597166"
+      ],
+      "cameraBlock": "B299-U2",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre and camera inspection at 4× of the bronze jambs and tall shop window. The current tenants supersede the historic vacancy graphics. Source credit Bidwells, Eddington Square units 6–7, listing 341190, Image 7.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2092.20691,-1569.52803],
+        "view": [-2100.6975609898095,-1576.521515952602],
+        "heading": 309.477225,
+        "pitch": 0.0256196,
+        "vfov": 17.462627,
+        "zoom": 4.996240642963941,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7069976078456612,
+        "eyeY": 17.22611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9b7504cab1b0e0aef9a560e24fbf936c408e619a093e0684b46eceac982bed5",
+          "elevation": 15.519112392154337,
+          "absoluteEye": 17.22611
+        },
+        {
+          "version": "after",
+          "sha256": "1a619c0c568bce2ce10337a66eb10c878cf50eb39ea3e4751cebb0a26064ce6d",
+          "elevation": 15.519112392154337,
+          "absoluteEye": 17.22611
+        }
+      ]
+    }
+  }
+}

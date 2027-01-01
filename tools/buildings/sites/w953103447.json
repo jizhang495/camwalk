@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Oxbow Place",
+      "address": "2 Oxbow Place, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "windows": "A short window near the turn, a dark entrance and a private garage door beneath paired casements and narrow stair glazing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The first reverse walk showed an ordinary broad house with a central doorway and regular white frames. Its short return is just visible beyond the stepped red wall in the approach photograph.",
+    "The red brickwork, low hip and upper opening on the return use the photograph from the bend. The front door, number of garage bays and rear lights follow the opposite coach house adapted to this shorter plot. The home and garage stay private."
+  ],
+  "photoViews": [
+    "geograph-7675774#streets-bv/oxbowbend-4x"
+  ]
+}

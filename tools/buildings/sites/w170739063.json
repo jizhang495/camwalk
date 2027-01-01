@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "17 and 19 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/163200c1-e997-4cf2-bed0-d38a902cf1d0",
+      "windows": "A white square bay projects through both storeys. A short run of red tiles shelters the round glazed entrance at No. 19. A single roof light lies below the ridge. The drive drops beside the house, between a hedge and the low, stepped garden wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/756abbda-073d-440a-b758-30af1898322c",
+      "description": "The later sales view across the adjacent side passage shows taller planting and the tiled return over the front slope of No. 19."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf",
+      "description": "Cambridge City Council tree schedule 2571. Cockspur thorn 424636 stands outside Nos. 17 and 19. The height and position are estimates."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency. The 1 m last returns in TL4560 place the eaves near 5.4 m, the paired ridge around 8.1 m and the lower rear roofs near 3 m. They also distinguish the open strip along No. 19 within the mapped outline."
+    }
+  ],
+  "issues": [
+    "The June to October 2011 listing predates the work visible at No. 21. The photograph is undated. The party chimney, paired bays and roofs guide No. 17, whose door and rear openings are estimates. The parked car on the narrow side drive is omitted to keep the passage clear. Both homes remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-9283f419c4834e42#streets-cf/highfieldlamp",
+    "ref-9283f419c4834e42#streets-cf/highfieldlamp-4x"
+  ]
+}

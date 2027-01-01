@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The western return of Sladwell Close",
+      "address": "Sladwell Close, Grantchester",
+      "source": "https://www.scambs.gov.uk/media/8808/grantchester-housing-needs-survey-results-report-2015-09-public1.pdf#page=8",
+      "windows": "Short upper casements sit above the seven east-facing entrances. Clipped hedges separate the lawns at the bend."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.scambs.gov.uk/media/8808/grantchester-housing-needs-survey-results-report-2015-09-public1.pdf#page=8",
+      "description": "Cambridgeshire ACRE, Grantchester Housing Need Survey, September 2015, p. 8. The two Rightmove examples distinguish the terraced house sold in August 2014 from a two-bedroom end terrace offered in 2015. These homes are on the same close. The examples inform the treatment of this less visible row."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The 60 m western ridge runs almost north to south. The slopes meet 6.65 m above ground and the seven address points are regularly spaced."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39np",
+      "description": "Seven points follow the western return."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "Colin Bass, Stulp Field Road archive, images 9940–9943. The earlier forms of the brick houses, slab canopies and chimneys provide local comparisons. The exact doors and gardens may have changed."
+    }
+  ],
+  "issues": [
+    "Profiles and path positions follow the survey and mapped road. Colours, rear doors and the extent of the garden hedges are estimates from nearby homes.",
+    "These are private homes with closed entrances."
+  ]
+}

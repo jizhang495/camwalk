@@ -1,0 +1,59 @@
+{
+  "id": "ref-73de0b544c03e16a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/43c0fce8-eca6-4b00-9354-a2b593c042e4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/73df3bbf4/94740168/73df3bbf4ca7dd4f55b2debe2f7f3422_max_656x437.jpeg"
+  ],
+  "date": "2020-06-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4dbfd370a63c1d69d113659467b66cb25d71d2d24c7c884709f39264bed023b0",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/whitehill-close-6a": {
+      "name": "Whitehill Close · Island looking towards the central passage",
+      "targets": [
+        "w168714078",
+        "w430080459",
+        "w430080498",
+        "w430080547"
+      ],
+      "context": [
+        "w430080379",
+        "w168714076",
+        "w3752192",
+        "w4678104"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "Both ridge ends, the two stacks, the lintel over the through passage and the four doors establish the view from the green. The apparent pitch of the end roofs and the setback of the inner pair are estimates. The wrapped car is transient. The advert is dated October 2026. Estimated lens height 1.51 m above game terrain. No private access implied. The original EXIF timestamp is 19 June 2020 at 16:00:15. Source credit Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2850.173608153861,-486.1143798861791],
+        "view": [2852.441037452988,-496.87815080409916],
+        "heading": 11.895652439754144,
+        "pitch": -0.09832358672751296,
+        "rollDeg": 0.224156320581073,
+        "vfov": 61.1151809115747,
+        "zoom": 1.2996736977257228,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.512508665625278,
+        "eyeY": 5.65803185140786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b1c34bfce9e805389fb14e9d1a5876507afb2986de1a88969694e1f0a653e63",
+          "elevation": 4.145523185782582,
+          "absoluteEye": 5.65803185140786
+        },
+        {
+          "version": "after",
+          "sha256": "69205b6978b7d1df50a68352fef6c5f6b83a302f71dd307612a6a21794c4d11a",
+          "elevation": 4.145523185782582,
+          "absoluteEye": 5.65803185140786
+        }
+      ]
+    }
+  }
+}

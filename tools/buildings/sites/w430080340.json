@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "36 Whitehill Road",
+      "source": "https://www.onthemarket.com/details/16563772/",
+      "windows": "The view past the gable at 38 shows a small white gabled porch and light upright supports. An earlier-looking marketing view instead shows a low flat hood and a different treatment of the drive."
+    },
+    {
+      "name": "36 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b1a9ca29-5f2f-48a3-a009-3bfcbcfbc14b",
+      "windows": "The August 2022 listing of 36 provides the earlier view of the side drive and canopy. The photo date is unknown."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photographs are undated. The matching side extension and change from lawn to hardstanding suggest the gabled porch is later. The precise chronology and current condition are uncertain."
+  ],
+  "photoViews": [
+    "ref-7c82e83232614ba7#streets-bp-current/whitehill-38"
+  ]
+}

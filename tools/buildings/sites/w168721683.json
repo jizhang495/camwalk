@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "57 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/54563860-d173-4254-a4c5-7a0b0c83ef76",
+      "windows": "A dark recessed door, angled two-storey bay, outer gable and three lights in the roof stand above a paved drive between timber pickets and low brickwork."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The far wall is concealed by a hedge. The full rear roof and the dates of the loft works are uncertain."
+  ],
+  "photoViews": [
+    "ref-cd2e2ce079bd20a0#streets-bu/elfleda-57"
+  ]
+}

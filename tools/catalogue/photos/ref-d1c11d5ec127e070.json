@@ -1,0 +1,93 @@
+{
+  "id": "ref-d1c11d5ec127e070",
+  "url": "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf#page=1",
+  "aliases": [
+    "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "532d52ed6c988e000ed9f1b2dc538cde6ba7a5021e2e0b5c48d574212513a302",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ch/ospreyeighty": {
+      "name": "Three gables centred on 83 Osprey Drive",
+      "targets": [
+        "w502718609",
+        "w833358848"
+      ],
+      "context": [
+        "w502718608"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Cheffins brochure, p. 1, original embedded image 25. Fit to ridge ends, Juliet rails and timber returns. PDF created November 2020. The EXIF exposure predates the build and is unreliable. Source credit Cheffins Cambridge · 83 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-943.15952,3870.23616],
+        "view": [-934.7897750051217,3877.3739025507443],
+        "heading": 130.45764,
+        "pitch": 0.23852,
+        "rollDeg": 0,
+        "vfov": 44.18986,
+        "zoom": 1.8901783016800715,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.654031680114274,
+        "eyeY": 12.48129
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57a18d67ef022475f6aaa9449411b69467baf68940a431b0b6f0fb675902f4aa",
+          "elevation": 10.827258319885726,
+          "absoluteEye": 12.48129
+        },
+        {
+          "version": "after",
+          "sha256": "12bbf7c51ab4c8b66d2b710f7accd6f46a8072f749911e8e170bb6aad0e9e178",
+          "elevation": 10.827258319885726,
+          "absoluteEye": 12.48129
+        }
+      ]
+    },
+    "streets-ch/ospreyeighty-4x": {
+      "name": "Threshold and glazing at No. 83",
+      "targets": [
+        "w502718609"
+      ],
+      "role": "support",
+      "context": [
+        "w833358848"
+      ],
+      "cameraBlock": "B834",
+      "status": "Zoom control",
+      "note": "Fourfold focal length at the same station, centred on the low canopy and recessed entrance. The EXIF timestamp precedes the construction of the house. The exposure date is unknown. Source credit Cheffins Cambridge · 83 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-943.15952,3870.23616],
+        "view": [-935.2752301302835,3877.906751453746],
+        "heading": 134.2129,
+        "pitch": 0.001,
+        "rollDeg": 0,
+        "vfov": 11.59006,
+        "zoom": 7.560716611538105,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.654031680114274,
+        "eyeY": 12.48129
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "134056ef6a2a024dc088b726286232ea6f6665a44de4b4fb2bfb3881eca80ecd",
+          "elevation": 10.827258319885726,
+          "absoluteEye": 12.48129
+        },
+        {
+          "version": "after",
+          "sha256": "1cbeb6b027bfa491e8c491caa4dab5f63abba0684551cb8d4fb51c6e6742fedf",
+          "elevation": 10.827258319885726,
+          "absoluteEye": 12.48129
+        }
+      ]
+    }
+  }
+}

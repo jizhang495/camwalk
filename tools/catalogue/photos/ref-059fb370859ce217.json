@@ -1,0 +1,52 @@
+{
+  "id": "ref-059fb370859ce217",
+  "url": "https://www.onthemarket.com/details/16180651/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16180651/1521142646/image-0-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c998f8c186b48be560de75b016965f818dcf88732066e0c4666c6fff47da6efa",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bz/deacon27": {
+      "name": "27 and 29 Deacon Drive",
+      "targets": [
+        "w995663223",
+        "w995663224",
+        "w995663222",
+        "w995663225"
+      ],
+      "cameraBlock": "B856",
+      "fit": "estimated",
+      "note": "The numbers on 27 and 29 and the pale gable to their left establish the view. The facing pair, near brick drive, planting strip and drain define the framing. The agent view has vertical correction. Source credit Carter Jonas · Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-838.271,4205.189],
+        "view": [-840.5277852814381,4215.955007625555],
+        "heading": 191.839,
+        "pitch": 0.06246,
+        "rollDeg": 0,
+        "vfov": 70.429,
+        "zoom": 1.0871711301221183,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5133143476843767,
+        "eyeY": 13.141
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "904ec309e411da7a43d7e886aab4bea15ab42192c4c94749c8d48bf1f53087f6",
+          "elevation": 11.627685652315623,
+          "absoluteEye": 13.141
+        },
+        {
+          "version": "after",
+          "sha256": "e9af641a513d6732c73a2b3476263453fb36f3e14769881be27a0c3a2878c35d",
+          "elevation": 11.627685652315623,
+          "absoluteEye": 13.141
+        }
+      ]
+    }
+  }
+}

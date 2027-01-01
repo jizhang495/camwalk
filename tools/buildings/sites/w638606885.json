@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2–26 Renard Way",
+      "address": "2–26 Renard Way, Trumpington, Cambridge",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+      "windows": "The second red apartment block, beyond the smaller pair, in the No. 46 cover. The stepped parapet, stair screen and slim side lights repeat here with a deeper front shoulder. The rear is narrower than on the other four blocks."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, printed pp. 24–25. Sections 8.16 to 8.23 identify four-storey Villa A, two-storey Villa B, tall glazed entrances, the green corridors and brick changes around the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface against bare terrain. Upper samples near 12.6 m above ground. The roof drops to about 9 m on the park side. Footprints follow the map where the rasters differ."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 46 Renard Way, cover, undated. The upper oriel, perforated ground floor panels, projecting hood and metal stair screen repeat along the court. The two smaller homes behind share a brick porch and dark garage leaves."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/V7AbLo_MGkClvUbqGU3uFw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 56 Renard Way, front cover. The shaded apartment entrance faces away from the green. A taller balcony stack with a slatted canopy turns towards the park. Includes a picnic table and young trees. Exposure date unknown."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg",
+      "date": "2023-08-09",
+      "description": "Mr Ignavy, Flats with a great view, Geograph 7675048, CC BY-SA 2.0. Nearest block on the right. Recessed paired slits, square casements, grey fins on the corner decks, two young trees and a narrow strip of tall grass in front of the park rail."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey shell had a hip roof and regular grid windows. The stair and landings are visible through closed glazing. Their internal arrangement, furnishings and curtain colours are estimates. Keep both the common entrance and the private apartments closed.",
+    "This is the distant block in the matched view. Its court face is partly obscured by Nos. 28 and 30. Return glazing, balcony widths and the garden wing follow the measured outline and the nearer example.",
+    "The court, entrance and heights remain as in the matched street view. From the park the first version had full-height glass on the short return and two shallow decks. The August 2023 view shows short casements, paired slits and wider metal screens. Their depth and the planting along the rail are estimated."
+  ],
+  "photoViews": [
+    "geograph-7675048#streets-bo/chargerpark",
+    "ref-280ee5cf6d6f39da#streets-bl/riverfront"
+  ]
+}

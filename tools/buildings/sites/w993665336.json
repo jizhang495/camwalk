@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, 13/1799/FUL, March 2014",
+      "source": "https://democracy.cambridge.gov.uk/documents/g2396/Public%20reports%20pack%2006th-Mar-2014%2019.00%20West%20Central%20Area%20Committee.pdf?T=10#page=31",
+      "windows": "The design for a detached bungalow had 2.5 m eaves and a 5 m ridge over a width of 11.2 m. Section 8.19 describes two parking spaces on the proposal."
+    },
+    {
+      "name": "Cambridge City Council, 2017 decision",
+      "source": "https://democracy.cambridge.gov.uk/ieDecisionDetails.aspx?AIId=18746",
+      "windows": "The committee approved relocation of the bungalow on the plot at No. 7."
+    },
+    {
+      "name": "Holyrood Close, detached bungalow behind the turning head (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "An independent roof about 5 m high runs parallel to the long wall of the bungalow. The mapped outline is approximately 11.5 m wide and 7.5 m deep."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The committee dimensions are from the earlier proposal. The adopted footprint follows the later survey. Door position, glazing and landscaping are estimates."
+  ]
+}

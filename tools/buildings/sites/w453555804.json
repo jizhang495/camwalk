@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Canopy and covered drive",
+      "address": "4 Carmine Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "windows": "Three unequal upper lights follow the roof step. A square metal bay and a timber store project beside the entrance. The wider bedroom window sits over the shutter."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. No 4 has three first-floor lights, a kitchen bay, timber screen, closed garage shutter and low brick beds. The edges show part of Nos 6 and 2. The sales particulars appeared in September 2026. The photograph is undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/floor-plan-0-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. The indicative floor plan of No 4 shows a shallower bedroom wing above the carport. The two projecting elements are the bay and a store under the canopy."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/image-16-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. The garden view shows the opening below the upper room, the timber fence and the narrow trellis above the glazed doors."
+    },
+    {
+      "url": "https://www.zoopla.co.uk/for-sale/details/74265400/",
+      "description": "Strutt & Parker via Zoopla, listed 17 September 2026. Identifies No 4 and confirms the electric door on the private drive."
+    }
+  ],
+  "issues": [
+    "The two-storey height was close in the earlier wide view. A low hip, regular grid of panes and flat red door replaced the long timber shutter, canopied entrance and projecting bay.",
+    "The carport and bay fronts follow the 2026 particulars. The one-metre Environment Agency surface survey places the left gable beyond the original footprint. The low walls stand back slightly to preserve the mapped footway.",
+    "The electric door stays shut on the street. The opening faces into the fenced private garden. Garden edges, trellis and roof heights are approximate. No access to the house."
+  ],
+  "photoViews": [
+    "ref-fe6d2b6e3c60c5bb#streets-cf/pajc1"
+  ]
+}

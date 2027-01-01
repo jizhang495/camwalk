@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 4 Farringford Close, 21 March 2023",
+      "source": "https://www.rightmove.co.uk/house-prices/details/baec0404-f301-4d5a-9fbe-bdd3f956ccf3",
+      "windows": "A small clipped tree and a grid of slabs lead to the rear entrance beside a low brick garage. A tiled strip separates the windows of each bay.",
+      "address": "4 Farringford Close, Cambridge"
+    },
+    {
+      "name": "Rightmove, 3 Farringford Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b85651f6-94eb-49e4-95c4-2e3167fc4821",
+      "windows": "A separate path to the darker door on the other side of the entrance wing runs between bushes. There are two high lights in the exposed gable above.",
+      "address": "3 Farringford Close, Cambridge"
+    },
+    {
+      "name": "Lettingsupermarket.com via OnTheMarket, Farringford Close, photograph undated",
+      "source": "https://www.onthemarket.com/details/9644644/",
+      "windows": "The two-storey bays have light hanging tiles between white casements. The close garden view shows weathered horizontal boards above the red brickwork, a door and sidelight under the low tiled slope, with paving beside a small clipped tree."
+    },
+    {
+      "name": "Cambridge City Council, planned tree maintenance, order 02225, page 38",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=38",
+      "windows": "The schedule identifies two Sorbus opposite No. 3. Their positions in the verge and their heights are estimated from the 2022 first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The garden view dated March 2023 establishes the surviving layout. The exact date of the letting view and the present shrubs are uncertain. Neither private flat is enterable."
+  ],
+  "photoViews": [
+    "ref-defe603765fc1a0d#streets-ca/pfarr4"
+  ]
+}

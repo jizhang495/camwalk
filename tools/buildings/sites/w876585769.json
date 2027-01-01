@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "51 Green End Road",
+      "address": "51 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/876585769",
+      "windows": "A separate return faces the path beyond this end of the four houses. The continuous ridge shared with No. 49 follows the Environment Agency survey."
+    }
+  ],
+  "issues": [
+    "The neighbouring terrace photograph is contextual only. The end treatment, gate and planting are estimates. The mapped walk to the side stays clear. https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

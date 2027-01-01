@@ -1,0 +1,95 @@
+{
+  "id": "ref-19eea353770f2765",
+  "url": "https://www.onthemarket.com/details/20818066/#/photos/1",
+  "aliases": [
+    "https://media.onthemarket.com/properties/20818066/1660668730/image-0-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a9b5987ae7eef47727e49e1f5b3771be204507db40b9654db1bce108359e22c9",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cg/doveone": {
+      "name": "Garage and carport pair on Dove Drive",
+      "targets": [
+        "w531239966",
+        "w531239969",
+        "w500806080"
+      ],
+      "context": [
+        "w835063455",
+        "w531236361"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "First haart gallery image, also listed on Rightmove on 25 November 2026. Capture date unknown. Roof joins, garage spans, side lane and orientation match No. 1 beside No. 3. Fitted using the ridge ends, openings and floor plan. The road surface and roof array extend beyond the plotted wall. Source credit haart Cambridge · Dove Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-926.90857,3956.85192],
+        "view": [-934.3310723153563,3948.7336406639256],
+        "heading": 317.56348,
+        "pitch": -0.02007,
+        "rollDeg": 0,
+        "vfov": 81.04691,
+        "zoom": 0.8976800880900031,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.455573266700048,
+        "eyeY": 12.49378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94f0def18ce98f6461986d0d849deb13f92e00c94099cbae661d2de8e5782118",
+          "elevation": 11.038206733299951,
+          "absoluteEye": 12.49378
+        },
+        {
+          "version": "after",
+          "sha256": "be71208d6e14271641b69990f4d7a780d3818313c5baea639e7cce991202c436",
+          "elevation": 11.038206733299951,
+          "absoluteEye": 12.49378
+        }
+      ]
+    },
+    "streets-cg/doveone-4x": {
+      "name": "Door canopy and white garage shutter on Dove Drive",
+      "targets": [
+        "w531239966"
+      ],
+      "role": "support",
+      "context": [
+        "w531239969"
+      ],
+      "cameraBlock": "B845",
+      "status": "Zoom control",
+      "note": "Fourfold focal length at the same survey position. Check projecting canopy, timber panel, louvre, shutter and grey trim near the gutter. Source credit haart Cambridge · Dove Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-926.90857,3956.85192],
+        "view": [-930.7761736793602,3946.5542677540075],
+        "heading": 339.41477,
+        "pitch": 0.049,
+        "rollDeg": 0,
+        "vfov": 24.12503,
+        "zoom": 3.5907205787880563,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.455573266700048,
+        "eyeY": 12.49378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "132b095f943db67238704fd4d35e21d8ede384f3f67080d575c557b0524121dd",
+          "elevation": 11.038206733299951,
+          "absoluteEye": 12.49378
+        },
+        {
+          "version": "after",
+          "sha256": "5c074df5f26ca16b31e9a5eacd9ef63a4b4799a83dfd8e8246e92bf7de694306",
+          "elevation": 11.038206733299951,
+          "absoluteEye": 12.49378
+        }
+      ]
+    }
+  }
+}

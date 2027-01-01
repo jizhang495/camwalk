@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "14 and 14a Rayson Way",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1e8634e6-a6e1-48a4-8f35-f9dd05dd881f",
+      "windows": "A shallow white hood and a darker picket fence appear at the far end of the first pair. The two fronts share the ridge and roof slope."
+    },
+    {
+      "name": "14 and 14a Rayson Way",
+      "source": "https://www.geograph.org.uk/photo/6054211",
+      "windows": "The oblique view from the crossroads shows the common eaves and the narrow gaps between pairs."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The February 2019 advert for 16a and the winter view across the green show the frontage obliquely. The exact casement spacing and gate are inferred from the same pair."
+  ],
+  "photoViews": [
+    "commons-143455457#streets-ce/rayson-island",
+    "ref-bccf62521c85ed88#streets-ce/rayson-16a"
+  ]
+}

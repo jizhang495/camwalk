@@ -1,0 +1,58 @@
+{
+  "id": "commons-168851174",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Fen_Line_crossing_the_River_Cam_-_geograph.org.uk_-_7854023.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7854023"
+  ],
+  "page": 168851174,
+  "photographer": "Chris Heaton",
+  "date": "2024-08-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "24d9997893e31e6dcd2499015187652011fb832c5394a0b3fca32c42d4a1db7c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bc/The_Fen_Line_crossing_the_River_Cam_-_geograph.org.uk_-_7854023.jpg",
+  "width": 5184,
+  "height": 3456,
+  "views": {
+    "streets-bw-current/fenlinetow": {
+      "name": "Chesterton Railway Bridge from the Cam towpath",
+      "targets": [
+        "w208455524",
+        "w4276086"
+      ],
+      "context": [
+        "w991555429",
+        "w586715859",
+        "w38503098"
+      ],
+      "cameraBlock": "B278",
+      "fit": "estimated",
+      "note": "Estimate looking east from the Fen Rivers Way near the recorded camera station. Match the near upper chord and red joining plates, then the light under the span. Canon EOS 1200D, 45 mm. The 36 m span is documented at stop 3 on the Cambridge Museum of Technology railway trail. The towpath fingerpost and newer Abbey–Chesterton Bridge are context. The 1 m Environment Agency surface returns for TL4560 constrain the two steelwork lines. Their height above the paths is estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2561.54,-1784.43],
+        "view": [2572.3732184987066,-1786.3382392300962],
+        "heading": 80.01,
+        "pitch": 0.057,
+        "vfov": 18.76,
+        "zoom": 4.6451088218096235,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 2.5050029558688505
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c47b261f171c278c8bf0a2f190ff69b9ae274a32e68e2a8744066256c69bf6a0",
+          "elevation": 0.8850029558688504
+        },
+        {
+          "version": "after",
+          "sha256": "e058035879a3f6427deac527037ead97c7905a81df64315ddf2e7db2fe1e4cd2",
+          "elevation": 0.8850029558688504,
+          "absoluteEye": 2.5050029558688505
+        }
+      ]
+    }
+  }
+}

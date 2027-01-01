@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/96ab948b-feff-463c-ba49-70b3e0aea3dd",
+      "description": "2 Foxglove Way, Cambridge via Rightmove. Undated. The end gable and rail, dark blue boards and the two closed parking gates identify this row. The return of No. 6 appears beyond the car. The archive image for No. 4 depicts a different house type and is excluded. The viewpoint was kept on the clear strip by No. 11."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7b921137-5363-4254-9f42-df10c9a34c46",
+      "description": "haart, 6 Foxglove Way, Cambridge via Rightmove. Undated. The pale gable, gate and canopy locate No. 6. Part of No. 4 appears at right and the bins in front of No. 8 mark the bend. The parked car hides part of the lower brickwork. Vertical correction and the cropped right-hand bay leave the roof less precise. A translucent agency mark crosses the wall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262289383",
+      "description": "OpenStreetMap footprint of w262289383."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The shared residential lane bends past the two timber-faced pairs and the three-house row."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 4 Foxglove Way. The views from Nos. 2 and 6 show the two ends of this house. The opening pairs with No. 2 and the dark blue bay pairs with No. 6. The more oblique photograph from No. 6 shows an earlier or weathered timber colour.",
+    "The archive cover under No. 4 shows a three-storey house with balcony. That differs from the measured two-storey roof here and has been excluded. Door colour and garden layout are approximate. Private gates stay shut."
+  ],
+  "photoViews": [
+    "ref-690a2807ee0a9135#streets-cg/oex6",
+    "ref-a1c37e03d5c57150#streets-cg/oex2"
+  ]
+}

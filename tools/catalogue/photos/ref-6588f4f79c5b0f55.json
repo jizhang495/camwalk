@@ -1,0 +1,55 @@
+{
+  "id": "ref-6588f4f79c5b0f55",
+  "url": "https://www.rightmove.co.uk/house-prices/details/60f89949-fd3f-41f1-8998-14105d8545c9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4fb0e93fd/117028421/4fb0e93fdfb1368c030f7b1bad99af17_max_656x437.jpg"
+  ],
+  "date": "2021-11-17",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "77b802e140fb9d0c8dd71a40745689e396c4afda5910e8b15cc81a0edd430507",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-8": {
+      "name": "Stanesfield Road · White slab porch beside a low brick store",
+      "targets": [
+        "w168711278",
+        "w430080007"
+      ],
+      "context": [
+        "w168711298",
+        "w3752198"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The house is the right half of a pair. A clipped hedge obscures several rearward surfaces. The store, corner, casement and window sill set the estimated lens. The listing shows August 2022. The original photograph is dated 17 November 2021 in its EXIF metadata. Estimated lens height 1.55 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2716.0631253056963,-685.8974003348424],
+        "view": [2721.984315282873,-676.6270438554949],
+        "heading": 147.43269270408757,
+        "pitch": -0.02927683488918587,
+        "rollDeg": -0.006567050283051433,
+        "vfov": 69.37104475132372,
+        "zoom": 1.1087594006761416,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.4926698721405955,
+        "eyeY": 4.5046040104211915
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c1998d1c0e093edd6a1c9be09c85db247252e7d68c477fb57568409ef697c16",
+          "elevation": 3.011934138280596,
+          "absoluteEye": 4.5046040104211915
+        },
+        {
+          "version": "after",
+          "sha256": "7bcff38f907a32dd372f2adb0e6ef53a72d2b80f6356ca5331b45e2604feab81",
+          "elevation": 2.9957417122353487,
+          "absoluteEye": 4.5046040104211915
+        }
+      ]
+    }
+  }
+}

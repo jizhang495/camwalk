@@ -1,0 +1,93 @@
+{
+  "id": "ref-71d3295839a32eea",
+  "url": "https://www.greatercambridgeplanning.org/media/zjzh4vxb/the-kite-conservation-area-appraisal.pdf#page=42",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68f5f2279f9b154ff494a56fcb4c248c3390eab9312dfe9e5c003260496ba576",
+  "width": 582,
+  "height": 437,
+  "views": {
+    "streets-bq-current/anu-kite": {
+      "name": "Petersfield Terrace, western houses and raised centre",
+      "targets": [
+        "w134555062"
+      ],
+      "context": [
+        "w3986800",
+        "w3986802",
+        "w134555063"
+      ],
+      "cameraBlock": "G058",
+      "fit": "estimated",
+      "note": "The Kite Conservation Area Appraisal (2014), p.42, top left. Converted the original 582×437 page image stream from JPEG 2000 to PNG without the page surround. Date and photographer unknown. Matched to the stepped parapet, gault brick panels, fanlights and western return. The camera and tree offsets are approximate. Source credit The Kite Conservation Area Appraisal (2014), p. 42 · photographer uncredited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1056.774,112.482],
+        "view": [1052.2410437820402,102.4594101188335],
+        "heading": 335.664,
+        "pitch": 0.09031,
+        "rollDeg": -1.212,
+        "vfov": 28.742,
+        "zoom": 2.994833418046944,
+        "viewSize": [1200,901],
+        "eyeHeight": 1.5784609639644618,
+        "eyeY": 9.789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34f2f1be5991ef32531b37614d697d6aee852d748c16ec40239fd06c17abeb0c",
+          "elevation": 8.210539036035538,
+          "absoluteEye": 9.789
+        },
+        {
+          "version": "after",
+          "sha256": "25f6f94725d6e0e2f5d66468e2e69a7c8e76b6b510f5f1784a7cbc06aa0fc329",
+          "elevation": 8.210539036035538,
+          "absoluteEye": 9.789
+        }
+      ]
+    },
+    "streets-bq-current/anu-kite-4x": {
+      "name": "Petersfield Terrace, western houses and raised centre (4×)",
+      "targets": [
+        "w134555062"
+      ],
+      "role": "support",
+      "context": [
+        "w3986800",
+        "w3986802",
+        "w134555063"
+      ],
+      "cameraBlock": "G058",
+      "status": "Zoom control",
+      "note": "The Kite Conservation Area Appraisal (2014), p.42, top left. Converted the original 582×437 page image stream from JPEG 2000 to PNG without the page surround. Date and photographer unknown. Matched to the stepped parapet, gault brick panels, fanlights and western return. The camera and tree offsets are approximate. Detail crop from the same eye. Source credit The Kite Conservation Area Appraisal (2014), p. 42 · photographer uncredited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1056.774,112.482],
+        "view": [1053.0643254587778,102.12640659362248],
+        "heading": 340.291,
+        "pitch": 0.0375,
+        "rollDeg": -1.212,
+        "vfov": 7.33,
+        "zoom": 11.979432030047148,
+        "viewSize": [1200,901],
+        "eyeHeight": 1.5784609639644618,
+        "eyeY": 9.789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "78b607bcaab282a43c3cabed1aecccbb80c98299ddee31e5794ddf426403a8f6",
+          "elevation": 8.210539036035538,
+          "absoluteEye": 9.789
+        },
+        {
+          "version": "after",
+          "sha256": "2e8b2aa7c8eea34d12e822fc8025828f9363ebb414ec0d754eebbf66ffa94e7d",
+          "elevation": 8.210539036035538,
+          "absoluteEye": 9.789
+        }
+      ]
+    }
+  }
+}

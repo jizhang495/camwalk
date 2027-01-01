@@ -1,0 +1,54 @@
+{
+  "id": "geograph-2848695",
+  "url": "https://www.geograph.org.uk/photo/2848695",
+  "photographer": "Marathon",
+  "date": "2012-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "289319ff4501e05722a3efe940b0493e19751d5cf6d3b52e1ec57b27eaf562aa",
+  "download": "https://s0.geograph.org.uk/geophotos/02/84/86/2848695_1869db14.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-cg/gc-rugby-road-4x": {
+      "name": "Cambridge Rugby · Ground from Grantchester Road at 4×",
+      "targets": [
+        "w3997835"
+      ],
+      "role": "support",
+      "context": [
+        "w3997841"
+      ],
+      "cameraBlock": "B692",
+      "status": "Zoom control",
+      "note": "Grantchester Road at 4×, matched to the distant stand across the pitches. Haze in the game obscures the seating and some of the roof outline. The 2012 fixture board and opponent details are historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1161.05243,1010.00518],
+        "view": [-1171.6364038802083,1013.0017608687684],
+        "heading": 254.19189,
+        "pitch": 0.01014,
+        "rollDeg": 0.08155,
+        "vfov": 12.6861,
+        "zoom": 6.902805436242018,
+        "viewSize": [640,480],
+        "eyeHeight": 1.5865376284006212,
+        "eyeY": 7.01712
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4c99a2b591b15cf6451af59127f956fbeb0e52b724b08371da241a66f6b7280c",
+          "elevation": 5.430582371599379,
+          "absoluteEye": 7.01712
+        },
+        {
+          "version": "after",
+          "sha256": "b86e9944c3b0d4f9122116391bd7d3a41040af1873dfdd7e5f5776886f61ebe6",
+          "elevation": 5.430582371599379,
+          "absoluteEye": 7.01712
+        }
+      ]
+    }
+  }
+}

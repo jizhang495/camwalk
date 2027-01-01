@@ -8,10 +8,10 @@ import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
 // Benson M and N, two parallel ranges of Magdalene College behind the Pickerel.
-// Only the white wall to the river and its mossy tiles have been photographed.
-// https://www.geograph.org.uk/photo/7906682 (28 July 2023, left edge)
-// Ridges, the valley and the low link follow the 2022 lidar surface. The other
-// walls and all doors are estimates.
+// https://www.geograph.org.uk/photo/7906682 (28 July 2023), lower sashes.
+// https://commons.wikimedia.org/wiki/File:1126161_II_31,_MAGDALENE_STREET_Cambridge_20260523_0002.jpg
+// Tilman2007, 23 May 2026. The low wall above the water belongs visually
+// to No. 31. The valley, ridges and low link follow the 2022 lidar surface.
 const render = 'matte:#e4e2dc',
   tile = 'slate:#a08a76',
   frame = '#dcd9d0'
@@ -54,10 +54,25 @@ const model: BuildingDetail = {
         ],
         tile
       )
+      // The pink parapet masks a short flat at the end of the river
+      // range. The ridge and the meeting line with the valley stay fixed.
+      const lip = 0.79,
+        flatEnd = end + 0.45
       pitch(
         k,
-        [at(joint, 5.2, -2.1), at(end, 5.2, -2.1), at(end + 0.85, ridge, 3.4), at(joint, ridge, 3.4)],
+        [at(joint, 7.303, lip), at(flatEnd, 7.303, lip), at(end + 0.85, ridge, 3.4), at(joint, ridge, 3.4)],
         tile
+      )
+      pitch(
+        k,
+        [
+          at(q[5][0], 7.303, 0),
+          at(joint, 7.303, q[6][1]),
+          at(q[7][0], 7.303, q[7][1]),
+          at(flatEnd, 7.303, lip),
+          at(joint, 7.303, lip),
+        ],
+        'metal:#8b9196'
       )
       pitch(
         k,
@@ -95,7 +110,7 @@ const model: BuildingDetail = {
         'metal:#8b9196'
       )
       // Gables over them.
-      along(k, [0, -8.2], [0, 0], (run) =>
+      along(k, [0, -8.2], [0, 0], (run) => {
         plate(
           k,
           [
@@ -108,7 +123,14 @@ const model: BuildingDetail = {
           [],
           render
         )
-      )
+        // The paired lights below the transom and the small attic window
+        // are aligned in the May 2026 view from the opposite bank.
+        const x = run - 3.4
+        smallPanes(k, x, 3.43, 1.39, 1.98, 2, { cols: 1, rows: 4, frame })
+        k.box(x, 4.91, 0.059, 1.39, 0.07, 0.078, frame)
+        k.box(x, 5.51, 0.064, 1.85, 0.085, 0.195, frame)
+        smallPanes(k, x, 6.7, 0.58, 0.67, 2, { cols: 1, rows: 2, frame })
+      })
       along(k, [1, -15.7], [1, -8.2], (run) => {
         plate(
           k,
@@ -130,19 +152,20 @@ const model: BuildingDetail = {
       along(k, [q[11][0] + 0.02, -q[11][1]], [1, -15.7], (run) =>
         plate(k, rect(0, low - 0.1, run, eaves), [], render)
       )
-      along(k, [joint, 0], [joint, 1.72], (run) => plate(k, rect(0, base, run, 5.6), [], render))
-      // Cheek between the two slopes where the front steps out.
-      along(k, [joint, -3.4], [joint, 1.95], (run) =>
+      // Close the cheek where the white pitched range meets the flat.
+      plate(k, rect(q[5][0], eaves - 0.211, joint, 7.94), [], 'matte:#e5c0b1')
+      along(k, [joint, -3.4], [joint, 0], (run) =>
         plate(
           k,
           [
             [0, ridge - 0.02],
             [3.4, eaves - 0.15],
-            [run, 5.15],
-            [run, 5.28],
+            [3.4, 7.941],
+            [3.4 - lip, 7.941],
+            [3.4 - lip, 7.303],
           ],
           [],
-          render
+          'matte:#e5c0b1'
         )
       )
     })
@@ -158,14 +181,39 @@ const model: BuildingDetail = {
       k.box(w / 2, eaves - 0.14, 0.14, w, 0.12, 0.16, 'enamel:#272a2b')
       downpipe(k, 6, base, eaves - 0.1)
     })
+    // The 2026 view from the Cam places No. 31's last bay in this
+    // outline. Its sill and the stepped rear cheek lie below the cornice.
+    const pink = 'matte:#e5c0b1',
+      coping = 'stone:#8c857a',
+      high = 7.94,
+      course = 5.96,
+      pipe = 'enamel:#332f2e'
     along(k, p[6], p[7], (w) => {
-      plate(k, rect(0, base, w, 5.35), [], render)
-      framedSash(k, 1.3, 3.9, 1.05, 1.6, frame)
-      smallPanes(k, 3.4, 3.6, 0.8, 1, 2, { cols: 2, rows: 3, frame })
-      framedSash(k, 2.3, 1.3, 1.1, 1.5, frame)
-      k.box(w / 2, 5.18, 0.14, w, 0.12, 0.16, 'enamel:#272a2b')
+      plate(k, rect(0, base, w, high), [], pink)
+      framedSash(k, 1.891, 1.584, 1.061, 1.789, '#a26155')
+      k.box(1.891, 0.646, 0.062, 1.19, 0.145, 0.185, 'matte:#725953')
+      for (const [y, h, front, deep, tint] of [
+        [course, 0.12, 0.06, 0.2, 'matte:#c4958a'],
+        [course + 0.09, 0.06, 0.09, 0.26, coping],
+        [high + 0.04, 0.1, -0.08, 0.36, coping],
+      ] as const)
+        k.box(w / 2, y, front, w + 0.119, h, deep, tint)
+      // Step down inside the coping to the flat covering.
+      plate(k, rect(0, 7.271, w, high), [], 'matte:#b99185', -0.083)
+      downpipe(k, 0.259, base, course + 0.067, pipe, 0.097)
     })
-    along(k, p[5], p[6], (w) => plate(k, rect(0, base, w, 5.6), [], render))
+    along(k, p[5], p[6], (w) => {
+      plate(k, rect(0, base, w, high), [], pink)
+      smallPanes(k, 0.553, 3.956, 0.825, 1.045, 2, { cols: 2, rows: 3, frame })
+      k.box(w / 2, high + 0.04, -0.04, w + 0.125, 0.099, 0.228, coping)
+      k.box(w / 2, course, 0.027, w + 0.08, 0.12, 0.132, 'matte:#c4958a')
+      downpipe(k, w - 0.191, 3.041, high + 0.608, pipe, 0.104)
+      k.cyl(w - 0.191, high + 0.629, 0.104, 0.107, 0.102, 0.105, pipe, 8)
+      for (const y of [3.313, 4.724]) k.box(1.186, y, 0.068, 0.15, 0.113, 0.17, '#615555')
+      // A shallow lean-to over the small rear opening.
+      k.box(0.894, 1.051, 0.122, 1.044, 2.635, 0.272, pink)
+      k.box(0.894, 2.384, 0.143, 1.204, 0.057, 0.397, 'slate:#896056', 0.37)
+    })
     // Against the houses in Magdalene Street.
     const deep = (i: number) => q[i][1]
     along(k, p[7], p[8], (w) =>
@@ -177,7 +225,8 @@ const model: BuildingDetail = {
           [w, valley + 0.2],
           [w - 0.7, valley],
           [5.35, ridge - 0.02],
-          [0, 5.2],
+          [2.589, 7.301],
+          [0, 7.301],
         ],
         [],
         render,

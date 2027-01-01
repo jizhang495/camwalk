@@ -1,0 +1,48 @@
+{
+  "id": "ref-7918886c7b75b57c",
+  "url": "https://cb1group.co.uk/wp-content/uploads/2024/06/Fitzbillies-Bridge-Street_2616x1260px_3-scaled.jpg",
+  "aliases": [
+    "https://cb1group.co.uk/project/fitzbillies-bridge-street/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6c0ead1b7dbb163bf97bdd516386d3da8025c0b36c2473cb5e196c996ac231e8",
+  "width": 2560,
+  "height": 1233,
+  "views": {
+    "streets-ce/granby-36-close": {
+      "name": "Fitzbillies · shopfront and seating",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Compare the central door, hanging lamps and sign from across the pavement. Contractor photograph published June 2024. Camera fit prioritises the shopfront. Tables and advertising vary. Source credit CB1 Group · Fitzbillies, Bridge Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-44.352,-623.746],
+        "view": [-52.107198236752694,-615.944916722104],
+        "heading": 224.831,
+        "pitch": 0.03894,
+        "vfov": 42.29,
+        "zoom": 1.983933599372475,
+        "viewSize": [1260,606],
+        "eyeHeight": 1.7018301776945601,
+        "eyeY": 3.755
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "45af74f18995d4301e643312902ecd4c646f17208f4cd66a83c418c28ca832c1",
+          "elevation": 2.0531698223054398,
+          "absoluteEye": 3.755
+        },
+        {
+          "version": "after",
+          "sha256": "1403e73769fd863fdc2c439c279ae46bd349f1c9f5c7d40078c036b503f8d46e",
+          "elevation": 2.0531698223054398,
+          "absoluteEye": 3.755
+        }
+      ]
+    }
+  }
+}

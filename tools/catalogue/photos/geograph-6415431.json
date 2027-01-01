@@ -1,0 +1,56 @@
+{
+  "id": "geograph-6415431",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington,_John_Lewis_Customer_Collection_-_geograph.org.uk_-_6415431.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6415431"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a31ab88adaea6a424d466d59cec50109510875d1e8f84502a7ccf203388f2716",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bz/paj1": {
+      "name": "John Lewis, glazed collection entrance",
+      "targets": [
+        "w4079950"
+      ],
+      "context": [
+        "w32857852",
+        "w778224748"
+      ],
+      "cameraBlock": "B845-T1",
+      "fit": "estimated",
+      "note": "16 March 2020. Use both roof edges and the first four sunshade posts beside the glazed corner. The front row of bays fixes the public approach. The current operator confirms this address. Vehicle occupancy and interior detail are illustrative. Source credit John Sutton / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-638.99,3897.767],
+        "view": [-645.9140162092422,3889.219602762586],
+        "heading": 320.99,
+        "pitch": 0.10519,
+        "rollDeg": -0.206,
+        "vfov": 36.948,
+        "zoom": 2.2967617519708816,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.5185200888514494,
+        "eyeY": 13.988
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9623397e49144125aa802eec81c127aa758633f377abbdc8054ca0b630ec696",
+          "elevation": 12.46947991114855,
+          "absoluteEye": 13.988
+        },
+        {
+          "version": "after",
+          "sha256": "488a00907163b1a3394c1749ae3ba7200ec3c3a6943220bd3f3ba08bd32c165b",
+          "elevation": 12.46947991114855,
+          "absoluteEye": 13.988
+        }
+      ]
+    }
+  }
+}

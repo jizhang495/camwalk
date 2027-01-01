@@ -1,0 +1,52 @@
+{
+  "id": "ref-1253a36537ad9ab3",
+  "url": "https://www.greatercambridge.org.uk/news/milton-road-update-january-2024",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Kings-Hedges-SE-quadrant.x9b77ff8d.jpg?crop=900%2C675%2C5%2C4"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "45601aae995a8c4b1d72c69482b63336398d309f04be5b5adf82bb154bcb78c2",
+  "width": 900,
+  "height": 675,
+  "views": {
+    "streets-bc/ger-coop": {
+      "name": "Green End Road Co-op across the cycle track",
+      "targets": [
+        "w128401856"
+      ],
+      "context": [
+        "w128405031",
+        "w1327899791",
+        "n12285718305"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "January 2024 update, exact capture date unknown. The blue logo, fruit graphics, right pier and newly planted corner locate this shop at 414 Milton Road. Fit anchors the right end and the tactile crossing. The wide-angle image stretches the left edge. Construction cones and temporary notices are omitted. Source credit Greater Cambridge Partnership.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1912.5068,-2589.4198],
+        "view": [1907.3377484122682,-2579.709964487317],
+        "heading": 208.0287,
+        "pitch": -0.13269,
+        "vfov": 82.0724,
+        "zoom": 0.8815831741840475,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 6.27000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16c33a6d83dba96dc5ff229ce5a3c9206af7a8ffa305b08ac6f039aecdbbef33",
+          "elevation": 4.65000020980835
+        },
+        {
+          "version": "after",
+          "sha256": "36bd74715d6277ea96458107f562d2b35482e0611ab43455927b02d0ab661c69",
+          "elevation": 4.65000020980835,
+          "absoluteEye": 6.27000020980835
+        }
+      ]
+    }
+  }
+}

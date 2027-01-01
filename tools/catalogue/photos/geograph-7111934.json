@@ -1,0 +1,57 @@
+{
+  "id": "geograph-7111934",
+  "url": "https://www.geograph.org.uk/photo/7111934",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/07/11/19/7111934_12fc4d26_1024x1024.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-03-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4a48cd675cab54f9f982733e87578e4a5e65bb9148b2c0e09bf785a04a2d1db6",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bt/dittonpondwalk": {
+      "name": "Ditton Meadows, shared path and pond south of the bridge",
+      "targets": [
+        "w508703897",
+        "w1190510315"
+      ],
+      "context": [
+        "w1190510314",
+        "w1013635747",
+        "w1013635748",
+        "w508703888"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Looking north across the newly flooded basin. Station estimated south of the rounded Geograph pin to match the near asphalt edges and railway bridge. Expect some error at the mapped bend. Compare the presence of walkers and riders, with different positions as they move. The photograph predates the current planting.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2607.9,-1471.95],
+        "view": [2608.322265899963,-1482.941892080517],
+        "heading": 2.2,
+        "pitch": 0.008,
+        "vfov": 32.74,
+        "zoom": 2.6122024217459945,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 2.9198408366739743
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e56dc76d9bb2ba0bf2d11315a15013b1929a1c245ecaf8a78b2df0cdaf8cf617",
+          "elevation": 1.2998408366739742
+        },
+        {
+          "version": "after",
+          "sha256": "5a6b1fe68c1b9cf71bc68c09eafacf70901caf644d4635cb268a3225c0e3a03a",
+          "elevation": 1.2998408366739742,
+          "absoluteEye": 2.9198408366739743
+        }
+      ]
+    }
+  }
+}

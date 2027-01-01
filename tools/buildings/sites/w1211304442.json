@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Lord Ashcroft Building, café wing",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building_at_ARU_Cambridge.jpg",
+      "windows": "The red metal turn has narrow stacked lights and a dark recess below. Glazing spans the ground and first floors of the long elevation, with double doors, round columns and a separate upper screen."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building,_Anglia_Ruskin,_Cambridge,_27_Sep,_2012.jpg",
+      "description": "Mohammed Tawsif Salam, 27 September 2012, CC BY-SA 3.0. Frontal view past the central tree, looking towards both timber drums, the main doors and the two upper bands of glazing."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "Students’ Union campus map for 2026. Ashcroft has north and south wings. The Hatch occupies the eastern side of the seating court. The Eatery is in Helmore."
+    },
+    {
+      "url": "https://www.aru.ac.uk/student-life/life-on-campus/cambridge-campus/welcome-to-our-cambridge-campus",
+      "description": "The current ARU campus guide shows The Hatch, with a pale timber counter, dark diagonal surround and stools. The photograph is undated. Its filename includes 2025."
+    }
+  ],
+  "issues": [
+    "The previous ground floor lacked a dining room behind the glazing. The counter position, tables, upper room and lighting are estimates. The public approach ends at the closed doors.",
+    "The Environment Agency 2022 1 m surface composite, TL4555, suggests a roughly 15 m teaching wing beside a single-storey link and shorter southern lecture rooms. The exact changes of roof level and hidden elevations are approximate.",
+    "Outdoor seating and planters follow the university photograph. Their positions can change. The umbrellas are unbranded."
+  ],
+  "photoViews": [
+    "commons-128569479#streets-bc/anu-cafe",
+    "commons-128569479#streets-bc/anu-cafe-4x",
+    "commons-21696287#streets-bc/anu-court",
+    "commons-21696287#streets-bc/anu-court-4x"
+  ]
+}

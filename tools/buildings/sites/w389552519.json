@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Pale stock pair",
+      "address": "4 Bead Road, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "windows": "Tall grey frames sit above square bays. A timber partition separates the doors under the shared flat canopy."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2024-02-01",
+      "description": "Andrew Roberts, Trumpington Local History Group, 1 February 2024. From the bend, four west gables step up to the red return. The opposite frontage changes from a two-storey pair to a taller pair with dormers and chimney stacks."
+    }
+  ],
+  "issues": [
+    "The central canopy and tall north casement were missing behind the parking apron. The two mapped halves share a continuous lower ridge in front of the taller dormer houses. The small trees are estimated from the winter view.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ],
+  "photoViews": [
+    "ref-a053f5d72ae191c8#streets-cb/pav5"
+  ]
+}

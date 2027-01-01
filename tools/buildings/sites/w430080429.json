@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "54 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/608bba2b-63b1-41c6-bfcd-f55a61d51979",
+      "windows": "The extended left half includes a white door and a darker entrance below a short sloping canopy. The upper openings differ in size. Paving, dense clipped shrubs, a taller tree and a detached path face the green."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The left and right halves share one ridge around 7.3 m in the Environment Agency survey of 11 December 2019. Three entrances are visible, but the division and present layout of the homes are uncertain. The green and approach path depths are estimates."
+  ],
+  "photoViews": [
+    "ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54"
+  ]
+}

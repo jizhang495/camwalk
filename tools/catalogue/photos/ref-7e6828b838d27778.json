@@ -1,0 +1,88 @@
+{
+  "id": "ref-7e6828b838d27778",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/37a1f9bc-9864-8d44-8da7-8b8df57c6d51",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "700b6c0947c5a001089abe46a855369af461f6c345887a02ca557c54a109d5bf",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bv/pavecourt": {
+      "name": "Pavilion E common room and terrace",
+      "targets": [
+        "w12861665"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 2024-08-13 at 10:29, Pixel 7, 24 mm equivalent. Oblique court approach fitted to the lantern, main corner, terrace and canopy. Bench, window positions and canopy setbacks approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1008.91447387,-665.4384005],
+        "view": [-1012.9641519621696,-675.665819888575],
+        "heading": 338.39827447,
+        "pitch": 0.09279,
+        "rollDeg": -0.72107,
+        "vfov": 55.63854099,
+        "zoom": 1.45417941561457,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.9049893011900325,
+        "eyeY": 7.09272
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7eee3351e165f1b3677aeb6fb48369d57daf34b7daf5ed342a30ad2b38dff2a6",
+          "elevation": 5.187730698809967,
+          "absoluteEye": 7.09272
+        },
+        {
+          "version": "after",
+          "sha256": "4814b96cfe95b57584b1ce58ca4614d4460c7310ba13a5cc46ea7abba798a88c",
+          "elevation": 5.187730698809967,
+          "absoluteEye": 7.09272
+        }
+      ]
+    },
+    "streets-bv/pavecourt-4x": {
+      "name": "Pavilion E common room at fourfold zoom",
+      "targets": [
+        "w12861665"
+      ],
+      "role": "support",
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 2024-08-13 at 10:29, Pixel 7, 24 mm equivalent. Oblique court approach fitted to the lantern, main corner, terrace and canopy. Bench, window positions and canopy setbacks approximate. Fourfold optical crop centred over the common room window and bench. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1008.91447387,-665.4384005],
+        "view": [-1015.0738261317234,-674.5522569678187],
+        "heading": 325.94827447,
+        "pitch": 0.01779,
+        "rollDeg": -0.72107,
+        "vfov": 15.02985128,
+        "zoom": 5.816717661611215,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.9049893011900325,
+        "eyeY": 7.09272
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1da744483504f67759b4a138f01a11ff192d555f93a5db3738069d32f9e24e1",
+          "elevation": 5.187730698809967,
+          "absoluteEye": 7.09272
+        },
+        {
+          "version": "after",
+          "sha256": "1b1efab55b2e5ba4106921b4299f1ed88863bd1ff5cba091ea8e5373fe92dfff",
+          "elevation": 5.187730698809967,
+          "absoluteEye": 7.09272
+        }
+      ]
+    }
+  }
+}

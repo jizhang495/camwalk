@@ -1,0 +1,95 @@
+{
+  "id": "ref-fb05a3735a3e5909",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9ee70e43-9dd7-4137-9ae0-aaae99ca9cce",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ad8087cf1/65540944/ad8087cf124797bbeccd5d82af63faf0.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "733f5f5c70fa51c518e6a1ec67e39b2f61d29583f290001961f3763df8628bf9",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/hurst87": {
+      "name": "85 to 89 Hurst Park Avenue, board fence and timber gable",
+      "targets": [
+        "w170739101",
+        "w430531658",
+        "w170739032"
+      ],
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The listing gives the marketing period only. Fitted from the opposite footway to the exposed brick ground floor, sage upper storey, paired windows and the side drive between Nos. 85 and 87. The grass strip and trees may have changed since the photograph. Source credit Rightmove, No. 87 Hurst Park Avenue, May to December 2018 sales listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [593.27,-1983.25],
+        "view": [582.9935802551126,-1979.326328603605],
+        "heading": 249.10249,
+        "pitch": 0.061052,
+        "rollDeg": 0.11857,
+        "vfov": 63.24548,
+        "zoom": 1.2461637346784975,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8103625123381626,
+        "eyeY": 9.0683
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a59fed037621000c392e2afc445426bab884f19492563850978ae54a1bd3bc6b",
+          "elevation": 7.257937487661838,
+          "absoluteEye": 9.0683
+        },
+        {
+          "version": "after",
+          "sha256": "d0ce1e0956517d4a9d28280e50f1871c92aec67bad6a16d72cbf02da3a50c077",
+          "elevation": 7.257937487661838,
+          "absoluteEye": 9.0683
+        }
+      ]
+    },
+    "streets-cd/hurst87-4x": {
+      "name": "No. 87, paired windows and sage upper storey",
+      "targets": [
+        "w170739101",
+        "w430531658"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Same footway position at 4×. Check the stucco, canopy and upper window reveals. The neighbouring arch and garage at No. 85 appear only in the wider photograph. Source credit Rightmove, No. 87 Hurst Park Avenue, May to December 2018 sales listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [593.27,-1983.25],
+        "view": [582.9935802551126,-1979.326328603605],
+        "heading": 249.10249,
+        "pitch": 0.061052,
+        "rollDeg": 0.11857,
+        "vfov": 17.502587,
+        "zoom": 4.984655032866435,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8103625123381626,
+        "eyeY": 9.0683
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4aab479a4dc073da07bf335a7f589ec2c7279020e6f489d26cb87365883afca4",
+          "elevation": 7.257937487661838,
+          "absoluteEye": 9.0683
+        },
+        {
+          "version": "after",
+          "sha256": "b03f2dcbd1913f09b8fb9f7ad7ed9f2e9f76f171ef0124d4599f2acae607f7c6",
+          "elevation": 7.257937487661838,
+          "absoluteEye": 9.0683
+        }
+      ]
+    }
+  }
+}

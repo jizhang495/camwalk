@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way via Rightmove. Undated photograph. Local reference for buff brick, low front beds, shallow canopies and casement heads."
+    },
+    {
+      "url": "https://www.sharmanquinney.co.uk/properties/22297233/sales/ORP102514",
+      "description": "Sharman Quinney, Orchard Park. Current sale listing, exposure date unknown. projecting bay at no. 29."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596763",
+      "description": "Mapped footprint of w262596763. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 13 Sweetpea Way. The two-storey face meets the high rake above a narrow pair of casements. The roof survey continues the steep slope from no. 15 across the party wall. The entrance faces the wider end of the pair.",
+    "The view between the tall homes near no. 29 is too narrow to resolve the back. Finishes and frame sizes are inferred from views on this street. No new public access."
+  ]
+}

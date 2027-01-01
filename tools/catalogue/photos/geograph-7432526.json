@@ -1,0 +1,99 @@
+{
+  "id": "geograph-7432526",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Millpond_and_The_Granta_-_geograph.org.uk_-_7432526.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7432526"
+  ],
+  "photographer": "John Sutton",
+  "date": "2023-03-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2b956bfcd6582c54976d2be519a4147aae5d56e729f1688b8e52f556bcf7d0c9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/Newnham_Millpond_and_The_Granta_-_geograph.org.uk_-_7432526.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-cd/newnham-granta-green": {
+      "name": "The Granta from Sheep’s Green",
+      "targets": [
+        "w143469264",
+        "w3998380"
+      ],
+      "context": [
+        "r1943297",
+        "w138164882"
+      ],
+      "cameraBlock": "G021",
+      "fit": "estimated",
+      "note": "Fit the white verandah, the attic window over the pub sign and the tall brick bay at the back of No 11 Newnham Terrace. The willows now have a different silhouette. Follow the June 2026 photograph for their current crowns.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-163.283812,497.011491],
+        "view": [-174.2493473488413,496.1414136969329],
+        "heading": 274.536717,
+        "pitch": 0.035936,
+        "rollDeg": -0.338952,
+        "vfov": 36.517448,
+        "zoom": 2.325801536228714,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6765570336353108,
+        "eyeY": 2.02
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5de9c07d47bc0df8793b45df92314813ce3dc33edcdfe54b40231812f5769a38",
+          "elevation": 0.3434429663646892,
+          "absoluteEye": 2.02
+        },
+        {
+          "version": "after",
+          "sha256": "dcc0c3dd7317ad73725052e9f81fa777ba9bf79d5912001f2a7fc07cd7a81843",
+          "elevation": 0.3434429663646892,
+          "absoluteEye": 2.02
+        }
+      ]
+    },
+    "streets-cd/newnham-granta-green-4x": {
+      "name": "The Granta from Sheep’s Green · 4×",
+      "targets": [
+        "w143469264",
+        "w3998380"
+      ],
+      "role": "support",
+      "context": [
+        "r1943297"
+      ],
+      "cameraBlock": "G021",
+      "status": "Zoom control",
+      "note": "Fit the white verandah, the attic window over the pub sign and the tall brick bay at the back of No 11 Newnham Terrace. The willows now have a different silhouette. Follow the June 2026 photograph for their current crowns.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-163.283812,497.011491],
+        "view": [-174.2493473488413,496.1414136969329],
+        "heading": 274.536717,
+        "pitch": 0.035936,
+        "rollDeg": -0.338952,
+        "vfov": 9.430148,
+        "zoom": 9.303206470086897,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6765570336353108,
+        "eyeY": 2.02
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e14c24421551d83080d90b24edcca30aab17d267a94276328bc7b775f80f674",
+          "elevation": 0.3434429663646892,
+          "absoluteEye": 2.02
+        },
+        {
+          "version": "after",
+          "sha256": "270c9f605fe808a5446076e18deeaf17af444818a90cbe45445e246c34afa3d8",
+          "elevation": 0.3434429663646892,
+          "absoluteEye": 2.02
+        }
+      ]
+    }
+  }
+}

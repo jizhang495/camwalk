@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garage north of the service court",
+      "address": "Garage north of the service court, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "windows": "A low brick outbuilding with a shallow grey roof and closed doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "date": "2026-08-15",
+      "description": "Mr Ignavy, Geograph 8385441, CC BY-SA 2.0. From the field after harvest. The end windows, stepped flat parapets, visible garages and hedge confirm the length of the row."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/163458560",
+      "description": "Hockeys, 271 Osprey Drive. Detached house with an upper studio over the double garage, rear patio, kitchen and dining area, solar panels and additional front parking."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+      "description": "Hockeys via Rightmove · 271 Osprey Drive, Cambridge. The three-level corner house has a flat parapet, narrow return lights, a broad canopy and low garden walls. From across Osprey Drive the lower hipped roof rises above the garden wall."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The service approach towards the small square building was clear. Continue its surface to the garage door without widening the public route.",
+    "The small square outline is mapped beside the larger hipped garages. Its own roof and use are obscured in the field view. The modelling assumes a single-storey domestic garage on this plot. No upper studio or external steps are inferred.",
+    "The lane remains open. The private garages are closed."
+  ]
+}

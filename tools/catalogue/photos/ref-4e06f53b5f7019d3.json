@@ -1,0 +1,91 @@
+{
+  "id": "ref-4e06f53b5f7019d3",
+  "url": "https://cdn.bookplay.co.uk/venues/lammas-land-playground-cambridge/2-1qxb2ky.jpg",
+  "aliases": [
+    "https://bookplay.co.uk/venues/lammas-land-playground-cambridge"
+  ],
+  "date": "2023-07-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ca43a20eef5d64a70e4cab78144208b6c9b560453485392f6a50471ec43d5378",
+  "width": 1067,
+  "height": 800,
+  "views": {
+    "streets-bq-current/lammas-slides": {
+      "name": "Lammas Land slides and swings beyond the path",
+      "targets": [
+        "w25815440"
+      ],
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Capture date from EXIF. Looking across the path from the same grassy strip as the spinner photograph. The timber frame, toddler tower and tunnel fix the approximate station. The lawn slopes and the curved path is slightly different in the map. Source credit BookPlay · Lammas Land Playground, photo 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-200.877298,820.114681],
+        "view": [-210.8600662515783,824.7346742938566],
+        "heading": 245.165451,
+        "pitch": 0.101601,
+        "vfov": 55.559848,
+        "zoom": 1.4566020254202767,
+        "viewSize": [1067,800],
+        "eyeHeight": 1.5895008853029045,
+        "eyeY": 3.924291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34b24981127abaf0cdb846aad620bbd5bb8dc5d8be2e8d98ac72bbb97f26148a",
+          "elevation": 2.3347901146970957,
+          "absoluteEye": 3.924291
+        },
+        {
+          "version": "after",
+          "sha256": "cd33f15da1128d8374288acb144aab862bba2cc8a6fede1352c921aaee5c735e",
+          "elevation": 2.3347901146970957,
+          "absoluteEye": 3.924291
+        }
+      ]
+    },
+    "streets-bq-current/lammas-slides-4x": {
+      "name": "Lammas Land slides and swings beyond the path · 4×",
+      "targets": [
+        "w25815440"
+      ],
+      "role": "support",
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Capture date from EXIF. Looking across the path from the same grassy strip as the spinner photograph. The timber frame, toddler tower and tunnel fix the approximate station. The lawn slopes and the curved path is slightly different in the map. Source credit BookPlay · Lammas Land Playground, photo 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-200.877298,820.114681],
+        "view": [-211.85213875517832,819.3711284474009],
+        "heading": 273.875903,
+        "pitch": 0.002048,
+        "vfov": 15.005139,
+        "zoom": 5.826407999716954,
+        "viewSize": [1067,800],
+        "eyeHeight": 1.5895008853029045,
+        "eyeY": 3.924291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "226fea43ef19c6cf34d3e63937e2049dab28cf9d219b5c7294550827ab1e6de5",
+          "elevation": 2.3347901146970957,
+          "absoluteEye": 3.924291
+        },
+        {
+          "version": "after",
+          "sha256": "0c0bbfd6b4fcc37af253f2b0a38d4fe06a9f93ad179062bd21f98b79f8cfeb3e",
+          "elevation": 2.3347901146970957,
+          "absoluteEye": 3.924291
+        }
+      ]
+    }
+  }
+}

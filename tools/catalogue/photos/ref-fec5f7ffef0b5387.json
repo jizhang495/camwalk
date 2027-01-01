@@ -1,0 +1,55 @@
+{
+  "id": "ref-fec5f7ffef0b5387",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/V7AbLo_MGkClvUbqGU3uFw.pdf#page=1",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/V7AbLo_MGkClvUbqGU3uFw.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d96c631644697f271afb9daac28a6dd5c05d1c1de277caad4027f54c5cd1955f",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-bl/riverlawn": {
+      "name": "Renard Way, walk from the lawn",
+      "targets": [
+        "w694358323"
+      ],
+      "context": [
+        "w638606129",
+        "w638606128",
+        "w638606885",
+        "w918251006"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Redmayne Arnold & Harris, 56 Renard Way, front cover. Exposure date unknown. The steel balcony frame rises over a planted strip by the lawn. The landing window on the side is narrow. Fitted to the gable, roof and return. Border and sun angles may differ. Source credit Redmayne Arnold & Harris · 56 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-967.921,3777.811],
+        "view": [-968.8942477521155,3766.854139646185],
+        "heading": 354.924,
+        "pitch": -0.03979,
+        "rollDeg": 0,
+        "vfov": 57.735,
+        "zoom": 1.3918759002218293,
+        "viewSize": [1215,810],
+        "eyeHeight": 1.5140578553676693,
+        "eyeY": 10.749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "064d474303ddf3dd6e7496aaf465d334704f1e91596efd98f2d455db83541f1e",
+          "elevation": 9.234942144632331,
+          "absoluteEye": 10.749
+        },
+        {
+          "version": "after",
+          "sha256": "9b8cb8dc191088e34f4ba13ba7b4a04291ac18364d8d0c529237d0aa28e24f2d",
+          "elevation": 9.234942144632331,
+          "absoluteEye": 10.749
+        }
+      ]
+    }
+  }
+}

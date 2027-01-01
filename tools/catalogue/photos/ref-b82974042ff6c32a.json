@@ -1,0 +1,51 @@
+{
+  "id": "ref-b82974042ff6c32a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/baeaeaae-62b2-43c1-bbc0-c5e23396e350",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2dfa77dba/129654377/2dfa77dba8a17613cec6e8e623279baa.jpg"
+  ],
+  "date": "2020-12-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a5ecfc6c736e0406f4ed2bb371a2a2160ccaba3d0fe665e3df168752ef9bba1e",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-br-next/osp44": {
+      "name": "Sweetpea Way · Sheltered entrance under the red gable",
+      "targets": [
+        "w886314985",
+        "w262427077",
+        "w869928293"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. The upper angle and lower roof of the adjoining buff wing are partly obscured. Match to the curved rail, small lower windows, dark entrance, small planted court and red gable. Projected verticals differ slightly from the wide-angle photograph. Source credit 44 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [136.372925,-3159.216174],
+        "view": [129.17365001569829,-3150.899297200359],
+        "heading": 220.880198,
+        "pitch": 0.167128,
+        "vfov": 76.779,
+        "zoom": 0.9684902674406668,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6650012994335004,
+        "eyeY": 8.586504
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2ec99d453eb8e4a451dd4109cac7dcc9d5957d7da4df050c17d44c43afb376b",
+          "elevation": 6.921502700566499,
+          "absoluteEye": 8.586504
+        },
+        {
+          "version": "after",
+          "sha256": "919782a63f05a5f6e46e2b8e9f50658299f629955568ee436af91867f1d865d4",
+          "elevation": 6.921502700566499,
+          "absoluteEye": 8.586504
+        }
+      ]
+    }
+  }
+}

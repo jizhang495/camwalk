@@ -1,0 +1,56 @@
+{
+  "id": "ref-76d7810a1f02a9e6",
+  "url": "https://homes.bidwells.co.uk/globalassets/kato/cb4/building-310-cambridge-science-park_344335/image-1.jpeg",
+  "aliases": [
+    "https://homes.bidwells.co.uk/properties/milton-road-cambridge-cb4-0wg/344335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d04a7dccab5cbcbb5e28705e36a5f21feed2187dc7b3a23a68468a5a4b6cbbf4",
+  "width": 4000,
+  "height": 2250,
+  "views": {
+    "streets-ce/cy-310-air": {
+      "name": "310 Cambridge Science Park, the curved roof from above the drive",
+      "targets": [
+        "w32554571"
+      ],
+      "context": [
+        "w4013841",
+        "w53011154",
+        "w53011169",
+        "w237397289",
+        "w33831197"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells, Building 310 gallery. Undated oblique aerial. The drum, east wing, eaves corners and horizon constrain the estimate. The temporary compounds and parked vehicles are unreliable indicators of current use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1488.933,-3320.539],
+        "view": [1492.6730227364774,-3310.194328428093],
+        "heading": 160.123,
+        "pitch": -0.269147,
+        "rollDeg": 0.0079,
+        "vfov": 42.189,
+        "zoom": 1.989142870769954,
+        "viewSize": [1280,720],
+        "eyeHeight": 35.94846806262136,
+        "eyeY": 42.3247
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e46bb7f5218e66ba873213aa136c3384211d9fc25a05dfa7c14e1e03745d9bbc",
+          "elevation": 6.376231937378645,
+          "absoluteEye": 42.3247
+        },
+        {
+          "version": "after",
+          "sha256": "41970a03066de7026dd8c064ca1c6871c8dc3b69056d2422f1b40968ec079c41",
+          "elevation": 6.376231937378645,
+          "absoluteEye": 42.3247
+        }
+      ]
+    }
+  }
+}

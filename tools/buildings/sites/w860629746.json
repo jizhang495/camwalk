@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Porter Road",
+      "address": "1 Porter Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/14308df3-f322-4af6-b0c5-d68c990840d7",
+      "windows": "The long face has full-height paired lights with small stair windows between. A shallow dark canopy links the door and one of the shorter ground-floor windows. The roof has a band of dark panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/14308df3-f322-4af6-b0c5-d68c990840d7",
+      "description": "Rightmove, 1 Porter Road. Undated. The first gable and its neighbours seen across the turning. The longer elevation carries the two tall groups of casements and the front door. Dark panels cover part of the south-facing roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Porter Road w833358849 from the intersection with Osprey Drive. The hipped studio stands above a long wall and shrubs. Opposite the flat-roofed apartments, the first red brick gables on the two arms w650349222 and w650349223 rise above the junction."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The gable and ridge were well placed. The existing scene put the door and two large windows in the short end and treated the longer return as two storeys. The corner photograph shows three levels across this return.",
+    "The road and turning views establish the solar strip, steep verge and the single small light high on the end wall. The planting changes between the two photographs.",
+    "The roof uses the surveyed footprint and height with an allowance for the eaves. Rear openings, blinds and individual fittings are estimates. The house stays private. The Porter Road footways remain open."
+  ],
+  "photoViews": [
+    "geograph-7675765#streets-bu/porterjunction",
+    "geograph-7675765#streets-bu/porterjunction-4x",
+    "ref-cd17695c236f7690#streets-bu/porter1"
+  ]
+}

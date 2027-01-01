@@ -1,0 +1,65 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Causewayside 1–30, Darwin College",
+      "address": "1–30 Causewayside, The Fen Causeway, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+      "windows": "Three storeys of curved white bows and narrower casements flank the dark red staircase doors. Clay tiles run along the parapet above the rose-brown brick. The flats and service drive are private."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/07/Accommodation-Guide-20.2.23.pdf#page=7",
+      "description": "Darwin College accommodation guide, page 7. The hedge and curved white bays survive in the college photograph. The college acquired the site in 2022. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sr4babev/fen-causeway.pdf#page=2",
+      "description": "Cambridge Historic Core Appraisal, Fen Causeway, page 2. Identifies the 1930s block, pantile coping, clipped hedge and wall with cobble panels. The road has asphalt pavements, granite kerbs and tall lighting columns."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3837617",
+      "description": "N Chadwick, 12 January 2014 (CC BY-SA 2.0). Looking along the eastern end, the return has two sizes of windows, a projecting stack and red lettering. The wall and hedge turn slightly away from the street."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4124247",
+      "description": "N Chadwick, 28 May 2014 (CC BY-SA 2.0). View from the roundabout of the tall paired pots and western end lettering, the first canopied entrance, narrow casements and broad white bows."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5024288",
+      "description": "N Chadwick, 12 March 2016 (CC BY-SA 2.0). Closely spaced rounded bays in groups on either side of a broad white canopy over a dark red door."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5024289",
+      "description": "N Chadwick, 12 March 2016 (CC BY-SA 2.0). End group with two bows, two wide casements and a narrower stair window. Yellow-green shrubs behind the clipped garden edge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3837622",
+      "description": "N Chadwick, 12 January 2014 (CC BY-SA 2.0). Both Causewayside stop flags, tree spacing opposite the flats and double yellow lines along the approach."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1494372473",
+      "description": "The private drive passes through the building between the service routes. Its opening and walking surface stay in their existing position."
+    }
+  ],
+  "issues": [
+    "The EA TL4055 roof survey and the block’s existing three-storey shell agree. The five entrances in this range are inferred from the seven staircases listed by Darwin College, the two in the rear range and the street photographs. The exact numbering, spacing and view into the stairwells remain uncertain. The flats remain closed.",
+    "The private passage is near a turn in the mapped facade. It fixes the space available for the short eastern run, so its nearest bow is closer to the entrance than in the photograph. Rear service doors and the west corner behind the tree remain estimates.",
+    "The garden wall follows the inner edge of the grass strip with openings at the two mapped drives. The 1 m EA tree returns constrain crown and hedge heights. Stems, shrubs and flags are estimated to keep paths clear. Winter branches in the references give clearer views of the walls."
+  ],
+  "photoViews": [
+    "geograph-3837617#streets-bu/fen-east",
+    "geograph-3837617#streets-bu/fen-east-4x",
+    "geograph-4124247#streets-bu/fen-west",
+    "geograph-4124247#streets-bu/fen-west-4x",
+    "geograph-5024288#streets-bu/fen-bows",
+    "geograph-5024288#streets-bu/fen-bows-4x",
+    "geograph-5024289#streets-bu/fen-door",
+    "geograph-5024289#streets-bu/fen-door-4x"
+  ]
+}

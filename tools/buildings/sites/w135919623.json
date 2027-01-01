@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "157 Green End Road",
+      "address": "157 Green End Road, Cambridge CB4 1RW",
+      "source": "https://democracy.cambridge.gov.uk/documents/s59938/22-00469-FUL%20157%20Green%20End%20Road%20final.pdf#page=2",
+      "windows": "The mapped corner bungalow shares a low roof with No. 159. The opening pattern follows the neighbouring bungalow pair across Evergreens."
+    }
+  ],
+  "issues": [
+    "The walking view is a control. The photograph of No. 161 shows the other end of the pair. No direct front photograph has been verified. The proposed rear house, loft and material changes are unconfirmed on site and are omitted."
+  ],
+  "references": [
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-01787-s73",
+      "description": "The July 2026 decision records revised materials for an earlier loft conversion consent."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/99715d80-4735-4860-956a-770cdb038b0f",
+      "description": "No. 161’s archive includes a corner of No. 159. The front of No. 157 is outside the frame."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain model difference distinguishes two low pairs either side of Evergreens."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

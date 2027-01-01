@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "176–198 Osprey Drive",
+      "address": "176–198 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+      "windows": "Three floors of sheltered balconies beside a glazed common entrance on the green. A taller gallery turns onto Osprey Drive, with a second entrance, narrow stair lights and a dark service door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+      "description": "Cheffins, Osprey Drive sales particulars, page 1. Undated. The view across Shepherd’s Green includes the gallery, the glazed entrance between two brick piers, a cycle stand, a small bench and the young trees on the lawn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7fd5a818-6159-4b92-9117-bec08a3b8b99",
+      "description": "Rightmove, 196 Osprey Drive. Undated. The three-storey return gains a fourth level and a corner of recessed balconies. Low black railings enclose narrow gardens beside the footpath."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fdaaab-708c-4817-8ad4-dfb98143d4db",
+      "description": "Rightmove, 178 Osprey Drive. Undated. Looking along the four-storey wing past the dark service door and balconies towards three pairs of pale three-storey houses."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "Both paths across the green looked onto a long two-storey wall under a shallow hip. The photographs from the green and the avenue agree on the change from three to four levels and show the balconies, stair bays and iron rails.",
+    "A glazed door at each entrance gives a view into a short lobby. The individual flats, common entrances and service door remain private. The inner doors, curtains, balcony furniture and the elevations facing the car park are estimates.",
+    "The cross paths, w996450135 and the public frontage on w1165510786 stay clear. Young trees, the slatted bench, cycle stand and garden railings follow the Cheffins photograph with approximate offsets. The adjacent apartment block at the right edge is separate."
+  ],
+  "photoViews": [
+    "ref-685274e5e7528234#streets-bv/oxbowavenue",
+    "ref-7f7ce39c5abfd2ff#streets-bv/oxbowgallery",
+    "ref-e16408f569eea75f#streets-bv/oxbowgreen"
+  ]
+}

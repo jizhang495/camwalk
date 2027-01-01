@@ -1,0 +1,83 @@
+{
+  "id": "ref-dfaf738e06749bb5",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2006/P53117474.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2006/P53117474.jpg"
+  ],
+  "date": "2006-05-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "db68a1781dd4bd3dcaa385a36dfbd62c62c77fe903d8e7cb1625765a35beb3b3",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bh/mrpswing": {
+      "name": "Milton Road Primary School, Ascham Road classroom wing",
+      "targets": [
+        "r2211839"
+      ],
+      "cameraBlock": "B245-S3",
+      "fit": "estimated",
+      "note": "Restricted link only. The stepped eaves, corner of the classroom wall and raised hall locate the Ascham Road wing. The 2006 planting predates present tree cover. Source credit © cambridge2000.com, Cambridge 2000 project, P53117474.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [621.55,-1756.93],
+        "view": [614.3943994386685,-1748.5755173345879],
+        "heading": 220.58,
+        "pitch": 0.0019,
+        "vfov": 38.99,
+        "zoom": 2.167465665560534,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.530473454296608
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70f9b88f5e9fab3d430948344e66b8c3d67f04e83c3a3b20a41f57678dd7d082",
+          "elevation": 6.910473454296608
+        },
+        {
+          "version": "after",
+          "sha256": "2aca284a8990eb85b55eda864874ec5f3e58eecea51d509ab385234930c2d715",
+          "elevation": 6.910473454296609,
+          "absoluteEye": 8.530473454296608
+        }
+      ]
+    },
+    "streets-bh/mrpswing-4x": {
+      "name": "Milton Road Primary School, Ascham Road classroom wing detail",
+      "targets": [
+        "r2211839"
+      ],
+      "role": "support",
+      "cameraBlock": "B245-S3",
+      "status": "Zoom control",
+      "note": "Restricted link only. Fourfold inspection of the coloured teaching bays and timber posts. Source credit © cambridge2000.com, Cambridge 2000 project, P53117474.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [621.55,-1756.93],
+        "view": [614.730622804827,-1748.2988879818442],
+        "heading": 218.312,
+        "pitch": 0.0183,
+        "vfov": 10.1156,
+        "zoom": 8.669844632309239,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.530473454296608
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f4ab0945d4b3b36f85d0e4c7796204b5a28edcb968320f95e31d7129d16895d",
+          "elevation": 6.910473454296608
+        },
+        {
+          "version": "after",
+          "sha256": "057bd35125015dbe3af79fbeb04ed270e0299e2c605e0be16ac8934c930b3d15",
+          "elevation": 6.910473454296609,
+          "absoluteEye": 8.530473454296608
+        }
+      ]
+    }
+  }
+}

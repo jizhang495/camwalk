@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gabled range at the farm",
+      "address": "307 Huntingdon Road, Girton",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,540,176,132",
+      "windows": "High segmental windows in buff brick flank a metal door beside the ramp. A blue-black brick plinth continues around the gable beneath the high window and paired vents."
+    },
+    {
+      "name": "Garage beside the gable",
+      "address": "307 Huntingdon Road, Girton",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,252,201,151",
+      "windows": "Two recessed roller doors with zinc covers and flank guides in weathered stock brick. The short return has a raised parapet and an external light."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,540,176,132",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, lower left photograph on sheet 22. The 2024 survey groups these buildings as modern offices and stables. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,252,201,151",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, upper right photograph on sheet 22. The 2024 survey groups these buildings as modern offices and stables. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+    }
+  ],
+  "issues": [
+    "The earlier glazed office range concealed the true roof and plinth. Its stepped map outline agrees with the 1 m Environment Agency composite. The camera fit identifies the ramp at the broad end of the range. The narrower end, rear walls and exact roof profile are inferred.",
+    "The low twin-door garage in the photograph has no separate outline on the 16 December 2026 map. Its estimated 8.7 m by 5.8 m roof and location against this range follow the height grid. The matching solid and the enclosure rails leave the service lane clear.",
+    "The historic map name is unconfirmed. There is no new public pin, signage or indoor access. The precise current use and redevelopment timetable are unknown."
+  ],
+  "photoViews": [
+    "ref-4404d87764912944#streets-bm-current/pyf-return",
+    "ref-510489fb041f8ad7#streets-bm-current/pyf-gable",
+    "ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x"
+  ]
+}

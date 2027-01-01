@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 23 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/94ebcf16-4219-4afd-aa14-574c62c427a7",
+      "windows": "The closer path leads past a clipped shrub towards two individual entrance doors under low hoods. Beyond the path is the west garage block. The line of the front matches the lawn photograph."
+    },
+    {
+      "name": "Rightmove, 21 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/af3f84fb-10e4-457f-b7a9-d24257a51639",
+      "windows": "The two halves of the block face an open lawn. Narrow and wide casements repeat above one another on the lower and upper floors, with light panels between the larger windows. The entrance paths are on the ends."
+    },
+    {
+      "name": "EA TL4060 composite, 2022, western pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The return above the main ridge is about 7.3 metres high and spans both halves. The shared ridge is set approximately halfway between the long walls."
+    },
+    {
+      "name": "City Council, arboricultural order 02225, page 31",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=31",
+      "windows": "Items 59 to 61 identify Sorbus on the three verges outside Nos. 15 to 25. The exact locations of the trunks are estimates from first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The garage side of the pair is identifiable by the long path and end wall of the neighbouring garage row. The photographs show a small folding table, an inspection cover and bins against the garage wall. Their present positions are estimates. Both entrances remain private."
+  ],
+  "photoViews": [
+    "ref-8da9e8fa433f1e00#streets-cb/pcaris21",
+    "ref-efdd1bcda34ba077#streets-cb/pcaris23"
+  ]
+}

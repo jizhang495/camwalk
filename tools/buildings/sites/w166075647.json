@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Ascham Road, brown tile hanging",
+      "source": "https://www.rightmove.co.uk/house-prices/details/296c0919-75be-49fe-ab5d-14bfc5b6b0f6",
+      "windows": "Dark upper tiles and brick below, with a narrow pair of lights on the left and wide white frames on the right. The garage steps back on the left. A tree grows within the hardstanding. Photos 10 and 11 also show garden sliders and the driveway crossing."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 1 m DTM and last-return DSM, TL4555. Low gable close to 6.2 m and flat return near 2.6 m. The wall and eaves positions follow the three gables seen together."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf#page=50",
+      "description": "Cambridge City Council, May 2026 tree works consultation 2571 for West Chesterton. Sheets 2, 3 and 46 identify cherries on this frontage. Tree positions and spread are approximate."
+    }
+  ],
+  "issues": [
+    "The Rightmove exterior is undated. The paving limits, tree heights, side door and rear wall openings are estimates. Parked vehicles in the source have been left out to keep the drives clear. The private house remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-9ac00fe1c93dc775#streets-bq-current/aschamtiles"
+  ]
+}

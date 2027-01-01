@@ -1,0 +1,84 @@
+{
+  "id": "ref-1e62e6c45b5ed309",
+  "url": "https://galleriacambridge.co.uk/wp-content/uploads/2026/01/Galleria-Cambridge-1024x683.webp",
+  "aliases": [
+    "https://galleriacambridge.co.uk/gallery/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9ea178227e934202527026e22929d990f13af8af972050fba69aa99f3d9acc60",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/granby-33": {
+      "name": "Galleria · bridge corner and riverside deck",
+      "targets": [
+        "w165370805"
+      ],
+      "cameraBlock": "B504-10",
+      "fit": "estimated",
+      "note": "Match the menu case, white signboard, corner and upper deck from the bridge footway. Gallery published January 2026. The height above the water, camera distance and depth of the deck are estimated. Source credit Galleria · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.209,-646.076],
+        "view": [-67.82920697736452,-635.195975673258],
+        "heading": 188.47,
+        "pitch": -0.16959,
+        "vfov": 32.225,
+        "zoom": 2.656291537299213,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7793833972190933,
+        "eyeY": 4.513
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56aa137da0419df06835cbc213e873a3bb9f3eabc323d3bfa721df56c471a12f",
+          "elevation": 2.7336166027809066,
+          "absoluteEye": 4.513
+        },
+        {
+          "version": "after",
+          "sha256": "9c4d956978c09c1fb6fc54238c965c2d5c8af0369bcdd580451c0d79736ef355",
+          "elevation": 2.7336166027809066,
+          "absoluteEye": 4.513
+        }
+      ]
+    },
+    "streets-ce/granby-33-4x": {
+      "name": "Galleria · shopfront lettering",
+      "targets": [
+        "w165370805"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-10",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the bridge, aimed at the glazing bars, upper fanlight and the customer entrance. Board projection and scale estimated. Source credit Galleria · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.209,-646.076],
+        "view": [-65.04792238033143,-635.1374489642776],
+        "heading": 173.941,
+        "pitch": -0.00477,
+        "vfov": 8.261,
+        "zoom": 10.625447016760823,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7793833972190933,
+        "eyeY": 4.513
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e23f8f943a4e41f93a55ee2a8213d4012c94b103291a92409f3c46c71ea314c",
+          "elevation": 2.7336166027809066,
+          "absoluteEye": 4.513
+        },
+        {
+          "version": "after",
+          "sha256": "3374b654b103df4b8175af6340ee5107bbca749d1df9f2f6a82b3e62ab4368e9",
+          "elevation": 2.7336166027809066,
+          "absoluteEye": 4.513
+        }
+      ]
+    }
+  }
+}

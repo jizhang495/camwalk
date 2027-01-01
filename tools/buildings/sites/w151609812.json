@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Premier Inn Cambridge North (Girton), hotel drive",
+      "source": "https://premier-inn-cambridge-north.thecambridgeshire.com/data/Pics/OriginalPhoto/10319/1031925/1031925937/premier-inn-cambridge-north-girton-cambridgeshire-pic-1.JPEG",
+      "windows": "Two storeys of white framed windows with charcoal boarding over white render. The wider lights at the reception end have four columns. The marked bays face two louvred doors."
+    },
+    {
+      "name": "Hotel entrance, beside the restaurant",
+      "source": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/86/ad/6e/premier-inn-entrance.jpg?h=500&s=1&w=900",
+      "windows": "A low metal and glass roof shelters timber-framed double doors and sidelights. Two metal rails on dark brick plinths flank the paved approach."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.premierinn.com/gb/en/hotels/england/cambridgeshire/cambridge/cambridge-north-girton.html",
+      "description": "Premier Inn lists the hotel, on-site dining and guest parking. An October 2026 review on the page describes meals for residents."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473768",
+      "description": "The Food Standards Agency records the 4 August 2026 inspection under Premier Inn at the Travellers Rest address."
+    },
+    {
+      "url": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-11/EBGCLPGCFHNSNov25.pdf#page=47",
+      "description": "Greater Cambridge Hotel Study, 2025, page 47. The hotel is listed with 36 rooms."
+    },
+    {
+      "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/86/ad/6e/premier-inn-entrance.jpg?h=500&s=1&w=900",
+      "description": "Visitor photograph on Tripadvisor, 16 June 2012 from EXIF. Reception, access ramp and conservatory junction. Reference only."
+    },
+    {
+      "url": "https://premier-inn-cambridge-north.thecambridgeshire.com/data/Pics/OriginalPhoto/10319/1031925/1031925937/premier-inn-cambridge-north-girton-cambridgeshire-pic-1.JPEG",
+      "description": "Thecambridgeshire.com, Premier Inn Cambridge North Girton, undated. Outer drive, six upper windows, roof breaks, parking and approach sign. Reference only."
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/12000000/11790000/11785400/11785373/60b13bd6.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+      "description": "Expedia Group listing photograph, undated. Return stair, wall finishes, gabled ends and vents. Reference only."
+    }
+  ],
+  "issues": [
+    "The 16 December 2026 OpenStreetMap extract lists one level. The earlier street study correctly used two levels, the recessed yard corner and a ridge near 7.4 m. Those dimensions agree with the 1 m Environment Agency composite and photographs.",
+    "The earlier hip, banded brick and central door were estimates. The model follows the gabled range and the entrance at the restaurant end instead. The back, roof details, spacing of rooms and stair are approximate.",
+    "The furnished entrance recess is an estimate. The hotel and private bedrooms remain inaccessible. Vehicles, directional sign and planting are illustrative. The handrails flank a continuous walking surface."
+  ],
+  "photoViews": [
+    "ref-2001ef5dafc68d33#streets-bh/pgr-road",
+    "ref-7d6d7af26937ed1d#streets-bi/pgr-ramp",
+    "ref-ea91e96bd4268837#streets-bh/pgr-stair",
+    "ref-eaf96a166aac9910#streets-bh/pgr-hotel"
+  ]
+}

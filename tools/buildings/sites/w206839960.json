@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5ea1fad-a3dd-4f8c-80f3-102e54562dcf",
+      "description": "33 Graham Road, Cambridge via Rightmove. Original EXIF date.",
+      "date": "2021-04-16"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839960",
+      "description": "Mapped footprint of w206839960. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. Garage by the southern spur of Graham Road. The small square outbuilding occupies the edge of the service lane near the spur to the southern parking areas. The height profile supports a ridged roof below the houses.",
+    "Use the nearby garage roofs for material context. The orientation of openings and hip are estimates. Retain the mapped service way beside the closed range."
+  ]
+}

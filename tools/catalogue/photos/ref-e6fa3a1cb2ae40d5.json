@@ -1,0 +1,49 @@
+{
+  "id": "ref-e6fa3a1cb2ae40d5",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819696.html",
+  "date": "2018-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5811503a06c0bcc5c59551a31e369989b3a438d50766c61ada42a3f5ab45b900",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-cg/psw-charcoal": {
+      "name": "Swirles Court D above the footbridge",
+      "targets": [
+        "w501347171"
+      ],
+      "context": [
+        "w501347158"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Approximate standing camera fitted to the mapped corners and roof heights. View from Pheasant Drive. Five bays of dark brick face the swale. The bridge parapet and pale shutter screens establish the orientation. Mapped crowns may obscure more of the façade here. Source credit © cambridge2000.com, Girton College, Swirles Court Building D, 18 April 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2239.27569,-1631.05924],
+        "view": [-2233.2454297676422,-1640.2590205153192],
+        "heading": 33.243988,
+        "pitch": 0.2334066,
+        "vfov": 43.985367,
+        "zoom": 1.8998994100796378,
+        "viewSize": [960,720],
+        "eyeHeight": 1.692190022433996,
+        "eyeY": 14.22501
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6d5ae40089b385d520655153038e23e62bf9005c5bdf57b90895a9b0964e4b3",
+          "elevation": 12.532819977566003,
+          "absoluteEye": 14.22501
+        },
+        {
+          "version": "after",
+          "sha256": "8b87ed8dccf6c28f1ef1630bb077b2242d1d8a147335a651cb7bc8e8333cb913",
+          "elevation": 12.532819977566003,
+          "absoluteEye": 14.22501
+        }
+      ]
+    }
+  }
+}

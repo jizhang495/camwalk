@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Store on the Fen Road boundary",
+      "source": "https://www.geograph.org.uk/photo/7920747",
+      "windows": "The roadside wall has horizontal boarding with no visible windows below a shallow dark cap."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7920747",
+      "date": "2024-11-11",
+      "photographer": "John Sutton",
+      "description": "Looking along Fen Road towards the level crossing. Two upper gables appear at the left above the dark horizontal boarding and thin flat roof of the foreground store."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s35649/160617FUL%20-%20Report.pdf#page=3",
+      "date": "2016-08-31",
+      "description": "Cambridge City Council, 16/0617/FUL, section 2.5. Ancillary cycle and bin stores serve the flats around the perimeter of the site."
+    }
+  ],
+  "issues": [
+    "The earlier pitched brick outbuilding obscured part of the residential elevation. The 2024 view shows a flat roof and horizontal boarding.",
+    "The exact use, height and courtyard door positions are estimates. Keep the store closed and the adjacent footway clear."
+  ]
+}

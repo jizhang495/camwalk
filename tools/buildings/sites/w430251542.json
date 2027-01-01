@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "22 Green End Road",
+      "address": "22 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.openstreetmap.org/way/430251542",
+      "windows": "Second half of the mapped semi-detached pair. A shared roof continues to a side hip, with the stack at the join. The lighter brick and left-hand entry retain the contrast with No. 20."
+    }
+  ],
+  "issues": [
+    "The roof profile follows Environment Agency data. The view along the cycle track is a walking check only. No direct photograph was found. The door, window divisions and open drive are inferred."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

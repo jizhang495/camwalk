@@ -1,0 +1,54 @@
+{
+  "id": "ref-7db6f354a94e2a55",
+  "url": "https://www.rightmove.co.uk/house-prices/details/24f423d3-9ed9-4a28-bcee-7edcfa3ecb78",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5a0fd2b7b/156419639/5a0fd2b7bd196b03f410f9dc42c30679_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "47356573347ae11374a4c6b3d67a8e097ed1bd0cb74f26c77da3d4ee22088c48",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-cg/pling5": {
+      "name": "Lingholme Close, extended entrance behind the garden",
+      "targets": [
+        "w162923904"
+      ],
+      "context": [
+        "w430114128",
+        "w430114137",
+        "w4076107",
+        "w4076108"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "The numbered sale and open UPRN correspond to the end of the three houses. The porch extends almost across the front. EA supports the low addition and tall planting but its edge is imprecise under the trees. Source credit Rightmove, 5 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-463.3733,-1967.0657],
+        "view": [-455.33114634392456,-1959.5607839730167],
+        "heading": 133.0209,
+        "pitch": 0.08068,
+        "vfov": 42.5707,
+        "zoom": 1.96957982653181,
+        "viewSize": [1152,764],
+        "eyeHeight": 1.9149558078229454,
+        "eyeY": 12.4393
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "98572e0db66f52bf4f9ad597def5495202254697da158b273690a7397a164408",
+          "elevation": 10.524344192177054,
+          "absoluteEye": 12.4393
+        },
+        {
+          "version": "after",
+          "sha256": "2e09c70bf297af0bee98f6ea92866783d28b411a2d19da011c763f4300d0bdbb",
+          "elevation": 10.524344192177054,
+          "absoluteEye": 12.4393
+        }
+      ]
+    }
+  }
+}

@@ -13,6 +13,15 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // At Tabrum Close the lane runs about 3.7 m from the western front
+  // walls. The lamp posts and the brick screen put both kerbs west of
+  // the mapped centre line. Keep the old turn into the short spur.
+  // https://housingcare.org/downloads/facilities/photos/7790.jpg
+  w4159710: {
+    kerbs: [undefined, undefined, undefined, [0, 0], [-2.06, -1.95]],
+    bends: { 3: [[5.85, -2.06, -1.95]] },
+  },
+
   // Merton Street runs west. The surveyed fronts are only 1.88 m from
   // the mapped line on the south, 5.7 m on the north. Keep both footways
   // and a 4.82 m carriageway between them. Ease the kerbs by West View.

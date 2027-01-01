@@ -1,0 +1,59 @@
+{
+  "id": "ref-415d15f6ef461086",
+  "url": "https://street.co.uk/platform/properties/bdc28b79-218c-400c-8e16-509c9fcd289b",
+  "aliases": [
+    "https://apollo.street.co.uk/street-live/properties/general/49470222/7GerardClose.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4f9f920d5a7bc574b7cc9bcef8390a50dc85b8241eab1ae0967afa044d1a7421",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-bz/gerard-close-7": {
+      "name": "Gerard Close · End pavement looking to Gerard Road",
+      "targets": [
+        "w168707210",
+        "w430080534",
+        "w3752200"
+      ],
+      "context": [
+        "w168707205",
+        "w430080055",
+        "w430080005",
+        "w430080535",
+        "w168707220",
+        "w3752199"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The low roof at the side, downpipe, corner, broad eaves, extension seam, chimney and the houses across Gerard Road constrain this wide view. Perspective at the edges, the exact kerb and the temporary parked cars remain approximate. The agent advertises a 2026 letting. The photograph is undated. Estimated lens height 1.53 m above game terrain. No private access implied. Source credit Cambridge Property Lettings via Street · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2775.299088831588,-625.9622514052161],
+        "view": [2782.6538045301286,-634.1419920486375],
+        "heading": 41.95991429446303,
+        "pitch": -0.022383321260276146,
+        "rollDeg": -0.07085414930269454,
+        "vfov": 83.4256597807618,
+        "zoom": 0.8608407564918787,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4938794089416314,
+        "eyeY": 4.629119652600163
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b89375b5081d694eaaa81aac89f684f72097d0732645d8ab0345e5eab0961a57",
+          "elevation": 3.135240243658531,
+          "absoluteEye": 4.629119652600163
+        },
+        {
+          "version": "after",
+          "sha256": "60abe0a49ec251038ad28e454fb7b1bf443de3ab2068f3da98f5b06245ee6a96",
+          "elevation": 3.0956187219578304,
+          "absoluteEye": 4.629119652600163
+        }
+      ]
+    }
+  }
+}

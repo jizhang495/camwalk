@@ -1,0 +1,91 @@
+{
+  "id": "geograph-4298472",
+  "url": "https://www.geograph.org.uk/photo/4298472",
+  "photographer": "John Sutton",
+  "date": "2015-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6f5e9c5c86b6cee3d1d9374f738343aad100b60c2811ea8151fce7fcee5901ad",
+  "download": "https://s0.geograph.org.uk/geophotos/04/29/84/4298472_b1cfbdaf.jpg",
+  "width": 640,
+  "height": 458,
+  "views": {
+    "streets-bd/fdrectory": {
+      "name": "The Old Rectory, Fen Ditton, garden front",
+      "targets": [
+        "w211713404"
+      ],
+      "context": [
+        "w3702285"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Fit five dormers, central doorway and stepped wings to the listed façade and 2022 surface. The camera is estimated near the forecourt. The house and drive remain private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3533.964,-1992.08],
+        "view": [3523.589890636993,-1995.7375750059803],
+        "heading": 289.421,
+        "pitch": 0.09735,
+        "vfov": 37.525,
+        "zoom": 2.258853251511089,
+        "viewSize": [1200,859],
+        "eyeHeight": 1.6900703735351552,
+        "eyeY": 8.533
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0835d4d3837d28b7238e01dc5b51483bc6b3d61557e7a6d573aec09deadacb83",
+          "elevation": 6.842929626464844,
+          "absoluteEye": 8.533
+        },
+        {
+          "version": "after",
+          "sha256": "c8bb2beeb8ed961b7900642c8fbf5e25d83428dcb136b53f5aea3d628fcc4e36",
+          "elevation": 6.842929626464844,
+          "absoluteEye": 8.533
+        }
+      ]
+    },
+    "streets-bd/fdrectory-4x": {
+      "name": "The Old Rectory, cornice and door surround · 4×",
+      "targets": [
+        "w211713404"
+      ],
+      "role": "support",
+      "context": [
+        "w3702285"
+      ],
+      "cameraBlock": "B175",
+      "status": "Zoom control",
+      "note": "Same viewpoint. Check the pediment, upper sashes, pale lintels and eaves against the brickwork.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3533.964,-1992.08],
+        "view": [3523.617567132565,-1995.8151475097595],
+        "heading": 289.85,
+        "pitch": 0.074,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1200,859],
+        "eyeHeight": 1.6900703735351552,
+        "eyeY": 8.533
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2665afde949b69b6142be1092b3169f3bd3b2063cdde036b6a942a17731bf2b5",
+          "elevation": 6.842929626464844,
+          "absoluteEye": 8.533
+        },
+        {
+          "version": "after",
+          "sha256": "cfa7f58a89b022d3c4abb583aae35f57c727f3e7691400c0bac6c58c352a38ef",
+          "elevation": 6.842929626464844,
+          "absoluteEye": 8.533
+        }
+      ]
+    }
+  }
+}

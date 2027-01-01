@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Grassey Cottage",
+      "address": "21 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127392",
+      "windows": "The Grade II cottage has horizontal sliding sashes on Green End, two beneath segmental arches. A small upper window sits above a blocked door. The green door and unequal casements face south on the weatherboarded end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6169491",
+      "photographer": "John Sutton",
+      "date": "2019-06-01",
+      "description": "The nearer view shows a dark boarded gable, a green door below a tiled hood, two unequal upper windows, exposed gault brickwork on the lane and a half-hipped pantile roof. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2460635",
+      "photographer": "John Sutton",
+      "date": "2011-06-14",
+      "description": "View north from The Plough. Hedges and trees screen the approach to the cottage. The white upper window above the entrance and tall chimney show through. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, page 19, paragraphs 7.66–7.67. An undated photograph identifies Nos. 19 and 21. The text notes the gault frontage and pantiles on the cottage and the low roof pitch of the modern house to the south."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127392",
+      "description": "Historic England, entry 1127392. The seventeenth-century timber frame has weatherboarded gables, a brick front, blocked doorway and rear outshut. The roof material recorded in the list has since changed."
+    }
+  ],
+  "issues": [
+    "The original hipped brick shell had evenly spaced windows on both storeys. It lacked the high central stack, short hips and black boarded entrance end that mark the bend in the lane.",
+    "The 2006 appraisal and photographs from 2011 and 2019 show pantiles. The 2022 Environment Agency 1 m survey helps locate the ridge and rear outshut. The north end, rear windows, planting and roof colours are approximate.",
+    "In the first comparison the boards looked flat and the roof looked too red. The revised gable has a shadow under each board and the tile colour is cooler. The lane still has thinner tree cover and more pavement than the photographs.",
+    "The mapped corner is particularly close to the road centreline. The east door stays flush and its blocked neighbour stays bricked up. Both entrances remain private. The street and footway opposite retain their existing routes."
+  ],
+  "photoViews": [
+    "geograph-2460635#streets-bm-current/fdgrasseyroad",
+    "geograph-6169491#streets-bm-current/fdgrassey",
+    "ref-f40b1227c05d46db#streets-bm-current/fdnineteen"
+  ]
+}

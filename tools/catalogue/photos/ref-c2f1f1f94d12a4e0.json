@@ -1,0 +1,57 @@
+{
+  "id": "ref-c2f1f1f94d12a4e0",
+  "url": "https://www.rightmove.co.uk/properties/96809103",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5430dfdda/96809103/5430dfdda84af5190271c062344ac604_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "48459fa640677720f00149b8b5f134ef74711a4c10423c4df9953a13c04411c1",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cg/pling8": {
+      "name": "Lingholme Close, parking apron and glazed stair in December 2026 listing",
+      "targets": [
+        "w885693278",
+        "w126946556"
+      ],
+      "context": [
+        "w185133388",
+        "w185133381",
+        "w4076108",
+        "w126290057",
+        "w885693273",
+        "w885693276"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "Unnumbered listing matched to w885693278 by the white lock-ups on the left, the stepped-back block on the right and central entrance. Cropping, parked vehicle count and exact position of the cycles are estimates. Listing date only. Source credit Rightmove, Lingholme Close listing added 28 December 2026, photograph undated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-468.8183,-1924.57],
+        "view": [-459.9257418304637,-1918.095248328977],
+        "heading": 126.0587,
+        "pitch": 0.13192,
+        "vfov": 77.3699,
+        "zoom": 0.9582963939896388,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.7053170474204649,
+        "eyeY": 12.9129
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c909d317b0d7eb2a876f671679bf7f9f0d9cd72ac37fae9012308f1a62b00e3e",
+          "elevation": 11.207582952579536,
+          "absoluteEye": 12.9129
+        },
+        {
+          "version": "after",
+          "sha256": "daf074c80fcd37dc78afe7b8c2627fb2563326e2c8b209d52fc875f03f00be73",
+          "elevation": 11.207582952579536,
+          "absoluteEye": 12.9129
+        }
+      ]
+    }
+  }
+}

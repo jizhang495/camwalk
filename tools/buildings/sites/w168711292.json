@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "35 Thorleye Road",
+      "source": "https://www.pocock.co.uk/property/thorleye-road-cambridge-cambridgeshire/",
+      "windows": "Warm tiled ridge, three upper casements and a narrow side door. The dark porch has angled glazed sides on a brick base under short hip tiles. The paved driveway is framed by a low brick wall."
+    },
+    {
+      "name": "35 Thorleye Road",
+      "source": "https://fs-06.apex27.co.uk/data_9c05/listing_985489_0030_90c1b6a4.pdf#page=1",
+      "windows": "The public brochure identifies number 35 and the paved front parking area beside the enclosed porch."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Pocock and Shaw identify this address on the brochure. The listing was added in October 2026. The 2019 survey supports the separate low side room, though the outer wall and depth of the porch are estimated."
+  ],
+  "photoViews": [
+    "ref-73020cb217220814#streets-bz/thorleye-35"
+  ]
+}

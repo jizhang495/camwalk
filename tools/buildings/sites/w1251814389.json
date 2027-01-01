@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stickfast Place, second wide house",
+      "windows": "At the end of the pale run the smaller openings appear below a continuous light band. The corner building screens the return.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=5",
+      "description": "Hill, Athena final phase. The paired Milne Mews plans on printed pages 8–9 show integral garages, enclosed courtyards and roof terraces. The site plan on pages 46–47 sets the pair beside the shorter end plot. Illustrations are design references."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/94076172",
+      "description": "Martin & Co Cambridge, Stickfast Place, sale particulars listed on 8 October 2026. The three-level arrangement includes a garage, courtyard, upper living space and outdoor terraces."
+    }
+  ],
+  "issues": [
+    "The second mews plot is handed against the first. It has a garage and a sheltered entrance. The neighbouring sale particulars describe the same arrangement of upper living room and terrace.",
+    "The listing does not identify both plots. The entrance positions, courtyard edges and garage details are estimates. The plan identifies plots 197 and 198, but does not give postal numbers."
+  ],
+  "photoViews": [
+    "geograph-8247206#streets-by/psf-lane",
+    "geograph-8247206#streets-by/psf-lane-4x"
+  ]
+}

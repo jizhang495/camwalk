@@ -1,0 +1,113 @@
+{
+  "id": "geograph-7675770",
+  "url": "https://commons.wikimedia.org/wiki/File:Avocet_Road_-_Hornet_Road_-_geograph.org.uk_-_7675770.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675770"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2b8812ba971759fe18ccbe15c80f15e297d7a7a58ffa800deb3f8266690e54dd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/60/Avocet_Road_-_Hornet_Road_-_geograph.org.uk_-_7675770.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bu/horneteast": {
+      "name": "Hornet Road towards Osprey Drive",
+      "targets": [
+        "w860629756",
+        "w860629751",
+        "w694358306",
+        "w650349231",
+        "w860629762"
+      ],
+      "context": [
+        "w650349226",
+        "w833358848",
+        "w500805698",
+        "w833358849",
+        "w694358300",
+        "w995663192",
+        "w860629804"
+      ],
+      "cameraBlock": "B851",
+      "fit": "estimated",
+      "note": "Near the Avocet Road junction looking east. Steps in the brickwork at the back of 146, the balcony stacks across the avenue, the block-paved table and both sets of road edges constrain the fit. The fitted camera is a few metres west of the phone GPS fix.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1024.822,4078.004],
+        "view": [-1013.9155560257967,4076.5723995537974],
+        "heading": 82.522,
+        "pitch": -0.03249,
+        "rollDeg": 0,
+        "vfov": 49.075,
+        "zoom": 1.680829239186983,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5301939370632187,
+        "eyeY": 11.839
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c704c29c8deb14d7dc8bbe59505a0ba7ddef6e9875ede0bf3f09a72275544bd",
+          "elevation": 10.308806062936782,
+          "absoluteEye": 11.839
+        },
+        {
+          "version": "after",
+          "sha256": "a5bb6b196af349d17910989645dac32502b48be62d74fc943fb627082338accf",
+          "elevation": 10.308806062936782,
+          "absoluteEye": 11.839
+        }
+      ]
+    },
+    "streets-bu/horneteast-4x": {
+      "name": "Osprey Drive from the Hornet Road crossing (4×)",
+      "targets": [
+        "w860629751",
+        "w650349231"
+      ],
+      "role": "support",
+      "context": [
+        "w650349226",
+        "w833358848",
+        "w500805698",
+        "w833358849",
+        "w694358300",
+        "w995663192",
+        "w860629804"
+      ],
+      "cameraBlock": "B851",
+      "status": "Zoom control",
+      "note": "Detail from the Hornet Road position. The outside bay of 153 faces the Osprey Drive flats. Compare pale heads and sills, balcony recesses, the corner tree and the verge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1024.822,4078.004],
+        "view": [-1013.8251558864112,4077.7405241160404],
+        "heading": 88.6275,
+        "pitch": 0.04619,
+        "rollDeg": 0,
+        "vfov": 13.0219,
+        "zoom": 6.723318318663778,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5301939370632187,
+        "eyeY": 11.839
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "654bee31be173037a59cb0fd664fd3fdbec2dbdd37501f7e562a64e7ca9bdaab",
+          "elevation": 10.308806062936782,
+          "absoluteEye": 11.839
+        },
+        {
+          "version": "after",
+          "sha256": "f46d6f6db134c0479df3977c3eecbe552d683e2dfa47624f46758ce1156fabfd",
+          "elevation": 10.308806062936782,
+          "absoluteEye": 11.839
+        }
+      ]
+    }
+  }
+}

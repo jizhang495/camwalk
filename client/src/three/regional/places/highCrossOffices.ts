@@ -8,6 +8,7 @@ import { panelVan } from '../panelVan'
 import { garageDoor, pave, pitched, threshold } from '../placeParts'
 import type { Place } from '../placePainters'
 import { thicket } from '../ruralParts'
+import { schlumbergerPavilions } from '../schlumbergerPavilions'
 import { panel } from '../westCambridgeLabs'
 import plan, { vanYaw, vans, yard } from './plans/highCrossOffices'
 
@@ -225,18 +226,6 @@ export default {
     },
     w164348291: (k, site) => store(k, site, 2.91, 3, 'metal:#8a9594'),
     w164348353: (k, site) => store(k, site, 3.1, 0, 'metal:#aeb6b6'),
-    w164348234(k, site) {
-      envelope(k, site, 6.9, pale, (face, i) => {
-        const { w } = face
-        if (w < 5) {
-          band(k, 0, 3.5, w - 0.16, 6.23, 2)
-          return
-        }
-        for (const y of [1.86, 5.02]) band(k, 0, y, w - 0.23, 2.47, Math.round(w / 1.45))
-        for (let j = 0; j <= 8; j++) k.box((w - 0.13) * (j / 8 - 0.5), 3.51, 0.127, 0.113, 6.78, 0.277, silver)
-        for (const y of [3.45, 6.68]) k.box(0, y, 0.189, w, 0.195, 0.51, graphite)
-        if (i === 8 || i === 15) lobby(k, site, face, i === 8 ? w * 0.373 : -w * 0.373)
-      })
-    },
+    w164348234: schlumbergerPavilions,
   },
 } satisfies Place

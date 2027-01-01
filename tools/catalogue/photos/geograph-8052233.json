@@ -131,6 +131,58 @@
           "absoluteEye": 2.225435849279165
         }
       ]
+    },
+    "streets-cg/dittonpoplar": {
+      "name": "Fen View Court treetops across the footbridge",
+      "targets": [
+        "w305740739"
+      ],
+      "context": [
+        "w131037271",
+        "w131037289",
+        "w131037276",
+        "w147142349",
+        "w147142338"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Fit both ends of the timber footbridge and the four gables from the track crossing w147142338. The refitted eye is about 1.44 m above that deck, clear of its metal rail. The photographed foreground has no metal rail. About 11 px of residual error on the 640 px image is accepted. The field w305740739 marks the western crown setting. Two additional surveyed crowns rise just outside it on the right, including the taller poplar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          2816.473668,
+          -1785.869522
+        ],
+        "view": [
+          2815.481528620102,
+          -1796.8246878796595
+        ],
+        "heading": 354.825204,
+        "pitch": 0.056408,
+        "rollDeg": -1.087045,
+        "vfov": 47.946337,
+        "zoom": 1.725619001685143,
+        "viewSize": [
+          1280,
+          960
+        ],
+        "eyeHeight": 1.4665018475274092,
+        "eyeY": 2.07094
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e72c0a1b4baebb4377d04d86383f57d8d93deb638e915dbba0ec686808549dd8",
+          "elevation": 0.6044381524725906,
+          "absoluteEye": 2.07094
+        },
+        {
+          "version": "after",
+          "sha256": "6a01b6e262b3c300d53ab2439cff13ecccf2d498267fa9aa178a9f14beff8f67",
+          "elevation": 0.6044381524725906,
+          "absoluteEye": 2.07094
+        }
+      ]
     }
   }
 }

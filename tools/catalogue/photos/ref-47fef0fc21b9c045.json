@@ -1,0 +1,54 @@
+{
+  "id": "ref-47fef0fc21b9c045",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ff53473e-33e7-4dc5-8be4-aae5afa7e260",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f5148855d/62315620/f5148855df23e1793b479db2d851a0c8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b27b8d742e0486b33b97e73cb7ee4a93554839c3caf0cf7833c63d7f3f92302",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bp-current/tavp23": {
+      "name": "Tavistock Road, detached house and inset garage",
+      "targets": [
+        "w163129696"
+      ],
+      "context": [
+        "w4076114",
+        "w163129693",
+        "w163129698"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Fit four corners of the tall block, crest and garage. Camera and placement estimated from the visible right-hand garage, matching adjacent houses, survey and street sequence. Source credit Rightmove, No. 23 Tavistock Road property archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-548.905,-2387.482],
+        "view": [-541.8587795508708,-2395.928938935631],
+        "heading": 39.834,
+        "pitch": 0.0624,
+        "rollDeg": -0.361,
+        "vfov": 26.0383,
+        "zoom": 3.3185974998057426,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.7844650404453297,
+        "eyeY": 10.276
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1261465b97f935bf488d3e31c850195722398af5a6d4f643f52c433e037aca6d",
+          "elevation": 8.49153495955467,
+          "absoluteEye": 10.276
+        },
+        {
+          "version": "after",
+          "sha256": "bbe4383b15a9ababb9d7ec2c22263733a254d3f64afe4d9c3eacf092e9da9907",
+          "elevation": 8.49153495955467,
+          "absoluteEye": 10.276
+        }
+      ]
+    }
+  }
+}

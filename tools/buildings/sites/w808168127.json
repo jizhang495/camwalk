@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "26 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8f2a75eb-2485-4bc0-b112-47eb10db23c9",
+      "windows": "The other half has a pale two-storey bay, a white slab over the door and a shared hip."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The door and garden are partly hidden by plants and inferred from adjacent houses."]
+}

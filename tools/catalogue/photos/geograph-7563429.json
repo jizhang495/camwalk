@@ -1,0 +1,99 @@
+{
+  "id": "geograph-7563429",
+  "url": "https://commons.wikimedia.org/wiki/File:Shell_garage_-_Trumpington_-_geograph.org.uk_-_7563429.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7563429"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-08-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7f529efc551a58773e8f7dfb8ebf99671768be2937f3e052aca0c42a3eec8fb7",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bq-current/pag1": {
+      "name": "Shell Trumpington looking north along High Street",
+      "targets": [
+        "w150899993"
+      ],
+      "context": [
+        "w4079897",
+        "w45132758",
+        "w779731104"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "Mr Ignavy / Geograph 7563429, 8 August 2023. Fit from the canopy corners, four columns, shop fascia and ATM. The approach and foreground signs are context. The pictured fuel prices are historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-336.202,3472.478],
+        "view": [-338.53632962210685,3461.728539305837],
+        "heading": 347.748,
+        "pitch": -0.00661,
+        "rollDeg": 0.382,
+        "vfov": 35.107,
+        "zoom": 2.4257499812673258,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5795470699292498,
+        "eyeY": 14.182
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deea34ac3923e6c64afd314745392e42bb39b99ed1e92cbbe63c65a5a9c45880",
+          "elevation": 12.60245293007075,
+          "absoluteEye": 14.182
+        },
+        {
+          "version": "after",
+          "sha256": "e2564a60a157c72fc1d183f8235cb2ae80dc040c233e628a1492f53ed73fbfef",
+          "elevation": 12.60245293007075,
+          "absoluteEye": 14.182
+        }
+      ]
+    },
+    "streets-bq-current/pag1-4x": {
+      "name": "Shell Trumpington looking north along High Street · 4×",
+      "targets": [
+        "w150899993"
+      ],
+      "role": "support",
+      "context": [
+        "w4079897",
+        "w45132758",
+        "w779731104"
+      ],
+      "cameraBlock": "B812-U1",
+      "status": "Zoom control",
+      "note": "Mr Ignavy / Geograph 7563429, 8 August 2023. Fit from the canopy corners, four columns, shop fascia and ATM. The approach and foreground signs are context. The pictured fuel prices are historical. Same position, 4× diagnostic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-336.202,3472.478],
+        "view": [-338.53632962210685,3461.728539305837],
+        "heading": 347.748,
+        "pitch": -0.00661,
+        "rollDeg": 0.382,
+        "vfov": 9.0432,
+        "zoom": 9.703045716367104,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5795470699292498,
+        "eyeY": 14.182
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0534dfd9bd375a6c0444d8d4890ff41b14a837e491b5c5f6247cda41fbf23eda",
+          "elevation": 12.60245293007075,
+          "absoluteEye": 14.182
+        },
+        {
+          "version": "after",
+          "sha256": "a02e3355f47194d7a8f1fc936a0933fb106303545873481950c247ca187c2572",
+          "elevation": 12.60245293007075,
+          "absoluteEye": 14.182
+        }
+      ]
+    }
+  }
+}

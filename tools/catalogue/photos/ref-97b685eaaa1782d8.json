@@ -1,0 +1,94 @@
+{
+  "id": "ref-97b685eaaa1782d8",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f21a972d-91e8-f142-b384-892930241bba",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d73135be2a2fe8a5025fc04d501b71458b7e172efcde87598ecf3b82ae75a3c1",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/cebrise": {
+      "name": "CEB north entrance from the Philippa Fawcett Drive approach",
+      "targets": [
+        "w429862379"
+      ],
+      "context": [
+        "w603618789"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. iPhone 7 EXIF 11:08:11, 28 mm equivalent. Fit the five marked risers, handrails, column and outer doors. The 2019 surface survey confirms the raised approach. Scale the rise from AccessAble and tie the toe to the lower game terrain. Tread depths and drum projection remain estimates. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2178.48569022,-611.87337304],
+        "view": [-2179.334908304384,-600.9062025459685],
+        "heading": 184.42773411,
+        "pitch": -0.12235528,
+        "rollDeg": -1.4027683,
+        "vfov": 54.07903733,
+        "zoom": 1.5033996468450177,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4192198603760549,
+        "eyeY": 13.93871629
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4cfad0abcd7af054f035dc0858db6b6d12f05fad8c62ff161c7df150ed1d61e0",
+          "elevation": 12.519496429623945,
+          "absoluteEye": 13.93871629
+        },
+        {
+          "version": "after",
+          "sha256": "ebdc69ebcc14d42c3bd2653db8ab689332ca4c32685af787f812ec2473253df2",
+          "elevation": 12.519496429623945,
+          "absoluteEye": 13.93871629
+        }
+      ]
+    },
+    "streets-cf/cebrise-4x": {
+      "name": "CEB top step and timber handrail at 4×",
+      "targets": [
+        "w429862379"
+      ],
+      "role": "support",
+      "context": [
+        "w603618789"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "AccessAble survey. Photographer and licence unstated. iPhone 7 EXIF 11:08:11, 28 mm equivalent. Fit the five marked risers, handrails, column and outer doors. The 2019 surface survey confirms the raised approach. Scale the rise from AccessAble and tie the toe to the lower game terrain. Tread depths and drum projection remain estimates. Central 4× crop. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2178.48569022,-611.87337304],
+        "view": [-2179.334908304384,-600.9062025459685],
+        "heading": 184.42773411,
+        "pitch": -0.12235528,
+        "rollDeg": -1.4027683,
+        "vfov": 14.54313901,
+        "zoom": 6.013598586793216,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4192198603760549,
+        "eyeY": 13.93871629
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "74a655386d18dc63f129a1205067b1819c9f92413528442789a84b741f5cca1c",
+          "elevation": 12.519496429623945,
+          "absoluteEye": 13.93871629
+        },
+        {
+          "version": "after",
+          "sha256": "2d55758730e2c6f9dc5d4dbead60aab75eeac1e7ecbb29517a77ca7b86cfeaf7",
+          "elevation": 12.519496429623945,
+          "absoluteEye": 13.93871629
+        }
+      ]
+    }
+  }
+}

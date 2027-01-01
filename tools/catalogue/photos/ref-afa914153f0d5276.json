@@ -1,0 +1,89 @@
+{
+  "id": "ref-afa914153f0d5276",
+  "url": "https://www.onthemarket.com/details/17149609/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17149609/1565985278/image-25-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "afa914153f0d52760ca4796db299eb80cfffc15741f3d4c2c6da7e49d90b6958",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/highfieldfronts": {
+      "name": "Highfield Avenue and Hurst Park Avenue, driveways and gables",
+      "targets": [
+        "w170739142",
+        "w170739114",
+        "w170739093"
+      ],
+      "context": [
+        "w4075971",
+        "w4075970"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Aerial from the south side of Highfield Avenue. Green and blue timber gables by the bend, the brick double front with roof lights and both set-back garages. The address point of No. 45 identifies the central building. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [592.94,-2007.19],
+        "view": [584.0356589132329,-2013.6485377455358],
+        "heading": 305.954301,
+        "pitch": -0.367898,
+        "rollDeg": -0.496052,
+        "vfov": 53.128933,
+        "zoom": 1.5346931278519615,
+        "viewSize": [1024,768],
+        "eyeY": 18.166
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3dd3b34f084f76a8f310ea947a4c8753dbee247b0e690f3c330cb280c446d5a5",
+          "absoluteEye": 18.166
+        },
+        {
+          "version": "after",
+          "sha256": "c177eb6e5e27c4fa0deaa10d696cd2433eb7d076ceb28f3df298615f43e6666e",
+          "absoluteEye": 18.166
+        }
+      ]
+    },
+    "streets-cd/highfieldfronts-4x": {
+      "name": "No. 45, tiled roof above white casements",
+      "targets": [
+        "w170739142"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same aerial view. Photograph date unknown. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [592.94,-2007.19],
+        "view": [584.0356589132329,-2013.6485377455358],
+        "heading": 305.954301,
+        "pitch": -0.367898,
+        "rollDeg": -0.496052,
+        "vfov": 14.249673,
+        "zoom": 6.138772467105368,
+        "viewSize": [1024,768],
+        "eyeY": 18.166
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5c62114ac13279cdf2d1720d03509e8fdd022cb1d8a4ae2e8da08bf22304ea0",
+          "absoluteEye": 18.166
+        },
+        {
+          "version": "after",
+          "sha256": "f468281d2d6af2085eb4761af5b4ceda1a9860f49dc5a34af700fc235f92a35b",
+          "absoluteEye": 18.166
+        }
+      ]
+    }
+  }
+}

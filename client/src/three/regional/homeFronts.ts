@@ -2,6 +2,7 @@ import { BufferGeometry, Float32BufferAttribute, Matrix4 } from 'three'
 import type { Vec2 } from '../../geo'
 import { stamp, type Kit } from '../kit'
 import { windowGlass } from '../wallPanel'
+import { fanlight } from './fanlight'
 import { coat, dim, face, flat, panel, shaded, sheet, soldiers, type Coat, type Point } from './homeFinish'
 import {
   bayRing,
@@ -391,7 +392,8 @@ export function casement(
   const top = (i: number) =>
     glazing === 'top' ||
     (glazing === 'mixed' && (lights === 1 || (lights === 2 ? i === seed % 2 : i === 0 || i === lights - 1)))
-  if (glazing === 'top') bar(k, x, transom, z + 0.03, inner, 0.05, 0.062, frame)
+  if (glazing === 'top' || glazing === 'leaded') bar(k, x, transom, z + 0.03, inner, 0.05, 0.062, frame)
+  if (glazing === 'leaded') sheet(k, at, at + inner, transom, low + h - f, z + 0.014, 'leaded:#657080')
   parts.forEach((n, i) => {
     const wide = (inner * n) / total
     if (i) bar(k, at, y, z + 0.032, 0.062, h - 2 * f, 0.066, frame)
@@ -688,8 +690,9 @@ function leaf(
     sunk(-0.27, 0.27, 0.2, 0.84)
   } else if (style === 'tall') {
     for (const s of [-1, 1]) pane(s * 0.19 - 0.085, s * 0.19 + 0.085, 0.42, 1.8)
-  } else if (style === 'fan') {
-    pane(-0.24, 0.24, 1.55, 1.8)
+  } else if (style === 'fan' || style === 'sunburst') {
+    if (style === 'sunburst') fanlight(k, cx, y + 1.54, Math.min(0.33, door * 0.4), 0.32, front, 4, paint)
+    else pane(-0.24, 0.24, 1.55, 1.8)
     for (const s of [-1, 1]) {
       sunk(s * 0.19 - 0.12, s * 0.19 + 0.12, 0.2, 0.78)
       sunk(s * 0.19 - 0.12, s * 0.19 + 0.12, 0.95, 1.45)

@@ -1,0 +1,54 @@
+{
+  "id": "ref-ece8028eedfa8568",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/fdde90308/85458376/fdde90308ee773bd311ead33e4c879fd_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/6cae7e13-65f9-4991-a4ff-aadbe58869e8"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d86ccd3d8e47c11e913fb6afcf5e20837fe9d20c074a9dda5148604138997d23",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bm-current/ctnstulp13": {
+      "name": "The southern end of the staggered Stulpfield Road terrace",
+      "targets": [
+        "w179424816"
+      ],
+      "role": "support",
+      "context": [
+        "w4159703",
+        "w4159710"
+      ],
+      "cameraBlock": "B802",
+      "status": "Detail control",
+      "note": "The small advertised exterior of 13 Stulpfield Road is consistent with this end pair and its attached low garage. The driveway, step in the row and overhanging tree set the view from across the road. Exposure date and exact plot numbering are unconfirmed. Treat as a representative control. Source credit Rightmove sale history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1861.33042,2678.2365],
+        "view": [-1851.0045209333346,2674.4449556622617],
+        "heading": 69.83738,
+        "pitch": -0.01444,
+        "rollDeg": -1.48493,
+        "vfov": 47.07692,
+        "zoom": 1.7614968236418245,
+        "viewSize": [888,591],
+        "eyeHeight": 1.665550076293945,
+        "eyeY": 15.11555
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e5f3b8f2d2343edcd69f64e68cc6a63f90f9fcb83994e42547f6fbf12ea61fa",
+          "elevation": 13.449999923706056,
+          "absoluteEye": 15.11555
+        },
+        {
+          "version": "after",
+          "sha256": "25712516b83e328119dfff361b7411ac7971a420f7b422d011da7c0fe69c10fa",
+          "elevation": 13.449999923706056,
+          "absoluteEye": 15.11555
+        }
+      ]
+    }
+  }
+}

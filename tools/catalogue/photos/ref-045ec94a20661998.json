@@ -1,0 +1,48 @@
+{
+  "id": "ref-045ec94a20661998",
+  "url": "https://eddington-cambridge.co.uk/news-and-updates/2024-highlights-from-eddington",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "67e5aa7a04def9721bae5d19bcaadcfb4bca8cb1de62f2c6721c24003c2c2d19",
+  "width": 363,
+  "height": 272,
+  "views": {
+    "streets-cb/peds-cycles": {
+      "name": "Outspoken Cycles, Eddington Square",
+      "targets": [
+        "w1265651365"
+      ],
+      "context": [
+        "w501347148"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Opening photograph published 18 December 2024. Exposure date unknown. Use the H-section joinery, suspended cycles, glass doors and workshop. Small crop, about 8 px residual on jambs and frame. The two staff and display bicycle outdoors are incidental. Source credit Eddington Cambridge, 2024 Highlights, Outspoken Cycles.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2061.69828,-1605.15712],
+        "view": [-2061.1502369659197,-1616.143459191596],
+        "heading": 2.855778,
+        "pitch": -0.0476295,
+        "vfov": 56.11674,
+        "zoom": 1.4395922184251524,
+        "viewSize": [1089,816],
+        "eyeHeight": 1.4556235923385614,
+        "eyeY": 17.30398
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52d2c3e210e2636706c6374ad02d23386a3343b102897bfe089f9f0e551d1746",
+          "elevation": 15.848356407661438,
+          "absoluteEye": 17.30398
+        },
+        {
+          "version": "after",
+          "sha256": "75a79cf956ae7d5177290e0ca6f153ade1741f1a828e6b030d20709cf3dfbef1",
+          "elevation": 15.848356407661438,
+          "absoluteEye": 17.30398
+        }
+      ]
+    }
+  }
+}

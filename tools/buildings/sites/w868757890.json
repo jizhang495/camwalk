@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3567665d-2959-488c-80c2-6bb2141404f5",
+      "description": "34 Ring Fort Road, Cambridge via Rightmove. Undated. The twin parking gates under the orange return, the gable at No. 34 and the adjacent bay at No. 32 locate the west pavement. Marked roof glare masks the surface of the main slope."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/37e612a8-ee48-45c8-b576-44803241ea7c",
+      "description": "28 Ring Fort Road, Cambridge via Rightmove. Undated. The continuous roof, four projecting brick bays and four entrance openings locate this view from the opposite pavement. Leafless trees and the central blue lamp obscure some low walls. The chimney spacing is estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1aa39b69-1521-4b8a-a274-83d86847b4e5",
+      "description": "26 Ring Fort Road, Cambridge via Rightmove. EXIF 5 July 2025. The right end of No. 26, the low grey garage door and three shadowed entrance openings align the oblique view across Ring Fort Road. Tree cover hides most of the upper windows and a parked car partly covers the left end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757890",
+      "description": "Mapped footprint of w868757890. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066473",
+      "description": "Ring Fort Road runs along the western frontage of the two rows."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 32 Ring Fort Road. The first narrow terrace house beside the gable of No. 34 has a projected brick porch and an upper glass rail. The leafless view confirms the direction of the narrow windows and the shared eaves.",
+    "The near tree obscures the garden wall in summer. Rear glazing and chimney spacing follow the visible rhythm of the row. The door remains closed."
+  ],
+  "photoViews": [
+    "ref-0f31050a02933b8d#streets-cf/ofr34",
+    "ref-b77b614ef5ee0a05#streets-cf/ofr28"
+  ]
+}

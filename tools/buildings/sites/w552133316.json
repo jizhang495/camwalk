@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c3353461-71c4-4b41-a9f1-858cddce5c77",
+      "description": "14 Cranesbill Close, Cambridge via Rightmove. Undated. Fit to the shared pier, projecting render, cedar panel and verge. The return to No. 12 is cropped. An occupied carport masks the rear gate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5097fe4-7aa4-4e5e-a3a4-8cf3713b8ecf",
+      "description": "31 Ring Fort Road, Cambridge via Rightmove. Undated. Low-resolution oblique view. The tall timber portion, narrow step and white gable locate the corner. The two pairs at Nos. 16 to 10 recede on the right. The mature planting in the No. 29 record takes precedence over the bare lawn here."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133316",
+      "description": "Mapped footprint of w552133316. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 12 Cranesbill Close. The opposite cream bay and low garden wall are visible at the right edge. The second pair continues along the spur in the oblique gable view. Matching survey profiles support another paired drive.",
+    "Open parking depth, solar layout, door colour and the rear fence are estimates from the adjacent pair. Home and back garden stay closed."
+  ],
+  "photoViews": [
+    "ref-602b2ba2007513d5#streets-cd/orce14",
+    "ref-8c86da2b7e5341af#streets-cd/orf31"
+  ]
+}

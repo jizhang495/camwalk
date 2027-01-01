@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Chesterton Community College sports pavilion",
+      "source": "https://www.sehfrench.co.uk/projects/chesterton-sports-facilities/",
+      "windows": "Vertical timber boards return around single dark corner lights. The high wall facing the car park has intermediate windows and a shutter. The changing rooms face a canopy on the playing field."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. Last returns on TL4560 fall from about 5.3 m beside the car park to 3.2 m at the field eaves. Two raised ends correspond to the glazed rooflights. A central projection reaches 5.9 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.sehfrench.co.uk/projects/chesterton-sports-facilities/",
+      "description": "SEH French, Chesterton Sports Facilities. The contractor’s undated car park photograph shows the timber corner, returning windows, shutter, lamp, young trees and parked cars behind a clipped hedge."
+    },
+    {
+      "url": "https://www.sehfrench.co.uk/wp-content/uploads/2021/09/Cheterton-Sports-Centre-3-1024x768.jpg",
+      "description": "SEH French. The undated northeast view shows a falling pale roof, corner glazing, circular vent, hopper and rainwater pipe, rooflights and a covered walk on metal posts."
+    }
+  ],
+  "issues": [
+    "The roof housing, canopy depth, field doors and planting are estimates. Parking occupancy and bay layout vary. The sports building and covered edge retain the closed footprint, with the path outside the canopy and the car park drive left clear."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4dfeabb40af20a6a#streets-bi/cspfield",
+    "ref-d436e477d3669b5a#streets-bi/cspcourt"
+  ]
+}

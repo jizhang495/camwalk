@@ -1,0 +1,48 @@
+{
+  "id": "ref-15be79a3bd3ed2d2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c7111775-cbcf-4cdb-8de6-00b7ea1fd033",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/38ee05acc/69375157/38ee05acca08d33f4484b1b49ddb2f51.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b26874c2c0d855bb8580834c350e3f2e5be58f9ef2f3a01d6b7a118a627201f",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/orc27": {
+      "name": "Cranesbill Close · five-storey stair from the forecourt",
+      "targets": [
+        "w552133305"
+      ],
+      "cameraBlock": "B037",
+      "fit": "estimated",
+      "note": "Link only. Fit from the edge of the parking court to the paired brick piers, full-height glazing and two white doors. The photograph appears to have vertical perspective correction. The clipped wings and vehicles are secondary. Source credit 27 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-275.66783,-3217.430982],
+        "view": [-286.6199238821944,-3216.405487194748],
+        "heading": 264.65073,
+        "pitch": 0.288048,
+        "vfov": 66.993924,
+        "zoom": 1.159438186137216,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6789971605166194,
+        "eyeY": 9.181518
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1938c39ebe5c23889dda821502d83005aeb9fa2f3364fa4741e31184957944d3",
+          "elevation": 7.502520839483381,
+          "absoluteEye": 9.181518
+        },
+        {
+          "version": "after",
+          "sha256": "0d47b3e35c85de6bb142663aa1d9a0d70158f2ac348d69653a01dd515a53bb26",
+          "elevation": 7.502520839483381,
+          "absoluteEye": 9.181518
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ref-db630c51dba711fe",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bb8c3f13-f739-416c-b541-e1835a760d87",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7f9a585b3/67846349/7f9a585b361cdd538004d03697ccdf30.jpg"
+  ],
+  "date": "2017-07-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5ef0936c6a80c6dd505c2b8d9eac2ae74cce7ff6cdde063bdc3f3b5db38fdc00",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cc/hurst68": {
+      "name": "66 and 68 Hurst Park Avenue, shared dormers and timbering",
+      "targets": [
+        "w170756161"
+      ],
+      "context": [
+        "w4075970",
+        "w170756187"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal 12 July 2017. Fitted to the left gable, paired windows, low eaves and the two dormers. The adjoining No. 64 sales view shows a later pale finish at No. 66. Current verge species checked against Cambridge City Council schedule 2571. Source credit Rightmove, 68 Hurst Park Avenue, 2017 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [598.14,-1963.72],
+        "view": [607.2530011591726,-1969.8806176535247],
+        "heading": 55.940319,
+        "pitch": 0.106847,
+        "rollDeg": 0.125343,
+        "vfov": 45.58373,
+        "zoom": 1.8261245159934445,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8316516592741028,
+        "eyeY": 9.1334
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "946e5ebf90f3386e4c7214f4ffd90f7e3e043f6a060e86be1b092fc15b7ded8a",
+          "elevation": 7.301748340725897,
+          "absoluteEye": 9.1334
+        },
+        {
+          "version": "after",
+          "sha256": "aff21a742500cc8a71f28086d3ee721492261025beeb25230a90ef4ad2de37fd",
+          "elevation": 7.301748340725897,
+          "absoluteEye": 9.1334
+        }
+      ]
+    },
+    "streets-cc/hurst68-4x": {
+      "name": "No. 68, upper bay, top lights and adjoining dormer",
+      "targets": [
+        "w170756161"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970",
+        "w170756187"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same frame, retaining the hedge in front of the lower lights. Source credit Rightmove, 68 Hurst Park Avenue, 2017 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [598.14,-1963.72],
+        "view": [607.2530011591726,-1969.8806176535247],
+        "heading": 55.940319,
+        "pitch": 0.106847,
+        "rollDeg": 0.125343,
+        "vfov": 11.99369,
+        "zoom": 7.304497770060949,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8316516592741028,
+        "eyeY": 9.1334
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8338a39ab0c8cd5ccf90995d0c9236194a8b9e5de1b0ff020dfee7583d158d9",
+          "elevation": 7.301748340725897,
+          "absoluteEye": 9.1334
+        },
+        {
+          "version": "after",
+          "sha256": "44099f542a7ad0fe7dbf22d71c7bd4007591d278318cdac300198f58465ac39c",
+          "elevation": 7.301748340725897,
+          "absoluteEye": 9.1334
+        }
+      ]
+    }
+  }
+}

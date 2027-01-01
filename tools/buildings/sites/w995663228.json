@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "26 Maythorpe Road",
+      "address": "26 Maythorpe Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "windows": "Two storeys under a pitched roof. Wide principal light, short hood, recessed study window and a block drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "description": "Rightmove · 14 Maythorpe Road, Cambridge. A pair of pale three-storey houses, dark full-height lights over the doors, low planting and a lamp at the start of the lower brick run. The next roofs carry solar panels."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove · 16 Maythorpe Road, Cambridge. Two narrow upper lights on the side of the corner house. The driveway ends at a wall and board gate. The shorter houses, kerb and lamp are also visible on the right."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The first view along the western bend showed low sheds in front of the other houses. The address at 26 and the paired outlines make a domestic frontage more likely.",
+    "The short elevations face w864011511. The two attached footprints and the separate house on the bend have no close frontal photograph. The pitch, window pattern, stone heads and drive are estimated from Nos. 10 and 12. The detached house has a full side elevation and each entrance stays private."
+  ]
+}

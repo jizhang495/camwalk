@@ -1,0 +1,100 @@
+{
+  "id": "ref-af9e1f33577a8855",
+  "url": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+  "photographer": "Billy Bolton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "84e7b6b0ca065e66f36c0a18dcedb66178627f34829fe58416bfa40316b1493c",
+  "width": 1323,
+  "height": 993,
+  "views": {
+    "streets-bq-current/pay-court": {
+      "name": "Ayrton Avenue, garden elevations across the lawn",
+      "targets": [
+        "w1302322160",
+        "w1302322159",
+        "w1302322158",
+        "w1302322157",
+        "w1302322156"
+      ],
+      "context": [
+        "w906215734",
+        "w1360908053",
+        "w1302322137"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Link only. Apache Capital confirms completion in late 2025. The credit follows the published filename. No exposure date is given. The stagger of five narrow houses and the gable at right match the east lawn off Ayrton Avenue. The camera is estimated on the northern pavement, looking over the service court. Some vertical correction is apparent. The gate, slatted garden screens and wide bronze reveals are visible. Source credit Apache Capital, Present Made Eddington refinancing announcement, July 2026, Billy Bolton photograph 186.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2063.9461,-2201.4078],
+        "view": [-2063.5644139592428,-2190.4144240050523],
+        "heading": 178.01151,
+        "pitch": 0.087674,
+        "vfov": 30.162388,
+        "zoom": 2.847556046365319,
+        "viewSize": [1240,931],
+        "eyeHeight": 1.7712272040060277,
+        "eyeY": 19.629
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b58e9611338e5592ec775c8b187630a4cb89cab051e61483a3f717bfc61c6a14",
+          "elevation": 17.857772795993974,
+          "absoluteEye": 19.629
+        },
+        {
+          "version": "after",
+          "sha256": "04a33c9b1f21fa54edfe4acdd76f937332ec95ddb43cad722a2c6e62e48729a5",
+          "elevation": 17.857772795993974,
+          "absoluteEye": 19.629
+        }
+      ]
+    },
+    "streets-bq-current/pay-court-4x": {
+      "name": "Ayrton Avenue, garden elevations across the lawn at 4×",
+      "targets": [
+        "w1302322160",
+        "w1302322159",
+        "w1302322158",
+        "w1302322157",
+        "w1302322156"
+      ],
+      "role": "support",
+      "context": [
+        "w906215734",
+        "w1360908053",
+        "w1302322137"
+      ],
+      "cameraBlock": "B212",
+      "status": "Zoom control",
+      "note": "Link only. Apache Capital confirms completion in late 2025. The credit follows the published filename. No exposure date is given. The stagger of five narrow houses and the gable at right match the east lawn off Ayrton Avenue. The camera is estimated on the northern pavement, looking over the service court. Some vertical correction is apparent. The gate, slatted garden screens and wide bronze reveals are visible. Source credit Apache Capital, Present Made Eddington refinancing announcement, July 2026, Billy Bolton photograph 186.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2063.9461,-2201.4078],
+        "view": [-2063.5644139592428,-2190.4144240050523],
+        "heading": 178.01151,
+        "pitch": 0.087674,
+        "vfov": 7.708061,
+        "zoom": 11.390223757265487,
+        "viewSize": [1240,931],
+        "eyeHeight": 1.7712272040060277,
+        "eyeY": 19.629
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8cb2f298ff969f9f07cdc9e2342e06b9b559e00cea5d2b23fdca442f75886f2",
+          "elevation": 17.857772795993974,
+          "absoluteEye": 19.629
+        },
+        {
+          "version": "after",
+          "sha256": "39c680e260834199b214cdce0a1352365fa55bc0a0c7019c20f0e71931220a7d",
+          "elevation": 17.857772795993974,
+          "absoluteEye": 19.629
+        }
+      ]
+    }
+  }
+}

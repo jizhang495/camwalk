@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "62 Green End Road",
+      "address": "62 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cb0df95f-4077-4905-a384-42e3d2b56625",
+      "windows": "Brown casements and white aprons distinguish the two tall bays. An arched entrance opens between them. The 2026 view beside No. 64 shows the outer casement and brick arch again."
+    }
+  ],
+  "issues": [
+    "The unmapped number is inferred from the adjoining address, letting image and council plan. The 2018 archive and shared roof supersede two plain, disconnected fronts. Rear extensions, private flat divisions, drive depth and current planting are estimated. https://democracy.cambridge.gov.uk/documents/s4614/11-0183-FUL.pdf#page=1 https://www.rightmove.co.uk/house-prices/details/52620ffa-fc72-43f6-ad73-ea702ee5d656"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-37939ffb519e1112#streets-bk/ger-64",
+    "ref-aa08a84b8050da3e#streets-bk/ger-62"
+  ]
+}

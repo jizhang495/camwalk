@@ -1,0 +1,56 @@
+{
+  "id": "ref-4e39f3644176246a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4f171fbc-1b6b-4326-b56f-f93af9d1f7a2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/832fb5455/107533856/832fb5455d0a79bef8fa5b11d5868596_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d6215d7322dd2a97128870f6c3ea367109c647f50df797a5e86468343dc0816e",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bh/piperwest": {
+      "name": "Piper Green, looking towards Osprey Drive",
+      "targets": [
+        "w500991143",
+        "w500991142"
+      ],
+      "context": [
+        "w620818159",
+        "w453552380",
+        "w500991133",
+        "w500991141"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Public CB2 9EW price index thumbnail for 31 Renard Way. The 2021 transfer date does not establish the photo date. Low resolution. Looking along w500991133, recorded from the grass. Fitted to the paired corners and store beyond. Vertical correction, tree growth and map offsets may affect the match. Source credit Rightmove · 31 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-924.022,3818.099],
+        "view": [-921.7501847408765,3828.861846065443],
+        "heading": 168.081,
+        "pitch": 0.15981,
+        "rollDeg": 0,
+        "vfov": 59.222,
+        "zoom": 1.3501361701683376,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.7162499809265075,
+        "eyeY": 12.444
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "32db4d0a218d67e495d3f27c9dd0f6232d80ebb0a1d57826b5ea12554c5a926b",
+          "elevation": 10.727750019073493,
+          "absoluteEye": 12.444
+        },
+        {
+          "version": "after",
+          "sha256": "b6c7c75544e2e6005e9bac4eec343700aa3ff47a3bae5a1964f227a8df9c7845",
+          "elevation": 10.727750019073493,
+          "absoluteEye": 12.444
+        }
+      ]
+    }
+  }
+}

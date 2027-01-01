@@ -7,8 +7,35 @@
     {
       "name": "Rooms and outline",
       "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2023-07/college_plan_colour_latest.pdf"
+    },
+    {
+      "name": "West end from Front Court",
+      "source": "https://www.geograph.org.uk/photo/8138691",
+      "windows": "A three-light window above the recessed pair of doors. Brick piers frame the lower lights and small stone sign."
     }
   ],
-  "issues": ["The court side, the doors and the link are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The 2019 Environment Agency lidar supports the existing 6.5 m roof and the outline of the eastern link. Window spacing, the north side and both link ends remain estimates.",
+    "The two leaves remain closed. Only the stair and parts of the lobby and meeting space are visible. The positions of the landings, furniture, partitions and upper door are estimates. The garden entrance is not precisely located."
+  ],
+  "lastVerified": "2027-01-01",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8138691",
+      "description": "Stephen Craven, 25 August 2025. On the right of Front Court the Jack King Building has three lights over the entrance, bronze joinery, silver kick plates and a small name stone."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/naming-ceremony-alborada-building-wolfson-college",
+      "description": "Wolfson College, 8 February 2017. A stone sign by the Cardozo Kindersley Workshop echoes the one on the Jack King Building opposite."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-main-buildings",
+      "description": "Wolfson gives the permanent slope, sheltered door with 81 cm leaves, 160 cm Seminar Room doors about 2 m inside and 17 steps with a half landing on the right. The Lee Room and IT office are upstairs."
+    }
+  ]
 }

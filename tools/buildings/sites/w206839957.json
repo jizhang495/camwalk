@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839957",
+      "description": "Mapped footprint of w206839957. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. Garage on the service turn behind 47 Graham Road. The small garage at the service turning has a plain yellow flank below a clay-tiled roof. Its gable faces the lane behind the boundary wall of no. 47.",
+    "The lane view shows the roof and part of the pale door. The second door and ridge position are estimated from the footprint and survey. Retain closed storage."
+  ],
+  "photoViews": [
+    "ref-20a43a292caff21c#streets-be/og47"
+  ]
+}

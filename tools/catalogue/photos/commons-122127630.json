@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127630",
+  "url": "https://commons.wikimedia.org/wiki/File:21-22_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127630,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "2146908e1ff099a72cffefeea9fef2fbc4e0a0d00b5cf7273e130cc8da3eb701",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/21-22_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cg/ms-blue": {
+      "name": "Save the Children, Il Barbiere and No. 22A",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Fit the mapped end and the long cornice over three distinct shops. The camera height, ground levels and foreshortening are estimates. Tea Apothecary now occupies the former Bridge Cycles shop at No. 22A. Source credit Smb1001 · 21-22 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-128.693,-711.645],
+        "view": [-133.05493037956848,-701.546803954973],
+        "heading": 203.362,
+        "pitch": 0.15046,
+        "vfov": 60.002,
+        "zoom": 1.3289957612881858,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5358788931071756,
+        "eyeY": 3.977
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a4662be2f1b5231a62483a27695cf3c7f3c5822b052a3853ea6c60535231d72",
+          "elevation": 2.4411211068928242,
+          "absoluteEye": 3.977
+        },
+        {
+          "version": "after",
+          "sha256": "70ebea040a23d1a4215dc380a2265a07cc77ee3461df52034b445250e0f863a2",
+          "elevation": 2.4411211068928242,
+          "absoluteEye": 3.977
+        }
+      ]
+    },
+    "streets-cg/ms-barber-4x": {
+      "name": "Il Barbiere · the barber pole and lettering",
+      "targets": [
+        "w137983081"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "Fourfold view from the same station as the 2022 scene. Look at the barber’s pole, left window and glazed door. The operator’s own view confirms the lettering and colours. Source credit Smb1001 · 21-22 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-128.693,-711.645],
+        "view": [-132.57475718948353,-701.3526746494344],
+        "heading": 200.664,
+        "pitch": 0.02859,
+        "vfov": 16.427,
+        "zoom": 5.316007478180078,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5358788931071756,
+        "eyeY": 3.977
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e34c0ee0cec4a84b63ba2ae33e54c37866b3fc9e6ac967fa2122fc43084bc480",
+          "elevation": 2.4411211068928242,
+          "absoluteEye": 3.977
+        },
+        {
+          "version": "after",
+          "sha256": "f84274903fc58d456b78a97e5e17ef90f4730faf7e2979fdee7ee044f524a2a3",
+          "elevation": 2.4411211068928242,
+          "absoluteEye": 3.977
+        }
+      ]
+    }
+  }
+}

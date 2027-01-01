@@ -1,0 +1,89 @@
+{
+  "id": "commons-140589258",
+  "url": "https://commons.wikimedia.org/wiki/File:15_-_16,_Bridge_St_-_geograph.org.uk_-_5711998.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5711998"
+  ],
+  "page": 140589258,
+  "photographer": "N Chadwick",
+  "date": "2017-11-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2efa91ef6a8047de4ecc943757bbc53d646df182533aa4395a8a8b0ef8ebf76a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6b/15_-_16%2C_Bridge_St_-_geograph.org.uk_-_5711998.jpg",
+  "width": 640,
+  "height": 425,
+  "views": {
+    "streets-bw-current/brg-timber": {
+      "name": "Bridge Street · the timbered house",
+      "targets": [
+        "w1288750539"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "Nearly frontal view comparing the two overhangs, oriels, timber and sloping roof. The 2017 Bella Italia sign is historic. The newer operator photograph informs the right-hand window. Source credit N Chadwick · 15–16 Bridge Street · Geograph 5711998 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [42.316,-520.823],
+        "view": [50.617553468809646,-528.0399391021745],
+        "heading": 48.998,
+        "pitch": 0.20134,
+        "vfov": 38.304,
+        "zoom": 2.2094210320327554,
+        "viewSize": [1024,680],
+        "eyeHeight": 1.6545214422941212,
+        "eyeY": 4.919
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "37ff9f1827f37cb34e23892992e007795d9cd3389f0d82eae3e3dba6b6112844",
+          "elevation": 3.2644785577058784,
+          "absoluteEye": 4.919
+        },
+        {
+          "version": "after",
+          "sha256": "d0582cf2dea03c6d6e9e1e4363c36ed505b1f5f5407f80789520144c7b61b2bf",
+          "elevation": 3.2644785577058784,
+          "absoluteEye": 4.919
+        }
+      ]
+    },
+    "streets-bw-current/brg-tailor-4x": {
+      "name": "16A · alteration shop · 4×",
+      "targets": [
+        "w1288750539"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-02",
+      "status": "Zoom control",
+      "note": "An enlargement from the same point towards the frosted panes, display notices and the left edge of the passage. Refer to June 2025 for current details. Source credit N Chadwick · 15–16 Bridge Street · Geograph 5711998 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [42.316,-520.823],
+        "view": [49.20744488063946,-529.3966799250443],
+        "heading": 38.792,
+        "pitch": -0.0191,
+        "vfov": 9.924,
+        "zoom": 8.838095456794722,
+        "viewSize": [1024,680],
+        "eyeHeight": 1.6545214422941212,
+        "eyeY": 4.919
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b21581fffe9ebe891fcccc3f7280cc507b6c62cecf597f50a33500590eb3fb77",
+          "elevation": 3.2644785577058784,
+          "absoluteEye": 4.919
+        },
+        {
+          "version": "after",
+          "sha256": "58101ff712cd9b8885ccc527c74d2a690c716a04ccd788a6097317b252c8e259",
+          "elevation": 3.2644785577058784,
+          "absoluteEye": 4.919
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-815aa8686c7bd20f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c0fc9802-57ce-4a4b-94d5-ca44e7997603",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0d34b5905/151419074/0d34b590586b831123a4d40abf1aed76.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4a63fc68765e90a3470198a947b886d5952634538b4bde4fc797282f58ebb7af",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/obu7": {
+      "name": "Buttercup Road · clipped hedge at the hip",
+      "targets": [
+        "w262423583",
+        "w262423584",
+        "w262423582",
+        "w262226513"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. The entrance to the opposite service court aligns between the broad white bay and the change of direction at no. 7. Fit against the white door, suspended canopy and canted return. The painted projection on no. 5 and the garage end are partly visible behind. Source credit 7 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [22.366035,-3145.143649],
+        "view": [12.087096385937086,-3149.0607169044824],
+        "heading": 290.860697,
+        "pitch": 0.130889,
+        "vfov": 50,
+        "zoom": 1.6455380360146354,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.561001256261049,
+        "eyeY": 8.539574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5731a6a0bec0887ab134008d23536d2a3e25400965f7b68f196e2207a64ec05f",
+          "elevation": 6.978572743738951,
+          "absoluteEye": 8.539574
+        },
+        {
+          "version": "after",
+          "sha256": "4d9fd55672f2b3e8e05813f1cb0834b19c2094375496687b46e90c7696e828df",
+          "elevation": 6.978572743738951,
+          "absoluteEye": 8.539574
+        }
+      ]
+    }
+  }
+}

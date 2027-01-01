@@ -1,0 +1,56 @@
+{
+  "id": "ref-83b47946f5211eee",
+  "url": "https://www.rightmove.co.uk/house-prices/details/85cbdaaf-ef8e-4d73-8386-f0eb6b0d64f0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a9b2c716f/100916285/a9b2c716f61172098b8d8ee85761b40c_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "27fa4c7a35c6210e3ac7211240136cc85d8d86852bf842e6f22afd8f58da5fbd",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreyfive": {
+      "name": "The five gables towards the local centre",
+      "targets": [
+        "w502718607",
+        "w502718608",
+        "w502718609",
+        "w833358848"
+      ],
+      "context": [
+        "w502718611",
+        "w620818159"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Five slate gables, staggered front beds and timber porches, keyed to the gap behind the three-storey pair and the school-side shop beyond. Elevated survey perspective. Exposure date unverified. Source credit Rightmove · 89 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-965.07951,3897.59481],
+        "view": [-954.4640844657984,3894.711627604136],
+        "heading": 74.80485,
+        "pitch": 0.03494,
+        "rollDeg": 0,
+        "vfov": 38.94129,
+        "zoom": 2.1703978503760246,
+        "viewSize": [1180,788],
+        "eyeHeight": 4.606138052020627,
+        "eyeY": 15.15396
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "179a20d83d68ffa673c2b8520ebcfbdef9225927fad43a88756f429ee35279a9",
+          "elevation": 10.547821947979372,
+          "absoluteEye": 15.15396
+        },
+        {
+          "version": "after",
+          "sha256": "8844e62143ae25bcb71e46751cb12ef9fc88bd8e90221388eef24557a7041bd8",
+          "elevation": 10.547821947979372,
+          "absoluteEye": 15.15396
+        }
+      ]
+    }
+  }
+}

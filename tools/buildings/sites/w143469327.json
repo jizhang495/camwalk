@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Dental",
+      "address": "39 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://cambridge.dental/contact-us/",
+      "windows": "The practice confirms cycle parking through the passage to the right of its front door. Its interior photography shows a chequered floor, a blue seat, arched shelving and planting. The layout behind the two clear front windows is an estimate. https://cambridge.dental/wp-content/uploads/2021/04/Decor-with-a-difference1.png"
+    },
+    {
+      "name": "Entrance to Anderson Court",
+      "source": "https://www.geograph.org.uk/photo/4124267",
+      "windows": "N Chadwick, 28 May 2014. There are seven upper sashes, a blue panelled door under a square fanlight, a pale beam under the last two windows and a window in the brick return. The square head and red lintels are clearer at the edge of the photograph of 30 April 2016. https://www.geograph.org.uk/photo/5011499"
+    }
+  ],
+  "issues": [
+    "Cambridge Private Medical Clinic also gives No. 39 as its address. No access is added to the practices, other rooms or private approach along w143469276. https://www.cambridge-medical.co.uk/location",
+    "The council records an illuminated board on the front wall in appeal 22/02361/ADV, allowed on 19 June 2023. John Sutton’s photograph of 7 March 2021 places it over the two middle ground-floor sashes. The lettering and size are estimated from this view and an undated close-up. https://www.geograph.org.uk/photo/6771861 https://mynextdentist.co.uk/practice/cambridge-dental https://democracy.cambridge.gov.uk/documents/s64477/Greater%20Cambridge%20Shared%20Planning%20-%20CCC%20Appeals%20Report%2027.11.2023.pdf#page=3",
+    "EA 2022 supports the low 8.2 m ridge behind the parapet. The rear openings, chimney pots, passage dimensions and colour of the darker brick are estimates. The Newnham Croft appraisal of 2013 describes Nos. 39–43 in §4.1.5. https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=8"
+  ],
+  "photoViews": [
+    "geograph-4124265#streets-ca/newnham-parade",
+    "geograph-4124265#streets-ca/newnham-parade-4x",
+    "geograph-4124267#streets-ca/newnham-dental-row",
+    "geograph-6771861#streets-cb/newnham-clare-bend"
+  ]
+}

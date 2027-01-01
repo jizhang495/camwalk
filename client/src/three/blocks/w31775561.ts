@@ -2,7 +2,6 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
   arc,
-  brick,
   clear,
   dark,
   edge,
@@ -16,13 +15,14 @@ import {
   zinc,
 } from '../regional/mathsCentreParts'
 import { sheet, type P3 } from '../regional/placeParts'
+import { faulkesGates, gatehouseBuff as brick } from './faulkesGates'
 import type { BuildingDetail } from './types'
 
 // Faulkes Gatehouse by Edward Cullinan Architects, 2001: offices and a seminar room in
 // a drum, with the stair in a brick tower cut off at a slope, and a gated way between them.
 // Measured: outline and roof heights, Environment Agency 1 m lidar, December 2019.
 // Plans and east elevation: cms.cam.ac.uk/faulkes-gatehouse. Court side, courses, slot
-// window and roof: photograph of June 2001 on cms.cam.ac.uk/history-construction-cms-buildings.
+// window and roof: 2001 photograph on cms.cam.ac.uk/history-construction-cms-buildings.
 // The real passage is open by day. Here its gates are shut, because the whole outline is solid.
 const middle: [number, number] = [-974.87, -653.5],
   // The tower stands on -Z, to the north
@@ -31,7 +31,7 @@ const middle: [number, number] = [-974.87, -653.5],
   low = 5.1,
   top = 12.1,
   /** Edges of the passage, from the south. */
-  gate: [number, number] = [1.62, 2.12]
+  gate: [number, number] = [1.62, 2.47]
 
 /** Shallow barrel, highest along the middle. */
 const roof = (x: number) => 14 - 0.022 * (x + 1.2) ** 2
@@ -59,35 +59,28 @@ function drum(k: Kit) {
   }
   for (const y of [9.6, 8.735, 7.895, 6.225])
     hoop(k, r - 0.26, r + 0.05, -1.5 - pier, 1.5 + pier, y - 0.095, y + 0.095, stone)
+  const slot = 0.163,
+    m = a + slot
   for (const s of [-1, 1]) {
     const span = (p: number, q: number): [number, number] => (s > 0 ? [p, q] : [-q, -p])
     arc(k, r, ...span(1.5, a), low, 9.6, brick)
     arc(k, r, ...span(b, Math.PI), low, 9.6, brick)
-    arc(k, r, ...span(a, b), 9.05, 9.6, brick)
-    hoop(k, r - 0.3, r + 0.04, ...span(a, b), 8.95, 9.13, stone)
-    // Gates of upright bars, below a dark ceiling
-    hoop(k, r - 0.92, r - 0.29, ...span(a, b), 9, 9.05, 'matte:#4a4a47')
-    for (const t of span(a, b)) {
-      const p = (d: number, y: number): P3 => [d * Math.sin(t), y, d * Math.cos(t)]
-      sheet(k, [p(r, low), p(r - 0.92, low), p(r - 0.92, 9.05), p(r, 9.05)], brick)
-    }
-    const mid = (a + b) / 2
-    arc(k, r - 0.9, ...span(a, b), low, 9.05, 'matte:#4a4a47')
-    k.at(0, 0, 0, s * mid, () => {
-      const y = k.ground(0, r)
-      for (let x = -1.62; x < 1.63; x += 0.18) k.box(x, y + 1.32, r - 0.3, 0.035, 2.5, 0.035, edge)
-      for (const v of [0.18, 2.5]) k.box(0, y + v, r - 0.3, 3.3, 0.07, 0.05, edge)
-      for (const x of [-1.66, 0, 1.66]) k.box(x, y + 1.35, r - 0.3, 0.09, 2.7, 0.09, steel)
-    })
+    // A wide architrave spans the office side and the tower recess.
+    // The lower pair of lights line up with the taller slot above.
+    hoop(k, r - 0.3, r + 0.04, ...span(a, b), 8.377, 8.621, stone)
+    arc(k, r, ...span(a, b), 8.619, 8.83, brick)
+    arc(k, r, ...span(m + slot, b), 8.83, 9.6, brick)
+    arc(k, r - 0.16, ...span(a, m + slot), 8.83, 9.56, dark)
+    hoop(k, r - 0.267, r + 0.03, ...span(a, m + slot), 9.55, 9.74, stone)
+    arc(k, r - 0.12, ...span(a, m + slot), 9.73, top + 0.04, glass)
+    for (const t of [a, m, m + slot])
+      k.at(0, 0, 0, s * t, () => {
+        k.box(0, 9.195, r - 0.096, 0.068, 0.72, 0.158, steel)
+        k.box(0, 10.923, r - 0.08, 0.068, 2.391, 0.112, steel)
+      })
   }
-  // Upper floor in plain brick, with a tall slot of glass above the passage
-  const slot = 0.13
-  for (const s of [-1, 1]) {
-    const mid = (s * (a + b)) / 2 + s * 0.06
-    arc(k, r - 0.12, mid - slot, mid + slot, 9.7, top + 0.6, glass)
-    k.at(0, 0, 0, mid, () => k.box(0, 11.2, r - 0.08, 0.07, 3, 0.1, steel))
-  }
-  const m = (a + b) / 2 + 0.06
+  faulkesGates(k, r)
+  // Upper floor in plain brick, with a tall slot of glass above the passage.
   arc(k, r, -m + slot, m - slot, 9.6, top, brick)
   arc(k, r, m + slot, 2 * Math.PI - m - slot, 9.6, top, brick)
   hoop(k, r - 0.3, r + 0.03, 0, 2 * Math.PI, top, top + 0.08, edge)

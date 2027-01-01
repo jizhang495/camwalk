@@ -1,0 +1,110 @@
+{
+  "id": "geograph-5005672",
+  "url": "https://www.geograph.org.uk/photo/5005672",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Stulp_Field_Rd_-_geograph.org.uk_-_5005672.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "03e28fdc12cc82fce0712b672cd1e2c83f42efd8f1b5bc5c3578af031d6a2ad1",
+  "download": "https://s0.geograph.org.uk/geophotos/05/00/56/5005672_b5cbe339.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bg/ctnstulpsouth": {
+      "name": "Looking down Stulpfield Road from Coton Road",
+      "targets": [
+        "w201593325",
+        "w201593318",
+        "w4159703",
+        "w179424802",
+        "w179424796"
+      ],
+      "context": [
+        "w4159701",
+        "w201629971",
+        "w179316452",
+        "w4159713"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "The far end wall and orange brick terrace align with the house on the right. The camera is estimated at the road mouth, below the rounded coordinates. The lamp column and hedge lie to the right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1842.61,2527.636],
+        "view": [-1847.4388801831574,2537.519416219947],
+        "heading": 206.0394,
+        "pitch": -0.045934,
+        "rollDeg": 1.2924,
+        "vfov": 32.1745,
+        "zoom": 2.6606887797512906,
+        "viewSize": [640,426],
+        "eyeHeight": 1.7395718382597014,
+        "eyeY": 13.65
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e5996d896be557a6d16cca95aba16dbaea8e6a5b7eae6c75bf45508a09d9bc6",
+          "elevation": 11.910428161740299,
+          "absoluteEye": 13.65
+        },
+        {
+          "version": "after",
+          "sha256": "82d9492231d3c9d49f3adfa9c5771408b07aab0eeb975653c6ea3d72b0dd0ff6",
+          "elevation": 11.910428161740299,
+          "absoluteEye": 13.65
+        }
+      ]
+    },
+    "streets-bg/ctnstulpsouth-4x": {
+      "name": "Looking down Stulpfield Road from Coton Road · 4×",
+      "targets": [
+        "w201593325",
+        "w201593318",
+        "w4159703",
+        "w179424802",
+        "w179424796"
+      ],
+      "role": "support",
+      "context": [
+        "w4159701",
+        "w201629971",
+        "w179316452",
+        "w4159713"
+      ],
+      "cameraBlock": "B799",
+      "status": "Zoom control",
+      "note": "Closer inspection from the same camera position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1842.61,2527.636],
+        "view": [-1848.4661957114154,2536.94755045036],
+        "heading": 212.1665,
+        "pitch": 0.061654,
+        "rollDeg": 1.2924,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.7395718382597014,
+        "eyeY": 13.65
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0461699f6198de135b4c3d5a55f2f276be905cbfd01317b5a4ecea5062403f21",
+          "elevation": 11.910428161740299,
+          "absoluteEye": 13.65
+        },
+        {
+          "version": "after",
+          "sha256": "4fd5d46b7e7415f83a518044fc3943a436e10efe87adfa48ebd33d2b4909997b",
+          "elevation": 11.910428161740299,
+          "absoluteEye": 13.65
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-91ddb8d30a127d74",
+  "url": "https://www.radcliffeandrust.co.uk/property/flat-purpose-built-25-berwick-place-trumpington-cambridge/",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Photo/%5B3%5D/iiz-CQ47gE-W5gkydDHqow.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9091636e52277e0ce1890a0204e77c0940528981187f9f286b4e45abeebe08b2",
+  "width": 1624,
+  "height": 1080,
+  "views": {
+    "streets-bd/kestrelberwick": {
+      "name": "Berwick Place from the turn on Osprey Drive",
+      "targets": [
+        "w620818161"
+      ],
+      "context": [
+        "w833358848",
+        "w133489287",
+        "w453561028",
+        "w453557412"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "The open steel pergola at the nearest corner fixes the view. The red gable beyond the long wing and the line of pitched roofs beyond the right wing support the match. Corrected verticals and the difference between the mapped kerb and the photographed parking apron limit the pavement fit. Local comparison only. Source credit Radcliffe & Rust · 25 Berwick Place.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-846.201,3837.341],
+        "view": [-850.2101754986707,3827.0976357176532],
+        "heading": 338.625,
+        "pitch": 0.06612,
+        "rollDeg": 0,
+        "vfov": 76.602,
+        "zoom": 0.9715696238604251,
+        "viewSize": [1218,810],
+        "eyeHeight": 1.2773060312867113,
+        "eyeY": 13.097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b833e177b7872ea8bd986c26d0a9a6f24d30e8e98442dfc63cd3d6b50431b48",
+          "elevation": 11.819693968713288,
+          "absoluteEye": 13.097
+        },
+        {
+          "version": "after",
+          "sha256": "d908cd0bcd3c82c334f8f17d172df17be82e6b0f4cd8a2a5848a9631b56cc321",
+          "elevation": 11.819693968713288,
+          "absoluteEye": 13.097
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "geograph-6130962",
+  "url": "https://www.geograph.org.uk/photo/6130962",
+  "photographer": "John Sutton",
+  "date": "2019-04-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7c7c1cd6b538a2168ab062035d468543f55f5865e4cd1671221c1fae44404b71",
+  "download": "https://s0.geograph.org.uk/geophotos/06/13/09/6130962_0afb1b56.jpg",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-cd/ctnvergewest": {
+      "name": "Merton Barn from the western footway",
+      "targets": [
+        "w4159702"
+      ],
+      "context": [
+        "w179316457",
+        "w201115570"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The cabinet, thatched end and projecting oriel place the camera on the west pavement at about 1.8 m. The masonry at the hedge and narrow cabinet also appear in the views of November 2021 and May 2026. The separation between the two buildings is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1608.94823,2390.05985],
+        "view": [-1607.572852046043,2379.14617346623],
+        "heading": 7.18274,
+        "pitch": 0.055886,
+        "rollDeg": 1.11778,
+        "vfov": 34.29009,
+        "zoom": 2.487275787422795,
+        "viewSize": [896,1120],
+        "eyeHeight": 1.879744003660175,
+        "eyeY": 11.43364
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "91ab5dcc77bc0e1ff9e31950d7201cad81d0a49d05e45cb1b6fe99f9bc1aaf08",
+          "elevation": 9.553895996339826,
+          "absoluteEye": 11.43364
+        },
+        {
+          "version": "after",
+          "sha256": "204ea2a10d902d7bddd5091877bacf9249f43092974c9af255bf41bbdb09cdd5",
+          "elevation": 9.553895996339826,
+          "absoluteEye": 11.43364
+        }
+      ]
+    }
+  }
+}

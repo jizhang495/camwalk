@@ -1,0 +1,90 @@
+{
+  "id": "ref-52894e42b76c8ae5",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2019/P31116076m.html",
+  "date": "2019-03-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "58698c5b402cedb1111a9b160b814c3ecca8bf9cb90ee01c9eb348e7444e5aac",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-cc/pyh-west": {
+      "name": "Y House behind the western pines",
+      "targets": [
+        "w1050828643"
+      ],
+      "context": [
+        "w176195841",
+        "w176195874"
+      ],
+      "cameraBlock": "F010",
+      "fit": "estimated",
+      "note": "Cambridge 2000 labels this view 83 Gough Way but explains the original house remains. Fit to the flat parapets, timber and narrow angled glass from public footpath w27102436. The pine trunks and upper roof stepping are less certain. Source credit Cambridge 2000, photograph P31116076m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1612.209,172.829],
+        "view": [-1601.3067719682963,174.29236049718833],
+        "heading": 97.64488,
+        "pitch": 0.011867,
+        "vfov": 19.92508,
+        "zoom": 4.3684269064853805,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6199993158042432,
+        "eyeY": 7.5291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71999b4837cb5594d4e753e4f762f6a22293b2e7dff98c0f10571c824a816fb0",
+          "elevation": 5.9091006841957565,
+          "absoluteEye": 7.5291
+        },
+        {
+          "version": "after",
+          "sha256": "3d6bdcfc206f546b238c15012ab03081bacab59c5905fa1195ae517def741ef1",
+          "elevation": 5.9091006841957565,
+          "absoluteEye": 7.5291
+        }
+      ]
+    },
+    "streets-cc/pyh-west-4x": {
+      "name": "Y House behind the western pines at 4×",
+      "targets": [
+        "w1050828643"
+      ],
+      "role": "support",
+      "context": [
+        "w176195841",
+        "w176195874"
+      ],
+      "cameraBlock": "F010",
+      "status": "Zoom control",
+      "note": "Same viewpoint magnified 4×. Check the depth of the projecting upper volume, finish and glazing. Source credit Cambridge 2000, photograph P31116076m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1612.209,172.829],
+        "view": [-1601.3067719682963,174.29236049718833],
+        "heading": 97.64488,
+        "pitch": 0.011867,
+        "vfov": 5.02885,
+        "zoom": 17.473724844677456,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6199993158042432,
+        "eyeY": 7.5291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "daf756a6c3d88e39dba6a854558f4300978ec80dbb7b1438d2c8c5ce9fa47777",
+          "elevation": 5.9091006841957565,
+          "absoluteEye": 7.5291
+        },
+        {
+          "version": "after",
+          "sha256": "7f78182358f6899218c7d7a844f1f61f2db27c07b1a9f745595fbfa514869492",
+          "elevation": 5.9091006841957565,
+          "absoluteEye": 7.5291
+        }
+      ]
+    }
+  }
+}

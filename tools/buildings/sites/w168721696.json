@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "43 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/65189257-538d-426b-ad64-bb7cc78db4a2",
+      "windows": "A similar white bay and part of the arch appear beyond a parked vehicle on the neighbouring half."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The side opening is largely obscured by the parked vehicle."],
+  "photoViews": [
+    "ref-56342c090344e9b3#streets-bu/elfleda-44"
+  ]
+}

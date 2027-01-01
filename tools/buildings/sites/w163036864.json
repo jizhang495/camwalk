@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 16 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f45b8f12-b6c4-4ac2-9e2b-6c6c955521a3",
+      "windows": "The dormer and large brick room sit to the left. Above the white door and glazed side panel a narrow opening sits in white horizontal boarding. Two concrete tracks lead to the lower garage.",
+      "address": "16 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Carisbrooke Road, no. 16, brick front and side garage (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main peak is about 7.3 m high. A lower roof occupies the wing on the right and starts about 4 m back from the front."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale photograph is undated. The 2022 surface model does not confirm the large flowering crown at its former size. The rear and exact garden layout are estimated."
+  ],
+  "photoViews": [
+    "ref-f4a187ba60b573eb#streets-bx/pcaris16"
+  ]
+}

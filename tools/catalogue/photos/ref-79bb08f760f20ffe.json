@@ -1,0 +1,48 @@
+{
+  "id": "ref-79bb08f760f20ffe",
+  "url": "https://tea-apothecary.co.uk/cdn/shop/files/IMG_1649.jpg?v=1743168847&width=1000",
+  "aliases": [
+    "https://tea-apothecary.co.uk/pages/about-us"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3d2bd007619b1eb8452f0c13b4accdfaeccefae9c476eb4bf0de6a8155d18ea",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-cg/ms-tea": {
+      "name": "Tea Apothecary · 22A Magdalene Street",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "The operator’s undated street view shows a pair of low displays and the two blue leaves. The room remains closed, with sky reflections, daylight, shelves and lamps estimated from this and the other gallery views. Source credit Tea Apothecary · Magdalene Street shop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-123.848,-706.668],
+        "view": [-131.26560980539762,-698.545250171594],
+        "heading": 222.402,
+        "pitch": -0.04982,
+        "vfov": 34.3,
+        "zoom": 2.4865123923032364,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.5922786719799014,
+        "eyeY": 3.896
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c56df3a7056bd21bc8233fc1280f9f1e464dd0d81574ecacaec974c23658907",
+          "elevation": 2.3037213280200985,
+          "absoluteEye": 3.896
+        },
+        {
+          "version": "after",
+          "sha256": "473ada6216692203c06c04f6d38f4c420348e34ada3d5e23879fde5e266e780d",
+          "elevation": 2.3037213280200985,
+          "absoluteEye": 3.896
+        }
+      ]
+    }
+  }
+}

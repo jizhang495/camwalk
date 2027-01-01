@@ -12,8 +12,9 @@ import { length, yawOf } from '../streetPlan'
 // "Four storey blocks of flats in an Art Deco style", Kite appraisal, 2014:
 //   https://www.greatercambridgeplanning.org/media/zjzh4vxb/the-kite-conservation-area-appraisal.pdf
 // Outline: OpenStreetMap. Heights and the order of the parts: Environment Agency 1 m lidar.
-// The bows south of the tall centre, the north wing, the court side and the closed
-// archway are estimated from the parts that the photographs show.
+// N Chadwick photographed the upper bow on 28 May 2014, Geograph 4040435.
+// The bows south of the tall centre, the north wing, the court side and the
+// depth of the entrance passage remain estimates.
 // The smooth buff brick is paler and more even than old Cambridge stock.
 const brick = 'paintedStock:#b2a281',
   dark = 'paintedStock:#776a57',
@@ -373,12 +374,14 @@ const park: Section[] = [
   { kind: 'stair', a: 16.5, b: 21, bay: [1.2, 10.6, 0.9] },
   { kind: 'brick', a: 21, b: 31.5, bows: [24.4, 28.2], lights: [...small(22, 3), ...small(30.6, 3)] },
   { kind: 'stair', a: 31.5, b: 37, bay: [1.4, 10.8, 0.9] },
-  { kind: 'terrace', a: 37, b: 43.5, lights: terraceLights(37.2, 43.5, -1) },
-  { kind: 'centre', a: 43.5, b: 49.5, bows: [46.9], lights: [...small(44.6, 4), ...small(48.8, 4)] },
+  // Across the lawn, two pairs of bows flank the taller stair bay.
+  // https://www.onthemarket.com/details/19416322/
+  { kind: 'brick', a: 37, b: 43.5, bows: [40.45], lights: small(37.96, 3) },
+  { kind: 'centre', a: 43.5, b: 49.5, bows: [44.85], lights: small(48.03, 4) },
   { kind: 'centre', a: 49.5, b: 54.5, bay: [1.4, 12.2, 0.8] },
   { kind: 'centre', a: 54.5, b: 57, lights: small(55.7, 4) },
-  { kind: 'brick', a: 57, b: 61.5, lights: [...small(58, 3), ...wide(60, 3, 1.4)] },
-  { kind: 'brick', a: 61.5, b: 67, bows: [64], lights: small(66.2, 3) },
+  { kind: 'brick', a: 57, b: 61.5, bows: [59.68] },
+  { kind: 'brick', a: 61.5, b: 67, bows: [64.46], lights: small(66.43, 3) },
   { kind: 'stair', a: 67, b: 72, bay: [1.2, 10.8, 0.75] },
   { kind: 'terrace', a: 72, b: 77, lights: terraceLights(72.2, 77, -1) },
   { kind: 'brick', a: 77, b: 83, bows: [79.6], lights: small(82.1, 3) },
@@ -397,7 +400,6 @@ const road: Section[] = [
   },
   { kind: 'low', a: 14, b: 18.5, bay: [1, 8.8, 0.7] },
   { kind: 'low', a: 18.5, b: 23, bows: [20.2], lights: wide(22.3, 3, 0.95) },
-  { kind: 'low', a: 30.5, b: 37, bows: [33.6], lights: [...small(31.4, 3), ...small(36, 3)] },
 ]
 const long = 34.8
 /** North front, in metres from the east end. */
@@ -453,8 +455,7 @@ function step(k: Kit, x: number, s: -1 | 1, from: number, tall: Section['kind'])
 function parkRange(k: Kit) {
   for (const part of park) section(k, part)
   step(k, 10.5, -1, 6.2, 'brick')
-  step(k, 37, 1, 6.2, 'brick')
-  step(k, 43.5, -1, 6.2, 'centre')
+  step(k, 43.5, -1, 8.4, 'centre')
   step(k, 57, 1, 8.4, 'centre')
   step(k, 72, 1, 6.2, 'brick')
   step(k, 77, -1, 6.2, 'brick')
@@ -474,8 +475,7 @@ function parkRange(k: Kit) {
     )
   }
   slope(4.7, 10.5, 'terrace')
-  slope(10.5, 37, 'brick')
-  slope(37, 43.5, 'terrace')
+  slope(10.5, 43.5, 'brick')
   slope(43.5, 57, 'centre', 15)
   slope(57, 72, 'brick')
   slope(72, 77, 'terrace')
@@ -546,6 +546,141 @@ function wingRoof(k: Kit, a: number, b: number, eaves: number, peak: number, d: 
   k.rod(a, peak + 0.02, -d, b, peak + 0.02, -d, 0.09, slate, 6)
 }
 
+// The drive off Mill Road leads to a private court. The five lights of
+// the shallow bow sit directly over its concrete lintel.
+// N Chadwick, 28 May 2014, https://www.geograph.org.uk/photo/4040435
+function millArch(k: Kit, a: number, b: number) {
+  const h = 4.165
+  const mid = (a + b) / 2
+  const bay: Vec2[] = [
+    [27.57, 0],
+    [28.09, 0.433],
+    [29.719, 0.433],
+    [30.283, 0],
+  ]
+  const stoneBand = 'portland:#b3a995'
+  const width = b - a
+  const back = 5.64
+
+  // Fit the three sides individually. The spandrel follows the same
+  // plan as the glass and the thin sill which turns around it.
+  wall(k, a, b, 8.55, [], { from: h })
+  for (let i = 0; i < 3; i++) {
+    const p = bay[i],
+      q = bay[i + 1],
+      w = length(p, q)
+    k.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, yawOf(p, q), () => {
+      flat(k, 0, 4.941, 0, w, 0.671, stoneBand)
+      light(k, { x: 0, y: 5.264, w, h: 2.585, rows: 5, tint: 'glass:#667382' }, 0.006, brick, false)
+      flat(k, 0, 8.135, 0, w, 0.572, brick)
+      for (const y of [5.239, 7.894]) flat(k, 0, y, 0.033, w, 0.068, stone)
+      cope(k, -w / 2 - 0.019, w / 2 + 0.019, 8.456)
+    })
+  }
+  sheet(
+    k,
+    bay.map(([x, z]): P3 => [x, 8.431, z]),
+    lead
+  )
+  sheet(k, bay.map(([x, z]): P3 => [x, 4.609, z]).reverse(), stoneBand)
+  k.box(mid, h + 0.227, 0.033, width, 0.454, 0.124, 'portland:#948b7e')
+  for (const dx of [-1.19, -0.688, 0.534, 1.23]) flat(k, mid + dx, h + 0.301, 0.098, 0.025, 0.276, '#70675a')
+
+  // Keep the closed gate at the same depth as the original. The floor
+  // slopes across the opening and the brick bands continue inside.
+  deck(k, a, b, -back, 0.007, h, 'portland:#989184')
+  const z = -1.5
+  for (const side of [-1, 1]) {
+    k.at(side < 0 ? a : b, 0, side < 0 ? 0 : -back, (-side * Math.PI) / 2, () => {
+      wall(k, 0, back, h, [])
+      for (const x of [1.398, 4.244]) {
+        k.cyl(x, 3.046, 0.076, 0.151, 0.151, 0.124, iron, 9, Math.PI / 2)
+        k.cyl(x, 3.046, 0.144, 0.109, 0.109, 0.039, 'light:#e4d4ae', 9, Math.PI / 2)
+      }
+    })
+    const x = mid + (side * width) / 4
+    for (const y of [0.498, 1.396, 2.321]) k.box(x, y, z, width / 2 - 0.028, 0.053, 0.051, iron)
+    for (let i = 0; i <= 11; i++)
+      k.box(x + ((i - 5.5) * (width / 2 - 0.071)) / 11, 1.388, z, 0.032, 2.105, 0.035, iron)
+    k.box(x - side * (width / 4 - 0.089), 1.267, z + 0.037, 0.087, 0.214, 0.063, iron)
+  }
+  const path = (x: number, d: number): P3 => [x, 0.258 + (x - a) * 0.016 - d * 0.006, d]
+  sheet(k, [path(a, 0.018), path(b, 0.018), path(b, -back), path(a, -back)], 'asphalt:#777775')
+  flat(k, mid, h / 2, -back, width, h, '#353736')
+  flat(k, mid, 2.396, -back + 0.023, width - 0.081, 2.947, 'brick:#777063')
+  flat(k, mid + 0.36, 1.623, -back + 0.042, 1.413, 2.404, '#494e4c')
+}
+
+function millEntry(k: Kit, x: number, level: number, porch: number) {
+  k.box(x, level - 0.165, 0.243, 1.48, 0.328, 0.776, 'stone:#908c83')
+  if (porch > 0) k.box(x, level + 2.143, porch / 2 - 0.035, 1.676, 0.154, porch + 0.107, stone)
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.496, level + 1.035, -0.051, 0.086, 2.064, 0.063, white)
+    k.box(x + s * 0.106, level + 1, -0.054, 0.028, 0.471, 0.048, iron)
+  }
+  k.box(x - 0.74, level + 1.315, 0.034, 0.137, 0.249, 0.061, iron)
+  flat(k, x - 0.74, level + 1.363, 0.067, 0.106, 0.111, 'metal:#999c97')
+}
+
+function millApproach(k: Kit) {
+  const left = 26.409,
+    right = 30.893
+  const door = (x: number, y: number): Light => ({ x, y, w: 1.104, h: 2.061, cols: 2, tint: 'glass:#383b38' })
+  wall(k, 23, left, 8.55, [door(24.466, 0.321), { x: 24.6, y: 3.51, w: 0.799, h: 1.384, rows: 2 }], {
+    sill: false,
+  })
+  millEntry(k, 24.466, 0.321, 0.59)
+  for (const x of [23.772, 25.16]) k.cyl(x, 1.083, 0.434, 0.063, 0.069, 2.68, white, 8)
+  pipe(k, 26.148, 7.924)
+  millArch(k, left, right)
+
+  // One blind is visible immediately behind the broad first-floor pane.
+  // The opaque lining screens the private rooms from passers-by.
+  const blind: Light = { x: 34.114, y: 3.401, w: 1.9, h: 1.688, rows: 3, tint: 'plateGlass:#b3c5c7' }
+  wall(
+    k,
+    right,
+    37,
+    8.55,
+    [
+      door(31.868, 0.399),
+      { x: 34.137, y: 0.779, w: 2.041, h: 1.562, cols: 2, rows: 3 },
+      { x: 31.791, y: 4.075, w: 0.631, h: 1.064, rows: 2 },
+      { x: 31.786, y: 6.822, w: 0.644, h: 1.211, rows: 3 },
+      blind,
+      { x: 34.069, y: 6.383, w: 1.921, h: 1.649, rows: 3 },
+    ],
+    { grooves: false }
+  )
+  k.box(blind.x, 4.238, -0.459, 2.143, 1.974, 0.039, '#413f3a')
+  for (const side of [-1, 1]) {
+    k.box(blind.x + side * 0.956, 4.245, -0.284, 0.019, 1.718, 0.351, '#7e7667')
+    k.box(blind.x, 4.245 + side * 0.852, -0.284, 1.92, 0.021, 0.351, '#8a867c')
+  }
+  k.box(blind.x, 4.472, -0.211, 1.966, 1.328, 0.031, '#bcb6a5')
+  k.box(blind.x, 3.825, -0.194, 1.963, 0.044, 0.036, '#8c8676')
+  millEntry(k, 31.868, 0.399, 0)
+  k.box(33.949, 2.562, 0.126, 6.09, 0.176, 0.451, 'portland:#afa898')
+  k.cyl(31.051, 1.29, 0.257, 0.164, 0.177, 2.422, stone, 10)
+  pipe(k, 32.733, 7.744)
+  for (const [x, w] of [
+    [31.786, 0.764],
+    [34.069, 2.052],
+  ]) {
+    k.box(x, 8.13, 0.061, w, 0.123, 0.32, lead)
+    flat(k, x, 8.233, 0.043, w, 0.112, cream)
+  }
+  for (const [a, b] of [
+    [23, 27.54],
+    [30.31, 31.398],
+    [32.204, 32.996],
+    [35.146, 37],
+  ]) {
+    k.box((a + b) / 2, 7.813, 0.128, b - a, 0.079, 0.122, white)
+  }
+  k.box(30, 8.537, -0.074, 14, 0.095, 0.282, lead)
+}
+
 function millRoadWing(k: Kit) {
   for (const part of road) section(k, part)
   // The front turns 3 degrees from the tower and stands proud of its far side.
@@ -561,66 +696,7 @@ function millRoadWing(k: Kit) {
     [1.25, 9.16],
     [0.4, 8.8],
   ])
-  // Balconies set back above the ground storey, with the archway at their east end
-  const gate = { x: 28.6, w: 3.4, h: 3.02 }
-  cutFace(
-    k,
-    [
-      [23, foot],
-      [gate.x - gate.w / 2, foot],
-      [gate.x - gate.w / 2, gate.h],
-      [gate.x + gate.w / 2, gate.h],
-      [gate.x + gate.w / 2, foot],
-      [30.5, foot],
-      [30.5, 3.45],
-      [23, 3.45],
-    ],
-    [corners({ x: 25, y: 0.95, w: 2.2, h: 1.25 })],
-    brick
-  )
-  light(k, { x: 25, y: 0.95, w: 2.2, h: 1.25, cols: 3, rows: 2 }, 0.11, brick, true)
-  k.box((23 + gate.x - gate.w / 2) / 2, 2.52, 0.024, gate.x - gate.w / 2 - 23, 0.13, 0.05, dark)
-  k.box(gate.x, gate.h + 0.12, 0.03, gate.w + 0.5, 0.24, 0.08, stone)
-  for (const s of [-1, 1])
-    k.at(gate.x + (s * gate.w) / 2, 0, -0.8, (-s * Math.PI) / 2, () => {
-      flat(k, 0, (gate.h + foot) / 2, 0, 1.6, gate.h - foot, brick)
-    })
-  sheet(
-    k,
-    [
-      [gate.x - gate.w / 2, gate.h, -1.6],
-      [gate.x + gate.w / 2, gate.h, -1.6],
-      [gate.x + gate.w / 2, gate.h, 0],
-      [gate.x - gate.w / 2, gate.h, 0],
-    ],
-    'brick:#8a6f55'
-  )
-  flat(k, gate.x, (gate.h + foot) / 2, -1.6, gate.w, gate.h - foot, '#2b2a28')
-  for (const s of [-1, 1]) {
-    const x = gate.x + (s * gate.w) / 4
-    for (const y of [0.45, 1.4, 2.4]) k.box(x, y, -1.5, gate.w / 2 - 0.06, 0.06, 0.05, iron)
-    for (let i = 0; i < 9; i++) k.box(x + (i - 4) * 0.19, 1.42, -1.5, 0.03, 2, 0.03, iron)
-  }
-  deck(k, 23, 30.5, 0, -0.8, 3.45, 'stone:#b9b1a0')
-  k.at(0, 0, -0.8, 0, () => {
-    const doors = [24.9, 28.6].flatMap((x) => [
-      { x, y: 3.5, w: 2.4, h: 2.15, cols: 3 },
-      { x, y: 6.15, w: 2.4, h: 2, cols: 3 },
-    ])
-    wall(k, 23, 30.5, 8.6, doors, { from: 3.4, sill: false })
-    k.box(26.75, 6, 0.38, 7.5, 0.16, 0.86, stone)
-  })
-  for (const y of [3.45, 6.1]) {
-    for (const h of [0.08, 1]) k.box(26.75, y + h, -0.03, 7.5, 0.05, 0.05, white)
-    for (let i = 0; i <= 24; i++) k.box(23.05 + i * 0.309, y + 0.54, -0.03, 0.028, 0.9, 0.028, white)
-  }
-  // White eaves over the balconies
-  k.box(26.75, 8.6, -0.36, 7.5, 0.16, 0.92, white)
-  for (const [x, s] of [
-    [23, 1],
-    [30.5, -1],
-  ])
-    k.at(x, 0, -0.4, (s * Math.PI) / 2, () => flat(k, 0, 6, 0, 0.8, 5.3, brick))
+  millApproach(k)
   // The set-back storey next to the tower has its own low slope.
   sheet(
     k,

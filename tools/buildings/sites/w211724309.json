@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "2 Green End",
+      "address": "2 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724309",
+      "windows": "A shallow roof runs along the narrow footprint. A hedge partly hides the low brick face on the approach to April Cottage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "Fen Ditton conservation area appraisal, 2006. The undated photograph at paragraph 7.57 shows the approach to April Cottage, with a tall stack near the centre and a small high window on the gable. The hipped pair stands across the bend."
+    }
+  ],
+  "issues": [
+    "The original two-storey front dominated the approach to April Cottage. The regional height record and the visible roof beside the hedge support a much lower house.",
+    "Only part of the roof and entrance garden can be seen on the right of the council photograph. The 2022 Environment Agency regional height record gives eaves of 2.9 m and ridge height of 4.9 m. Opening positions, materials and the rear elevation are estimates.",
+    "The house remains private."
+  ]
+}

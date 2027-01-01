@@ -1,0 +1,51 @@
+{
+  "id": "ref-d0b2ecea417b8691",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a0b269d3-80b9-4d13-a535-f4169de29804",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a1cf6b12a/170592128/a1cf6b12a130b27fe6504994ee4b4d1c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "481f661e587bae3fca3c7c64b274ece41eb1d4afa0cc36edb65316f122c0c944",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ce/occ71": {
+      "name": "Cranesbill Close · trellis and shutter pair at the turn",
+      "targets": [
+        "w641607144",
+        "w721089015",
+        "w552133304",
+        "w721087502"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The yellow brick gable, hipped side window and trellis fix the corner. The two white shutters belong to Nos. 69 and 71. The next dormer row recedes sharply at right. Source credit 71 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-280.205166,-3309.901066],
+        "view": [-279.1891002433518,-3298.9480933268774],
+        "heading": 174.700056,
+        "pitch": 0.158921,
+        "vfov": 54.425438,
+        "zoom": 1.4922419396742512,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.8624805030013185,
+        "eyeY": 10.499657
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a55bdd0e2fc0b3276c4d3851910af4a0a6509efefdda228b67b4fb1b28d2e55",
+          "elevation": 8.63717649699868,
+          "absoluteEye": 10.499657
+        },
+        {
+          "version": "after",
+          "sha256": "55cdffa0ee05b2252a4141e166dc2789d6553b8cf6250fe255f8b280bf73fe72",
+          "elevation": 8.63717649699868,
+          "absoluteEye": 10.499657
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "ref-685274e5e7528234",
+  "url": "https://www.rightmove.co.uk/house-prices/details/27fdaaab-708c-4817-8ad4-dfb98143d4db",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0b63074f2/88107867/0b63074f235ff04af6c76c8d0b04b871_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1119b32744ff7a289baccf18924282a9a4f09f7fa6a7801c641dc7cb7f83b4f",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bv/oxbowavenue": {
+      "name": "178 Osprey Drive towards Forester Road",
+      "targets": [
+        "w995663269",
+        "w860629817",
+        "w860629816",
+        "w860629819",
+        "w860629818",
+        "w860629822",
+        "w860629820"
+      ],
+      "context": [
+        "w500805698",
+        "w694358304",
+        "w1030362345"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Looking past the four-storey apartment entrance towards the three closely spaced pairs. This later photograph resolves a completed third level above the lower survey returns. The skew of verticals is estimated. Source credit Rightmove · 178 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-953.024,4169.595],
+        "view": [-963.9859338218942,4168.680665879226],
+        "heading": 274.768,
+        "pitch": 0.19019,
+        "rollDeg": 0,
+        "vfov": 60.056,
+        "zoom": 1.327550650793432,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.9653970012664796,
+        "eyeY": 13.409
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "852c7bcf2817ad821be5ece1e836a925c39bd042c28d38d6e5bd82b260a83382",
+          "elevation": 11.443602998733521,
+          "absoluteEye": 13.409
+        },
+        {
+          "version": "after",
+          "sha256": "17e289aac22fbcb82cad92e596758e43bd6a593e3b6178e647d6723366afeb72",
+          "elevation": 11.443602998733521,
+          "absoluteEye": 13.409
+        }
+      ]
+    }
+  }
+}

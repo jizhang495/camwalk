@@ -1,0 +1,54 @@
+{
+  "id": "ref-74d5b896370b160f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a3016e55-74ad-4a23-929e-b73126a3b0a5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/cdf5752b2/17329272/cdf5752b298b762ea5c1626928ca0480_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fdda3895a963b4a52c340fa9790a7918b089e895a342f75d37ea7f4ec49d7f79",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cg/pling39": {
+      "name": "Lingholme Close, recess and skylights of the adjoining houses",
+      "targets": [
+        "w885693260",
+        "w885693259"
+      ],
+      "context": [
+        "w885693262",
+        "w126289973",
+        "w885693261"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "Paired with No. 38. Its porch, rooflight and sill heights and the adjoining dark hanging tiles are visible. The bench, hedge and lattice are historical street-side details whose current positions are uncertain. The adjoining house past the pair is retained for context. Source credit Rightmove, 39 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-486.1124,-1974.5763],
+        "view": [-491.9002144060756,-1965.2220921553546],
+        "heading": 211.7467,
+        "pitch": 0.07442,
+        "vfov": 48.5265,
+        "zoom": 1.7023513646446053,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.488862231159203,
+        "eyeY": 11.767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9bb9f85bf5dff2768a555fd3be21c1a3feffc2dc47d9a0799d531097b012d42",
+          "elevation": 10.278137768840796,
+          "absoluteEye": 11.767
+        },
+        {
+          "version": "after",
+          "sha256": "33ae7f43ba6f3f0049c60dde415acf7b191f1686f5c2f98c10a25540f2ceb9b8",
+          "elevation": 10.278137768840796,
+          "absoluteEye": 11.767
+        }
+      ]
+    }
+  }
+}

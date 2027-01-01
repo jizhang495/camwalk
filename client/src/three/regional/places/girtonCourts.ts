@@ -2,13 +2,19 @@ import type { Feature } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { box, on } from '../churchillCollegeGrids'
+import { ashCourt, ashGym, coveredWalk, swimmingPool } from '../girtonAshCourt'
+import { buff, cloister, cloisterGarden, gardenFront, poolFront } from '../girtonCloister'
+import { chapelRooms, early, hospitalRoof, woodlandsCorner, woodlandsEave } from '../girtonDormers'
 import { archive } from '../girtonDuke'
+import { russet, tiles } from '../girtonJoinery'
+import { newWing } from '../girtonNewWing'
 import { chair, table } from '../girtonReading'
+import { westRange } from '../girtonSocialHub'
 import { stanley } from '../girtonStanley'
-import { burnt, clay, hood, lights, ranges, red } from '../girtonWaterhouse'
+import { ranges, red } from '../girtonWaterhouse'
 import { pave, pitched, walls } from '../placeParts'
 import type { Place } from '../placePainters'
-import { hole, level, pierced, quad } from '../wychfieldParts'
+import { glass, hole, level, pierced, quad } from '../wychfieldParts'
 import { campbell, courtTables, laurels } from './plans/girtonCourts'
 
 // Girton College, Huntingdon Road. The early rooms, Stanley Library and
@@ -20,41 +26,6 @@ import { campbell, courtTables, laurels } from './plans/girtonCourts'
 // b4224293. EA 2022 1 m composite bounds where present. The precise rhythm of
 // openings, private doors, roof junctions, materials and plant are estimates.
 // No new route through any enclosed rooms, including the glazed cloister.
-
-function cloister(k: Kit, site: Feature) {
-  // The lower run joins the tall hall wall and turns back to the steps.
-  // No EA estimate on this narrow outline.
-  ranges(k, site, {
-    eaves: 3.66,
-    ridge: 4.83,
-    floors: 1,
-    bays: { 0: 1 },
-    roofs: [
-      [7, 3, 0, 0],
-      [2, 2.64, 1.5, 0, 0, 0.94],
-    ],
-    side(k, { w }, base, i) {
-      if (i !== 7 && i !== 1) return false
-      const n = i === 7 ? 22 : 15,
-        pitch = w / n
-      const openings = []
-      for (let j = 0; j < n; j++) {
-        const x = (j + 0.5 - n / 2) * pitch
-        const pane = hole(x, pitch - 0.65, 0.63, 2.15, 0.24)
-        openings.push(pane)
-        lights(k, pane, 3, clay, 'glass:#344347')
-        hood(k, x, 2.86, pitch - 0.63, 0.44, clay)
-        if (j > 0) {
-          k.box(x - pitch / 2, (base + 2.97) / 2, 0.064, 0.38, 2.97 - base, 0.23, red)
-          k.box(x - pitch / 2, 2.82, 0.066, 0.49, 0.16, 0.31, clay)
-        }
-      }
-      pierced(k, [-w / 2, w / 2], [base, 3.66], openings, red)
-      k.box(0, 3.51, 0.05, w, 0.14, 0.21, burnt)
-      return true
-    },
-  })
-}
 
 // The court was replanted in 2018. The College's July 2022 programme
 // shows the laurel bed flanked by dark metal folding chairs.
@@ -154,30 +125,30 @@ function service(
 }
 
 export default {
-  paint: campbellCourt,
+  *paint(k) {
+    yield* campbellCourt(k)
+    yield* cloisterGarden(k)
+    yield* ashCourt(k)
+  },
   homes: {
     w155223718: cloister,
 
+    w155223721: westRange,
+
     // Early court. The short ends of Old Wing abut Orchard and Hospital.
-    // Private steps w155223798 meet the middle of edge 7 and w155223782
-    // reaches the third bay of the rear wall (edge 22).
-    w155223721: (k, b) =>
-      ranges(k, b, {
-        eaves: 10.1,
-        ridge: 13.9,
-        bays: { 1: 3, 3: 2, 5: 1, 7: 'wdw', 9: 1, 11: 2, 13: 1, 16: 3, 18: 3, 22: 'wwd' },
-        roofs: [
-          [1, 9.25, 0, 35.7, 3],
-          [7, 6.2, 0, 0, 0, 2.81],
-          [16, 10, -0.03, 0, 0, 3.4],
-          [22, 6, 0, 0, 0, 2.6],
-        ],
-      }),
     w155223722: (k, b) =>
       ranges(k, b, {
-        eaves: 10.1,
+        eaves: 7.51,
         ridge: 13.1,
-        bays: { 1: 'www..wwwwwwwwwwwwwwwwwwww', 7: 6, 9: 2, 11: 4, 15: 'wwwdwww', 16: 2, 17: 'www..', 18: 2 },
+        floors: 2,
+        cover: tiles,
+        wall: russet,
+        side(k, { w, h }, base, i) {
+          if (i !== 1) return false
+          early(k, w, base, h, false)
+          return true
+        },
+        bays: { 7: 6, 9: 2, 11: 4, 15: 'wwwdwww', 16: 2, 17: 'www..', 18: 2 },
         roofs: [
           [1, 7.94, 1.49, 0, 7],
           [9, 10, 0, 0, 0, 2.92],
@@ -186,9 +157,17 @@ export default {
       }),
     w155223723: (k, b) =>
       ranges(k, b, {
-        eaves: 10,
+        eaves: 7.51,
         ridge: 13.1,
-        bays: { 5: 2, 8: 2, 9: 'd', 10: 15, 12: 7, 13: 2, 14: 2, 16: 5, 18: 2 },
+        floors: 2,
+        cover: hospitalRoof,
+        wall: russet,
+        side(k, { w, h }, base, i) {
+          if (i !== 10) return false
+          early(k, w, base, h, true)
+          return true
+        },
+        bays: { 5: 2, 8: 2, 9: 'd', 12: 7, 13: 2, 14: 2, 16: 5, 18: 2 },
         roofs: [
           [10, 7.55, 8.2, 0, 5],
           [14, 11, 0, 0, 0, 2.44],
@@ -211,18 +190,7 @@ export default {
     w155223765: stanley,
 
     // Lower ranges on the service side of the cloister.
-    w155223725: (k, b) =>
-      ranges(k, b, {
-        eaves: 3.8,
-        ridge: 6.4,
-        floors: 1,
-        bays: { 1: 3, 3: 1, 4: 2, 6: 'wdw', 7: 'wwww..' },
-        roofs: [
-          [7, 10.11, 0, 0],
-          [1, 7.6, 0, 0, 0, 2.43],
-          [3, 8, 0, 0, 0, 1.31],
-        ],
-      }),
+    w155223725: swimmingPool,
     w155223728: (k, b) =>
       ranges(k, b, {
         eaves: 5.3,
@@ -253,7 +221,23 @@ export default {
         ridge: 8.3,
         floors: 2,
         // Centre the door on the private steps w155223787. The bay spacing is estimated.
-        bays: { 0: 1, 1: 1, 12: 6, 14: 'wwwdww.' },
+        wall: buff,
+        bays: { 0: 1, 1: 1 },
+        side(k, { w }, base, i) {
+          if (i === 7) {
+            const slit = hole(0, 0.413, 3.68, 1.93, 0.198)
+            pierced(k, [-w / 2, w / 2], [base, 8.3], [slit], buff)
+            glass(k, slit, -0.189, { frame: '#bfa98e', bar: 0.039 })
+            return true
+          }
+          if (i === 12) {
+            gardenFront(k, w, base)
+            return true
+          }
+          if (i !== 14) return false
+          poolFront(k, w, base)
+          return true
+        },
         roofs: [],
       }),
 
@@ -261,13 +245,15 @@ export default {
     // Woodlands Court and the paired stair ends looking onto Orchard Drive.
     w155223732: (k, b) =>
       ranges(k, b, {
-        eaves: 10.5,
+        eaves: 7.85,
         ridge: 12.9,
-        bays: { 0: 5, 2: 2, 4: 4, 6: 2, 8: 'www...', 10: '..dww', 11: 6, 12: 1, 14: 2, 15: 'd.', 16: 4 },
+        floors: 2,
+        cover: tiles,
+        wall: russet,
+        side: (k, { w, h }, base, i) => chapelRooms(k, w, base, h, i),
+        bays: { 10: '..dww', 12: 1, 14: 2, 15: 'd.' },
         roofs: [
           [0, 7.91, 0, 46.3, 5],
-          [2, 5.9, 0, 0, 0, 2.15],
-          [6, 5.9, 0, 0, 0, 2.15],
           [14, 10, 3.47, 0, 0, 2.56],
         ],
       }),
@@ -275,29 +261,29 @@ export default {
       ranges(k, b, {
         eaves: 10.3,
         ridge: 12.9,
+        cap: woodlandsEave,
+        cover: tiles,
+        wall: russet,
+        side(k, { w }, base, i) {
+          if (i === 20) {
+            quad(k, -w / 2, w / 2, base, woodlandsEave, 0, russet)
+            return true
+          }
+          if (i !== 21) return false
+          woodlandsCorner(k, w, base)
+          return true
+        },
         // The private steps on w155223788 come up to the last bay of edge 17.
-        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wwwd', 19: 6, 21: 3 },
+        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wwwd', 19: 6 },
         roofs: [
-          [3, 7.5, 19.63, 26.64, 5],
+          [3, 7.5, 7.87, 26.64, 4],
           [1, 6.1, 0, 0, 0, 2.29],
           [5, 6.1, 0, 0, 0, 2.29],
           [13, 8, 0, 0, 0, 2.21],
           [17, 10.9, 0, 0, 0, 2.47],
         ],
       }),
-    w155223737: (k, b) =>
-      ranges(k, b, {
-        eaves: 9.5,
-        ridge: 12.5,
-        later: true,
-        bays: { 0: 1, 2: 2, 4: 7, 6: 3, 8: 8, 10: 2, 13: 2, 15: '..wwwwwwwwwwwwwww', 17: 2 },
-        roofs: [
-          [15, 8.29, 2.5, 14.42, 4],
-          [2, 6, 0, 0, 0, 2.52],
-          [6, 6, 0, 0, 0, 2.65],
-          [10, 6, 0, 0, 0, 2.52],
-        ],
-      }),
+    w155223737: newWing,
     w155223738: archive,
     w155223740: (k, b) =>
       ranges(k, b, {
@@ -313,8 +299,8 @@ export default {
 
     // Ash Court return, pool and gym. Leave attached walls blank.
     w155223764: service(5.73, 6.22, 0, 3, 7.92, [0], red),
-    w273081503: service(3.2, 4, 1, 7, 4.71, [], red),
-    w274229458: service(3, 3, 3, 17, 2.97, [2, 15], red),
+    w273081503: ashGym,
+    w274229458: coveredWalk,
     w155223745: service(2.76, 3.45, 1, 1, 5.1, [0], 'brick:#925947'),
     w155223746: service(2.53, 2.53, 1, 2, 2.7, [0, 1], 'metal:#807d78'),
     w61568822: service(3.8, 6.1, 0, 6, 9.45, [0, 1, 4], 'brick:#a16651'),

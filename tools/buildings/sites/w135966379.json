@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "45a Fallowfield",
+      "address": "45a Fallowfield, Cambridge CB4 1PE",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A short return extends into the garden. The recessed entrance sits to the right of the casements beneath a single low roof."
+    }
+  ],
+  "issues": [
+    "The surface model shows a ridge around four metres and one flat return behind each half. Their depth, the window frames and the brick finish are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

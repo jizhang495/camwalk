@@ -1,0 +1,51 @@
+{
+  "id": "ref-fe7293cc8c143ff7",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/95a0f93b-33b9-f642-a36e-ab8857ea12f0",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-g"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea13f9d83a15505ef6901be5726f51b7b7f19906d96e34a2a3a06f81411f3c31",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bx/pavglawn": {
+      "name": "Pavilion G from the south lawn",
+      "targets": [
+        "w12861696"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-19 at 12:18, iPhone 7, 28 mm equivalent. Eastward angle from the perimeter walk. Fit to brick corners, lantern and the entrance under two open vents. Distances, lawn level and roll approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1090.51742825,-637.47781194],
+        "view": [-1081.8324366431304,-644.228435673301],
+        "heading": 52.14298255,
+        "pitch": 0.10426245,
+        "rollDeg": 1.74947013,
+        "vfov": 42.88768808,
+        "zoom": 1.9535859123061539,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.197811855658032,
+        "eyeY": 7.77143964
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63c8e774d62f36ef62d8cff7e8c1f1e6b23b783d11ec4cc92f86642dba6b048e",
+          "elevation": 5.5736277843419675,
+          "absoluteEye": 7.77143964
+        },
+        {
+          "version": "after",
+          "sha256": "11ec0722d4b3f499a664595fa13440f4b30afc44ead6ddabdeac72a4571731c4",
+          "elevation": 5.5736277843419675,
+          "absoluteEye": 7.77143964
+        }
+      ]
+    }
+  }
+}

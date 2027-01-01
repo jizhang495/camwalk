@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 18 Lexington Close, photograph undated",
+      "address": "18 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d8a165ce-aa10-4c0c-9094-2f4d62bef2a9",
+      "windows": "The entrance has pale green panels and a narrow glazed sidelight. A white two-bar fence runs around the light shingle drive. The brick end faces the shared path."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A falling rear surface reaches nearly 3 m beyond the mapped back. The end ridge has a 7 m return near its middle."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 18 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192550",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph has no recorded day. The dish on the upper wall may have moved. The extent of the rear addition follows the survey."
+  ],
+  "photoViews": [
+    "ref-3ef4420762901501#streets-cf/plex18"
+  ]
+}

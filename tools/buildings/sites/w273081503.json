@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College gym on Ash Court",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2014/P31563869e.html",
+      "windows": "The low strip behind the covered walk appears between two larger accommodation bays. The 15 March 2014 photograph shows a metal cap and narrow horizontal band above the walk. The contemporary gym photograph shows light walls and an equipment room. https://www.girton.cam.ac.uk/sports-facilities"
+    }
+  ],
+  "issues": [
+    "The walk and parked vehicles screen most of this building. The earlier small service building and gym use are retained. The higher roof kerb and the proportions of the high windows are approximate. The close control is to check the interface with the colonnade.",
+    "No clearly visible exercise space or exterior door within the matched view. Do not infer general access to the facilities."
+  ],
+  "photoViews": [
+    "ref-472925bf6f0ca965#streets-bl/girtonash"
+  ]
+}

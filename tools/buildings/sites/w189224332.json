@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 22 Carisbrooke Road sale archive, 2021-04-07",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5e9e357e-c4d8-46be-854d-39f86971bdc7",
+      "windows": "Three separate groups of lights occupy the pale boarded upper front. A shallow tiled slope covers a narrow entrance beside a brick pier. A lower canopy spans the drive.",
+      "address": "22 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Cambridge application 22/01858/HFUL, 2022",
+      "source": "https://plota.co.uk/application/199046",
+      "windows": "The nearby decisions list records consent at No. 22 to convert the garage, add a gate and change the roof from flat to pitched."
+    },
+    {
+      "name": "Carisbrooke Road, no. 22, front lights and carport (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge near 7 m extends across the pair. A low, distinct roof stands beside the gable and a second part extends behind the main wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The roof and entrance follow the 2021 photograph. A 2022 consent allows changes to the side roof and gate. Their completion remains unconfirmed. The blue car, bin and hedge follow the 2021 view. Daytime occupancy is estimated."
+  ],
+  "photoViews": [
+    "ref-8c3afc1e437eddc7#streets-by/pcaris22b"
+  ]
+}

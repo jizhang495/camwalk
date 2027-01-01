@@ -1,0 +1,43 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/55fd9312-66e8-47b1-b841-2ee0b9dfacd7",
+      "description": "10 Ring Fort Road via Rightmove. EXIF 8 February 2022. South return, curved entrance hood, signs and pale pavers at the Iceni Way junction."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/74ff5846-75c2-493a-b6ea-3af4d05f5af9",
+      "description": "2 Ring Fort Road via Rightmove. Undated detail looking up at the cream stair, its metal hood, landing windows, soldier course and corner gutter."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/94863c2f-a0ee-4e27-bcd2-ac7c4ee772d4",
+      "description": "20 Ring Fort Road via Rightmove. EXIF 9 March 2020. Winter view of the two upper balconies, stepped eaves and pink projections."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757917",
+      "description": "Mapped footprint of w868757917. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/45801651",
+      "description": "One-way Iceni Way arm from the west terrace, including its block-paved approach."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1395035010",
+      "description": "The footway remains open inside the line of street trees."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. Ring Fort Road, Iceni Way return. Cream stair wrapping the Iceni junction, black doors under a curved hood and a dark downpipe at the brick seam. A salmon bay separates pairs of windows on the side. On Ring Fort Road, the view shows a lilac stack, two balcony decks and the green cabinet. Restored blue poles, rail and signs beside the corner.",
+    "The February 2022 photograph supports pale block paving and the no-entry sign at this junction. Road markings, utility labels, gable and rear openings are uncertain. Main doors remain closed."
+  ],
+  "photoViews": [
+    "ref-41a6f107a99f4eef#streets-ca/ore10",
+    "ref-ac7b24153a5fae54#streets-ca/ore20",
+    "ref-d0d54cac35ce60a6#streets-ca/ore22"
+  ]
+}

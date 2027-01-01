@@ -1,0 +1,44 @@
+{
+  "frontages": [
+    {
+      "name": "OMED Health Cambridge Clinic",
+      "address": "Owlstone Medical, 162 Cambridge Science Park, Milton Road, Cambridge CB4 0GH",
+      "source": "https://omedhealth.com/cambridge-clinic/",
+      "windows": "A small waiting area is visible behind the dark metal door and side light. A white panel holds the arrival bell. Visitors ring for entry."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://omedhealth.com/cambridge-clinic/",
+      "description": "OMED Health lists the clinic at 162, with visitor parking and a bell. Owlstone Medical headquarters occupies a separate building at 183."
+    },
+    {
+      "url": "https://omedhealth.com/wp-content/uploads/2025/07/OHII-entrance.png",
+      "description": "OMED Health entrance photograph, in a July 2025 media directory. Brown brick, blue fascia, canopy, wall lamps, Owlstone Medical sign, door bell, meter cabinet and motorcycle. Photo date unknown."
+    },
+    {
+      "url": "https://omedhealth.com/wp-content/uploads/2025/07/Untitled-design-23.png",
+      "description": "OMED Health directions, in a July 2025 media directory. The approach to 161 and 162 shows the Excelitas sign, utility cabinets, tall conifer, low planting and white markings. Photo date unknown."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=12",
+      "description": "Bidwells, March 2026. The adjacent property brochure shows 162 across the drive, with two pitched ranges meeting at an angle, blue gables and a flat plant well."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original two-storey office gave the clinic a flat roof, a continuous band of windows over the visitor door and no forecourt. The 2022 Environment Agency TL4560 surface places the eaves near 3.4 m and the ridges near 6.1 m. The door position beside the plant well, the canopy depth and the other elevations are estimates.",
+    "The small waiting area is an estimate. Ring-for-entry access remains closed and the treatment rooms are screened. The operator photos include arrows and circles used only for directions.",
+    "The visitor apron faces w53024406 and w53024413. The service drive stays open. Paving, planting and the parked motorcycle are approximate."
+  ],
+  "photoViews": [
+    "ref-d847883912f25d4e#streets-bd/cy-162",
+    "ref-d847883912f25d4e#streets-bd/cy-162-4x",
+    "ref-da60eb33acbbe42f#streets-bd/cy-east"
+  ]
+}

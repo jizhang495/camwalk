@@ -1,0 +1,56 @@
+{
+  "id": "ref-453734cba15d2bf6",
+  "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_longroad/",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/PerseSchool_6694_0918-352x227-1.jpg"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2018-09-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e0d8bbb3aea5c4f26fd4f875082af54e96b9ec47ae021254873c88cdf73683f8",
+  "width": 352,
+  "height": 227,
+  "views": {
+    "streets-bo/perse-gate": {
+      "name": "The Perse · 1949 memorial gates from Hills Road",
+      "targets": [
+        "w4235911"
+      ],
+      "context": [
+        "w1418029866",
+        "w1418029863",
+        "w463106230",
+        "w1513761944"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Fit the open leaves, two capped piers, distant porch and central roof spire. Andrew Roberts, Trumpington Local History Group. The History of Long Road, second school entrance image pair. The Perse confirms the 1949 gates still stand in its 11 November 2026 Remembrance account. Estimate cap, foliage and chain heights. Existing private entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1586.6,2506.103],
+        "view": [1575.625881311348,2505.348865391736],
+        "heading": 273.93115,
+        "pitch": 0.090107,
+        "rollDeg": -0.1323,
+        "vfov": 58.2219,
+        "zoom": 1.3779947021932446,
+        "viewSize": [1056,681],
+        "eyeHeight": 1.62,
+        "eyeY": 11.245626463890073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94a3463c74349aaa722eee554cd35034c75bb7c0ec7a22274295284f2ea1e26b",
+          "elevation": 9.625626463890072
+        },
+        {
+          "version": "after",
+          "sha256": "f06e60799e98e597261146cd654a0004727cb24025de6ae6900b436ca2f83486",
+          "elevation": 9.625626463890072,
+          "absoluteEye": 11.245626463890073
+        }
+      ]
+    }
+  }
+}

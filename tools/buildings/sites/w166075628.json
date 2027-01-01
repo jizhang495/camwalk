@@ -1,0 +1,44 @@
+{
+  "frontages": [
+    {
+      "name": "Olive AP Academy, reception and assembly hall",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://oliveacademies.org.uk/academies/oa-cambridge",
+      "windows": "The former Roger Ascham School has a tiled cross gable with paired blind arches, reddish brick dressings, deep divided lights and pale green doors. The higher hall behind has buttresses, casements and two small roof vents."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite DTM and last returns, 2022, TL4560. The ridge stands about 7.5 m high over the T-shaped hall and front range. The later flat-roofed wing to the rear reaches 3.2 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Roger_Ascham_School_main_building,_Cambridge.jpg",
+      "date": "2021-10-31",
+      "description": "Smb1001, CC BY-SA 4.0. Oblique view of the reception arches, upper louvre and diamonds, school sign, pale green doors, plinth tablet, cupboard and clipped hedge."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8",
+      "description": "Thalo Concept, 2025 heritage statement for Nixon Architecture. The older planning photographs show the timber screening, side of the assembly hall, ventilators, steps in the buttresses and attached rear range."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331937",
+      "description": "Historic England. The 1927 administration building and hall, staff range, kitchen and two blind arches, including the red brick plinth and stack treatment."
+    }
+  ],
+  "issues": [
+    "The classroom grounds and doors remain closed. The existing drive, footway and pedestrian gap are clear. Chimney positions, the hedge, secondary windows and the distance to the roadside fence are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-607df73394994313#streets-bm-current/oarear",
+    "ref-771af25750ca65d5#streets-bm-current/oafront",
+    "ref-771af25750ca65d5#streets-bm-current/oafront-4x"
+  ]
+}

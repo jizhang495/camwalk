@@ -1,0 +1,50 @@
+{
+  "id": "ref-c453d42842d5e3f4",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Unit-332-scaled-1-1024x768.jpg",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/property/unit-332-ground-floor/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8410be19b98f292e3107824335d881a9561b99e5056e09e19d0805a29438fa60",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cg/cy-332-suite": {
+      "name": "332 Cambridge Science Park, the ground-floor office",
+      "targets": [
+        "w32554638"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "Cambridge Science Park ground-floor letting photograph, uploaded November 2025. Column bases, ceiling lights and windows set the angle. Its position in the eastern wing is an estimate. The suite stays private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1715.737,-3315.3],
+        "view": [1720.2600303779848,-3325.327073162186],
+        "heading": 24.27927,
+        "pitch": -0.126633,
+        "rollDeg": 0.1921,
+        "vfov": 69.811808,
+        "zoom": 1.0996959369829582,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.925666657423971,
+        "eyeY": 7.9566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1e95439c4e68efa28ad7846a246529b342e03a65256ea6e1fab53021d0d9663",
+          "elevation": 6.030933342576029,
+          "absoluteEye": 7.9566
+        },
+        {
+          "version": "after",
+          "sha256": "d6cccecdf7f6333b1413dc5852e2c155544797588072bca85f80927f3a8ca119",
+          "elevation": 6.030933342576029,
+          "absoluteEye": 7.9566
+        }
+      ]
+    }
+  }
+}

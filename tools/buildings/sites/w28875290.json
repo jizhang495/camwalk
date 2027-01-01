@@ -1,0 +1,50 @@
+{
+  "references": [
+    {
+      "url": "https://www.aveva.com/en/about/news/press-releases/2026/aveva-to-invest-c-pound-30million-in-cambridge-research-and-development-hub-to-support-future-growth/",
+      "description": "AVEVA, 5 May 2026. Plans for occupation of 101 in phases during a major refit, with full opening expected in summer 2027."
+    },
+    {
+      "url": "https://miltonparishcouncil.gov.uk/wp-content/uploads/2026/01/Nov-2026-MPC-Agenda.pdf#page=4",
+      "description": "Milton Parish Council, November 2026 agenda, p. 4. Applications 26/03545/FUL and 26/03546/ADV concern roof lighting and new signs. Neither confirms installation."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=1",
+      "description": "JLL, July 2023 letting brochure 156016, cover photograph of the west escape stair, projecting roof and north curtain wall."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=2",
+      "description": "JLL, July 2023, p. 2. The glazed vestibule, paving, low bollards and vertical lettering at the entrance."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=3",
+      "description": "JLL, July 2023, p. 3. View from the first gallery through the private atrium to the parking court."
+    },
+    {
+      "url": "https://assets.savills.com/properties/C21EE4DC-A939-46E3-B9D6-E667AC5EC5F8/One%20Zero%20One%2C%20Cambridge%20Science%20Park.pdf",
+      "description": "Savills, One Zero One, earlier ground-floor particulars. The wider picture shows the full run of the external escape stair and the line of columns."
+    },
+    {
+      "url": "https://www.kingfisherlighting.com/uk/projects/car-park/cambridge-science-park/",
+      "description": "Kingfisher Lighting, Cambridge Science Park. Low edge lights and 1.1 m screened bollards."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The previous three-storey office had horizontal glazing but no entrance, stair or atrium. Keep the three floors. The north corner, west stair and lobby are based on the earlier letting photographs.",
+    "The earlier photographs and Environment Agency TL4560 surface put the west roof lip at about 13 m. The door and column locations, overhang and escape stairs are estimated. The north wing projects a few metres beyond the simplified outline and has matching collision geometry.",
+    "The 2026–27 refit may change exterior signs, office interiors and the entrance. Omit the old business directory, unconfirmed new signs and the proposed roof lighting. Retain a simplified private atrium with gallery glazing and drum lights. All office access remains closed.",
+    "Keep the service road w4013855, driveway w125421069, path w916823783 and road w42045366 clear. Street trees, shrubs, paving and bollards are estimated using earlier views."
+  ],
+  "photoViews": [
+    "ref-941096488f868fe6#streets-bo/cy-101-door",
+    "ref-c94199696b1a089f#streets-bo/cy-101-atrium",
+    "ref-d681774b33179d60#streets-bo/cy-101",
+    "ref-d681774b33179d60#streets-bo/cy-101-4x"
+  ]
+}

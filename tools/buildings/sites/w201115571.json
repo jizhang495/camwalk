@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=4",
+      "description": "The lower right photograph on page 4 of the April 2021 particulars shows the garden room, timber double doors and sidelights, pantiles, white wall, wheelbarrow and dense planting. Exposure undated."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=2",
+      "description": "Redmayne Arnold & Harris, Cambridge. The April 2021 sale particulars for No. 81 describe the studio at the end of the garden with roof lights under a vaulted roof."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7496261/1142173851/document-0.pdf#page=1",
+      "description": "Earlier particulars for No. 81 from the same agent, August 2019. The exterior photographs match the ones reproduced in the 2021 particulars. The floor plan gives 3.67 m across the front sitting room."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite survey, TL4055. A single low ridge lies across the garden ends and parallel to the mapped outbuilding. Its highest point stands about 3.5 m above the ground."
+    }
+  ],
+  "frontages": [
+    {
+      "name": "Garden studio",
+      "address": "Behind 81 Broadway, Grantchester",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=4",
+      "windows": "Two tall glazed timber leaves are flanked by narrower panes. Orange pantiles meet the white brick wall with red coping along the edge of the garden."
+    }
+  ],
+  "issues": [
+    "The studio is placed in the northern bay of the outbuilding from the position of the garden adjacent to No. 81. The rest of the long range is visible only in the survey. Its doors, roof light position, garden boundaries and planting are estimated.",
+    "The garden studio and adjoining bays remain private and closed."
+  ],
+  "photoViews": [
+    "ref-c5005b260cf000bd#streets-cc/ctnterracestudio"
+  ]
+}

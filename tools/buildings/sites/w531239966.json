@@ -1,0 +1,59 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Dove Drive",
+      "address": "1 Dove Drive, Trumpington, Cambridge",
+      "source": "https://www.bricksandlogic.co.uk/place/street/dove-drive-trumpington-cambridge-cb2",
+      "windows": "Grey frames, recessed upper louvre, square bay over low shrubs and a timber entrance with a folded metal hood. A white shutter closes the lower side link."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/20818066/#/photos/1",
+      "description": "haart Cambridge, Dove Drive. Four collectors on the front pitch, louvre, box window, timber hood, garage shutter and a lower link to the open parking bay. The same listing was advertised on Rightmove in November 2026. Exposure date unverified."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/20818066/#/photos/20",
+      "description": "haart Cambridge, Dove Drive. Pair of glazed doors, kitchen opening, weathering, the white garage door in the return, flagstones and timber garden studio."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/20818066/#/photos/2",
+      "description": "haart Cambridge. Sitting room from the bay towards the closed garden doors. The armchair, lamp, settee and low table are visible between pale walls."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/20818066/#/floorplans/1",
+      "description": "haart Cambridge, floor plan with orientation. The sitting room measures about 3.08 by 5.58 m and the adjoining garage is about 3.6 m wide inside."
+    },
+    {
+      "url": "https://www.bricksandlogic.co.uk/place/street/dove-drive-trumpington-cambridge-cb2",
+      "description": "Bricks & Logic, Dove Drive, Trumpington, CB2 9FW. Street addresses cross-checked with the mapped frontages."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_derivations/",
+      "description": "Trumpington Local History Group, derivations of street names. Dove Drive is the turn off Osprey Drive opposite the school, occupied from late 2017."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m LIDAR composite, 2022, TL4050. Last returns checked against ground level for the two roof heights, linked parking covers, rear gables and detached buildings."
+    },
+    {
+      "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "description": "OS OpenMap Local, October 2026. Generalised street and building outlines, used for independent checks. Contains OS data © Crown copyright and database rights 2026."
+    }
+  ],
+  "issues": [
+    "The first view showed a single flush face in brown brick with white small panes and a blue fanlight door. The photograph shows a projecting box beside a timber entrance, grey frames and a lower white garage door.",
+    "The previous rear looked across one uninterrupted lawn to a long wall of divided sash windows. The photograph places the pale terrace, two garden exits and a timber studio between enclosed boundaries.",
+    "The listing does not give a house number. The side lane, roof joins, garage on the right and orientation on the floor plan place this at No. 1. The 8.82 m main front, shutter span, kitchen glazing and position of the garden studio are fitted estimates. The lounge and worktop are visible behind glass. Keep the private doors, garden and garage closed."
+  ],
+  "photoViews": [
+    "ref-19eea353770f2765#streets-cg/doveone",
+    "ref-19eea353770f2765#streets-cg/doveone-4x"
+  ]
+}

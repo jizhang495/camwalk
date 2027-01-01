@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "7 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/43c0fce8-eca6-4b00-9354-a2b593c042e4",
+      "windows": "The long eaves and two chimney stacks tie the central pair to the outer two dwellings. The dark opening between 6 and 7 is visible under the set of narrow first-floor windows."
+    },
+    {
+      "name": "7 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9852b16d-0806-4708-abd5-6b55cf4a8f3f",
+      "windows": "The elevated view in the January 2024 advert shows the green and blue doors at 7 and 8 and the left edge of 9 behind the brown picket fence."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "A view dated 19 June 2020 in an October 2026 advert shows the four houses. A newer view in the January 2024 advert for 8a shows this green door beyond a parked car. The destination of the shared entrance is unknown. No through route is assumed."
+  ],
+  "photoViews": [
+    "ref-73de0b544c03e16a#streets-bz/whitehill-close-6a"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stulpfield Road south of Widnall Close",
+      "address": "6 Stulpfield Road, Grantchester",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pFmwxFyU1keP29T4obEXgw.pdf#page=1",
+      "windows": "The two upper casements differ in width. A short return wall supports the flat canopy over a pale panelled door. One small ground-floor window faces the side road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pFmwxFyU1keP29T4obEXgw.pdf#page=1",
+      "description": "Cheffins, Stulpfield Road, page 1. Undated view of the white door between short brick walls, its flat hood, a single handrail, exposed lawn and paired casements. The front of the terrace is visible across Widnall Close."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5005672",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Looking down Stulpfield Road, past the lamp and low hedge to the small hall window on the gable beyond Widnall Close. The shallow roof and short upper lights of the terrace are visible through the gap. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. Two low gables, about 6.6 m at the ridge. The northern stack and the roof setback agree with the corner seen across Widnall Close."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/",
+      "description": "Application 26/00125/HFUL at 6 Stulpfield Road concerns a rear extension. The record does not establish construction."
+    }
+  ],
+  "issues": [
+    "The view across the junction confirms the location. The brochure has no exposure date. The north gable follows the 2016 photograph. The proposed two-storey rear addition has no confirmed completion here.",
+    "The revised walls and garden edges also define the walking boundary. The homes are private with no public interior."
+  ],
+  "photoViews": [
+    "geograph-5005672#streets-bg/ctnstulpsouth",
+    "geograph-5005672#streets-bg/ctnstulpsouth-4x"
+  ]
+}

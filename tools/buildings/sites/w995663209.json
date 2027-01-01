@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "34 Deacon Drive",
+      "address": "34 Deacon Drive, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/details/19017133/",
+      "windows": "Three floors beneath a front gable. Two tall dark-framed lights on each upper floor, an entrance under a short canopy and a study light beneath the lower stone band."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19017133/",
+      "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16180651/",
+      "description": "Carter Jonas, Deacon Drive. The numbers on 27 and 29 identify the mirrored red brick pair, pale side wall of 25, dark doors, central shrubs, narrow strip between the paved drives and a grated drain. The text describes patio doors and a kitchen."
+    }
+  ],
+  "issues": [
+    "The first street comparison kept the detached spacing, entry side at No. 48 and window pairs. Its low hipped roofs, chimneys and two floors left out the narrow third storey, study canopy, stone panels and paved side drives.",
+    "The front, side windows and deep drive follow the detached type photographed at 48. Brick shade, panels, garden, wall details and door hand are inferred. This house has no direct close photograph.",
+    "The 3.91 m width inside No. 48 exceeds the mapped exterior. Allow about 0.29 m per side for the wall construction, keeping the mapped centre of each front. Rear wall depth and pitch are estimates. The access beside each house is for residents and the doors remain closed."
+  ]
+}

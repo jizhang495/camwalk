@@ -1,0 +1,52 @@
+{
+  "id": "ref-a5883b5db2864514",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d327f77b-7f36-4feb-9e67-c16b60612659",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0e484c66f/156237788/0e484c66f93e6df01651a4fd9193e21a.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "db95446b68089a4bc23b1b417fe64e3208ec05af1d3ee6b34d94d6cf2db9dc7e",
+  "width": 1024,
+  "height": 700,
+  "views": {
+    "streets-cf/ofr38": {
+      "name": "Ring Fort Road · gable and covered parking",
+      "targets": [
+        "w868757885",
+        "w868757884",
+        "w868757886",
+        "w868757887",
+        "w868757888"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. No. 38 and the gable at No. 36 place the camera on the opposite pavement. The blue lamp and the transition into the two gated bays at right help place the approach. Tree cover and vertical perspective correction leave the outer margins approximate. Source credit 38 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.672358,-3321.614054],
+        "view": [-55.98385597058747,-3324.213270106299],
+        "heading": 76.332184,
+        "pitch": 0.21564,
+        "vfov": 55.830478,
+        "zoom": 1.4482968804851744,
+        "viewSize": [1024,700],
+        "eyeHeight": 1.600002236386418,
+        "eyeY": 8.880044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e789d970c85377ea5eae278e69a79acd2db8835cb9b48dd5f2f1a7602256bbf",
+          "elevation": 7.280041763613582,
+          "absoluteEye": 8.880044
+        },
+        {
+          "version": "after",
+          "sha256": "ed70ead2a7c770f0b4c5d043dc43f018b95ae609a6a1a0e2c259a7dc79d88b09",
+          "elevation": 7.280041763613582,
+          "absoluteEye": 8.880044
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-a844f956b68a3d37",
+  "url": "https://www.afpconsult.co.uk/2014/03/the-perse-upper-school-cambridge/",
+  "aliases": [
+    "https://www.afpconsult.co.uk/wp-content/uploads/2014/03/Picture-002-scaled-e1717756448103-1296x729.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "567e3b471d4473bfac3f330fec7b526fb3abbe93d8acaf7da3fc62554dfdeade",
+  "width": 1296,
+  "height": 729,
+  "views": {
+    "streets-bk/perse-zinc": {
+      "name": "The Perse · North Block along the glazed east wall",
+      "targets": [
+        "w172265144"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "The engineer’s 2014 article shows the long glazed classroom wall, angled hopper windows, ventilation grilles and zinc return. The estimate fits mullions, floor edges, high eave and the Main Hall in the distance. The cropped near corner and louvre spacing carry the greatest uncertainty. Exposure date unknown. Source credit Andrew Firebrace Partnership · The Perse Upper School, Cambridge, Classroom Block C.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1522.702,2636.325],
+        "view": [1514.3343058896817,2629.184853273486],
+        "heading": 310.4741,
+        "pitch": 0.336148,
+        "rollDeg": 1.3133,
+        "vfov": 34.431,
+        "zoom": 2.476461152945625,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 12.37710267049074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "983842ef0d6574e14518f702d83bb75fa9d111b64d941aa22e6d4e201031c2a5",
+          "elevation": 10.757102670490738
+        },
+        {
+          "version": "after",
+          "sha256": "dc373367c5af2da1e1c5355f6096c83a155e815b4e56bf12c990f61745c815e6",
+          "elevation": 10.757102670490738,
+          "absoluteEye": 12.37710267049074
+        }
+      ]
+    }
+  }
+}

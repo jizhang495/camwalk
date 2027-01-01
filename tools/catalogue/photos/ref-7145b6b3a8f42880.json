@@ -1,0 +1,50 @@
+{
+  "id": "ref-7145b6b3a8f42880",
+  "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=2&view=FitV",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d0c1b30dee3e01fc46743722079d94f7ab33f2f7a8a49ae0e8bc9718a1b27e6f",
+  "width": 1143,
+  "height": 857,
+  "views": {
+    "streets-bq-current/cy-270a-hall": {
+      "name": "270A Cambridge Science Park, looking down into reception",
+      "targets": [
+        "w584488550"
+      ],
+      "role": "support",
+      "context": [
+        "w4013848"
+      ],
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "Interior control from the lower left photo of page 2 in the 26 February 2025 particulars. Estimated view from the first-floor edge towards the entrance. Private office access remains closed. Source credit Savills, 270 Cambridge Science Park Building A particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1702.54,-3691.72],
+        "view": [1700.7144413918704,-3680.872542428371],
+        "heading": 189.553,
+        "pitch": -0.5436,
+        "rollDeg": 0.362,
+        "vfov": 48.823,
+        "zoom": 1.6906608784667625,
+        "viewSize": [1143,857],
+        "eyeHeight": 5.540815065622331,
+        "eyeY": 12.307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "615d272885a71faab598a5ce671f05579b7d4e8ddcbbf0871ba216aa3f60e3df",
+          "elevation": 6.766184934377669,
+          "absoluteEye": 12.307
+        },
+        {
+          "version": "after",
+          "sha256": "d590e6473b641e0149a939ebdc41edbef5e9b8a7ebffce3d29db6e58458127c9",
+          "elevation": 6.766184934377669,
+          "absoluteEye": 12.307
+        }
+      ]
+    }
+  }
+}

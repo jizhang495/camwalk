@@ -1,10 +1,11 @@
 import type { Kit } from '../kit'
 import { brick, deck, felt, from, lead, range, rect, ribbon, shell } from '../regional/wolfsonParts'
+import { courtEnd } from '../regional/wolfsonFrontCourt'
 import type { BuildingDetail } from './types'
 
 // Alborada Building of Wolfson College, blocks A and B, beside the front court. Ferrey and
 // Mennim, 1977. Seen: east end with its red doors in the college guide to accommodation of
-// 2026 (section 4.1), south side in December 2020.
+// 2026 (section 4.1). South side in the undated gallery, December 2020 directory.
 // https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf
 // https://www.cambridge-colleges.co.uk/wolfson-college/
 // Measured: roof 5.9 m. Environment Agency lidar, December 2019.
@@ -26,10 +27,11 @@ const model: BuildingDetail = {
       const ring = rect(0, w, -10.95, 0)
       shell(k, ring, [-0.35, h], brick, [
         (d) => range(k, d, 'wwwwww', low),
-        (d) => range(k, d, 'wDw', low),
+        null,
         (d) => range(k, d, 'wwwwww', low),
         (d) => range(k, d, '.w', low),
       ])
+      k.at(w, 0, 0, Math.PI / 2, () => courtEnd(k, 10.95, h, 'alborada'))
       deck(k, ring, h - 0.05, felt)
       for (const x of [5, 7.4, 13]) k.box(x, h + 0.2, -5.6, 1.1, 0.5, 1.1, 'glass:#5b666c')
       const link = rect(-2.4, 0, -9.95, -7.3)

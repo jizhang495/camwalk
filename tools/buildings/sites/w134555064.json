@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Bradmore Court, Palmers Walk",
+      "source": "https://commons.wikimedia.org/wiki/File:Palmers_Walk_-_geograph.org.uk_-_8389316.jpg",
+      "windows": "Three levels of white-framed lights in buff brick. Three horizontal panes per opening, with a narrow stack by the stair and paired wider lights towards Petersfield. Dark horizontal courses run between the lower windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20090429/Agenda/Item%204.1%20-%20081575FUL%20Anglia%20Ruskin%20University%2C%20East%20Road.pdf#page=2",
+      "description": "Cambridge City Council planning committee, 29 April 2009, 08/1575/FUL. The site description identifies a three-storey residential block beside the university."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20090429/Agenda/Item%204.1%20-%20081575FUL%20Anglia%20Ruskin%20University%2C%20East%20Road.pdf#page=27",
+      "description": "The committee report on 08/1575/FUL, section 8.21, identifies the mature London planes along Bradmore Street. The tree opposite the junction follows the 2022 EA TL4555 first returns. Its position is approximate."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4704/10-1272%20ARU%20Cycle%20Shed%20Bradmore%20St.pdf#page=27",
+      "description": "Cambridge City Council, 10/1272/FUL, section 8.31 and street elevations on p. 48. The main living rooms face the campus."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-0762-ttca",
+      "description": "The July 2026 tree application describes a mature Robinia in a bed behind the parking area. The crown follows the lidar trace. The extent of any subsequent pruning is unknown."
+    }
+  ],
+  "issues": [
+    "The 21 August 2026 reference is from the Petersfield end. The replacement retains the former three storeys and fits the proportions of the pale frames and dark brick courses to that view. The 2022 Environment Agency TL4555 1 m roof planes place the street wall about 3.6 m behind the mapped line, allowing room for the hedge and the railings.",
+    "The northern return stops short of the full survey length to retain the rear gap beside the existing Swinhoe House. Rear openings, planting and the extent of the entrance court beyond the visible bend are approximate. The approach to the intercom is open. The flats stay closed.",
+    "The rail beside the Petersfield path stops before the mapped junction. Extending it across the full foreground of the 2026 view would obstruct the through route."
+  ],
+  "photoViews": [
+    "geograph-8389316#streets-bt/anu-palm",
+    "geograph-8389316#streets-bt/anu-palm-4x"
+  ]
+}

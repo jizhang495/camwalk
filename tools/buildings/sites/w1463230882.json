@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Present Made, north-east elevation facing the Milne gardens",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "A three-storey brick wall faces the garden screens. The upper apartment windows stand behind broad terraces, with a narrow metal railing at the edge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=47",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §§10.138–139. Block C faces the houses across a gap of about 22 m. Its fourth storey recedes by about 7 m."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    },
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    }
+  ],
+  "issues": [
+    "The previous full-height front concealed most of the row opposite in the matched elevated view. The fitted roof edge and section 10.138 of the planning report both support a setback on the fourth floor. The other elevations keep their existing wall line.",
+    "The 7 m setback is the planning dimension. Floor levels, terrace divisions and the position of rooftop equipment are estimates. The operator documents residents’ work, exercise and lounge spaces. Their exact locations are uncertain and no public access is implied.",
+    "The stepped profile applies to Block C, w1463230882. The adjacent park frontage w1463230885 already has its own recessed roof storey. Its existing bronze enclosure and the small service building w1463190785 were left as drawn."
+  ]
+}

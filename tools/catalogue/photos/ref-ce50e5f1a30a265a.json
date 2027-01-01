@@ -1,0 +1,56 @@
+{
+  "id": "ref-ce50e5f1a30a265a",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWCD-Eddington-Edition_Summer-2024_UPDATED.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "08466e17cce0b9a9cf84659263c55ce6d79d1323c53d0faafb119ecaca435173",
+  "width": 1035,
+  "height": 609,
+  "views": {
+    "streets-bw-current/pmg-play": {
+      "name": "Milne Gardens, the play area looking towards Gildenhowe",
+      "targets": [
+        "w906215727"
+      ],
+      "context": [
+        "w906215729",
+        "w1127507052",
+        "w1127507053",
+        "w1127507054",
+        "w1127507055",
+        "w1302322144",
+        "w1302322145",
+        "w1302322146",
+        "w1302322147"
+      ],
+      "cameraBlock": "B229",
+      "fit": "estimated",
+      "note": "Link only. Original embedded photograph on page 2, PDF image object 38. The newsletter reports the 13 July 2024 opening celebration but gives no exposure date. Roof corners on the rear of the eastern Gildenhowe terrace and the path determine a near-standing view at about 1.47 m above mapped ground. Current housing replaces the distant scaffolding. The crowd and temporary decorations belong to the event. Permanent play equipment and planting are the subjects. Source credit University of Cambridge, Eddington Edition, Summer 2024, printed page 2. New Playground at Eddington Opens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2085.71583,-2055.73952],
+        "view": [-2077.90849997324,-2063.488429462192],
+        "heading": 45.21517,
+        "pitch": -0.0572944,
+        "vfov": 36.619634,
+        "zoom": 2.318849644649328,
+        "viewSize": [1035,609],
+        "eyeHeight": 1.4717752410507217,
+        "eyeY": 19.8734
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4cb6329e85d0c205355f941d185e1e490edf75888a8aceef210912a79d4927d4",
+          "elevation": 18.40162475894928,
+          "absoluteEye": 19.8734
+        },
+        {
+          "version": "after",
+          "sha256": "d89f8a4a107cd919b77d08136772ac8dbd37fb696ff8e455f8d88ccfd37da927",
+          "elevation": 18.40162475894928,
+          "absoluteEye": 19.8734
+        }
+      ]
+    }
+  }
+}

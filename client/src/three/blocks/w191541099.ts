@@ -1,7 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import {
-  diningRoom,
   footway,
   front,
   gauged,
@@ -16,6 +15,7 @@ import {
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { pilaster, rect } from '../regional/mitreParts'
+import { blueBlind, bridgesRoom, cafeDoor, cafeName } from '../regional/bridgesCafe'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
 import { sashWindow } from './sashWindow'
@@ -31,7 +31,7 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/6011569 (9 December 2018)
 // https://www.geograph.org.uk/photo/5936320 (28 May 2018)
 // Roofs follow the 2022 lidar surface. The width of the side gable and the
-// yard side are estimates. The blind and the hanging board carry no name.
+// yard side are estimates. Current fittings follow https://www.bridgescambridge.com/.
 const brick = 'stock:#c2b8a3',
   blue = 'enamel:#64788c',
   blueDark = 'enamel:#4d6074',
@@ -63,8 +63,7 @@ function shopWindow(k: Kit, l: number, r: number, foot: number, panes: number) {
     w = r - l,
     x = (l + r) / 2,
     z = -0.1
-  diningRoom(k, l, r, sill, head)
-  k.box(x, (sill + head) / 2, z - 0.01, w, head - sill, 0.012, 'plateGlass:#a1b7be')
+  plate(k, rect(l, sill, r, head), [], 'plateGlass:#a1b7be', z - 0.01)
   for (let i = 0; i <= panes; i++)
     k.box(l + (w * i) / panes, (sill + head) / 2, z, 0.06, head - sill, 0.1, blue)
   for (const y of [sill + 0.03, head - 0.34, head - 0.03]) k.box(x, y, z, w, 0.06, 0.1, blue)
@@ -76,12 +75,13 @@ function shopWindow(k: Kit, l: number, r: number, foot: number, panes: number) {
     if (i) k.box(l + (w * i) / n, head - 0.18, z + 0.02, 0.025, 0.28, 0.04, blue)
   }
   k.box(x, sill - 0.04, 0.03, w + 0.06, 0.09, 0.2, blue)
-  k.box(x, foot + 0.33, 0.015, w - 0.1, 0.5, 0.04, 'enamel:#22282f')
+  k.box(x, foot + 0.332, 0.015, w - 0.015, 0.664, 0.07, 'paintedStock:#3b3b36')
 }
 
 const model: BuildingDetail = {
   id: 'w191541099',
   name: '20 Bridge Street',
+  aliases: ['Bridges Café', 'Bridges Cambridge', 'Bridges Juice Bar'],
   view: [24.5, -551.2, 33.6, -549.8, 5],
   wall: brick,
   roof: slate,
@@ -153,9 +153,9 @@ const model: BuildingDetail = {
       k.box(w / 2 + 0.1, 3.3, 0.08, w - 0.1, 0.36, 0.18, blue)
       k.box(w / 2 + 0.05, shop - 0.05, 0.2, w + 0.2, 0.12, 0.42, blueDark)
       k.box(w / 2 + 0.05, shop - 0.14, 0.13, w + 0.1, 0.08, 0.28, blue)
-      // Blue blind, rolled up in its box.
-      k.box(3.5, shop + 0.11, 0.16, 4.9, 0.18, 0.26, 'enamel:#1f4c9c')
-      k.box(3.5, shop + 0.04, 0.32, 4.8, 0.05, 0.08, 'matte:#2355ab')
+      cafeName(k, 3.54)
+      blueBlind(k)
+      bridgesRoom(k, g(0.3, 0.3))
     })
 
     // Splayed doorway under the square corner of the upper floors.
@@ -165,28 +165,7 @@ const model: BuildingDetail = {
         [x, half] = [v / 2, 0.52]
       plate(k, rect(0, base, v, shop), [rect(x - half, foot + 0.16, x + half, 3.02)], blue)
       for (const s of sides) k.box(x + s * (half + 0.12), 1.6, 0.04, 0.16, 2.9, 0.12, blue)
-      k.box(x, (foot + 3.02) / 2, -0.32, 2 * half, 3.02 - foot, 0.03, '#2b2622')
-      k.box(x, foot + 1.62, -0.24, 0.8, 1.5, 0.02, 'glass:#39434d')
-      for (const s of sides) k.box(x + s * 0.45, foot + 1.26, -0.22, 0.13, 2.2, 0.06, blue)
-      for (const y of [0.45, 2.42]) k.box(x, foot + y, -0.22, 0.8, y < 1 ? 0.62 : 0.12, 0.06, blue)
-      k.box(x, foot + 0.45, -0.18, 0.6, 0.4, 0.03, blueDark)
-      k.box(x + 0.34, foot + 1.2, -0.17, 0.04, 0.32, 0.05, 'metal:#b89a5e')
-      // Flat arch of the fanlight.
-      for (let i = 0; i < 6; i++) {
-        const [t, u] = [i, i + 1].map((j) => (Math.PI * j) / 6)
-        k.rod(
-          x + half * Math.cos(t),
-          2.62 + 0.34 * Math.sin(t),
-          0,
-          x + half * Math.cos(u),
-          2.62 + 0.34 * Math.sin(u),
-          0,
-          0.045,
-          blue,
-          5
-        )
-      }
-      k.box(x, foot + 0.09, -0.1, 2 * half + 0.5, 0.2, 0.62, 'stone:#b5ab97')
+      cafeDoor(k, x, foot)
       k.box(x, 3.3, 0.02, v, 0.36, 0.08, blue)
     })
     planes(k, [[pt(0, shop - 0.16, 0), pt(cut, shop - 0.16, 0), pt(0, shop - 0.16, cut)]], blueDark)
@@ -237,18 +216,19 @@ const model: BuildingDetail = {
         k.box((l + r) / 2, eaves - 0.05, 0.14, r - l, 0.14, 0.24, board)
       downpipe(k, 0.3, shop, eaves - 0.1, '#e8e6de', 0.1)
       downpipe(k, 0.3, foot, shop - 0.5, blue, 0.12)
-      k.box(6.95, 4.32, 0.02, 1.25, 0.2, 0.03, '#e9e8e2')
-      k.sign(6.95, 4.32, 0.037, 1.2, 0.17, 'PORTUGAL PLACE', '#e9e8e2', '#20231f', 0, {
+      k.box(v - 0.819, 4.32, 0.02, 1.308, 0.2, 0.03, '#e9e8e2')
+      k.sign(v - 0.819, 4.32, 0.037, 1.272, 0.17, 'PORTUGAL PLACE', '#e9e8e2', '#20231f', 0, {
         border: false,
         weight: 600,
         height: 0.66,
         pixelsPerMetre: 420,
       })
       const end = v - cut
-      plate(k, rect(0, base, end, shop), [rect(1.35, foot + 0.72, 6.35, 3.02)], blue)
-      shopWindow(k, 1.35, 6.35, foot, 5)
+      plate(k, rect(0, base, end, shop), [rect(1.35, foot + 0.72, v - 1.735, 3.02)], blue)
+      shopWindow(k, 1.35, v - 1.735, foot, 6)
       pilaster(k, 0.75, foot, 3.1, 0.42, blue)
-      pilaster(k, end - 0.42, foot, 3.1, 0.44, blue)
+      pilaster(k, v - 1.447, foot, 3.1, 0.357, blue)
+      cafeName(k, v - 2.297)
       k.box(v / 2, 3.3, 0.08, v, 0.36, 0.18, blue)
       k.box(v / 2, shop - 0.05, 0.2, v + 0.2, 0.12, 0.42, blueDark)
       k.box(v / 2, shop - 0.14, 0.13, v + 0.1, 0.08, 0.28, blue)

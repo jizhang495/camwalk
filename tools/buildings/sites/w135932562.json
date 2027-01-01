@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "208–216 Green End Road",
+      "address": "210 Green End Road, Cambridge CB4 1RL",
+      "source": "https://www.rightmove.co.uk/house-prices/details/80c51d01-a446-4a51-80cc-c9d5e48c17b1",
+      "windows": "A low boarded gable stands beside the taller row with its pair of flat dormers. White windows break the dark upper boards and the pale render above the yellow brick. Three dark doors with glazed panels face into the bend."
+    }
+  ],
+  "issues": [
+    "The small sale photograph shows the left gable, dormers and the centre of the court. The 2009 proposals help interpret the form where the later image and the roof survey agree. The opposite end, rear windows and individual roof junctions are estimates.",
+    "The dark recess at the bend is treated as the setback between doors. No public passage is confirmed. The houses remain closed. The positions of the car and the motorcycle are estimated from the sale image."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090319/Agenda/Item%203.3%20-%20208%20Green%20End%20Road.pdf",
+      "description": "Sections 2.1 and 8.7 describe a five-house terrace stepping down at both ends, with buff brick, render, cedar boarding, slate roofs and front parking."
+    },
+    {
+      "url": "https://www.zoopla.co.uk/house-prices/cambridgeshire/chesterton/green-end-road/cb4-1rl/",
+      "description": "The postcode listing identifies Nos. 208, 210, 212, 214 and 216 at this bend."
+    },
+    {
+      "url": "https://restaurantguru.com/The-Mermaid-Cambridge-England",
+      "description": "A photograph of the takeaway across the street, dated June 2024 in its metadata, shows the white verge and the paired window in the small gable beyond the parked cars."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface model locates the ridge and the step in roof height along the frontage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4e24aec5ff8b258e#streets-cd/ger-210"
+  ]
+}

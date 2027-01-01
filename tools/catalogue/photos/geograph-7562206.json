@@ -1,0 +1,62 @@
+{
+  "id": "geograph-7562206",
+  "url": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7562206"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0fd5a19743ec1f65fbb04f0b6a7d93350b89b787c7cbc4ca81b67724a4861861",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cb/pav7": {
+      "name": "Hereward Road towards Otter Close",
+      "targets": [
+        "w389554549",
+        "w389554550",
+        "w389554557",
+        "w389554558"
+      ],
+      "context": [
+        "w389554559",
+        "w449183914",
+        "w389554561",
+        "w389554562",
+        "w389554564"
+      ],
+      "cameraBlock": "B818",
+      "fit": "estimated",
+      "note": "July 2023 southward view from outside No 10. The narrow upper light, gabled front of No 8, descending eaves, paired fronts and end gable set the fit against the one-metre survey. The lens is wide. The shadows, planting and wheeled bin do not define permanent access restrictions. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-790.3876,3571.5549],
+        "view": [-789.9658137122087,3582.546810494879],
+        "heading": 177.8025,
+        "pitch": -0.079591,
+        "rollDeg": 0.3106,
+        "vfov": 75.654,
+        "zoom": 0.9882700063960865,
+        "viewSize": [1280,960],
+        "eyeHeight": 2.008038844406606,
+        "eyeY": 12.985
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbfdb1f5d97d081869532d6fffa01445e385c6856172529399a1f391d056a0ec",
+          "elevation": 10.976961155593393,
+          "absoluteEye": 12.985
+        },
+        {
+          "version": "after",
+          "sha256": "dbdc45010c9ef47ab5a4181fab30fb0191174ecd84fe3238952e9ff3cf9b0042",
+          "elevation": 10.976961155593393,
+          "absoluteEye": 12.985
+        }
+      ]
+    }
+  }
+}

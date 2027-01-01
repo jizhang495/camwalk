@@ -1,0 +1,54 @@
+{
+  "id": "ref-0e2420e1c7f6e368",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5feec2ed-81a0-4482-8289-399ae469dda0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f5567cac4/126097877/f5567cac41fcae2f7895125a1e26f056_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c69485e0245412c81912aad0153c5a35b4bb04698bcb34d993dd4c4f146b4a50",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bq-current/britanniawest": {
+      "name": "Britannia Walk, west elevation towards the meadow",
+      "targets": [
+        "w860629832"
+      ],
+      "context": [
+        "w766622780",
+        "w860629831",
+        "w620818160"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Rightmove CB2 9GG view from No. 15. Date unknown. The low-resolution front view is corrected for verticals. Fitted to two parapets, the junction and the grey service door. Deep openings below the two upper balconies face the meadow. Source credit Rightmove · 15 Britannia Walk.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1113.777,4022.948],
+        "view": [-1103.3473297812395,4019.4520052734733],
+        "heading": 71.469,
+        "pitch": 0.03232,
+        "rollDeg": 0,
+        "vfov": 59.515,
+        "zoom": 1.3421359533119732,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.3718205311894351,
+        "eyeY": 11.096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "269188ca300532bf99cb6ea789beaa02e4d58fa4b7e9214a23f5bdf450f0ee7d",
+          "elevation": 9.724179468810565,
+          "absoluteEye": 11.096
+        },
+        {
+          "version": "after",
+          "sha256": "7b9c2e5aed033775fc9b3ae94b8a1cc7d360f3e0e7c7c001e934840cf92127e4",
+          "elevation": 9.724179468810565,
+          "absoluteEye": 11.096
+        }
+      ]
+    }
+  }
+}

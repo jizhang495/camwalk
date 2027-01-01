@@ -1,0 +1,120 @@
+{
+  "id": "commons-168703358",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cam_at_Ditton_Meadows_-_geograph.org.uk_-_7844169.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7844169"
+  ],
+  "page": 168703358,
+  "photographer": "John Sutton",
+  "date": "2024-08-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "06c63c12b1c1eeeb5a37afe632c904482eed753c9a04f797b4b90b5398e8a13a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Cam_at_Ditton_Meadows_-_geograph.org.uk_-_7844169.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-ce/dittonexit": {
+      "name": "Ditton Meadows from the top of the south steps",
+      "targets": [
+        "w1013754912",
+        "w1014634019",
+        "w1009144100",
+        "n9261956234",
+        "n9261956236",
+        "w1272168382"
+      ],
+      "context": [
+        "w1013754913",
+        "w962762159",
+        "w1013754900",
+        "w1013754901",
+        "w1003740774",
+        "w1009144102",
+        "w147135383",
+        "w508703890",
+        "w148820820",
+        "w131037271",
+        "w1015911338"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "South landing. Match the gable, private gate and older court across the Cam, the footbridge and the path through the fields. The near handrail, extent of the stair landing and eye height are estimates. Work on the grids in 2025 followed this view. The black posts and separate railings remain visible downstream in June 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2675.209306,-1769.831224],
+        "view": [2685.5714133210286,-1773.522664351338],
+        "heading": 70.391855,
+        "pitch": -0.036983,
+        "rollDeg": 0.283737,
+        "vfov": 44.768464,
+        "zoom": 1.8631299885915105,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.6359408855590818,
+        "eyeY": 5.215941
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f1a5198382930b87d5082a062676c123e26af2bf9d0466a05fa6ce10ab890bf",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.215941
+        },
+        {
+          "version": "after",
+          "sha256": "89de859bc276495da640d2ba35963fa8a68c425cf8a45047812abeeff7622ebb",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.215941
+        }
+      ]
+    },
+    "streets-ce/dittonexit-4x": {
+      "name": "Ditton Meadows pedestrian gate and cycle grid",
+      "targets": [
+        "n9261956234",
+        "n9261956236",
+        "w1272168382",
+        "w1003740774",
+        "w1009144100"
+      ],
+      "role": "support",
+      "context": [
+        "w1013754900",
+        "w1013754901",
+        "w962762159",
+        "w1014634019",
+        "w147135383"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "Same camera, checking the route post, dark pedestrian gate, silver rail and timber return. The original is a wide photograph. Individual letters, colours of the bands and grid slat spacing are indistinct.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2675.209306,-1769.831224],
+        "view": [2684.6039328165957,-1775.5531980454589],
+        "heading": 58.65571,
+        "pitch": -0.153177,
+        "rollDeg": 0.283737,
+        "vfov": 11.75716,
+        "zoom": 7.452517368735812,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.6359408855590818,
+        "eyeY": 5.215941
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "075a3358a4fd81ed247b32528a71d7330bdded56362ee6c891e07e6f1a1324bc",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.215941
+        },
+        {
+          "version": "after",
+          "sha256": "77486890bc321a0f3c0e9d16a749b4e6a3aa11efc7246f8580384c601282887d",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.215941
+        }
+      ]
+    }
+  }
+}

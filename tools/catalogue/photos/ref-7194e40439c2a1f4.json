@@ -1,0 +1,92 @@
+{
+  "id": "ref-7194e40439c2a1f4",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trhigh52.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-11-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bee098b692911167db87ace3e9e40fec647d8539f0539ac2cb7a26167f3eba0c",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-bd/paw2": {
+      "name": "Thatch and eyebrow windows at 52 High Street",
+      "targets": [
+        "w150899994"
+      ],
+      "context": [
+        "w45132758"
+      ],
+      "fit": "estimated",
+      "note": "Date from original EXIF. Estimate from the roof ends, stacked brick, front casements and picket fence. Across High Street outside the gameplay perimeter. Ignore temporary hoardings. Link only. Source credit © Jo Edkins.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-321.891,3383.314],
+        "view": [-330.8334316712174,3376.90830598564],
+        "heading": 305.615,
+        "pitch": 0.06632,
+        "rollDeg": 0.32,
+        "vfov": 46.907,
+        "zoom": 1.7686551994402253,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5977246514558807,
+        "eyeY": 14.23
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "065899323d18ed259f2d65e48d80e96a28ed0e669fc2181fd9fb4c9683e35248",
+          "elevation": 12.63227534854412,
+          "absoluteEye": 14.23
+        },
+        {
+          "version": "after",
+          "sha256": "db994e7ef7dd6900e4348a0bd2359824693d2f80da3881ea9c40d43050694e78",
+          "elevation": 12.63227534854412,
+          "absoluteEye": 14.23
+        }
+      ]
+    },
+    "streets-bd/paw2-4x": {
+      "name": "Thatch and eyebrow windows at 52 High Street · 4×",
+      "targets": [
+        "w150899994"
+      ],
+      "role": "support",
+      "context": [
+        "w45132758"
+      ],
+      "status": "Zoom control",
+      "note": "Date from original EXIF. Estimate from the roof ends, stacked brick, front casements and picket fence. Across High Street outside the gameplay perimeter. Ignore temporary hoardings. Link only. Same position, 4× diagnostic. Source credit © Jo Edkins.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-321.891,3383.314],
+        "view": [-330.8334316712174,3376.90830598564],
+        "heading": 305.615,
+        "pitch": 0.06632,
+        "rollDeg": 0.32,
+        "vfov": 12.3804,
+        "zoom": 7.0746350117158165,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5977246514558807,
+        "eyeY": 14.23
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7216a923cd11de17ebaf24f8b5b12f4908ab5f8779546b8da33c2e94a47870c",
+          "elevation": 12.63227534854412,
+          "absoluteEye": 14.23
+        },
+        {
+          "version": "after",
+          "sha256": "f1b881f407d99450ccf8731e1730cf8869f20cc903efe2e28da978bc7575c469",
+          "elevation": 12.63227534854412,
+          "absoluteEye": 14.23
+        }
+      ]
+    }
+  }
+}

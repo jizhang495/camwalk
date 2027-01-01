@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 10 Belmore Close, photograph undated",
+      "address": "10 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/721ae13e-7d83-4495-844c-5f492c74adf9",
+      "windows": "A pale bargeboard edges the brown panel above two wide casements. The entrance has a light flat fascia, a door towards the right and a side window above a high sill."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main ridge points down the drive. The section steps out towards Histon Road at the rear. The second roof is about one metre lower."
+    },
+    {
+      "name": "Belmore Close address index, CB4 3NN",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3nn",
+      "windows": "Property numbers cross-checked with OS Open UPRN and neighbouring gables."
+    },
+    {
+      "name": "OS Open UPRN, 10 Belmore Close",
+      "source": "https://uprns.io/uprns/200004192798",
+      "windows": "The address point supports the sequence along this part of the street. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The rear corner turns towards Histon Road. The height change is clear in the survey but the rear openings and hedge growth are estimated."
+  ],
+  "photoViews": [
+    "ref-8092ebf2441afe79#streets-ce/pbel10"
+  ]
+}

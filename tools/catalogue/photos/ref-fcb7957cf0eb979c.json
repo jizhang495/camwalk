@@ -1,0 +1,53 @@
+{
+  "id": "ref-fcb7957cf0eb979c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8fa0f73a2/169434566/8fa0f73a2e186a01e55ef4faafe7134c_max_296x197.jpeg"
+  ],
+  "date": "2024-09-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f20f16aaca46db8f024071671b90ffede6a1c55023ce5b427f58a7a38bfbdaa7",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-ca/may281": {
+      "name": "281 Osprey Drive",
+      "targets": [
+        "w1165312473",
+        "w1165312474",
+        "w1165312475",
+        "w1165312472"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "19 September 2024 from EXIF. Look along the paired houses, tree pits, lamp, driveway and short length of garden wall. The last two houses are partly hidden at this angle. Source credit Cooke Curtis & Co via Rightmove · 281 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-856.488,4301.154],
+        "view": [-845.7549296493866,4298.745431784487],
+        "heading": 77.352,
+        "pitch": 0.13751,
+        "rollDeg": 0,
+        "vfov": 48.195,
+        "zoom": 1.7155817908852344,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.228538885593407,
+        "eyeY": 13.746
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c9c463cd960a71212ad6631ee3c5b65214148de10ba74e542c26f622375ab67",
+          "elevation": 12.517461114406593,
+          "absoluteEye": 13.746
+        },
+        {
+          "version": "after",
+          "sha256": "fad07a45e8eda955693676c3688a3dbc3ea55d0cabb2d7d71a794eb1e0a782f4",
+          "elevation": 12.517461114406593,
+          "absoluteEye": 13.746
+        }
+      ]
+    }
+  }
+}

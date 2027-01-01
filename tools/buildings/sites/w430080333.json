@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "35 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8f7dd76b-3be8-4775-b2f0-9e5ff0699919",
+      "windows": "The existing terrace turns away behind the buff infill. The photograph shows part of the return, two narrow upper windows, a lower white frame and shrubs at the corner."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["Only the corner beside 35a is visible. The rest of the terrace and its garden are inferred."],
+  "photoViews": [
+    "ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a"
+  ]
+}

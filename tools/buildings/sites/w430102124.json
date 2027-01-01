@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "153 Green End Road",
+      "address": "153 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/193e42f9-1357-4fba-a4a5-5d6480ed4871",
+      "windows": "The left half of the bungalow pair shares a shallow red tiled roof. A second chimney rises above the tree and low wall."
+    }
+  ],
+  "issues": [
+    "The left side is largely hidden in the archived view of No. 151. The return to Evergreens, openings and garden are inferred from the paired footprint and the roof survey."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b16824/Drawing%20Pack%2003rd-Aug-2022%2010.00%20Planning.pdf?T=9#page=83",
+      "description": "An existing site plan shows the relative position of the houses facing Green End Road."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain model difference distinguishes two low pairs either side of Evergreens."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-17c0c55563bd4a24#streets-bu/ger-151"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-b5ea83316488ccc8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5e5e4245-a9f0-4cfe-8447-55ffd58a0ebd",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ff165626d/150136778/ff165626d4698a89be253042d14b7998_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6ac614c6149efc3bcfa7e65910ee7b9c720f8b361ed89354f1d1a5a681b9074b",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-86": {
+      "name": "Whitehill Road · Across the common lawn at the terrace bend",
+      "targets": [
+        "w168717318",
+        "w430080557",
+        "w430080560",
+        "w430080569"
+      ],
+      "context": [
+        "w168717312",
+        "w51946809"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The lean of the tree at the lawn, the shared centre passage, stepped glazing, canopy and screen wall are estimates from this image and the frontal angle at No. 84. The public road and the shorter paths to private doors are distinct. Estimated camera height 1.37 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2682.796745,-541.840771],
+        "view": [2675.3907516402205,-533.707428368898],
+        "heading": 222.320114,
+        "pitch": 0.13352,
+        "rollDeg": -0.265158,
+        "vfov": 45.600729,
+        "zoom": 1.8253662649573714,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.3734401890524186,
+        "eyeY": 4.407177
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4132e0c0f80d7d8ca4d215571bd14f5ce798d4df951417209f465d8e99506eb",
+          "elevation": 3.0337368109475813,
+          "absoluteEye": 4.407177
+        },
+        {
+          "version": "after",
+          "sha256": "396bef824f49e72278ae025fd7b3e241ba117853ee8da4267b5a068ba87703a5",
+          "elevation": 3.0337368109475813,
+          "absoluteEye": 4.407177
+        }
+      ]
+    }
+  }
+}

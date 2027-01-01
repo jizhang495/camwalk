@@ -1,0 +1,51 @@
+{
+  "id": "ref-4e24aec5ff8b258e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/80c51d01-a446-4a51-80cc-c9d5e48c17b1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/244233136/160127768/24423313684bc7ae7f889b42fbbb76b6_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f0b02109e947e192d8d87e5f03a01091b18165eafdfe3404d33fa65efedaace4",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-cd/ger-210": {
+      "name": "The small court behind the gable",
+      "targets": [
+        "w135932562"
+      ],
+      "context": [
+        "w3905963",
+        "w135931271"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The archive thumbnail shows the small gable on the left, dormer windows, pairs of white windows in dark boarding and the dark central recess at the bend. The fit prioritises the two visible ridgelines and entrances. The framing, house widths and lens are approximate because of the small image. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2013.8083,-1763.1088],
+        "view": [2020.399819188772,-1771.9151542277182],
+        "heading": 36.8147,
+        "pitch": 0.04436,
+        "vfov": 32.2683,
+        "zoom": 2.6525318982504933,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 3.868248014582698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c920c6311061cd0662a37b1e25ca6c1d2e69587cd3534ab29120bc3f361fa61a",
+          "elevation": 2.248248014582698
+        },
+        {
+          "version": "after",
+          "sha256": "6ff5ec56b174b52c746e4dc9e92d0ff0e0fb685707794b6cbe9fa79aedbf2f00",
+          "elevation": 2.248248014582698,
+          "absoluteEye": 3.868248014582698
+        }
+      ]
+    }
+  }
+}

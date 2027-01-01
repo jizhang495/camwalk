@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, fifth detached house at the bend",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). High samples reach 7.3 m across a 7.6 m main front. The outline steps right about 3.8 m back, with a further 3 m beyond the end of the main block."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The narrow light in the upper boards follows the No. 23 type. The parking apron, entrance and rear wall are inferred."
+  ]
+}

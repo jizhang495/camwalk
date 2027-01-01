@@ -1,0 +1,87 @@
+{
+  "id": "ref-4f2894fbfc5d69a3",
+  "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-10-1024x1024.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "407b8002d2f1e7f5243673e63c806d80e48dd249eb3e427533415768c9b3a173",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/psr-gable": {
+      "name": "Spens Avenue, rear wing facing the lawn",
+      "targets": [
+        "w176193815"
+      ],
+      "context": [
+        "w176193812"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Inspect the corner doors, window bars and edge of the gable. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1251.71,504.958],
+        "view": [-1243.5744479196671,497.55443380875204],
+        "heading": 47.696982,
+        "pitch": -0.051718,
+        "vfov": 84.118872,
+        "zoom": 0.8504271898901877,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.3799947284812957,
+        "eyeY": 7.048762
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e215904f72075eb56f07e0c8de2c0cebe99a1fa9194a28bffc92b7fcf5d3b363",
+          "elevation": 5.668767271518704,
+          "absoluteEye": 7.048762
+        },
+        {
+          "version": "after",
+          "sha256": "c553b0768f2d54df18a5d392f3b06e77b3a6e7aa71e09fcd492e23d253008821",
+          "elevation": 5.668767271518704,
+          "absoluteEye": 7.048762
+        }
+      ]
+    },
+    "streets-cf/psr-gable-4x": {
+      "name": "Spens Avenue, rear wing facing the lawn at 4×",
+      "targets": [
+        "w176193815"
+      ],
+      "role": "support",
+      "context": [
+        "w176193812"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Inspect the corner doors, window bars and brick course under the gable. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1251.71,504.958],
+        "view": [-1243.5744479196671,497.55443380875204],
+        "heading": 47.696982,
+        "pitch": -0.051718,
+        "vfov": 25.423043,
+        "zoom": 3.401708732584476,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.3799947284812957,
+        "eyeY": 7.048762
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e194cc4730cf8a1f9328a4aca57db3965243b9ffe0f0fb3770e3688bba01c49e",
+          "elevation": 5.668767271518704,
+          "absoluteEye": 7.048762
+        },
+        {
+          "version": "after",
+          "sha256": "60f5b5640a8936330a6e102f7be5cb59b2eb3cfa90ce2187f2813662ac0a3d43",
+          "elevation": 5.668767271518704,
+          "absoluteEye": 7.048762
+        }
+      ]
+    }
+  }
+}

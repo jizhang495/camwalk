@@ -1,0 +1,61 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Foot of the short arm",
+      "source": "https://www.onthemarket.com/details/18426324/",
+      "windows": "A white casement with a narrow light on the left stands next to the tiled lobby. The smaller upstairs window faces out over the lobby roof."
+    },
+    {
+      "name": "Rear patio",
+      "source": "https://media.onthemarket.com/properties/18426324/1638728649/image-22-1024x1024.jpg",
+      "windows": "Three upper windows sit above the dining room doors, kitchen door and sink window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/18426324/",
+      "description": "Hockeys, Spens Avenue. A pale lobby with a tiled roof projects into the path. Black horizontal cladding is visible on the house to the right. Photograph undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-22-1024x1024.jpg",
+      "description": "Hockeys, garden. The kitchen door, broad patio doors, outdoor table, pump and water butts are visible. The neighbouring house has dark boards, timber-coloured windows and solar equipment on its east roof."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/floor-plan-0-1024x1024.jpg",
+      "description": "Hockeys, floor plan. The front wing contains the lobby and WC. Behind the hall the kitchen adjoins a dining area which opens into the sitting room."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-1-1024x1024.jpg",
+      "description": "Hockeys, kitchen towards the garden. Pale cupboards, a dark worktop and sink by the garden door."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-2-1024x1024.jpg",
+      "description": "Hockeys, living room looking through the wide opening towards the rear dining area. Fireplace against the wall with the brick chimney."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-4-1024x1024.jpg",
+      "description": "Hockeys, dining area. The patio doors have a red chair either side, with the dining table further into the room."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-6-1024x1024.jpg",
+      "description": "Hockeys, sitting room looking back towards the broad front casement. Two sofas, a rug and wooden table stand opposite the hearth."
+    }
+  ],
+  "issues": [
+    "Roof heights and the position of the ridges follow the Environment Agency 1 m survey of 11 December 2019. Window sizes, frame colours and garden boundaries are estimates.",
+    "The projecting lobby, the adjoining tree belt and the black boards of the house to the west agree with the agency location. The lobby follows the mapped projection. The path, paving, furniture and extent of the shrubs are estimated.",
+    "Private dwelling. The doors and windows stay closed."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-8bdcac3dced4ddf3#streets-cf/psr-porch",
+    "ref-8bdcac3dced4ddf3#streets-cf/psr-porch-4x",
+    "ref-d496ef800f9a5b0a#streets-cf/psr-patio",
+    "ref-d496ef800f9a5b0a#streets-cf/psr-patio-4x"
+  ]
+}

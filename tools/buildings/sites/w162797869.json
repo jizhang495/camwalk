@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, projecting bungalow on the north-west run",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). A lower wing projects about 1.6 m beyond the 9.5 m depth of the common roof. The survey reaches 4.5 m here and about 4.6 m next door."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The small gable shape follows the outline. Side entrance, render and glazing are inferred."
+  ]
+}

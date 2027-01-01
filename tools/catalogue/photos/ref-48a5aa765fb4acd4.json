@@ -1,0 +1,48 @@
+{
+  "id": "ref-48a5aa765fb4acd4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ece71e76-9310-49c8-bccf-a99cb357e991",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f6bbcb0ce/73660654/f6bbcb0ce2d721a0f2100eda300444f4.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5b3ff8b35f7754dd1352104614f705f9dc04ff2fb58de5918a5b2cbd37c15a24",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/ofc44": {
+      "name": "Chariot Way · crossing from Ring Fort Road",
+      "targets": [
+        "w262206603"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. The diagonal stair gable, left balcony and first bay along Chariot Way locate the approach. Ring Fort Road houses recede at left. The roof angle and tree positions are less certain at this distance. The blue vehicle obscures the lower right foreground in the original game view. Use the upper storeys and corner for comparison. Source credit 44 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.638756,-3235.202261],
+        "view": [-65.69006316086677,-3243.729609229513],
+        "heading": 39.175609,
+        "pitch": 0.161782,
+        "vfov": 38.087525,
+        "zoom": 2.222962246384828,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.64000594000575,
+        "eyeY": 8.870021
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c8e00967c9d4512ee363cded639b797cd93b64721750678883061624dfdbf52",
+          "elevation": 7.230015059994249,
+          "absoluteEye": 8.870021
+        },
+        {
+          "version": "after",
+          "sha256": "4d1b35f6eb73e04370eef8933b84a0cb80b4b6ad67b55096a90382d2c7100006",
+          "elevation": 7.230015059994249,
+          "absoluteEye": 8.870021
+        }
+      ]
+    }
+  }
+}

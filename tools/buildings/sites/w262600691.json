@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cf69ea27-711b-485b-9ce7-e8aa8b8dd57e",
+      "description": "26 Buttercup Road, Cambridge via Rightmove. Photograph undated. Four open parking slots built into the lower floor with the pink projection of no. 2 beyond."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0e0ec30e-38f0-4b3a-b81a-3e5e48d0c046",
+      "description": "20 Buttercup Road, Cambridge via Rightmove. Photograph undated. South row seen across the cycleway, from the stepped gables past the railed balconies."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262600691",
+      "description": "Mapped footprint of w262600691. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868477868",
+      "description": "Service turn beside the open parking bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 26 Buttercup Road. The lower floor opens into four separate parking recesses. Between them a white door, a small front railing and a suspended canopy sit below the two pairs of raised windows.",
+    "The wall at the back of each parking bay and the windows towards the garage roof are estimated. The first floor remains private."
+  ],
+  "photoViews": [
+    "ref-333f027011ffb184#streets-bx/obu26"
+  ]
+}

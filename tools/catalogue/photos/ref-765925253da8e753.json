@@ -1,0 +1,48 @@
+{
+  "id": "ref-765925253da8e753",
+  "url": "https://www.cheffins.co.uk/siteimg/news-banner/ugc-1/fullnews/news/1820/3863_original.jpg",
+  "aliases": [
+    "https://www.cheffins.co.uk/about/news/view,cheffins-secures-new-restaurant-and-deli-occupiers-for-magdalene-and-sidney_1820.htm"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1de4444e617a0084ca44527411e84aa8e9a05e85c6bf5c51a902112f93378d49",
+  "width": 1920,
+  "height": 400,
+  "views": {
+    "streets-cb/quay-openings": {
+      "name": "Quayside · new restaurants",
+      "targets": [
+        "w500913666"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Cheffins’ November 2026 panorama shows Ryuki to the left of the through route, VarsiTea and Tripots to its right. The two piers, corner window and projecting fascias constrain the position. The original banner crop and unknown lens make the framing approximate. Source credit Cheffins · Quayside lettings, published 17 November 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-10.855,-670.256],
+        "view": [0.06454464155161332,-671.5839852488493],
+        "heading": 83.066,
+        "pitch": -0.07033,
+        "vfov": 31.995,
+        "zoom": 2.676427966428445,
+        "viewSize": [1536,320],
+        "eyeHeight": 1.8336514087915465,
+        "eyeY": 3.265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0207f9b26fe032503baa7614e73f35dd404af4884910e38b46eb96a04753f59",
+          "elevation": 1.4313485912084536,
+          "absoluteEye": 3.265
+        },
+        {
+          "version": "after",
+          "sha256": "82e0ea4357cc4f59477be4106d0d7deefb7346cda3e4947598468f7c3416ea4b",
+          "elevation": 1.4313485912084536,
+          "absoluteEye": 3.265
+        }
+      ]
+    }
+  }
+}

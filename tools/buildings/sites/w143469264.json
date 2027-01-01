@@ -1,4 +1,9 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Gable and south front to Newnham Road",
@@ -10,6 +15,11 @@
       "name": "Verandah and east gable to the mill pit",
       "source": "https://www.geograph.org.uk/photo/2700959",
       "windows": "Roger Kidd's views of 17 November 2011 (also https://www.geograph.org.uk/photo/2701041) and John Sutton's of 15 May 2020 at https://www.geograph.org.uk/photo/6474041 show the white timber verandah in five bays, the brick wall of the boathouse with its hatches, the stage, both stairs, the pond wall and the attic casement. https://www.geograph.org.uk/photo/6740718 (28 January 2021) shows the sheds and the pontoon, and https://www.geograph.org.uk/photo/7498554 (23 May 2023) the dark board and the blue shades."
+    },
+    {
+      "name": "Moorings below the verandah",
+      "source": "https://www.geograph.org.uk/photo/7940899",
+      "windows": "John Sutton, 15 December 2024. A white and a plum feather sign stand at the landing. Red boats lie against the east end, with punts across the front of the floating stage. Granta Moorings lists 15 ft open canoes at https://puntingincambridge.com/canoe-hire/. The earlier view from Sheep’s Green at https://www.geograph.org.uk/photo/7432526 (15 March 2023) shows the verandah, hatches and stairs without the boats."
     }
   ],
   "issues": [
@@ -17,7 +27,15 @@
     "No view shows the north wall, the kitchen or the inside of the verandah. Their windows and doors are estimates.",
     "The picture of the hanging sign is only hinted at in plain colours. The menu boards carry no text.",
     "The terrace behind the pub stands 2.2 m over the river as in the photographs. Its outline, the yard fence and the paving are estimates.",
-    "Porch, stairs, terrace, stage and pontoon stand outside the mapped outline."
+    "Porch, stairs, terrace, stage and pontoon stand outside the mapped outline.",
+    "The boats move. The number, the red hull’s shape and berth and the sign fixings are estimates. The existing passage and boarding areas stay clear."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "geograph-5426559#streets-ce/newnham-granta-passage",
+    "geograph-7432526#streets-cd/newnham-granta-green",
+    "geograph-7432526#streets-cd/newnham-granta-green-4x",
+    "geograph-7940899#streets-cd/newnham-granta-moorings",
+    "geograph-7940899#streets-cd/newnham-granta-moorings-4x"
+  ]
 }

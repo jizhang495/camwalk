@@ -1,0 +1,95 @@
+{
+  "id": "ref-dd7444f48b86b902",
+  "url": "https://www.creativeplaces.com/media/r53ludi2/310-csp.png",
+  "aliases": [
+    "https://www.creativeplaces.com/property-search/310-cambridge-science-park-1/",
+    "https://cambridgesciencepark.co.uk/property/unit-310/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "da2cf61c858b41b1fe9e10d0703bfbadde140e3bc9ba6355172a3e5dacad39ef",
+  "width": 1206,
+  "height": 974,
+  "views": {
+    "streets-ce/cy-310-entry": {
+      "name": "310 Cambridge Science Park, curved office and entrance court",
+      "targets": [
+        "w32554571"
+      ],
+      "context": [
+        "w4013841",
+        "w53011156"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Creative Places letting gallery, also shown in a narrower crop by the Science Park. The curved brick wing, glazed link and tall vents set the angle. Capture date and lens shift are unknown. The view may predate the refurbishment. No old tenant sign is reproduced.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1477.761,-3274.04],
+        "view": [1484.8178590737905,-3265.6019469062667],
+        "heading": 140.0938,
+        "pitch": 0.231993,
+        "rollDeg": -0.2435,
+        "vfov": 44.64285,
+        "zoom": 1.8689455726653554,
+        "viewSize": [1206,974],
+        "eyeHeight": 1.5586577270865485,
+        "eyeY": 7.6739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b9f2b6fad300cd6afca1596055a570021ac110fc70188c95ef5275956bd924e",
+          "elevation": 6.115242272913451,
+          "absoluteEye": 7.6739
+        },
+        {
+          "version": "after",
+          "sha256": "428cd5b0abc4780f77ab458fa581b3a0196f8584669fae97bf131de03d763f72",
+          "elevation": 6.115242272913451,
+          "absoluteEye": 7.6739
+        }
+      ]
+    },
+    "streets-ce/cy-310-entry-4x": {
+      "name": "310 Cambridge Science Park, roof and entrance detail",
+      "targets": [
+        "w32554571"
+      ],
+      "role": "support",
+      "context": [
+        "w4013841",
+        "w53011156"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Creative Places letting gallery, also shown in a narrower crop by the Science Park. The curved brick wing, glazed link and tall vents set the angle. Capture date and lens shift are unknown. The view may predate the refurbishment. No old tenant sign is reproduced.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1477.761,-3274.04],
+        "view": [1484.8178590737905,-3265.6019469062667],
+        "heading": 140.0938,
+        "pitch": 0.231993,
+        "rollDeg": -0.2435,
+        "vfov": 11.720826317818712,
+        "zoom": 7.475782290661421,
+        "viewSize": [1206,974],
+        "eyeHeight": 1.5586577270865485,
+        "eyeY": 7.6739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3aaf3b978d4cab4914346493aae4c85e92af7533e41df058f1483e89a42c8293",
+          "elevation": 6.115242272913451,
+          "absoluteEye": 7.6739
+        },
+        {
+          "version": "after",
+          "sha256": "6c49074073f2619656d3e2799f99da4891091bef966d098aef904ac3a4960e22",
+          "elevation": 6.115242272913451,
+          "absoluteEye": 7.6739
+        }
+      ]
+    }
+  }
+}

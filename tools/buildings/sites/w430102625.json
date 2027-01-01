@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "75 Green End Road",
+      "address": "75 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f68d4469-c708-4c19-91d9-b5c14a43b4b4",
+      "windows": "The front door is on the outer left, beyond a white square bay with three top lights. The tiled hood ends before the door. Planting follows the brick divider towards the pavement."
+    }
+  ],
+  "issues": [
+    "The undated photograph in the 2025–26 listing shows lighter timber on the bungalow boundary than the earlier view from No. 77. The rear elevation and the exact planting are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3",
+      "description": "The adjoining listing shows the redder roof slope on this half of the pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-2a95645f62a748e8#streets-bo/ger-75",
+    "ref-bdced1e33c906873#streets-bo/ger-73"
+  ]
+}

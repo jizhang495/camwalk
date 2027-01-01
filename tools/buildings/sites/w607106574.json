@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Lode Cottage, No. 49",
+      "address": "49 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331301",
+      "windows": "A thick roll of thatch turns up above the first two attic windows. The boarded door and four casements continue behind the low frontage planting."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.62–7.63. The road photograph is undated. Four white windows interrupt the steep lower part of the tiled roof and three hooded dormers show through the thatch beyond."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331301",
+      "description": "Historic England 1331301. Grade II pair in thatch with a boarded front door. The description records seven ground-floor casements, three dormers and a second chimney at the north end."
+    }
+  ],
+  "issues": [
+    "The first comparison showed upright brick blocks with different heights. The conservation survey and published list entry describe a single deep roof running across the two cottages.",
+    "The dormers are distant in the council photograph. The 2022 Environment Agency 1 m surface supports the long ridge. The division of the seven windows across the two addresses, planting, rear addition and entrance position are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-8d1d692dada0959c#streets-bq-current/fdlode"
+  ]
+}

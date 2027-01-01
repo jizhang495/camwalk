@@ -39,6 +39,7 @@ import {
 import { axes } from '../regional/quaysidePlan'
 import { along } from '../regional/wallFrame'
 import { foliage, leafyShrub } from '../plants'
+import { oscarsCambridge } from './oscarsCambridge'
 import type { BuildingDetail } from './types'
 
 // Wilde Aparthotel and Park Street car park, by Studio Moren for Marick, built by
@@ -107,7 +108,7 @@ function curved(k: Kit, line: Vec2[], bottom: number, head: number, tint: string
 }
 
 /** One of three brick bays on Round Church Street, with its zinc attic. */
-function brickBay(k: Kit, l: number, r: number, base: number) {
+function brickBay(k: Kit, l: number, r: number, base: number, clear: boolean) {
   const c = (l + r) / 2
   const lights = sills.slice(0, 2).flatMap((sill): Light[] => [
     { ...light(l + 1.6, sill), panel: { l: l + 0.28, r: l + 2.34, foot: sill - 0.72 } },
@@ -122,20 +123,18 @@ function brickBay(k: Kit, l: number, r: number, base: number) {
     cuts: [...shops.map(([a, b]) => rect(a, 0, b, 3.5)), frame],
     soldier: buffSoldier,
   })
-  for (const [a, b] of shops) glazedFront(k, { l: a, r: b, foot: 0, top: 3.5, panes: 1 }, buff)
+  for (const [a, b] of shops) glazedFront(k, { l: a, r: b, foot: 0, top: 3.5, panes: 1, clear }, buff)
   k.box(c, 1.75, 0.02, 0.24, 3.5, 0.12, stone)
   // Every second header of the middle strip stands out of the wall.
   for (let i = 0; i < 9; i++)
-    for (let j = 0; j < 27; j++)
-      k.box(
-        l + 2.62 + (i * (r - l - 5.24)) / 8,
-        3.95 + j * 0.2,
-        0.03,
-        0.11,
-        0.066,
-        0.06,
-        j % 7 === i % 5 ? buffSoldier : buff
-      )
+    for (let j = 0; j < 27; j++) {
+      // The brick wall itself closes the back of each header.
+      const x = l + 2.62 + (i * (r - l - 5.24)) / 8,
+        y = 3.95 + j * 0.2,
+        tint = j % 7 === i % 5 ? buffSoldier : buff
+      pane(k, x - 0.055, y - 0.033, x + 0.055, y + 0.033, 0.06, tint)
+      lining(k, x - 0.055, y - 0.033, x + 0.055, y + 0.033, 0, 0.06, tint)
+    }
   // Stone frame of the third floor, with slats above its two windows.
   lining(k, l + 1.6, 10.28, r - 1.6, bays - 0.2, 0, -0.06, buff)
   k.at(0, 0, -0.06, 0, () => {
@@ -205,15 +204,64 @@ function roofLight(k: Kit, x: number, y0: number, z0: number, y1: number, z1: nu
   k.box(x, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t + 0.085, 0.7, 1.46, 0.05, 'glass:#7c93a3', -lean)
 }
 
-/** Glazed link over the way in from Park Street. */
+function nameplate(k: Kit, x: number, y: number) {
+  k.box(x, y, 0.03, 0.5, 0.5, 0.05, '#141617')
+  k.sign(x, y, 0.058, 0.44, 0.2, 'Wilde', 'transparent', '#e9e7e2', 0, { border: false, height: 0.8 })
+}
+
+// The clear panes frame the four enclosed hotel corridors over the
+// public passage. Nothing occupies the 3 m walking height below.
+// https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge
+const crossings = [first, 6.4, 9.15, 11.9]
 function link(k: Kit, w: number) {
   const b = undercroft.clear + 0.02,
     t = 15.2
-  k.box(w / 2, (b + t) / 2, -0.12, w, t - b, 0.04, 'glass:#54748a')
-  for (const x of [0.05, w / 3, (2 * w) / 3, w - 0.05]) k.box(x, (b + t) / 2, -0.05, 0.08, t - b, 0.14, steel)
-  for (const y of [b + 0.12, ...[first, 6.4, 9.15, 11.9].flatMap((y) => [y + 0.25, y + 1.1]), t - 0.06])
-    k.box(w / 2, y, -0.05, w - 0.1, 0.09, 0.13, steel)
-  for (const y of [first, 6.4, 9.15, 11.9]) k.box(w / 2, y + 0.05, -0.08, w - 0.1, 0.34, 0.06, louvre)
+  pane(k, 0, b, w, t, -0.12, 'plateGlass:#638ea5')
+  pane(k, 0, b, w, first - 0.28, -0.197, louvre)
+  for (const x of [0.05, w / 2, w - 0.05]) k.box(x, (b + t) / 2, -0.05, 0.067, t - b, 0.14, steel)
+  for (const y of [b + 0.12, ...crossings, t - 0.66, t - 0.06])
+    k.box(w / 2, y, -0.05, w - 0.1, 0.07, 0.13, steel)
+  for (const y of crossings) {
+    k.box(w / 2, y - 0.15, -0.14, w, 0.235, 0.081, louvre)
+    k.box(w / 2, y - 0.285, -0.054, w, 0.039, 0.13, steel)
+  }
+}
+
+function upperPassages(k: Kit, ring: Vec2[]) {
+  const [a, b, c, d] = ring
+  const x = (a[0] + b[0] + c[0] + d[0]) / 4,
+    z = (a[1] + b[1] + c[1] + d[1]) / 4
+  const inside = ring.map(
+    ([u, v], i): Vec2 => [u + 0.048 * (ring[3 - i][0] - u), v + 0.048 * (ring[3 - i][1] - v)]
+  )
+  for (const y of crossings) {
+    deck(k, inside, y, '#cabfaf')
+    soffit(k, inside, y - 0.25, '#393630')
+  }
+  soffit(k, inside, 15.09, '#393630')
+  for (const y of [6.15, 8.9, 11.65, 15.09])
+    for (const s of sides)
+      k.cyl(
+        x + s * 0.125 * (b[0] + c[0] - a[0] - d[0]),
+        y - 0.006,
+        z + s * 0.125 * (b[1] + c[1] - a[1] - d[1]),
+        0.045,
+        0.045,
+        0.012,
+        '!#ffedc7',
+        6
+      )
+  for (const [l, r] of [
+    [a, d],
+    [b, c],
+  ])
+    along(k, l, r, (run) => {
+      for (const y of crossings) {
+        const clear = y === crossings[3] ? 3.19 : 2.5
+        k.box(run / 2, y + clear / 2, 0, run, clear, 0.105, '#7a9566')
+        k.box(run / 2, y + 1.17, 0, 1.45, 2.32, 0.115, '#373135')
+      }
+    })
 }
 
 function carPark(k: Kit, w: number, base: number) {
@@ -300,7 +348,11 @@ function courtGround(k: Kit) {
   const tint = 'flags:#d9cfba'
   terrain(k, () => {
     k.convexGround([at(from, -0.4), at(to, -0.4), courtEdge(to), courtEdge(from)], 0.02, tint)
-    k.convexGround([courtEdge(-5.5), courtEdge(12.4), at(12.65, 25.8), at(-6.4, 24.5), at(-6.75, 23.3)], 0.02, tint)
+    k.convexGround(
+      [courtEdge(-5.5), courtEdge(12.4), at(12.65, 25.8), at(-6.4, 24.5), at(-6.75, 23.3)],
+      0.02,
+      tint
+    )
     k.convexGround([at(-6.6, 24.4), at(12.65, 25.7), at(-2.3, 34), at(-2.1, 38.5), at(-6, 38.5)], 0.02, tint)
     // Planted bed in a corten edge along the north-west wall, with a timber bench before it.
     const [a, b, c, d] = bedRing()
@@ -320,16 +372,28 @@ function courtGround(k: Kit) {
       k.box(w / 2, 0.98, 0, w - 0.1, 0.95, 0.66, 'foliage:#55713d')
     })
     tables.forEach(([x, z], i) => {
-      k.cyl(x, 1.25, z, 0.03, 0.03, 2.5, 'matte:#8a6a48', 8)
-      k.cyl(x, 2.45, z, 0.1, 0.32, 1.4, i % 2 ? '#e9e2d2' : '#d8b48c', 8, 0, 0, 0)
+      // Tightly folded ochre and ivory bands above the tables in the
+      // architects' courtyard photograph. The table bases are unchanged.
+      k.cyl(x, 1.61, z, 0.027, 0.027, 3.22, 'matte:#8a6a48', 8)
+      for (let n = 0; n < 8; n++) {
+        const r = 0.342 - n * 0.034
+        k.cyl(x, 1.855 + 0.171 * n, z, r - 0.034, r, 0.171, n % 2 ? '#be843e' : '#f2e9d8', 8)
+      }
       k.box(x, 0.73, z, 0.72, 0.04, 0.72, 'matte:#9a6a42', 0, i * 0.4)
       for (let j = 0; j < 3; j++) {
         const t = i * 0.4 + (j * Math.PI * 2) / 3,
           [u, v] = [x + Math.cos(t) * 0.72, z + Math.sin(t) * 0.72]
-        k.box(u, 0.44, v, 0.42, 0.05, 0.42, '#3b3029', 0, -t)
-        k.box(u + Math.cos(t) * 0.19, 0.68, v + Math.sin(t) * 0.19, 0.04, 0.44, 0.4, '#4a3b30', 0, -t)
-        for (const s of sides)
-          for (const q of sides) k.box(u + s * 0.17, 0.21, v + q * 0.17, 0.03, 0.42, 0.03, '#2b2521', 0, -t)
+        k.at(u, 0, v, -t, () => {
+          k.box(0, 0.44, 0, 0.42, 0.05, 0.42, '#3b3029')
+          k.box(0.182, 0.684, 0, 0.039, 0.438, 0.365, '#4a3b30')
+          k.box(0.182, 0.914, 0, 0.044, 0.034, 0.421, '#986a46')
+          for (const s of sides) {
+            k.box(0.182, 0.689, 0.191 * s, 0.035, 0.446, 0.028, '#88593a')
+            k.box(0.019, 0.674, 0.193 * s, 0.313, 0.027, 0.029, '#986a46')
+            k.box(-0.132, 0.564, 0.193 * s, 0.025, 0.21, 0.024, '#2b2521')
+            for (const q of sides) k.box(s * 0.17, 0.21, q * 0.17, 0.03, 0.42, 0.03, '#2b2521')
+          }
+        })
       }
     })
   })
@@ -339,14 +403,23 @@ function courtGround(k: Kit) {
     const t = (i + 0.5) / 7,
       x = d[0] + (c[0] - d[0]) * t + (a[0] - d[0]) * 0.55,
       z = d[1] + (c[1] - d[1]) * t + (a[1] - d[1]) * 0.55
-    leafyShrub(k, [x, 0.52, z], 0.85, i % 3 === 1 ? 1.7 : 0.7, greens[i % 3], { seed: i, sides: 5, cards: 26 })
+    leafyShrub(k, [x, 0.52, z], 1.06, 0.77 + (i % 3) * 0.12, greens[i % 3], { seed: i, sides: 5, cards: 30 })
+    // Two young trees in the existing raised bed. Keep the walkway and
+    // the timber bench along its front free below the crowns.
+    if (i === 1 || i === 5) {
+      const y = i === 1 ? 1.84 : 2.02
+      k.rod(x, 0.48, z, x + 0.048, y + 0.46, z, 0.038, '#655442', 6)
+      for (const s of sides)
+        k.rod(x + 0.028, y - 0.43, z, x + s * 0.292, y + 0.42, z - s * 0.208, 0.019, '#776144', 5)
+      leafyShrub(k, [x + 0.046, y, z], 1.31, 1.86, greens[(i % 2) + 1], { seed: 16 + i, sides: 6, cards: 46 })
+    }
   }
 }
 
 const model: BuildingDetail = {
   id: hotelId,
   name: 'Wilde Aparthotel, Park Street',
-  aliases: ['Park Street Car Park', 'New Jordan’s Yard'],
+  aliases: ['Park Street Car Park', 'New Jordan’s Yard', "Oscar's at Wilde", 'Wilde Cambridge City Centre'],
   view: [151.5, -556.5, 139.6, -567.6, 6.5],
   wall: brown,
   roof: zinc,
@@ -367,7 +440,7 @@ const model: BuildingDetail = {
     along(k, P[4], R1, () => {
       const runs = [0, 3.2, 10.7, 13.4, 20.9, 23.6, 31.1]
       for (let i = 0; i < 6; i++)
-        if (i % 2) brickBay(k, runs[i], runs[i + 1], base)
+        if (i % 2) brickBay(k, runs[i], runs[i + 1], base, i === 5)
         else stoneBay(k, runs[i], runs[i + 1], i === 4 ? 'shop' : 'gate', base)
       // Black hanging sign on the middle bay.
       k.box(17.15, 4.75, 0.55, 0.12, 2.6, 0.72, '#141617')
@@ -376,8 +449,7 @@ const model: BuildingDetail = {
         k.at(17.15 + s * 0.065, 4.75, 0.55, (s * Math.PI) / 2, () =>
           uprightWord(k, 0, 0, -0.07, 1.9, 0.56, 'Wilde')
         )
-      k.box(12.9 - 2.5, 1.55, 0.03, 0.5, 0.5, 0.05, '#141617')
-      k.sign(10.4, 1.55, 0.058, 0.44, 0.2, 'Wilde', 'transparent', '#e9e7e2', 0, { border: false, height: 0.8 })
+      for (const x of [10.4, 30.65]) nameplate(k, x, 1.55)
     })
     // Its west side: grey render against the neighbour, a ribbed return at the corner.
     along(k, P[2], P[3], (w) => pane(k, 0, base, w, 9.6, 0, greyRender))
@@ -430,7 +502,7 @@ const model: BuildingDetail = {
     // Park Street. A pale pier divides the two fronts.
     along(k, R1, P[5], (w) => {
       pane(k, 0, 3.5, w, low, -0.05, stone)
-      glazedFront(k, { l: 0.05, r: w - 0.05, foot: 0, top: 3.5, panes: 1 }, steel)
+      glazedFront(k, { l: 0.05, r: w - 0.05, foot: 0, top: 3.5, panes: 1, clear: true }, steel)
       k.box(w / 2, base / 2, -0.1, w, -base + 0.02, 0.2, 'flags:#b9b4aa')
     })
     along(k, P[5], P[6], (w) => {
@@ -441,10 +513,19 @@ const model: BuildingDetail = {
         })
       )
       windowWall(k, rect(0, base, w, low), lights, brown, { cuts: [rect(0.35, 0, w, 3.5)], soldier })
-      glazedFront(k, { l: 0.35, r: w - 0.02, foot: 0, top: 3.5, panes: 5, door: 1 }, steel)
-      // Brick frame of the doors under the louvres.
-      for (const x of [1.92, 3.72]) k.box(x, 1.32, -0.02, 0.32, 2.65, 0.4, brown)
-      k.box(2.82, 2.58, -0.02, 2.12, 0.26, 0.4, brown)
+      // The brick frame around the doors takes two fifths of the splay.
+      // The wide lounge light next to it has no intervening mullion.
+      // https://www.cambridge2000.com/cambridge2000/html/2025/P71010802o.html
+      const left = 1.163,
+        right = 4.277
+      glazedFront(k, { l: 0.35, r: left, foot: 0, top: 3.5, panes: 1 }, steel)
+      glazedFront(k, { l: left, r: right, foot: 0, top: 3.5, panes: 1, door: 0, clear: true }, steel)
+      glazedFront(k, { l: right, r: w - 0.02, foot: 0, top: 3.5, panes: 1, clear: true }, steel)
+      for (const x of [left, right]) k.box(x, 1.32, -0.02, 0.274, 2.65, 0.4, brown)
+      k.box(2.72, 2.531, -0.02, 3.388, 0.238, 0.4, brown)
+      for (const x of [1.994, 3.446]) k.box(x, 1.167, -0.197, 0.061, 2.334, 0.065, steel)
+      k.box(1.163, 1.182, 0.185, 0.143, 0.231, 0.031, '#2b2827')
+      k.box(1.163, 1.174, 0.203, 0.078, 0.069, 0.01, '#b9b09b')
       uprightWord(k, 6.35, 7.2, 0.02, 3.7, 1.18, 'Wilde')
     })
     k.at(P[6][0], 0, P[6][1], 0, () => k.box(0, 1.75, 0, 0.24, 3.5, 0.24, steel))
@@ -458,12 +539,12 @@ const model: BuildingDetail = {
           })
         )
       )
-      const ground = xs.slice(1, 7).map((x) => light(x, 0.85, 1.42, 2.36))
+      const ground = xs.slice(1, 7).map((x) => ({ ...light(x, 0.85, 1.42, 2.36), clear: true }))
       windowWall(k, rect(0, base, w, low), [...upper, ...ground], brown, {
         cuts: [rect(0.05, 0, 2.1, 3.5), rect(26.2, 0, w, 3.5)],
         soldier,
       })
-      glazedFront(k, { l: 0.05, r: 2.1, foot: 0, top: 3.5, panes: 1 }, brown)
+      glazedFront(k, { l: 0.05, r: 2.1, foot: 0, top: 3.5, panes: 1, clear: true }, brown)
       glazedFront(k, { l: 26.2, r: w, foot: 0, top: 3.5, panes: 1 }, brown)
       // Recessed strips divide the front above the ground floor.
       for (let i = 1; i < 8; i += 2) k.box(xs[i] + 1.87, 6.7, 0.012, 0.05, 6.1, 0.03, soldier)
@@ -539,16 +620,20 @@ const model: BuildingDetail = {
     along(k, D, E, (w) => {
       const split = 6,
         attic = [4.7, 8.2, 11.7, 15.2].map((x) => light(x, 13.15, 1.02, 1.75))
-      windowWall(k, rect(0, base, split, high), grid([4.7], sills, 1.02, 1.65), buff, { reveal: 0.12 })
+      windowWall(k, rect(0, base, split, high), grid([4.7], sills, 1.02, 1.65), buff, {
+        reveal: 0.12,
+        cuts: [rect(3.93, 0, 5.47, 2.81)],
+      })
+      glazedFront(k, { l: 3.93, r: 5.47, foot: 0, top: 2.81, panes: 2, band: 0, clear: true }, buff)
       uprightWord(k, 1.75, 8.6, 0.01, 3.1, 1, 'Wilde', false)
       k.box(2.7, 1.15, 0.03, 1.05, 2.3, 0.06, '#565d62')
-      k.box(1.6, 1.6, 0.03, 0.5, 0.4, 0.04, '#141617')
+      nameplate(k, 1.6, 1.6)
       const xs = [8.2, 11.7, 15.2]
       windowWall(k, rect(split, base, w, high), grid(xs, sills, 1.02, 1.65), render, {
         cuts: [rect(7.3, 0, 14.6, 3)],
         reveal: 0.12,
       })
-      glazedFront(k, { l: 7.3, r: 14.6, foot: 0, top: 3, panes: 6, door: 3, band: 0.4 }, steel)
+      glazedFront(k, { l: 7.3, r: 14.6, foot: 0, top: 3, panes: 6, door: 3, band: 0.4, clear: true }, steel)
       const rows = [3.4, 6.35, 9.1, high - 0.1]
       for (const y of rows) k.box((split + w) / 2, y, 0.07, w - split, 0.17, 0.16, cream)
       const posts = [split + 0.08, ...xs.flatMap((x) => [x - 0.72, x + 0.72]), w - 0.08]
@@ -584,6 +669,7 @@ const model: BuildingDetail = {
     // The link over the way in from Park Street.
     along(k, B, C, (w) => link(k, w))
     along(k, P[8], P[9], (w) => link(k, w))
+    upperPassages(k, [B, C, P[8], P[9]])
     deck(k, [B, C, P[8], P[9]], 15.2, roofing)
     soffit(k, [B, C, P[8], P[9]], clear, 'matte:#d5d1c6')
     along(k, P[8], C, (w) => {
@@ -818,6 +904,7 @@ const model: BuildingDetail = {
         )
         k.box(w / 2, top + 0.01, -0.1, w, 0.12, 0.3, zincDark)
       })
+    oscarsCambridge(k, P, H)
     pavements(k, P)
     courtGround(k)
     return true

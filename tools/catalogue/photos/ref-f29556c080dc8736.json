@@ -1,0 +1,53 @@
+{
+  "id": "ref-f29556c080dc8736",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a2d79e47-7cc7-4a1a-a2de-7f64cbaddb0f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c7d14e2fb/6567625/c7d14e2fb0f436c539322cd245835689_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cdbc97196470a330aa55b84785579e60e404904c645412c863b9108f83a7a6dd",
+  "width": 310,
+  "height": 232,
+  "views": {
+    "streets-bx/pcaris14": {
+      "name": "Carisbrooke Road, dormer and garage canopy at No. 14",
+      "targets": [
+        "w163036857"
+      ],
+      "context": [
+        "w4076110",
+        "w163036864",
+        "w163036889"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Undated small photograph from the 2006 sale record. Fit the white entrance-side cladding, garage canopy, dormer cheek and two stacks. The 2022 returns support the old main ridge and side garage. The canopy height is uncertain. Source credit Rightmove, 14 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-497.332,-2274.213],
+        "view": [-507.52186360145515,-2278.35626921449],
+        "heading": 292.127,
+        "pitch": 0.01776,
+        "vfov": 42.741,
+        "zoom": 1.9609590787475124,
+        "viewSize": [1152,862],
+        "eyeHeight": 1.8664056181311572,
+        "eyeY": 10.415
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb4df37f556bdeb582158d8aa1659068bde571cd408d15e01b242c71d8806fe1",
+          "elevation": 8.548594381868842,
+          "absoluteEye": 10.415
+        },
+        {
+          "version": "after",
+          "sha256": "2b05644f8fc2e26b6d9f4f55c7267f1f7931541e2edba1ac15f1de5691a54587",
+          "elevation": 8.548594381868842,
+          "absoluteEye": 10.415
+        }
+      ]
+    }
+  }
+}

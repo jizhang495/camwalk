@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "124 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/78d9ff62-d8dd-4d28-a476-70692b0d92a9",
+      "windows": "A dark entrance below a white gabled hood is carried on two slim posts. The window over it and the two centre lights are narrow. A low brick store and a planted border close the side."
+    },
+    {
+      "name": "Whitehill Road flats",
+      "source": "https://democracy.cambridge.gov.uk/documents/s40316/171579FUL%20-%20Report.pdf",
+      "windows": "Council report 17/1579/FUL describes the red brick and tiled roofs of these postwar pairs and the subdivision of homes into flats. The proposal does not establish the current interior of this property."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The upper ridge is interrupted in this view. The estimate follows the 11 December 2019 Environment Agency survey and the matching roof shape at 140. Current ivy growth and the depth of the front garden are uncertain."
+  ],
+  "photoViews": [
+    "ref-b8affd976882aeab#streets-bp-current/whitehill-124"
+  ]
+}

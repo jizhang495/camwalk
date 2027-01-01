@@ -1,0 +1,54 @@
+{
+  "id": "ref-8c3afc1e437eddc7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5e9e357e-c4d8-46be-854d-39f86971bdc7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6f08a6025/105390239/6f08a60257091174f6224a5cab6ea5b1_max_656x437.jpg"
+  ],
+  "date": "2021-04-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b7055bc9743c0aa272ff04753c3df6e5d02d6214c6bed377091b9cc484c748f",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-by/pcaris22b": {
+      "name": "Carisbrooke Road, carport at No. 22 from the bend",
+      "targets": [
+        "w189224332",
+        "w163036862"
+      ],
+      "context": [
+        "w4076110",
+        "w163036886"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "April 2021 exterior. Align the long boarded first floor, darker shared stack, white door and descending carport. The neighbour has a shallower wall below. Compare the 2022 survey for outbuildings and roof height. Application 22/01858/HFUL approved a revised side roof and gate in 2022. Completion has not been verified. Refit against the measured setback of the side wall and the shared chimney. Source credit Rightmove, 22 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-533.4668,-2244.5102],
+        "view": [-544.2739190663546,-2246.561096751579],
+        "heading": 280.7454,
+        "pitch": 0.0441,
+        "vfov": 31.4317,
+        "zoom": 2.7269566713144737,
+        "viewSize": [1152,769],
+        "eyeHeight": 2.0158047145366673,
+        "eyeY": 10.6406
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b598e9215c267384c55228f42de32dd98f9592c01f1a302e84933577a0870128",
+          "elevation": 8.624795285463332,
+          "absoluteEye": 10.6406
+        },
+        {
+          "version": "after",
+          "sha256": "9863f2b3c2942d1ae9aea351b28ae4ffd823ab426cd5e19f33e50b36edac80bd",
+          "elevation": 8.624795285463332,
+          "absoluteEye": 10.6406
+        }
+      ]
+    }
+  }
+}

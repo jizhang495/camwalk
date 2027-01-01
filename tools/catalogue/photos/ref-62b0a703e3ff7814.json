@@ -1,0 +1,55 @@
+{
+  "id": "ref-62b0a703e3ff7814",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5a5c3c76-74e8-4942-b3b0-af98da82212d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/829e21bac/136333376/829e21bac4430c210ca17deb3f475b55_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "27e323014a910969ce880be3576a93bf82ea9fc09532228fa296967275dcecfd",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-cd/pbad5": {
+      "name": "Badminton Close, tiled pair by the alley",
+      "targets": [
+        "w190432062",
+        "w163129712"
+      ],
+      "context": [
+        "w4076120",
+        "w190432064",
+        "w163129689",
+        "w932155227"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The painted house number, upper red tiles and path to the right distinguish the pair. Keep the path open. The right-hand neighbour has a projecting lower room. The capture date is unknown. Source credit Rightmove, 5 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-410.8398,-2272.0805],
+        "view": [-421.58066174591625,-2274.4540814616553],
+        "heading": 282.4613,
+        "pitch": 0.04028,
+        "vfov": 49.1753,
+        "zoom": 1.6769423985349676,
+        "viewSize": [1152,764],
+        "eyeHeight": 2.005936779916288,
+        "eyeY": 10.5208
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2024b7bed777611c4a755e15f8034f9fdb065cbdca1bb5858ee7786f4aaef29",
+          "elevation": 8.514863220083711,
+          "absoluteEye": 10.5208
+        },
+        {
+          "version": "after",
+          "sha256": "2b30ddb2d98ec264c1fd48d5d13801b5a48e7de5f0039683f1e28ef2cd38ca5c",
+          "elevation": 8.514863220083711,
+          "absoluteEye": 10.5208
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gentle Groom",
+      "address": "Stulpfield Road, Grantchester",
+      "source": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008378669-BRA5KRQA1KEVX53YTUQO/IMG_9937.jpeg",
+      "windows": "The former post office has a single dark shopfront with a pale lintel, transparent door and toplights, screened lower glass and an oval sign. The white vent and the pillar box stand on either side of a dark mullion."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008378669-BRA5KRQA1KEVX53YTUQO/IMG_9937.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, Colin Bass collection, IMG_9937. Undated view after conversion. A pair of linked boarded dormers stands over the shop window and a wider dormer over the bricked-up letter slot. The pillar box, parish board, window and white downpipe locate the entrance."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "The earlier photographs show the low brick post office before the pitched upper floor was added. The archive covers several decades. The exposure dates of the individual shop views are unknown."
+    },
+    {
+      "url": "https://www.gbps.org.uk/tools/ukpo/pdfs/england/Cambridgeshire.pdf#page=8",
+      "description": "Great Britain Philatelic Society record of the closure of the Grantchester branch on 17 October 2008."
+    },
+    {
+      "url": "https://find-open.co.uk/grantchester/gentle-groom-4571276",
+      "description": "The directory entry updated in April 2026 places Gentle Groom on Stulpfield Road. It supports the later shop name in the photograph. No hours or current availability are inferred."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5005672",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Looking south along the street. The enlarged upper storey appears on the left above the older brickwork. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface and ground models, TL4055. A main ridge about 7 m above the forecourt and a much lower wing to the north. The southern lane continues past the gable."
+    }
+  ],
+  "issues": [
+    "The earlier model gave the site a tall hipped roof, dark domestic door and two rows of windows close to the footway. The measured shop is about 2.7 m farther back and 3.6 m farther south. Its walls and walking boundary now leave the forecourt clear. The old map outline is unchanged.",
+    "Keep the entrance closed. The light strips and a partial view through the door inform a shallow front room. The grooming bench, shelves, towels and equipment are estimates behind the glass. There is no public access to the upper floor or service entrance.",
+    "The lettering, notice board, rear openings and concealed roof junctions are approximate. The converted frontage is corroborated by a later directory entry, with no recent exposure date for the whole building."
+  ],
+  "photoViews": [
+    "ref-b1a31511f224252b#streets-bk/ctnpet",
+    "ref-b1a31511f224252b#streets-bk/ctnpet-4x"
+  ]
+}

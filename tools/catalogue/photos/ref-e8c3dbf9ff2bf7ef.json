@@ -1,0 +1,53 @@
+{
+  "id": "ref-e8c3dbf9ff2bf7ef",
+  "url": "https://www.rightmove.co.uk/house-prices/details/15f781d4-53b8-4b4a-908d-25915eb8b10c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f7e5d95f4/29072420/f7e5d95f4e45d326ac937435e45890a5_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5a409130a6ee53a52f81ac8fc4b95e76e509cd36e74c4a4c35305bdaabdc1dae",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-cf/ger-franks-11": {
+      "name": "The house pair at Nos. 11 and 15",
+      "targets": [
+        "w130127371",
+        "w430102117"
+      ],
+      "context": [
+        "w4008206",
+        "w430102653",
+        "w130127356"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The archived property record for No. 11, indexed in September 2010, shows the adjacent entrance and bay at No. 15. The two outside corners, lintels, shared downpipe and stack constrain the fit. A later roof application does not confirm construction. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2174.4174,-2021.6816],
+        "view": [2180.7891016564477,-2030.6482837794817],
+        "heading": 35.3975,
+        "pitch": 0.08412,
+        "vfov": 49.2383,
+        "zoom": 1.6745086077293074,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.123291894008242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db910175301fb55771d8028803ea28788fcc8929d75d97efbfdf9e000cb10f3e",
+          "elevation": 2.5032918940082416
+        },
+        {
+          "version": "after",
+          "sha256": "e90b79367814a91d79ad1f21b34741c05bc58febabda44921ee3da56d512721a",
+          "elevation": 2.5032918940082416,
+          "absoluteEye": 4.123291894008242
+        }
+      ]
+    }
+  }
+}

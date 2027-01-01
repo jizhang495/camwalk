@@ -18,7 +18,9 @@ export function envelope(
   top: number,
   wall: string,
   paint: (face: Elevation, edge: number, court: boolean) => void,
-  roof = 'metal:#898f91'
+  roof = 'metal:#898f91',
+  // A bespoke exterior can replace one wall completely, including its backing.
+  replaceWall?: (face: Elevation, edge: number, base: number) => boolean
 ) {
   const rings = [site.points, ...(site.holes ?? [])]
   const plan = rings.map((ring) => ring.map((p) => new Vector2(...p)))
@@ -31,6 +33,7 @@ export function envelope(
       site,
       top,
       (face, base, i) => {
+        if (ring === site.points && replaceWall?.(face, i, base)) return
         const { w } = face
         k.box(0, (top + base) / 2, -0.07, w + 0.012, top - base, 0.14, wall)
         k.box(0, top, 0, w + 0.022, 0.13, 0.22, graphite)

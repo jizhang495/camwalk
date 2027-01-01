@@ -1,17 +1,18 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { front, planes, slate, type Light } from '../regional/bridgeLaneParts'
-import type { Point } from '../regional/magdaleneRiver'
+import { front, gauged, planes, rect, type Light } from '../regional/bridgeLaneParts'
+import { solar } from '../regional/janesCourt'
+import { plate, type Point } from '../regional/magdaleneRiver'
+import { leaf, outline, pierced } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 import { footGault } from './w165370805'
 
-// The Warehouse of St John's College by the river: two storeys of buff brick
-// under a dark band of slate-hung bays and windows, and a big pale slate roof
-// hipped at both ends. The roof and the band are measured on
-// https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg (22 June 2011)
-// and agree with the 2022 lidar surface. No photograph shows the brick storeys:
-// their windows are an estimate.
+// The Warehouse of St John's College. The pale hipped roof and band of
+// slate-hung bays agree with the 2022 lidar and the 22 June 2011 view.
+// https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg
+// Coulson's photograph of 23 June 2026 shows the three brick floors on
+// the south-west side. Keep the estimates on the other sides.
 const hung = 'slate:#c3ccd6',
   pale = 'slate:#dfe2e4',
   flash = 'metal:#c4c9cc',
@@ -42,6 +43,48 @@ function band(k: Kit, w: number) {
   k.box(w / 2, foot + 0.02, -0.12, w + 0.04, 0.09, 0.42, flash)
 }
 
+// The south-west elevation faces the Master's Lodge garden. Four columns
+// of timber lights, under short arches in the brick and inset into the slates
+// at roof level. The lower right windows are screened by planting.
+// https://coulson.co.uk/wp-content/uploads/2026/07/Ext-35-scaled.jpg
+function lodgeSide(k: Kit, w: number, base: number) {
+  const oak = 'enamel:#88593b',
+    stone = 'stone:#c6bca6',
+    columns = [2.68, 5.61, 9.88, 13.04],
+    cornice = 8.1
+  const lights = columns.flatMap((x) => [
+    { x, sill: 0.08, w: 1.24, h: 1.67, arch: 0.083 },
+    { x, sill: 2.99, w: 1.22, h: 1.31, arch: 0.076 },
+    { x, sill: 5.48, w: 1.22, h: 1.34, arch: 0.076 },
+  ])
+  pierced(k, rect(0, base, w, cornice), lights, footGault)
+  for (const o of lights) {
+    const { x, sill, w, h, arch } = o
+    const panes = sill < 1 ? 1 : 2
+    gauged(k, o, 'stock:#dbccac', 0.173)
+    leaf(k, x, sill + (h - arch) / 2, -0.108, w, h - arch, panes, panes, oak)
+    plate(k, outline({ x, sill: sill + h - arch - 0.018, w, h: arch + 0.018, arch }), [], oak, -0.086)
+    k.box(x, sill - 0.048, 0.013, w + 0.215, 0.096, 0.231, stone)
+  }
+  k.box(w / 2, cornice, 0, w + 0.091, 0.092, 0.294, stone)
+  const dormers = columns.map((x) => ({ x, sill: 8.146, w: 1.303, h: 1.209 }))
+  pierced(k, rect(0, cornice, w, head), dormers, hung, 0.263, flash)
+  for (const { x, sill, w, h } of dormers) {
+    leaf(k, x, sill + h / 2, -0.252, w, h, 2, 2, oak)
+    k.box(x, sill + h + 0.05, -0.041, w + 0.172, 0.1, 0.483, frame)
+    k.box(x, sill + h + 0.1, -0.041, w + 0.194, 0.046, 0.503, flash)
+  }
+  k.rod(1.475, 0, 0.079, 1.475, 7.516, 0.079, 0.049, frame, 6)
+  k.box(1.475, 7.54, 0.113, 0.342, 0.248, 0.282, frame)
+  for (const [x, y] of [
+    [3.48, 1.26],
+    [15.095, 4.132],
+  ]) {
+    k.box(x, y, 0.071, 0.229, 0.2, 0.164, frame)
+    k.box(x, y - 0.103, 0.08, 0.167, 0.019, 0.12, '#e7ddc9')
+  }
+}
+
 export default {
   id: 'w158913939',
   name: "The Warehouse, St John's College",
@@ -56,6 +99,7 @@ export default {
     const base = k.scope === 'building' ? -0.12 : -1.6
     p.forEach((a: Vec2, i: number) =>
       along(k, a, p[(i + 1) % 5], (w) => {
+        if (i === 4) return lodgeSide(k, w, base)
         const n = Math.round(w / 3),
           lights = Array.from({ length: n }, (_, j) => (w * (j + 0.5)) / n).flatMap((x): Light[] => [
             { x, sill: 1.1, w: 1.15, h: 1.75, arch: 0.16, lights: 2 },
@@ -96,6 +140,9 @@ export default {
       ],
       pale
     )
+    // Three separate arrays, six modules apiece.
+    for (const s of [0.141, 0.39, 0.639])
+      solar(k, [eaves[4], eaves[0], near, far], [s, s + 0.219, 0.043, 0.612], 3, 2)
     // Soffit and gutter line.
     eaves.forEach((q, i) => {
       const r = eaves[(i + 1) % 5]

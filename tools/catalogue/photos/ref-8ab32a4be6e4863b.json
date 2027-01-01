@@ -1,0 +1,55 @@
+{
+  "id": "ref-8ab32a4be6e4863b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/05747704-658d-4f03-a2a7-8c617225ec11",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/84e87746c/6978702/84e87746c3027a33a2bd54f00318a519_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c105d63dda6437740796d63b88abc26c7086fc51031cf148219245110ab9ace5",
+  "width": 310,
+  "height": 207,
+  "views": {
+    "streets-bz/gerard-road-1": {
+      "name": "Gerard Road · Garage bay beside the junction",
+      "targets": [
+        "w168707202",
+        "w430080272"
+      ],
+      "context": [
+        "w3752199",
+        "w3752195",
+        "w430080228"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The small earlier view establishes the garage, long shallow tiles over the entrance, and side of the opposite half. The lens angle, paving and current colour are uncertain. The advert is dated March 2007. Estimated lens height 1.98 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2828.2359259081873,-599.2423965451657],
+        "view": [2818.0317616550537,-603.3503196085967],
+        "heading": 291.92839448034874,
+        "pitch": 0.020399478826269576,
+        "rollDeg": 1.2014967093917603,
+        "vfov": 58.96791463439504,
+        "zoom": 1.3571323463733895,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.9843422306081804,
+        "eyeY": 5.706460796626875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5cfe2a2cf623f19668b62442cd3a7c3b2a4a9e3ddd40dc625d38ffaa3cfdd784",
+          "elevation": 3.722118566018695,
+          "absoluteEye": 5.706460796626875
+        },
+        {
+          "version": "after",
+          "sha256": "9355ab8a0547aa57ad9bfacf254aac34e47905a638c3795d48bbc5178d8c2fc7",
+          "elevation": 3.722118566018695,
+          "absoluteEye": 5.706460796626875
+        }
+      ]
+    }
+  }
+}

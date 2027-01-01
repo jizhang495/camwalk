@@ -1,0 +1,55 @@
+{
+  "id": "ref-021551e83852f3d0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c41f7434-60fd-4982-967b-4e837e871a44",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0a20f4fe5/87416313/0a20f4fe5846414b0b1181047fddb150_max_656x437.jpeg"
+  ],
+  "date": "2026-01-06",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ca290a8e7a7d656d995bdcf7952bd07d9292470b08a5a1822e1e535dfec97943",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cf/plex23": {
+      "name": "Lexington Close, centre house of the shorter terrace",
+      "targets": [
+        "w430114059",
+        "w430114064"
+      ],
+      "context": [
+        "w4076112",
+        "w162923931",
+        "w430114068"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "6 January 2026 EXIF. A wide window to the right of the door and the two first-floor casements occupy a single bay. The 19.8 m terrace has three addresses and four mapped outlines. This camera faces the two middle outlines. Source credit Rightmove, 23 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.5221,-2116.0677],
+        "view": [-483.5261824781225,-2122.3864418626786],
+        "heading": 305.0598,
+        "pitch": -0.00465,
+        "vfov": 53.9644,
+        "zoom": 1.5071213164355752,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.50776730899811,
+        "eyeY": 10.2337
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6af59f65a1c95c1322414ced771b53b2364acd02979e65d0c97b715674aabb6d",
+          "elevation": 8.72593269100189,
+          "absoluteEye": 10.2337
+        },
+        {
+          "version": "after",
+          "sha256": "76d58983641008f9b37cfc52833f3f6bbb756ab88758a8b0f1cb577f292932d5",
+          "elevation": 8.72593269100189,
+          "absoluteEye": 10.2337
+        }
+      ]
+    }
+  }
+}

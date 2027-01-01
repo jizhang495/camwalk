@@ -1,0 +1,86 @@
+{
+  "id": "commons-173042215",
+  "url": "https://commons.wikimedia.org/wiki/File:1126261_II_THE_MITRE_PUBLIC_HOUSE,_17_AND_18,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173042215,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "4192334caed011c9689c134ea7dd545a33a8304795aa76fe7ee6a2e10d2f19c1",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/1126261_II_THE_MITRE_PUBLIC_HOUSE%2C_17_AND_18%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg/1920px-1126261_II_THE_MITRE_PUBLIC_HOUSE%2C_17_AND_18%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "width": 1920,
+  "height": 2880,
+  "views": {
+    "streets-by/bhc-nicholsons": {
+      "name": "The Mitre · Bridge Street",
+      "targets": [
+        "w191541100"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "June 2025 looking past the timbered shop towards the arch. The fit prioritises the two roof lines, upper windows, board and passage. The original has straighter verticals and people cover the foot of the shop. Source credit Tilman2007 · The Mitre, Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [45.471,-513.813],
+        "view": [45.735723434652414,-524.8098141524328],
+        "heading": 1.379,
+        "pitch": 0.27144,
+        "vfov": 48.088,
+        "zoom": 1.7198888470434728,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.506271995455025,
+        "eyeY": 4.786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e2830e09dab0d58ee7087a47e82aeed35ed8e674890f7f5a660caf284e3767b",
+          "elevation": 3.2797280045449746,
+          "absoluteEye": 4.786
+        },
+        {
+          "version": "after",
+          "sha256": "e39a877fd8b0d36e2690a98fbb728a0498a1fc454ff0ffc4129dc1c83d049030",
+          "elevation": 3.2797280045449746,
+          "absoluteEye": 4.786
+        }
+      ]
+    },
+    "streets-by/bhc-nicholsons-4x": {
+      "name": "The Mitre · projecting board",
+      "targets": [
+        "w191541100"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-02",
+      "status": "Zoom control",
+      "note": "Fourfold crop of the June 2025 view, looking at the hanging sign, the rails and the fascia. Source credit Tilman2007 · The Mitre, Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [45.471,-513.813],
+        "view": [45.10283920377895,-524.8068372567601],
+        "heading": 358.082,
+        "pitch": 0.12221,
+        "vfov": 12.728,
+        "zoom": 6.879894667357393,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.506271995455025,
+        "eyeY": 4.786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81b1a89813a5fdfc81abf3ec7f540aa10017157b18cd9827721aef165c9cf887",
+          "elevation": 3.2797280045449746,
+          "absoluteEye": 4.786
+        },
+        {
+          "version": "after",
+          "sha256": "590cd0ba82c30934902436ae4cfa1cfa051302c6eef055afaaf8612e86f3251c",
+          "elevation": 3.2797280045449746,
+          "absoluteEye": 4.786
+        }
+      ]
+    }
+  }
+}

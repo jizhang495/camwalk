@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/54a45e7a-6993-49b8-abe2-4c5878c3275b",
+      "description": "33 Central Avenue, Cambridge via Rightmove. Photograph undated. Paired dormers and red bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596806",
+      "description": "Mapped footprint of w262596806. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/938229990",
+      "description": "Cycleway and pedestrian path along Central Avenue."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596823",
+      "description": "Drive to the rear garages beside the end wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 33 Central Avenue. A raised brick verge and narrow gable light face the paved side drive. The dark entrance has a shallow glass canopy beside a square stair light. Above the two storeys of pale brick, a single grey dormer and smaller rooflight sit in the slate slope. The rail ends where the path meets the front door.",
+    "The perspective of the small archive image leaves some uncertainty about roof pitch and dormer depth. Rear windows are inferred. The doors stay closed."
+  ],
+  "photoViews": [
+    "ref-7a661514cfec9880#streets-bs-next/oca33"
+  ]
+}

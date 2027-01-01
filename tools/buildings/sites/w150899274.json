@@ -1,0 +1,53 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Whitlocks",
+      "address": "1–12 and 14–45 Whitlocks, High Street, Trumpington",
+      "source": "https://www.sab.co.uk/en/property/detail/whitlocks-high-street-trumpington/103035004948/",
+      "windows": "White stair guards and brown transoms distinguish the two projecting glazed bays. Four lead-clad dormers sit above the deep soffit. Juliet rails protect the longer lights between the entrance canopies."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media2.jupix.co.uk/v3/clients/3035/properties/4948/IMG_4948_10_large.jpg",
+      "date": "2025-12-10",
+      "description": "Saint Andrews Bureau exterior photograph. The original EXIF dates the four dormers, projecting entrances, name board, post boxes, bike and clipped hedge."
+    },
+    {
+      "url": "https://www.sab.co.uk/en/property/detail/whitlocks-high-street-trumpington/103035004948/",
+      "description": "The current letting particulars describe access by intercom and fob, lifts and allocated undercroft parking. The private apartments and parking are closed."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/11402079/1389267944/image-0-1024x1024.jpg",
+      "description": "The undated OnTheMarket photograph for listing 11402079 shows the long approach under open beams, stair glazing, intercom and low side walls. The temporary scaffolding board is absent from the December 2025 photograph."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18103464/1574671687/image-0-1024x1024.jpg",
+      "description": "A second undated letting photograph shows the front window rhythm, balcony rails and the lower sill line behind the hedge."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=19",
+      "description": "The October 2025 draft Trumpington Conservation Area Appraisal, section 4.3.18, confirms the numbering, broad eaves and division into bays."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20060301/Agenda/Item%205.8%20-%20051345FUL%20Whitlocks%20High%20Street%20Trumpington%20Cambridge%20CB2%202LR.pdf",
+      "description": "Cambridge planning report 05/1345/FUL, 1 March 2006, section 8.10. The proposed 25.5 m front and rear roof heights of 6.1 m and 11.3 m agree closely with the Environment Agency surface. The flat roofs described in section 1 belonged to the demolished predecessor."
+    }
+  ],
+  "issues": [
+    "The earlier three identical courses of windows, red brick and lone entrance did not match the present flats. The higher wing now returns west along the service road. The approaches to both doors stay open.",
+    "The glazed portions expose shallow entrance and stair recesses. Their inner linings and the positions of notices are estimates. The intercom doors remain closed and there is no route through the apartments or parking.",
+    "The central roof and rear mass follow the height grid. The rear bay spacing, undercroft screening, planting and colour of the bicycle are estimates. The camera on the opposite pavement is outside the playable boundary."
+  ],
+  "photoViews": [
+    "ref-c0f8581a16edabeb#streets-bd/paw1",
+    "ref-c0f8581a16edabeb#streets-bd/paw1-4x",
+    "ref-df6ef49d6189692f#streets-be/paw5"
+  ]
+}

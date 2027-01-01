@@ -1,0 +1,47 @@
+{
+  "id": "ref-d53b354944e9ef28",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/cfcbf10c-fd78-464f-b3e8-65c974188fe5/6ea4bee64aa84d7b91641b9fd3801f31/BROCHURE_20014174.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ab4bbf8c9e808fc7a354a97bc84d0efb6b5806744c533397e649ba7817be7ccb",
+  "width": 365,
+  "height": 367,
+  "views": {
+    "streets-br-current/cy-270-hall": {
+      "name": "Parallax Building, inside the atrium",
+      "targets": [
+        "w36539910"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "Private interior control. Small photo on page 2 of the April 2025 particulars. Estimate from the end door, column, gallery and the floor plan on page 3. Compare the planted wall, window bar and stair position. Source credit Carter Jonas, Suite 1, 270 Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1715.76,-3629.04],
+        "view": [1711.1350501963402,-3619.0595270996996],
+        "heading": 204.863,
+        "pitch": 0.0728,
+        "rollDeg": -0.103,
+        "vfov": 88.302,
+        "zoom": 0.7904109980835732,
+        "viewSize": [730,734],
+        "eyeHeight": 1.6529951210021991,
+        "eyeY": 8.427
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1eadd1eb7ec6f190240a95ab2e1d4bc8a301161584162060ec835400d1a3a47",
+          "elevation": 6.7740048789978005,
+          "absoluteEye": 8.427
+        },
+        {
+          "version": "after",
+          "sha256": "b217e0c8ff9db43dbd7cf2426e135085143cd3e0c207690a0b310d544ad26b1c",
+          "elevation": 6.7740048789978005,
+          "absoluteEye": 8.427
+        }
+      ]
+    }
+  }
+}

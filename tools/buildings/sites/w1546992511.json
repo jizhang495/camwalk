@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "Garage behind No. 77",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ded63cad-b432-4d1d-af3f-acffa9f5b17c",
+      "windows": "A white up-and-over door and dark roof edge terminate the narrow drive on the right of the bungalow."
+    }
+  ],
+  "issues": [
+    "The mapped width is used for the small detached building. Its depth, side wall colour and low roof are uncertain in the undated photograph. The garage remains closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-cfd5d378726ebd2c#streets-bo/ger-77"
+  ]
+}

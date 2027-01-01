@@ -1,0 +1,95 @@
+{
+  "id": "ref-770d774d366c2c9a",
+  "url": "https://peterdann.com/wp-content/uploads/2025/05/316_CSP0002_Harrison-Bunning-Photography-1536x1024.jpg",
+  "aliases": [
+    "https://peterdann.com/case-study-316-cambridge-science-park/"
+  ],
+  "photographer": "Harrison Bunning Photography",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6a7d5e7f16f414fd3e2df2951066fa2ae1e200743d0f0cc520bfe72423032388",
+  "width": 1536,
+  "height": 1024,
+  "views": {
+    "streets-cf/cy-316-court": {
+      "name": "316 Cambridge Science Park, the new arrival court",
+      "targets": [
+        "w32554546"
+      ],
+      "context": [
+        "w53011163.2",
+        "w53011164"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Peter Dann project photograph from the 19 May 2025 case study, credited in the filename. The two brick wings, overhanging eaves and curved glass fix this view. The court paving, young trees and seat positions are estimated. The photograph shows the completed refurbishment. Source credit Harrison Bunning Photography / Peter Dann.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1535.208,-3291.881],
+        "view": [1528.0329091574017,-3300.218749780394],
+        "heading": 319.2862,
+        "pitch": 0.018135,
+        "rollDeg": -0.1892,
+        "vfov": 78.504178,
+        "zoom": 0.9390914422328989,
+        "viewSize": [1344,896],
+        "eyeHeight": 2.109943815606835,
+        "eyeY": 8.3738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "111a163d9586681cd4e28ade4cce0bc7dd6bcc80c65d1835487c6007ec3f17f3",
+          "elevation": 6.263856184393164,
+          "absoluteEye": 8.3738
+        },
+        {
+          "version": "after",
+          "sha256": "81708afa174e977f8c8fef7b2b7de024ed79b16b36363aff337ad8095980c963",
+          "elevation": 6.263856184393164,
+          "absoluteEye": 8.3738
+        }
+      ]
+    },
+    "streets-cf/cy-316-court-4x": {
+      "name": "316 Cambridge Science Park, the new arrival court detail",
+      "targets": [
+        "w32554546"
+      ],
+      "role": "support",
+      "context": [
+        "w53011163.2",
+        "w53011164"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Peter Dann project photograph from the 19 May 2025 case study, credited in the filename. The two brick wings, overhanging eaves and curved glass fix this view. The court paving, young trees and seat positions are estimated. The photograph shows the completed refurbishment. Source credit Harrison Bunning Photography / Peter Dann.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1535.208,-3291.881],
+        "view": [1528.0329091574017,-3300.218749780394],
+        "heading": 319.2862,
+        "pitch": 0.018135,
+        "rollDeg": -0.1892,
+        "vfov": 23.090377221300557,
+        "zoom": 3.756365768931595,
+        "viewSize": [1344,896],
+        "eyeHeight": 2.109943815606835,
+        "eyeY": 8.3738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4d6d2de7e99dd0ccf81b6bbb8e61b9f3797b7d9f1e5dbcf574ea58f92e261e9",
+          "elevation": 6.263856184393164,
+          "absoluteEye": 8.3738
+        },
+        {
+          "version": "after",
+          "sha256": "67b7eb613d3ed36e7e74f15537cf12644a4b2572f517367dd4b8f759ebbddf77",
+          "elevation": 6.263856184393164,
+          "absoluteEye": 8.3738
+        }
+      ]
+    }
+  }
+}

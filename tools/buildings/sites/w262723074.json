@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e1233cb7-67f7-4419-a5b8-c4847f42ddb9",
+      "description": "7 Chieftain Way, Cambridge via Rightmove. Photograph undated. Tall render and recessed glass corner."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262723074",
+      "description": "Mapped footprint of w262723074. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1409464724",
+      "description": "The path turns sharply by this end of the row."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928275",
+      "description": "The paved pedestrian approach to the other paired entrances."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 7 Cornell Court. A shorter end wall faces the turn of the path. The setback at the entrance matches the neighbouring houses, with the low link between the main roofs. The hedge stops short of the corner.",
+    "The photograph supports the row as a whole. This end is distant, so the windows and material breaks are approximate."
+  ]
+}

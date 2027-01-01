@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Oxbow Place",
+      "address": "1 Oxbow Place, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "windows": "Three dark casements paired with vertical brick panels and one narrow end light. The two sectional doors stand to the right of the sheltered entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The initial walk from the red house towards Forester Road showed an ordinary two-storey house with white frames. The adjoining house of the same width has garage doors beneath the living space.",
+    "Only the neighbouring building is clear in the reference. The pair of doors, slate hip, panels, rear windows and side access follow the dimensions and proportions of 3. The survey records a lower roof during construction.",
+    "Private home and garages. The adjoining street stays open."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928257",
+      "description": "Mapped footprint of w869928257. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 6 Topper Street. The measured roof at the last narrow plot before no. 4 is higher than the gable beyond. The eaves step up where the dormers end.",
+    "Use the three-storey pair at nos. 18 and 20 for estimated door, panel and casing positions. The first-return tree cluster is offset clear of the footway."
+  ]
+}

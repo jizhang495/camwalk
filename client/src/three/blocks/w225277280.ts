@@ -4,6 +4,7 @@ import { band, graphite, lobby, louvres, silver } from '../regional/babbageParts
 import { threshold, walls, type P3 } from '../regional/placeParts'
 import { panel, sheet } from '../regional/westCambridgeLabs'
 import { length } from '../roadPlan'
+import { sportsCentreLobby } from './sportsCentreLobby'
 import type { BuildingDetail, Elevation } from './types'
 
 // Arup's 2013 first phase. The long straight front looks towards Philippa
@@ -70,7 +71,7 @@ function dome(k: Kit, site: Feature) {
     )
   }
   for (let i = 0; i < rear.length - 1; i++) {
-    rim(at(i + 1, 0), at(i, 0), fasciaMetal)
+    rim(at(i + 1, 0), at(i, 0), i < 9 ? 'enamel:#9f3d34' : fasciaMetal)
     rim(at(i, 16), at(i + 1, 16), pale)
     for (let j = 0; j < 16; j++) {
       const a = at(i, j),
@@ -206,22 +207,14 @@ function front(k: Kit, site: Feature, face: Elevation, foot: number) {
     pitch = w / 15,
     recess = 2 * pitch
   const left = -w / 2
-  panel(k, recess / 2, (foot + base) / 2, 0, w - recess, base - foot, 'metal:#9a4532')
-  for (let j = 2; j < 15; j++) {
-    const u = (j - 7) * pitch
-    if (j !== 7) band(k, u, 1.87, pitch - 0.27, 3.12, 3)
-    else lobby(k, site, face, 0)
-    if (j < 6 || j > 8) band(k, u, 5.56, pitch - 0.29, 2.84, 3)
+  const ground = (x: number) => threshold(k, site, face, x)
+  sportsCentreLobby(k, left + recess, w / 2, ground(0) + 0.022, foot, ground, (x) => height(0.5 - x / w, 0))
+  // Retain the west bays beyond the photographed entrance.
+  for (let j = 12; j < 15; j++) {
+    const x = (j - 7) * pitch
+    band(k, x, 1.87, pitch - 0.27, 3.12, 3)
+    band(k, x, 5.56, pitch - 0.29, 2.84, 3)
   }
-  for (let j = 13; j <= 95; j++) {
-    const u = w * (j / 96 - 0.5)
-    const centre = Math.abs(u) < 6.5
-    if (centre && Math.abs(u) < 2) continue
-    const h = centre ? 7.03 : 3.4
-    k.box(u, 7.38 - h / 2, 0.356, 0.107, h, centre ? 0.65 : 0.39, j % 3 ? '#b08361' : '#c99970')
-  }
-  k.box(recess / 2, 3.66, 0.37, w - recess, 0.12, 0.94, graphite)
-  k.box(recess / 2, (foot + 0.22) / 2, 0.012, w - recess, 0.22 - foot, 0.045, 'stone:#868788')
 
   // Six full-height larch bays and a pale corner post. The upper screen
   // follows the zinc fascia rather than stopping at a horizontal rail.

@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "30 High Street",
+      "address": "30 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "windows": "The narrow front faces the pavement beside the date stone, with contrasting brick heads above the lower openings."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "The 2006 appraisal describes the four Jubilee Cottages of 1887. Its photograph shows contrasting brickwork, pale stone keys and mullions, the plaque, small panes and the alignment with the back of the pavement."
+    }
+  ],
+  "issues": [
+    "The first view showed another low shed roof at the centre of the terrace. The line of the upper storey and continuous ridge were missing.",
+    "Only the eastern edge is clear in the appraisal photograph. The windows follow the rhythm of the adjoining pair and their colour is an estimate.",
+    "The home remains private."
+  ],
+  "photoViews": [
+    "ref-2f6df7aeffe9a58f#streets-bz/fdjubilee"
+  ]
+}

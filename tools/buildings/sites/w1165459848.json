@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "264 Osprey Drive",
+      "address": "264 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.homipi.co.uk/property/cambridge/trumpington/cb2-9gs/264-osprey-drive/",
+      "windows": "Tall narrow lights and a wider opening over the entrance, with a parapet and short hood matching the houses at the junction."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.homipi.co.uk/property/cambridge/trumpington/cb2-9gs/264-osprey-drive/",
+      "description": "264 Osprey Drive is a detached house. There is no direct elevation in this record."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dd965a72-d14e-4649-9643-ba67fc812fab",
+      "description": "haart Cambridge via Rightmove, 1 Jupiter Way. The red brick gable, dark hood and the walls either side of the entrance also show the pale flat-roofed return beyond."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "date": "2026-08-15",
+      "description": "Mr Ignavy, Geograph 8385441, CC BY-SA 2.0. From the field after harvest. The end windows, stepped flat parapets, visible garages and hedge confirm the length of the row."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jupiter_Way_-_edge_of_Cambridge_-_geograph.org.uk_-_7675790.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675790, CC BY-SA 2.0. Door at No. 8, deep casements, low planting, gate and meter doors with a dark lamp beside the grey blocks. Building work still underway along the field boundary."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The original detached corner was in the right position with a closed brick entrance. Its two levels and broad white windows were unlike the tall houses beside it.",
+    "The mapped house faces w864011512, separate from the apartments across the road. The direct source confirms the detached type. Use the pale houses opposite as a guide to the height, materials, window arrangement and entrance. The roof form, wall dimensions, garden and return are estimates. The door stays private."
+  ]
+}

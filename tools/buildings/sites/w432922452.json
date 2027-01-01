@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Third house from the west",
+      "source": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-013.jpg",
+      "windows": "Over the garage, the window at the upper corner returns along the gable. The central windows step up the roof beside the stair lights."
+    },
+    {
+      "name": "Playing field side",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=7",
+      "windows": "Two wide sets of doors rise one above the other on the projecting part. Glazed balustrades protect the upper doors and the terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-013.jpg",
+      "description": "NP Architects, Spens-013. View from the junction. The shared garage wall and the two recessed doors establish the middle pair. Captured 7 July 2013 according to EXIF."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "description": "NP Architects, Spens Avenue. The development of four houses has weathered buff walls, darker garages and a standing-seam zinc roof. The gallery shows the full-height stair window and rear terraces."
+    },
+    {
+      "url": "https://news.velfac.co.uk/commercial/commercial/spens-avenue-cambridge",
+      "description": "VELFAC. The manufacturer describes slim frames in dark blue-grey outside and white inside, with sliding doors to the upper living space."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s8536/11-1175-FUL.pdf#page=2",
+      "description": "Cambridge City Council, 11/1175/FUL. Alternating garage positions on four plots beyond No. 5, linking porches, stepped eaves and approximate ridge height."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/YRec27zrrkuNvU6aznHljQ.pdf#page=7",
+      "description": "Cheffins, Spens Avenue, p. 7. Glazed doors on two levels, terrace, smaller sliding door, downpipes and screens in the eastern garden. The third house is visible beyond the fence."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=7",
+      "description": "Cheffins, Spens Avenue, four-bedroom house, p. 7. Three lower glass panels, four upper ones, glazed railings, zinc dormer, planting at the edge of the paved area and a strip of stepping stones. The patio table and six chairs appear in another photograph on this page."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=1",
+      "description": "Cheffins, cover. Adjacent houses with alternating drives, dark garage door and high clerestory next to the birch."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=3",
+      "description": "Cheffins, p. 3. Table and light chairs at the garden doors, brown sofa opposite a wall-mounted screen."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=8",
+      "description": "Cheffins, p. 8. Four-bedroom plan with the kitchen and family room on the ground floor, a first-floor sitting room and the stair towards the right of the drive."
+    }
+  ],
+  "issues": [
+    "The stepped roofs and garages follow the Environment Agency height survey of 11 December 2019. The window dimensions, posts, pipe positions and planting are estimated from photographs.",
+    "A right-hand drive, linked garage and houses of the same type on both sides indicate the third plot. Furniture, paving and the edge of the rear garden are estimated from the brochure. Some furnishings may be staging.",
+    "The house, garage and side gate remain private."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-55f17eb1198fb926#streets-ce/psp-terrace",
+    "ref-55f17eb1198fb926#streets-ce/psp-terrace-4x",
+    "ref-81b23939f1879948#streets-ce/psp-junction",
+    "ref-81b23939f1879948#streets-ce/psp-junction-4x"
+  ]
+}

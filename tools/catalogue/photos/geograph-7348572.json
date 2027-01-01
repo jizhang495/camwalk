@@ -1,0 +1,54 @@
+{
+  "id": "geograph-7348572",
+  "url": "https://www.geograph.org.uk/photo/7348572",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "79dca1e0a7454828f4687ab21e9a9817fa35aa39db5652f846e7fba0abb8064a",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/85/7348572_7f40cd0c.jpg",
+  "width": 245,
+  "height": 640,
+  "views": {
+    "streets-cb/fdyewsign": {
+      "name": "Hedge behind the sign of Ancient Shepherds",
+      "targets": [
+        "w677150655",
+        "w677150654"
+      ],
+      "context": [
+        "w211713399",
+        "w3702267"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "The pub sign locates the boundary. Compare the gate opening and clipped hedge behind it. The lettering on the older sign and parked vehicles are no guide to current trading.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3786.6789,-1830.1837],
+        "view": [3775.733655451027,-1831.2798850953116],
+        "heading": 275.7192,
+        "pitch": 0.11815,
+        "vfov": 31.05888,
+        "zoom": 2.761381192234916,
+        "viewSize": [428,1118],
+        "eyeHeight": 1.5177132696598772,
+        "eyeY": 8.9639
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "69390ffb658467a5052c5a50d02a1cf528ceef60c5d33101ba90e543de6f0700",
+          "elevation": 7.4461867303401235,
+          "absoluteEye": 8.9639
+        },
+        {
+          "version": "after",
+          "sha256": "116d0600d52bf629517146248bff7a5498f0daf7e462bd157727119e160fb4e0",
+          "elevation": 7.4461867303401235,
+          "absoluteEye": 8.9639
+        }
+      ]
+    }
+  }
+}

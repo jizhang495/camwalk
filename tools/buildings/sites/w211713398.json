@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "17 High Street",
+      "address": "17 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "windows": "A small gable window and two front dormers sit under the broken pitches of a tiled mansard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "The council appraisal, paragraphs 7.12 to 7.14 and the photograph on the right, places a gault shopfront and a red K6 beside the smaller mansard. The account records the post office as closed."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb5/high-street.html",
+      "description": "Recorded house sales include No. 15 as a semi-detached property and No. 17 as a detached home. No. 15 has a residential record from after the post office closed."
+    }
+  ],
+  "issues": [
+    "The first view along High Street showed another full two-storey house under a hip. The appraisal photograph shows the roof dropping to the ground floor above the front windows, with two dormers and a small light in the gable.",
+    "The parked vehicles obscure the lower windows in the council photograph. The door and all garden openings are estimates.",
+    "The lower rear range follows the 2022 Environment Agency surface profile. The frontage remains private."
+  ],
+  "photoViews": [
+    "ref-c88bf00f6a5dd0e7#streets-by/fdpost"
+  ]
+}

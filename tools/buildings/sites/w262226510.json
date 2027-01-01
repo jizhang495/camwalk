@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3b353cbb-3958-47a4-b7b9-a22718fa504a",
+      "description": "2 Iceni Way, Cambridge via Rightmove. Undated raised view across the lane, including the cream and pale green bases of the first pair and their parking gap."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/438bb0bb-5c92-473d-94bf-cd5fdd0e8dab",
+      "description": "10 Iceni Way, Cambridge via Rightmove. Undated. Solar array, covered drives, vertical weatherboarding and a glimpse of a garage through the nearer opening."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226510",
+      "description": "Mapped footprint of w262226510. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/191122644",
+      "description": "Service lane between the two houses, retained throughout."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 6 Iceni Way. The western return sits beyond the service lane. The mapped two levels understate the roughly 10.7 m ridge in the EA profile. The visible end rises above the neighbouring two-storey roofs.",
+    "Only the edge appears in these views. Brickwork and opening positions follow Nos. 2 and 4, with lower confidence. The house remains closed."
+  ]
+}

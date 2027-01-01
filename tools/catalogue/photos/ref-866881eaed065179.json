@@ -1,0 +1,53 @@
+{
+  "id": "ref-866881eaed065179",
+  "url": "https://restaurantguru.com/The-Mermaid-Cambridge-England",
+  "aliases": [
+    "https://img05.restaurantguru.com/rd0d-The-Mermaid-Takeaway-exterior-2025-06.jpg"
+  ],
+  "date": "2024-06-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a1372dc0cc96a95895edfd342a16d19fadbfd1ac5bb756e02754bb8a0905569e",
+  "width": 683,
+  "height": 1680,
+  "views": {
+    "streets-cd/ger-mermaid": {
+      "name": "The paired takeaway fronts at the Green End Road bend",
+      "targets": [
+        "w135932565"
+      ],
+      "context": [
+        "n269763272",
+        "w135932550",
+        "w3905963"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Portrait image, dated from EXIF DateTimeOriginal. The upper lights, right-hand return and paired signs fix this oblique view. Parked cars hide the entrance. These photographs show the retained shop after an earlier redevelopment proposal. The lens is estimated. Source credit Photographer unlisted, via Restaurant Guru, credited there as a Google user photo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1996.5319,-1706.0288],
+        "view": [1997.7769827496434,-1716.9581077981427],
+        "heading": 6.4992,
+        "pitch": 0.31443,
+        "vfov": 65.7621,
+        "zoom": 1.1869675525797438,
+        "viewSize": [683,1680],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8935246994420893
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44bf0c87b7f119d331dd629d846221e5eb7edf4c611a73a1c7f74f391e1ad160",
+          "elevation": 2.2735246994420892
+        },
+        {
+          "version": "after",
+          "sha256": "682c87257788057c0243d7706d83dc9591d55b10142d69d6475abdd80e47a469",
+          "elevation": 2.2735246994420892,
+          "absoluteEye": 3.8935246994420893
+        }
+      ]
+    }
+  }
+}

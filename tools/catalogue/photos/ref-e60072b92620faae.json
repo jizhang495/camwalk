@@ -1,0 +1,54 @@
+{
+  "id": "ref-e60072b92620faae",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c5ea1fad-a3dd-4f8c-80f3-102e54562dcf",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/29b9ae044/167554067/29b9ae044930db92e2ea9c035f1f6c17.jpeg"
+  ],
+  "date": "2021-04-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f716cbf6d0bfed6b34a744aae848e5bfabff7a46e213fe6525fdf78c58089b73",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bc/og33": {
+      "name": "Graham Road · townhouse pair from the service court",
+      "targets": [
+        "w430553336",
+        "w206839968",
+        "w206839958"
+      ],
+      "context": [
+        "w8066464"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. EXIF DateTimeOriginal 16 April 2021. Wide phone camera. Fit to both ends, central pipe, horizontal stock band, windows, white door and the hip on the garage behind the parked cars. The interior of the car ports is in shadow. Source credit 33 Graham Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [557.066713,-3435.778792],
+        "view": [564.8735480178517,-3428.029383828788],
+        "heading": 134.78849,
+        "pitch": 0.128339,
+        "vfov": 87.718014,
+        "zoom": 0.7985133883380451,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.66500243938291,
+        "eyeY": 8.420284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7811a4201980062984c8c76c23a7bc37c96292b873800c18229ce554f2ed5114",
+          "elevation": 6.755281560617091,
+          "absoluteEye": 8.420284
+        },
+        {
+          "version": "after",
+          "sha256": "09620835036534908bbce722f111606e2548c438b748fe4313aef706cfae4e9a",
+          "elevation": 6.755281560617091,
+          "absoluteEye": 8.420284
+        }
+      ]
+    }
+  }
+}

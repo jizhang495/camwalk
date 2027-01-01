@@ -1,0 +1,46 @@
+{
+  "id": "ref-f260c5cb7ce70a1a",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=670,213,290,218",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9926b33216bfb691092d1a411ca12d8a5eebc1df0965dcd2aa0753003cfd17a2",
+  "width": 851,
+  "height": 638,
+  "views": {
+    "streets-cg/phf-barn-one": {
+      "name": "Disused Barn 1 and the end of the concrete pens",
+      "targets": [
+        "w155194949",
+        "w155194948"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated photograph in the September 2025 report. The survey plan on PDF p.106 identifies the buildings. Estimated eye height on the private farm. The roof peak, shadowed opening and near end of the lower shelter locate this oblique view. The foreground tree conceals much of the gable. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.115, sheet 28, the disused barn behind the concrete wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2767.3891,-2771.63131],
+        "view": [-2775.7375950733203,-2764.4687245721857],
+        "heading": 229.37208,
+        "pitch": 0.0264543,
+        "vfov": 49.570865,
+        "zoom": 1.661757227552243,
+        "viewSize": [851,638],
+        "eyeHeight": 1.5901442199247988,
+        "eyeY": 11.21038
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "075753139be1e1b867e4ab75f019859688e8b5e42b3c2095eed3a1b2764cf667",
+          "elevation": 9.620235780075202,
+          "absoluteEye": 11.21038
+        },
+        {
+          "version": "after",
+          "sha256": "a539432473218da2f6f522c812b846e10757ea3ee48d6a302e6788fe5fe930ec",
+          "elevation": 9.620235780075202,
+          "absoluteEye": 11.21038
+        }
+      ]
+    }
+  }
+}

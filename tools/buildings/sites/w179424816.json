@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The staggered row south of Nutters Close",
+      "address": "Stulpfield Road, Grantchester",
+      "source": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008382066-TWIQG96YQZ6HSVBT88U9/IMG_9941.jpeg",
+      "windows": "The three pairs step away from the street. Small pale hoods shelter projecting brick halls. Light casements, short stacks and a low garage close the row."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008382066-TWIQG96YQZ6HSVBT88U9/IMG_9941.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, Colin Bass collection, IMG_9941. Looking south across the Nutters Close junction. The uninterrupted roof steps back in pairs. The short, lightly painted porch roofs stand in a planted strip behind the opposite street sign. Exposure undated."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008381878-8K1HUVYVH8XP8EPZVSX5/IMG_9940.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, IMG_9940. The closer corner view shows the short return window, pale porch cap, store door and clipped planting. Rooflights and the taller trees differ between the archive views. Their sequence is uncertain."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6cae7e13-65f9-4991-a4ff-aadbe58869e8",
+      "description": "Rightmove sale history, 13 Stulpfield Road. A green garage door, street lamp, double track and short porch appear beside the end wall. Sale recorded in 2021. The shutter date is unknown."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "The Michelle Bullivant Archives hold several periods of the Colin Bass collection together. The archive date does not determine the dates of the separate Stulpfield Road views."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. Three parallel ridges step back by about 3 m at each pair. The northern end is south of the road and the small garage adjoins the last gable."
+    }
+  ],
+  "issues": [
+    "The previous building had three storeys, an entrance on the end and a wall over the pavement. At the northern corner the ground survey places the gable roughly 2.6 m farther south and the front roughly 3.4 m farther east. The drawn walls, porch edges and garage now close the same extents to walkers.",
+    "The south end of the row fits the photographed garage and low roof. Exact addresses between the ends, upper lights, plant sizes, paint colours and garage finish are estimates. These are private homes."
+  ],
+  "photoViews": [
+    "ref-6195055bc4323f28#streets-bm-current/ctnbend",
+    "ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-07d495ef8f1a55ec",
+  "url": "https://www.onthemarket.com/details/15520241/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5cbe9104acfb13b1d50b54b2de914f599e8191b7e7f1fdeb5bdd6d1b541ebd40",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/fddiamondwest": {
+      "name": "Nos. 5 and 7 with the diamond tablet",
+      "targets": [
+        "w610892174",
+        "w610892175"
+      ],
+      "context": [
+        "w211733153",
+        "w211733118",
+        "w98957831",
+        "w3702266"
+      ],
+      "fit": "estimated",
+      "note": "Public first photograph IMG 3636.jpg, matched to No. 5 by consent reference 22/00461/HFUL. Compare the side wing, sloping roof, two chimneys and contrasting window openings on either side of the tablet. The image predates any later implementation of the proposal. Source credit Redmayne Arnold & Harris, Cambridge · OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3847.1231,-1847.9581],
+        "view": [3839.7224192711155,-1856.0962769917544],
+        "heading": 317.7173,
+        "pitch": 0.13038,
+        "vfov": 33.85906,
+        "zoom": 2.520898656718308,
+        "viewSize": [1230,820],
+        "eyeHeight": 1.7076717932462717,
+        "eyeY": 9.8268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4f7e933d3d11ba26fd85b0c89b03d1ca55148c5b9699dfec9d19ece52f65f988",
+          "elevation": 8.119128206753729,
+          "absoluteEye": 9.8268
+        },
+        {
+          "version": "after",
+          "sha256": "a918930b114bb256801bf03291eb05310ed78a2d485ec72713d9b745d36b4528",
+          "elevation": 8.119128206753729,
+          "absoluteEye": 9.8268
+        }
+      ]
+    }
+  }
+}

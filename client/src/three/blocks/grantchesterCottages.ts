@@ -74,7 +74,7 @@ export function entrance(k: Kit, x: number, floor: number, paint: string) {
 // Y and Z of the low edge and of the ridge, in local wall coordinates.
 // Cut the slope away completely around each window. The hood climbs
 // from the window head to the surrounding pitch.
-type Hood = { x: number; width: number; face: number; head: number; peak?: number }
+type Hood = { x: number; width: number; face: number; head: number; peak?: number; frame?: string }
 export function slope(
   k: Kit,
   left: number,
@@ -123,7 +123,7 @@ export function slope(
   }
   let from = left
   let eave = left
-  for (const [index, { x, width, face, head, peak = 0 }] of hoods.entries()) {
+  for (const [index, { x, width, face, head, peak = 0, frame }] of hoods.entries()) {
     const a = x - width / 2,
       b = x + width / 2
     const depth = straw ? 0.226 : 0.082
@@ -183,7 +183,7 @@ export function slope(
     }
     k.box(x, (head + foot - 0.36) / 2, face - 0.106, width - 0.022, head - foot + 0.36, 0.212, lime)
     if (peak) k.tri([a, head, face], [b, head, face], [x, head + peak, face], lime)
-    k.at(x, 0, face, 0, () => lights(k, 0, head - 0.085, width - 0.145, 0.918))
+    k.at(x, 0, face, 0, () => lights(k, 0, head - 0.085, width - 0.145, 0.918, 4, frame))
     from = stop
     eave = b
   }

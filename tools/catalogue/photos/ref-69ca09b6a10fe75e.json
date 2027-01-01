@@ -1,0 +1,51 @@
+{
+  "id": "ref-69ca09b6a10fe75e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2af99a52-e48b-4b1b-902c-e9076d176be5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/bf677c185/85299370/bf677c185b9df5d2cf93b039c7014ee5.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dbee4034fddb0168e0366ca69cb6554e1457751135562d82a49355c2bc6a1a06",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cg/och14": {
+      "name": "Chariot Way · front gates and high terraces",
+      "targets": [
+        "w262206625",
+        "w262206624",
+        "w262206626",
+        "w262206627"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The numerals at 16, 14 and 12 identify the first three houses. The nearest brick projection, the canopy soffit and the iron gate align the centre of the photo. Trees obscure the far terrace and a Sharman Quinney board hides part of the rail. Source credit Sharman Quinney, 14 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [18.341586,-3246.567684],
+        "view": [12.343499711944226,-3255.7884736018204],
+        "heading": 326.956161,
+        "pitch": 0.238606,
+        "vfov": 88.874311,
+        "zoom": 0.7825527049499196,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5339902124006173,
+        "eyeY": 8.666539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "650135412e75585d421bb091c4e02ba4b479ee55e4e8aedc9ef14e4c1fa104f4",
+          "elevation": 7.132548787599383,
+          "absoluteEye": 8.666539
+        },
+        {
+          "version": "after",
+          "sha256": "34bb209af2ff6afc5cb235b11bec1124ec8b07e1f08d760e7b1d6037cffda5d2",
+          "elevation": 7.132548787599383,
+          "absoluteEye": 8.666539
+        }
+      ]
+    }
+  }
+}

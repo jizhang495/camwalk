@@ -1,0 +1,52 @@
+{
+  "id": "ref-230e4203be2cac5d",
+  "url": "https://eprints.glos.ac.uk/3270/1/Glenn%20Strachan_PhD%20Thesis_Catalysing%20Change%20for%20Sustainability%20in%20Education_Final%20July%202015_Redacted%20signature%20only.pdf#page=156",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7b5d21447fe5eec057f5651e205678fa8e8a87adb4b7ded75d87b3cbc9e050d3",
+  "width": 1122,
+  "height": 440,
+  "views": {
+    "streets-cd/cy-smart-office": {
+      "name": "SmartLIFE Block H, teaching wing from Shuttle Road",
+      "targets": [
+        "w44107179"
+      ],
+      "context": [
+        "w45869311",
+        "w42868150",
+        "w42868117",
+        "w42112517"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Glenn Strachan, July 2015 thesis, Fig. 7.3.1 (PDF p. 156). Historical photograph of the teaching wing and construction hall. Capture date unknown. The low and high eaves, corner posts and two peaks constrain the estimate. Temporary road furniture is omitted. Source credit Glenn Strachan / University of Gloucestershire.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1186.313,-3570.386],
+        "view": [1195.8048640145003,-3575.945183171136],
+        "heading": 59.6434,
+        "pitch": 0.07164,
+        "rollDeg": 0.4466,
+        "vfov": 22.63214,
+        "zoom": 3.834498985439782,
+        "viewSize": [1122,440],
+        "eyeHeight": 1.839203157347443,
+        "eyeY": 8.9322
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "28f6f9d4982463c539f6bf22625b7647f33129b08979e588b105c17ca709f599",
+          "elevation": 7.092996842652557,
+          "absoluteEye": 8.9322
+        },
+        {
+          "version": "after",
+          "sha256": "79000ac29eb6763f1acc7d31be6fe341d3cb8af405f93e9a8ba56a76084f1379",
+          "elevation": 7.092996842652557,
+          "absoluteEye": 8.9322
+        }
+      ]
+    }
+  }
+}

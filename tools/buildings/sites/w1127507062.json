@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, penultimate house before the Milne Gardens crossing",
+      "windows": "A pair of tall lights above the balcony line is suggested at the left edge of the aerial photograph. The lower openings use the plan of the nearer western houses.",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Present Made of Eddington, photograph 30. The six houses at the edge of the neighbouring development appear at left. Undated aerial photograph."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The aerial photograph catches only the end of this roof beside w1127507063. The stepped terrace with lower garage roofs begins beyond the gap, across the path. This house keeps its continuous roofline and opening in the back rail.",
+    "This is a partial assessment. The fold in the metal roof, exact shutter position and private glazing were inferred from the full-height houses nearer No. 1."
+  ]
+}

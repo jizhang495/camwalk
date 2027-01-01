@@ -1,0 +1,55 @@
+{
+  "id": "ref-616588e1054cd9ea",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=7",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "22e6e45f2e20f73f8c614971be86834282282ebfec684f30e46e12ace1bdaaa1",
+  "width": 1260,
+  "height": 832,
+  "views": {
+    "streets-bu/ospreyyard": {
+      "name": "Osprey Drive, rear elevation and opposite corner from the garden",
+      "targets": [
+        "w860629756",
+        "w694358306"
+      ],
+      "role": "support",
+      "context": [
+        "w860629755",
+        "w650349226"
+      ],
+      "cameraBlock": "B847",
+      "status": "Detail control",
+      "note": "The rear garden of 146 gives a sightline to the balcony return at 148–162. Exterior reference only, from a private position behind the closed side gate. The frame is an unchanged JPEG extracted from the brochure. Exposure date unknown. Source credit Cheffins · Osprey Drive sales brochure, page 7 lower right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1006.865,4064.742],
+        "view": [-996.6210060842135,4068.7495664253174],
+        "heading": 111.366,
+        "pitch": 0.22299,
+        "rollDeg": 0,
+        "vfov": 72.575,
+        "zoom": 1.0450668997958812,
+        "viewSize": [1260,832],
+        "eyeHeight": 1.6008656521439573,
+        "eyeY": 11.845
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0db87fe11cd279778758871331cd1bc7196044c9d0fa3965dcdf2443e822ca76",
+          "elevation": 10.244134347856043,
+          "absoluteEye": 11.845
+        },
+        {
+          "version": "after",
+          "sha256": "19838d07d231a8a7abe5d32eb7ab8beeda64f5e2eebfef540afec72feebccaac",
+          "elevation": 10.244134347856043,
+          "absoluteEye": 11.845
+        }
+      ]
+    }
+  }
+}

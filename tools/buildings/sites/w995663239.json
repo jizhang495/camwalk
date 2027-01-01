@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10 Maythorpe Road",
+      "address": "10 Maythorpe Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "windows": "Pitched roof with dark collectors. Tall fixed panes with opening upper lights, a narrow window above the entrance and a brick drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "description": "Rightmove · 14 Maythorpe Road, Cambridge. A pair of pale three-storey houses, dark full-height lights over the doors, low planting and a lamp at the start of the lower brick run. The next roofs carry solar panels."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove · 16 Maythorpe Road, Cambridge. Two narrow upper lights on the side of the corner house. The driveway ends at a wall and board gate. The shorter houses, kerb and lamp are also visible on the right."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The walk past No. 2 and the view across to No. 12 showed the step in the building line. Chimneys, white sash windows and hipped roofs contrasted with the pitched panels, deeper frames and side drives visible beyond No. 14.",
+    "The two-storey front on the right of the views at 14 and 16 is the guide to the light red brick, stone sill and solar panel size. This particular pair is seen obliquely or beyond the picture. The openings, door hand and rear garden are estimated.",
+    "The side and rear access stays private. The drive stops clear of the pavement along w1021983613."
+  ],
+  "photoViews": [
+    "ref-c3bb12fb363fea5f#streets-ca/may14"
+  ]
+}

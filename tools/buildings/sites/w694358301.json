@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "205–225 Osprey Drive",
+      "address": "205–225 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/76f8f1ba-e94c-4937-91b2-640301588fd5",
+      "windows": "Three groups of paired balconies face the garden. Lower patios have glazed doors, and the upper recesses have narrow steel bars. A glazed landing screen looks onto the path at the back."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/76f8f1ba-e94c-4937-91b2-640301588fd5",
+      "date": "2024-06-24",
+      "description": "Rightmove, 217 Osprey Drive. Exposure date from EXIF. Three sections of balconies with alternating narrow and broad piers. The view across the slatted seat includes young trees, railings and two parallel paths."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/854c6860-6704-4915-842f-4974ade8d1ea",
+      "date": "2024-08-01",
+      "description": "Rightmove, 203 Osprey Drive. Exposure date from EXIF. Four storeys of pale brick with three narrow balcony stacks, two wider recesses, a service cupboard and a recessed stair screen. A small tree, low black railing, hedge and dark play surface with a turquoise band stand in front."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The previous building had the correct number of floors. Repeated red brick bays with small white panes obscured the six open stacks and tall piers seen from the square. The flat silhouette and four levels remain.",
+    "The end openings, eastern entrance and inner screen are estimates from nearby homes and access paths. The balcony groups follow the elevated view. This is a private block. Keep the approach on w1165488632 and the path w1382155863 clear.",
+    "The elevated photograph supports the pale paving, young trees and bench along the garden. The garden depth, low railing and exact tree locations are estimated."
+  ]
+}

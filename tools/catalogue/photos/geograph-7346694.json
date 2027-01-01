@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7346694",
+  "url": "https://www.geograph.org.uk/photo/7346694",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b454d6af9114d9ec6ba1ab588e368a62cb4ad073edfba6d48bc5a111adea6c82",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/66/7346694_90511bd0.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cc/fdcrest": {
+      "name": "Fen Ditton church on the sign",
+      "targets": [
+        "n13812536211",
+        "w834244571"
+      ],
+      "context": [
+        "w98957831",
+        "w1113762793",
+        "w211733114"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "The relief on the western side. The church rises above a wheeled plough and a wicker basket, with a separate timber nameboard beneath.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3814.915,-1829.5146],
+        "view": [3825.4864038459073,-1832.5552283440652],
+        "heading": 73.9533,
+        "pitch": 0.30194,
+        "vfov": 25.4483,
+        "zoom": 3.3982191550953207,
+        "viewSize": [1240,827],
+        "eyeHeight": 1.6383130828320986,
+        "eyeY": 9.3471
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9afe558296c0d1bcbe7e17cd9bcb6107bac0dec479aaa6a2bd5ec9fa63603ad",
+          "elevation": 7.708786917167901,
+          "absoluteEye": 9.3471
+        },
+        {
+          "version": "after",
+          "sha256": "57db5264d7dc7efba76806c5ac5034a4ad74eba122bd12d975f5ec8fb89dd49f",
+          "elevation": 7.708786917167901,
+          "absoluteEye": 9.3471
+        }
+      ]
+    }
+  }
+}

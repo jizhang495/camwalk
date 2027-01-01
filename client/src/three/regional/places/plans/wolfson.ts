@@ -36,10 +36,7 @@ export const yews: Vec2[][] = [
     [-1134.9, 657.2],
   ],
 ]
-export const seats: [at: Vec2, turn: number][] = [
-  [[-1126.4, 629.2], 190],
-  [[-1141.4, 626.7], 190],
-]
+// Seats under the Hall arcade are in wolfsonHall, with its potted plants.
 const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
   [x - r, z - r],
   [x + r, z - r],
@@ -53,7 +50,7 @@ const square = ([x, z]: Vec2, r: number): [Vec2, Vec2, Vec2, Vec2] => [
 // https://www.parksandgardens.org/places/wolfson-college-cambridge
 // The other kinds are not known.
 export default {
-  bounds: [-1149, 624, -1120, 686],
+  bounds: [-1148, 637, -1122, 685],
   walls: [
     ...railings.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['railings' + i, line, 0.12, 1.6]),
     ...yews.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['yew' + i, line, 0.9, 1.7]),
@@ -61,7 +58,6 @@ export default {
   solids: [
     ...piers.map((at, i): NonNullable<PlacePlan['solids']>[number] => ['pier' + i, square(at, 0.33), 2.8]),
     ['flag', square(flag, 0.9), 1],
-    ...seats.map(([at], i): NonNullable<PlacePlan['solids']>[number] => ['seat' + i, square(at, 0.6), 0.9]),
   ],
   trees: [
     [-1191.8, 538.2, 21, 12],

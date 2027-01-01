@@ -50,7 +50,7 @@ export function timberPole(k: Kit, i: number, tall: number) {
   k.box(-0.13, ring - 0.36, 0, 0.09, 0.34, 0.13, iron)
 }
 
-function lamp(k: Kit, { side, kind, height: top }: KerbPost) {
+export function lamp(k: Kit, { side, kind, height: top }: Pick<KerbPost, 'side' | 'kind' | 'height'>) {
   k.cyl(0, 0.6, 0, 0.066, 0.07, 1.24, steel, 10)
   k.cyl(0, (top + 1.2) / 2, 0, 0.036, 0.046, top - 1.2, steel, 10)
   // The head reaches over the road.

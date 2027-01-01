@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "130 and 132 Green End Road",
+      "address": "130 and 132 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/09494c83-4ad2-44f0-b6e2-0c18d3ada87f",
+      "windows": "The long wall facing the turn has two entrances and high narrow casements under a low hipped roof. Dark paired casements and a red brick lintel mark the narrow end above the boards."
+    }
+  ],
+  "issues": [
+    "The April 2015 view shows both doors behind the privet and the pavement outside the fence. The link to the mapped footway, the lower half of the end window, the gate, rear openings and junction of the roof slopes are estimates. Both flats stay closed."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model and the five-sided outline locate the narrow end facing Green End Road."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4e291d8573415ca8#streets-bz/ger-130"
+  ]
+}

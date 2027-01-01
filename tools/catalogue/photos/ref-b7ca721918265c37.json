@@ -1,0 +1,54 @@
+{
+  "id": "ref-b7ca721918265c37",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4ee63d02-73e6-478c-96c4-5aaae2611603",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6741a4327/47579842/6741a43271626081b5fcb5b4ad953798.jpg"
+  ],
+  "date": "2013-03-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d10627ef3f5c36e9b33a63fad699c9b307f67050972062feadb7ec64cdd4e756",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bs-next/oca45": {
+      "name": "Central Avenue · render band beside the corner lamp",
+      "targets": [
+        "w262520960",
+        "w262520961",
+        "w262520959"
+      ],
+      "context": [
+        "w262520964"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. The camera sits on the road, facing the narrow iron rails and blank ground floor under four upper casements. Match the break in the roof above the door and the small pale gable at right. A neighbouring view confirms the dark red path. Source credit 45 Central Avenue, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [157.983437,-3254.312906],
+        "view": [156.15030077221735,-3243.4667264159075],
+        "heading": 189.593027,
+        "pitch": 0.095705,
+        "vfov": 43.613604,
+        "zoom": 1.9177940082280873,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6650011431262186,
+        "eyeY": 8.527603
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1f882d24d65226f26d3b86e7208172595017b05184b7a8106acbd3a2c7e5f9c",
+          "elevation": 6.8626018568737805,
+          "absoluteEye": 8.527603
+        },
+        {
+          "version": "after",
+          "sha256": "5125914f59bfadacd842daa06717b17d600c1687d4627ee011b388198585b876",
+          "elevation": 6.8626018568737805,
+          "absoluteEye": 8.527603
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "City Cycle Hire",
+      "address": "61 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.citycyclehire.com/contact/",
+      "windows": "The long side faces Newnham Road. A pair of high windows and three separate lights sit between the dark timber posts. The entrance is on the short return towards the path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://static1.squarespace.com/static/67c7620c2ba7e3286aa30c79/t/67cc51e7920dc00c3f5cd5f8/1741443577734/History%2Bof%2BLammas%2BLand%2BMarch%2B25.pdf#page=33",
+      "description": "Michelle Bullivant, History of Lammas Land, pages 32–33, March 2025. Her 2019 view shows the red brick plinth, white panels and black framing, high windows, repair signs, clay hip and pair of hooded vents. The preceding text distinguishes the converted public convenience from the purpose-built clubhouse."
+    },
+    {
+      "url": "https://mindtrip.ai/attraction/cambridge-cambridgeshire/city-cycle-hire/at-cCv9zkPo",
+      "description": "City Cycle Hire visitor photograph on Mindtrip, undated. This view shows cycles on the apron, the blue bin and the adjacent dark timber clubhouse. The sign colours differ from the dated view."
+    },
+    {
+      "url": "https://www.citycyclehire.com/",
+      "description": "The operator lists bicycle hire, sales and repairs."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency TL4055 last returns place the tiled ridge about 5.5 m above the ground, with much lower eaves all around the hut."
+    }
+  ],
+  "issues": [
+    "The white signs follow the dated 2019 photograph. The temporary cycle display is smaller than in the undated view to leave the public path open. The short wall beside the doorway is omitted where it would cross the mapped path.",
+    "Wired glazing, panels at the rear and the repair display behind the closed door are estimates. The service area is visible through the glass only."
+  ],
+  "photoViews": [
+    "ref-d367fdac3bdf33a9#streets-bo/lammas-hire",
+    "ref-d367fdac3bdf33a9#streets-bo/lammas-hire-4x",
+    "ref-e9c14803f91d0ce0#streets-bo/lammas-repairs",
+    "ref-e9c14803f91d0ce0#streets-bo/lammas-repairs-4x"
+  ]
+}

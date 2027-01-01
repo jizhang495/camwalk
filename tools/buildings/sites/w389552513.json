@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "West gables",
+      "address": "1 Bead Road, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "windows": "The projecting grey bay and tall narrow landing light face Bead Road. The timber screen stands to one side below a flush metal porch roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2024-02-01",
+      "description": "Andrew Roberts, Trumpington Local History Group, 1 February 2024. From the bend, four west gables step up to the red return. The opposite frontage changes from a two-storey pair to a taller pair with dormers and chimney stacks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avalon_Way_-_Bead_Road_-_geograph.org.uk_-_5405106.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2016-08-07",
+      "description": "Mr Ignavy, Geograph 5405106, 7 August 2016. From the junction looking west the end gable has a narrow upper window. The reverse also shows the Bead Road plate, low garden walls and dormer pair."
+    }
+  ],
+  "issues": [
+    "The nearest flank previously had two wide sash windows. The winter view shows an uninterrupted wall behind the lamp and brick garden return.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ],
+  "photoViews": [
+    "ref-a053f5d72ae191c8#streets-cb/pav5"
+  ]
+}

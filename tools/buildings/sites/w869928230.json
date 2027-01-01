@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.krispyhouse.com/adverts/room-in-shared-accommodation-room-2-chambers-drive-cambridge-aHAwajttoWLnwGFY",
+      "date": "2015-01-22",
+      "description": "Chambers Drive, exterior via Krispyhouse. Capture date from EXIF. The widths and paired openings fit nos. 10–14. Later growth hides the sapling guards."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928230",
+      "description": "Mapped footprint of w869928230. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882130",
+      "description": "Footway along the guided busway. Its centreline is about a metre from the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 10 Chadwick Court. The last shallow house beside the projecting return of no. 12 has a surveyed roof close to 10 m. Its narrow width matches the middle house.",
+    "The frontage is estimated from the row facing the same path to the west. No current direct photograph of this door. Keep its approach unobstructed."
+  ]
+}

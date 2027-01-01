@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Mumford Building",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://otherfabrications.com/annie-cattrell-transformation/",
+      "windows": "The north corner of Mumford appears to the right of the laboratory in the fabricator’s passage photograph. Paired upper windows, a pale band and the rainwater pipe sit above the covered ground floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://peterdann.com/portfolio/aru-science-centre/",
+      "description": "Peter Dann. The construction photographs place the brick range across the passage from the science laboratory."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "The 2026 Students’ Union map places Mumford south of the Science Centre. Visitor access to the theatre is through the campus."
+    },
+    {
+      "url": "https://www.aru.ac.uk/arts-humanities-education-and-social-sciences/mumford-theatre/plan-your-visit",
+      "description": "University directions to the theatre. The recess by the laboratory is not identified as a public theatre entrance."
+    }
+  ],
+  "issues": [
+    "The earlier model put two rows of large dark windows in a service wall extending to the ground. The photograph shows two levels above the pale soffit. The roughly nine metre roofline and existing main doors are retained.",
+    "The support and underside are estimated from perspective. The short accessible bay is limited to the photographed northern end. Its back and room doors stay closed. Furniture behind the upper windows and other return windows are estimates."
+  ],
+  "photoViews": [
+    "ref-50215c035e4c7ef4#streets-bf/anu-lab",
+    "ref-50215c035e4c7ef4#streets-bf/anu-lab-4x"
+  ]
+}

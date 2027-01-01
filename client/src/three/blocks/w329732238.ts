@@ -46,6 +46,7 @@ import {
   stoneBays,
 } from '../regional/wesleyRangesPlan'
 import { panel, sheet, type Point } from './botolphMasonry'
+import { webbCafe } from './jesusWestCourt'
 import type { BuildingDetail } from './types'
 
 // The north and west ranges of Wesley House, 1925 to 1930 by Maurice Webb, and
@@ -324,6 +325,7 @@ const gableHalf = 2.06,
 function gardenFront(k: Kit) {
   const base = -1.35,
     sill = deck - rangeFloor
+  k.at(0, sill, 0, 0, () => webbCafe(k))
   const [from, to] = [-1.6, 22.04]
   const great = (x: number): Light => ({
     x,
@@ -336,10 +338,10 @@ function gardenFront(k: Kit) {
   })
   const [l, r] = [gardenBays[0] - gableHalf, gardenBays[2] + gableHalf]
   gardenBays.forEach((x) => {
-    const lower: Light = { x, sill: sill + 0.75, head: sill + 2.4, lights: 3 }
+    const lower: Light = { x, sill: sill + 0.75, head: sill + 2.4, bars: [sill + 1.67], lights: 3 }
     brickwork(k, x - gableHalf, x + gableHalf, base, 8.4, [great(x), lower].map(lightHole), { mixed: 8.4 })
     mullioned(k, great(x))
-    mullioned(k, lower)
+    mullioned(k, lower, dressing, 'plateGlass:#a8b8bc')
     gable(k, { x, half: gableHalf, shoulder: gardenShoulder, shelf: 0.5, apex: gardenApex, from: 8.4 })
     // The gables stand a little forward of the wall between them.
     for (const s of both)
@@ -354,12 +356,15 @@ function gardenFront(k: Kit) {
       brickwork(k, a, b, base, eaves, [{ l: m - 0.7, r: m + 0.7, low: sill, high: sill + 2.35 }], {
         mixed: eaves,
       })
-      panel(k, m, sill + 1.18, -0.16, 1.4, 2.35, 'glass:#2c3438')
-      for (const u of [-0.67, 0, 0.67]) k.box(m + u, sill + 1.18, -0.1, 0.06, 2.35, 0.1, '#6f6252')
+      // The two inner openings connect the service room and the glass
+      // pavilion. Both are behind the café perimeter. Clear the old pipes
+      // from the middle of the doorway and retain them on the brick piers.
+      for (const s of both) k.box(m + s * 0.669, sill + 1.175, -0.1, 0.062, 2.35, 0.27, oakWarm)
+      k.box(m, sill + 2.318, -0.1, 1.34, 0.064, 0.27, oakWarm)
+      k.box(m, sill + 0.006, 0.085, 1.4, 0.02, 0.48, oakGrey)
+      downpipe(k, a + 0.14, base, 7.2)
       eavesRun(k, a, b, eaves, overhang + 0.1)
     }
-    downpipe(k, 7.05, base, 7.2)
-    downpipe(k, 13.1, base, 7.2)
   })
   // Stair bays with a round window over a pair of lights.
   k.at(0, 0, -stairs, 0, () => {

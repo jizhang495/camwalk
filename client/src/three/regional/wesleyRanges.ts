@@ -170,7 +170,7 @@ export const lightHole = (o: Light): Hole => {
   return { l: o.x - half, r: o.x + half, low: o.sill - sillDepth, high: o.head + cap }
 }
 /** Leaded casements between stone mullions. The hole must be cut in the wall first. */
-export function mullioned(k: Kit, o: Light, stone = dressing) {
+export function mullioned(k: Kit, o: Light, stone = dressing, glass = pane) {
   const { x, sill, head, lights, king, wide = single, bars = [] } = o,
     w = lightWidth(o),
     h = head - sill,
@@ -209,7 +209,7 @@ export function mullioned(k: Kit, o: Light, stone = dressing) {
   const rows = [sill, ...bars, head]
   const z = back + 0.006
   for (const l of lefts) {
-    panel(k, l + wide / 2, y, back, wide, h, pane, 1, 0.82)
+    panel(k, l + wide / 2, y, back, wide, h, glass, 1, 0.82)
     for (let j = 1; j < rows.length; j++) {
       const low = rows[j - 1] + (j > 1 ? 0.05 : 0),
         high = rows[j] - (j < rows.length - 1 ? 0.05 : 0),

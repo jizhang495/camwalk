@@ -1,0 +1,61 @@
+{
+  "id": "geograph-6835263",
+  "url": "https://www.geograph.org.uk/photo/6835263",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Coton_Road,_Grantchester_-_geograph.org.uk_-_6835263.jpg"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5998dbdc99a9033e304a9a913c075c693fbaa601f25bad235a557710682253d3",
+  "download": "https://s0.geograph.org.uk/geophotos/06/83/52/6835263_835c4e42.jpg",
+  "width": 640,
+  "height": 413,
+  "views": {
+    "streets-be/ctnburnt": {
+      "name": "Coton Road looking east to Burnt Close",
+      "targets": [
+        "w4159701"
+      ],
+      "context": [
+        "w179316439",
+        "w179316427",
+        "w179316483",
+        "w201402341",
+        "w201402337",
+        "w4159719"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Measured from the three chimney shafts of Grant Cottages and the turn into Burnt Close. This is a road and verge reference only. Nos. 15 and 17 are behind the hedge to the right. The photograph and survey indicate low timber stops and a tall pole on the southern verge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1733.07,2550.94],
+        "view": [-1724.2297790519272,2557.486028841157],
+        "heading": 126.5193,
+        "pitch": 0.06214,
+        "rollDeg": -0.2055,
+        "vfov": 47.0837,
+        "zoom": 1.7612122075093746,
+        "viewSize": [640,413],
+        "eyeHeight": 1.5323320978329154,
+        "eyeY": 13.565
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6cae45bb2d5c8a6fef818abf552c2474598fca9e69eca6582021a68d0d74621e",
+          "elevation": 12.032667902167084,
+          "absoluteEye": 13.565
+        },
+        {
+          "version": "after",
+          "sha256": "8b9a50353117673ebd69eeb2feb7895dd0b2098882e9b534feca608fd15efa3f",
+          "elevation": 12.032667902167084,
+          "absoluteEye": 13.565
+        }
+      ]
+    }
+  }
+}

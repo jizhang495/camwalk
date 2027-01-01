@@ -1,0 +1,48 @@
+{
+  "id": "ref-ec325f648a9373fa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/73d5ffa6-4feb-4122-b57f-2f13451389ca",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/609b46d56/151774223/609b46d566e579d2d7ea807f2d689fcc.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a9e676579f04973341b7c821389db769f2d94fc0303e35a2a47bbcb1c26ab3c",
+  "width": 1024,
+  "height": 658,
+  "views": {
+    "streets-cd/orf1": {
+      "name": "Ring Fort Road · south flank beside the busway",
+      "targets": [
+        "w192671053"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Fitted against the southeast corner and glazed Juliet rail from the cycle path. Estimated low camera position. Uprights in the photograph may be perspective-corrected. West lawn partly obscured by trees. Source credit 1 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-117.22322,-3132.501026],
+        "view": [-124.08871581811923,-3141.0954990595533],
+        "heading": 321.381201,
+        "pitch": 0.129595,
+        "vfov": 45.952368,
+        "zoom": 1.8098003028114829,
+        "viewSize": [1024,658],
+        "eyeHeight": 1.1530020568431638,
+        "eyeY": 8.192066
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d9c2bed6533a8558fef7aae2cb94028f5d183360f910ee402c585d82f1014c6",
+          "elevation": 7.039063943156837,
+          "absoluteEye": 8.192066
+        },
+        {
+          "version": "after",
+          "sha256": "cbe5018d6b0e3631c0a1c6f689b03c6047c732abd00c95470f5aab293af59b89",
+          "elevation": 7.039063943156837,
+          "absoluteEye": 8.192066
+        }
+      ]
+    }
+  }
+}

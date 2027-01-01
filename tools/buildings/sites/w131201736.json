@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "59 Green End Road",
+      "address": "59 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/71381c49-1be8-410b-8cf0-28d7f136e698",
+      "windows": "A two-storey bow with dark divided frames rises over a red brick base. A lower side wing, sheltered entrance and dark timber garage flank the white rendered house. A narrow flue rises through the hip."
+    }
+  ],
+  "issues": [
+    "The undated photograph in the 2023 listing corrects the earlier brick wall and frontal door. The left wing follows the footprint. The garage width is estimated from the picture and the roof profile. The rear and exact garage depth remain uncertain. The gravel drive stays separate from the side entrance."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0d6e33439f46d5aa#streets-bh/ger-59"
+  ]
+}

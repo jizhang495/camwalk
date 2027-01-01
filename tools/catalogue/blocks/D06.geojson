@@ -113,6 +113,7 @@
     "type": "Feature",
     "id": "B609-03",
     "properties": {
+      "photoViews": ["geograph-4040435#streets-bv/anu-mill-arch","geograph-4040435#streets-bv/anu-mill-arch-4x"],
       "name": "Mortimer Road (Gonville & Caius College)",
       "category": "college",
       "group": "Gonville & Caius College",
@@ -4131,6 +4132,7 @@
     "type": "Feature",
     "id": "B737-U1",
     "properties": {
+      "photoViews": ["geograph-7958711#streets-cf/chshop","geograph-7958711#streets-cf/chshop-4x","geograph-7958711#streets-cf/chshop-eddie"],
       "name": "Clifton Road Industrial Estate",
       "category": "industry",
       "description": "Warehouses and business premises on Clifton Road, including the offices at Clifton Court.",
@@ -4677,7 +4679,7 @@
     "type": "Feature",
     "id": "B749",
     "properties": {
-      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-143764598#regional-second/rock-6103026"],
+      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-143764598#regional-second/rock-6103026","geograph-7173038#streets-ch-next/chshop-opposite0"],
       "name": "Cherry Hinton Road · Derby Road",
       "category": "residential",
       "buildings": {
@@ -4897,7 +4899,7 @@
     "type": "Feature",
     "id": "B755",
     "properties": {
-      "photoViews": ["commons-152917810#heldout-100/r-s12","commons-152917810#photo-first/elsworth","commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-189364871#frontages/fr-marque-4x","commons-189364871#frontages/fr-marque-road","commons-189364871#frontages/fr03","ref-dcfa316d3c706b92#heldout-100/r-s12-support-1"],
+      "photoViews": ["commons-152917810#heldout-100/r-s12","commons-152917810#photo-first/elsworth","commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-189364871#frontages/fr-marque-4x","commons-189364871#frontages/fr-marque-road","commons-189364871#frontages/fr03","geograph-7173038#streets-ch-next/chshop-opposite0","geograph-7958711#streets-cf/chshop","geograph-7958711#streets-cf/chshop-4x","geograph-7958711#streets-cf/chshop-eddie","ref-dcfa316d3c706b92#heldout-100/r-s12-support-1"],
       "name": "Cherry Hinton Road · Rathmore Road",
       "category": "residential",
       "buildings": {
@@ -6424,6 +6426,7 @@
     "type": "Feature",
     "id": "B784-01",
     "properties": {
+      "photoViews": ["ref-40dd51d6e5bf24a7#streets-bj/perse-garden","ref-4a1f34d4a1e62406#streets-bg/phac-rouse","ref-703e23a154bffabf#streets-bc/phac-grid","ref-703e23a154bffabf#streets-bc/phac-stair","ref-72883ec82be37996#streets-bi/perse-gables","ref-92c06aae37a7eb74#streets-bj/perse-drive","ref-a844f956b68a3d37#streets-bk/perse-zinc","ref-c1f8f000cbf433e9#streets-bc/phac-court","ref-db4761f10efce2c1#streets-bi/perse-hall"],
       "name": "The Perse Upper School",
       "category": "school",
       "description": "The school’s teaching blocks, sports centre and playing fields.",
@@ -6600,6 +6603,7 @@
     "type": "Feature",
     "id": "B784-07",
     "properties": {
+      "photoViews": ["ref-453734cba15d2bf6#streets-bo/perse-gate"],
       "name": "Sedley Taylor Road and Luard Road",
       "category": "residential",
       "description": "Homes and gardens along Sedley Taylor Road and Luard Road. The gardens reach the edge of The Perse Upper School and Homerton College, both separate blocks.",

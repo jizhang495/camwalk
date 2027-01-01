@@ -1,0 +1,46 @@
+{
+  "id": "ref-9bcdb43e08437060",
+  "url": "https://www.camre.ac.uk/wp-content/uploads/2025/08/Adult_Student-Handbook-2025-26.pdf#page=6",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bebb8892c57d1fc9f4d952802f94a11ca4f34d7be0f6a0a8c38fd9dd227ea151",
+  "width": 941,
+  "height": 627,
+  "views": {
+    "streets-ca/cy-crc-desk": {
+      "name": "Cambridge Regional College, reception desk",
+      "targets": [
+        "r306624"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Main reception, Adult Learners Handbook 2025–26, PDF p. 6. The counter posts and changes in counter height set this view. Room position, orientation in the entrance and dimensions are inferred. The camera is private, without new indoor access. The fitted desk sits on the Block B side of the entrance. Source credit Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1174.504,-3455.334],
+        "view": [1174.731679394299,-3444.336356520899],
+        "heading": 178.814,
+        "pitch": -0.01849,
+        "rollDeg": -0.665,
+        "vfov": 59.574,
+        "zoom": 1.340533639222447,
+        "viewSize": [941,627],
+        "eyeHeight": 1.560000076293944,
+        "eyeY": 9.01
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "86a42ce2a0e1575f40395e7b4d45f9818eb1a7cd8a9b73bdacd7fb95ae182855",
+          "elevation": 7.449999923706056,
+          "absoluteEye": 9.01
+        },
+        {
+          "version": "after",
+          "sha256": "abda17976b730c6059f2374f06fa489753b24730bd2898223efd58565374b3dc",
+          "elevation": 7.449999923706056,
+          "absoluteEye": 9.01
+        }
+      ]
+    }
+  }
+}

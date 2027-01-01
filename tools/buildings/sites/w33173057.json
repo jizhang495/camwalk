@@ -1,0 +1,89 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Main House",
+      "address": "15 Chaucer Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Cognition_and_Brain_Sciences_Unit,_15_Chaucer_Road,_Cambridge.jpg",
+      "windows": "Paired white windows alternate with narrow single lights in rubbed brick arches. A white cornice, cast rainwater heads and the university plaque follow the step towards the porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cognition_and_Brain_Sciences_Unit,_15_Chaucer_Road,_Cambridge.jpg",
+      "date": "2022-03-12",
+      "photographer": "Smb1001",
+      "description": "Wikimedia Commons, CC BY-SA 4.0. The red entrance pier and inset number frame the view of the main house. The westward step, white rainwater heads, MRC and university plaque, and tiled roof with a small dormer establish the front elevation."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit,_Main_entrances.jpg",
+      "date": "2024-10-04",
+      "photographer": "BSEKevin",
+      "description": "Wikimedia Commons, CC BY 4.0. The October forecourt view shows three dormers over a white glazed porch, a stepped threshold and a glazed link by a separate ramp."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Rear_of_main_building_at_the_MRC_Cognition_and_Brain_Sciences_Unit.jpg",
+      "date": "2026-04-20",
+      "photographer": "BSEKevin",
+      "description": "Wikimedia Commons, CC BY 4.0. The timber deck, benches, lower bay windows, contrasting paving and a small tree face the lawn."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit_West_Wing.jpg",
+      "date": "2026-09-10",
+      "photographer": "BSEKevin",
+      "description": "Wikimedia Commons, CC BY 4.0. The West Wing has an overhanging light fascia, a steel gallery at the upper windows and a red brick ground floor."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Garden_at_MRC_Cognition_and_Brain_Sciences_Unit.jpg",
+      "date": "2026-04-20",
+      "photographer": "BSEKevin",
+      "description": "Wikimedia Commons, CC BY 4.0. The garden has an open central lawn and taller trees along the margins."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit_MRI_Building_and_garden.jpg",
+      "date": "2026-09-10",
+      "photographer": "BSEKevin",
+      "description": "Wikimedia Commons, CC BY 4.0. The MRI building has a flat edge clad in weathered shingles. Its raised roof appears above the low edge."
+    },
+    {
+      "url": "https://www.mrc-cbu.cam.ac.uk/contact-us/",
+      "description": "The unit gives 15 Chaucer Road as the approach on foot from Trumpington Road."
+    },
+    {
+      "url": "https://www.cmbi.cam.ac.uk/news/from-1944-to-2027-cambridge-builds-the-future-of-mind-and-brain-research/",
+      "description": "Cambridge Mind and Brain Institute, July 2026. The university describes a soft launch in autumn 2026, with formal launch planned in April 2027. The model retains the MRC lettering visible on site."
+    },
+    {
+      "url": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/mrc-cognition-and-brain-sciences-unit",
+      "description": "AccessAble records the stepped main house door, the separate ramp to the West Wing and the lettering at both entrances. The doors require a key card."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20041104/Agenda/Item%207b%20-%2015%20Chaucer%20Road%2C%20Cambridge%2C%20CB2%202EF.pdf#page=1",
+      "description": "Cambridge City Council, C/04/0829. The 2004 report distinguishes the Edwardian red brick house from its two-storey extension and the lower rear range. It describes a pavilion with a pitched central roof facing the garden."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-0955-ttca",
+      "description": "Cambridge tree notice 26/0955/TTCA, September 2026, records a magnolia near the building and a holm oak overhanging the roof. Approval does not confirm pruning or the precise stem positions."
+    }
+  ],
+  "issues": [
+    "The former building presented three rows of dark strip windows and a continuous parapet. Neither the brick gate seen from Chaucer Road nor the two entrances appeared. From the garden, the same treatment replaced the gallery, the rear bays and the single-storey shingled building.",
+    "The low CALM annexe at the left edge of the forecourt image has no separate mapped outline. The estimated 7.4 by 6.3 metre block centres near map coordinates 143.3 and 1276.7. The entrance and paired panes are visible. The far faces and plaque layout are estimates.",
+    "The Environment Agency one-metre surface survey separates the lower double roof, hipped main block, West Wing and garden ranges. All remain on one mapped footprint. Exact wall returns, trees and garden edges are estimates.",
+    "The silver hatchback in the 2022 view is absent in the 2024 view. Keep its bay clear. The stepped porch and the accessible entrance are separate. The research centre controls its doors. The model preserves the exterior approaches and keeps the interiors closed.",
+    "The 2026 institute announcement describes a future launch. The photographed MRC lettering remains until a new sign can be confirmed on site."
+  ],
+  "photoViews": [
+    "ref-0cbe015187035d64#streets-cf/pauc1",
+    "ref-0cbe015187035d64#streets-cf/pauc2",
+    "ref-879c56e0cfd79cca#streets-cf/pauc3",
+    "ref-a6bb009ebc171383#streets-cf/pauc5",
+    "ref-e176a00d9a73e2bf#streets-cf/pauc6",
+    "ref-f273d463f9770551#streets-cf/pauc4"
+  ]
+}

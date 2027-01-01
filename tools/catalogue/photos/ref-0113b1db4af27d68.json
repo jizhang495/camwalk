@@ -1,0 +1,52 @@
+{
+  "id": "ref-0113b1db4af27d68",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5341fcb3-4b4c-4fc9-ae95-5c31ab970dae",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/504d0cd7b/23019394/504d0cd7b889e8706ab4224559779f28.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bca450d89c813f5a882a2bcd679d0133e73e26b7122f6724d3ad90b3754b36fc",
+  "width": 500,
+  "height": 332,
+  "views": {
+    "streets-cf/ctnburnt6a": {
+      "name": "The tall gable at 6a Burnt Close",
+      "targets": [
+        "w179424770"
+      ],
+      "context": [
+        "w4159719"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "The archived rental listing dates to August 2009. The exposure is undated. The 2022 EA surface confirms the tall gable, chimney set back from the road and low return. Approximate lens height 1.32 m above the opposite drive, fitted to the chimney, pitch break, roof and gateposts. The gate and planting represent the earlier photograph. Source credit Rightmove, archive of 6a Burnt Close.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1732.47607,2655.10975],
+        "view": [-1724.4214537092246,2662.601288987977],
+        "heading": 132.92567,
+        "pitch": 0.172855,
+        "rollDeg": 1.86155,
+        "vfov": 42.42981,
+        "zoom": 1.976761681683465,
+        "viewSize": [1125,747],
+        "eyeHeight": 1.3214918982005113,
+        "eyeY": 14.46871
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f7e2edc88cfb8983c6a7eadeb011485368552f52c43d3ce86d1a73b731f28a4",
+          "elevation": 13.147218101799488,
+          "absoluteEye": 14.46871
+        },
+        {
+          "version": "after",
+          "sha256": "309da4d34189a30d3468bf9d385f309289a9a23502b6ce0023dc1fbfeab282ce",
+          "elevation": 13.147218101799488,
+          "absoluteEye": 14.46871
+        }
+      ]
+    }
+  }
+}

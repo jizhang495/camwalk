@@ -1,0 +1,53 @@
+{
+  "id": "ref-a2332916878d1c79",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b7bf5701-4f93-4f82-acac-863704e47e8d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9600030e5/52137206/9600030e529c18bd2b0c83bf88dc1322_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "88ab93bdd4915b2ba43822b48a193147edf271376c00f7721e89b30c8f3795f3",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-bw-current/ger-89": {
+      "name": "Two finishes and a broad bay at 89 Green End Road",
+      "targets": [
+        "w130125952",
+        "w430102657"
+      ],
+      "context": [
+        "w49061987",
+        "w130125957",
+        "w430102651"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The May 2015 sale photograph shows a pebbled left half and a smoother, paler right half. The outer door appears again in the 2018 view of No. 85. The eaves and the two stacks give the framing. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2125.3981,-2209.766],
+        "view": [2114.620765431234,-2211.968058035766],
+        "heading": 281.5479,
+        "pitch": 0.09585,
+        "vfov": 40.5689,
+        "zoom": 2.076085834908435,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.62,
+        "eyeY": 4.425520480424166
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2debc0c46bbcab96a43b8ef867fb6de3d9b30e8a22654c7187a1e7fc9f3a818c",
+          "elevation": 2.805520480424166
+        },
+        {
+          "version": "after",
+          "sha256": "6c8d70007e843bec30ae4f0f51525206be718752f486f3f94f0c416eed5d86fb",
+          "elevation": 2.805520480424166,
+          "absoluteEye": 4.425520480424166
+        }
+      ]
+    }
+  }
+}

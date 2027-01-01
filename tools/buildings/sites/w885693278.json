@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Carter Jonas Lettings via Rightmove, listing added 28 December 2026, photograph undated",
+      "source": "https://www.rightmove.co.uk/properties/96809103",
+      "windows": "Twin balcony slabs and narrow metal rails frame the central stair screen. Pale brick, dark outer spandrels and two short chimney stacks distinguish the long elevation behind the parking strip."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The block spans 21.60 m and rises from eaves around 8 m to a ridge just over 9 m. Keep the tight approach beside w885693276."
+    },
+    {
+      "name": "OS Open UPRN, 9 Lingholme Close",
+      "source": "https://uprns.io/uprns/200004192414",
+      "windows": "The public address point helps identify this building. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Rightmove, 13 Lingholme Close sale archive, 2017-01-18 EXIF",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f072ee32-e0e5-4479-9458-a613e3e1679a",
+      "windows": "The marked parking area and stepped outline distinguish this block. The projected slabs and open metal rails also appear in the later listing."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, PDF page 68",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=68",
+      "windows": "Order 123040 records a purple-leaf plum outside Nos. 8 to 10. Its location along the opposite verge is approximate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The new listing is unnumbered. The existing 2024 reference, dated sale image of No. 13, garage row and setback of the next block agree on this frontage. Car colours and balcony depths are estimates. Keep the communal entrance closed."
+  ],
+  "photoViews": [
+    "ref-c2f1f1f94d12a4e0#streets-cg/pling8",
+    "ref-ddb9a2a2fa0ab890#streets-cg/pling13"
+  ]
+}

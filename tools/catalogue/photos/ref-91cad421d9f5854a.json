@@ -1,0 +1,95 @@
+{
+  "id": "ref-91cad421d9f5854a",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/244800be2beca9abda872ec921e43d63-newnham-mill-mill-pond-2026.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "def991247cceeb6b8dcd2b1d950e45c3f0a39839c7de9aa6df81e9145b76cc53",
+  "width": 2856,
+  "height": 2142,
+  "views": {
+    "streets-bw-current/newnham-mill-bank": {
+      "name": "Millworks and the east gable across Mill Pit",
+      "targets": [
+        "w143469256"
+      ],
+      "context": [
+        "w3993086",
+        "w3993087",
+        "w143469296",
+        "w1561012766"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Bidwells brochure, September 2025, page 2. Photograph undated. Estimate eye height over the riverbank. Compare recessed eastern glazing, white gable, lettering and window divisions. The mature tree, tide and bridge are context. Source credit Bidwells · Newnham Mill, September 2025, p. 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-204.165993,521.845124],
+        "view": [-213.77346031374722,527.2020421266171],
+        "heading": 240.856898,
+        "pitch": 0.1551155,
+        "rollDeg": -1.50042,
+        "vfov": 62.092177,
+        "zoom": 1.2747228047775054,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.3876915485470884,
+        "eyeY": 2.611656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "299ba2975e28939b2722933c98372dca05208ce4b2a5c5aa283a25f14c9623e5",
+          "elevation": 0.22396445145291155,
+          "absoluteEye": 2.611656
+        },
+        {
+          "version": "after",
+          "sha256": "c4131a3f461e2170608a6f602673362ebaaeaf3bbd79531c014ed98563b52194",
+          "elevation": 0.22396445145291155,
+          "absoluteEye": 2.611656
+        }
+      ]
+    },
+    "streets-bw-current/newnham-mill-bank-4x": {
+      "name": "Millworks and the east gable across Mill Pit · 4×",
+      "targets": [
+        "w143469256"
+      ],
+      "role": "support",
+      "context": [
+        "w3993086",
+        "w3993087",
+        "w143469296",
+        "w1561012766"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Bidwells brochure, September 2025, page 2. Photograph undated. Estimate eye height over the riverbank. Compare recessed eastern glazing, white gable, lettering and window divisions. The mature tree, tide and bridge are context. Source credit Bidwells · Newnham Mill, September 2025, p. 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-204.165993,521.845124],
+        "view": [-213.77346031374722,527.2020421266171],
+        "heading": 240.856898,
+        "pitch": 0.1551155,
+        "rollDeg": -1.50042,
+        "vfov": 17.116328,
+        "zoom": 5.098891324659531,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.3876915485470884,
+        "eyeY": 2.611656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4278671dc8550530d10b835375259dddc238bed16b02ad21e7f2478a2da03016",
+          "elevation": 0.22396445145291155,
+          "absoluteEye": 2.611656
+        },
+        {
+          "version": "after",
+          "sha256": "5ed0fb5e331da91221e635cf33cbf05b7eaffaac66969f34bf9025cc6b589da8",
+          "elevation": 0.22396445145291155,
+          "absoluteEye": 2.611656
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-30e89787bacd8235",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/13286673-4ddd-7044-96ca-cb9fb467dd45",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-c"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b30929d5956b7ad508ee42d4009eadd5e099a07feacc9d4dd5dd97bfb1ef1e50",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bx/pavcentry": {
+      "name": "Pavilion C car park entrance",
+      "targets": [
+        "w12861641"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-15 at 10:24, Pixel 7, 24 mm equivalent. White metal pair, central glazing, brick lamp walls and detached bronze board. Fitted to the lintel, west jamb, upper vents and cast bands. Height of the smoothed site is approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1083.71179927,-731.53025855],
+        "view": [-1080.384000934104,-721.0457100029423],
+        "heading": 162.3905487,
+        "pitch": -0.19558044,
+        "rollDeg": -1.24367028,
+        "vfov": 53.48354593,
+        "zoom": 1.522892861293103,
+        "viewSize": [1195,900],
+        "eyeHeight": 2.363730462744414,
+        "eyeY": 7.2580561
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a0bc70dd0337e5ce6d7fa95589e654c4e2dd716da9fd6f4c10d01ed56a96a46a",
+          "elevation": 4.894325637255586,
+          "absoluteEye": 7.2580561
+        },
+        {
+          "version": "after",
+          "sha256": "83a27304934063c1ae166654051c8806619415e96a3e4c54f2b84e8815b6a6bd",
+          "elevation": 4.894325637255586,
+          "absoluteEye": 7.2580561
+        }
+      ]
+    }
+  }
+}

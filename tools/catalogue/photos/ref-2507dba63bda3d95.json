@@ -1,0 +1,50 @@
+{
+  "id": "ref-2507dba63bda3d95",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/18169e7b-2e40-488a-a20e-19945a570c28/60cfa98cbb0645c36e3978d35887fddf/BROCHURE_20018878.pdf#page=12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5b0c1b4184e14d0c6f02563c198a655cc64f78fdc2d552423d46a581aca8d4c9",
+  "width": 1093,
+  "height": 538,
+  "views": {
+    "streets-be/cy-290-front": {
+      "name": "Thomas Graham House · front court and crossing",
+      "targets": [
+        "r19644599"
+      ],
+      "context": [
+        "w1432565686",
+        "w4013845",
+        "w53017271"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "March 2026 brochure, p.12 upper photograph. Elevated view with estimated height from the roofline and crossing. Forecourt planting, EV bays and altered parking checked against this newer reference. Source credit Carter Jonas, 290 Cambridge Science Park, March 2026, PDF p.12.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1641.07,-3617.17],
+        "view": [1635.354797644202,-3607.771252102951],
+        "heading": 211.303,
+        "pitch": -0.3248,
+        "vfov": 24.95,
+        "zoom": 3.4683494737924696,
+        "viewSize": [1093,538],
+        "eyeHeight": 32.36300707530975,
+        "eyeY": 39.277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65df72cd57ae5cb6468a608305a19fc94bbbca3cc80b8de8eceda63612a7ec25",
+          "elevation": 6.913992924690245,
+          "absoluteEye": 39.277
+        },
+        {
+          "version": "after",
+          "sha256": "cd0ea100b01e7f484dd4fd48cc88288c9023569ed04cbe193f8f66b7b713082b",
+          "elevation": 6.913992924690245,
+          "absoluteEye": 39.277
+        }
+      ]
+    }
+  }
+}

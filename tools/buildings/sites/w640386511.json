@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Beech Building, Turing Way",
+      "windows": "Six bays above two slatted vehicle doors and the short wall beside them. The east wall bends back at the corner. The metal heads line up with the pale bands between floors.",
+      "source": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/"
+    },
+    {
+      "name": "Link to the Ash Building",
+      "windows": "Two recessed glazed levels beneath a terrace with a clear guard. Vertical rods run down both levels in front of the glass.",
+      "source": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/",
+      "description": "Bidwells, Rudduck Way, reference CAM260415, The Beech Building. Photograph 17 gives an elevated view of the full Turing Way face and the suspended deck. No exposure date is supplied. The marketing board appears temporary."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb3/rudduck-way-cambridge-cambridgeshire_cam260415/picture-no.-19.jpg?height=900&width=1600",
+      "description": "Bidwells, CAM260415, image 19. The plan locates the two sides of the elevated link, the access below and the garage entrance on Turing Way."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6317755",
+      "description": "John Sutton, 10 November 2019, Eddington, up Turing Way, Geograph 6317755 (CC BY-SA 2.0). View across Veteran Oak Gardens showing the completed frontages, floor lines, overhanging roofs and young trees."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. The architects describe three faceted buildings with projecting cornices, concrete courses, inset balconies and a two-storey link."
+    }
+  ],
+  "issues": [
+    "The link runs above the public footway between Turing Way and Rudduck Way. The earlier volume hung a floor too high. The photograph and plan place it above the ground floor, with a shared terrace higher up. Its ends meet the two existing blocks.",
+    "The vehicle doors remain closed at the end of the mapped service way. The marketing sign has been omitted. The position of the small pedestrian entrance, roof screen, planters and glazing depth are estimates.",
+    "The survey and roofline in the photographs give an overall height close to 16 m. The roof folds outward above the stair and corner rooms. The Rudduck Way elevation and private rooms are only partly documented."
+  ],
+  "photoViews": [
+    "geograph-6317755#streets-bz/pvo-turing",
+    "geograph-6317755#streets-bz/pvo-turing-4x",
+    "ref-72a2fb78f8e964b4#streets-ca/pvo-beech",
+    "ref-72a2fb78f8e964b4#streets-ca/pvo-beech-4x"
+  ]
+}

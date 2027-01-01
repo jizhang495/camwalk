@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2xr.html",
+      "description": "Rightmove, CB4 2XR sales. Identifies no. 15 as a flat at the end of the two houses. No interior detail used."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2673e263-60e2-4c12-a3d0-dddfeda2517d",
+      "description": "2 Aster Way, Cambridge via Rightmove. Photograph undated. Pale brick at the bend."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+      "description": "haart Cambridge, 3 Aster Way via Rightmove. Photograph undated. Covered drive between nos. 1 and 3."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596731",
+      "description": "Mapped footprint of w262596731. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 15 Aster Way. The twelve-metre front is under a low single span. The roof drops about two metres below no. 13. A pale upper band and narrow windows sit over a run of doors facing the lane.",
+    "The sale archive describes a flat and the map a two-level house. The survey confirms the roof form but the position and number of garage doors are inferred. All private doors stay closed."
+  ]
+}

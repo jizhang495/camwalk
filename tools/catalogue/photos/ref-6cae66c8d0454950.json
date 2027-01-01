@@ -1,0 +1,52 @@
+{
+  "id": "ref-6cae66c8d0454950",
+  "url": "https://www.rightmove.co.uk/house-prices/details/599f653a-16c2-4a5a-a45b-960b98e85104",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/8a86b9e3c/136811459/8a86b9e3c21727a2014024d5c54eaaf1.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "521b27588fc2fd82e912ff5f5b4b3297791759d01c7f00f7c748f5ef3c0a6394",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cg/och26": {
+      "name": "Chariot Way · four-storey stair and corner path",
+      "targets": [
+        "w262206634",
+        "w262206602",
+        "w262264229",
+        "w262206624",
+        "w262206625"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. The coral stair, white reveal, deep eaves and corner windows locate this view across the junction. The gabled houses at left and first bays behind the stair at right are partial context. The Hockeys mark covers part of the paving. Source credit Hockeys, 26 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [10.69524,-3211.944843],
+        "view": [8.02583734613389,-3222.6160326933536],
+        "heading": 345.955645,
+        "pitch": 0.191783,
+        "vfov": 44.678305,
+        "zoom": 1.8673009606555386,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6720000762939442,
+        "eyeY": 8.872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e59b9b7b0a916979a9865a909708cf11e662642467b2620d15eba3854f04a104",
+          "elevation": 7.199999923706056,
+          "absoluteEye": 8.872
+        },
+        {
+          "version": "after",
+          "sha256": "671d8f63d739699965edec5dbacb4a077ad601fc35e684021536396a7409bf5d",
+          "elevation": 7.199999923706056,
+          "absoluteEye": 8.872
+        }
+      ]
+    }
+  }
+}

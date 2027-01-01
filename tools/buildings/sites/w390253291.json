@@ -4,12 +4,18 @@
       "name": "Maxwell Centre",
       "address": "Cavendish Laboratory, J J Thomson Avenue, Cambridge CB3 0HE",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2016/P33019241.html",
-      "windows": "The 30 March 2016 photograph and April 2026 avenue view show three rows of thin coloured glass fins, violet at the north corner through red beside the zinc stair. The University’s contact page shows white columns between the upper fins. VMZINC’s photographs show the deep entrance canopy, timber soffit, anthracite flat-lock courses, offset stair lights and silver meeting rooms above the southern gallery. The access survey distinguishes the west ramp from the 0.92 m automatic rear door."
+      "windows": "The 30 March 2016 photograph and April 2026 avenue view show three rows of thin coloured glass fins, violet at the north corner through red beside the zinc stair. The University’s contact page shows white columns between the upper fins. VMZINC’s photographs show the deep entrance canopy, timber soffit, anthracite flat-lock courses, offset stair lights and silver meeting rooms above the southern gallery. The access survey distinguishes the west ramp from the 0.92 m automatic rear door. The architect’s dusk view shows the glazed landing, posts, black edge beam and upper transoms. The 19 August 2024 survey confirms the west fin colours and stepped counter visible through the lobby glazing."
     }
   ],
   "issues": [
-    "The timber approach lies flush with the surveyed ground, because the walk has no raised decks. The actual ramp reaches level 1, so the visible lower-ground storey is compressed. The west and rear doors are set to the ground outside them. The zinc sides of the entrance taper back above head height to keep the ramp clear. The width, boards and rails of the approach are estimates.",
-    "The roof curvature, fin spacing, link to Physics of Medicine, rear glazing and radii of the silver meeting rooms are estimates. The complete east window and shading arrangement is unverified."
+    "The west door is on level 1 and the accessible rear entrance remains at level 0. The raised wooden walk climbs to 14.82 m on the game datum, based on the 2019 Environment Agency surface. Both approaches meet the existing terrain. Riser count, ramp width, glass guards and the zinc taper above head height are estimates. The clipped hedge follows the August 2024 approach views. Its height and ends are estimated. Keep the surveyed route and entrance restrictions.",
+    "The roof curvature, fin spacing, link to Physics of Medicine, rear glazing and radii of the silver meeting rooms are estimates. The complete east window and shading arrangement is unverified.",
+    "AccessAble’s 19 August 2024 photographs show the slate-faced reception desk, ochre ceiling, burgundy sofas, glass guards and paired polished domes. The two desk heights follow the access survey. Tile count, seats, stair well, gallery, equipment and depth of the room are estimated. The upper office and laboratory layouts remain unverified."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-2f761a15f869dd53#streets-cg/maxwellnorth",
+    "ref-70705e97842db08f#streets-cg/maxwellramp",
+    "ref-70705e97842db08f#streets-cg/maxwellramp-4x"
+  ]
 }

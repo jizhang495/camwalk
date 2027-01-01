@@ -1,0 +1,45 @@
+{
+  "id": "ref-c0de7b0accdc7fac",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3875-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5d7f10da274caa74be1516c52299283171e28fcaeb261e2a44c14f846c4329b6",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bu/wbp-centre-bell": {
+      "name": "The former eleventh bell of Great St Mary’s, beside the W staircase",
+      "targets": [
+        "w137260097"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 folder. Position estimated from the brick tower, W marker, lamp and stone plinth. The August 2025 photograph confirms the position of the bell. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1213.097,631.385],
+        "view": [-1223.8893931031698,629.257971296232],
+        "heading": 281.1493,
+        "pitch": -0.28144,
+        "vfov": 76.9788,
+        "zoom": 0.9650286420491927,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200035556645398,
+        "eyeY": 7.096922
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ae80b195c24b37eaf3919ad07282f391cedff76af17198dec652288ac188fb8",
+          "elevation": 5.47691844433546,
+          "absoluteEye": 7.096922
+        },
+        {
+          "version": "after",
+          "sha256": "d298d953646e2cf9eeefff4e542889b9d718483a6e7cde62be08c53b451ac145",
+          "elevation": 5.47691844433546,
+          "absoluteEye": 7.096922
+        }
+      ]
+    }
+  }
+}

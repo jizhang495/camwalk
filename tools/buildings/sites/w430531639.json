@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "7 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2297c954-9b8f-40e7-bbc9-9158ba619f09",
+      "windows": "Pale roughcast spans a timber gable and a four-light box bay. Red brick forms the entrance arch and the quoins. The adjoining 2026 photographs show the warm timber garage doors and a broad tiled rear dormer with three windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m terrain and last returns, TL4560. The 2022 return reaches about 8.4 m across the rear slope, consistent with the later dormer photographed from No. 9."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e160f961-0444-4e75-b39e-b6669229589c",
+      "description": "The March to November 2026 sale gallery for No. 9 also shows the adjacent garage."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3526b4407/173933381/3526b440766785d76e1b0ec2bd99b75c.jpeg",
+      "description": "No. 9 sale photograph from the rear garden showing both roof lines."
+    }
+  ],
+  "issues": [
+    "The street photograph comes from the May to November 2015 sales archive. The newer March to November 2026 gallery determines the garage and rear dormer. The older blue car is omitted. Exact photograph dates are unknown. Private doors remain shut."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4d4200544aa2e252#streets-ce/highfieldseven",
+    "ref-4d4200544aa2e252#streets-ce/highfieldseven-4x",
+    "ref-6ebc81779e409989#streets-ce/highfieldgarden",
+    "ref-c7e629fd54e32ee2#streets-ce/highfieldnine"
+  ]
+}

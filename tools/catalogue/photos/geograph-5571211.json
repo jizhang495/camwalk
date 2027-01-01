@@ -1,0 +1,102 @@
+{
+  "id": "geograph-5571211",
+  "url": "https://www.geograph.org.uk/photo/5571211",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Houses_on_Coton_Road,_Grantchester_-_geograph.org.uk_-_5571211.jpg"
+  ],
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ad1ebe9adb912404a985280e80bca818d982d671940cfc716b20585daab428f3",
+  "download": "https://s0.geograph.org.uk/geophotos/05/57/12/5571211_157685cc.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-bc/ctnwest": {
+      "name": "Coton Road towards the Stulpfield Road turn",
+      "targets": [
+        "w179316484",
+        "w179316452",
+        "w4159701"
+      ],
+      "context": [
+        "w179316442",
+        "w179316460"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The nearest pair is identified from the left gable, hedge and relative fall of the kerbs. The date and camera tag are from Geograph. The game camera is adjusted from the rounded grid reference and the right half of the pair extends outside the frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1825.525,2529.884],
+        "view": [-1824.7546911279296,2540.8569952265375],
+        "heading": 175.9844,
+        "pitch": 0.131462,
+        "rollDeg": 0.4208,
+        "vfov": 50.4955,
+        "zoom": 1.6271316287046829,
+        "viewSize": [640,480],
+        "eyeHeight": 1.7835731656551363,
+        "eyeY": 13.656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1d0458edef0daf5cfd24c27b9475e337b39cc277cc280eab4041e07e25764de",
+          "elevation": 11.872426834344864,
+          "absoluteEye": 13.656
+        },
+        {
+          "version": "after",
+          "sha256": "fb504a433f07a81d66100d021556c8d78c741731539bfce8022b7a8fe6932a67",
+          "elevation": 11.872426834344864,
+          "absoluteEye": 13.656
+        }
+      ]
+    },
+    "streets-bc/ctnwest-4x": {
+      "name": "Coton Road towards the Stulpfield Road turn · 4×",
+      "targets": [
+        "w179316484",
+        "w179316452",
+        "w4159701"
+      ],
+      "role": "support",
+      "context": [
+        "w179316442",
+        "w179316460"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Closer inspection from the same camera position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1825.525,2529.884],
+        "view": [-1828.891029900085,2540.356337022448],
+        "heading": 197.8185,
+        "pitch": 0.117765,
+        "rollDeg": 0.4208,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,480],
+        "eyeHeight": 1.7835731656551363,
+        "eyeY": 13.656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "424ea71814c4d6ea50b61db757e92f0c53e5be22510eba40e1a2512c7c240c9b",
+          "elevation": 11.872426834344864,
+          "absoluteEye": 13.656
+        },
+        {
+          "version": "after",
+          "sha256": "e5de07f06c849c280f6eaddbee17360d3c6a46260009806d511ec74da89ee5a2",
+          "elevation": 11.872426834344864,
+          "absoluteEye": 13.656
+        }
+      ]
+    }
+  }
+}

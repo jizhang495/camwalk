@@ -9,6 +9,44 @@
   ],
   "issues": [
     "Only a glimpse of arched windows and a dormer towards Maltings Yard was found. The windows and doors of the north, east and south-east sides are estimates. Eaves and ridges follow the 2022 lidar surface.",
-    "The restaurants change, so their boards carry no names. Awning colours are estimates."
+    "The sandstone entrance had a blank board and the ground floor showed anonymous rooms. The 2022 views confirm turquoise lettering, lamps and terrace shades among red planters. The November 2026 letting report confirms Las Iguanas remains here.",
+    "Orange booths, pale seats and low lamps follow the operator gallery. The bar, room depths and exact arrangement are estimates. Cheffins’ 2026 view shows a separate glazed lobby towards the inner corner. The stair, hall and boxes are approximate. All street doors stay closed to players. The planted perimeter leaves both public paths and the approach to each entrance clear.",
+    "In the first view of the terrace, the café return screens the far right of the square. The matching landing and river views show the sandstone entrance and awning clearly. Quayside seating and the punt hut remain in their mapped positions. The hut follows its May 2022 finish and its dimensions are approximate."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_23.jpg",
+      "date": "2022-05-25",
+      "description": "Las Iguanas terrace from the south side. Planted tubs, turquoise awning and parasols, entrance sign and lights.",
+      "photographer": "Reginald Bassey"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_25.jpg",
+      "date": "2022-05-25",
+      "description": "View along the river to the doorway and the canopied boardwalk. The replaceable landing kiosk now shows pale boarding, a grey fascia and an end window.",
+      "photographer": "Reginald Bassey"
+    },
+    {
+      "url": "https://www.cheffins.co.uk/about/news/view,cheffins-secures-new-restaurant-and-deli-occupiers-for-magdalene-and-sidney-sussex-colleges_1820.htm",
+      "date": "2026-11-17",
+      "description": "Cheffins. Confirmation of Las Iguanas and the separate entrance next to the new Ryuki shopfront. Publication date, photograph undated."
+    },
+    {
+      "url": "https://www.iguanas.co.uk/restaurants/cambridge",
+      "description": "Las Iguanas Cambridge. Restaurant address and interior photographs. Leather seating, timber tables and coloured pendants."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-127653612#streets-cd/quay-iguana",
+    "commons-127653614#streets-cd/quay-landing",
+    "commons-127653614#streets-cd/quay-landing-4x",
+    "commons-13992472#streets-cd/quay-river"
   ]
 }

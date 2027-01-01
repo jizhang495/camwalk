@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Olive AP Academy, Pavilion 2",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1265262",
+      "windows": "Open-air classroom with a three-bay south front, folded glazing on three sides and a low brick extension behind. Small painted service doors face east and west."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite DTM and last returns, 2022, TL4560. The classroom has broad hip eaves at about 3.1 m and a crest near 5.2 m. The flat extension is about 2.7 m high."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,311,391,417,471",
+      "description": "Cambridge Planning Register 21/02408/LBC, reprinted in the 2025 heritage statement, page 8. South view of Pavilion 2 with paired glazed doors, sidelights and timber uprights. The adjoining return and rear photographs show the corner piers and small service lights."
+    },
+    {
+      "url": "https://oliveacademies.org.uk/academies/oa-cambridge",
+      "description": "Olive Academies confirms the school at the former Roger Ascham site."
+    }
+  ],
+  "issues": [
+    "The register images predate the end of phased roof replacement. Current tile colour, glazing divisions and garden paths are estimates. The classroom remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

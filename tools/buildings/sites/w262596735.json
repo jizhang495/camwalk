@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ef5f0f43-e4b0-4c30-a978-f8f7cf3bcd9f",
+      "description": "11 Aster Way via Rightmove. Undated. A room photograph shows two tall glazed leaves with a narrow iron guard outside. The visible features inform only the exterior openings."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2673e263-60e2-4c12-a3d0-dddfeda2517d",
+      "description": "2 Aster Way, Cambridge via Rightmove. Photograph undated. Pale brick at the bend."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+      "description": "haart Cambridge, 3 Aster Way via Rightmove. Photograph undated. Covered drive between nos. 1 and 3."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596735",
+      "description": "Mapped footprint of w262596735. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 11 Aster Way. The three mapped levels fit a pair of dormers below the measured slate ridge. Narrow dormer cheeks, paired black mullions and the glazed canopy use other Aster fronts. The taller glazed pair and its iron safety rail follow the indirect view at this address.",
+    "The photograph leaves the bearing of the glazed pair unclear. The rear setting, front bay widths and paint colours are estimated. Private rooms remain closed."
+  ]
+}

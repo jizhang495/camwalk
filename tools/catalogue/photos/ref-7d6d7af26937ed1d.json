@@ -1,0 +1,49 @@
+{
+  "id": "ref-7d6d7af26937ed1d",
+  "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/02/86/ad/6e/premier-inn-entrance.jpg?h=500&s=1&w=900",
+  "date": "2012-06-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d756869acb01b47d01e208743a47fabb507a380a217cc2795865f654e6c8cd5",
+  "width": 900,
+  "height": 500,
+  "views": {
+    "streets-bi/pgr-ramp": {
+      "name": "Premier Inn Cambridge North Girton reception and ramp",
+      "targets": [
+        "w151609812",
+        "w151609776"
+      ],
+      "context": [
+        "w119245523"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Link only. Camera EXIF records 16 June 2012 at 12:04. The low glazed porch, paired doors, dark brick plinths and metal handrails also appear in the undated hotel approach. The exposure predates the 2024 restaurant closure. Both doors stay closed. Source credit Premier Inn Cambridge North Girton Hotel, visitor photograph on Tripadvisor, Premier Inn entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1618.3669,-2015.8161],
+        "view": [-1628.836415785272,-2019.1908946933022],
+        "heading": 287.86646,
+        "pitch": -0.089457,
+        "vfov": 58.0358,
+        "zoom": 1.383275179291174,
+        "viewSize": [1080,600],
+        "eyeHeight": 1.62,
+        "eyeY": 20.513752305090428
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed54aec77531eb8c816bfd724e4b6e455f526e20b6d68293b2ce259b22100f08",
+          "elevation": 18.893752305090427
+        },
+        {
+          "version": "after",
+          "sha256": "2d2fe6fb4e0b9ace0c3e03e6e856768916f0502c15370d0cf1635906fb034bf6",
+          "elevation": 18.893752305090427,
+          "absoluteEye": 20.513752305090428
+        }
+      ]
+    }
+  }
+}

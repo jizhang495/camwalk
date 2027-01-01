@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "23 Stanbury Close",
+      "address": "23 Stanbury Close, Fen Ditton, Cambridge CB5 8UP",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "windows": "A short frontage shares the longer roof with No. 25. The front door sits beside a broad ground-floor window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "description": "Paragraph 7.48 dates the housing on Stanbury Close to the late twentieth century. Paragraph 9.4 distinguishes the simpler houses behind the frontage."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The separate shallow hipped roofs broke the outline above the two front doors. The first house now shares a continuous pitch with its neighbour.",
+    "This end is outside the published photograph. The joinery, colours and rear elevation are estimates.",
+    "The house remains private."
+  ]
+}

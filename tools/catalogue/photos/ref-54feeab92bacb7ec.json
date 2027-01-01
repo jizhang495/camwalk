@@ -1,0 +1,55 @@
+{
+  "id": "ref-54feeab92bacb7ec",
+  "url": "https://www.rightmove.co.uk/house-prices/details/be083264-e78c-4b42-9fe9-c602691ae59b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d58e35b03/34850830/d58e35b03c692d41a7b82828304511fc_max_656x437.jpg"
+  ],
+  "date": "2006-05-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7067d61320b4eda974c2186ea8cbea9125f8f8ed244db1ca13691d47909f7b85",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cg/thorleye-48": {
+      "name": "Thorleye Road · 48 beside the next gable",
+      "targets": [
+        "w169573080"
+      ],
+      "context": [
+        "w169573073",
+        "w226419706",
+        "w3752195"
+      ],
+      "cameraBlock": "B451",
+      "fit": "estimated",
+      "note": "The July 2012 advert has an original EXIF timestamp of 23 May 2006. The three opening lights, concrete tracks and low porch at the west half of the pair face Thorleye Road. The next gable at right confirms its position. The 2004 report about the Galfrid Road site locates the adjoining gardens. The 2019 roof survey constrains height. Door colours, kerb treatment and vegetation may have changed. Estimated lens height 1.74 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2982.48222,-579.83237],
+        "view": [2979.7267649000596,-569.1830757890104],
+        "heading": 194.50686,
+        "pitch": 0.05981,
+        "rollDeg": -0.10541,
+        "vfov": 33.36977,
+        "zoom": 2.5600875932812497,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.7389909991148125,
+        "eyeY": 6.56382
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0260afd07c57b19d31f82c1a862c735d6055d2d56cb8ae25733db7a388870b98",
+          "elevation": 4.824829000885187,
+          "absoluteEye": 6.56382
+        },
+        {
+          "version": "after",
+          "sha256": "6eebfa7a0b0853eea51ef1ea217908fdea43a902dac35c89cfa9a6421a23eade",
+          "elevation": 4.824829000885187,
+          "absoluteEye": 6.56382
+        }
+      ]
+    }
+  }
+}

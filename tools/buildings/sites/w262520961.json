@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/669ffd2c-3d72-44fb-ac14-90472e70bd4c",
+      "description": "43 Central Avenue, Cambridge via Rightmove. Photograph undated. Pale projecting bay and twin dormers."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ee63d02-73e6-478c-96c4-5aaae2611603",
+      "description": "45 Central Avenue, Cambridge via Rightmove. 2013-03-05 from EXIF. Render band beside the corner lamp."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262520961",
+      "description": "Mapped footprint of w262520961. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/938229990",
+      "description": "Cycleway and pedestrian path along Central Avenue."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 43 Central Avenue. The black door is at the right under a thin glass canopy. A small sidelight sits above the white meter box. The larger paired casements have splayed stone heads. A separate dormer and rooflight lead up to the stepped brick verge. The red path passes a gap in the rail.",
+    "The front is visible in both images. The survey guides the change in roof height at the right, with the dormer depth and garden boundary estimated. No private access."
+  ],
+  "photoViews": [
+    "ref-38685bc2c7b37b27#streets-bs-next/oca43",
+    "ref-b7ca721918265c37#streets-bs-next/oca45"
+  ]
+}

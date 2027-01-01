@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "35 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/420e3ecf-2781-4656-ac35-c6165da58415",
+      "windows": "An upper pair of openings continues under the central chimney. The left garden is screened by a low timber fence, shrubs and a verge tree."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["Only part of the lower opening is visible. The door follows the neighbouring pair."],
+  "photoViews": [
+    "ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37"
+  ]
+}

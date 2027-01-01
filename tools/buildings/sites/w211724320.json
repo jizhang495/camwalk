@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Harvest House",
+      "address": "37 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724320",
+      "windows": "Four white upper windows face Green End below a steep plain-tile roof. The narrower opening is off centre. The exposed brick gable and two chimney stacks rise above the lower garden walls."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.64–7.65 identify the former Harvestmen public house at No. 37 and Nos. 33–35 and 39–41 either side. The undated photograph looks back up the road past the brick pair."
+    }
+  ],
+  "issues": [
+    "The original brown hipped block lost the lower section beside No. 35 and the tall brick gable at the north end. Both views show that the tiled main range stands clear of its neighbours.",
+    "The 2026 photograph establishes the northern gable and the upper windows. Parked cars obscure the lower lights. The 2022 Environment Agency 1 m surface shows a lower section next to No. 35 and several rear ranges. Entrance position, rear openings and exact wall junctions are estimates.",
+    "The former pub is a private house. Keep the frontage closed."
+  ],
+  "photoViews": [
+    "geograph-8381249#streets-bq-current/fdsunday",
+    "ref-4084901734eca7e1#streets-bq-current/fdharvest"
+  ]
+}

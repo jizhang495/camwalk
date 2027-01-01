@@ -1,0 +1,53 @@
+{
+  "id": "geograph-673598",
+  "url": "https://www.geograph.org.uk/photo/673598",
+  "photographer": "Keith Edkins",
+  "date": "2008-01-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f97979f1d060db4e24eb0f82a3ccaa12b741f244b120884f50176a6434fa42ce",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "streets-cc/fdoars": {
+      "name": "The rowing face from Horningsea Road",
+      "targets": [
+        "n13812536211",
+        "w834244571"
+      ],
+      "context": [
+        "w677150656",
+        "w211713399"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Easterly face showing rowers. The photograph predates the replacement of the Blue Lion with homes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3822.645,-1831.2015],
+        "view": [3811.8061935307946,-1829.32526059014],
+        "heading": 260.1792,
+        "pitch": 0.00552,
+        "vfov": 43.7513,
+        "zoom": 1.9111323752234683,
+        "viewSize": [930,1240],
+        "eyeHeight": 1.4642559391289929,
+        "eyeY": 9.2493
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7af9af285d5250f4db7602cc0a7228fed687d7990dfc8657f74defedc6c9fe2d",
+          "elevation": 7.785044060871007,
+          "absoluteEye": 9.2493
+        },
+        {
+          "version": "after",
+          "sha256": "965a2252465c9bc4755fa6f460026d98d955c7b8ce4609a8096fdc376793ea2a",
+          "elevation": 7.785044060871007,
+          "absoluteEye": 9.2493
+        }
+      ]
+    }
+  }
+}

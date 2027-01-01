@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+      "description": "52 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Trees and open coach arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/01387991-9d18-460b-8766-a30486b3697e",
+      "description": "54 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Close look through the brick arch."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725351",
+      "description": "Mapped footprint of w262725351. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 50 Stanley Avenue. A cream bay and low dormer extend above the brick piers beside the coach arch. The paired sides of the front window share a broad sill.",
+    "Part of the elevation is cut off on the left of the archive view. Door fittings and the planting are approximate."
+  ],
+  "photoViews": [
+    "ref-a0f0dbd3ff4805ec#streets-bm-next/os54",
+    "ref-d78cde585fe27cff#streets-bm-next/os52"
+  ]
+}

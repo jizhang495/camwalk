@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "46a Fallowfield",
+      "address": "46a Fallowfield, Cambridge CB4 1PE",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The right-hand door and three-light window look onto the pavement beneath the shallow end hip."
+    }
+  ],
+  "issues": [
+    "The survey shows a shallow shared ridge with lower roofs behind it. The single storey, red brickwork and right-hand door follow the previous version. The rear joins, roof finish and casements are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, chalet pair before the shared drive",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The main group of upper returns reaches about 7 m. A small high point at the joint reaches 8.1 m on this 7.5 m wide half."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "A shared stack is consistent with the high point. The apron finish, planting and door colour remain estimates."
+  ]
+}

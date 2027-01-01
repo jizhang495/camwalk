@@ -1,0 +1,53 @@
+{
+  "id": "ref-98d8f325c7f1c2e0",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728575914-H8USD503KGX1DZSF5Y2L/CGA-WH-0013.jpg",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/wesley-college/",
+    "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728575914-H8USD503KGX1DZSF5Y2L/CGA-WH-0013.jpg?format=750w"
+  ],
+  "photographer": "Peter Cook",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d9480abb7aee7c136975b0d3722141551a70e44ee170d51a4e3743d73bc31dbc",
+  "width": 750,
+  "height": 500,
+  "views": {
+    "streets-bl/jwc-greenhalgh": {
+      "name": "Greenhalgh Building · north gable from Fellows Garden",
+      "targets": [
+        "w408943016"
+      ],
+      "context": [
+        "w408942231"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "The wall, green side gate and railings set the approach to the walled doorway. The architectural photograph shows wisteria in flower. Compare the gable and the low room before considering any change. Source credit Peter Cook for Cowper Griffith Architects · Wesley College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [319.71,-579.148],
+        "view": [328.5023797005737,-572.5378518018929],
+        "heading": 126.936,
+        "pitch": 0.23286,
+        "vfov": 50.583,
+        "zoom": 1.6239162833981675,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7742102652788159,
+        "eyeY": 4.1
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e89b2de90ae8fcba6e5113be8152d8aad8be41d1455471ced5338012caf2788",
+          "elevation": 2.3257897347211838,
+          "absoluteEye": 4.1
+        },
+        {
+          "version": "after",
+          "sha256": "6e6b7e755efb5f5d16a25d5ef9c3ca0264f9d9dea1fa301e68d2cf3f39239ca8",
+          "elevation": 2.3257897347211838,
+          "absoluteEye": 4.1
+        }
+      ]
+    }
+  }
+}

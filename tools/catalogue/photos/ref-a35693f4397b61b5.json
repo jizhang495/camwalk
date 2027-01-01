@@ -1,0 +1,53 @@
+{
+  "id": "ref-a35693f4397b61b5",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9e4483f6-7386-4a78-9393-a171bce30ec3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8713a266d/17329269/8713a266d6fae74ba6e8814cb0916ac1_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5661abc8469a54c009ab09dd05571caa67b6fd2eded0dfb76d5ec0ab0b64a736",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cg/pling38": {
+      "name": "Lingholme Close, skylight at the stepped end",
+      "targets": [
+        "w885693259",
+        "w885693260"
+      ],
+      "context": [
+        "w885693261",
+        "w126289973"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "No. 38 is the end beside the open green. The matching stepped front and skylights can also be seen from No. 39. The hedge, eaves and party pier set the frame. Photograph undated. Source credit Rightmove, 38 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-478.9964,-1967.111],
+        "view": [-487.0939097769752,-1959.665844836285],
+        "heading": 227.4034,
+        "pitch": 0.07447,
+        "vfov": 58.1936,
+        "zoom": 1.3787957105372686,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.5378915757417637,
+        "eyeY": 11.9636
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e63cff60670ec7d8ba5f42d2edfb5347bd43823cfdeb667c9c2dba70c60e069",
+          "elevation": 10.425708424258236,
+          "absoluteEye": 11.9636
+        },
+        {
+          "version": "after",
+          "sha256": "b2f80ccb00d0c9dcc6a9a29fc9290e1d3deeb0c0fb207ce53aa9551995a8e656",
+          "elevation": 10.425708424258236,
+          "absoluteEye": 11.9636
+        }
+      ]
+    }
+  }
+}

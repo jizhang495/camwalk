@@ -1,0 +1,52 @@
+{
+  "id": "ref-fb4dba8cba9b6f69",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cb413937-bb55-43cd-88ea-eac58ce27c9e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/206239874/59616188/206239874d7292ab501b3f9a009b6aab.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "002526f787b1d8ac07a53334e12a96325d712e52975fe6d36783a63b4d1d3139",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/oc4": {
+      "name": "Chambers Drive · red doors below two dormers",
+      "targets": [
+        "w869928251",
+        "w869928252"
+      ],
+      "context": [
+        "w8066465"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the blue pair, hipped ends, central brick panels and red doors. Small plan offsets affect visible dormer spacing. The house sale is dated 2016, not the picture. Source credit 4 Chambers Drive via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [451.873177,-3401.961009],
+        "view": [462.8697003653176,-3401.6844698960317],
+        "heading": 91.440563,
+        "pitch": 0.038024,
+        "vfov": 63.244427,
+        "zoom": 1.2461893832617397,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649977463573808,
+        "eyeY": 8.659664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e31caf95a7ab8124a270d979e760bd19e900a5c88d825319de4ba3fd099d145",
+          "elevation": 6.9946662536426185,
+          "absoluteEye": 8.659664
+        },
+        {
+          "version": "after",
+          "sha256": "6b9863937802ec350844bfd1cf57d70bacc3b04b342d2e3599ed703e684feb90",
+          "elevation": 6.9946662536426185,
+          "absoluteEye": 8.659664
+        }
+      ]
+    }
+  }
+}

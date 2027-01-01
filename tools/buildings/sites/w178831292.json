@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "address": "22 High Street, Trumpington",
+      "name": "Thatched cottage",
+      "windows": "Three low casements with dark timber surrounds face High Street. A single attic opening rises through the thatch. The taller slate dormers stand behind the flint screen.",
+      "source": "https://commons.wikimedia.org/wiki/File:22,_High_St_-_geograph.org.uk_-_6531703.jpg"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:22,_High_St_-_geograph.org.uk_-_6531703.jpg",
+      "date": "2019-02-16",
+      "photographer": "N Chadwick",
+      "description": "Geograph 6531703, looking north. One curved opening in the thatch, three low windows and the second roof with two slate dormers behind a flint screen. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16390475/1539420217/image-13-1024x1024.jpg",
+      "description": "Redmayne Arnold & Harris via OnTheMarket, undated view across High Street. It shows the dark architraves, black plinth, wooden gate, two pots, scalloped ridge and pale casement bars."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16390475/",
+      "description": "The property listing identifies No. 22 and an existing extension. The separate store conversion described in application 16/1605/FUL had lapsed at the time of listing."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=18",
+      "description": "The October 2025 draft conservation appraisal, section 4.3.8, places three low thatched red brick cottages beside the street."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331849",
+      "description": "Historic England identifies the listed cottage. Its older description gives three dormers. Both street photographs show just one curved opening in the main roof."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=15",
+      "description": "The October 2025 draft appraisal, section 3.8.3, records the bus shelter beside Sole & Duck. The 2019 approach and one-metre height grid place its roof between No. 22 and the Winchmore Drive footway."
+    },
+    {
+      "url": "https://bustimes.org/stops/0500CCITY190",
+      "description": "The stop opposite Alpha Terrace serves the northbound side. The open shelter, timetable case and frame follow the photographed street. No timetable is reproduced."
+    }
+  ],
+  "issues": [
+    "The previous two-storey plaster house had a green street door and shallow hipped roof. The street photographs show a much lower red brick wall without a front door on this side. The wooden gate and private doors stay closed.",
+    "The Environment Agency one-metre height grid and the two photographs set the roof line, stack, pavement edge and slate wing. The slate range forms part of the same street scene. Its ownership, the rear junctions, driveway fence length and gate colour are uncertain. Only one bollard can be confirmed in the undated listing photograph.",
+    "The street view is within the playable limit. The separate front photograph is a reference from beyond that limit. The mapped kerb lies farther east. The path stays clear along the house and towards Winchmore Drive.",
+    "The shelter roof projects over the footway. Only the three uprights stop movement. The tall lamp seen behind it stands farther north, by the restaurant."
+  ],
+  "photoViews": [
+    "geograph-6531703#streets-bt/pah1"
+  ]
+}

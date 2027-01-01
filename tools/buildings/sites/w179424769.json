@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Bungalows on the Stulpfield Road green",
+      "address": "Stulpfield Road, Grantchester",
+      "source": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776010215441-22PGF5U52M19ZT9BBV4E/IMG_9945.jpeg",
+      "windows": "Three low fronts with coloured entrance doors, a store beside each recess and split bedroom casements. The path bends in front of the adjoining pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776010215441-22PGF5U52M19ZT9BBV4E/IMG_9945.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, Colin Bass collection, IMG_9945. An undated view looking along the Stulpfield Road green. The low tiled eaves, recessed blue doors and projecting utility cupboards face the path. A pair of taller homes is visible beyond the cherry."
+    },
+    {
+      "url": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7 Tabrum Close, January 2023 sales brochure. The cover and measured plan show a narrow ventilated store, a recessed glazed entrance and a taller sitting-room window. The garden photograph shows the adjoining gable step. Exposure dates unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. About 23 m of low roof above the green. The last part rises to two storeys, with a steep section of roof and a single-storey garden extension."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey model hid the neighbouring pair. The survey separates the taller end from the three bungalows. The upper roof step and garden wing are estimates from the surface model. The photograph is undated, so the present paint colours and the flowering tree are uncertain. The neighbouring pair and its paths are retained. All homes remain private."
+  ],
+  "photoViews": [
+    "ref-0a74530c04177f98#streets-bo/ctntabrumgreen"
+  ]
+}

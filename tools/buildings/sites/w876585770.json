@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "49 Green End Road",
+      "address": "49 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/876585770",
+      "windows": "The mapped frontage continues the adjoining 5.6 m spans up to No. 51, with a common roof section in the Environment Agency survey."
+    }
+  ],
+  "issues": [
+    "The canopy, pale brick, gravel drive and upper window spacing use nearby proportions. The photograph at No. 37 is contextual. No interior is visible from the walking check. https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

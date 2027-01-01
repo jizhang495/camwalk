@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "13 Horningsea Road",
+      "address": "13 Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://lid.zoocdn.com/u/2400/1800/304c573845855c115abdc80ebb7285edba6c8862.jpg",
+      "windows": "A dark pitched roof with two gables and a stack on its southern side. A low hedge turns beside the entrance to Musgrave Farm."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/u/2400/1800/304c573845855c115abdc80ebb7285edba6c8862.jpg",
+      "description": "Zoopla listing 62854307. The photograph shows the number at the recessed arch, broad four-light lower window, clipped ivy, raised bricks and sill on No. 11. The flank of No. 13 has a narrow side light, a slate roof and two gables with brick headers."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+      "description": "The view captioned Nos. 9–11 Horningsea Road shows the older pair with a tiled roof and large central stack, the buff brick houses alongside and the hedge by the road. Paragraph 7.77 confirms the lack of a chimney on No. 7A."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "Identical windows on each storey filled the narrow side elevation. One slender upper light now faces No. 11.",
+    "The side and upper lights are visible past No. 11. The lower windows and the details of the garden range are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-0ea32b1ba4081538#streets-cd/fdhorngables",
+    "ref-813bf1d17b5c43fa#streets-ce/fdquarry"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South side of the green",
+      "address": "Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "windows": "Three shorter wings turn back from the main tiled roof. The entrance screens and upper windows use the proportions of the similar row farther west."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket. At the right of the elevated Hereward Road view, three equally spaced rear wings stand opposite the green. The photograph is undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket. The Charger Road junction shows the paving towards Carmine Road and the grass opposite. This view only establishes the context."
+    }
+  ],
+  "issues": [
+    "From above the corner of Hereward Road the earlier undivided building had one broad roof without the rear gables or openings under the upper rooms.",
+    "The aerial view and one-metre survey show three rear ridges with narrow gaps. All three stay on one footprint. The front window pattern, colours and number of parking openings are estimates.",
+    "The covered bays stop at the private rear gates. The house interiors remain closed. Separate house numbers are unconfirmed."
+  ]
+}

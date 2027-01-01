@@ -1,0 +1,53 @@
+{
+  "id": "ref-70bed8e2744335c6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/99ccd411-a02a-47cc-ac8c-71a41434c22f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9e1c3d109/93799161/9e1c3d109185a7d05dfae1569e358612_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5ecc805a9dcd82b957f259f812ed0d41636cd2e0e48285d01b2d374e650d70e4",
+  "width": 294,
+  "height": 197,
+  "views": {
+    "streets-cc/meadow312": {
+      "name": "Towards the door at 312 Osprey Drive",
+      "targets": [
+        "w1087794829"
+      ],
+      "context": [
+        "w650349227",
+        "w1087794828"
+      ],
+      "cameraBlock": "B858",
+      "fit": "estimated",
+      "note": "From the eastern arm, looking back towards the other hand of the plan. Confirm the paired openings, the narrow foreground rail and the wider entrance bay. The left connection is less certain. Source credit Rightmove · 312 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-815.028,4316.224],
+        "view": [-824.1976699033858,4322.299948803516],
+        "heading": 236.471,
+        "pitch": 0.12595,
+        "rollDeg": 0,
+        "vfov": 61.334,
+        "zoom": 1.2940231183363091,
+        "viewSize": [1176,788],
+        "eyeHeight": 1.6944934496879522,
+        "eyeY": 14.394
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c659e40482fe13604247eb11f3deb1f909c4e42a21063cd19686f81fbc8553a4",
+          "elevation": 12.699506550312048,
+          "absoluteEye": 14.394
+        },
+        {
+          "version": "after",
+          "sha256": "96ee408b23eb3eaf8378d3a4bcb8911dd6da9eaea4b9fcd9cf8a5ed49bba1681",
+          "elevation": 12.699506550312048,
+          "absoluteEye": 14.394
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "170 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131054974",
+      "windows": "Pale brick and a tiled, square bay beside the outer entrance. The upper windows continue the white joinery of No. 172."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. April 2019 view towards the turning between Nos. 170–172 and 173–175. The pole, kerb and shared roof ends constrain the camera."
+    }
+  ],
+  "issues": [
+    "The end near the side access drew its door along the return. The entrances and bays now face the bend, with a continuous hip and one stack at the party wall. The rear and the boundary at the side access are estimates.",
+    "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
+  ],
+  "photoViews": [
+    "geograph-6128683#streets-be/kwbend",
+    "geograph-6128683#streets-be/kwbend-4x"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c0fc9802-57ce-4a4b-94d5-ca44e7997603",
+      "description": "7 Buttercup Road, Cambridge via Rightmove. Photograph undated. View from the service court to the white door of no. 7, white bay, front hedge and the hips above."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262423582",
+      "description": "Mapped footprint of w262423582. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 5 Buttercup Road. A white bay and a narrow return rise beyond the parked cars at the second bend. The facade turns back across a deeper footprint and terminates at the higher shared roof.",
+    "Only part of the front shows in the oblique view. The rear wing follows the mapped offsets and height grid. Its roof, casements and door arrangements are estimates. The interior stays closed."
+  ],
+  "photoViews": [
+    "ref-815aa8686c7bd20f#streets-bx/obu7"
+  ]
+}

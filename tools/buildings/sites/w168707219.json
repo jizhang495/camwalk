@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "3 Gerard Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7a61a02c-55b5-4cff-9fc8-82d8407f61bb",
+      "windows": "The shallow slab over the recessed entrance, single upper lights, red vine and low timber boundary identify the end of the pair. A footway and narrow strip of grass run between the palings and road."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The listing dates to November 2011. The camera clock reads 3 February 2005 at 20:17 in daylight, so the exposure date is uncertain. The 2019 survey supports the ridge height. The hedge, colours and gate are less certain."
+  ],
+  "photoViews": [
+    "ref-6c33661d65f6568c#streets-bz/gerard-close-3"
+  ]
+}

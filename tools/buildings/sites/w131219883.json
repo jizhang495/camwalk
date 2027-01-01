@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "40 Green End Road",
+      "address": "40 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.openstreetmap.org/way/131219883",
+      "windows": "The detached house has a longer return along the drive and a step at the rear. Environment Agency heights suggest two floors below a narrow, lengthwise hip."
+    }
+  ],
+  "issues": [
+    "The comparison is a street check past the bungalows, with the image of No. 36 serving as local context. Door, porch, roof covering and the height of the rear step remain estimates. The drive to the studio stays clear. https://www.rightmove.co.uk/house-prices/details/867ce956-a266-4df6-ab0e-2abd9626eab0"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

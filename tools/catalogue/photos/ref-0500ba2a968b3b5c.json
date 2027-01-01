@@ -1,0 +1,92 @@
+{
+  "id": "ref-0500ba2a968b3b5c",
+  "url": "https://thepark-cambridge.co.uk/wp-content/uploads/2025/03/CRC-27-04-2021-76-1-1280x854.jpg",
+  "aliases": [
+    "https://thepark-cambridge.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "acbec5073c17679196fb4e8c0eddbe42fe777d47ac2a027e3099d501484444c0",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "streets-bz/cy-crc": {
+      "name": "The Park, Cambridge Regional College entrance",
+      "targets": [
+        "w191274825"
+      ],
+      "context": [
+        "w48872627"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "The college labels the photo CRC 27-04-2021 (76) on the venue page. That date is unconfirmed. The courtyard corner, roof and door openings set the view from the turn into the client car park. Source credit The Park, Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1261.71,-3568.47],
+        "view": [1272.2651599849407,-3571.566546090777],
+        "heading": 73.65,
+        "pitch": 0.05355,
+        "rollDeg": -0.061,
+        "vfov": 64.697,
+        "zoom": 1.2115195061038275,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.6295386860370638,
+        "eyeY": 8.761
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9db9575fb182f34c4ba8523575b0d7c0cb0515b27eeaf2f91d23c02182f932e8",
+          "elevation": 7.1314613139629355,
+          "absoluteEye": 8.761
+        },
+        {
+          "version": "after",
+          "sha256": "e554c484833453afb43690ea1ccca4c9dae93bb33b618544243b08be6ca197fa",
+          "elevation": 7.1314613139629355,
+          "absoluteEye": 8.761
+        }
+      ]
+    },
+    "streets-bz/cy-crc-4x": {
+      "name": "The Park, Cambridge Regional College entrance (4×)",
+      "targets": [
+        "w191274825"
+      ],
+      "role": "support",
+      "context": [
+        "w48872627"
+      ],
+      "cameraBlock": "B006",
+      "status": "Zoom control",
+      "note": "Fourfold detail on the tables and hedge in the sheltered court. Source credit The Park, Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1261.71,-3568.47],
+        "view": [1272.2651599849407,-3571.566546090777],
+        "heading": 73.65,
+        "pitch": 0.05355,
+        "rollDeg": -0.061,
+        "vfov": 17.995009,
+        "zoom": 4.846077993239657,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.6295386860370638,
+        "eyeY": 8.761
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80695dfae20ce29bda11b454713042d9ad41b37daf7ebe10ff87366b83d7934c",
+          "elevation": 7.1314613139629355,
+          "absoluteEye": 8.761
+        },
+        {
+          "version": "after",
+          "sha256": "d566d634dc7afb377e01561077377a4e7014e21775fd4df57aaab8fdab3470b3",
+          "elevation": 7.1314613139629355,
+          "absoluteEye": 8.761
+        }
+      ]
+    }
+  }
+}

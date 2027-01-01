@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 8 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/69393e8a-46b4-4dec-a690-aa7ebbbe869f",
+      "windows": "The number to the left of the shallow square bay and the entrance along the exposed gable identify this end. There is pale render below the tiled first floor and a low hedge beside the glass.",
+      "address": "8 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The stepped section at the back falls to roughly 2.4 m. The main roof slopes continuously to the shared ridge."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, page 16",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=16",
+      "windows": "Items 9 to 11 list three Turkish hazels on the green outside No. 8. Positions are estimates within the three crowns in the first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Retain the path from the green to the door. The hedge and canopy depths are estimates. The domestic interior is private."
+  ],
+  "photoViews": [
+    "ref-61c8c61358b40b2e#streets-cd/pbad8"
+  ]
+}

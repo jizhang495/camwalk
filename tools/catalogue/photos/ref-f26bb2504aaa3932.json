@@ -1,0 +1,81 @@
+{
+  "id": "ref-f26bb2504aaa3932",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/styles/hero/public/2025-07/wolfson_accommodation_block.jpg?h=9396f34a&itok=q4lDT8LI",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f26bb2504aaa39327b1a42f915168587958702f55217a423010136203fbed1c3",
+  "width": 900,
+  "height": 506,
+  "views": {
+    "streets-bz/wbp-field-planting": {
+      "name": "Wolfson College, borders beneath the Western Field octagon",
+      "targets": [
+        "w24620470"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Current college accommodation page photograph, in the July 2025 image directory. The capture date is unknown. Fit chiefly to the door, window repeats and fascia. The apparent height and crop of the upper lantern differ. Source credit Wolfson College, University of Cambridge, Accommodation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.206,573.955],
+        "view": [-1205.8237055731288,580.7913111876846],
+        "heading": 231.5755,
+        "pitch": 0.08192,
+        "vfov": 31.9723,
+        "zoom": 2.678430638863135,
+        "viewSize": [1350,759],
+        "eyeHeight": 1.6200131857125761,
+        "eyeY": 7.147903
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "594b3bfe3146d833d83048da0ee85e562305c3461e0fd71bfb0826de73b509be",
+          "elevation": 5.527889814287424,
+          "absoluteEye": 7.147903
+        },
+        {
+          "version": "after",
+          "sha256": "0890806462d198f3f8c8c948263ce5526212f5a322cfd18726073a26946880bc",
+          "elevation": 5.527889814287424,
+          "absoluteEye": 7.147903
+        }
+      ]
+    },
+    "streets-bz/wbp-field-planting-4x": {
+      "name": "Wolfson College, borders beneath the Western Field octagon at 4×",
+      "targets": [
+        "w24620470"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Same camera at 4×. Detail of the upper casements and stone below the octagon. Source credit Wolfson College, University of Cambridge, Accommodation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.206,573.955],
+        "view": [-1205.8237055731288,580.7913111876846],
+        "heading": 231.5755,
+        "pitch": 0.08192,
+        "vfov": 8.19317,
+        "zoom": 10.713717730099397,
+        "viewSize": [1350,759],
+        "eyeHeight": 1.6200131857125761,
+        "eyeY": 7.147903
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a81cde35c071daf299b1f7e0a3c2b7072a81a7dd8a524105a3a6992d8d88f13",
+          "elevation": 5.527889814287424,
+          "absoluteEye": 7.147903
+        },
+        {
+          "version": "after",
+          "sha256": "caf0c9c9746343d3204420b8a6b83e9c2794d5c9435a7a70984f8467876c8316",
+          "elevation": 5.527889814287424,
+          "absoluteEye": 7.147903
+        }
+      ]
+    }
+  }
+}

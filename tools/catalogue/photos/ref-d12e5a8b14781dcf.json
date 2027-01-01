@@ -1,0 +1,51 @@
+{
+  "id": "ref-d12e5a8b14781dcf",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/cfcbf10c-fd78-464f-b3e8-65c974188fe5/6ea4bee64aa84d7b91641b9fd3801f31/BROCHURE_20014174.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e84ec1693a80f2f4017f076fa262a8dadc19d89761f7bfa4e59c14590041d9f0",
+  "width": 1001,
+  "height": 661,
+  "views": {
+    "streets-br-current/cy-270-back": {
+      "name": "Parallax Building, north-west parking court",
+      "targets": [
+        "w36539910"
+      ],
+      "context": [
+        "w584488550",
+        "w1432565691",
+        "w584488553"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "The lower photo on page 4 of the April 2025 particulars. Fit to the offset north-west wing and tall central block. Camera shifted forward to clear the adjoining shared parking deck. Source credit Carter Jonas, Suite 1, 270 Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1654.53,-3657.45],
+        "view": [1665.400600294527,-3655.7677249818694],
+        "heading": 98.797,
+        "pitch": 0.1368,
+        "rollDeg": 0.835,
+        "vfov": 69.048,
+        "zoom": 1.1154664318165226,
+        "viewSize": [1001,661],
+        "eyeHeight": 1.7731660148501405,
+        "eyeY": 8.78
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5090fc2b04fc6c7d74af173322040cc0d8d90e84fcbcf8117a8f77e6a8f45c8f",
+          "elevation": 7.006833985149859,
+          "absoluteEye": 8.78
+        },
+        {
+          "version": "after",
+          "sha256": "7cf5759b3b1cd879842d4d89bea4bde1a04d1d5c1e4b0de62ddd1da46e161f1a",
+          "elevation": 7.006833985149859,
+          "absoluteEye": 8.78
+        }
+      ]
+    }
+  }
+}

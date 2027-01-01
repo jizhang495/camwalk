@@ -1,0 +1,55 @@
+{
+  "id": "ref-81b7785e521f658d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/da6f6e70-2fce-46c4-a626-31cfb6aabe20",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f17b68ac4/144060503/f17b68ac497ba01041a0bdc68b574f21_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "901def63d48dbee69337d79cdd833ca90614659542c92852d29dab49fb4989e2",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-cg/pling14": {
+      "name": "Lingholme Close, secured entrance at the set-back block",
+      "targets": [
+        "w126946556"
+      ],
+      "context": [
+        "w885693278",
+        "w126946577",
+        "w4076108",
+        "w885693274",
+        "w885693276"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "The recessed communal door and balcony slabs meet the short path w885693274. Public address coordinates distinguish this set-back block from the first one. Foot of the lawn and balcony projection are approximate. Photo timestamp unavailable. Source credit Rightmove, 14 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.4439,-1901.6682],
+        "view": [-466.1121014597314,-1894.4861993675595],
+        "heading": 130.7613,
+        "pitch": 0.10025,
+        "vfov": 82.9453,
+        "zoom": 0.8681400678573542,
+        "viewSize": [1152,766],
+        "eyeHeight": 2.393338347136977,
+        "eyeY": 13.81
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e042ef14de5c7e230f0acc9b792513466282ddaa60369955e8359c9559801f7f",
+          "elevation": 11.416661652863024,
+          "absoluteEye": 13.81
+        },
+        {
+          "version": "after",
+          "sha256": "91b7f22d965193a26804cffd7c75a793ccc23af07fc249ca9fa02f254e53cfac",
+          "elevation": 11.416661652863024,
+          "absoluteEye": 13.81
+        }
+      ]
+    }
+  }
+}

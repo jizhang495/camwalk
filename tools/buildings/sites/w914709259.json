@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, villa opposite the end of Stickfast Place",
+      "windows": "A wide paired opening interrupts the pale folded roof. The middle floor has narrow and wider windows over a much darker ground floor.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.hill.co.uk/sites/default/files/2022-04/Knights%20Park%20The%20Villas%20Brochure_30069_%20FINAL_LR.pdf#page=12",
+      "description": "Hill, The Villas, 2022. The site plan locates the detached houses on the east side of Gildenhowe. Plans and illustrations establish the roof and ground-floor arrangement. The illustrations are renderings."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. Notes on the use of upper dormers, ground-floor studies, roof terraces and dark metal-clad projections in the completed neighbourhood."
+    }
+  ],
+  "issues": [
+    "The house terminates the long view from Milne Avenue, with daylight visible at the sides. The lane and Gildenhowe remain separate shared approaches to private housing.",
+    "Only the frontage can be resolved from Stickfast Place. The precise panel joints, return glazing and garage depth are estimated."
+  ],
+  "photoViews": [
+    "geograph-8247206#streets-by/psf-lane",
+    "geograph-8247206#streets-by/psf-lane-4x"
+  ]
+}

@@ -1,10 +1,20 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Rayne Building, Silver Street bays",
       "address": "Darwin College, Silver Street, Cambridge CB3 9EU",
       "source": "https://commons.wikimedia.org/wiki/File:Darwin_College_-_Silver_Street_-_geograph.org.uk_-_1131555.jpg",
       "windows": "The photograph dated 27 December 2008 shows the change from the tall white sashes of Newnham Grange to five bays of deep metal box windows. Dark slots flank the glass. The tall brick piers interrupt the grey horizontal bands and stand above the parapet."
+    },
+    {
+      "name": "Silver Street entrance and vestibule",
+      "source": "https://www.darwin.cam.ac.uk/guides/access-to-the-college-through-the-main-entrance/",
+      "windows": "The College’s two entrance photographs dated 12 February 2024 show the metal arms, paired cylindrical lights, two narrow glazed slots, a folded outer leaf, a sliding glass door and the four lobby steps. A handrail runs up the centre of the steps."
     },
     {
       "name": "Gatehouse and garden elevation",
@@ -19,8 +29,8 @@
   ],
   "issues": [
     "The mapped two levels omit the upper accommodation. The ridge follows the regional 11.3 m estimate. The lower parapet, 11.73 m tower, lead folds and dormer heights are scaled from the section and adjoining Newnham Grange.",
-    "The north photograph gives an oblique view of the tower. The number of studs, jamb widths, return openings, garden framing and precise finishes are estimates from the listing and plans. The garden door follows the mapped facets. Both doors are closed in the walk.",
+    "The oblique tower photograph is supplemented by the College’s close view. The projecting fins, relief and lights are scaled to the mapped 4.84 m facade. The doorway measures approximately 1.9 m wide and 2.76 m high. The paving meets the Silver Street flags. Its extent, room depth, floor finishes and far panes are estimates. One outer leaf is folded back as in the College photograph. The sliding glass remains shut. The garden door retains the estimated studs and follows the mapped facets. Neither entrance is a public through route in the walk.",
     "Darwin College describes refurbishment in 2025–27 at https://www.darwin.cam.ac.uk/construction-and-degasification-plans/. Temporary screens, scaffolding and unverified glazing changes are omitted."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01"
 }

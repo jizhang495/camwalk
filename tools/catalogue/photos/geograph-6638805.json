@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6638805",
+  "url": "https://www.geograph.org.uk/photo/6638805",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/63/88/6638805_e390ca0d.jpg"
+  ],
+  "photographer": "Peter S",
+  "date": "2020-09-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e07a8ab1b7212ef04811822bba3fcdae0cf50434386905e7178e318cf719d34e",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-by/pap3": {
+      "name": "Trumpington Park & Ride, west shelter",
+      "targets": [
+        "w32857850"
+      ],
+      "context": [
+        "w1051966737",
+        "w465010889",
+        "w44605899"
+      ],
+      "cameraBlock": "B845-T1",
+      "fit": "estimated",
+      "note": "15 September 2020. The four blue posts, information board and corner of the glazed waiting room establish this position. Follow the photographed lines instead of the approximate source pin in the car park. The shelter must leave room for the mapped path. Source credit Peter S / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-704.397,4037.744],
+        "view": [-693.5453340101451,4035.943626359717],
+        "heading": 80.58,
+        "pitch": 0.05498,
+        "rollDeg": -0.212,
+        "vfov": 52.106,
+        "zoom": 1.5695668627328223,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.790456444442281,
+        "eyeY": 14.247
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b81e7e2259e61988cf8984c882c67f70264864f57a757071fc4db57bdb46e9c5",
+          "elevation": 12.456543555557719,
+          "absoluteEye": 14.247
+        },
+        {
+          "version": "after",
+          "sha256": "e721828840264a149708cd3c1fe05ac9477c642a2ceb0142bfefff85a0fbcb6c",
+          "elevation": 12.456543555557719,
+          "absoluteEye": 14.247
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ref-d367fdac3bdf33a9",
+  "url": "https://static1.squarespace.com/static/67c7620c2ba7e3286aa30c79/t/67cc51e7920dc00c3f5cd5f8/1741443577734/History%2Bof%2BLammas%2BLand%2BMarch%2B25.pdf#page=33",
+  "aliases": [
+    "https://www.michellebullivant.com/cambridgehistory/https/wwwmichellebullivantcom/cambridgeshirehistory/history-of-lammas-land-newnham"
+  ],
+  "photographer": "Michelle Bullivant",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b815266434ae53f0010a7dabcf68ab4f7c7b9677f69b951f9635555b2f0c8dd8",
+  "width": 462,
+  "height": 496,
+  "views": {
+    "streets-bo/lammas-hire": {
+      "name": "City Cycle Hire from the Newnham Road side",
+      "targets": [
+        "w210219928"
+      ],
+      "context": [
+        "w210219935",
+        "w4679008"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Photo credited to M. Bullivant in 2019. Day and month unknown. Published in the March 2025 history. The plinth, eaves, repair sign, vents and hipped ridge locate the camera on the grass. View fitted from the original PDF image, losslessly extracted with its colour profile. Source credit M. Bullivant · History of Lammas Land, p. 33 · 2019.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-340.166313,662.353764],
+        "view": [-329.1668671523881,662.2433509325998],
+        "heading": 89.424881,
+        "pitch": 0.114187,
+        "vfov": 46.268903,
+        "zoom": 1.795979749420887,
+        "viewSize": [924,992],
+        "eyeHeight": 1.7319673185303524,
+        "eyeY": 4.947722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "78813ec2b18b15b7f8337fa1a745c8c78b7a14b47545d73aff1d5b4f50186d12",
+          "elevation": 3.2157546814696474,
+          "absoluteEye": 4.947722
+        },
+        {
+          "version": "after",
+          "sha256": "feecc7a7f289b0a4f9544432a68867627bd03f3d73de8e735b2951114f396d1a",
+          "elevation": 3.2157546814696474,
+          "absoluteEye": 4.947722
+        }
+      ]
+    },
+    "streets-bo/lammas-hire-4x": {
+      "name": "City Cycle Hire from the Newnham Road side · 4×",
+      "targets": [
+        "w210219928"
+      ],
+      "role": "support",
+      "context": [
+        "w210219935",
+        "w4679008"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Photo credited to M. Bullivant in 2019. Day and month unknown. Published in the March 2025 history. The plinth, eaves, repair sign, vents and hipped ridge locate the camera on the grass. View fitted from the original PDF image, losslessly extracted with its colour profile. Source credit M. Bullivant · History of Lammas Land, p. 33 · 2019.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-340.166313,662.353764],
+        "view": [-329.33827748329134,660.4163309433769],
+        "heading": 79.85556,
+        "pitch": 0.01215,
+        "vfov": 12.193495,
+        "zoom": 7.183918874266603,
+        "viewSize": [924,992],
+        "eyeHeight": 1.7319673185303524,
+        "eyeY": 4.947722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52f9fcb10272694941fc3b2127754cb251587f867bffcfefc45c888606b7efa0",
+          "elevation": 3.2157546814696474,
+          "absoluteEye": 4.947722
+        },
+        {
+          "version": "after",
+          "sha256": "9fab7dec893ccc950c5de1214a42ba05626b9f07176bd2a3784523f46dad8c55",
+          "elevation": 3.2157546814696474,
+          "absoluteEye": 4.947722
+        }
+      ]
+    }
+  }
+}

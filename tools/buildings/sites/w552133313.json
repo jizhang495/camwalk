@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/64333fe9-db6a-4a14-a9b6-d0178f145142",
+      "description": "18 Cranesbill Close, Cambridge via Rightmove. Undated. The gable, black shutter, red door and cream side bay align the front of No. 18. The school sports hall is visible in the distance. Vertical perspective appears corrected and the camera stays at the opposing verge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/57bb3d9b-c655-43e7-8956-c869113753f4",
+      "description": "20 Cranesbill Close, Cambridge via Rightmove. Undated. Fitted to the timber corner, three ranks of windows, blue door and glazed return. No. 22 at left and No. 18 behind the corner frame the approach. The low roof and outer verge are approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133313",
+      "description": "Mapped footprint of w552133313. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 18 Cranesbill Close. The end house has a blank yellow brick gable, dark roller shutter and casements, a red door behind a short hood and a cream two-storey bay. The side drive stops at a timber gate. No. 20 confirms the reverse face beside the bend.",
+    "The garden-facing lights, exact planting and gate depth are estimated. The private garage and gate stay closed."
+  ],
+  "photoViews": [
+    "ref-aa664f2cc933702a#streets-ce/occ18",
+    "ref-d9db6aafa498be4e#streets-ce/occ20"
+  ]
+}

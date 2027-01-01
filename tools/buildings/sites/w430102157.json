@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "172 Green End Road",
+      "address": "172 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0e6da696-6c1e-434f-93a0-8c840c384473",
+      "windows": "The hipped end facing Enniskillen Road has a projecting front bay and wide upper casements. The entrance sits on the right beside a path of pale flags."
+    }
+  ],
+  "issues": [
+    "The small February 2006 archive image shows the pair from the drive. It predates the later photograph of the first house. The current door, window treatment and side and rear openings are unconfirmed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3a62838-e5f8-4f99-9ad4-4083112a541a",
+      "description": "The more recent view from No. 168 shows the end wall and first entrance of this pair."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof survey and shared party wall place this front on Green End Road despite the proximity of the side street."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-7892d66bf2612cd0#streets-bz/ger-172"
+  ]
+}

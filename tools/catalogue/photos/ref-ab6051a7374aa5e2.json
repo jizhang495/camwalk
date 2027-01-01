@@ -1,0 +1,51 @@
+{
+  "id": "ref-ab6051a7374aa5e2",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/9fbdbbf0-0d02-d44c-a76a-b2c8b2d3c9d9",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1a930967cafc9ae0964195ee322baa06f77d3b2d748e60c33fb94b7869981639",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/civilwalk": {
+      "name": "Civil Engineering approach from the south",
+      "targets": [
+        "r9133710"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 14:01:20, 24 mm equivalent. Fit the sign, end lights and sill of the three entrance doors. Plants, lamp, stone seats and the dark louvred band in front of the laboratories. Oblique fit limited by reflections. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1609.80072725,-740.40787181],
+        "view": [-1599.8808309065137,-745.1613606902317],
+        "heading": 64.39684849,
+        "pitch": -0.02503416,
+        "rollDeg": -1.08615218,
+        "vfov": 54.42904645,
+        "zoom": 1.4921264007391275,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4278021700729706,
+        "eyeY": 12.24469909
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e0da665fb140576a4ec6d534518b9bcd72fb421e6eb60a09fe4acc6c6245aae",
+          "elevation": 10.816896919927029,
+          "absoluteEye": 12.24469909
+        },
+        {
+          "version": "after",
+          "sha256": "209a476d79527359d830887c2dab5423c44dade0cd9abdb53a52cd45b339f23d",
+          "elevation": 10.816896919927029,
+          "absoluteEye": 12.24469909
+        }
+      ]
+    }
+  }
+}

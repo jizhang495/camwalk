@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "45 Frank’s Lane",
+      "address": "45 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://rah.co.uk/property/franks-lane-cambridge/",
+      "windows": "The rear photograph shows the end hip and two pale upper casements beyond the adjoining gable. A lower roof is partly hidden below."
+    }
+  ],
+  "issues": [
+    "The broader and smaller windows face the garden. Their widths and the return roof are estimated. The street openings follow the adjoining pairs, with no direct front photograph."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4b849355-b95b-46f3-9e72-926d56258f4b",
+      "description": "The archive photograph of No. 43 shows the paired bays and the pale door, with part of No. 41 behind a conifer."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-c6d7927f4604746f#streets-cg/ger-franks-49-return"
+  ]
+}

@@ -22,6 +22,8 @@ export type Network = {
     conflicts: Record<string, number>
     /** Metres that this move shares with others from the same lane. */
     together: Record<string, number>
+    /** A refuge or kerb prevents moving out to pass a rider. */
+    tight?: boolean
     line: number[]
   }[]
   junctions: number
@@ -123,13 +125,22 @@ function lane(line: number[], limit: number) {
 }
 type Lane = ReturnType<typeof lane>
 type Link = Lane &
-  Omit<Network['links'][number], 'line' | 'moves'> & { index: number; moves: Move[]; side: number }
+  Omit<Network['links'][number], 'line' | 'moves'> & {
+    index: number
+    moves: Move[]
+    side: number
+    /** Metres along a wider link where buses follow cyclists. */
+    narrow?: [number, number]
+    bend?: { stop: number; other: Approach }
+  }
+type Approach = { link: Link; entry: number; exit: number; inner: boolean }
 type Move = Lane & {
   index: number
   from: Link
   to: Link
   conflicts: Record<string, number>
   together: Record<string, number>
+  tight?: boolean
 }
 
 export type Vehicle = {
@@ -195,13 +206,32 @@ export function districtTraffic(network: Network, seed = 7) {
       to: links[m.to],
       conflicts: m.conflicts,
       together: m.together,
+      tight: m.tight,
     }
     from.moves.push(move)
     return move
   })
   for (const m of moves) m.slowDown(m.to.pace(0))
+  const castle: Approach[] = []
   // Slow down for the junction itself, even with a clear way through.
-  for (const l of links) l.slowDown(l.junction < 0 ? 11.6 : 7.4)
+  for (const l of links) {
+    l.slowDown(l.junction < 0 ? 11.6 : 7.4)
+    // The 5.9 m two-way part of Castle Street shares a link with the
+    // wider Chesterton Road. Locate both directions once from the ends
+    // of w36885220 and w431083496. Allow 60 m to finish an existing pass
+    // and wait for the back of the bus to leave the bend at the far end.
+    const north = l.nearest(-390.87, -1051.61)
+    const south = l.nearest(-166.74, -751.18)
+    if (north.distance < 6 && south.distance < 6) {
+      l.narrow = [Math.min(north.at, south.at) - 60, Math.max(north.at, south.at) + 8]
+      // A 12 m bus on the inside of the turn swings into the other lane.
+      // These are the limits of its swept path on each approach, measured
+      // at the front bumper on entry and the rear bumper on exit.
+      const inner = north.at < south.at
+      castle.push({ link: l, inner, entry: south.at - (inner ? 7 : 11), exit: south.at + (inner ? 3 : 16) })
+    }
+  }
+  for (const a of castle) for (const b of castle) if (a !== b) a.link.bend = { stop: a.entry, other: b }
   const ways: ReadonlySet<string> = new Set(network.ways)
   const sources = links.filter((l) => !moves.some((m) => m.to === l))
   const junctions = Array.from({ length: network.junctions }, () => ({
@@ -236,6 +266,14 @@ export function districtTraffic(network: Network, seed = 7) {
   const vehicles: Vehicle[] = []
   function choose(v: Vehicle) {
     let options = v.link.moves.filter((m) => allowed(v.kind, m.to))
+    // The arms of Elizabeth Way meet just beyond the roundabout.
+    // A driver who just left it continues down the road instead of
+    // doubling back into the same queue at the splitter.
+    const ring = v.past?.from.ring ?? -1
+    if (ring >= 0 && v.link.ring < 0 && options.length > 1) {
+      const onward = options.filter((m) => !m.to.moves.length || m.to.moves.some((n) => n.to.ring !== ring))
+      if (onward.length) options = onward
+    }
     // A long bus keeps to the wide turns.
     if (v.kind === 'bus') {
       const easy = Math.max(...options.map((m) => m.slowest))
@@ -330,15 +368,25 @@ export function districtTraffic(network: Network, seed = 7) {
     for (const o of inside)
       if (o.move.to === to && stream(o.v) === s && o.v.link !== to) used += o.v.length + 2.5
     if (!last && !used) return true
+    // On short links such as Victoria Road the queue may stop at the
+    // next junction. Don't forecast more room than the queue can leave
+    // behind it at rest. Roundabouts count their own free places.
+    if (last && !last.granted && to.junction >= 0 && to.ring < 0 && to.length < 45) {
+      let queue = 0.4
+      for (const o of to.streams[s]) if (!o.granted) queue += o.length + (s ? 1.2 : 2)
+      if (to.length - queue - used <= v.length) return false
+    }
     const free = last ? last.at - last.length / 2 + last.speed * 1.6 : to.length
     return free - used > v.length + 1.5
   }
+  const busCanPass = ({ link, at }: Vehicle) =>
+    link.width >= 7.5 && (!link.narrow || at < link.narrow[0] || at > link.narrow[1])
   // A bus and a cycle that cannot pass each other go in the order in which they stand.
   const blocked = (v: Vehicle) =>
     v.kind === 'cycle'
       ? v.link.streams[0].some((o) => o.kind === 'bus' && !o.granted && o.at - o.length / 2 > v.at)
       : v.kind === 'bus' &&
-        v.link.width < 7.5 &&
+        !busCanPass(v) &&
         v.link.streams[1].some((o) => !o.granted && o.at > v.at + v.length / 2)
   function manage() {
     for (const j of junctions) {
@@ -430,6 +478,18 @@ export function districtTraffic(network: Network, seed = 7) {
     let gap = Infinity
     if (here.block > v.at) gap = here.block - v.at - half - 1.5
     if (before) gap = Math.min(gap, before.at - v.at - (before.length + v.length) / 2 - space)
+    // Yield to the nearer driver until their tail clears the turn. Break
+    // a tie the same way on both sides. Riders can use the kerbside space.
+    if (!v.crossing && !s && v.link.bend) {
+      const { stop, other } = v.link.bend
+      const distance = stop - half - v.at
+      if (distance >= 0 && distance < 45)
+        for (const o of other.link.streams[0]) {
+          if ((other.inner ? o : v).kind !== 'bus' || o.at - o.length / 2 > other.exit) continue
+          const ahead = other.entry - o.length / 2 - o.at
+          if (ahead < distance || (ahead === distance && o.id < v.id)) gap = Math.min(gap, distance)
+        }
+    }
     const rest = here.length - v.at
     if (rest > 45) return gap
     if (!v.crossing) {
@@ -479,24 +539,32 @@ export function districtTraffic(network: Network, seed = 7) {
   const pull = { car: 2.2, bus: 1.3, cycle: 1.1 }
   // Drivers move out around a cycle. A bus has space for that on the wide roads only: elsewhere it
   // stays behind. Cycles wait behind a bus.
-  function beside(v: Vehicle, link: Link, dt: number) {
-    const wide = link.width >= 7.5
+  function beside(v: Vehicle, here: Lane, dt: number) {
+    const wide = v.kind === 'bus' ? busCanPass(v) : v.link.width >= 7.5
     let gap = Infinity
     if (v.kind === 'cycle') {
-      for (const o of link.streams[0]) {
+      for (const o of here.streams[0]) {
         const d = o.at - v.at - (o.length + v.length) / 2
         if (o.kind === 'bus' && d > -0.6 && (!v.granted || o.granted)) gap = Math.min(gap, d - 1)
       }
       return Math.max(0, gap)
     }
     const reach = 3 + v.length / 2
-    let target = 0
-    for (const c of link.streams[1]) {
+    // Leave space for filtering riders before coming to rest. A stopped
+    // car cannot move sideways when a rider catches up with the queue.
+    const queuing = v.move && !v.granted && !v.move.tight && here.length - v.at < 38
+    let target = v.kind === 'car' && !wide && queuing ? 0.16 : 0
+    for (const c of here.streams[1]) {
       const d = c.at - v.at
       if (d > reach + 9 || d < -reach) continue
-      if (v.kind === 'car') target = wide ? 0.25 : 0.42
+      if (v.kind === 'car') target = wide || v.crossing ? 0.25 : 0.42
       else if (wide) target = 0.6
-      else if (d > v.length / 2) gap = Math.min(gap, d - (c.length + v.length) / 2 - 1.5)
+      else {
+        // A bus already passing when the road narrows must not pull
+        // back onto the rider. Keep some space until they are clear.
+        if (v.link.narrow && d < reach) target = Math.min(v.out, 0.42)
+        if (d > v.length / 2) gap = Math.min(gap, d - (c.length + v.length) / 2 - 1.5)
+      }
     }
     v.out += Math.max(-0.35 * dt, Math.min(0.5 * dt, target - v.out)) * Math.min(1, v.speed)
     return Math.max(0, gap)
@@ -505,8 +573,10 @@ export function districtTraffic(network: Network, seed = 7) {
   function drive(v: Vehicle, here: Lane, before: Vehicle | undefined, dt: number, weather: number) {
     const cycle = v.kind === 'cycle'
     let gap = clearance(v, here, before)
-    if (v.crossing) v.out *= 1 - Math.min(1, dt)
-    else gap = Math.min(gap, beside(v, v.link, dt))
+    // A car and a rider can take the same turn together. Keep room
+    // between them through the bend. Buses get the turn to themselves.
+    if (v.crossing && (v.kind !== 'car' || v.move!.tight)) v.out *= 1 - Math.min(1, dt)
+    else gap = Math.min(gap, beside(v, here, dt))
     let pace = here.pace(v.at + v.speed * 0.3) * weather
     if (cycle) pace = Math.min(pace, (4.1 + (v.id % 7) * 0.24) * weather)
     else pace *= (v.kind === 'bus' ? 0.86 : 0.93) + (v.id % 5) * 0.025

@@ -32,6 +32,7 @@ import {
   type Bay,
 } from './ramanujanParts'
 import { at, bayAt, cut, long, north, pier, piers, porches, south, stair, wide } from './ramanujanPlan'
+import { commercialUnit, glazedStair } from './ramanujanRooms'
 import { on } from './unionWork'
 
 // Walls and roofs of Ramanujan House. The front is painted in one space: X runs from the yard to
@@ -100,9 +101,14 @@ function front(k: Kit, base: number) {
     gableWindow(k, 0.9, 1.57, low, high, 3 + i)
     oriel(k, 2.42, 4.42, low - 0.02, high + 0.03, 11 + i)
   })
-  for (const l of [2.45, 4.4]) {
-    openBrick(k, l, l + 1.07, 0.5, 2.42)
-    k.box(l + 0.535, 0.46, 0.01, 1.12, 0.05, 0.06, 'brick:#c6a48f')
+  // The screen nearest the door is twice the height of its neighbour.
+  // https://www.cambridge2000.com/cambridge2000/html/2021/P51620961m.html
+  for (const [l, low] of [
+    [2.45, 0.5],
+    [4.4, 1.402],
+  ]) {
+    openBrick(k, l, l + 1.07, low, 2.42, 0.008, [0.11, 0.0375])
+    k.box(l + 0.535, low - 0.04, 0.01, 1.12, 0.05, 0.06, 'brick:#c6a48f')
   }
   // Lamp over the door, wider below than above.
   const lamp: Vec2[] = [
@@ -165,7 +171,7 @@ function front(k: Kit, base: number) {
 
 /** Shop glazing nearly flush with the wall, with its posts. */
 function shopGlass(k: Kit, l: number, r: number, low: number, posts: number[], high = 2.55, z = -0.05) {
-  flat(k, l, r, low, high, z, 'glass:#4d6166')
+  flat(k, l, r, low, high, z, 'plateGlass:#65828e')
   for (const x of [l + 0.03, ...posts, r - 0.03])
     k.box(x, (low + high) / 2, z + 0.03, 0.06, high - low, 0.08, frame)
   for (const y of [low + 0.035, high - 0.05]) k.box((l + r) / 2, y, z + 0.03, r - l, 0.08, 0.075, frame)
@@ -203,14 +209,15 @@ function slot(k: Kit, base: number) {
   flat(k, l + 0.22, r - 0.22, base, 2.45, z - 0.11, '#3b4146')
   flat(k, m - 0.3, m + 0.3, 0.95, 2.1, z - 0.1, glass)
   k.box(m, 1.2, z - 0.09, 0.03, 2.5, 0.05, frame)
-  flat(k, l, r, 3.4, 11.7, z - 0.03, glass)
+  glazedStair(k, l, r, z)
+  flat(k, l, r, 3.4, 11.7, z - 0.03, 'plateGlass:#668198')
   for (const [low, high] of [
     [5.94, 6.61],
     [8.76, 9.38],
   ])
     flat(k, l, r, low, high, z - 0.02, '#454c50')
   for (const y of [3.44, 5.94, 6.61, 8.76, 9.38, 11.66]) k.box(m, y, z, r - l, 0.07, 0.09, frame)
-  for (const x of [l + 0.035, m, r - 0.035]) k.box(x, 7.55, z, 0.06, 8.3, 0.1, frame)
+  for (const x of [l + 0.035, r - 0.035]) k.box(x, 7.55, z, 0.06, 8.3, 0.1, frame)
   // Above the eaves the glass leans back between the stacks to the flat roof.
   const deep = 2.94
   quad(k, [l, 11.7, z], [r, 11.7, z], [r, crest, -deep], [l, crest, -deep], glass)
@@ -335,6 +342,7 @@ function yardSide(k: Kit, base: number) {
 }
 
 function streetSide(k: Kit, base: number) {
+  commercialUnit(k)
   upper(
     k,
     streetBays,
@@ -375,7 +383,7 @@ function shop(k: Kit, bay: number, l: number, r: number, base: number) {
     one = (r - l) / 3
   flat(k, l, r, base, foot, z, bay > 4 ? '#3a3f43' : '#4a4d4f')
   if (bay > 4) louvre(k, l + 0.05, r - 0.05, 0.12, foot - 0.04, z + 0.012, 0.09)
-  flat(k, l, r, foot, 3, z, 'glass:#4d6166')
+  flat(k, l, r, foot, 3, z, 'plateGlass:#65828e')
   for (const x of [l + 0.03, l + one, r - one, r - 0.03])
     k.box(x, (foot + 3) / 2, z + 0.03, 0.06, 3 - foot, 0.09, frame)
   for (const y of [foot + 0.04, 2.42, 2.96]) k.box((l + r) / 2, y, z + 0.03, r - l, 0.08, 0.085, frame)

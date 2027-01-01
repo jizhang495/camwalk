@@ -1,0 +1,53 @@
+{
+  "id": "ref-bb8acc4583e461a3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2ab5e83e-4c0e-4472-8ef9-8d47cf9437ea",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f02161aaa/98753120/f02161aaabb1ea8eb0231ad3d272ff03_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ec6d7e24082ecc150520ae464fb0b355998a43b74723f9f4e2237627db41774",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ca/pcaris3": {
+      "name": "Carisbrooke Road, projecting garage at No. 3",
+      "targets": [
+        "w163129727"
+      ],
+      "context": [
+        "w4076110",
+        "w163129707",
+        "w163129709"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "The one-storey garage projects on the left beneath the boarded room. A line of tall conifers separated the frontages in this undated photo. Some may have been removed since. Narrow white margins are retained in the source dimensions. Angle and setback estimated from the eaves and door. Source credit Rightmove, 3 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-463.8414,-2324.2055],
+        "view": [-453.07220876667463,-2321.9639558491817],
+        "heading": 101.7579,
+        "pitch": 0.1423,
+        "vfov": 51.5922,
+        "zoom": 1.5875678802776105,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.5645098061521328,
+        "eyeY": 9.9995
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "184fd4262b3e00343ccc0f7324bb7f9993db3ecb2db194a563c03f3e96d793ec",
+          "elevation": 8.434990193847867,
+          "absoluteEye": 9.9995
+        },
+        {
+          "version": "after",
+          "sha256": "a8c6c73e3c2130a7495c384b60e96874a0d16aaf7338622aac4c9f30d0d691d0",
+          "elevation": 8.434990193847867,
+          "absoluteEye": 9.9995
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "frontages": [
+    {
+      "name": "Thomas Graham House",
+      "address": "290 Cambridge Science Park, Milton Road, Cambridge CB4 0WF",
+      "source": "https://www.rsc.org/contact-us/offices",
+      "windows": "A glazed canopy covers the blue double doors facing the car park. The glazed wall above them gives a partial view of the reception and stair. A pair of smaller entrances faces the ring road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/18169e7b-2e40-488a-a20e-19945a570c28/60cfa98cbb0645c36e3978d35887fddf/BROCHURE_20018878.pdf#page=2",
+      "description": "Carter Jonas, March 2026. The ring road corner has two blue door sets, buff brick, white panels, solar panels, Royal Society of Chemistry plaques, a low 290–292 directory and an open gate."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/18169e7b-2e40-488a-a20e-19945a570c28/60cfa98cbb0645c36e3978d35887fddf/BROCHURE_20018878.pdf#page=12",
+      "description": "Carter Jonas, March 2026. The raised view across the parking court shows the entrance canopy, screen between raised parapets, a white crossing, angled spaces and charging bays."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/18169e7b-2e40-488a-a20e-19945a570c28/60cfa98cbb0645c36e3978d35887fddf/BROCHURE_20018878.pdf#page=4",
+      "description": "The sale particulars confirm offices and two flats under the roof. Pages 4 and 10 show white stair strings, blue carpet, oak rails and meeting rooms. The brochure publication date does not establish when the photographs were taken."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Graham_House_-_2014-10-02_-_Andy_Mabbett_-_01.JPG",
+      "description": "Andy Mabbett, 2 October 2014, via Wikimedia Commons. The central approach, metal framing and globe lights. The later brochure takes precedence for the parking layout."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Graham_House_-_Entrance_-_Andy_Mabbett_-_03.JPG",
+      "description": "Andy Mabbett, 2 October 2014. A closer view under the transparent canopy shows the double door, ring-shaped pulls, crest and light."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Thomas_Graham_House_-_Entrance_-_Andy_Mabbett_-_01.JPG",
+      "description": "Andy Mabbett, October 2014. The heraldic relief above the inner doors. Its colours and main shapes are represented in geometry."
+    },
+    {
+      "url": "https://www.rsc.org/news/royal-society-of-chemistry-to-move-to-a-new-home-at-cambridge-science-park",
+      "description": "The society announced a move to 334 Cambridge Science Park for late 2026. The model retains the building name and the plaques visible in the March sales brochure. The move and subsequent signage are unconfirmed."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The earlier three-storey office kept the mapped courts but gave the long wings a flat roof and placed windows across the canopy approach. The 2022 Environment Agency TL4560 survey places the main eaves around 7.1 m and the ridges around 11.6 m. The rear roof junctions, secondary window runs and sheltered entrance depth are estimates.",
+    "The visible lobby and stair are a partial reconstruction. The office wings and staff flats remain closed. The exact current layout, furnishing and state of the 2014 door fittings have not been verified.",
+    "The w4013845 drive, w1432565686 walk, w1432565696 and w1432565697 paths remain open. The directory stands in the verge at w691067458. Trees, other signs, charging equipment, gate, bay lines, vehicles and pedestrian crossing positions are estimated from the photographs."
+  ],
+  "photoViews": [
+    "ref-1ba7ba8b198a8b5f#streets-bd/cy-tgh-door",
+    "ref-2507dba63bda3d95#streets-be/cy-290-front",
+    "ref-5396b949326403cc#streets-be/cy-290-road",
+    "ref-9aad4ea291eedf97#streets-bd/cy-tgh",
+    "ref-9aad4ea291eedf97#streets-bd/cy-tgh-4x"
+  ]
+}

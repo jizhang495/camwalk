@@ -1,12 +1,58 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
-      "name": "20 Bridge Street",
+      "name": "Bridges Café, 20 Bridge Street",
       "source": "https://www.geograph.org.uk/photo/7513190",
-      "windows": "The photograph of 3 April 2023 shows the corner house at the mouth of Portugal Place beside the Baron of Beef, with its shopfront and the sashes above."
+      "windows": "The photograph of 3 April 2023 shows the corner house at the mouth of Portugal Place beside the Baron of Beef, with its shopfront and the sashes above.",
+      "address": "20 Bridge Street, Cambridge"
     }
   ],
   "issues": [
-    "Rear walls and the interior of the shop are estimates. The roof follows the 2022 lidar surface."
+    "The gabled end, paired sashes, red brick arches and coloured top lights already give this corner its distinctive shape. Retain them and the 2022 lidar roof. The side gable and yard walls remain estimates.",
+    "The blind was retracted in April 2023. The June 2025 view of No. 19 and the café’s own photograph show it extended. The blue and gold fruit sign and raised stone threshold are visible in the operator’s view from Portugal Place.",
+    "The corner and side windows now look into one room. The counter, chilled drinks, tables, shelves, pendant lights and plants follow the café and Indie Cambridge photographs. Depths and positions are estimates. The game keeps the glazed door closed while the real photograph looks through the opening.",
+    "One small table beside the window stands clear of the splayed entrance. Street furniture varies with the season.",
+    "The previous matching rows of red booths on both sides and the opaque corner door hid the shop equipment."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_Buildings_on_the_Eastern_side_of_Bridge_Street_-_geograph.org.uk_-_7513190.jpg",
+      "date": "2023-04-03",
+      "description": "Sandy Gerrard, Geograph 7513190. The three houses seen together from across Bridge Street, with the two pub fronts, covered passage and corner shop."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1338552_II_THE_BARON_OF_BEEF_PUBLIC_HOUSE,_19,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. At the left of the Baron of Beef the blue canopy is extended above the café window and outdoor seats."
+    },
+    {
+      "url": "https://www.bridgescambridge.com/",
+      "description": "Bridges Cambridge. Operator and address, with photographs of the corner café."
+    },
+    {
+      "url": "https://static.wixstatic.com/media/aab292_4c9125cdec994fa2868affe9afe1cb63~mv2.jpg/v1/fill/w_1490,h_1814,fp_0.5_0.64,q_90,enc_avif,quality_auto/aab292_4c9125cdec994fa2868affe9afe1cb63~mv2.jpg",
+      "description": "Bridges Cambridge. Undated corner view of the projecting sign, fanlight, step and counter."
+    },
+    {
+      "url": "https://indiecambridge.com/indies/bridges-cafe/",
+      "description": "Indie Cambridge. The café gallery shows the food displays, shelves, window ledge, plants and tables. October 2023 appears in the filenames only."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8247188",
+      "date": "2026-02-04",
+      "description": "John Sutton, Bridge Street on a February afternoon. Beyond St Clement’s, the projecting signs and outdoor seating are still visible. The view is too distant to read small lettering."
+    }
+  ],
+  "photoViews": [
+    "commons-163164193#streets-by/bhc-bridge",
+    "ref-75763bc8d2b0471d#streets-by/bhc-bridges",
+    "ref-75763bc8d2b0471d#streets-by/bhc-bridges-4x"
   ]
 }

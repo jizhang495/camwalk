@@ -11,16 +11,29 @@
       "address": "7a J J Thomson Avenue, Cambridge CB3 0FA",
       "source": "https://www.geograph.org.uk/photo/7723378",
       "windows": "Hugh Venables, 4 March 2024, CC BY-SA 2.0, looking across Car Park 2. Smooth grey panels wrap the projecting bays below a dark return and pale coping. Three narrow strips of blue glazing have dark panels above the lights and fine silver sills. Square posts stand in front of the recessed ground floor at the west corner. Two groups of bright pipes rise above the parapet."
+    },
+    {
+      "name": "Civil Engineering Building, west approach and reception",
+      "address": "7a J J Thomson Avenue, Cambridge CB3 0FA",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building",
+      "windows": "AccessAble survey photographs dated 20 August 2024 show the revolving drum, the automatic leaf to the left and a manual leaf to the right, the glazing behind the fin blades and the freestanding sign. The guide gives a 93 cm opening with reader and intercom at 86 and 134 cm. To the right are the 118 cm slatted desk, lower 93 and 77 cm surfaces and touch terminal. The waiting area under the stair faces two grey chairs. Visitors sign in and stay with their host. https://www.building-estate-services.eng.cam.ac.uk/department-access-and-opening-hours"
     }
   ],
   "issues": [
     "The OSM footprint and courtyard follow the 16 December 2026 regional extract. The EA 11 December 2019 roof level is 13.3 m. Fin pitch, panel colours, the south window widths and the exact entrance bay on the west approach are estimates. Parked cars obscure most of the base. The top floor terrace is simplified.",
-    "Four roof clusters reach 16.5–17.2 m in the 1 m EA survey. The southern pair is set about 2.5 m towards the parapet to clear the mapped courtyard. The cowl profiles and the two groups of three slim pipes with tips around 20 m are estimated from the March 2024 photograph. The survey does not resolve the individual tips."
+    "Four roof clusters reach 16.5–17.2 m in the 1 m EA survey. The southern pair is set about 2.5 m towards the parapet to clear the mapped courtyard. The cowl profiles and the two groups of three slim pipes with tips around 20 m are estimated from the March 2024 photograph. The survey does not resolve the individual tips.",
+    "The desk, stair and seats are visible through the glass. The building stays closed. The inner returns, unphotographed side of the stair, floor finishes and signs behind reflections are estimates. The approach keeps the previous route and doorway position, with the street furniture set back from the doors."
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2027-01-01",
   "photoViews": [
     "commons-166008345#streets-l/lu05",
     "commons-166008345#streets-l/lu05-4x",
-    "commons-166008345#streets-l/lu05-exit"
+    "commons-166008345#streets-l/lu05-exit",
+    "ref-0d6ba8c863cb9698#streets-cf/civilleaf",
+    "ref-5a1c0a1d476d191b#streets-cf/civildesk",
+    "ref-7928fb6b9a2b5ee7#streets-cf/civilwest",
+    "ref-7928fb6b9a2b5ee7#streets-cf/civilwest-4x",
+    "ref-ab6051a7374aa5e2#streets-cf/civilwalk",
+    "ref-ffc1b72001298e36#streets-cf/civilfoyer"
   ]
 }

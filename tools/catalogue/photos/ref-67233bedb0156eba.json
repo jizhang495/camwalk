@@ -1,0 +1,50 @@
+{
+  "id": "ref-67233bedb0156eba",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ee599629-fa4d-4e58-aa2b-2ac5eadbdf98",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/947ca3f33/154525139/947ca3f3309a9462e33e1f1f4abece93.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "022693b6f08dc019e5ade8fd23adc4cd17ab23f085a5be8613287186342d1453",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/occ67": {
+      "name": "Cranesbill Close · green doors and step in the ridge",
+      "targets": [
+        "w721089014",
+        "w721089013",
+        "w721089015"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The open drive at left and shutter at right stand below two transomed windows. The projecting cream face continues to No. 69. The camera remains at the road edge, so the corrected verticals and cropped roofline are approximate. Source credit 67 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-257.89268,-3301.424952],
+        "view": [-261.7101445247111,-3291.1086074631703],
+        "heading": 200.306511,
+        "pitch": 0.19672,
+        "vfov": 63.38452,
+        "zoom": 1.2427837591608712,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9360044462952608,
+        "eyeY": 9.943496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "29326f15f4ad2efec38a396ec4c8bd839aeac2a4b864df182f56fcc321bb3db3",
+          "elevation": 8.007491553704739,
+          "absoluteEye": 9.943496
+        },
+        {
+          "version": "after",
+          "sha256": "171ab25d07655d7cba420ab1419e5c121a500c8981077626d4ac199f02b949f8",
+          "elevation": 8.007491553704739,
+          "absoluteEye": 9.943496
+        }
+      ]
+    }
+  }
+}

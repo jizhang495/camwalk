@@ -1,0 +1,49 @@
+{
+  "id": "ref-b3457f975f9413d6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e4994d2b-11be-4a5f-9103-4e00302c0984",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b127ffc06/151383575/b127ffc06324d4e0c4cec7ba003beaac.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "678db2b815697adf5c59f8b56ececb47395243f618ce972dbfd7ba78fab67069",
+  "width": 757,
+  "height": 1024,
+  "views": {
+    "streets-ce/occ44": {
+      "name": "Cranesbill Close · gable and side bay at the elbow",
+      "targets": [
+        "w868696712",
+        "w868696713"
+      ],
+      "cameraBlock": "B037",
+      "fit": "estimated",
+      "note": "Link only. The blue-grey dormer, high brick verge and green door anchor this portrait looking across the bend. Only the start of No. 42’s covered drive is visible at right. The shrubs hide the side bay sill. Source credit 44 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-249.242355,-3229.626864],
+        "view": [-241.71217799082177,-3237.645369734265],
+        "heading": 43.201135,
+        "pitch": 0.144357,
+        "vfov": 29.367397,
+        "zoom": 2.9282705531378688,
+        "viewSize": [757,1024],
+        "eyeHeight": 1.3200005837373716,
+        "eyeY": 8.712584
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2ec903bc025790d70a757b5b52fef7310cb9362bf0ff33bf1844975c21f4caba",
+          "elevation": 7.392583416262628,
+          "absoluteEye": 8.712584
+        },
+        {
+          "version": "after",
+          "sha256": "aa093384b53805e0720cb390529e97c751a2e10bafe325689fafb8f9bec1136e",
+          "elevation": 7.392583416262628,
+          "absoluteEye": 8.712584
+        }
+      ]
+    }
+  }
+}

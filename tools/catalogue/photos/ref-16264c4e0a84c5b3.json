@@ -1,0 +1,46 @@
+{
+  "id": "ref-16264c4e0a84c5b3",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/IMG_1132-1024x768.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "48556493092f1f9d6c78472c50077a81c9d414083edb1b68f46b85f733c860d2",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/gc-rec-tower": {
+      "name": "Grantchester · toddler play tower",
+      "targets": [
+        "w4159720"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated back towards the path from the landing, roof apex and three visible posts. Crawl tube, steps, bench, rocker and green spinner. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1832.70908,2796.03647],
+        "view": [-1825.7239397673693,2787.5389517781614],
+        "heading": 39.42093,
+        "pitch": -0.06756,
+        "rollDeg": 0.17582,
+        "vfov": 48.91447,
+        "zoom": 1.687081236837883,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7061992254483673,
+        "eyeY": 14.51704
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8efd36b91848b8ccbdd33ebd6427b5bdd8bdef14d67f90a5fe71b280fe357d3",
+          "elevation": 12.810840774551632,
+          "absoluteEye": 14.51704
+        },
+        {
+          "version": "after",
+          "sha256": "d9084f2a50bd8100a4b44c4f4ac7e5e1b54bf661902e137c0a6b48ae2de93954",
+          "elevation": 12.810840774551632,
+          "absoluteEye": 14.51704
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-d4595977f0e34c88",
+  "url": "https://www.rightmove.co.uk/properties/160835864#/media?id=media10&ref=photoCollage&channel=RES_BUY",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/65c313a28/160835864/65c313a281a972d10a938015e01bde08_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d4595977f0e34c887086a892b9461de5a1b25d13f22f231f129e9bb75b4f5b94",
+  "width": 654,
+  "height": 437,
+  "views": {
+    "streets-bv/holyoake-corner": {
+      "name": "Holyoake Court · Elfleda Road corner",
+      "targets": [
+        "w168717739"
+      ],
+      "context": [
+        "w3752191",
+        "w51946807",
+        "w3752203",
+        "w808168116",
+        "w168719520"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The eleven narrow first-floor windows, red framing, deep projecting grey band, tiled entrance roof and road signs mark the turn from Whitehill Road into Elfleda Road. The signs, aperture spacing and perspective correction leave the camera height approximate. The haart listing shows a price change on 3 August 2026. The photograph is undated. Estimated lens height 2.10 m above game terrain. No private access implied. Source credit haart Cambridge via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2760.6100595337193,-837.0382662349429],
+        "view": [2749.785610673444,-835.0808937943265],
+        "heading": 259.7500347211378,
+        "pitch": -0.016936919156539196,
+        "rollDeg": 0.7364198272796765,
+        "vfov": 35.376585417806226,
+        "zoom": 2.4060504761068846,
+        "viewSize": [1200,802],
+        "eyeHeight": 2.0476801172217316,
+        "eyeY": 7.23197841228544
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c6cee3089e96e2118d94ab3540f4b6ce365f3ddcf19de7fbca6fe1d7d28bba7",
+          "elevation": 5.184298295063709,
+          "absoluteEye": 7.23197841228544
+        },
+        {
+          "version": "after",
+          "sha256": "794d6b1a0316a250e4ef42829430fe3c299c739b918b242a61ea813ba422a4f5",
+          "elevation": 5.1335948158007385,
+          "absoluteEye": 7.23197841228544
+        }
+      ]
+    }
+  }
+}

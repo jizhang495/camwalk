@@ -5,6 +5,7 @@ import { archId, axes, ways } from '../regional/quaysidePlan'
 import { downpipe, leadDark, leaf, paveWay, pierced, slate, white, type Hole } from '../regional/quaysideParts'
 import { bigCasement, framedGable, post, quatrefoil, rail, timber } from '../regional/quaysideTimber'
 import { along } from '../regional/wallFrame'
+import { bridgeWineBar, merchantSign } from '../regional/bridgeWineBar'
 import type { BuildingDetail } from './types'
 
 // The half-timbered corner between Quayside and Bridge Street, with a square
@@ -64,20 +65,35 @@ function framing(k: Kit, w: number, windows: [x: number, w: number, lights: numb
   }
 }
 
-/** Dark blue shopfront. The name board stays blank. */
-function shop(k: Kit, w: number, base: number, foot: number, parts: { l: number; r: number; bays: number }[]) {
+/** The two shop windows turn the corner. Both leaves stay closed, with rooms visible through the top lights. */
+function shop(
+  k: Kit,
+  w: number,
+  base: number,
+  foot: number,
+  parts: { l: number; r: number; bays: number }[],
+  door: number,
+  dw: number
+) {
   const holes = parts.map((s): Hole => ({ x: (s.l + s.r) / 2, sill: foot + 0.5, w: s.r - s.l, h: 2.6 - foot }))
+  holes.push({ x: door, w: dw, sill: foot, h: 3.1 - foot })
   pierced(k, rect(0, base, w, 4.15), holes, navy, 0.34)
   for (const s of parts) {
     const c = (s.l + s.r) / 2,
       run = s.r - s.l
-    k.box(c, (foot + 0.5 + 3.1) / 2, -0.32, run, 2.6 - foot, 0.02, 'shopWindow:#7d7668')
     for (let i = 0; i <= s.bays; i++)
       k.box(s.l + (run * i) / s.bays, foot / 2 + 1.8, -0.05, 0.07, 2.6 - foot, 0.09, navy)
     k.box(c, 2.62, -0.05, run, 0.05, 0.07, navy)
     k.box(c, foot + 0.46, 0.03, run + 0.1, 0.08, 0.16, navy)
     k.box(c, foot + 0.22, 0.02, run - 0.1, 0.3, 0.05, 'enamel:#2e3b4b')
   }
+  for (const { x, sill, w: span } of holes)
+    plate(k, rect(x - span / 2, sill, x + span / 2, 3.1), [], 'plateGlass:#869696', -0.093)
+  for (const side of sides)
+    k.box(door + side * (dw / 2 - 0.039), (3.1 + foot) / 2, -0.021, 0.078, 3.1 - foot, 0.111, navy)
+  k.box(door, foot + 0.186, -0.041, dw, 0.372, 0.074, navy)
+  for (const y of [2.423, 3.049]) k.box(door, y, -0.043, dw, 0.098, 0.092, navy)
+  k.box(door + dw * 0.367, 1.254, 0.033, 0.033, 0.367, 0.075, 'metal:#bd9c5b')
   k.box(w / 2, 3.62, 0.09, w + 0.16, 0.62, 0.2, navy)
   k.box(w / 2, 4.02, 0.16, w + 0.3, 0.14, 0.34, navy)
   k.box(w / 2, 3.24, 0.07, w + 0.1, 0.1, 0.18, navy)
@@ -86,6 +102,7 @@ function shop(k: Kit, w: number, base: number, foot: number, parts: { l: number;
 const model: BuildingDetail = {
   id: archId,
   name: 'Bridge Street Archway House',
+  aliases: ['Cambridge Wine Merchants, Bridge Street', 'Bridge Street Wine Bar', '31 Bridge Street'],
   view: [-49.3, -633.2, -35.4, -632, 6.4],
   wall: panel,
   roof: slate,
@@ -171,17 +188,15 @@ const model: BuildingDetail = {
     // Quayside face, with the door to the rooms above at its left end.
     along(k, p[9], p[10], (w) => {
       paveWay(k, 0, w + 0.6, 0.1, 'flags:#c9c3b7', 0.9)
-      shop(k, w, base, 0.12, [{ l: 1.55, r: 5.35, bays: 3 }])
+      shop(k, w, base, 0.12, [{ l: 1.55, r: 5.595, bays: 3 }], 6.5, 1.106)
+      merchantSign(k, w, true)
       k.box(0.72, 1.7, 0.03, 1.3, 3.4, 0.08, 'enamel:#2b468f')
       k.box(0.72, 1.18, 0.07, 0.86, 2.1, 0.06, '#e8e6de')
       k.box(0.72, 1.62, 0.105, 0.6, 0.9, 0.02, 'glass:#3d4a5a')
       k.box(0.72, 2.62, 0.07, 0.86, 0.46, 0.05, 'glass:#3d4a5a')
       k.box(0.72, 0.05, 0.16, 1.1, 0.16, 0.34, 'stone:#bdb5a5')
       // Glazed door on the corner, up one step.
-      k.box(6.5, 1.62, 0.02, 1.5, 3, 0.06, 'enamel:#1f2935')
-      k.box(6.5, 1.35, 0.06, 0.98, 2.1, 0.05, navy)
-      k.box(6.5, 1.62, 0.09, 0.7, 1.2, 0.02, 'glass:#3a434d')
-      k.box(6.5, 2.75, 0.06, 0.98, 0.5, 0.05, 'glass:#46525c')
+
       k.box(6.5, 0.2, 0.2, 1.4, 0.2, 0.44, 'stone:#c9c2b3')
       for (const s of sides) k.box(6.5 + s * 0.66, 1.7, 0.08, 0.18, 3, 0.1, navy)
       framing(
@@ -202,13 +217,20 @@ const model: BuildingDetail = {
     const flank = D.local(p[2])
     along(k, p[10], p[0], (w) => {
       paveWay(k, 0, D.local(p[1])[0] - 0.3, 0.1, 'flags:#c9c3b7', 1.6)
-      shop(k, w, base, 0.3, [
-        { l: 0.5, r: 3.1, bays: 3 },
-        { l: 4.25, r: 6.4, bays: 2 },
-      ])
-      k.box(3.68, 1.75, 0.02, 0.9, 2.9, 0.06, 'enamel:#1f2935')
-      k.box(3.68, 1.4, 0.05, 0.78, 2.1, 0.05, navy)
-      k.box(3.68, 1.62, 0.08, 0.54, 1.2, 0.02, 'glass:#3a434d')
+      shop(
+        k,
+        w,
+        base,
+        0.3,
+        [
+          { l: 0.5, r: 3.1, bays: 3 },
+          { l: 4.25, r: 6.4, bays: 2 },
+        ],
+        3.68,
+        0.931
+      )
+      merchantSign(k, w, false)
+      bridgeWineBar(k)
       k.box(3.68, 0.3, 0.16, 1, 0.14, 0.34, 'stone:#c9c2b3')
       framing(
         k,

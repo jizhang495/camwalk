@@ -1,0 +1,48 @@
+{
+  "id": "ref-ea91e96bd4268837",
+  "url": "https://images.trvl-media.com/lodging/12000000/11790000/11785400/11785373/60b13bd6.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2417628efd696c07805cd268c563bf4345970f38b12c43abee8fff2b9ac9592e",
+  "width": 863,
+  "height": 575,
+  "views": {
+    "streets-bh/pgr-stair": {
+      "name": "Premier Inn Cambridge North Girton from the car park return",
+      "targets": [
+        "w151609812"
+      ],
+      "context": [
+        "w151609776",
+        "w119245523"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Link only. The return stair, contrasting two-storey wall treatment and six upper windows are clearest here. Undated, with corrected verticals. Walking-height fit favours the eaves and room spacing, the near corner and distant restaurant differ. Source credit Premier Inn Cambridge North Girton listing, Expedia Group image library.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1642.0331,-1968.7246],
+        "view": [-1642.0958522747485,-1979.7244210054535],
+        "heading": 359.67314,
+        "pitch": 0.109883,
+        "vfov": 58.7748,
+        "zoom": 1.3624865167805036,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 20.67141506472826
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57c71b154a73bdcb7d54c05770caa1a88bd370b006a6fc0e2137e7d4c4a4230c",
+          "elevation": 19.05141506472826
+        },
+        {
+          "version": "after",
+          "sha256": "adeb694703f99988af39ee2089fed8daa90aa50c5be0b32fbd6ee4f0262f411f",
+          "elevation": 19.05141506472826,
+          "absoluteEye": 20.67141506472826
+        }
+      ]
+    }
+  }
+}

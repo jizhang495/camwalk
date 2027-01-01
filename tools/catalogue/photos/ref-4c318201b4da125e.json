@@ -1,0 +1,49 @@
+{
+  "id": "ref-4c318201b4da125e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8f9faa0d-cc4f-4af0-a6d0-48cdc6506dfc",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/8f9edd4ec/107135291/8f9edd4ec861eb9cf877d3b8aa18f5ad.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b9a0c9b8585867d3c52d2bd9be4729e7a7d42455d31d430711f1030a98e07780",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/ofn135": {
+      "name": "Chieftain Way · drive into the rear court",
+      "targets": [
+        "w262206621",
+        "w262206619"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The stacked balconies above an unobstructed approach, timber panels and the gable tips locate this close view from the opposite side. A brick wall visible across the court marks the far boundary beyond the open drive. Source credit 135 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-39.034584,-3376.712567],
+        "view": [-34.03902894091298,-3366.9123409999715],
+        "heading": 152.990298,
+        "pitch": 0.266713,
+        "vfov": 65.126871,
+        "zoom": 1.2015244344217126,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5400002781674864,
+        "eyeY": 8.733966
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f29f167a584dce34c30efcf6fde3eeb843884dda51f44b2cc11365a0ff70661c",
+          "elevation": 7.193965721832514,
+          "absoluteEye": 8.733966
+        },
+        {
+          "version": "after",
+          "sha256": "7d709a7492494e7530217c121a52e94ede022cf336bb64418b7ff1d8f8da08b4",
+          "elevation": 7.193965721832514,
+          "absoluteEye": 8.733966
+        }
+      ]
+    }
+  }
+}

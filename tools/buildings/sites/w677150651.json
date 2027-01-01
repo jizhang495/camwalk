@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Cart shed near 27A High Street",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,70,288",
+      "windows": "Black boarding and a pantiled roof stand behind a broad grass verge with a large horse chestnut."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,70,288",
+      "description": "The 2006 appraisal places a large horse chestnut on the verge by the black cart shed and describes No. 27A behind it. Its photograph shows clay pantiles, the rise of the roof behind and a rough drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The earlier model treated the shed as a two-storey house with a front door and domestic windows. A low boarded range, timber rail and chestnut now frame the drive.",
+    "The openings and shade of the boards follow the older view. The drive turns behind the shed beside an estimated fence and tree line. The small notices in the appraisal and the current use of the shed could not be confirmed.",
+    "No public access is evidenced."
+  ],
+  "photoViews": [
+    "ref-136b9c5e46bb44b2#streets-cb/fdcart"
+  ]
+}

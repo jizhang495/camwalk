@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "139 Green End Road",
+      "address": "139 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d3652532-8775-448a-a471-fb42d146b3f0",
+      "windows": "The mint-green door and hall light are on the left, between the timber screen and projecting bay. White casements sit beneath the common eaves."
+    }
+  ],
+  "issues": [
+    "The May 2026 listing shows the front clearly. The 2011 view shows darker walls and planting. At the camera fitted to the roof and casements, the mapped pavement leaves a shallower drive than the photo suggests. The timber screen stops short of the approach to the door. The rear remains an estimate."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2794956",
+      "description": "The upper front and tiled bay are visible to the left of the neighbouring shop."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6d41dfb2-08fb-460e-bae5-d5dad0a3b098",
+      "description": "A second view along the roof towards the ridge stack at No. 139."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and ground models show a shared roof over all six homes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-112908596#streets-bo/ger-mace-road",
+    "ref-c0ec0f37b7d5fcd2#streets-bu/ger-139"
+  ]
+}

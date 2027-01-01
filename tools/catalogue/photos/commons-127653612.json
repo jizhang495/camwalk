@@ -1,0 +1,54 @@
+{
+  "id": "commons-127653612",
+  "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_23.jpg",
+  "page": 127653612,
+  "photographer": "Reginald Bassey",
+  "date": "2022-05-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "4bf109f18e7d7dc7253fd8ed3679ff788cc2771dc8bcb4d87e7823af2c2e5a18",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3b/A_view_of_Cambridge%2C_UK_23.jpg",
+  "width": 4624,
+  "height": 3472,
+  "views": {
+    "streets-cd/quay-iguana": {
+      "name": "Las Iguanas · Quayside plaza",
+      "targets": [
+        "w698217901"
+      ],
+      "context": [
+        "w500913666",
+        "w500913818"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Fit the two sides of the square, stone entrance, brick window heads, parasols and planting. The mapped angle and upper storeys differ slightly from the photograph. Stall, people and foreground chairs are temporary. The November 2026 evidence supersedes the 2022 east frontage. Source credit Reginald Bassey · A view of Cambridge, UK 23 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.229,-664.416],
+        "view": [-20.605391494808796,-671.244863474195],
+        "heading": 51.625,
+        "pitch": 0.07528,
+        "vfov": 55.735,
+        "zoom": 1.4512184563585384,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.1361827998831906,
+        "eyeY": 3.255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7fb970b9656ae501d881cde1b264b453e3f9dbe0180af2c0db99a6905cc8989",
+          "elevation": 1.1188172001168093,
+          "absoluteEye": 3.255
+        },
+        {
+          "version": "after",
+          "sha256": "ce865860efa6ec47ade67a125d096fd7afc0c7a341b0ad86f53ea699b0f00618",
+          "elevation": 1.1188172001168093,
+          "absoluteEye": 3.255
+        }
+      ]
+    }
+  }
+}

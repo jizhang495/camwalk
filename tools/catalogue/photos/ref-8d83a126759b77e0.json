@@ -1,0 +1,86 @@
+{
+  "id": "ref-8d83a126759b77e0",
+  "url": "https://a.mktgcdn.com/p/yUH77tgV5Ntq_SWd9u71qi3jaSfwoIDO7SY2uqTjiOk/1500x1000.jpg",
+  "aliases": [
+    "https://locations.pizzaexpress.com/cambridge-bridge-street"
+  ],
+  "date": "2025-09-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c941fbeed815e4db6afd259df6eef5aa2de36927f0a080ceed2636baa4e388e9",
+  "width": 1500,
+  "height": 1000,
+  "views": {
+    "streets-bw-current/brg-pizza": {
+      "name": "Bridge Street · PizzaExpress at Jordan’s Yard",
+      "targets": [
+        "w1288750540",
+        "w1288750539"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "Operator photograph of the current restaurant, opened 4 September 2025. The pose follows the two window bays across the step in the frontage. The open entrance is a photographic condition. The game keeps it closed and preserves the existing public recess of the passage to the left. The original image records 11 September 2025 at 11:08 in its EXIF metadata. Source credit PizzaExpress · Cambridge Bridge Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [46.852,-524.765],
+        "view": [57.764610821907,-526.1488081693639],
+        "heading": 82.773,
+        "pitch": 0.02838,
+        "vfov": 44.418,
+        "zoom": 1.8794334386382028,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.8311725422143939,
+        "eyeY": 5.124
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b15ce028e320ef893beee139e3a688c984724c6fb04aae30c9d605f2743ca304",
+          "elevation": 3.292827457785606,
+          "absoluteEye": 5.124
+        },
+        {
+          "version": "after",
+          "sha256": "180aad8a5f719326db037d7198f51e94053ddc278135be42d072305ae2be5135",
+          "elevation": 3.292827457785606,
+          "absoluteEye": 5.124
+        }
+      ]
+    },
+    "streets-bw-current/brg-arch-4x": {
+      "name": "PizzaExpress · window and tables · 4×",
+      "targets": [
+        "w1288750540"
+      ],
+      "role": "support",
+      "cameraBlock": "B454",
+      "status": "Zoom control",
+      "note": "Same position enlarged to examine the right-hand arched lights, seating and view through the glass. The ornament and lettering are simplified. The original image records 11 September 2025 at 11:08 in its EXIF metadata. Source credit PizzaExpress · Cambridge Bridge Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [46.852,-524.765],
+        "view": [57.52632037945288,-522.108143881051],
+        "heading": 103.977,
+        "pitch": -0.04377,
+        "vfov": 11.656,
+        "zoom": 7.517650399993553,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.8311725422143939,
+        "eyeY": 5.124
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1bd60c5eb2a29acabd5e21dd3289c65d34fcc627cd9e26a6933ae963c32508a4",
+          "elevation": 3.292827457785606,
+          "absoluteEye": 5.124
+        },
+        {
+          "version": "after",
+          "sha256": "6f11987a9f9fc583339b10471bc5380fe024970d3452e7a89fbf087561f3918e",
+          "elevation": 3.292827457785606,
+          "absoluteEye": 5.124
+        }
+      ]
+    }
+  }
+}

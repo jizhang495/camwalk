@@ -1,0 +1,109 @@
+{
+  "id": "commons-156520994",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Abbey-Chesterton_Bridge_from_the_south-bank_steps_-_geograph.org.uk_-_7064995.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7064995"
+  ],
+  "page": 156520994,
+  "photographer": "John Sutton",
+  "date": "2022-01-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f8ad0d9e84d42ca435dca851217600a2f983e271a5c63e27dacb6b39f1e9ff6d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/63/The_Abbey-Chesterton_Bridge_from_the_south-bank_steps_-_geograph.org.uk_-_7064995.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-cd/halingsteps": {
+      "name": "Cam Towpath and north steps from the south stairs",
+      "targets": [
+        "w1013754914",
+        "w1324475015",
+        "w148820820"
+      ],
+      "context": [
+        "w1050515253",
+        "w1015911337",
+        "w1015911338",
+        "w508703888",
+        "w508703894",
+        "w586715859",
+        "w1013754912",
+        "w991555428"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "From the first few steps down the south flight. The footprint of the first pair of completed gables and the landing on the north bank fix the view. January 2022 informs the stepped concrete planters and path edge. Later photographs supersede the construction yard and temporary fences. Near concrete wall angle and exact eye height are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2678.04277,-1771.94061],
+        "view": [2682.0359504984576,-1782.1902202124295],
+        "heading": 21.28556,
+        "pitch": 0.00577,
+        "rollDeg": 0.32076,
+        "vfov": 41.37036,
+        "zoom": 2.032261545602792,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.4344526152206738,
+        "eyeY": 4.49376
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd0e4b412f05ebbe161155310ddea2f73655973ee716b35a1a600f06641fe889",
+          "elevation": 3.059307384779326,
+          "absoluteEye": 4.49376
+        },
+        {
+          "version": "after",
+          "sha256": "363e82b93b97c1a061dd7f7081c3e1418d5584ed480f56f204f7ad2950529c62",
+          "elevation": 3.059307384779326,
+          "absoluteEye": 4.49376
+        }
+      ]
+    },
+    "streets-cd/haylingeast-4x": {
+      "name": "Fen Road flats, eastern pair from the south steps",
+      "targets": [
+        "w1015911338"
+      ],
+      "role": "support",
+      "context": [
+        "w508703888",
+        "w1013754912",
+        "w1017223912",
+        "w131037271"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "At the halingsteps station facing the paired gables. The January 2022 photo shows the first building, including its side lights and inset balconies. Later work completed the rest of the development. Exclude the temporary compound.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2678.04277,-1771.94061],
+        "view": [2684.739372663063,-1780.6673225982845],
+        "heading": 37.50149,
+        "pitch": 0.00631,
+        "rollDeg": 0.32076,
+        "vfov": 10.78471,
+        "zoom": 8.129048545607827,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.4344526152206738,
+        "eyeY": 4.49376
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6c5b262fd2c622c94940f5d15cf8e385cf1bffb8e8816dd991093da356ff2d4",
+          "elevation": 3.059307384779326,
+          "absoluteEye": 4.49376
+        },
+        {
+          "version": "after",
+          "sha256": "5fcdfd282672044b4bfb3da1115a7794f6b707074a1d7c3d75c6c503d977472c",
+          "elevation": 3.059307384779326,
+          "absoluteEye": 4.49376
+        }
+      ]
+    }
+  }
+}

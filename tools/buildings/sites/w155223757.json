@@ -1,13 +1,36 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "frontages": [
     {
       "name": "Girton College Dining Hall",
       "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331334",
-      "windows": "Paul Waterhouse’s hall dates from the Cloister Court work of 1900–02. Tall grouped lights are visible above the lower covered walk on the south-west side. The long pitch spans the space with the hammer-beam roof. See https://www.girton.cam.ac.uk/pioneering-history/the-great-scheme"
+      "windows": "Paul Waterhouse’s hall dates from the Cloister Court work of 1900–02. Tall groups of lights beneath the long tiled roof overlook the lower covered walk. The college describes the hammer-beam roof and the development of the court. https://www.girton.cam.ac.uk/pioneering-history/the-great-scheme"
+    },
+    {
+      "name": "West gable and buttresses",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6081163.html",
+      "windows": "Cambridge 2000, 8 June 2000. A tall octagonal chimney separates two traceried windows. Flying buttresses descend to the cloister parapet, beneath a louvred roof lantern with a slender spire. The upper outline is also visible across the pond on 26 June 2018. https://commons.wikimedia.org/wiki/File:Girton_College.jpg"
+    },
+    {
+      "name": "East gable from Eliza Baker Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Eliza_Baker_Court_Girton_College.jpg",
+      "windows": "Quintus Lollius Urbicus, 7 June 2018, CC BY-SA 4.0. A single tall five-light window rises above three low arches opening towards the formal pool. Horizontal bands cross the gable below a small vent. The College’s December 2026 restoration report shows both the arcade and the six upper bays. https://www.girton.cam.ac.uk/news/cloister-court-plaque"
     }
   ],
   "issues": [
-    "The 2022 EA composite gives a range of 9.9–15.8 m. The bay count, pier dimensions, glass and roof of the end projection are estimates. The service elevation adjoins Pear Trees."
+    "The earlier hall had repetitive windows, a plain western gable and no lantern. The 2022 EA composite puts most of the roof at 9.9–15.8 m. The 9.34 m eave and 16.1 m peak are fitted estimates. The positions of the flying buttresses, chimney profile, glass and dimensions of the lantern remain approximate.",
+    "Both the 2018 view over the pool and the oblique view on 21 July 2014 place the head of the five-light east window near 10.85 m in the fitted cameras. Its tracery and the depths of the mullions are estimates. https://commons.wikimedia.org/wiki/File:Girton_College,_Cambridge_university_002.jpg",
+    "The service elevation adjoins Pear Trees. The arcade recesses terminate within the mapped footprint. The Dining Hall and adjoining covered walk remain closed in the game. The hammer-beam interior is outside the scope of these exterior views."
+  ],
+  "photoViews": [
+    "commons-34746537#streets-bd/girtonspire",
+    "commons-69779797#streets-bd/girtonbaker",
+    "ref-9be4c85886765460#streets-bd/girtonhall"
   ]
 }

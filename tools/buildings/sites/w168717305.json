@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "52 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/608bba2b-63b1-41c6-bfcd-f55a61d51979",
+      "windows": "The right half of the broad red-brick pair has a blue door below a flat slab, a short pale picket fence and a small attached store. The upper windows differ in width."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The shrubs obscure a lower window. Its width and the side access are inferred."],
+  "photoViews": [
+    "ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54"
+  ]
+}

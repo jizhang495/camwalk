@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Converted houses on Newnham Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s3497/Item%204a%2010-0908-FUL%20report.pdf#page=2",
+      "windows": "The design keeps the 46–52 brick terrace and front slate roof. The rear receives a lead-clad attic above a gallery. The 2014 architect photographs show the rear screen, pale brick and painted rails. https://cv-arch.co.uk/clare-college-cambridge/"
+    },
+    {
+      "name": "Return at the filling station",
+      "source": "https://www.geograph.org.uk/photo/5396668",
+      "windows": "N Chadwick, 17 February 2017. White wall, grey footing and black downpipe on the left. David Smith’s station view of 15 September 2018 also shows the plain white gable end and the gallery rails. https://www.geograph.org.uk/photo/5968378"
+    }
+  ],
+  "issues": [
+    "The EA 2022 survey supports a broad ridge near 8 m and a lower section towards the court. Tom Cronin’s photographs of 4 February 2014 show the open railings and vertical screens. https://barnesconstruction.co.uk/portfolio/graduate-accommodation-newnham-road-cambridge/",
+    "Much of the street elevation is outside the photographs. The sash spacing, retained doors, ground floor, chimney and division between infill and older brick are estimates. Private student rooms remain closed."
+  ]
+}

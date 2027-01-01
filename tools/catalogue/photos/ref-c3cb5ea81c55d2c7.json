@@ -1,0 +1,54 @@
+{
+  "id": "ref-c3cb5ea81c55d2c7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a172321f-fb3e-44c4-8ad7-ed6805c7c095",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2a37767a4/171490466/2a37767a49e3d0c4cf3ced62ace60009.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "075b7d55be196c195400560d55cb2a4b9c4ddbdc32a294633ca3365cd43c6292",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-br-next/osp18": {
+      "name": "Sweetpea Way · Turning the corner on Circus Drive",
+      "targets": [
+        "w262298758",
+        "w262269410",
+        "w262298759"
+      ],
+      "context": [
+        "w262269411",
+        "w262298760"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Fitted against the three stacks of windows in buff brick, sloping return and hedge gap beside the white terrace. The mapped corner is slightly narrower than pictured. The north end is the main subject. The longer wing behind it shows in perspective. Source credit 18 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [72.718517,-3196.353457],
+        "view": [79.50546441868265,-3187.6968211213207],
+        "heading": 141.90296,
+        "pitch": 0.206621,
+        "vfov": 42.92675,
+        "zoom": 1.9516305910429308,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650051562874015,
+        "eyeY": 8.896664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c09d5234257f83a2718857bae9e24cb4bb84e63503d0e7af43be0b6ae9034c72",
+          "elevation": 7.231658843712598,
+          "absoluteEye": 8.896664
+        },
+        {
+          "version": "after",
+          "sha256": "7fb0a3aacd2bca07e7f7fb0584561752e212c65fe82a3adf42b3b1a01dc52880",
+          "elevation": 7.231658843712598,
+          "absoluteEye": 8.896664
+        }
+      ]
+    }
+  }
+}

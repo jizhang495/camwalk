@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Ploughman Way",
+      "address": "1 Ploughman Way, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "windows": "Three floors under a low metal coping. Two groups of dark vertical lights, a study window and an entrance with a plate canopy facing the northern arm."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "description": "OnTheMarket, Ploughman Way sales archive. Undated views at Nos. 15 and 23. Tall front gables stand either side of the lower flat parapets at 17 and 19. Upper rooms over recessed dark garage doors. Pale stone heads, small planting beds, block paving, a lamp and collectors on a side slope."
+    },
+    {
+      "url": "https://www.openrent.co.uk/property-to-rent/trumpington-cambridge/4-bed-end-terrace-ploughman-way-cb2/3100404",
+      "description": "OpenRent, 7 Ploughman Way. Undated photograph of the corner house. The dark door and study light are under a thin metal canopy. Two upper pairs of vertical casements sit below a gable. To the left the setback garage has an upper floor and hipped end."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_derivations/",
+      "description": "Trumpington Local History Group, local street names. Ploughman Way is also the spelling used by the local agents."
+    }
+  ],
+  "issues": [
+    "The corner and paired outlines work well. The two-storey facades with a mixture of flat and hipped roofs miss the higher, level rooflines in the surface survey.",
+    "Returns near 8 m extend over the roof surface. The cool stock brick, narrow divided windows and canopy are estimates from the photographed pair at 17 and 19. The images do not show this individual house.",
+    "Private dwelling. The drive and garden positions are estimates. The verge stays behind the public pavement of w650349224."
+  ]
+}

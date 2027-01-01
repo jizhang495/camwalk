@@ -1,0 +1,54 @@
+{
+  "id": "ref-9517c076d262ccb1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/02ab5f02-e5bf-410c-a61c-0cfd9099c631",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b212ffa7b/159877430/b212ffa7bfda53d5e4c9db7807a22907_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d989be063b10312817b5af1b24c0f2e21c81ff341d5ea86261097ba1bb60121",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bo/chargerdoors": {
+      "name": "Charger Road, covered entrances and closed garages",
+      "targets": [
+        "w638606130",
+        "w638606126"
+      ],
+      "context": [
+        "w918251008",
+        "w638606886"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Public CB2 9EA image for No. 54. Low-resolution thumbnail, exposure date unknown. The door canopy spans both homes. The upper oriel faces the narrow path and the wider lights have Juliet rails. Fitted to both parapets and the park gate, at about 3 m. The setback of the larger block is approximate. Source credit Rightmove · 54 Charger Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-896.25,3664.978],
+        "view": [-901.5645934561169,3655.347055269798],
+        "heading": 331.109,
+        "pitch": -0.04133,
+        "rollDeg": 0,
+        "vfov": 62.323,
+        "zoom": 1.2689309689853456,
+        "viewSize": [1052,788],
+        "eyeHeight": 3.0402761286497118,
+        "eyeY": 12.201
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19abeb1969760103cd97d0762cbcd547572e995d77fd3aa4662390cea07514ae",
+          "elevation": 9.160723871350289,
+          "absoluteEye": 12.201
+        },
+        {
+          "version": "after",
+          "sha256": "0a467d4f50da1bb73989601c70580b4e1c89bf3a09e1f29c6c911648a874c8bf",
+          "elevation": 9.160723871350289,
+          "absoluteEye": 12.201
+        }
+      ]
+    }
+  }
+}

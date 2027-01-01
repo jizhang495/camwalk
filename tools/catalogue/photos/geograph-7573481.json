@@ -1,0 +1,58 @@
+{
+  "id": "geograph-7573481",
+  "url": "https://www.geograph.org.uk/photo/7573481",
+  "photographer": "John Sutton",
+  "date": "2023-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d410a84fba4582f6df939184e30972889abbf706970c594d66a4b4654d364f58",
+  "download": "https://s0.geograph.org.uk/geophotos/07/57/34/7573481_ac647235.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cg/northbusway": {
+      "name": "The busway and Cambridge North cycle shelter",
+      "targets": [
+        "w1072416444"
+      ],
+      "context": [
+        "w464098912",
+        "w616409263",
+        "w496339910",
+        "w494997281",
+        "w1312307796",
+        "w1072416447"
+      ],
+      "cameraBlock": "B220",
+      "fit": "estimated",
+      "note": "Look north from the public cycleway beside the busway. The roof peaks and three corners of the office place the camera about 16 m north of the pin. The steel roof is still present. The 2024 secure bike enclosure postdates this view and must stay closed. The cycle shelter is background context. The comparison covers the office corner and its roofline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2703.442449,-2148.037474],
+        "view": [2707.2131903294626,-2158.3709879147477],
+        "heading": 20.047232,
+        "pitch": 0.084611,
+        "rollDeg": -0.256147,
+        "vfov": 43.940923,
+        "zoom": 1.902023544548451,
+        "viewSize": [640,427],
+        "eyeHeight": 1.8685295926501597,
+        "eyeY": 4.102421
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44397931249344207bbb6572e5c3c536804f5514685dd01fb811263e0716a5e5",
+          "elevation": 2.23389140734984,
+          "absoluteEye": 4.102421
+        },
+        {
+          "version": "after",
+          "sha256": "142599900edab042b3062240fa11defe30b1e626bfbf9468b596d1342b60a5f2",
+          "elevation": 2.23389140734984,
+          "absoluteEye": 4.102421
+        }
+      ]
+    }
+  }
+}

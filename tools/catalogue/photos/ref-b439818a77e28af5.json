@@ -1,0 +1,52 @@
+{
+  "id": "ref-b439818a77e28af5",
+  "url": "https://media.onthemarket.com/properties/15218892/1528751262/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/15218892/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e56205d3b9de215f76536bd57ec6c4502b8e1f13529460e8c395e03e2613fafb",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bw-current/pai3": {
+      "name": "Winchmore Drive, green garage and replanted front garden",
+      "targets": [
+        "w178831279"
+      ],
+      "context": [
+        "w4079891"
+      ],
+      "cameraBlock": "B807",
+      "fit": "estimated",
+      "note": "Agency photograph of number 2, date unknown. The front pair set back from the other two houses. The verticals appear corrected in the source. Compare the green door, bay widths, white parapets and slim lamp. Temporary sale board omitted. Source credit Redmayne Arnold & Harris / OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-350.479,3037.215],
+        "view": [-361.41620631335957,3036.041322847199],
+        "heading": 276.125,
+        "pitch": 0.00661,
+        "rollDeg": 0.516,
+        "vfov": 57.839,
+        "zoom": 1.3888930042694583,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5564905236959437,
+        "eyeY": 12.966
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19c44189396b0406a2a044f7f2be2e84fb924329058d180c8acdd112bffe0fc1",
+          "elevation": 11.409509476304056,
+          "absoluteEye": 12.966
+        },
+        {
+          "version": "after",
+          "sha256": "e31275cfd20508da55027e0f7673c2f074b4362b345ed76c96b019d7b3efea8a",
+          "elevation": 11.409509476304056,
+          "absoluteEye": 12.966
+        }
+      ]
+    }
+  }
+}

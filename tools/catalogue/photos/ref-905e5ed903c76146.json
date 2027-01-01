@@ -1,0 +1,64 @@
+{
+  "id": "ref-905e5ed903c76146",
+  "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bf2c57424409c701c6bf0c961a4934ee2f92f8aa7e0c21299cc7633030859fa8",
+  "width": 1200,
+  "height": 675,
+  "views": {
+    "streets-br-current/pay-terraces": {
+      "name": "Milne Avenue, roof terraces from above the flats",
+      "targets": [
+        "w1463230890",
+        "w1463230891",
+        "w1463230893",
+        "w1463230894",
+        "w1463230895",
+        "w1463230898",
+        "w1463230901",
+        "w1463230902",
+        "w1463230905",
+        "w1463230908",
+        "w1463230911",
+        "w1463230914",
+        "w1463230917"
+      ],
+      "context": [
+        "w501347149",
+        "w1463230882",
+        "w1302322138",
+        "w1302322137"
+      ],
+      "cameraBlock": "B229",
+      "fit": "estimated",
+      "note": "Link only. Elevated construction reference, with no date of exposure. Use permanent architecture only. The cross-street view ties the eight flat-roofed houses, two rows of balconies and the flanking gables to their footprints. The three further ranges show which slopes carry panels. The camera is fitted to corners and gables at an estimated 29 m above local ground. Source credit Bennett Construction, Present Made of Eddington, project gallery photograph 28.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2149.3446,-2080.8564],
+        "view": [-2142.4569491409734,-2089.4331281433047],
+        "heading": 38.76665,
+        "pitch": -0.245507,
+        "rollDeg": 0.55,
+        "vfov": 42.792038,
+        "zoom": 1.9583882270201216,
+        "viewSize": [1200,675],
+        "eyeHeight": 28.604798780202866,
+        "eyeY": 46.799
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3ed0e7a0406fc477ed8269a37e9a379dba19314021fb71417916c2467a782f24",
+          "elevation": 18.194201219797133,
+          "absoluteEye": 46.799
+        },
+        {
+          "version": "after",
+          "sha256": "5960b585c0502a6e301a21d8469c532f1abcc7c558d58e82f25a6de538888b7f",
+          "elevation": 18.194201219797133,
+          "absoluteEye": 46.799
+        }
+      ]
+    }
+  }
+}

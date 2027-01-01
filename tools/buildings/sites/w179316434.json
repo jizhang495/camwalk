@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Scales Barn",
+      "address": "1 Pearces Yard, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/5195611",
+      "windows": "Six recessed lights sit just below deep, rolled eaves on Coton Road. A single wider light is visible in the boarded gable facing Pearces Yard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5195611",
+      "description": "John Sutton, 16 November 2016. The new ridge shows crossing spars, a group of angled cuts, the clipped ends and a noticeably paler surface than the earlier coat."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/1614369",
+      "description": "Richard Humphrey, 10 December 2009. Earlier unwrapped west view of the long wall, high openings, pale sills, weathered thatch and dark brick courses at the foot."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5005670",
+      "description": "N Chadwick, 12 March 2016. The east view confirms the lane sign, brick boundary and boarded cheek under the temporary sheeting."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5019017",
+      "description": "N Chadwick, 12 March 2016. The detail of the south wall shows the window spacing, varied brick tones and back of the small plate."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sn3bzmws/grantchester-conservation-area-boundary-map.pdf",
+      "description": "The February 2019 council boundary map identifies Scales Barn at No. 1 beside the entrance to Pearces Yard."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface and terrain data. The position and height of the ridge and the different top pitches informed the roof and footprint."
+    }
+  ],
+  "issues": [
+    "The frontage starts about 2.9 m east along the earlier outline and 1.4 m closer to the verge. The wall and collision follow the roof survey and two independent views.",
+    "The roof shows the completed ridge with an estimated degree of weathering. The temporary repair equipment is omitted. The birch beside the sign in March 2016 was absent from the later surface returns.",
+    "The west boards, courtyard lights and door are estimates. The house is private and the high road-facing windows do not reveal the rooms."
+  ],
+  "photoViews": [
+    "geograph-1614369#streets-cg/ctnscaleswall",
+    "geograph-5005670#streets-cg/ctnscaleslane",
+    "geograph-5195611#streets-cg/ctnscales"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Lee Court",
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "A white two-storey canted bay faces Lee Court. A view from the passage shows its tall white ground-floor frames, slatted blinds and narrow evergreen."
+    }
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg",
+      "description": "Cambridge Colleges, Wolfson College gallery. An undated photograph in the December 2020 directory shows the brick opening, bench, bronze and white bay at the corner of Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2020-03/39128355172_6df580492a_k.jpg",
+      "description": "The college view towards Lee Library shows the reverse of the bronze, the plinth courses, flowers and paving. Date of exposure unknown."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/styles/hero/public/2024-02/20180419-0004_2.jpg?h=790be497&itok=Gq719ByX",
+      "description": "The research associates page shows the folds of the long robe, bowed head and lowered right hand. The image file name suggests April 2018, unconfirmed."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-visitors",
+      "description": "The college describes concrete paths and benches on the step-free route through East Court and Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/support-services/students-with-families",
+      "description": "Administrative use of the house, including the office in SG5."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2018-10/wolfson-review-web-2014.pdf#page=26",
+      "description": "The 2013–14 Wolfson Review records crimson and pink roses in Lee Court. The current plants and bed positions are estimates."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=25",
+      "description": "The map of Wolfson College marks a covered way between the College Office and M staircase, with Selwyn Gardens House to the east."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/college-timeline",
+      "description": "The college records Selwyn Gardens House on the site by 1969."
+    }
+  ],
+  "issues": [
+    "The garden elevation is seen obliquely. The other windows and rear entrance are estimates. The three furnished office views are illustrative and the doors remain closed.",
+    "The bronze figure and bench are approximations from the sight line along the covered path. The artist and title are unconfirmed.",
+    "The December 2019 Environment Agency height survey supports the existing hipped roof and a main ridge of about 8.5 m. The western junction and chimney heights are estimates."
+  ],
+  "photoViews": [
+    "ref-3c4442ea6874101c#streets-bo/wbp-selwyn-link"
+  ]
+}

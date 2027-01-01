@@ -15,6 +15,7 @@ import {
   doors,
   flight,
   frontLong,
+  gardenPath,
   onRiver,
   porch,
   rear,
@@ -28,17 +29,18 @@ import {
   wallOut,
   wallThick,
 } from './newnhamTerracePlan'
+import { curtained } from './newnhamHouseParts'
 import { bush, laurel, yewClump } from './newnhamPlanting'
 import { hedge, pave } from './placeParts'
 
-// Newnham Terrace, nos. 1 to 8 from north to south, eight town houses of about 1851.
+// Newnham Terrace, nos. 1 to 4 and 9 to 12 from north to south, eight town houses of about 1851.
 // Darwin College. Views used, on Geograph under CC BY-SA 2.0 unless noted:
 // front 5525575 (20 May 2017), 2210861 (26 December 2010), 1254775 (11 April 2009) and
 // for measures https://cambridge2000.com/cambridge2000/html/0010/PA052672.html (2000),
 // south end 5426559 (10 June 2017) and 6438338 (10 April 2020), river side 7432526
 // (15 March 2023), 7000395 (25 October 2021), 2701041 (2011) and 787445 (2008).
-// Bays and lower windows of nos. 5 to 8 follow the flood of 1947 at
-// https://capturingcambridge.org/newnham/newnham-road/1-newnham-terrace-newnham-road/
+// Nos. 9 to 11 and the garden door follow the street photographs in 5th Studio’s
+// Heritage Statement for the UKPN cabinet (January 2026 submission, sheets 2–4).
 // Heights are from the 1 m laser survey, over the pavement of Newnham Road.
 const sooty = coat('gault:#787265'),
   brown = coat('gault:#877c66'),
@@ -70,10 +72,11 @@ const houses: House[] = [
   { from: 20.3, to: 27.4, eaves: 10.25, ridge: 12.05, front: sooty, door: 'enamel:#97353a' },
   { from: 27.4, to: 37.8, eaves: 11.25, ridge: 13, front: brown, door: 'enamel:#93383a' },
   { from: 37.8, to: bendAt, eaves: 8.95, ridge: 10.3, front: brown },
-  { from: bendAt, to: seven[0], eaves: 10.95, ridge: 13, front: worn, door: 'enamel:#343b3e' },
-  { from: seven[0], to: seven[1], eaves: 13.6, ridge: 15.6, front: worn, door: 'enamel:#343b3e' },
+  { from: bendAt, to: seven[0], eaves: 10.95, ridge: 13, front: worn, door: 'enamel:#23503e' },
+  { from: seven[0], to: seven[1], eaves: 13.6, ridge: 15.6, front: worn, door: 'enamel:#9f3930' },
   { from: seven[1], to: frontLong, eaves: 11.1, ridge: 13.05, front: worn, door: 'enamel:#343b3e' },
 ]
+// Ordinal positions from the north. The fifth house is now numbered 9.
 const [n1, , , n4, n5, wing, n6, n7, n8] = houses
 
 type Party = { front: Vec2; back: Vec2; deep: number }
@@ -305,7 +308,7 @@ function uniform(k: Kit, site: Feature, i: number) {
       frontDoor(k, entry, h.door!)
       architrave(k, entry, 0.18, 4.6)
       for (const o of ground) {
-        joinery(k, o, four)
+        curtained(k, o, 2, 2, [0, 1, 0.84, 1][i], four.frame)
         architrave(k, o, 0.21, 4.6)
         k.box(o.x, 2.19, 0.03, 1.56, 0.16, 0.3, cream)
         for (const s of [-1, 1]) k.box(o.x + s * 0.62, 2.05, 0.05, 0.14, 0.12, 0.12, cream)
@@ -352,6 +355,22 @@ function uniform(k: Kit, site: Feature, i: number) {
   )
 }
 
+// The small crimson door under the second white bay opens into a
+// private passage between Nos 9 and 10. It is separate from the stair.
+function gardenDoor(k: Kit, o: Opening) {
+  const y = (o.sill + o.head) / 2
+  const z = -o.depth
+  const h = o.head - o.sill
+  const paint = 'enamel:#792530'
+  k.box(0, o.sill - 0.105, 0, o.w + 0.03, 0.21, 0.36, york)
+  k.box(0, y, z + 0.03, o.w - 0.08, h, 0.05, paint)
+  for (const s of [-1, 1]) k.box(s * (o.w / 2 - 0.021), y, z + 0.05, 0.042, h, 0.1, cream)
+  for (let i = -4; i <= 4; i++) k.box((i * (o.w - 0.08)) / 10, y, z + 0.057, 0.008, h, 0.005, '#542128')
+  k.box(0, o.sill + 0.17, z + 0.066, o.w - 0.09, 0.057, 0.019, paint)
+  k.box(o.w / 2 - 0.12, o.sill + 1.02, z + 0.085, 0.075, 0.15, 0.053, 'metal:#858079')
+  k.box(0, o.head + 0.055, 0.055, o.w + 0.31, 0.11, 0.23, york)
+}
+
 type Bay = {
   x: number
   /** Half its width at the wall and in front, and its depth. */
@@ -367,7 +386,8 @@ type Bay = {
   side?: number
   bars?: typeof four
   trim?: string
-  lights?: number
+  brackets?: boolean
+  basement?: 'passage' | 'sashes'
 }
 /** Canted bay in front of a wall. Its roof is left to the caller. */
 function bay(k: Kit, b: Bay, head: (ring: [number, number][]) => void) {
@@ -385,10 +405,26 @@ function bay(k: Kit, b: Bay, head: (ring: [number, number][]) => void) {
       const holes = b.storeys.flatMap(({ sill: s, head: t }) =>
         Array.from({ length: n }, (_, j) => opening((j - (n - 1) / 2) * (wide + 0.16), wide, s, t, 0.09))
       )
-      paleWall(k, w, b.base, b.top, b.brick, holes, white)
+      const entry = b.basement === 'passage' && i === 1 ? opening(0, 1.02, 0.055, 2.035, 0.16) : undefined
+      const low = b.basement === 'sashes' ? opening(0, i === 1 ? 0.77 : 0.46, 0.32, 1.42, 0.1) : undefined
+      const extra = entry ?? low
+      paleWall(k, w, b.base, b.top, b.brick, extra ? [...holes, extra] : holes, white)
+      if (entry) gardenDoor(k, entry)
+      if (low) {
+        joinery(k, low, { ...four, cols: 1, frame: 0.059 })
+        sill(k, low)
+      }
       for (const o of holes) joinery(k, o, i === 1 || wide > 0.45 ? (b.bars ?? four) : { ...four, cols: 1 })
       for (const { sill: s, head: t } of b.storeys) {
         k.box(0, s - 0.06, 0.03, w + 0.06, 0.12, 0.16, b.trim ?? cream)
+        if (b.brackets) {
+          // The painted uprights and the little blocks below the sill
+          // contrast with the dark band of brick between the two floors.
+          for (const side of [-1, 1]) {
+            k.box(side * (w / 2 - 0.065), (s + t) / 2, 0.013, 0.13, t - s, 0.055, white)
+            k.box(side * w * 0.29, s - 0.18, 0.027, 0.078, 0.13, 0.12, cream)
+          }
+        }
         k.box(0, t + 0.11, 0.015, w + 0.02, 0.2, 0.07, b.trim ?? cream)
       }
       k.box(0, b.top - 0.02, 0.05, w + 0.12, 0.12, 0.18, b.trim ?? cream)
@@ -415,7 +451,7 @@ const leads = (k: Kit, ring: [number, number][], y: number) =>
   flat(k, ring.map(([x, z]): Point => [x, y, z]), lead, up) // prettier-ignore
 
 const painted = coat('render:#ece8dc')
-/** Door with a bracketed hood, as on nos. 5 to 8. */
+/** Door with a bracketed hood, as on nos. 9 to 12. */
 function hooded(k: Kit, x: number, tint: string) {
   const o = opening(x, 0.94, threshold, 4.2, 0.24)
   return {
@@ -432,10 +468,10 @@ function fifth(k: Kit, site: Feature) {
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
   const entry = hooded(k, at(doors[4]), h.door!),
-    beside = opening(at(30.15), 0.86, 2.35, 4.25, 0.12),
+    beside = opening(at(29.72), 0.86, 2.35, 4.25, 0.12),
     first = opening(at(29.5), 0.9, 5.75, 7.55, 0.12),
     second = [29.5, 32.3, 36].map((s) => opening(at(s), 0.9, 8.85, 10.35, 0.12)),
-    low = opening(at(30.15), 0.86, 0.42, 1.05, 0.14)
+    low = opening(at(29.72), 0.86, 0.42, 1.05, 0.14)
   const holes = [entry.o, beside, first, ...second, low]
   wall(k, site, spot(h.from), spot(h.to), h.eaves, h.front, holes, (w, base) => {
     entry.paint()
@@ -447,27 +483,37 @@ function fifth(k: Kit, site: Feature) {
     basement(k, low)
     k.box(0, 8.42, 0.02, w, 0.12, 0.07, brown.tint)
     k.box(0, 4.98, 0.02, w, 0.12, 0.07, brown.tint)
-    bay(
-      k,
-      {
-        x: at(33.75),
-        half: 2.1,
-        front: 1.35,
-        out: 0.85,
-        base,
-        top: 7.95,
-        brick: h.front,
-        storeys: [
-          { sill: 2.35, head: 4.3 },
-          { sill: 5.7, head: 7.4 },
-        ],
-        pair: [2, 0.92],
-        side: 0.7,
-        trim: 'stone:#c9bda4',
-      },
-      (ring) => hip(k, ring, 8, 0.36, lead)
-    )
+    // The narrow bay above the college passage has its own boarded door.
+    for (const [s, half, front, wide, basement] of [
+      [32.25, 1.61, 0.83, 1.15, undefined],
+      [gardenPath.s, 1.31, 0.68, 0.93, 'passage'],
+    ] as const) {
+      bay(
+        k,
+        {
+          x: at(s),
+          half,
+          front,
+          out: gardenPath.depth,
+          base,
+          top: 8.14,
+          brick: h.front,
+          storeys: [
+            { sill: 2.43, head: 4.31 },
+            { sill: 5.73, head: 7.44 },
+          ],
+          pair: [1, wide],
+          side: 0.62,
+          trim: white,
+          bars: { ...four, cols: 1 },
+          basement,
+          brackets: true,
+        },
+        (ring) => leads(k, ring, 8.19)
+      )
+    }
     gutter(k, w, h.eaves)
+    pipe(k, at(34.45), h.eaves - 0.1)
     pipe(k, w / 2 - 0.2, h.eaves - 0.1)
   })
 }
@@ -516,7 +562,11 @@ function sixth(k: Kit, site: Feature) {
       sill(k, o)
       lintel(k, o, first.includes(o) ? cream : worn.tint)
     }
-    bay(k, slateBay(at(48.25), base, h.front), (ring) => hip(k, ring, 4.95, 0.62, slates))
+    bay(
+      k,
+      { ...slateBay(at(48.25), base, h.front), bars: { ...four, cols: 1 }, brackets: true, basement: 'sashes' },
+      (ring) => hip(k, ring, 4.95, 0.62, slates)
+    )
     gutter(k, w, h.eaves)
     pipe(k, -w / 2 + 0.12, h.eaves - 0.1)
   })
@@ -527,16 +577,29 @@ function seventh(k: Kit, site: Feature) {
     mid = (h.from + h.to) / 2,
     at = (s: number) => s - mid
   const entry = hooded(k, at(doors[6]), h.door!),
-    ground = [54.15, 56.2].map((s) => opening(at(s), 0.92, 2.3, 4.25, 0.12)),
-    low = [54.15, 56.2].map((s) => opening(at(s), 0.92, 0.42, 1.05, 0.14)),
+    lower = opening(at(53.14), 0.754, 0.045, 1.817, 0.12),
     rows = [52, 54.1, 56.2].map(at),
     first = rows.map((x) => opening(x, 0.86, 5.7, 7.5, 0.12)),
     second = rows.map((x) => opening(x, 0.86, 8.4, 9.9, 0.12)),
     third = [52.5, 55.8].map((s) => opening(at(s), 0.9, 11.5, 12.95, 0.12)),
-    sashes = [...ground, ...first, ...second, ...third]
-  wall(k, site, spot(h.from), spot(h.to), h.eaves, h.front, [entry.o, ...low, ...sashes], (w) => {
+    sashes = [...first, ...second, ...third]
+  wall(k, site, spot(h.from), spot(h.to), h.eaves, h.front, [entry.o, lower, ...sashes], (w, base) => {
     entry.paint()
-    for (const o of low) basement(k, o)
+    k.at(lower.x, 0, 0, 0, () => gardenDoor(k, lower))
+    bay(
+      k,
+      {
+        ...slateBay(at(55.14), base, h.front),
+        half: 1.45,
+        front: 0.75,
+        pair: [1, 1.08],
+        side: 0.65,
+        bars: { ...four, cols: 1 },
+        basement: 'sashes',
+        brackets: true,
+      },
+      (ring) => hip(k, ring, 4.95, 0.59, slates)
+    )
     for (const o of sashes) {
       joinery(k, o, four)
       sill(k, o)
@@ -814,7 +877,7 @@ function riverSide(k: Kit, site: Feature) {
       pipe(k, -w / 2 + 0.2, n8.eaves - 0.1)
     }
   )
-  // Small porch of no. 7 with the white door in its side.
+  // Small porch of no. 11 with the white door in its side.
   const [e, f] = behindSeven
   leanTo(
     k,
@@ -832,7 +895,7 @@ function riverSide(k: Kit, site: Feature) {
       },
     })
   )
-  // Low rooms behind nos. 1 and 5, on the lines of the map.
+  // Low rooms behind nos. 1 and 9, on the lines of the map.
   leanTo(k, site, rear.slice(6, 12), [4.9, 5.7], behind(rear[6], rear[11]), clean, (i, w) => ({
     list: i === 3 ? [opening(0, Math.min(1, w - 0.6), 1.2, 2.9, 0.1)] : [],
   }))
@@ -840,7 +903,7 @@ function riverSide(k: Kit, site: Feature) {
     list: i === 2 ? [-1.7, 0, 1.7].map((x) => opening(x, 0.95, 1.05, 2.9, 0.1)) : [],
   }))
 }
-/** The low wing of no. 5: a front range, a tower behind it and a shed in the corner. */
+/** The low wing of no. 9: a front range, a tower behind it and a shed in the corner. */
 function wingBehind(k: Kit, site: Feature) {
   const h = wing,
     deep = 6.8,
@@ -985,6 +1048,19 @@ function gardens(k: Kit) {
       'pavement:#b3aa9a'
     )
   })
+  const l = gardenPath.s - gardenPath.half,
+    r = gardenPath.s + gardenPath.half
+  pave(
+    k,
+    [
+      spot(l, gardenPath.depth),
+      spot(r, gardenPath.depth),
+      spot(r, wallOut(r) + wallThick / 2),
+      spot(l, wallOut(l) + wallThick / 2),
+    ],
+    0.024,
+    'pavement:#837f76'
+  )
   beside(k)
   planting(k)
 }
@@ -1055,15 +1131,21 @@ const spotSide = (u: number): Point => {
 
 function planting(k: Kit) {
   const box = '#5f8440'
-  // Clipped box behind the walls of nos. 1 to 3, as in 2017.
+  // Clipped box at the north end and the taller hedges around the garden door.
   for (const [i, tint, high] of [
-    [0, box, 1],
-    [1, '#7f9a48', 1.2],
-    [2, '#6a8a44', 1.1],
+    [0, box, 1.14],
+    [1, '#7f9a48', 1.57],
+    [2, '#788660', 1.46],
+    [4, '#647443', 1.96],
+    [8, '#426040', 1.87],
   ] as const) {
     const [l, r] = beds[i],
       back = (s: number) => wallOut(s) - 0.42
     hedge(k, [spot(l + 0.35, back(l)), spot(r - 0.35, back(r))], high, 0.5, tint)
+    if (i === 4 || i === 8) {
+      const s = i === 4 ? r - 0.32 : l + 0.32
+      hedge(k, [spot(s, 1.46), spot(s, back(s) - 0.21)], high, 0.5, '#43613d')
+    }
     if (!i) {
       hedge(k, [spot(l + 0.35, back(l) - 0.3), spot(l + 0.35, 1.75)], high - 0.05, 0.42, tint)
       hedge(k, [spot(l + 0.35, 1.75), spot(r - 0.35, 1.75)], high - 0.08, 0.42, tint)
@@ -1073,6 +1155,15 @@ function planting(k: Kit) {
       }
     }
   }
+  // The taller clipped return beside the third flight, in the 2026 submission.
+  const plum = beds[2][0] + 0.57
+  hedge(k, [spot(plum, 1.58), spot(plum, wallOut(plum) - 0.51)], 2.48, 0.95, '#5d4144')
+  // The top of the hedge at No. 10 steps up around three square piers.
+  const [a, b] = beds[5]
+  const front = (s: number) => spot(s, wallOut(s) - 0.49)
+  hedge(k, [front(a + 0.31), front(b - 0.31)], 1.36, 0.57, '#3d6032')
+  for (const s of [a + 0.68, (a + b) / 2, b - 0.68])
+    hedge(k, [front(s - 0.5), front(s + 0.5)], 2.2, 0.72, '#324d30')
   const r = rng(1851)
   for (const [s, out, w, h] of [
     [22.6, 2.1, 1, 1.5],
@@ -1080,21 +1171,18 @@ function planting(k: Kit) {
     [26.4, 2.2, 1.1, 1.7],
     [30.4, 3.7, 1.3, 1.5],
     [33.4, 3.3, 1.5, 1.6],
-    [36.4, 2.4, 1.3, 2.1],
     [39.6, 3.4, 1.4, 1.7],
     [42.6, 3.2, 1.7, 2],
-    [47, 3.3, 1.3, 1.6],
-    [50, 3, 1.5, 1.9],
-    [54, 3, 1.3, 1.5],
-    [56.6, 3.4, 1.5, 1.8],
+    [54.8, 3, 1.1, 0.68],
+    [56.6, 3.4, 1.3, 0.83],
     [60.4, 3.2, 1.3, 1.6],
     [62.6, 3.2, 1.6, 2.2],
   ]) {
     const [x, z] = spot(s, out)
     bush(k, r, x, z, w, h, laurel, 'foliage:#5d7f45')
   }
-  // The dark evergreen before the low part of no. 5, in 2010 and 2020.
-  const [x, z] = spot(38, 3.1)
+  // The dark evergreen before the low part of no. 9, in 2010 and 2020.
+  const [x, z] = spot(39.1, 3.1)
   yewClump(k, [[x, z, 5.6, 0.95]])
 }
 

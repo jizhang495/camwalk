@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "39 Frank’s Lane",
+      "address": "39 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c81c3b2c-0a46-45ac-b428-5a76963de6e4",
+      "windows": "The garden photograph shows warm brick and dark frames on the gable. A much lower roof runs out to the open side, over a broad glazed opening."
+    }
+  ],
+  "issues": [
+    "The return roof follows the surveyed half of the shared gable. The paving, garden shed and foreground foliage are not established at street level. The front door and bay follow the other pairs. Both entrances remain private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-49b6ce7ba0d97eb6#streets-cg/ger-franks-39-return"
+  ]
+}

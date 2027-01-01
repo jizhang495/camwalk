@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "150 Green End Road",
+      "address": "150 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+      "windows": "The left end of this pair has a buff brick wall, red corner and a shallow tiled cover over white joinery. Gravel and a timber divider are visible from next door."
+    }
+  ],
+  "issues": [
+    "The September 2017 image of No. 148 includes only the edge of the front. The rest of the bay, porch and upper windows are inferred from the two adjacent pairs. The rear is unverified."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fecbf380-821b-4c9b-bad9-0e517f299a6e",
+      "description": "The later picture of the opposite end shows the height and brickwork of this pair."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey and party wall support the height and hip of the two-house roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

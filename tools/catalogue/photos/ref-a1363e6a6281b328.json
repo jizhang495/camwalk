@@ -1,0 +1,51 @@
+{
+  "id": "ref-a1363e6a6281b328",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/cd536296-edb2-da48-b306-cf52bda62824",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-h"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "719011d2d3664f25a8025c604a1a74ab83f87d4cffec9ca01a3da8da49ead783",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bx/pavhlawn": {
+      "name": "Pavilion H from the southwest",
+      "targets": [
+        "w12861681"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-19 at 11:06, iPhone 7, 28 mm equivalent. Fitted to the lantern, left corner and doorway. Check the freestanding bronze sign, adjacent planting and lamp walls. Approximate position and height. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1122.11541971,-650.51754285],
+        "view": [-1113.6179653517868,-657.5027607728771],
+        "heading": 50.57854616,
+        "pitch": 0.1099414,
+        "rollDeg": 0.59172161,
+        "vfov": 44.09145764,
+        "zoom": 1.8948454200505611,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.1048844253379073,
+        "eyeY": 7.80897631
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5589b53c6fdcea963e3252ed9cab6dd47d1393eb4a2413333a2d8acca2218aed",
+          "elevation": 5.704091884662093,
+          "absoluteEye": 7.80897631
+        },
+        {
+          "version": "after",
+          "sha256": "9756430b803a6e4fccd85e39afb5267d9ba3905b03e26854580b006029b97091",
+          "elevation": 5.704091884662093,
+          "absoluteEye": 7.80897631
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "171 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/430102156",
+      "windows": "White casements above a bay beside the party wall. The path from the hedge to the door passes the estimated position of a small tree."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. Street reference for the light brick, tiled bays and upper casements at the bend. The photograph does not resolve this particular frontage."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model shows one hip over Nos. 169 and 171. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior."
+  ]
+}

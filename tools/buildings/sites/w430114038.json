@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 13 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd18a7c1-0277-498d-b1e6-df7ab2ad27e3",
+      "windows": "The photograph shows the end of the same terrace. The width of the two upper lights and the courses above the entrance provide the scale here."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A central high section interrupts the slope towards the rear. The 6.46 m span continues the rhythm of the nearby bays."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, page 66",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=66",
+      "windows": "The tree schedule lists an ash, nettle tree and Swedish whitebeam opposite Nos. 12 to 17. Trunk positions are estimates from first-return heights."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The front is inferred from the nearby end, including the door and painted lower wall. The path across the lawn stays open."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, right half of the rendered bungalow pair",
+      "source": "https://www.rightmove.co.uk/house-prices/details/30a5e249-daad-4b82-a21e-154988106d06",
+      "windows": "The archive shows the white wall and grey slope continuing to the right beyond the stack. Trees largely obscure this half."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The shared crest reaches about 4.6–4.7 m with a plan depth just under 10 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the near part is visible in the undated No. 22 view. The far gable and windows are inferred from its neighbour."
+  ],
+  "photoViews": [
+    "ref-c40c51bf47b62a1f#streets-bp-current/tavp22"
+  ]
+}

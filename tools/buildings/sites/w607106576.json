@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "12 Green End",
+      "address": "12 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/607106576",
+      "windows": "The south gable and a shared pitched roof show above the trees beyond April Cottage. Two storeys of pale casements look across a deep front garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "Looking southwest from near Wright’s Close. A clipped hedge runs above the low brick wall at left. A taller conifer marks the break in the hedge. The photograph shows the gardens, with both houses out of frame. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.57. The undated image of April Cottage shows the gable, roof and chimney of the pair in the distance."
+    },
+    {
+      "url": "https://www.onthemarket.com/uk-house-prices/green-end-cambridge-cb5/?property-type-prices=terraced",
+      "description": "The residential records describe Nos. 12 and 14 as two semi-detached houses."
+    }
+  ],
+  "issues": [
+    "The earlier view past April Cottage showed detached hipped roof sections and repeated green doors. The angle from Wright’s Close gave an uninterrupted sightline over bare grass towards the opposite side of the bend. Both views needed the planted garden edge.",
+    "The 2022 Environment Agency surface gives the shared roof height and planting positions. The 2026 photograph takes precedence for the present hedge and tree outline. The street view resolves only the distant gable. Individual windows, colours, entrance positions and the backs of the houses are estimates.",
+    "Both houses remain private."
+  ],
+  "photoViews": [
+    "ref-0f1524985453c6da#streets-bu/fdapril-4x"
+  ]
+}

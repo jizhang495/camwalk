@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "26 High Street",
+      "address": "26 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "windows": "A blue door and triple casement sit beneath red brick heads at the east end of Jubilee Cottages."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "The 2006 appraisal describes the four Jubilee Cottages of 1887. Its photograph shows contrasting brickwork, pale stone keys and mullions, the plaque, small panes and the alignment with the back of the pavement."
+    }
+  ],
+  "issues": [
+    "A double timber door under a shallow hip faced the pavement. The original view lacked the upper storey, end stack and contrast between the stone keys and red brick heads of Jubilee Cottages.",
+    "The door follows the colour in the appraisal photograph. Its current finish, the slate repairs and the garden openings are uncertain.",
+    "The home remains private."
+  ],
+  "photoViews": [
+    "ref-2f6df7aeffe9a58f#streets-bz/fdjubilee"
+  ]
+}

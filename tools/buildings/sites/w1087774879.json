@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Fen Road flats, northern trio",
+      "source": "https://www.geograph.org.uk/photo/7920747",
+      "windows": "Three gables with narrow single and wider paired openings towards Fen Road. Small high lights on the east flank and stacked balconies towards the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7920747",
+      "date": "2024-11-11",
+      "photographer": "John Sutton",
+      "description": "Looking along Fen Road towards the level crossing. Two upper gables appear at the left above the dark horizontal boarding and thin flat roof of the foreground store."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s35649/160617FUL%20-%20Report.pdf#page=3",
+      "date": "2016-08-31",
+      "description": "Cambridge City Council, 16/0617/FUL, sections 2 and 8. Three two-storey blocks on the former Hayling House site. The plans describe buff brick, grey stair links, glazing and balconies at both levels. Private gates separate the site from Fen Road and the towpath."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/fen-road-chesterton/",
+      "description": "NP Architects describes fourteen flats across three blocks with repeated gables, sheltered balconies and shading on the river side."
+    }
+  ],
+  "issues": [
+    "The road photograph shows two roof peaks and the upper lights. The previous continuous horizontal roof edge missed this profile. The third gable and the two small first-floor east windows follow sections 2.2 and 8.30 of the planning report.",
+    "Roof heights, the screened ground floor and stair doors are estimates. Keep the flats closed and the gated route private."
+  ],
+  "photoViews": [
+    "commons-170206726#streets-cd/haylingfen-4x"
+  ]
+}

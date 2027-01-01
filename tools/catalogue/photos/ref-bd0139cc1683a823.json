@@ -1,0 +1,49 @@
+{
+  "id": "ref-bd0139cc1683a823",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3325f68e-74fc-4f6e-a867-47d9df5b3b92",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7e69c11f5/65901054/7e69c11f5f889e4dcf75bf7cd403ea40.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "933f69d5e67367b110705ad41c00af5fbf778326e0e1c072f3c53e09490d5d4c",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cg/oex8": {
+      "name": "Foxglove Way · bin trio at the barred drive",
+      "targets": [
+        "w262289382",
+        "w262206622"
+      ],
+      "cameraBlock": "B027",
+      "fit": "estimated",
+      "note": "Link only. The number on the bin, lamp beside the bay and foreground tree align the entrance to No. 8. The right edge catches No. 6’s gate. The dated view at No. 10 gives the more recent weathering of this shared bay. Source credit 8 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-7.57545,-3311.006795],
+        "view": [3.311574474816931,-3309.4343134946275],
+        "heading": 98.218752,
+        "pitch": 0.124618,
+        "vfov": 47.735504,
+        "zoom": 1.734206272690736,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6210033715021037,
+        "eyeY": 8.762589
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53984231ce7c82cf62ec302e1021353fb721b8585897a32762720b33a1c9421d",
+          "elevation": 7.1415856284978965,
+          "absoluteEye": 8.762589
+        },
+        {
+          "version": "after",
+          "sha256": "366a3ebaefdfd4b21cb03b19e53ad5946c5e95cc0b020ff6e95ed4ac52ca460b",
+          "elevation": 7.1415856284978965,
+          "absoluteEye": 8.762589
+        }
+      ]
+    }
+  }
+}

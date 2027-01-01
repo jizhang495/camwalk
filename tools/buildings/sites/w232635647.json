@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/774b05c0-2793-4528-8594-b370188e2d7f",
+      "description": "67 Aster Way, Cambridge via Rightmove. Photograph undated. White dormer between the trees."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/15edf5a0-e92e-4e0e-9a55-752f09716e25",
+      "description": "51 Aster Way, Cambridge via Rightmove. Photograph undated. The path turning by no. 63."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/232635647",
+      "description": "Mapped footprint of w232635647. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/23255065",
+      "description": "The path continues between the iron railings and tree pits."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 67 Aster Way. The tall white bay carries a dark double casement through the slope, flanked by two rooflights. The dark front door sits behind a short clear canopy. Blue lamp, iron railings and clipped greenery line the red path.",
+    "The two photographs differ in leaf cover. Branch spread, hedge lengths and the pitch of the rear roof are approximate."
+  ],
+  "photoViews": [
+    "ref-b4233d135231181d#streets-bp-current/oa51",
+    "ref-b686beb4282cd97a#streets-bp-current/oa67"
+  ]
+}

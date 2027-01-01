@@ -1,0 +1,41 @@
+{
+  "references": [
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=8",
+      "description": "Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary, 5 March 2025. Distinguishes the newer 270A from the 1989 building across the drive."
+    },
+    {
+      "url": "https://search.savills.com/sg/en/property-detail/gb0405l279940",
+      "description": "Savills identifies the newer office as 270 Cambridge Science Park, Building A."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=1",
+      "description": "Savills, 270 Cambridge Science Park, CB4 0WE, 26 February 2025. The cover shows a timber soffit, full-height piers and a side elevation of narrow window bands."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=2",
+      "description": "The opposite corner, concrete blocks and lights under the front windows. The entrance photograph looks down across the pendant lights, desk and gate line."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=5",
+      "description": "Indicative floor plans, pp. 5–6. The reception occupies the middle bay and rises through the first floor. The canteen terrace is one floor below the roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier low brick shell had no entrance. The rebuilt frontage has five recessed glazed bays, a higher terrace, four office levels and a double-height lobby. The mapped rectangular outline and service road remain.",
+    "Environment Agency TL4560 samples put the main roof near 16 m and the plant screen near 20 m. The stone module, side elevations, screen, court lights, parked cars and pavement edges are estimates. The shared deck is outside this study.",
+    "The reception uses the photographed seating, pale desk, hanging lights, planters and dark entrance mats. Its depth and fittings are approximate. The offices, canteen and entrance gates stay private. Tenant lettering has been omitted."
+  ],
+  "photoViews": [
+    "ref-204b6ed781748d4b#streets-bq-current/cy-270a",
+    "ref-4628d641ac203dbc#streets-bq-current/cy-270a-reverse",
+    "ref-4628d641ac203dbc#streets-bq-current/cy-270a-reverse-4x",
+    "ref-7145b6b3a8f42880#streets-bq-current/cy-270a-hall"
+  ]
+}

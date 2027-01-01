@@ -1,0 +1,50 @@
+{
+  "id": "ref-38685bc2c7b37b27",
+  "url": "https://www.rightmove.co.uk/house-prices/details/669ffd2c-3d72-44fb-ac14-90472e70bd4c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/414400434/36915627/41440043473d83ae72c7d45a64e00b67.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b7e5d1a21660408e8f430259e13d236178c47d4e7860ee4be7a719eae9a5d805",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-bs-next/oca43": {
+      "name": "Central Avenue · pale projecting bay and twin dormers",
+      "targets": [
+        "w262520961",
+        "w869928374",
+        "w262520960"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "Link only. Match to the drainpipe, twin dormers and front door under a small glass hood. The rendered projection on the left is partly seen beyond the rails. The righthand house starts below the tall verge. Source credit 43 Central Avenue, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [157.181529,-3259.223115],
+        "view": [162.1522982432435,-3249.4102941450965],
+        "heading": 153.135112,
+        "pitch": 0.148846,
+        "vfov": 42.238004,
+        "zoom": 1.9866124250059427,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.602240104037449,
+        "eyeY": 8.532615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "797950ad54f517e478cb8bf281c1a35bd497becf1c0e0add63097df1ed7112aa",
+          "elevation": 6.930374895962551,
+          "absoluteEye": 8.532615
+        },
+        {
+          "version": "after",
+          "sha256": "acc79d19a45b635d44e2f64a47661bb3ae68c4af5b00553db4523bfd28e8f5ab",
+          "elevation": 6.930374895962551,
+          "absoluteEye": 8.532615
+        }
+      ]
+    }
+  }
+}

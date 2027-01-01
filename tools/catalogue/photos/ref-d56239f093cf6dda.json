@@ -1,0 +1,89 @@
+{
+  "id": "ref-d56239f093cf6dda",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3760-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9988c598a4b9151a6a2a132e61af941b1529757a0f20c10af3db47023d30c9a6",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bq-current/wbp-hall-gate": {
+      "name": "Approach to Wolfson College Hall through the gates of Front Court",
+      "targets": [
+        "w24620505"
+      ],
+      "context": [
+        "w137260092",
+        "w137260090"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Cambridge Colleges, https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 directory. The date of exposure is unknown. Fit from the flagpole, paired gate piers and five hall windows. The entrance and front arcade are visible behind the railings. Gate and flagpole heights are estimates. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1137.502,666.695],
+        "view": [-1136.5681907696026,655.734708018432],
+        "heading": 4.8698,
+        "pitch": 0.057,
+        "vfov": 26.0302,
+        "zoom": 3.3196665868773656,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200115906026333,
+        "eyeY": 6.869734
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "146b4346457f42824e7210abc87fa127f80458b0276eb9fa0be7e24aef55defc",
+          "elevation": 5.249722409397367,
+          "absoluteEye": 6.869734
+        },
+        {
+          "version": "after",
+          "sha256": "63cc455ec94941ccaf5744e0a7dfadad96c0335b6a8d7b7064c1db301d1853cf",
+          "elevation": 5.249722409397367,
+          "absoluteEye": 6.869734
+        }
+      ]
+    },
+    "streets-bq-current/wbp-hall-gate-4x": {
+      "name": "Approach to Wolfson College Hall through the gates of Front Court at 4×",
+      "targets": [
+        "w24620505"
+      ],
+      "role": "support",
+      "context": [
+        "w137260092",
+        "w137260090"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Central 4× crop from the same estimated position. Cambridge Colleges, https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 directory. The date of exposure is unknown. Fit from the flagpole, paired gate piers and five hall windows. The entrance and front arcade are visible behind the railings. Gate and flagpole heights are estimates. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1137.502,666.695],
+        "view": [-1136.5681907696026,655.734708018432],
+        "heading": 4.8698,
+        "pitch": 0.057,
+        "vfov": 6.6145,
+        "zoom": 13.278632966086755,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200115906026333,
+        "eyeY": 6.869734
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9f6d677fc149c899fcc0b8af48fa6bd16091798e9cf477da8d7ad69ac29b49d5",
+          "elevation": 5.249722409397367,
+          "absoluteEye": 6.869734
+        },
+        {
+          "version": "after",
+          "sha256": "f6d105cb2536d1f11173ee30fc1b89205e680d0a2b2234cbcaeab86faad00c2d",
+          "elevation": 5.249722409397367,
+          "absoluteEye": 6.869734
+        }
+      ]
+    }
+  }
+}

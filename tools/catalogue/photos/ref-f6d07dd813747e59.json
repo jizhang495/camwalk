@@ -1,0 +1,52 @@
+{
+  "id": "ref-f6d07dd813747e59",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1c3e0afd-ee8a-494f-a95c-4a81fe6459f0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/2c32273b3/147321599/2c32273b32fadc92579b8c8cfaaac329_max_296x197.jpg"
+  ],
+  "date": "2024-04-26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1ff0fc7335f130fd6d24c00d4289ab8d9c702d7a3b2f43289e9163de61f5a3a5",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bz/deacon8": {
+      "name": "8 Deacon Drive and the double garage",
+      "targets": [
+        "w1165312199",
+        "w1165312203",
+        "w1165312198"
+      ],
+      "cameraBlock": "B856",
+      "fit": "estimated",
+      "note": "Exposure date from EXIF. No. 10 on the left and the double garage to the right frame No. 8. The photograph supports two upper windows per garage bay and space for parking in front. Source credit Rightmove · 8 Deacon Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-787.549,4272.842],
+        "view": [-776.5594863179372,4273.322196867704],
+        "heading": 92.502,
+        "pitch": 0.11003,
+        "rollDeg": 0,
+        "vfov": 63.328,
+        "zoom": 1.2441561206999179,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.7036450608968696,
+        "eyeY": 14.045
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67856238c41ab32ff0cb8d52d69a1ba370593b8d6cb1427a40da722c82387043",
+          "elevation": 12.34135493910313,
+          "absoluteEye": 14.045
+        },
+        {
+          "version": "after",
+          "sha256": "270b3e5c0f65237ef2bdbeb93578bca8edc135bb4be42cec1891a2cf92d88770",
+          "elevation": 12.34135493910313,
+          "absoluteEye": 14.045
+        }
+      ]
+    }
+  }
+}

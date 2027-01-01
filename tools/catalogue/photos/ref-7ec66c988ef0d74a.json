@@ -1,0 +1,52 @@
+{
+  "id": "ref-7ec66c988ef0d74a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cbfd659f-f971-4b8e-b7b5-a162e0b45664",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1f7b8f1c7/17187422/1f7b8f1c7897dc3fb1087da0906c943d_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a6aded2c2b730a6963aad9ba67c42514b0380538aac354c5c3b6207c2cec880a",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cg/ger-franks-49": {
+      "name": "The climbing plant at the end of the row",
+      "targets": [
+        "w130127364"
+      ],
+      "context": [
+        "w4008206",
+        "w430102440",
+        "w430102487"
+      ],
+      "cameraBlock": "B248",
+      "fit": "estimated",
+      "note": "The property record indexed in December 2007 shows a red door, trailing greenery and a tall hedge. The corner, door and upper windows constrain the fit. The 2026 listing records later changes. The archive image alone cannot establish the current door finish. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2264.2018,-1944.2337],
+        "view": [2275.2016291896675,-1944.295000882018],
+        "heading": 89.6807,
+        "pitch": 0.15316,
+        "vfov": 41.2657,
+        "zoom": 2.0378919330561267,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9746590789557414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "099bc54226f0063c980254cd670e4b58692bf50155ea4d38f162f1d462a7153a",
+          "elevation": 2.3546590789557413
+        },
+        {
+          "version": "after",
+          "sha256": "004ebbcd18ba885746f077f3c06388708760928574737a5366d0258bb1edf1fb",
+          "elevation": 2.3546590789557413,
+          "absoluteEye": 3.9746590789557414
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Clare Court",
+      "address": "34 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.geograph.org.uk/photo/5396670",
+      "windows": "N Chadwick, 17 February 2017. Six upper sashes and six narrow dormers above the old shop windows. White paint ends near the middle of the long street face. The section next to the college entrance has two curtained panes flanking a recessed door."
+    },
+    {
+      "name": "Former shop windows",
+      "source": "https://www.geograph.org.uk/photo/6771861",
+      "windows": "John Sutton, 7 March 2021. Pale frames and a faded green fascia survive on the buff brick half. Historic England 1331868 describes the attic lights and the clay tiled mansard. https://historicengland.org.uk/listing/the-list/list-entry/1331868 The Redmayne Arnold & Harris particulars for No. 30 show the end stack and two pots in line with the gable. https://rah.co.uk/property/newnham-road-cambridge/"
+    },
+    {
+      "name": "College rooms",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20051207/Agenda/051073FUL%2034%20%E2%80%93%2038%20Newnham%20Road.pdf#page=2",
+      "windows": "The 2005 plans retain shop windows for common rooms and kitchens and fix the old doors shut. The student guide confirms accommodation at Clare Court in 2025–26. Rooms and passage stay private. https://mcr.clare.cam.ac.uk/freshers/MCR%20Freshers%20Guide%202025-2026.pdf#page=19"
+    }
+  ],
+  "issues": [
+    "The six bays extend beyond the four properties in 05/1073/FUL. The blue fascia at the south end is included on the same mapped footprint. Current frontage colours take precedence over the report describing white paint throughout.",
+    "EA 2022 supports a high roof near the pavement and a lower parallel ridge to the rear. The lead link, rear wall openings, colours of individual doors, curtains and stacks are estimates. The November 2026 application 26/04150/LBC proposes replacing single panes with double glazing, including the front doors. Installation remains unconfirmed. https://plota.co.uk/application/2ohvgmt7"
+  ],
+  "photoViews": [
+    "geograph-5396670#streets-cb/newnham-clare-court",
+    "geograph-5396670#streets-cb/newnham-clare-court-4x",
+    "geograph-6771861#streets-cb/newnham-clare-bend"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "High Street cottages",
+      "address": "42–46 High Street, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets/streets_highstreet_slatter/",
+      "windows": "Paired casements below the eaves, broad ground-floor windows, pale doors and a low paling fence."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_highstreet_slatter/",
+      "description": "Howard Slatter, Trumpington Local History Group. The gallery labels the picture of Nos. 42–46 as 2018. The original file records 12 March 2009 and shows blue shop trim next door. The date remains uncertain."
+    },
+    {
+      "url": "https://lid.zoocdn.com/1024/768/846332a260bd3666af3ca396f69825ba9019af90.jpg",
+      "description": "Undated exterior of Nos. 40 and 40a. The original Zoopla letting advert has expired. The photograph shows the two display windows, arch, mews gable and lettering, with the cottages behind."
+    }
+  ],
+  "issues": [
+    "The broad eaves and hipped ends, shared stacks and three short gardens follow the street views and Environment Agency surface survey. The former terrace had tall sashes, no front fences and taller eaves.",
+    "The later photograph of the estate agent confirms the neighbouring windows and palings. It does not show every door. The southern entrance behind the climber, garden planting and rear returns are estimates. The doors and fence remain private and closed.",
+    "The date of the earlier photograph remains provisional. The neighbouring blue shop sign has been superseded by Cooke Curtis. High Street marks the playable boundary. The carriageway is clear of railings."
+  ],
+  "photoViews": [
+    "ref-9506f97878566207#streets-bj/pah1",
+    "ref-9506f97878566207#streets-bj/pah1-4x"
+  ]
+}

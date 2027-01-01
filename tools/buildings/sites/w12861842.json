@@ -1,20 +1,52 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "South entrance and stair bay on Clarkson Road",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Isaac_Newton_Institute_for_Mathematical_Sciences_-_geograph.org.uk_-_7058758.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:The_Isaac_Newton_Institute_for_Mathematical_Sciences_-_geograph.org.uk_-_7058758.jpg",
+      "windows": "John Sutton, 2 January 2022. The four half dormers, stepped apron of slate, canted stair and clerestory remain the basis of the upper storeys."
+    },
+    {
+      "name": "Clarkson Road porch and entrance lobby",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science",
+      "windows": "The survey photographs of 5 September 2024 resolve a single white automatic door on the right, fixed lights and letter slots on the left, a tiled threshold, two small trees and a second timber screen. AccessAble gives 1.01 m and 1.03 m clear openings, a bell at 0.80 m and card reader at 0.95 m."
+    },
+    {
+      "name": "Reception and ground floor of the atrium",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science",
+      "windows": "The reception photographs on this survey page are undated. They show the curved timber desk and low end, a glazed screen, monitor stands, a vase and patterned rugs. Desk heights are 1.10 m and 0.73 m. The photographs of the lift screen, vestibule plant, seating and mezzanine are dated 5 September 2024."
+    },
+    {
+      "name": "Campus entrance and service wing",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science",
+      "windows": "The north elevation and rear entrance sequence, 5 September 2024, show a sign over the recessed manual door beside the service yard. A second door opens onto the red-carpeted corridor. A pair of tall openings under blue blinds alternates with single narrow lights. Most upper lights project from the wall and carry smaller side panes."
+    },
+    {
+      "name": "Current use and access",
+      "source": "https://www.newton.ac.uk/contact/how-to-find-us/",
+      "windows": "The Institute lists the cycle shed at the front, ramped entrances and visitor reception. The main door remains card controlled. The building has no playable entrance."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
-    "John Sutton’s photograph of 2 January 2022 shows the recessed lobby, four half dormers, stepped slate apron and canted stair. Earlier view from 13 March 2008 at https://commons.wikimedia.org/wiki/File:Isaac_Newton_Institute_building.jpg",
-    "The lobby depth and stagger of the door leaves and side lights are estimated. Only the exterior is modelled.",
-    "Blind positions, gable trim, rainwater fittings and exact apron junctions are estimates. Winter sun and bare trees affect the apparent brightness of the glass and brick.",
-    "Ground-floor windows on the north, east and west sides are estimated."
+    "The south elevation also follows the 13 March 2008 photograph at https://commons.wikimedia.org/wiki/File:Isaac_Newton_Institute_building.jpg. Blind drops, flashings, gutter positions, exact roof junctions and the ground floor windows on the east and west sides remain estimates.",
+    "Both vestibule depths and the internal layout are estimated. The interior covers the view from the two entrances. The mezzanine edge, furniture, mesh, rugs and notices are simplified. Offices, stairs beyond the lobby and teaching spaces are unmodelled. The lift is static.",
+    "The 2024 north elevation places the entrance east of the end of private path w135774065. Keep the mapped approach and the building boundary. Set the entrance paving across this gap, with the bin enclosure short of service drive w135774066. The exact fence returns, flowers and tree positions remain estimates.",
+    "The earlier Clarkson Road viewpoint remains useful for the upper storeys. The 2024 photograph shows brick parapets, the small house number, a larger inscription to the east and square timber posts with red and green tape. The posts and sculpture keep their earlier positions clear of the crossing. AccessAble images are for comparison only."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-156473057#streets-m/mu12",
-    "commons-156473057#streets-m/mu12-4x"
+    "commons-156473057#streets-m/mu12-4x",
+    "ref-06fc1bbac00f6a4e#streets-bu/inicrossing",
+    "ref-0ef968edbbbad134#streets-bu/inirear",
+    "ref-8ee7a49bf6f25582#streets-bu/inicourt",
+    "ref-dc8b95e24569a110#streets-bu/inientry",
+    "ref-dc8b95e24569a110#streets-bu/inientry-4x"
   ]
 }

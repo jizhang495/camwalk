@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/edc30ec1-da14-442e-b963-4393edd571ef",
+      "description": "45 Aster Way, Cambridge via Rightmove. Photograph undated. Paired balconies over the green."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/15edf5a0-e92e-4e0e-9a55-752f09716e25",
+      "description": "51 Aster Way, Cambridge via Rightmove. Photograph undated. The path turning by no. 63."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262521917",
+      "description": "Mapped footprint of w262521917. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/23255065",
+      "description": "The path along the green remains continuous."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 41–49 Aster Way. A broad strip of white boarding marks the glazed stair. The left balcony bay is terracotta and the right one is cream. A picket fence and alternating clipped hedges face the red footway.",
+    "The opposite photograph controls the openings on this side of the green. The rear elevation, roof pitch and depth of the front balconies are estimated."
+  ],
+  "photoViews": [
+    "ref-a3b5aa6966ad7401#streets-bp-current/oa45",
+    "ref-b4233d135231181d#streets-bp-current/oa51"
+  ]
+}

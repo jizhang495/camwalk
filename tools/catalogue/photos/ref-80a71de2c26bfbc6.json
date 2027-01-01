@@ -1,0 +1,54 @@
+{
+  "id": "ref-80a71de2c26bfbc6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e3cd09bc-21b4-432f-bbc7-0d94533071ad",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6018d6123/17817279/6018d61231c12c9944190e32fef63019_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8c7eebcb5b287c4e49a145d3db0442e687c7d999156e9b68b763f116d5c4bdcb",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bz/thorleye-36": {
+      "name": "Thorleye Road · Garage under a flat white fascia",
+      "targets": [
+        "w168714084",
+        "w430080350"
+      ],
+      "context": [
+        "w430080322",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "Four narrow ground lights, the shared flue and the lower white door anchor this older view. The setback and extent of the garage at the side are approximate. The advert is dated January 2011. Estimated lens height 1.85 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2868.619892306616,-565.8587792791304],
+        "view": [2873.765401246905,-556.1364473703032],
+        "heading": 152.11013100611285,
+        "pitch": 0.09998520335353964,
+        "rollDeg": 0.3478844813356698,
+        "vfov": 47.24592346779777,
+        "zoom": 1.7544252374558864,
+        "viewSize": [1200,796],
+        "eyeHeight": 1.8216273244131465,
+        "eyeY": 6.248587527855075
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3745389ad6c9347f5dad0f0d6bbff1ea9b7a94058433c692563ccad8ad8c9bcb",
+          "elevation": 4.426960203441928,
+          "absoluteEye": 6.248587527855075
+        },
+        {
+          "version": "after",
+          "sha256": "1255b20d44046c66ba80afdcc92d26eca27feef60dac3386cc9ba37c5adc5adc",
+          "elevation": 4.426960203441928,
+          "absoluteEye": 6.248587527855075
+        }
+      ]
+    }
+  }
+}

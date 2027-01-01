@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "68 Green End Road",
+      "address": "68 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/52620ffa-fc72-43f6-ad73-ea702ee5d656",
+      "windows": "The side of a large dark box dormer, its small window and a pale lower wall appear beyond the garage on the right of the 2026 listing at No. 64."
+    }
+  ],
+  "issues": [
+    "The council records box dormers and a rear extension in 2016. The height and extent of the upper storey also follow Environment Agency returns. Only part is visible in the undated photograph. The front door, principal casements and internal arrangement remain estimates. https://democracy.cambridge.gov.uk/documents/s35144/160560FUL%20-%20Report.pdf#page=1"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-37939ffb519e1112#streets-bk/ger-64"
+  ]
+}

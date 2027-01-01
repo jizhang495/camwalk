@@ -1,0 +1,46 @@
+{
+  "id": "ref-c796391e1a9359cb",
+  "url": "https://www.rcc-cambridge.co.uk/wp-content/uploads/2017/03/IMG_4226mod.jpg",
+  "date": "2016-11-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f4092cf28866099d3ae7d5a5073cf0de097cf38cf5c92ae00867a26a89361262",
+  "width": 2200,
+  "height": 1239,
+  "views": {
+    "streets-bh/cy-191-roof": {
+      "name": "191 Cambridge Science Park, two research wings",
+      "targets": [
+        "w28875259"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Contractor aerial dated 5 November 2016 in the photograph metadata. Fitted to the roof slots, south platforms and concrete frames with the 2022 survey. The rear hall predates the later extension proposal. Source credit RCC Cambridge, Bard Pharmaceuticals, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2208.63,-3473.77],
+        "view": [2200.3737017347,-3481.0386683068086],
+        "heading": 311.36,
+        "pitch": -0.5075,
+        "vfov": 49.012,
+        "zoom": 1.6832782544719531,
+        "viewSize": [1280,721],
+        "eyeHeight": 41.12498430240154,
+        "eyeY": 45.368
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "407ff4345380a429f8781c5138cb579da4675b01ed52bc6fac10bdde7194aaf0",
+          "elevation": 4.243015697598458,
+          "absoluteEye": 45.368
+        },
+        {
+          "version": "after",
+          "sha256": "f9a1ef8255a14f8977b7399028f47183b90ddf8ed707f02b0b53c11f262af73f",
+          "elevation": 4.243015697598458,
+          "absoluteEye": 45.368
+        }
+      ]
+    }
+  }
+}

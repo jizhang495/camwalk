@@ -1,0 +1,55 @@
+{
+  "id": "ref-0cb1320806c459c4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/203389c2-5e49-43ec-9618-bc1a7d9d80c1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/53a4f64d0/163229144/53a4f64d07ae2f47576071f26b89becc_max_296x197.jpeg"
+  ],
+  "date": "2019-02-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "93b1634a2d944f76aa0d4eb6e781f11c7288439f2946b95b2954ae277b979547",
+  "width": 296,
+  "height": 196,
+  "views": {
+    "streets-ch/ospreyscreen": {
+      "name": "Brick piers in front of the gabled flats",
+      "targets": [
+        "w531236361",
+        "w833358848"
+      ],
+      "context": [
+        "w502718611",
+        "w531236360"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Rightmove house history at No. 111, EXIF capture 20 February 2019. Fit to the roof edge at the gable ends and the two near balcony screens. Early planting, with more mature trees visible from the June 2026 aerial. Source credit Rightmove · 111 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-975.45426,3949.82014],
+        "view": [-965.6518724595381,3944.828827696948],
+        "heading": 63.0151,
+        "pitch": 0.16006,
+        "rollDeg": 0,
+        "vfov": 43.1767,
+        "zoom": 1.9391986498415295,
+        "viewSize": [1184,784],
+        "eyeHeight": 1.5645310444887173,
+        "eyeY": 11.75214
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7cbf80a160acd90a8f8fb99b9e66dedf82ced17ec3173752dca5a1376e73e1a",
+          "elevation": 10.187608955511283,
+          "absoluteEye": 11.75214
+        },
+        {
+          "version": "after",
+          "sha256": "1172f17b6aa9f08cc05dc3ed0e234f1daf8306de3c98c8f5afb915a41c097621",
+          "elevation": 10.187608955511283,
+          "absoluteEye": 11.75214
+        }
+      ]
+    }
+  }
+}

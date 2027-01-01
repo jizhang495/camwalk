@@ -1,0 +1,55 @@
+{
+  "id": "ref-c226a07e3be69e5e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1e4dbbd2-b4a1-466f-9d45-2cb8be5756c7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f96516dc4/86669619/f96516dc43b9d4dfb91aa13dc8125b4b_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "159c10ce14ea72d24464ca4199cfb98b8f997f4185ae4f95921d743d8d66e990",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bh/pipergarage": {
+      "name": "Falcon Road, rear garages of Renard Way",
+      "targets": [
+        "w694358291",
+        "w694358290"
+      ],
+      "context": [
+        "w500991134",
+        "w694358322",
+        "w500991139"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Public CB2 9EW price index thumbnail for 37 Renard Way. The 2026 transfer date does not establish the photo date. Low resolution. View along Falcon Road fitted to the gables and doors. The height of the dormers is approximate. Source credit Rightmove · 37 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-956.638,3838.817],
+        "view": [-958.1601581983444,3827.922825666017],
+        "heading": 352.046,
+        "pitch": 0.10873,
+        "rollDeg": 0,
+        "vfov": 52.495,
+        "zoom": 1.5561563761552253,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.8107114474773365,
+        "eyeY": 12.001
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4018392945cf2e3f96d0f9ca85fd20e7967889bcb7e51e5d629e273ec7eab452",
+          "elevation": 10.190288552522663,
+          "absoluteEye": 12.001
+        },
+        {
+          "version": "after",
+          "sha256": "39f025e947559fe29a7816fb8099bb249dd41ac6e1e84fe60c2d818921691a1d",
+          "elevation": 10.190288552522663,
+          "absoluteEye": 12.001
+        }
+      ]
+    }
+  }
+}

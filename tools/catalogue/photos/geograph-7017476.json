@@ -1,0 +1,56 @@
+{
+  "id": "geograph-7017476",
+  "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7017476.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7017476"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "acd03915c26bbcf50d622a67c073b9a454bcdd3be0a54d8137a36c91de085489",
+  "width": 3840,
+  "height": 2880,
+  "views": {
+    "streets-bu/pad3": {
+      "name": "Sole & Duck, northern entrance and slate wing",
+      "targets": [
+        "w178831293"
+      ],
+      "context": [
+        "w45132758",
+        "w4079892"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "28 October 2021, Geograph 7017476. The northern approach aligns the grey corner and hanging board with the single-storey entrance. Compare both raised signs, top lights and the side door. The garden depth and hedging are estimates. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-306.768,3000.648],
+        "view": [-315.46699556777276,3007.380568314683],
+        "heading": 232.262,
+        "pitch": 0.06224,
+        "rollDeg": -0.54,
+        "vfov": 45.553,
+        "zoom": 1.8274966064962237,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6224495198388862,
+        "eyeY": 13.85
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10c5c10e66b2ec021873019d3f4af60dc84c0ec205c6d60107b9a6333cd901c4",
+          "elevation": 12.227550480161113,
+          "absoluteEye": 13.85
+        },
+        {
+          "version": "after",
+          "sha256": "40075bfbcdd82a7cf47a81e4e3e1f8a088fc5f64ed807df38af9b5f9578ba379",
+          "elevation": 12.227550480161113,
+          "absoluteEye": 13.85
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/54a45e7a-6993-49b8-abe2-4c5878c3275b",
+      "description": "33 Central Avenue, Cambridge via Rightmove. Photograph undated. Paired dormers and red bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/669ffd2c-3d72-44fb-ac14-90472e70bd4c",
+      "description": "43 Central Avenue, Cambridge via Rightmove. Photograph undated. Pale projecting bay and twin dormers."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928372",
+      "description": "Mapped footprint of w869928372. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 35 Central Avenue. The second dormer follows the slope beyond the exposed gable of no. 33. The canopy and side window repeat at the left of the entrance. A coloured two-storey bay breaks the brickwork behind the street tree.",
+    "Most of the bay is visible behind the tree. Its junction with no. 37 and the exact shade of red are estimates. The similar cream projection at no. 41 helps place the windows. The private rear is not documented."
+  ],
+  "photoViews": [
+    "ref-7a661514cfec9880#streets-bs-next/oca33"
+  ]
+}

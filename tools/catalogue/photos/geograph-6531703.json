@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6531703",
+  "url": "https://commons.wikimedia.org/wiki/File:22,_High_St_-_geograph.org.uk_-_6531703.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6531703"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "def4047e7177e68ce10527698cab5653e6d7021c6605a0b08eaa9f27a100c207",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bt/pah1": {
+      "name": "22 High Street, Trumpington looking north",
+      "targets": [
+        "w178831292"
+      ],
+      "context": [
+        "w45132758"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "16 February 2019, Geograph 6531703. The slate dormers and flint screen align with the eyebrow, three small windows and off-centre stack. The gate finish follows the separate property listing. The game kerb lies farther east than the photographed one. Source credit N Chadwick / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-323.649,3075.19],
+        "view": [-324.6643117977619,3064.2369574111426],
+        "heading": 354.704,
+        "pitch": 0.06674,
+        "rollDeg": -1.834,
+        "vfov": 34.284,
+        "zoom": 2.4877451295809494,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.5158780726194294,
+        "eyeY": 13.456
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3173de4a4ccc8728b3980f00df693d59b4067d91534ab93900a0644034430c3",
+          "elevation": 11.94012192738057,
+          "absoluteEye": 13.456
+        },
+        {
+          "version": "after",
+          "sha256": "fab5903e8553b237046dc78d7fa84403863a0f05e314e8aba4fdbe6154e6e5e4",
+          "elevation": 11.94012192738057,
+          "absoluteEye": 13.456
+        }
+      ]
+    }
+  }
+}

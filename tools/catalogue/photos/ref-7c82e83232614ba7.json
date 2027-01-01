@@ -1,0 +1,55 @@
+{
+  "id": "ref-7c82e83232614ba7",
+  "url": "https://www.onthemarket.com/details/16563772/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16563772/1562034588/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6c7d6fb57fb78ea20e7f2664a28656c6ae81b86d5b41143481491cf116867698",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bp-current/whitehill-38": {
+      "name": "Whitehill Road · Projecting gable and shared approach",
+      "targets": [
+        "w168717324",
+        "w430080340"
+      ],
+      "context": [
+        "w430553347",
+        "w168717299",
+        "w3752191"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The Bush & Co frontage shows changed hardstanding and the canopy to No. 36. It takes precedence over the earlier marketing view for No. 36. The return windows, open porch and garden walls are fit from the road. Estimated camera height 1.93 m above game terrain. No private access implied. Source credit Bush & Co via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2686.972137,-727.954507],
+        "view": [2680.7913083872136,-737.053812339385],
+        "heading": 325.813152,
+        "pitch": 0.069349,
+        "rollDeg": -0.267165,
+        "vfov": 63.033964,
+        "zoom": 1.2513311822501105,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.9349653854668594,
+        "eyeY": 5.03468
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "239dc62c37fb7cf4578503e1eb57d9ae5373e498589998188892f6fccac6f7c5",
+          "elevation": 3.0997146145331405,
+          "absoluteEye": 5.03468
+        },
+        {
+          "version": "after",
+          "sha256": "52c9f3cb7c94c814a08360d00b2adb9afca1ad98928ffc484b1c896263bee1b7",
+          "elevation": 3.1630631141551646,
+          "absoluteEye": 5.03468
+        }
+      ]
+    }
+  }
+}

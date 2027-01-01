@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7578171",
+      "description": "Jeff Gogarty, Geograph 7578171, 20 August 2023 (CC BY-SA 2.0). View over the play park. Dormers, a stack and timber cladding behind the community hall at the right edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725872",
+      "description": "Mapped footprint of w262725872. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 38 Stanley Avenue. A darker projection beside a small dormer appears beyond the hall roof, close to the right edge of the photograph. The ridge steps down towards no. 36.",
+    "The extent of the visible upper bay relative to no. 40 is uncertain. The lower windows and door are estimates."
+  ]
+}

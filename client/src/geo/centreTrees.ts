@@ -63,6 +63,33 @@ export function regionalTreePoint(point: Vec2): Vec2 {
   return streetTree(x, z) ?? point
 }
 
+// Sheep's Green, facing the Granta. Keep the three mapped stems where they
+// stand. The crowns lean out over the water. The smaller silhouette
+// in June 2026 supersedes the 2022 canopy height for the first tree.
+// https://www.geograph.org.uk/photo/8337682
+function pondWillow(height: string, width: string, lean: string, radius: string): Marker['tags'] {
+  return {
+    genus: 'Salix',
+    crown: 'pendulous',
+    height,
+    diameter_crown: width,
+    crown_lean_x: lean,
+    trunk_radius: radius,
+  }
+}
+
+export function regionalTree(point: Vec2, index: number): Marker {
+  const [x, z] = point
+  let tags: Marker['tags'] = {}
+  if (x === -205.6 && z === 496.8) tags = pondWillow('7.6', '11.7', '-2.1', '0.36')
+  if (x === -201.5 && z === 507.4) tags = pondWillow('11.6', '15.8', '-2.63', '0.37')
+  if (x === -196 && z === 512.9) tags = pondWillow('12.4', '17.3', '-2.67', '0.42')
+  // Broad tree behind the glade, 2022 first returns and the right bank
+  // of the same June view. The crown extends about 19 m across.
+  if (x === -183.4 && z === 534.7) tags = { height: '15.15', diameter_crown: '19.4' }
+  return { id: 'r' + (index + 1), point: regionalTreePoint(point), tags }
+}
+
 // Limit individual branches where a crown reaches a bridge or façade.
 // Keep the full height and trunk lean.
 export function regionalBranchRadius(x: number, z: number, angle: number, radius: number) {

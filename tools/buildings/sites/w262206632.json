@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bf8bf8b9-5d86-452a-9651-587eed7552d7",
+      "description": "24 Circus Drive, Cambridge via Rightmove. Undated. The angled entrance, small stair lights and three stacked corner windows place this view across the end of the footway. The existing tree at left and terminal bollards locate the brick projections of Nos. 2 and 4 Chariot Way. The kerb curve, roof pitch and hidden wall joins are approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0fb18ea8-5719-43db-932c-e911788af307",
+      "description": "28 Circus Drive, Cambridge via Rightmove. Undated. The timber panel, wraparound windows, returning pink stair and crest fix this long view across Circus Drive. The existing street tree aligns the path at left. Other branches obscure the adjoining houses and the bottom of the rail."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206632",
+      "description": "OpenStreetMap footprint of w262206632."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26115693",
+      "description": "The pedestrian route follows the curve of the eight house fronts between the two apartment buildings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 2 Chariot Way. The eastern end of the stepped terrace has a plain buff gable, cream infill and the low iron rail visible beyond the path. A board gate separates the house from the adjacent flats.",
+    "The street tree covers part of the first-floor windows. The gable depth and gate position are fitted estimates. No access is added through the garden."
+  ],
+  "photoViews": [
+    "ref-6616689fdf96fe51#streets-ch/ocd24",
+    "ref-f62e093fa90ec454#streets-ch/ocd28"
+  ]
+}

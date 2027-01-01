@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "126 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/78d9ff62-d8dd-4d28-a476-70692b0d92a9",
+      "windows": "The left edge of the photograph shows next door’s red brickwork and part of its white casement frames."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The shared roof and party line are inferred from the survey. The rest of the face is outside the view."
+  ],
+  "photoViews": [
+    "ref-b8affd976882aeab#streets-bp-current/whitehill-124"
+  ]
+}

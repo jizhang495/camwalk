@@ -1,0 +1,50 @@
+{
+  "id": "ref-e5a08901544a21de",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d63c216d7/163458560/d63c216d7fa6038b83287308a99044d9_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a210cc78d723839bb34399b249f4842441fa671772333b55b632ee074ed43287",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ca/may271": {
+      "name": "271 Osprey Drive",
+      "targets": [
+        "w995663243",
+        "w995663242"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "The opening into Maythorpe Road and exposed flank of the corner house anchor the fit. The lower studio mass is visible above the private wall. The archival photograph is undated. Source credit Hockeys via Rightmove · 271 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-873.123,4287.693],
+        "view": [-872.2411945685335,4276.728401549485],
+        "heading": 4.598,
+        "pitch": 0.13652,
+        "rollDeg": 0,
+        "vfov": 38.795,
+        "zoom": 2.1792465808214927,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.1779225278289474,
+        "eyeY": 13.654
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab98aaa9ab56ca11130fdfd3817698539fd002a1ad7935fe597f1655e88d4fd5",
+          "elevation": 12.476077472171053,
+          "absoluteEye": 13.654
+        },
+        {
+          "version": "after",
+          "sha256": "29ab52b49b7fd0185afaf0523e893a753d14d918d909d1cebd85c0fbe94d3767",
+          "elevation": 12.476077472171053,
+          "absoluteEye": 13.654
+        }
+      ]
+    }
+  }
+}

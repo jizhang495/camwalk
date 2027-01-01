@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "15 Round Church Street",
@@ -9,8 +15,50 @@
   ],
   "issues": [
     "The parapet height of about 11 m follows the lidar survey. Window sizes are scaled from oblique photographs.",
-    "The detail of the round panel over the door and the side walls are estimates.",
-    "The sign seen in August 2022 is left out because no later photograph confirms it."
+    "The roundel, side walls, emblem, plaque and position of the door fittings are approximate. The arched opening and blue signs follow page 11 of the 2027 school brochure and the July 2026 street view.",
+    "The brochure shows an open door for the photograph. The British Council recorded card access and the game keeps this entrance closed. Reception follows the school’s interior photograph. Desk orientation, visibility from the entrance, room depth and chair spacing are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.staffordhouse.com/contact-us/",
+      "description": "Stafford House International gives 15 Round Church Street as the Cambridge school address."
+    },
+    {
+      "url": "https://www.britishcouncil.org/sites/default/files/stafford_house_cambridge_full_2025_pub.pdf#page=2",
+      "description": "British Council, October 2025 inspection. Stafford House occupies Nos. 12 and 15 with reception at 15. The art school uses No. 14. Separate street entrances have controlled card access."
+    },
+    {
+      "url": "https://www.staffordhouse.com/wp-content/uploads/2026/02/SHI-Brochure-2027.pdf#page=11",
+      "description": "Stafford House International, 2027 brochure, page 11. Undated photograph of the arched surround, number board, glazed dark door and blue signs at No. 15. Next door are two planters, a bench and a striped awning."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8361780",
+      "date": "2026-07-07",
+      "photographer": "John Sutton",
+      "description": "Up Round Church Street. The blue school board appears at Nos. 12 and 15. The art school’s oriel has a plain panel and three black posts remain in front. The lane end has a glazed top storey over a bowed rendered wall."
+    },
+    {
+      "url": "https://www.staffordhouse.com/locations/cambridge/",
+      "description": "The operator’s Cambridge page shows the reception desk, pendant lights, yellow side wall and timber backdrop."
+    },
+    {
+      "url": "https://www.staffordhouse.com/wp-content/uploads/2026/02/welcoming_cambridge-800x600.jpg",
+      "description": "Stafford House International. Undated Cambridge reception photograph with white pendants, pale chairs, timber backdrop and the words HELLO FUTURE."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/c4bnyrys/round-church-street.pdf#page=3",
+      "description": "The Historic Core Appraisal records dark plum brick at No. 15 and plaster with old tiles and slate at the corner building."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "Smb1001, CC BY-SA 4.0. Both salon façades, painted fascia letters, projecting boards, wall and gable lettering, windows, door and old roof. Stafford House has a blue blade sign beyond the café."
+    }
+  ],
+  "photoViews": [
+    "ref-9c7306d749a778b5#streets-bu/rcs-school",
+    "ref-9c7306d749a778b5#streets-bu/rcs-school-4x"
+  ]
 }

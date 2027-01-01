@@ -1,0 +1,49 @@
+{
+  "id": "ref-eb41593c3161f1a5",
+  "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "76b6a3d86a024f262bb0f7ecf0a894b4b16d8f651104993644a0da859bf32871",
+  "width": 561,
+  "height": 374,
+  "views": {
+    "streets-bw-current/ctnsilver": {
+      "name": "Silver Grove across the paved drive",
+      "targets": [
+        "w201629978"
+      ],
+      "context": [
+        "w4159715"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "Upper photograph, page 1 of the 2018 case study. Exposure date unknown. The only separate roof beyond the eastern end of the close has the surveyed ridge, projected north porch and open drive beside the old garage row. Fit to the cladding line, garage door, casements and roof. Estimated camera height 1.49 m. The corrected verticals of the wide photograph make the outside edges approximate. The drive stays private. Source credit Cambridge Carbon Footprint, Open Eco Homes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1795.92968,2638.17761],
+        "view": [-1793.7597610584255,2648.9614614356883],
+        "heading": 168.62291,
+        "pitch": 0.24946,
+        "rollDeg": -1.44462,
+        "vfov": 48.99135,
+        "zoom": 1.6840822731594942,
+        "viewSize": [1122,748],
+        "eyeHeight": 1.4866290567296705,
+        "eyeY": 14.52435
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12e980727c012e4be7d635ede343cd77a60466fa1426099c079e1a063366126a",
+          "elevation": 13.03772094327033,
+          "absoluteEye": 14.52435
+        },
+        {
+          "version": "after",
+          "sha256": "abb272e55ddd3b9d747ecf620f6680863ddc7ef18d8b3ad3cd5daa1d7ce0cecb",
+          "elevation": 13.03772094327033,
+          "absoluteEye": 14.52435
+        }
+      ]
+    }
+  }
+}

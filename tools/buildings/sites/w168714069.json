@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "2 Galfrid Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/053d6015-59bb-43cd-bd7d-8de5d6795e43",
+      "windows": "The cream upper and lower frontage has narrow dark casements over one wider dark-framed window. A timber boundary divides the front gardens."
+    },
+    {
+      "name": "2 Galfrid Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s62407/21-00526-FUL%202%20Galfrid%20Road.pdf",
+      "windows": "Retrospective L-wing in 2023 report, new cycle shelter proposed."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2025 advert for 4 reuses a photograph dated 15 June 2023. The planning report at 2 mentions an existing rear extension. The front and side access are only partly visible."
+  ],
+  "photoViews": [
+    "ref-86de8e44434d3f96#streets-cb/galfrid-4"
+  ]
+}

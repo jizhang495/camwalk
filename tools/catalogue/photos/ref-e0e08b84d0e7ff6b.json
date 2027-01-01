@@ -1,0 +1,52 @@
+{
+  "id": "ref-e0e08b84d0e7ff6b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e6e88532-bdb0-4526-b83d-fd2710a99041",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/fd9581c25/160844060/fd9581c25d2e3bb752cfef24ceadabaa.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1d90914344c351887682d29aa72948ce503b9018bb5257e8b66677024e50a93e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/oc8": {
+      "name": "Chambers Drive · corner garden beside the guided busway",
+      "targets": [
+        "w869928236",
+        "w869928233"
+      ],
+      "context": [
+        "w206882130"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the cream upper corner, front door hood and asymmetric glazing. Oblique wide-angle photograph with a partial view of the neighbour. Source credit haart Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [464.4861,-3370.945491],
+        "view": [474.37397983277424,-3375.7652246454018],
+        "heading": 64.013612,
+        "pitch": 0.102429,
+        "vfov": 65.260301,
+        "zoom": 1.198445859765862,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649980776725428,
+        "eyeY": 8.626238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c04724444ba3bbbe536c1e814e00b355583c864427b95d0dc98225189d2b9ac1",
+          "elevation": 6.961239922327458,
+          "absoluteEye": 8.626238
+        },
+        {
+          "version": "after",
+          "sha256": "352d22619ff46477167b9ea55a8bf260659d447428edc0f2d1b7b1942fc2a73d",
+          "elevation": 6.961239922327458,
+          "absoluteEye": 8.626238
+        }
+      ]
+    }
+  }
+}

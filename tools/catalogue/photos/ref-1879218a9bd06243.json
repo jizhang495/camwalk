@@ -1,0 +1,134 @@
+{
+  "id": "ref-1879218a9bd06243",
+  "url": "https://www.jesus.cam.ac.uk/sites/default/files/4x3a1619.jpg",
+  "aliases": [
+    "https://www.jesus.cam.ac.uk/sites/default/files/styles/gallery/public/4x3a1619.jpg?itok=2hjlsWpY"
+  ],
+  "photographer": "Chris Loades",
+  "date": "2020-09-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2650094698cf46f183a6d06a7d1118fbb75849f5a39ead6f3d05fa04091481ac",
+  "width": 600,
+  "height": 400,
+  "views": {
+    "streets-bb/jwc-forum": {
+      "name": "Jesus College Forum · east gable and terrace",
+      "targets": [
+        "w112080986"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Match the circular gable opening, seven window heads, terrace and west return. The original Chris Loades JPEG records 16 September 2020 at 08:39. This local copy is the college gallery rendering. The green site cabin was temporary. See https://www.jesus.cam.ac.uk/articles/giving-old-building-new-lease-life Source credit Chris Loades for Jesus College · The Forum before opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [253.75,-584.815],
+        "view": [249.7630026468208,-574.5629830225589],
+        "heading": 201.251,
+        "pitch": 0.00587,
+        "vfov": 35.778,
+        "zoom": 2.377250434990061,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.2325184724554417,
+        "eyeY": 4.162
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca3382fe4131251329a3173f4afc5298ea82d902ab88f9cc07b3b8cdb0425789",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        },
+        {
+          "version": "after",
+          "sha256": "78eff69fa0dd4a646e41b0d79297992353fe1a9eb793543b1cc0b3705ecf34d9",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        }
+      ]
+    },
+    "streets-bb/jwc-forum-4x": {
+      "name": "Jesus College Forum · east gable and terrace · 4×",
+      "targets": [
+        "w112080986"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "Turn to the first two north bays. Check the lintels, glass, wall lights and dining room from the same lawn position. Source credit Chris Loades for Jesus College · The Forum before opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [253.75,-584.815],
+        "view": [247.4762502843042,-575.7795108320132],
+        "heading": 214.774,
+        "pitch": 0.0059,
+        "vfov": 9.227,
+        "zoom": 9.508949957142107,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.2325184724554417,
+        "eyeY": 4.162
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1800dee6cc2ffd5ad876a8a937dfae59fe45b0f8ec11d64b8c744718e0c82b1",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        },
+        {
+          "version": "after",
+          "sha256": "ff3f92174bba1ca56096fc5707892c5a3d432dd168d934b71668cc4c9ec508c7",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        }
+      ]
+    },
+    "streets-bh/jwc-wing-4x": {
+      "name": "West Court · terrace wing · 4×",
+      "targets": [
+        "w329732239"
+      ],
+      "role": "support",
+      "context": [
+        "w112080986"
+      ],
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "From the September 2020 orchard camera turn left to the older range beside the Forum. The leftmost panes are partly clipped by the source. Match the oak door, return, both tiers of casements and parapet. Source credit Chris Loades for Jesus College · The Forum before opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          253.75,
+          -584.815
+        ],
+        "view": [
+          253.53556497871773,
+          -573.8170903067153
+        ],
+        "heading": 181.117,
+        "pitch": 0.02919,
+        "vfov": 9.227,
+        "zoom": 9.508949957142107,
+        "viewSize": [
+          1200,
+          800
+        ],
+        "eyeHeight": 2.2325184724554417,
+        "eyeY": 4.162
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbb4ce4edaae78e47e3fc21c29957d6ac491e583b525f09c7c36f1c7b84998f7",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        },
+        {
+          "version": "after",
+          "sha256": "a8def2d5379a17801fee42c3553a8f726144adff6e79dad6939da342dd6f71c0",
+          "elevation": 1.9294815275445583,
+          "absoluteEye": 4.162
+        }
+      ]
+    }
+  }
+}

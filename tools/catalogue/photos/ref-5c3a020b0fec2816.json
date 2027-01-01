@@ -1,0 +1,45 @@
+{
+  "id": "ref-5c3a020b0fec2816",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5c3a020b0fec28169d1499964e92d5b7fd249cfcc8537ecfed4bd86a2a6b09f3",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-cg/pstuke-lodge": {
+      "name": "1 Stukeley Close, open cart lodge facing the drive",
+      "targets": [
+        "w176178449"
+      ],
+      "cameraBlock": "B628-R1",
+      "fit": "estimated",
+      "note": "The timber braces, tiled roof, gravel and hedge identify the south side of the cart lodge. Camera on the private drive. The edge of the hedge is estimated. The listing appeared in October 2026. Photograph undated. Private grounds. Source credit Cheffins, Stukeley Close, brochure page 7, open cart lodge facing the drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1328.221,590.763],
+        "view": [-1325.0725633801371,580.2232017642316],
+        "heading": 16.631878,
+        "pitch": -0.009477,
+        "vfov": 56.93988,
+        "zoom": 1.4150103746444334,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.411889905035495,
+        "eyeY": 6.914375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2f1e04eec4f9124065660b087696ae01dcb2bfcb6a715dac8cc4acaeee97555d",
+          "elevation": 5.502485094964505,
+          "absoluteEye": 6.914375
+        },
+        {
+          "version": "after",
+          "sha256": "ea5bacc090125a02d89bccb53caee8619ac89c6ad38baf4b7ceefbb50a61d576",
+          "elevation": 5.502485094964505,
+          "absoluteEye": 6.914375
+        }
+      ]
+    }
+  }
+}

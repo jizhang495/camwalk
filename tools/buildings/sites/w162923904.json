@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 5 Lingholme Close sale archive, photograph undated",
+      "address": "5 Lingholme Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/24f423d3-9ed9-4a28-bcee-7edcfa3ecb78",
+      "windows": "The pale lean-to extends over most of the frontage. A small high light and a second casement flank its door. The old upper windows sit well apart above the long tiled slope."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 6.62 m end unit has a roof about 6.3 m above the approach. First returns vary sharply over the planted front garden."
+    },
+    {
+      "name": "OS Open UPRN, 5 Lingholme Close",
+      "source": "https://uprns.io/uprns/200004192410",
+      "windows": "The public address point helps identify this building. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The extent of the porch is estimated through foliage. The garden path joins the existing angled approach at No. 6. Keep the entrance private."
+  ],
+  "photoViews": [
+    "ref-7db6f354a94e2a55#streets-cg/pling5"
+  ]
+}

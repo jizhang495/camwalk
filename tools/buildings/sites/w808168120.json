@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "7 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b087170f-5fae-427f-9034-284df677da7f",
+      "windows": "The darker blue door sits below a straight slab. The central stack is shared with the other half. The hipped roof, warm red brick and two levels of white casements continue over the bend."
+    },
+    {
+      "name": "7 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e0c2e513-b2d4-4cb7-aadb-3f94e07c10c3",
+      "windows": "The left gate, hood and casements are clearer from 8."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The part of the roof above the side wall and the border with the drive are inferred between the two views."
+  ],
+  "photoViews": [
+    "ref-17ab5f75c663cd36#streets-bu/elfleda-8"
+  ]
+}

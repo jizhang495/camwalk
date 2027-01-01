@@ -1,0 +1,56 @@
+{
+  "id": "ref-17ab5f75c663cd36",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e0c2e513-b2d4-4cb7-aadb-3f94e07c10c3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1b3e6013d/155621714/1b3e6013d8389cfd4a56bb73002f53ea_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "807ab15db80cd6e9a02542a389c66ad8c3dfc7b3c8afbfc4e0e52be885fba022",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-8": {
+      "name": "Elfleda Road · Cream bays at the western bend",
+      "targets": [
+        "w168719512",
+        "w808168120"
+      ],
+      "context": [
+        "w808168119",
+        "w168719522",
+        "w168719523",
+        "w51946807"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The left edge, lower bay returns and shared chimney set the fit. The white door and panelled apron distinguish this half. The listing may have perspective correction. The broad ridge follows the paired roof seen from 7. The listing shows May 2025. The photograph is undated. Estimated lens height 1.30 m above game terrain. No private access implied. Source credit haart Cambridge via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2647.398770750147,-876.4821868153542],
+        "view": [2655.493989769975,-883.929832686434],
+        "heading": 47.38577393824437,
+        "pitch": -0.03730680744783699,
+        "rollDeg": 0.2295417679346761,
+        "vfov": 69.25158501301587,
+        "zoom": 1.1112332325406418,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.299448870287807,
+        "eyeY": 6.130936612909464
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "981a191fc5f633c876ea5ec08cda66aa641cbcc582fac4770c5c2e0c4e3e4c5d",
+          "elevation": 4.831487742621657,
+          "absoluteEye": 6.130936612909464
+        },
+        {
+          "version": "after",
+          "sha256": "a22b360272e9131367efdd6a3581c250f4f013e64652f6055fd2e5daff9039e6",
+          "elevation": 4.831487742621657,
+          "absoluteEye": 6.130936612909464
+        }
+      ]
+    }
+  }
+}

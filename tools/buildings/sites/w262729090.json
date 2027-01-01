@@ -1,0 +1,51 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e4fd74ae-6693-4b19-9090-f2915067322e",
+      "description": "Redmayne Arnold & Harris via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a03d8058-3ea9-4f74-85ad-a9d838e6f3af",
+      "description": "22 Chieftain Way via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c372d123-b54e-4d95-a11b-626ca8200ee4",
+      "description": "32 Chieftain Way via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262729090",
+      "description": "Mapped footprint of w262729090. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/870571512",
+      "description": "Drive from Chieftain Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/870571510",
+      "description": "Mapped service segment under the first-floor bridge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/870571511",
+      "description": "Parking-court connection beyond the bridge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/870571517",
+      "description": "Short approach to the recessed end door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 2–32 Chieftain Way. The earlier model closed the mapped drive. The Chieftain Way view places a low bridge with glass rails between the amber brick ranges. Horizontal boarding, five tall west casements, glazing turning through the corner and the setback balconies identify the four-storey busway frontage. The far end drops to two storeys above the recessed door.",
+    "The soffit at about 2.57 m and the offsets of the jambs follow the photographs and the service centreline. Retain the clear passage into the court and the short path to the end door. The stair lobbies, balcony doors and flats remain private. The courtyard elevations, upper boarding weathering and new growth are estimates."
+  ],
+  "photoViews": [
+    "ref-641139cef101025f#streets-be/ow32",
+    "ref-86aaab4273847c59#streets-be/ow28",
+    "ref-d83769f5174f86c0#streets-be/ow22"
+  ]
+}

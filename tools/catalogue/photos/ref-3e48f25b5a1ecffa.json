@@ -1,0 +1,55 @@
+{
+  "id": "ref-3e48f25b5a1ecffa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9496f3191/175060367/9496f31917c22d215c7d995605742795.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9eaf97055d78b998f9cb50fd39df5d5bcebb6a19f742b5a06f7441256a574c24",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bq-current/osp29": {
+      "name": "Sweetpea Way · Brick terrace and planting along the busway",
+      "targets": [
+        "w262596720",
+        "w262596719",
+        "w262596722",
+        "w262596723"
+      ],
+      "context": [
+        "w262596724",
+        "w262596726"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The photograph looks along the frontage from the verge. Match to the rainwater pipe, pink door, trellis and projecting blue-grey bay. The low building across the drive and the next gable are increasingly foreshortened. Source credit 29 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [176.044678,-3134.959963],
+        "view": [178.08809812663557,-3145.768498247019],
+        "heading": 10.705764,
+        "pitch": 0.238915,
+        "vfov": 56.51795,
+        "zoom": 1.4275286109159009,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6649995894579899,
+        "eyeY": 8.617971
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f0211070ac1a2ec9c72ea3eb23131848ef83fbae36ef931c4a531906f3e283dd",
+          "elevation": 6.952971410542011,
+          "absoluteEye": 8.617971
+        },
+        {
+          "version": "after",
+          "sha256": "9e9a28f6f3d0958e6d263fe30e20b6f7ddb0477677fcc8eb86f59996ea00be05",
+          "elevation": 6.952971410542011,
+          "absoluteEye": 8.617971
+        }
+      ]
+    }
+  }
+}

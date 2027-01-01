@@ -1,0 +1,51 @@
+{
+  "id": "ref-0babb9d120e9aebf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/13685e33-bc0a-4209-9489-9a4df5887a45",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ad7727ee9/84113444/ad7727ee94146589873e464efb8d50f5_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7fe7013fd54e8fe67c2af0b146b223aa6622220df57859de2419951f5e14372a",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-33": {
+      "name": "Green End Road at No. 33",
+      "targets": [
+        "w876585774",
+        "w876585775"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "A second view of the corner in the photograph at No. 37. The hedge, white door, chimney and right-hand eave constrain the end of the row. The listing spans 2019 to 2024. The photograph is undated. Source credit haart via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2022.964,-2441.915],
+        "view": [2015.590646312568,-2433.7520559600084],
+        "heading": 222.0906,
+        "pitch": -0.05925,
+        "vfov": 62.9975,
+        "zoom": 1.2522251614612667,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.7102097509205345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3adbaec43ca6524bb73ac8c1af96462bce0a3dad9957f0ac8ddb4303ff5b2ed5",
+          "elevation": 4.090209750920534
+        },
+        {
+          "version": "after",
+          "sha256": "ab987f7d06f1d2b7ca881c17ccf0fa64daf080da21d96e595a60f4b4a7f7c8aa",
+          "elevation": 4.090209750920534,
+          "absoluteEye": 5.7102097509205345
+        }
+      ]
+    }
+  }
+}

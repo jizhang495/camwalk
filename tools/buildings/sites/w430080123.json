@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "15 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/da052b37-346f-4392-80ed-125d99310e7b",
+      "windows": "A returned low wall and projecting white window make a continuous red lower frontage. The clay-tiled strip runs above the dark entrance, around a deep bay and towards the passage below narrow upper lights."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph in the June 2023 listing is oblique. The depth of the projection and the course of the low wall past the doorway are estimated. The shared gap does not imply a public route."
+  ],
+  "photoViews": [
+    "ref-ad5dc20d5cc2a68d#streets-bz/thorleye-15"
+  ]
+}

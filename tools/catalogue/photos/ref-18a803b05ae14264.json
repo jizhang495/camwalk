@@ -1,0 +1,49 @@
+{
+  "id": "ref-18a803b05ae14264",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7b9ea01e-c584-4cc8-a2b2-67ec92dc838f",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/bf1106b3c/115407488/bf1106b3cd98b8540146b8d6b542d4ed.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c60b08ff10c9d9d02fbbc9de6d8e6f767a8c258f0214553aa91ca26e21b800f1",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/oie14": {
+      "name": "Iceni Way · timber porches at the bend",
+      "targets": [
+        "w262289385",
+        "w192671135"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Matched on the near side of the pavement to the two open timber trusses, hip and railings. The rear extension roofs across the service lane are visible at left, with individual party lines inferred from the footprint survey. Source credit 14 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.772853,-3162.159105],
+        "view": [-48.71956522942116,-3161.0776747589575],
+        "heading": 264.358033,
+        "pitch": 0.164635,
+        "vfov": 50.87356,
+        "zoom": 1.6133132635509224,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6020002670288083,
+        "eyeY": 9.002
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "812c2d3ede15e1b00603882174c5d60b4110525c6a10f56d0748a9c2792a3423",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.002
+        },
+        {
+          "version": "after",
+          "sha256": "785f9a761e9035eb91bb6ebb7a936bce2bd7618199b3207bb23366ce2816dbc4",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.002
+        }
+      ]
+    }
+  }
+}

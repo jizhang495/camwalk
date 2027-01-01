@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · return beside the forward bay",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A low dormer lights the left side. The deeper right wing has a tall white panel between its lower and upper windows, and a small side light facing the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, Hills Road CB2 8QE. The index associates this exterior with No. 258 and records the sale on 28 Feb 2022. The exposure date is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/6a48f3a6c/42525476/6a48f3a6c36ad8bbe7acd6738ef106ab_max_296x197.jpg",
+      "description": "Rightmove public lead image at No. 258. The brick return beside the porch and two-storey bay fit the step in the mapped front immediately north of the larger school-side house."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/20-04119-hful",
+      "description": "Cambridge 20/04119/HFUL, granted 18 March 2021. The application includes side and rear alterations and removal of a garage and chimney. Completion and the current form of the rear are unconfirmed."
+    }
+  ],
+  "issues": [
+    "The projecting north wing and the gap for the drive were already clear. The entrance belongs in the shorter wing beside the bay. The upper light under its roof is a dormer.",
+    "The address follows the stepped footprint and the order of houses. The upper roof heights, chimney count and rear windows are estimates. Retain the open side drive without reconstructing an old garage or a proposed balcony.",
+    "This is a private home. Keep the entrances closed and avoid a visitor destination."
+  ]
+}

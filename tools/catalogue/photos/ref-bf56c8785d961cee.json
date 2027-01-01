@@ -1,0 +1,50 @@
+{
+  "id": "ref-bf56c8785d961cee",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-44-800x1200.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fd77e22518f7f6a6082789b005f7ca9541120be9951d4ba8342b0e4e92e29e7f",
+  "width": 800,
+  "height": 1200,
+  "views": {
+    "streets-cg/cy-334-stair": {
+      "name": "334 Cambridge Science Park, the reception stair",
+      "targets": [
+        "w32554635"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The entrance plan, far door, balcony soffit and first step guide this estimated private comparison. The shift of the architectural lens is approximate. The exterior doors remain closed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1756.178,-3281.954],
+        "view": [1746.7808344837154,-3287.671803796874],
+        "heading": 301.31886,
+        "pitch": 0.321571,
+        "rollDeg": -0.0289,
+        "vfov": 84.828887,
+        "zoom": 0.8399049716845373,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.2983443778395651,
+        "eyeY": 7.3864
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00f889ccd1d99fac0951e65e3f61447ff851c9dc022884cd8ddbbdbee691815e",
+          "elevation": 6.088055622160435,
+          "absoluteEye": 7.3864
+        },
+        {
+          "version": "after",
+          "sha256": "3ae0bca34fb31c684fee24644377765cda1574331de435d494662e44805aaa12",
+          "elevation": 6.088055622160435,
+          "absoluteEye": 7.3864
+        }
+      ]
+    }
+  }
+}

@@ -3,6 +3,8 @@ import type { Kit } from '../kit'
 import { foot, quad } from '../regional/mathsCentreParts'
 import { glazed, sheet, type P3 } from '../regional/placeParts'
 import { windowGlass } from '../wallPanel'
+import { newtonAtrium, newtonTiles } from './newtonAtrium'
+import { newtonCourt, newtonCourtLights } from './newtonCourt'
 import type { BuildingDetail } from './types'
 
 // Isaac Newton Institute for Mathematical Sciences, opened in July 1992, by Duncan
@@ -14,7 +16,8 @@ import type { BuildingDetail } from './types'
 // John Sutton, 2 January 2022, https://www.geograph.org.uk/photo/7058758.
 // Clerestory of the court sides and roof gablets:
 // aerial view on cullinanstudio.com/project-cms.
-// Estimated: the windows of the ground floor on the north, east and west.
+// Entrance and north wall: AccessAble, September 2024.
+// Estimated: the windows of the ground floor on the east and west.
 const middle: [number, number] = [-996, -625.2],
   yaw = -0.3424,
   brick = 'stock:#ffdda9:#b89f7d:0.67',
@@ -87,10 +90,10 @@ function groundFloor(k: Kit) {
     w: number,
     deep: number,
     ends: [number, number],
-    paint: () => void
+    paint: (base: number) => void
   ) =>
     k.at(x, 0, z, turn, () => {
-      quad(k, -w / 2, w / 2, Math.min(low, foot(k, -w / 2, w / 2) - 0.2), eaves + 0.05, 0, brick)
+      const base = Math.min(low, foot(k, -w / 2, w / 2) - 0.2)
       const [l, r] = [-w / 2 - 0.55, w / 2 + 0.55]
       sheet(
         k,
@@ -114,7 +117,7 @@ function groundFloor(k: Kit) {
       )
       k.box(0, eaves - 0.02, 0.58, r - l, 0.12, 0.1, 'metal:#3a3d3f')
       k.box(0, eaves - 0.32, 0.03, w, 0.14, 0.06, brick)
-      paint()
+      paint(base)
     })
   const row = (places: number[], y = 6.1, h = 1.85, w = 1.15) => {
     for (const x of places) glazed(k, x, y, w, h, { ...win, frame: white })
@@ -124,20 +127,17 @@ function groundFloor(k: Kit) {
     q = upper - shift[0],
     s = upper + shift[1]
   // North, towards the court
-  run(0, -lower, Math.PI, 2 * lower, lower - n, [lower - e + 0.55, lower - q + 0.55], () => {
-    row([-11.6, -9.2, -6.8, 6.8, 9.2, 11.6])
-    const y = k.ground(0, 0.5)
-    k.box(0, y + 1.5, 0.05, 3.6, 3, 0.1, `metal:${frame}`)
-    for (const x of [-1.25, -0.42, 0.42, 1.25])
-      quad(k, x - 0.36, x + 0.36, y + 0.1, y + 2.8, 0.11, 'glass:#5b6c74')
-    row([-3.4, 3.4], 6.1, 1.85, 1.6)
-  })
-  run(lower, 0, Math.PI / 2, 2 * lower, lower - e, [lower - s + 0.55, lower - n + 0.55], () =>
+  run(0, -lower, Math.PI, 2 * lower, lower - n, [lower - e + 0.55, lower - q + 0.55], (base) =>
+    newtonCourt(k, base, brick)
+  )
+  run(lower, 0, Math.PI / 2, 2 * lower, lower - e, [lower - s + 0.55, lower - n + 0.55], (base) => {
+    quad(k, -lower, lower, base, eaves + 0.05, 0, brick)
     row([-11.3, -8.4, -5.5, -2.6, 0.3, 3.2, 6.1, 9, 11.6])
-  )
-  run(-lower, -0.55, -Math.PI / 2, 25.9, lower - q, [lower - n + 0.55, 1.75], () =>
+  })
+  run(-lower, -0.55, -Math.PI / 2, 25.9, lower - q, [lower - n + 0.55, 1.75], (base) => {
+    quad(k, -12.95, 12.95, base, eaves + 0.05, 0, brick)
     row([-11, -8, -5, -2, 4, 7, 10])
-  )
+  })
   southFloor(k)
 }
 
@@ -175,64 +175,69 @@ function lights(k: Kit, l: number, r: number, y: number, Y: number, openings: Li
   quad(k, l, r, y, Y, 0, brick)
 }
 
-// The threshold stays on the existing wall line. The glazed lobby and the
-// sheltered brick jambs return into the building behind the pale sign beam.
+// The sloped recess at the front of the lobby. AccessAble's photograph of
+// 5 September 2024 resolves the transoms and the single door right of centre.
+// The potted trees sit within the footprint, clear of the walk from the bridge.
 function entrance(k: Kit) {
-  const floor = k.ground(0, 0),
-    width = 6.55,
-    deep = 0.82,
-    head = 2.78,
-    paint = 'enamel:#d3cfc3',
-    returnBrick = 'stock:#d3ac81:#a08d73:0.67'
+  const floor = k.ground(0, 0) + 0.116,
+    head = 3.018,
+    depth = 1.93,
+    paint = 'enamel:#e8e1d5',
+    stone = 'honedStone:#e6d8bb',
+    returnBrick = 'stock:#f7d5a3:#b49a7b:0.54'
   k.at(0, floor, 0, 0, () => {
-    k.box(0, 0, -deep / 2, width, 0.09, deep, 'honedStone:#aca28f')
-    k.box(0, head + 0.14, -deep / 2, width, 0.3, deep + 0.05, 'honedStone:#caba9f')
-    k.box(0, head + 0.304, 0.042, width + 0.09, 0.048, 0.115, lead)
-    k.box(0, head - 0.018, -0.085, width, 0.05, 0.17, '#806951')
+    newtonTiles(k, 5.458, depth, 0.116)
+    k.box(0, head + 0.176, -0.96, 5.688, 0.352, 1.988, stone)
+    k.box(0, head + 0.367, 0.039, 5.739, 0.037, 0.124, lead)
+    k.box(0, head - 0.016, -0.886, 5.448, 0.033, 1.699, paint)
     k.sign(
       0,
-      head + 0.14,
-      0.034,
-      6.33,
-      0.25,
+      head + 0.167,
+      0.041,
+      5.2,
+      0.268,
       'Isaac Newton Institute for Mathematical Sciences',
-      '#d0c3ab',
-      '#4d4038',
+      'transparent',
+      '#434347',
       0,
-      { border: false, weight: 600 }
+      { border: false, weight: 500 }
     )
+    for (const x of [-2.147, -0.71, 0.71, 2.147])
+      k.cyl(x, head - 0.04, -0.426, 0.096, 0.096, 0.024, '#d1c8b1', 9)
+    quad(k, -3.275, -2.731, -0.58, 3.377, 0, brick)
+    quad(k, 2.731, 3.275, -0.58, 3.377, 0, brick)
+    quad(k, -3.275, 3.275, 3.377, 8.9 - floor, 0, brick)
     for (const m of [-1, 1]) {
-      k.box(m * (width / 2 - 0.58), head / 2, -deep, 1.16, head, 0.11, returnBrick)
-      k.box(m * (width / 2 - 0.055), head / 2, -deep / 2, 0.11, head, deep, returnBrick)
-      k.box(m * (width / 2 - 0.11), head / 2, -0.08, 0.11, head, 0.17, brick)
-    }
-    // The paired leaves sit forward of the fixed side panes, with a small
-    // lock stile, kick plates and a second transom above the door heads.
-    k.at(0, 0, -deep, 0, () => {
-      for (const m of [-1, 1]) {
-        const door = m * 0.53,
-          side = m * 1.59
-        windowGlass(k, side, 1.4, 0, 1.06, 2.74, 0, false, 'glass:#424843')
-        windowGlass(k, door, 1.08, 0.17, 1.06, 1.98, 0, false, 'glass:#394343')
-        windowGlass(k, door, 2.405, 0.16, 1.06, 0.75, 0, true, 'glass:#434746')
-        k.box(m * 2.12, 1.4, 0.058, 0.078, 2.76, 0.12, paint)
-        k.box(m * 1.06, 1.4, 0.124, 0.088, 2.76, 0.26, paint)
-        k.box(m * 0.034, 1.06, 0.205, 0.06, 2.04, 0.076, paint)
-        k.box(door, 0.145, 0.209, 1, 0.12, 0.08, 'metal:#acaba4')
-        k.box(side, 1.37, 0.028, 0.26, 0.37, 0.035, '#c4bea7')
-        k.box(side, 1.45, 0.05, 0.21, 0.055, 0.012, '#8a988f')
-        for (const h of [0.11, 0.78, 2.05, 2.29, 2.74]) {
-          const bar = h < 1 ? 0.105 : 0.058
-          k.box(side, h, 0.055, 1.06, bar, 0.12, paint)
-          k.box(door, h, 0.218, 1.06, bar, 0.086, paint)
-        }
-        const x = m * 0.125
-        k.rod(x, 0.98, 0.32, x, 1.42, 0.32, 0.021, 'metal:#b7b8ad')
-        for (const h of [1.01, 1.39]) k.box(x, h, 0.25, 0.043, 0.038, 0.15, 'metal:#a1a097')
+      k.box(m * 2.786, 1.341, -0.978, 0.116, 3.766, 1.947, returnBrick)
+      const x = m < 0 ? -2.427 : 2.831,
+        y = k.ground(x, 0.411) - floor
+      k.cyl(x, y + 0.212, 0.411, 0.247, 0.17, 0.424, '#444247', 12)
+      k.cyl(x, y + 0.427, 0.411, 0.231, 0.232, 0.013, '#514937', 12)
+      k.rod(x, y + 0.424, 0.411, x + 0.032, y + 1.339, 0.411, 0.022, 'bark:#766753', 6)
+      k.ball(x + 0.032, y + 1.505, 0.411, 0.386, 0.336, 0.367, 'foliage:#547748')
+      k.ball(x - 0.103, y + 1.514, 0.473, 0.241, 0.267, 0.317, 'foliage:#5d8150')
+      // The clipped bay has clusters of narrow leaves beyond the crown.
+      for (let i = 0; i < 32; i++) {
+        const a = i * 2.4,
+          h = (0.402 * ((i % 7) - 3)) / 4,
+          r = Math.sqrt(0.395 ** 2 - h * h)
+        k.at(x + r * Math.cos(a), y + 1.508 + h, 0.411 + r * Math.sin(a), Math.PI / 2 - a, () => {
+          const tint = i % 3 ? '#3f5e3c' : '#526c49'
+          k.tri([-0.032, 0, -0.051], [0.021, -0.026, -0.051], [0.031, 0.103, 0.049], tint)
+          k.tri([0, -0.029, -0.041], [0.052, -0.047, -0.041], [0.043, 0.051, 0.067], tint)
+        })
       }
-      k.box(0, 2.405, 0.196, 0.053, 0.74, 0.079, paint)
-      k.box(2.75, 1.47, 0.077, 0.46, 0.32, 0.05, 'metal:#aa9d7b')
+    }
+    // Plaque, bell and rail on the inner face of the east return.
+    k.at(2.722, 0, -0.927, -Math.PI / 2, () => {
+      k.box(0, 1.708, 0.027, 0.884, 0.329, 0.054, 'metal:#c3bead')
+      k.box(0.514, 0.8, 0.022, 0.089, 0.086, 0.049, frame)
+      k.box(0.514, 0.8, 0.053, 0.023, 0.025, 0.017, white)
+      k.box(-0.212, 1.073, 0.02, 0.206, 0.116, 0.039, lead)
+      k.rod(0, 0.789, 0.727, 0, -0.042, 0.727, 0.017, lead, 6)
+      k.rod(0, 0.789, 0.727, 0, 0.789, 0, 0.017, lead, 6)
     })
+    newtonAtrium(k)
   })
 }
 
@@ -251,7 +256,7 @@ function southFloor(k: Kit) {
       [-5.48, 0.94, 5.88, 7.88],
     ])
     k.at(-1.065, 0, 0, 0, () => entrance(k))
-    quad(k, -4.34, 2.21, 8.23, 8.9, 0, brick)
+    pipe(k, -4.233, k.ground(-4.233, 0), 8.9)
     lights(k, 2.21, 3.4, low, 8.9, [[2.91, 0.65, 6.58, 7.7]])
     pipe(k, 2.47, k.ground(2.47, 0), 8.9)
   })
@@ -391,6 +396,7 @@ function above(k: Kit) {
         }
         quad(k, -upper, upper, 9.6, eaves + 0.15, 0, brick)
         k.box(0, eaves - 0.3, 0.03, 2 * upper, 0.16, 0.07, brick)
+        if (s === 2) return newtonCourtLights(k)
         // Pairs of small lights between the two roofs
         for (let i = 0; i < 6; i++) {
           const x = (i - 2.5) * 3.7

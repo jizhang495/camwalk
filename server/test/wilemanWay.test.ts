@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { region } from '../../client/src/geo/region'
+import { Kit } from '../../client/src/three/kit'
 import { blockPlans } from '../../client/src/three/regional/homeBlockPlan'
 import { toLocal } from '../../client/src/three/regional/homePlan'
+import { eastShopfronts } from '../../client/src/three/regional/places/wilemanWay'
 
 test('The Wileman Way glazed screen spans several bays without narrowing the court passage', () => {
   const plan = blockPlans.get('w501347108')!
@@ -20,6 +22,19 @@ test('The Wileman Way glazed screen spans several bays without narrowing the cou
     const [x] = toLocal(plan.frame, point)
     assert.ok(Math.abs(x - passage.x) + 0.9 < passage.w / 2)
   }
-  const east = edge(1).filter((o) => o.letter === 'X')
-  assert.ok(east.length > 2 && east.every((o) => o.deep < screen.deep))
+  // The clinic and studio have their own glass behind the bronze piers.
+  // A second, generic screen here would obscure both interiors.
+  assert.ok(!edge(1).some((o) => o.letter === 'X'))
+  const k = new Kit()
+  const glass = new Map<number, number>()
+  k.sign = () => {}
+  k.tri = (a, b, c, finish) => {
+    if (!finish.startsWith('plateGlass:')) return
+    const x = Math.min(a[0], b[0], c[0])
+    glass.set(x, -a[2])
+  }
+  eastShopfronts(k)
+  const depths = [...glass.values()]
+  assert.equal(depths.filter((d) => d > 0 && d < screen.deep).length, 4, 'Display windows')
+  assert.equal(depths.filter((d) => d > screen.deep).length, 2, 'Recessed entrances')
 })

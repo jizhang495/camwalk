@@ -1,0 +1,51 @@
+{
+  "id": "ref-ec7eba5a2819e753",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=670,213,275,205",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba57cfc41970068cc350d82027822f0b478e866f32688fb58782940e7445380a",
+  "width": 806,
+  "height": 600,
+  "views": {
+    "streets-cf/phf-row": {
+      "name": "Timber sheds south of the service court",
+      "targets": [
+        "w155194947",
+        "w155194967"
+      ],
+      "context": [
+        "w103805134",
+        "w155194952",
+        "w155194960"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated survey photograph in the September 2025 report. Figure 3 on PDF p.106 locates the farm buildings. Standing camera estimated within the private yard. The closer and second timber gables, paired doors, fence posts and long roof lines locate Sheds 5 and 4. Sheds 3 and 6 lie at the margins. The ground slope and hedge line are approximate. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.114, sheet 26, the row of weathered timber sheds.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2742.84352,-2809.04935],
+        "view": [-2731.8441509656323,-2809.1671670012743],
+        "heading": 89.386314,
+        "pitch": -0.0385504,
+        "vfov": 44.711896,
+        "zoom": 1.8657450950330863,
+        "viewSize": [806,600],
+        "eyeHeight": 1.6248176945114086,
+        "eyeY": 12.44684
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e4150361ddb3c4fcae0dc6ad512296aed7fd384d3e5ada07e5c3d036c1d11e9",
+          "elevation": 10.822022305488591,
+          "absoluteEye": 12.44684
+        },
+        {
+          "version": "after",
+          "sha256": "dda8435d32e3bf5894e1045d64b449abb353c920c90f0ba2f01f344566a354a9",
+          "elevation": 10.822022305488591,
+          "absoluteEye": 12.44684
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/91698522",
+      "description": "Pure, Manchester via Rightmove. 2026-08-03. Eastern entrance, glazed stair, metal canopy, bricked-up windows and curved balconies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3590d846-3988-4e52-8b9e-cf4498e3dbd3",
+      "description": "27 Chariot Way, Cambridge via Rightmove. 2022-04-21. Four-storey corner, steel balcony stacks, street name board and plane trees."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/88470141",
+      "description": "Sharman Quinney, Cambridge via Rightmove. Photograph undated. Published 14 May 2026. Red door, pale upper parapet and first six entrances to the curve."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+      "description": "2 Buttercup Road, Cambridge via Rightmove. Photograph undated. Coral upper floor over a carport. The opposite row of garages and rear of Chariot Way are visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269426",
+      "description": "Mapped footprint of w262269426. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1395035010",
+      "description": "Public footway on the outside of the corner rail."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. Chariot Way, eastern stair and north return. A double stair door faces a diagonal flag path. Between the steel balcony stacks the lowest paired lintels and sills frame filled brick panels. The taller wing turns above a railed corner with a street name board.",
+    "The 2026 photograph confirms the bricked-up openings, dishes and small screen. The street railing follows the wider 2022 view. Roof creases and rear glazing are estimated. The entrance and rear doors remain closed."
+  ],
+  "photoViews": [
+    "ref-7abf25cc7b8a24c2#streets-bx/och21",
+    "ref-a7899571054e110f#streets-bx/och31",
+    "ref-a7cf1866f782f1fb#streets-bx/obu2",
+    "ref-e5bf141ea5ab82e5#streets-bx/och27"
+  ]
+}

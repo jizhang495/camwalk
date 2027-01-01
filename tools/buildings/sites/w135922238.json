@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "135 Green End Road",
+      "address": "135 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8335d94e-1644-43d8-ac8e-303b49b34a2c",
+      "windows": "Dark frames and a matching half-glazed door stand out against the smooth pale wall. The hipped bay has a brick foot and a dark sill. The outer corner faces a lawn with a tree and short path."
+    }
+  ],
+  "issues": [
+    "The rear and current planting are estimates. This end house has the same street number as the off-licence further south. The dwelling and shop retain their mapped uses."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ebcd5370-b35f-4624-a0ff-dd7b5a42fa33",
+      "description": "The August 2019 listing for the next house confirms the dark frame and the timber divider."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33022/150848FUL%20-%20Report%20-%20135A%20Green%20End%20Road.pdf#page=1",
+      "description": "The 2015 council report distinguishes the shop, recorded there as 135A, from the end house."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports a shared ridge and lower hips at both ends of the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-153cb4d360a91053#streets-bu/ger-133",
+    "ref-18752be9588894e9#streets-bu/ger-135"
+  ]
+}

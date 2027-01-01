@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "39–41 Green End",
+      "address": "39–41 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "windows": "A central doorway sits between two pairs of white windows with top vents. Dark slate leads up to broad stacks on both gables. A narrow public path runs past the north end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.64–7.65 identify the former Harvestmen public house at No. 37 and Nos. 33–35 and 39–41 either side. The undated photograph looks back up the road past the brick pair."
+    }
+  ],
+  "issues": [
+    "The first comparison showed brown brick and a hipped roof. The photograph from Wright’s Close shows a pale gable behind the low garden wall of No. 41A.",
+    "The council identifies Nos. 39 and 41 together. The map shows one building with no house number. The visible front is treated as one elevation. The low wall beyond the path belongs to No. 41A and the rear block is estimated from the 2022 Environment Agency 1 m surface.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "geograph-8381249#streets-bq-current/fdsunday"
+  ]
+}

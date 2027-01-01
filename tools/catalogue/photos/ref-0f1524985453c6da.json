@@ -1,0 +1,102 @@
+{
+  "id": "ref-0f1524985453c6da",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19&zoom=215,292,67",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2516daf29643cded4fd9c575b6dfccd81460fdbbeb6f285878ea7fcccb6dbfa5",
+  "width": 229,
+  "height": 170,
+  "views": {
+    "streets-bq-current/fdapril": {
+      "name": "April Cottage and the bend at Green End",
+      "targets": [
+        "w211724283",
+        "w607106573",
+        "w211724289"
+      ],
+      "context": [
+        "w3702216",
+        "w211724309",
+        "w211724253"
+      ],
+      "cameraBlock": "B183",
+      "fit": "estimated",
+      "note": "Image Im1 (130 0 R), PDF page 19 of the 2006 appraisal. Check the gable and central stack of No. 4 on the right, the hip of Nos. 33 and 35 on the left and the hedge behind the bend. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3510.9747,-2398.8396],
+        "view": [3519.6460441251406,-2405.607745319317],
+        "heading": 52.0273,
+        "pitch": 0.0553,
+        "vfov": 49.35026,
+        "zoom": 1.6701977933380268,
+        "viewSize": [1068,793],
+        "eyeHeight": 1.6202624889820596,
+        "eyeY": 4.0627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb61798c2d3679e5ba2caa6cb436e737da7d577411f5a5cc03ea11bdc826dac5",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        },
+        {
+          "version": "after",
+          "sha256": "43b345a327e61403b439780ddd54bd860c0c7b35a1e53016f52dca868958becb",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        }
+      ]
+    },
+    "streets-bu/fdapril-4x": {
+      "name": "The pair beyond April Cottage (4×)",
+      "targets": [
+        "w607106576",
+        "w211724203"
+      ],
+      "role": "support",
+      "context": [
+        "w211724283",
+        "w3702216"
+      ],
+      "cameraBlock": "B183",
+      "status": "Zoom control",
+      "note": "Re-aimed at the roofline of Nos. 12 and 14 beyond April Cottage. The council photograph resolves their gable, roof and warm brick from a distance. Exact openings are indistinct and the nearer hedge partly covers the front. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          3510.9747,
+          -2398.8396
+        ],
+        "view": [
+          3519.5350370548576,
+          -2405.747611979378
+        ],
+        "heading": 51.0972,
+        "pitch": 0.0499,
+        "vfov": 13.1041,
+        "zoom": 6.680777543528515,
+        "viewSize": [
+          1068,
+          793
+        ],
+        "eyeHeight": 1.6202624889820596,
+        "eyeY": 4.0627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc1270d9c1586e126c8b047ad48018fff3a764425eb7a11346e76ff957903aeb",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        },
+        {
+          "version": "after",
+          "sha256": "949cbf2baa2daab726580838735acd88895b1a08e7d4388fca4decc54c94d9e9",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        }
+      ]
+    }
+  }
+}

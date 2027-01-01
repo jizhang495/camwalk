@@ -1,0 +1,88 @@
+{
+  "id": "ref-4daccf9e2233a868",
+  "url": "https://grub.cam/photos/west-cambridge/scholars-brew/53b4695b-960.webp",
+  "aliases": [
+    "https://grub.cam/west-cambridge/scholars-brew"
+  ],
+  "photographer": "Giulio Orlandi",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "4f9903d144bc4bc510f850674a63d5667409f4a5abad526a53768d6be3c6b8ba",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "streets-ce/hauserbrew": {
+      "name": "Scholars Brew counter in the Hauser Forum",
+      "targets": [
+        "w116077923"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "The photograph and its credits page are undated. University Estates announced the 20 January 2026 opening and the computer science department confirms a refit. Fitted to the servery, ceiling beam, two doors and display case within the existing hall. Counter height, depth, lens and eye height approximate. This internal camera checks a closed interior. Source credit Giulio Orlandi · grub.cam · CC BY 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1872.89737544,-541.05965407],
+        "view": [-1883.237113485591,-544.8132945893569],
+        "heading": 289.95244246,
+        "pitch": -0.0972747,
+        "rollDeg": -0.25934844,
+        "vfov": 75.05634728,
+        "zoom": 0.9989825141853946,
+        "viewSize": [960,720],
+        "eyeHeight": 1.992130900213473,
+        "eyeY": 13.31267258
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47ea5192f95ab1a949f058d16d1a6109d3396d912e012b0c17adc16fae3775a4",
+          "elevation": 11.320541679786526,
+          "absoluteEye": 13.31267258
+        },
+        {
+          "version": "after",
+          "sha256": "79508fb62978e20379a83cebaa8e95e2783041d48eb02f138a987d71cc4f66b1",
+          "elevation": 11.320541679786526,
+          "absoluteEye": 13.31267258
+        }
+      ]
+    },
+    "streets-ce/hauserbrew-4x": {
+      "name": "Scholars Brew counter in the Hauser Forum at 4×",
+      "targets": [
+        "w116077923"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "The photograph and its credits page are undated. University Estates announced the 20 January 2026 opening and the computer science department confirms a refit. Fitted to the servery, ceiling beam, two doors and display case within the existing hall. Counter height, depth, lens and eye height approximate. This internal camera checks a closed interior. Fourfold detail from the same spot. Source credit Giulio Orlandi · grub.cam · CC BY 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1872.89737544,-541.05965407],
+        "view": [-1883.237113485591,-544.8132945893569],
+        "heading": 289.95244246,
+        "pitch": -0.0972747,
+        "rollDeg": -0.25934844,
+        "vfov": 21.74004921,
+        "zoom": 3.9959300569330924,
+        "viewSize": [960,720],
+        "eyeHeight": 1.992130900213473,
+        "eyeY": 13.31267258
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c056361a40f26aa7ee65beda97cc11874557ba38d761b720a05fc34c4cffc16",
+          "elevation": 11.320541679786526,
+          "absoluteEye": 13.31267258
+        },
+        {
+          "version": "after",
+          "sha256": "9f09cf350a6455c980c9c662e2d9621212d718c9e912d914a51e023cba354377",
+          "elevation": 11.320541679786526,
+          "absoluteEye": 13.31267258
+        }
+      ]
+    }
+  }
+}

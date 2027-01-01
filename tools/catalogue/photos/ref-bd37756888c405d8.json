@@ -1,0 +1,55 @@
+{
+  "id": "ref-bd37756888c405d8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/433b8840-bfd3-4888-82b3-6f88d50c0900",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/72bca97af/24703098/72bca97af221c884c48dc2682b596f90_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7411c441f29665b1fa4f1749ea3ece46c95c3089b92c7164ee7ed65b80450e19",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cb/rawlyn-24a": {
+      "name": "Rawlyn Road · Eastern frontage across the oval",
+      "targets": [
+        "w169584647",
+        "w430080234",
+        "w52015559"
+      ],
+      "context": [
+        "w718122889",
+        "w3752196"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The November 2012 advert shows two storeys behind a long picket fence. The roof ends, narrow landing lights and central chimney establish the position of the pair. The October 2021 listing at 26 takes precedence for the far entrance. Exposure date unknown. Estimated lens height 1.89 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2960.8083460625653,-679.6174390934691],
+        "view": [2970.488270016839,-684.8422905018328],
+        "heading": 61.641529494134375,
+        "pitch": 0.036267362662114215,
+        "rollDeg": -0.3021291422117517,
+        "vfov": 45.658860516799585,
+        "zoom": 1.8227773114020844,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.8913479474286454,
+        "eyeY": 6.172591292750299
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5864f4fd128186c00739f85a53ee2937706e41ebf1834b5818c8d5e4e1b3896",
+          "elevation": 4.281243345321654,
+          "absoluteEye": 6.172591292750299
+        },
+        {
+          "version": "after",
+          "sha256": "4648c8e99e7e20c6ca55e5640da23be0730a4c0cef14af8631760d40c5154b70",
+          "elevation": 4.281243345321654,
+          "absoluteEye": 6.172591292750299
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "ref-70705e97842db08f",
+  "url": "https://www.bdp.com/_vercel/image?q=90&url=https%3A%2F%2Fbdp.payloadcms.app%2Fapi%2Fmedia%2Ffile%2FMaxwell%2520Centre_P2005575_N57_jpg.jpg%3Fu%3D2024-11-15T21%3A53%3A04.849Z&w=1280",
+  "aliases": [
+    "https://www.bdp.com/uk/projects/maxwell-centre-university-of-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d913a09ec8ebc06acb28220d29fd67959781359b9f3b8bdbd7ad1d0e73e87f0f",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "streets-cg/maxwellramp": {
+      "name": "Maxwell Centre from the southern approach",
+      "targets": [
+        "w390253291"
+      ],
+      "context": [
+        "w390253294",
+        "w390253292"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Architect’s project view, describing the 2016 project. File URL dated 2024. Capture date and photographer unstated. Use for enduring entry structure, disregarding planting age and twilight exposure. Fit the entrance canopy, threshold, zinc stair lights and coloured fins. Mapped landing and stair offsets are approximate. Architectural lens shift means the roof and north corner are a looser fit. Source credit BDP · project photography.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1834.88214818,-681.73347025],
+        "view": [-1825.590239303583,-687.6207811329382],
+        "heading": 57.64184034,
+        "pitch": 0.2802714,
+        "rollDeg": -1.9979679,
+        "vfov": 48.16121263,
+        "zoom": 1.7169398848220039,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.4859067033153384,
+        "eyeY": 14.71878245
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bced3b0b7e345a87789188bf470b0262020caeb22bccfb4d5a93b195b88c1f22",
+          "elevation": 13.232875746684662,
+          "absoluteEye": 14.71878245
+        },
+        {
+          "version": "after",
+          "sha256": "dec732e86ea2593452f10e06bce5b79af6bcffe06825b28ee6dbc6ba08c9a66f",
+          "elevation": 13.232875746684662,
+          "absoluteEye": 14.71878245
+        }
+      ]
+    },
+    "streets-cg/maxwellramp-4x": {
+      "name": "Maxwell Centre glass doors and landing at 4×",
+      "targets": [
+        "w390253291"
+      ],
+      "role": "support",
+      "context": [
+        "w390253294",
+        "w390253292"
+      ],
+      "cameraBlock": "B420",
+      "status": "Zoom control",
+      "note": "Architect’s project view, describing the 2016 project. File URL dated 2024. Capture date and photographer unstated. Use for enduring entry structure, disregarding planting age and twilight exposure. Fit the entrance canopy, threshold, zinc stair lights and coloured fins. Mapped landing and stair offsets are approximate. Architectural lens shift means the roof and north corner are a looser fit. Fourfold focal length, same viewpoint re-centred on the entrance. Source credit BDP · project photography.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1834.88214818,-681.73347025],
+        "view": [-1825.4074588238511,-687.3218744591171],
+        "heading": 59.46685334,
+        "pitch": 0.06677318,
+        "rollDeg": -1.9979679,
+        "vfov": 12.750305,
+        "zoom": 6.867759537099753,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.4859067033153384,
+        "eyeY": 14.71878245
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5649a29a43d8009ec146622d10ab45a022af5e65f530fb691c1afa621fa974b",
+          "elevation": 13.232875746684662,
+          "absoluteEye": 14.71878245
+        },
+        {
+          "version": "after",
+          "sha256": "9226d1c2b1932941b61ab468ca7c02ef82354f1c7839966dc686efdd31566439",
+          "elevation": 13.232875746684662,
+          "absoluteEye": 14.71878245
+        }
+      ]
+    }
+  }
+}

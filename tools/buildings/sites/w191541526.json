@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "21–24 Bridge Street",
@@ -7,6 +13,55 @@
     }
   ],
   "issues": [
-    "Parapets and roofs follow the 2022 lidar surface. The yard side, its low roofs and their openings are estimates. The boards of the awnings and the hanging sign carry no name."
+    "Retain the two parapet heights, rounded corner, gault sash bays, blocked upper window, stacks, lane treatment and 2022 lidar roof profile. The low service roofs, openings towards the yard and the precise corner radius are estimates.",
+    "The 2025 view shows a richer blue frontage with narrow pinstripes, the restaurant name on its projecting board and blinds, and simplified lettering above the corner. The decorative iron guards vary in height. Keep the entrance leaves closed behind the new panes.",
+    "The former shallow dining displays give way to rooms spanning multiple bays. The operator’s Cambridge photographs show the yellow seating around the corner, globe pendants, half curtains, blue panelling and curved red counter with a bottle gantry. Their placement, the division between seating areas and room depths are estimates.",
+    "The outdoor tables and low blue screens are concentrated at the wider end to keep the entrances and turn into Thompson’s Lane clear. The number and positions vary between photographs."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1121967_II_21,_22,_23,_24,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The full row, rounded corner, blue blinds, frontage signs, curtains, screens and pavement seating."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1121967",
+      "description": "Historic England, 21–24 Bridge Street. The listing records the gault front, first-floor grilles, older shop bays at Nos. 21–22, parapet band and hidden slate roof."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240919/179/SJYFCJDXH5R00/7x4wyd6od59zxl8y.pdf#page=7",
+      "description": "Pegasus Group, built heritage statement, July 2024. The works schedule specifies the blue timber finish, gold lettering, striped canopies, menu cases, bar and screens."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240919/179/SJYFCJDXH5R00/7x4wyd6od59zxl8y.pdf#page=14",
+      "description": "Pegasus Group, plates 6–13. Photographs before the refurbishment locate the entrances and the internal openings connecting the houses."
+    },
+    {
+      "url": "https://www.cote.co.uk/restaurant/cambridge",
+      "description": "Côte Brasserie Cambridge. The operator confirms the 21–24 Bridge Street address and outdoor service, and illustrates the current dining rooms."
+    },
+    {
+      "url": "https://www.cote.co.uk/_next/image?url=https%3A%2F%2Fcote-renaissance-be.azurewebsites.net%2Fwp-content%2Fuploads%2F2024%2F06%2Fweb__05__cote-brasserie__interiors__cambridge-2024.jpg&w=1080&q=75",
+      "description": "Côte, Cambridge gallery. The approach to Nos. 21–22, with the amber pendants, menu board and café tables. The gallery filenames include 2024, without precise capture dates."
+    },
+    {
+      "url": "https://www.cote.co.uk/_next/image?url=https%3A%2F%2Fcote-renaissance-be.azurewebsites.net%2Fwp-content%2Fuploads%2F2024%2F06%2Fweb__15__cote-brasserie__interiors__cambridge-2024.jpg&w=1080&q=75",
+      "description": "Côte, Cambridge gallery. Yellow seating wraps around the two windows below the pendants and café curtains."
+    },
+    {
+      "url": "https://www.cote.co.uk/_next/image?url=https%3A%2F%2Fcote-renaissance-be.azurewebsites.net%2Fwp-content%2Fuploads%2F2024%2F06%2Fweb__41__cote-brasserie__interiors__cambridge-2024.jpg&w=1920&q=75",
+      "description": "Côte, Cambridge gallery. Red fluted bar, marble top, lamps, stemware and blue chairs."
+    },
+    {
+      "url": "https://www.cote.co.uk/_next/image?url=https%3A%2F%2Fcote-renaissance-be.azurewebsites.net%2Fwp-content%2Fuploads%2F2024%2F06%2Fweb__43__cote-brasserie__interiors__cambridge-2024.jpg&w=1080&q=75",
+      "description": "Côte, Cambridge gallery. Counter and gantry, doorways connecting dining areas and timber floor."
+    }
+  ],
+  "photoViews": [
+    "commons-173040358#streets-bz/cbr-corner",
+    "commons-173040358#streets-bz/cbr-corner-4x",
+    "ref-46002ea82dc7e08c#streets-bz/cbr-tables",
+    "ref-46002ea82dc7e08c#streets-bz/cbr-tables-4x"
   ]
 }

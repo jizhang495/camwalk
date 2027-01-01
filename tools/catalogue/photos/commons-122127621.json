@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127621",
+  "url": "https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg",
+  "page": 122127621,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "5c070667c3b6479952950faadeb397a3afdc3b7e15453c236cde466ef355d1c9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a5/10_Bridge_Street%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bu/rcs-corner": {
+      "name": "Bridge Street · at the Round Church Street junction",
+      "targets": [
+        "w1288750542"
+      ],
+      "cameraBlock": "B465",
+      "fit": "estimated",
+      "note": "Compare the salon lettering and arched windows on both streets, oriel, gable and dormers. The 2022 camera has been fitted against both faces. The outer edges of the corner and the sightline to the café differ slightly. Source credit Smb1001 · 14 August 2022 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.105,-495.33],
+        "view": [73.9368266253818,-506.3287143665098],
+        "heading": 359.124,
+        "pitch": 0.16547,
+        "vfov": 50.2,
+        "zoom": 1.6380677146041531,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.337809333920478,
+        "eyeY": 4.867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b74d5129341bea041a6bb931ebfd1e2b6cee145915401ba3170dacb1c7fc419",
+          "elevation": 3.529190666079522,
+          "absoluteEye": 4.867
+        },
+        {
+          "version": "after",
+          "sha256": "d64bccb7be720a018dd52a513ff2aae8237835489528a4c3165d7bd0f6482e33",
+          "elevation": 3.529190666079522,
+          "absoluteEye": 4.867
+        }
+      ]
+    },
+    "streets-bu/rcs-corner-4x": {
+      "name": "No. 10 · salon reception · 4×",
+      "targets": [
+        "w1288750542"
+      ],
+      "role": "support",
+      "cameraBlock": "B465",
+      "status": "Zoom control",
+      "note": "From the same position. Check the glass entry door, brick piers, salon reception and bay below the oriel. Source credit Smb1001 · 14 August 2022 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [74.105,-495.33],
+        "view": [71.03646656174331,-505.8933376609053],
+        "heading": 343.802,
+        "pitch": -0.00675,
+        "vfov": 13.359,
+        "zoom": 6.55217410943688,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.337809333920478,
+        "eyeY": 4.867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b568f44bb28639cc66d1cfd006954e95d6d81f5eec58d1102ed344eaf91cb393",
+          "elevation": 3.529190666079522,
+          "absoluteEye": 4.867
+        },
+        {
+          "version": "after",
+          "sha256": "014cca6762742ef8e980028f84387645687c85a9b1023984a6893b712b692f68",
+          "elevation": 3.529190666079522,
+          "absoluteEye": 4.867
+        }
+      ]
+    }
+  }
+}

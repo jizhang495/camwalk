@@ -1,0 +1,96 @@
+{
+  "id": "ref-92cd0673bc6d36e9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3b1a77f8-fccf-4e25-9b15-902ee0efa902",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/cf4fa5cbb/40870080/cf4fa5cbb8ff94ee78078274c860a575.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "92cd0673bc6d36e94d7cee32bfbd8528b799e2f890ae69021b30223f7b7829e5",
+  "width": 1024,
+  "height": 636,
+  "views": {
+    "streets-cg/highfieldovals": {
+      "name": "26 and 28 Highfield Avenue, contrasting bays and oval front light",
+      "targets": [
+        "w430531499",
+        "w170756146",
+        "w170756167"
+      ],
+      "context": [
+        "w4075971",
+        "w170756170"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The 2016 frontage shows the entrance, dark frames, fence and adjoining house. Match the gables, party stack and door. The 2024 view at No. 30 supersedes the garage paint and roof treatment. The archive dates the listing only. Source credit Rightmove, 28 Highfield Avenue, March 2016 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [650.37,-2066.04],
+        "view": [659.2384515430624,-2059.5322686573313],
+        "heading": 126.27148,
+        "pitch": 0.086575,
+        "rollDeg": -0.832711,
+        "vfov": 46.799623,
+        "zoom": 1.773204052616876,
+        "viewSize": [1024,636],
+        "eyeHeight": 2.002523740673066,
+        "eyeY": 9.4589
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0602650b3497b43968c6c854c4b9b434b4a6d547f86afe941a724749bbbac5cd",
+          "elevation": 7.456376259326934,
+          "absoluteEye": 9.4589
+        },
+        {
+          "version": "after",
+          "sha256": "34296d74773ce6aaae4ee2e2e442c3d279e22eac9cc945b88219f72f3a12a64e",
+          "elevation": 7.456376259326934,
+          "absoluteEye": 9.4589
+        }
+      ]
+    },
+    "streets-cg/highfieldovals-4x": {
+      "name": "No. 28 pediment and oval glazed door",
+      "targets": [
+        "w430531499"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971",
+        "w170756170"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same matched view. Photograph date unknown. Source credit Rightmove, 28 Highfield Avenue, March 2016 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [650.37,-2066.04],
+        "view": [659.2384515430624,-2059.5322686573313],
+        "heading": 126.27148,
+        "pitch": 0.086575,
+        "rollDeg": -0.832711,
+        "vfov": 12.34891,
+        "zoom": 7.092816464597603,
+        "viewSize": [1024,636],
+        "eyeHeight": 2.002523740673066,
+        "eyeY": 9.4589
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9521a9719a975013d71d188e6f4c6aba86a417fa2c62d33fbf248b0f19751db0",
+          "elevation": 7.456376259326934,
+          "absoluteEye": 9.4589
+        },
+        {
+          "version": "after",
+          "sha256": "244d9a6551c7461d751eac3eb8b7c8237fc050cf88e7a63e85e202caf8e98cf6",
+          "elevation": 7.456376259326934,
+          "absoluteEye": 9.4589
+        }
+      ]
+    }
+  }
+}

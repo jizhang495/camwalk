@@ -1,0 +1,56 @@
+{
+  "id": "ref-30fd01159e147c4a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/070b1a35d/128253146/070b1a35df158a9e900803c0423dc935.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "41161019a7e1e4a03a4b0c40a255a4427eddd97d19b354a95406740a33674e7f",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bc/og13": {
+      "name": "Graham Road · rendered and brick townhouses beside the guided busway",
+      "targets": [
+        "w869928202",
+        "w869928203",
+        "w869928201",
+        "w869928200"
+      ],
+      "context": [
+        "w206882130",
+        "w42582139",
+        "w71556441"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the change of render, central door, paired vertical lights, eaves and sill band of numbers 9–15. A March 2015 Cheffins brochure shows a matching facade with a lower hedge. This undated photograph is consistent with later growth. The sightline crosses the guided busway. This is a view only. Source credit 13 Graham Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [592.045518,-3390.713794],
+        "view": [585.8013715004917,-3399.769766310728],
+        "heading": 325.413507,
+        "pitch": 0.141822,
+        "vfov": 60.308916,
+        "zoom": 1.3208135220127155,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.664996772382855,
+        "eyeY": 8.172897
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb48d836b418ee8d05808ad35683262d0154de44473343216033c02b677a7f7b",
+          "elevation": 6.507900227617146,
+          "absoluteEye": 8.172897
+        },
+        {
+          "version": "after",
+          "sha256": "430e575100bbb584f9c4176bb45035af30f3aaf8bb4f3647859a264ec94ec755",
+          "elevation": 6.507900227617146,
+          "absoluteEye": 8.172897
+        }
+      ]
+    }
+  }
+}

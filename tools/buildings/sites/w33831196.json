@@ -1,0 +1,42 @@
+{
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/302-cambridge-science-park-milton/349710/",
+      "description": "Bidwells, Building 302. The letting details identify two open office floors with a central core and shared foyer."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=42",
+      "description": "Cambridge Science Park signage submission, November 2025, X016. The existing sign photograph predates the former occupier’s change of registered address."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/07371283/filing-history",
+      "description": "Companies House, AD01 filing dated 27 April 2026. Huawei Technologies Research & Development (UK) changed its registered office from 302 to 22 Cambridge Science Park. The older tenant sign is omitted."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/300-cambridge-science-park-cambridge_295263/projects-3-03.jpg",
+      "description": "Bidwells, Building 300 gallery. The entrance to 302 is visible on the far side of the court. The photograph bears an older tenant name."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/science-park-set-for-summer-upgrade/",
+      "description": "Cambridge Science Park, summer 2026 wayfinding programme. The new sign locations are unconfirmed here."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026, PDF p. 29. The existing building schedule confirms two storeys. The area in the schedule differs from the mapped outline and is not used to scale the walls."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The tall piers and banded masonry face w237378904. The window count, chimney, drainage, clipped hedge, tree and unseen elevations are estimates. Environment Agency TL4560 samples informed the two roof ridges. The old tenant sign and proposed replacement are both omitted.",
+    "The small foyer is inferred from the letting description and entrance photograph. Its seat, light and doorway alignment are estimates. Both office floors stay private."
+  ],
+  "photoViews": [
+    "ref-c17df9d09b9354e8#streets-ce/cy-302-flank",
+    "ref-db2f844af088f780#streets-ce/cy-300-west"
+  ]
+}

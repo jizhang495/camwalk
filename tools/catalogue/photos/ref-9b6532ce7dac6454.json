@@ -1,0 +1,55 @@
+{
+  "id": "ref-9b6532ce7dac6454",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e7befd84-5f14-458e-897e-07d85b7a9bd3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c56ea44ea/126742952/c56ea44ea3672baf777960cc23ff0b78_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ecea95ede0b73da3b903fc75ece3e0eae204e77db2261d8c974f9683b0a5196f",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad31": {
+      "name": "Badminton Close, pale pitched porch and tiled return",
+      "targets": [
+        "w190432066",
+        "w163129706"
+      ],
+      "context": [
+        "w4076120",
+        "w163129718",
+        "w163129728",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The adjoining house has a long tiled lean-to and two rooflights absent in the older archive. Compare these against the EA survey and retain the paired garage spacing. The photograph is undated. Source credit Rightmove, 31 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.8604,-2247.414],
+        "view": [-403.0685402152841,-2252.4259339537216],
+        "heading": 62.8945,
+        "pitch": -0.01168,
+        "vfov": 62.7835,
+        "zoom": 1.2574905259202411,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.628352712130546,
+        "eyeY": 10.3722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a7df9cf06abac1173fe10399f1293e6477404304ad503e1def2db1bffe712e7",
+          "elevation": 8.743847287869453,
+          "absoluteEye": 10.3722
+        },
+        {
+          "version": "after",
+          "sha256": "d09941f9254bf4707ba2abbf1ad622476dec4386d642582047ebf89190955612",
+          "elevation": 8.743847287869453,
+          "absoluteEye": 10.3722
+        }
+      ]
+    }
+  }
+}

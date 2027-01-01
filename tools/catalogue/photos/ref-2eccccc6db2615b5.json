@@ -1,0 +1,93 @@
+{
+  "id": "ref-2eccccc6db2615b5",
+  "url": "https://www.cambridge.gov.uk/rawlyn-court-sheltered-housing-scheme",
+  "aliases": [
+    "https://www.cambridge.gov.uk/media/t1xlfgm1/rawlyn-court-01-720x480.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a016e7e50151f71a4cdf3d8f4069e353bbf89422882f0e6c5dfe365aee494bad",
+  "width": 720,
+  "height": 480,
+  "views": {
+    "streets-bl/rawlyn": {
+      "name": "Rawlyn Court · South entrance and private forecourt",
+      "targets": [
+        "r2257447"
+      ],
+      "context": [
+        "w3752187",
+        "w30162519"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The council’s undated photograph faces the entrance canopy. Fitted from the projecting right wing, eaves, door, ramp rail and car park boundary. The lens is about 2.05 m above the fitted game terrain. Roof heights and paving fall are approximate. Source credit Cambridge City Council · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2929.51704,-834.63959],
+        "view": [2930.432862596237,-845.6013995665005],
+        "heading": 4.77578,
+        "pitch": -0.02300014,
+        "rollDeg": 1.04852,
+        "vfov": 35.21565,
+        "zoom": 2.4177754316158846,
+        "viewSize": [1080,720],
+        "eyeHeight": 2.0510502708408325,
+        "eyeY": 8.41984
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a3a817bdb1c8799b7c515a7919e9ada4ead01cdb3f1394729a457e9e5923dae",
+          "elevation": 6.368789729159168,
+          "absoluteEye": 8.41984
+        },
+        {
+          "version": "after",
+          "sha256": "2652cdb6361e29bb9f8b12f8006cfa38932567f293dfcefbddf5475ff63070ee",
+          "elevation": 6.368789729159168,
+          "absoluteEye": 8.41984
+        }
+      ]
+    },
+    "streets-bl/rawlyn-4x": {
+      "name": "Rawlyn Court · Canopy and handrails · 4×",
+      "targets": [
+        "r2257447"
+      ],
+      "role": "support",
+      "context": [
+        "w3752187",
+        "w30162519"
+      ],
+      "cameraBlock": "B423",
+      "status": "Zoom control",
+      "note": "Centred on the glazed door behind the metal canopy to check the landing, guard and the relationship of the two roof pitches. Source credit Cambridge City Council · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2929.51704,-834.63959],
+        "view": [2930.14787910038,-845.6214861035621],
+        "heading": 3.28766,
+        "pitch": -0.0201,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1080,720],
+        "eyeHeight": 2.0510502708408325,
+        "eyeY": 8.41984
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71accc5fec998307d7dfb79b2dc459f6cd376eea8cc92ade82039dbe38475503",
+          "elevation": 6.368789729159168,
+          "absoluteEye": 8.41984
+        },
+        {
+          "version": "after",
+          "sha256": "922c6b159d65a15c966ea2575b835bb0bf64470763e1ec989c2d580c342f7097",
+          "elevation": 6.368789729159168,
+          "absoluteEye": 8.41984
+        }
+      ]
+    }
+  }
+}

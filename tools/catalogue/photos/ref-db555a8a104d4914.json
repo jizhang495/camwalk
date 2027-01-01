@@ -1,0 +1,49 @@
+{
+  "id": "ref-db555a8a104d4914",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=116&viewrect=671,213,350,262",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2c36ae88031f7a4e414b0122db974d86e93898abfe87657b6e6a3e26c584944b",
+  "width": 1027,
+  "height": 768,
+  "views": {
+    "streets-cg/phf-pens": {
+      "name": "Concrete pens across the short partitions",
+      "targets": [
+        "w155194963"
+      ],
+      "context": [
+        "w155194945",
+        "w155194958"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated photograph in the September 2025 report. The survey plan on PDF p.106 identifies the buildings. Estimated eye height on the private farm. The low wall tops, open bays and pair of distant ventilation outlets constrain the camera. Identifying the shelter as the south-east row is an estimate. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.116, sheet 30, the low concrete pens and open-fronted shelters.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2770.78837,-2747.7192],
+        "view": [-2767.3056506060957,-2758.153310677165],
+        "heading": 18.458087,
+        "pitch": -0.0540079,
+        "vfov": 54.362878,
+        "zoom": 1.4942472998360974,
+        "viewSize": [1027,768],
+        "eyeHeight": 1.5689330650407154,
+        "eyeY": 10.75738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0baf69403a8456760d20d3c6b3678ad929e344ff98f3ec1b68ee7caad7533b7b",
+          "elevation": 9.188446934959284,
+          "absoluteEye": 10.75738
+        },
+        {
+          "version": "after",
+          "sha256": "fcc17024e7cd88f6795c65e9bf87281f56417e3e1d712ae84fbdef1f423da66f",
+          "elevation": 9.188446934959284,
+          "absoluteEye": 10.75738
+        }
+      ]
+    }
+  }
+}

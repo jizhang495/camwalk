@@ -1,0 +1,103 @@
+{
+  "id": "commons-149915810",
+  "url": "https://commons.wikimedia.org/wiki/File:West_Cambridge_Site_-_Innes_Building_-_geograph.org.uk_-_6438071.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438071"
+  ],
+  "page": 149915810,
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b93a326eca5d55e4ceccf763970ffd9c6e01c701c4aadb7fca95ed7ad3388277",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/West_Cambridge_Site_-_Innes_Building_-_geograph.org.uk_-_6438071.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-bk/mwest": {
+      "name": "Materials Science, west end of the Charles Babbage Road façade",
+      "targets": [
+        "w269589749"
+      ],
+      "context": [
+        "w164365677",
+        "w164365690",
+        "w164365692",
+        "w164365693",
+        "w1575394640"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "The title and northward bearing on Geograph are erroneous. The 2026 Materials Science report, page 32, confirms the three fin bands and slit beside them. The same photographer’s 6438069 shows their join to the north laboratories. Look south over the three mapped planting beds to W107-A. Fit the tall slit, brick parapet and glazing. Bed corners, foliage and viewpoint remain approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2275.90695799,-665.1292825],
+        "view": [-2277.3699617042157,-654.2270065847523],
+        "heading": 187.64300496,
+        "pitch": 0.0664,
+        "rollDeg": 0.37,
+        "vfov": 36.45380812,
+        "zoom": 2.330150089782422,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.62,
+        "eyeY": 16.49765573447945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e06660e9be2e123dfdc1990970f00c1c980f29b914be67d791f3c10c8204b13e",
+          "elevation": 14.87765573447945
+        },
+        {
+          "version": "after",
+          "sha256": "99364690bca44b269f9cdae699cf0ce192ad6d2d3dc6130534c46de26fd31cf4",
+          "elevation": 14.87765573447945,
+          "absoluteEye": 16.49765573447945
+        }
+      ]
+    },
+    "streets-bk/mwest-4x": {
+      "name": "Materials Science, west entrance and fin bands · 4×",
+      "targets": [
+        "w269589749"
+      ],
+      "role": "support",
+      "context": [
+        "w164365677",
+        "w164365690",
+        "w164365692",
+        "w164365693",
+        "w1575394640"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "The title and northward bearing on Geograph are erroneous. The 2026 Materials Science report, page 32, confirms the three fin bands and slit beside them. The same photographer’s 6438069 shows their join to the north laboratories. Look south over the three mapped planting beds to W107-A. Fit the tall slit, brick parapet and glazing. Bed corners, foliage and viewpoint remain approximate. Centre the bronze fins and entrance glazing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2275.90695799,-665.1292825],
+        "view": [-2276.381977069625,-654.1395437918236],
+        "heading": 182.47500496,
+        "pitch": 0.14,
+        "rollDeg": 0.37,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.62,
+        "eyeY": 16.49765573447945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "954bb351c7195e4431c7b38d45919fc5fd32d883cff8d572640bed72102366a9",
+          "elevation": 14.87765573447945
+        },
+        {
+          "version": "after",
+          "sha256": "f1a2092b3ecf77aec61177d414d77f1a638553c9842ee6886053b2354ca9dfa8",
+          "elevation": 14.87765573447945,
+          "absoluteEye": 16.49765573447945
+        }
+      ]
+    }
+  }
+}

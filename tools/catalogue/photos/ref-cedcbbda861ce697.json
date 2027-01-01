@@ -1,0 +1,87 @@
+{
+  "id": "ref-cedcbbda861ce697",
+  "url": "https://www.onthemarket.com/details/16308561/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea3e43268fa1eb87f9a08626feaccb20cf6e63206677abfd7070810dd3c00556",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/plc-south": {
+      "name": "Larchfield, southern gable and garden",
+      "targets": [
+        "w192966813"
+      ],
+      "context": [
+        "w176193793"
+      ],
+      "cameraBlock": "B617-04",
+      "fit": "estimated",
+      "note": "Garden view back north. Fit the south corner, two eaves, repeated upper window groups and white ground floor band. Very wide source with corrected verticals. The lawn height, tree positions and base of the wall behind the flower bed are approximate. Source credit Cooke Curtis & Co, Larchfield on Gough Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1295.521,532.021],
+        "view": [-1288.5499613060515,523.511909594588],
+        "heading": 39.325913,
+        "pitch": 0.060083,
+        "vfov": 84.363581,
+        "zoom": 0.8467844317016088,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.780006886071443,
+        "eyeY": 7.665938
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7868471634e567bdc42a9902a4d1e5c003beb6677bf78a1f4c213463d55d0738",
+          "elevation": 5.885931113928557,
+          "absoluteEye": 7.665938
+        },
+        {
+          "version": "after",
+          "sha256": "3ac91e7bcbbb8da4a45c6df5414d484df9483a13ab462ae0d6901f2bc6961f02",
+          "elevation": 5.885931113928557,
+          "absoluteEye": 7.665938
+        }
+      ]
+    },
+    "streets-cd/plc-south-4x": {
+      "name": "Larchfield, southern gable and garden at 4×",
+      "targets": [
+        "w192966813"
+      ],
+      "role": "support",
+      "context": [
+        "w176193793"
+      ],
+      "cameraBlock": "B617-04",
+      "status": "Zoom control",
+      "note": "Same view at 4×. Inspect the windows, white base and planting. Source credit Cooke Curtis & Co, Larchfield on Gough Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1295.521,532.021],
+        "view": [-1288.5499613060515,523.511909594588],
+        "heading": 39.325913,
+        "pitch": 0.060083,
+        "vfov": 25.528834,
+        "zoom": 3.387137702730701,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.780006886071443,
+        "eyeY": 7.665938
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a67ae7c43e806a82b662bc4980951f22bcbb0b086dc6b8599ada2409c1b8c57",
+          "elevation": 5.885931113928557,
+          "absoluteEye": 7.665938
+        },
+        {
+          "version": "after",
+          "sha256": "dfd2e22f431130f228fd884ea115bef1594cce90743001ca09dc1f4946c9a882",
+          "elevation": 5.885931113928557,
+          "absoluteEye": 7.665938
+        }
+      ]
+    }
+  }
+}

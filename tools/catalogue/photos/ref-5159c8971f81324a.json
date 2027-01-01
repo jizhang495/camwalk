@@ -1,0 +1,48 @@
+{
+  "id": "ref-5159c8971f81324a",
+  "url": "https://images.squarespace-cdn.com/content/v1/5b125ce189c1724aa3eaf1a7/1796034084983-RY9TTUT18681EB91KUCG/Objects+and+Artworks+-+Installation+Image.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "259042d0df389aab5a8f1f40d4f02218f3db5288b2667641cfedb988681ea033",
+  "width": 1800,
+  "height": 1350,
+  "views": {
+    "streets-bu/fdgnov": {
+      "name": "Gallery, looking towards the garden arch",
+      "targets": [
+        "w211713393"
+      ],
+      "context": [
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Operator installation view for Objects and Artworks, November–December 2026. Fit the arch springing and rear corner of the public room. Its position relative to the private house is inferred. Source credit Fen Ditton Gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3656.396,-1865.9386],
+        "view": [3645.5989407332745,-1863.835385510032],
+        "heading": 258.9771,
+        "pitch": -0.02417,
+        "vfov": 52.98615,
+        "zoom": 1.5394857805593198,
+        "viewSize": [1240,930],
+        "eyeHeight": 1.3700195015966905,
+        "eyeY": 8.4506
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e075a82e1955b92b4e5736abe38893c0a0d90aa3940ba296dc1cf08ba0ee1d16",
+          "elevation": 7.080580498403309,
+          "absoluteEye": 8.4506
+        },
+        {
+          "version": "after",
+          "sha256": "2d1b9a5d4c1ab34199c45786da614e607061c63b0984491c35f6d2f7f9aeff2a",
+          "elevation": 7.080580498403309,
+          "absoluteEye": 8.4506
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import { rigid, terrain, type Kit } from '../kit'
+import { clippedHedge } from './clippedHedge'
 import { coat, dim } from './homeFinish'
 import { parkedCar } from './parking'
 import { along, boardFence, gardenWall, hedge, pave, pitched, shrub } from './placeParts'
@@ -56,6 +57,7 @@ export function edge(k: Kit, { kind, line, height, tint, depth = depths[kind], c
   else if (kind === 'wall')
     gardenWall(k, line, height, masonry(tint), masonry(coping ?? 'stone:#b8ae9c'), depth - 0.02)
   else if (kind === 'hedge') hedge(k, line, height, depth, tint)
+  else if (kind === 'privet') clippedHedge(k, line, height, depth, tint)
   else if (kind === 'leaves') thicket(k, line, depth, height, { sprays, core: [tint, dim(tint, 0.92), dim(tint, 1.08)] })
   else rails(k, line, height, masonry(tint), masonry(coping ?? 'stone:#b8ae9c'))
 }

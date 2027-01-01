@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "227–255 Osprey Drive",
+      "address": "227–255 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dac1a933-4a8f-419f-8a7c-2c34ed7ec0e1",
+      "windows": "Four storeys with tall framed lights and recessed entrances. A triple gallery wraps the corner. Narrow rear stair lights overlook the court and two covered parking bays."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dac1a933-4a8f-419f-8a7c-2c34ed7ec0e1",
+      "date": "2023-06-28",
+      "description": "Rightmove · 239 Osprey Drive, Cambridge. Exposure date from EXIF. From the play park, looking towards the door, dark railings and three narrow gallery bays. At the front are the red gate, swing frame and low play equipment."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d44fb1dd-e92a-49b9-8e54-18957ac2ed96",
+      "description": "Rightmove · 233 Osprey Drive, Cambridge. Eastern approach across the parallel paths by the green. A planted verge screens the entrance. Deep balconies flank the stair and the gallery projects at the far end."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f122df3c-951c-4e1e-a5be-f62212b6aef5",
+      "description": "Rightmove · 231 Osprey Drive, Cambridge. The corner viewed from the Osprey Drive bend. A side opening at the return of the gallery, private garden wall, pale block pavement and the small green opposite. The carriageway appears unfinished."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c61c8952-ac29-4213-b098-420de4258ea2",
+      "description": "Rightmove · 251 Osprey Drive, Cambridge. Raised view towards the Osprey Drive corner, with the three full-height galleries, staggered return beside the street, projecting brickwork, low garden rail and parallel cars."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97643da8-95b2-4e63-99ee-e20a5acec671",
+      "description": "Rightmove · 245 Osprey Drive, Cambridge. Aerial view from behind the flats. Shows the return of the parked bays into the building, window rhythm, parapets, low store, surface parking, triangular lawn and fixtures. Camera height is approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cfda9a6c-7783-4a89-b4f6-11a730b47a46",
+      "description": "Rightmove, 229 Osprey Drive. Interior view of the pale L-shaped seating, low wood table, pendant lights and dining area. The archive does not establish which street window serves this room."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The initial views from the path and the bend gave the right four storeys. Rows of broad horizontal windows and a grass surround concealed the entrances, full-height loggias and planting at the corner.",
+    "The first aerial view confirmed the L-shaped envelope but showed an empty lawn, an unbroken roof and no service doorways. The approach from the bend gave the same result.",
+    "Use the staggered front, metal railings, deep loggias and pale lintels visible across the play garden. The western stair and far end of the return are estimates. A closed ground-floor casement gives a partial view of the sitting room. Its exact unit and furnishings are unconfirmed. The glazing and entrances stay private.",
+    "The rear aerial photograph sets the private parking court, roof panels, low store and the triangular lawn at w1165487904. The store depth, number of parking bays and table on the lawn are estimates. The pavement and w1024568480 path alongside remain clear."
+  ],
+  "photoViews": [
+    "ref-0027234268cb26c3#streets-ca/may233",
+    "ref-35996f48f8d7b11e#streets-ca/may239",
+    "ref-4be595b5c20118d2#streets-ca/may231",
+    "ref-c80d3bc468e5d230#streets-ca/may245",
+    "ref-e501567038dbf68d#streets-ca/may251"
+  ]
+}

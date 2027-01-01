@@ -11,16 +11,30 @@
       "address": "17 Charles Babbage Road, Cambridge CB3 0FS",
       "source": "https://commons.wikimedia.org/wiki/File:Institute_for_Manufacturing,_Alan_Reece_Building,_Charles_Babbage_Road,_Cambridge.jpg",
       "windows": "Smb1001, 19 March 2022, CC BY-SA 4.0. The recessed upper terrace has two slim supports, full-height glazing behind a glass guard and a dark canopy below. Grouped upper lights have amber infill and metal brows. Five narrower windows and two doors face the lawn below the terrace. A further paired opening and a stepped area of blank render occupy the east end."
+    },
+    {
+      "name": "Alan Reece Building, north entrance and orange return",
+      "source": "https://commons.wikimedia.org/wiki/File:IfM.JPG",
+      "windows": "Rwh26, 1 May 2009. Deep charcoal cladding, a large amber window over pale lower lights on the east return, short silver-edged openings and a continuous orange strip above the projecting ground-floor shelter. Sika also shows this cladding (https://gbr.sika.com/dms/getdocument.get/a01767e0-a61b-40ca-8b60-29a7614817d8/Institute%20of%20Manufacture%20Cambridge.pdf#page=1)."
+    },
+    {
+      "name": "IfM controlled reception",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/institute-for-manufacturing",
+      "windows": "Four marked steps with rails and a separate ramp lead to a 1.39 m sliding pair. The second sliding leaf is 1.15 m wide. A card reader and intercom sit beside the entrance. The survey puts a two-height counter 5 m ahead and notes a touchscreen, fixed seating and a shiny floor."
     }
   ],
   "issues": [
     "The private step heads w164365666 and w164365664 and footway w164365675 indicate the reception bays. The door leaves, canopy, upper lights and rooflights are estimates within the 7.7–10.0 m Environment Agency roof range. OpenStreetMap n1762160378 places W074-B on the west side. Its finish is unknown.",
     "Reception controls access. The courtyard and street elevations are closed where w164365675 crosses the walls. https://www.building-estate-services.eng.cam.ac.uk/department-access-and-opening-hours",
     "The terrace width of 17.37 m was inferred from the pond view on outer edge 3. The 2.65 m setback, balcony furniture, panel finish, roof plant position and obscured western bays are estimates. The south thresholds sit about 0.8 m below the building's median corner level on the terrain grid.",
-    "The clear March sky affects the colour of the reflective terrace glazing. The bronze top lights could be partly in shadow. The east end of the glass guard looks darker, but its opacity and the writing on the small window cards are uncertain."
+    "The clear March sky affects the colour of the reflective terrace glazing. The bronze top lights could be partly in shadow. The east end of the glass guard looks darker, but its opacity and the writing on the small window cards are uncertain.",
+    "The 2019 Environment Agency returns suggest an upper line near 20.1 m above game water and a central strip near 22.9 m. The main fascia, soffit depth, narrow lights, planting and lower landing levels are estimates. The 2009 view predates the larger trees. The private steps, courtyard and mapped boundary remain closed.",
+    "The Institute’s anniversary page shows blue signage under the cantilever. The sign position, seating and inner partitions are inferred. AccessAble places canteen seating on the first floor and the serving counter on the second floor. Retain the pond-side furniture without assuming the counter sits directly behind it."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
-    "commons-116446479#architecture/u-ifm"
+    "commons-116446479#architecture/u-ifm",
+    "commons-8146498#streets-ce/ifmnorth",
+    "commons-8146498#streets-ce/ifmnorth-4x"
   ]
 }

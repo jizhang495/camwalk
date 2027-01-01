@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "15 The Green",
+      "address": "15 The Green, Cambridge CB4 1RP",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c67b2752-24fb-4c2e-9ffc-d5d68d1ef906",
+      "windows": "The white door has a semicircular light. A narrow first-floor casement sits on the gable above a gravelled side drive. A single-storey brick projection covers part of the return."
+    }
+  ],
+  "issues": [
+    "The haart photograph is in a December 2022 sale record. Its capture date is unknown. It shows the red brick gable and front windows, with planting across part of the lower façade. The obscured garden, side extension depth and rear lights are estimates. The dwelling stays private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface survey guides the ridge position and eaves heights."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3827901633a52af3#streets-ch/ger-green-15"
+  ]
+}

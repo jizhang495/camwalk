@@ -1,0 +1,51 @@
+{
+  "id": "ref-b8c3895332970a89",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b6001ab0-8fe3-4067-bb20-89f722915cf5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d7b637820/90810759/d7b63782092dd0c159d415a294dcf40e_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea4a58b102655d8115b82bb73c6fe133c46c47eb4c97de971f40a6ce7f8a04c9",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bz/deacon3": {
+      "name": "Garage pair at 3 Deacon Drive",
+      "targets": [
+        "w1165311978",
+        "w1165311979",
+        "w1165311977"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "The two doors to the left, the leading gable and the lamp place this short view. A twin link spans the wider gap between 1 and 3. The upper roof edge is close to the crop. Source credit Rightmove · 3 Deacon Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-777.801,4274.415],
+        "view": [-787.6348907095798,4269.486045393591],
+        "heading": 296.621,
+        "pitch": 0.21493,
+        "rollDeg": 0,
+        "vfov": 51.621,
+        "zoom": 1.5865500460632072,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.496741054177276,
+        "eyeY": 13.9
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8aaff01f0727266cf393d455c6daee0fe168ff3c2704c1df9f9eaf6f8e549c9",
+          "elevation": 12.403258945822724,
+          "absoluteEye": 13.9
+        },
+        {
+          "version": "after",
+          "sha256": "4e8551ddbe0a8f03ca6f138cdecde031acdae8f6bc5c97bededba9e40cda9022",
+          "elevation": 12.403258945822724,
+          "absoluteEye": 13.9
+        }
+      ]
+    }
+  }
+}

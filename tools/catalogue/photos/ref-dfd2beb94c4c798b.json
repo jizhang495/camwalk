@@ -1,0 +1,88 @@
+{
+  "id": "ref-dfd2beb94c4c798b",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819699.html",
+  "date": "2018-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9982ec8d839424e03d53b04d44eb71bae8836c54a24568aec3fc97f1afbae4d0",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-cg/psw-lodge": {
+      "name": "Swirles Court A from Pheasant Drive",
+      "targets": [
+        "w501347169"
+      ],
+      "context": [
+        "w501347156"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Approximate standing camera fitted to the mapped corners and roof heights. Compare six paired openings over the dark recessed lodge and the living room wrapped around the left corner. Tree sizes are inferred. Source credit © cambridge2000.com, Girton College, Swirles Court Building A, 18 April 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2157.00941,-1630.78606],
+        "view": [-2155.1390607638623,-1641.6258844328438],
+        "heading": 9.789665,
+        "pitch": 0.1663666,
+        "vfov": 30.972442,
+        "zoom": 2.769477887515548,
+        "viewSize": [960,720],
+        "eyeHeight": 1.6620924739581362,
+        "eyeY": 16.6568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e984d792cda195e074b4af6aeb6f0246c9b36bb09869ee5d70406340e0547d8",
+          "elevation": 14.994707526041864,
+          "absoluteEye": 16.6568
+        },
+        {
+          "version": "after",
+          "sha256": "dd4a7da387de51a727714616f76711ac9002ec86053bf5bcac6e41e851495f8b",
+          "elevation": 14.994707526041864,
+          "absoluteEye": 16.6568
+        }
+      ]
+    },
+    "streets-cg/psw-lodge-4x": {
+      "name": "Lodge overhang and perforated screens at 4×",
+      "targets": [
+        "w501347169"
+      ],
+      "role": "support",
+      "context": [
+        "w501347156"
+      ],
+      "cameraBlock": "B299",
+      "status": "Zoom control",
+      "note": "Link only. Same centre and lens zoomed 4× for the pale shutters, grouped opening lights and recessed jambs. Source credit © cambridge2000.com, Girton College, Swirles Court Building A, 18 April 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2157.00941,-1630.78606],
+        "view": [-2155.1390607638623,-1641.6258844328438],
+        "heading": 9.789665,
+        "pitch": 0.1663666,
+        "vfov": 7.924686,
+        "zoom": 11.07791224447937,
+        "viewSize": [960,720],
+        "eyeHeight": 1.6620924739581362,
+        "eyeY": 16.6568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c5dcfe8a58965982e7ccf3052f0081bd7c4ef8ea96042406280963cef51698fb",
+          "elevation": 14.994707526041864,
+          "absoluteEye": 16.6568
+        },
+        {
+          "version": "after",
+          "sha256": "c493803b01d5a4e498a60013a9a3b806c4f0c68872756baa346d59be38b8aa95",
+          "elevation": 14.994707526041864,
+          "absoluteEye": 16.6568
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-37939ffb519e1112",
+  "url": "https://www.rightmove.co.uk/house-prices/details/52620ffa-fc72-43f6-ad73-ea702ee5d656",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f2f0a0bc7/88055391/f2f0a0bc7c7c6bb50624f8d02712ee4a_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e92e77d9990e2e2ee3da88e2ce1f5e14b89994ad168b3ec7e5bf2f3ede50c199",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bk/ger-64": {
+      "name": "Green End Road at No. 64",
+      "targets": [
+        "w131219845",
+        "w876585936",
+        "w131219840",
+        "w131219849"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Square bays, porch arches and the garden divide locate this May to August 2026 listing. The visible arch at the left edge corroborates No. 62. The exact image date and depth of the front planting are uncertain. The side of the box dormer at No. 68 appears above the shrubs. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2112.2715,-2326.3292],
+        "view": [2121.948592928621,-2331.559292967704],
+        "heading": 61.6105,
+        "pitch": 0.06445,
+        "vfov": 49.7711,
+        "zoom": 1.6541567424683474,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.887236630901696
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "add8eee8471769e03ea6e190037ccf60167bace6d1b9c1e4936e1c162e6e3875",
+          "elevation": 3.267236630901696
+        },
+        {
+          "version": "after",
+          "sha256": "8bf7bb4d6c59b132e52b32b405460d17beeff87704b2acf3e7ec1cd2bed5cfa2",
+          "elevation": 3.267236630901696,
+          "absoluteEye": 4.887236630901696
+        }
+      ]
+    }
+  }
+}

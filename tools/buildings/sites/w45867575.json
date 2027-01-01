@@ -1,0 +1,48 @@
+{
+  "references": [
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2026/08/HE_Student_Handbook_2026-27.pdf#page=3",
+      "description": "Cambridge Regional College, Higher Education Student Handbook 2026–27, PDF p. 3. The pond view shows the teal sign, concrete seats and clipped hedge below the deep canopy and long strip of high windows."
+    },
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2025/08/Adult_Student-Handbook-2025-26.pdf#page=4",
+      "description": "Cambridge Regional College, Adult Learners Handbook 2025–26, PDF p. 4. The entrance photograph shows the teal fascia below the high timber canopy, dark frames, glass doors and short metal posts."
+    },
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2026/07/HE_Prospectus2027_WEB.pdf#page=30",
+      "description": "Cambridge Regional College, Higher Education Prospectus 2027/28, PDF p. 30. The wider view shows the glass return, steel sunshade, banner on the recessed buff wall and concrete seats with reflective ends."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/wp-content/uploads/2025/10/CRC_Hiring-List_25_WEB.pdf#page=5",
+      "description": "Cambridge Regional College, 2025 campus hire guide, PDF p. 5. The plan places reception at the junction of A and B, with the sports halls on the eastern side."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/gym-sports-centre/",
+      "description": "The Park describes the two sports halls, gym membership and facilities for hire at the campus."
+    },
+    {
+      "url": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2021-11/NECAAPEBTownscapeAssessmentNov21V1.pdf#page=64",
+      "description": "The North East Cambridge townscape assessment describes the diagonal approach over the pond and mature planting."
+    },
+    {
+      "url": "https://capturingcambridge.org/places-in-south-cambridgeshire/milton/cambridge-regional-college-crc/",
+      "description": "Capturing Cambridge identifies Powell and Moya as the architects of the first two phases of the campus, built in 1991–95."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The college handbooks give publication years only. The mapped outline and Environment Agency TL4560 samples inform the tall halls, low connecting roof and glazed lantern at about 13 m. The rear and side elevations and the divided windows are estimates.",
+    "The pond sign and seats follow the handbook photograph. The nearest trees, clipped planting, parking bays and exact offsets from the water are inferred. The eastern canopy support sits inside the path to leave the route around the building clear.",
+    "The diagonal path, bridge and covered walk remain open. The gym and halls stay closed. The visible reception area is modelled on Block B."
+  ],
+  "photoViews": [
+    "ref-75ebaa1946faa802#streets-ca/cy-crc-approach",
+    "ref-b0c078450b3677a1#streets-ca/cy-crc-front",
+    "ref-e0bc2bd4a7a69602#streets-ca/cy-crc-sign"
+  ]
+}

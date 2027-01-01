@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 30 Lingholme Close sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e9cc66c6-9c77-4343-be0b-7c71947b023b",
+      "windows": "The next garage is visible immediately to the left of the porch at No. 30. The dark upper boarding and wider casement repeat one bay to the left, in the same order."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The two western bays share a 9.15 m ridge and about 6.65 m of width apiece."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the adjoining front is partly visible. Finish, exact door width and threshold are estimates. Both garage and house stay private."
+  ],
+  "photoViews": [
+    "ref-42ab997f0ddaa117#streets-cg/pling30"
+  ]
+}

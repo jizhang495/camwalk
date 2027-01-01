@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928205",
+      "description": "Mapped footprint of w869928205. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 3 Graham Road. The adjoining wall and continuous ridge with no. 1 support a low slate pitch above three floors. Use the alternating brick and pale-blue spandrels found on the busway terrace.",
+    "This is a comparison with nos. 13 and 15. The photograph does not establish the finish of this individual house. The aperture pattern and door position are estimates."
+  ]
+}

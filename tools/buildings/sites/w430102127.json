@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "159 Green End Road",
+      "address": "159 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/99715d80-4735-4860-956a-770cdb038b0f",
+      "windows": "The archive for No. 161 shows a red tiled hip and chimney at the far end of the adjoining bungalow pair. A narrow strip of buff masonry is visible over the fence."
+    }
+  ],
+  "issues": [
+    "The roof survey supports the low shared mass. The front windows, door, boundary and finishes are inferred. A separate walking control covers the corner at Evergreens."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s59938/22-00469-FUL%20157%20Green%20End%20Road%20final.pdf#page=2",
+      "description": "The 2022 committee report distinguishes the existing bungalow plot from proposed work behind it."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain model difference distinguishes two low pairs either side of Evergreens."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-83efd9d6d9c0f67b#streets-bu/ger-161"
+  ]
+}

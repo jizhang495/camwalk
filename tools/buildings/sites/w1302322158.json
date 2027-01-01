@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, recessed middle gable facing the east lawn",
+      "source": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "windows": "A narrow casement is tucked against the left return. The taller pair is to its right, reversing the arrangement on w1302322159."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "description": "Billy Bolton, garden photograph 186, published in Apache Capital’s July 2026 announcement. The exposure date is unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The photograph shows the central ridge behind the projecting gable. Keeping that step is important because it hides part of the small upper light at the gate. The tall window is visible above the change in direction of the timber screen.",
+    "The garden doors are mostly hidden. Their width and bronze edging follow the two houses nearer the camera. The patio, screen depth and inside rooms cannot be checked directly."
+  ],
+  "photoViews": [
+    "ref-af9e1f33577a8855#streets-bq-current/pay-court",
+    "ref-af9e1f33577a8855#streets-bq-current/pay-court-4x"
+  ]
+}

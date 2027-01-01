@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/15edf5a0-e92e-4e0e-9a55-752f09716e25",
+      "description": "51 Aster Way, Cambridge via Rightmove. Photograph undated. The path turning by no. 63."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/774b05c0-2793-4528-8594-b370188e2d7f",
+      "description": "67 Aster Way, Cambridge via Rightmove. Photograph undated. White dormer between the trees."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262521915",
+      "description": "Mapped footprint of w262521915. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 63 Aster Way. The view from the green gives the tall blank side gable, chimney and blue entrance panel. Beyond it a short row projects seven metres forward of the flats.",
+    "The photo from no. 67 shows the roof and one opening of this end. Door width and colour under the shadow of the projecting blue surround are estimated."
+  ],
+  "photoViews": [
+    "ref-b4233d135231181d#streets-bp-current/oa51",
+    "ref-b686beb4282cd97a#streets-bp-current/oa67"
+  ]
+}

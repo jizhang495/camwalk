@@ -1,0 +1,81 @@
+{
+  "id": "ref-ec0f26e6f836a54b",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ec0f26e6f836a54b5be13709b32e836ec4512debd560ab0a17a2ab9e6d3fa230",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-cg/pstuke-east": {
+      "name": "1 Stukeley Close, east lawn and covered front door",
+      "targets": [
+        "w176178449"
+      ],
+      "cameraBlock": "B628-R1",
+      "fit": "estimated",
+      "note": "Fit to the red-brown tile roofs, dormer between the two gables, contrasting cart lodge and main chimney. Perspective and the edge of the hedge are approximate. The listing appeared in October 2026. Photograph undated. Private grounds. Source credit Cheffins, Stukeley Close, brochure page 7, east lawn and covered front door.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1321.366,564.718],
+        "view": [-1330.5600195799602,570.7570399868941],
+        "heading": 236.701315,
+        "pitch": 0.038808,
+        "vfov": 54.524403,
+        "zoom": 1.4890782986300557,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.7829079428315158,
+        "eyeY": 7.374375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ea5c5ad7127c905dcdfb26e74a4c0afdeda907f5ef4a320ffba768037cb487d",
+          "elevation": 5.591467057168484,
+          "absoluteEye": 7.374375
+        },
+        {
+          "version": "after",
+          "sha256": "4f1409ace259232b846c4b660bf3ef17941e0ca7cf0c92c2797718b7fccf9b1b",
+          "elevation": 5.591467057168484,
+          "absoluteEye": 7.374375
+        }
+      ]
+    },
+    "streets-cg/pstuke-east-4x": {
+      "name": "1 Stukeley Close, east lawn and covered front door at 4×",
+      "targets": [
+        "w176178449"
+      ],
+      "role": "support",
+      "cameraBlock": "B628-R1",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Check the tiled entrance canopy, pale boards and narrow landing window. Source credit Cheffins, Stukeley Close, brochure page 7, east lawn and covered front door.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1321.366,564.718],
+        "view": [-1330.5600195799602,570.7570399868941],
+        "heading": 236.701315,
+        "pitch": 0.038808,
+        "vfov": 14.681491,
+        "zoom": 5.956313000784795,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.7829079428315158,
+        "eyeY": 7.374375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ddf1e7cf9c5b423eea6d8e8624675b24518266eeeb42b528bc64abac755373c",
+          "elevation": 5.591467057168484,
+          "absoluteEye": 7.374375
+        },
+        {
+          "version": "after",
+          "sha256": "6e6535b95736ba61143b290292893fb2dcb7768a10adda264526ed59888805c6",
+          "elevation": 5.591467057168484,
+          "absoluteEye": 7.374375
+        }
+      ]
+    }
+  }
+}

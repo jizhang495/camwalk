@@ -2,7 +2,7 @@ import type { BuildingDetail, Elevation } from './types'
 import type { Kit } from '../kit'
 import { near } from './regionalDetails'
 import { panel, reveal, sheet } from '../regional/westCambridgeLabs'
-import { laboratoryEntry } from '../regional/engineeringGlazing'
+import { civilWest } from './civilFoyer'
 
 // Grimshaw and RHP, 2019. The cast shadows come from fins on the outer faces.
 // The narrow court catches light through its uninterrupted upper glazing.
@@ -104,13 +104,24 @@ const model: BuildingDetail = {
   roofRise: 0,
   wall: grey,
   roof: 'grass:#8e9264',
+  shopOpenings: [
+    {
+      from: [-1587, -769.1],
+      to: [-1599.6, -721.3],
+      span: [5 / 16, 9 / 16],
+      head: 4.835,
+    },
+  ],
   facade(k, face) {
     const { a, b, w, h } = face
     if (a[1] > -722 && b[1] > -722) {
       southEnd(k, face)
       return true
     }
-    const arrival = near(a, -1587, -769.1)
+    if (near(a, -1587, -769.1)) {
+      civilWest(k, w, h)
+      return true
+    }
     const court = [
       [-1578.8, -751],
       [-1569.3, -748.5],
@@ -121,7 +132,6 @@ const model: BuildingDetail = {
     if (w < 4) return true
     const bays = Math.max(2, Math.round(w / 3.04)),
       span = w / bays
-    const fin = arrival ? 'enamel:#1e302e' : trim
     for (const [row, base, rise] of [
       [0, 0, 5.1],
       [1, 5.1, 4.2],
@@ -132,12 +142,6 @@ const model: BuildingDetail = {
       k.box(0, base + rise - 0.19, 0.071, w, 0.33, 0.172, 'metal:#414b54')
       for (let i = 0; i < bays; i++) {
         const x = span * (i + 0.5 - bays / 2)
-        if (arrival && !row && Math.abs(x + span) < span * 1.03) continue
-        if (arrival && !row && i >= bays - 2) {
-          groundLights(k, x, span, [x - span / 2])
-          panel(k, x, 3.76, 0.045, span - 0.061, 2.18, 'glass:#263a41')
-          continue
-        }
         const solid = !court && row < 2 && (w < 10 || (i + row) % 6 === 0)
         panel(k, x, y, 0.03, span - 0.11, high, solid ? 'metal:#879398' : 'glass:#66818c')
         if (!solid) {
@@ -145,13 +149,10 @@ const model: BuildingDetail = {
           panel(k, x, y + high * 0.3, 0.056, span - 0.11, 0.064, 'metal:#3e4a50')
         }
         const depth = court ? 0.14 : 0.39
-        k.box(x - span / 2 + 0.044, y, depth / 2, 0.092, high + 0.4, depth, fin)
-        // The west fins have pale leading edges when seen head-on.
-        if (arrival) panel(k, x - span / 2 + 0.044, y, depth + 0.006, 0.092, high + 0.4, trim)
-        if (!court && !solid) k.box(x, y, 0.118, 0.064, high + 0.25, 0.255, fin)
+        k.box(x - span / 2 + 0.044, y, depth / 2, 0.092, high + 0.4, depth, trim)
+        if (!court && !solid) k.box(x, y, 0.118, 0.064, high + 0.25, 0.255, trim)
       }
     }
-    if (arrival) laboratoryEntry(k, -span, true)
     return true
   },
   extra(k, _site, h) {

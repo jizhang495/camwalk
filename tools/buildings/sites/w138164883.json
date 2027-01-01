@@ -15,12 +15,32 @@
       "name": "Undercroft and works programme",
       "source": "https://www.darwin.cam.ac.uk/construction-and-degasification-plans/faqs/",
       "windows": "The college’s 2025–27 works plan describes continued use of the undercroft during Phase 1. Enclosure to form the Garden Room is a Phase 2 proposal intended for 2028. The council’s April 2025 report, paragraph 8.8, describes the existing service gates and the clear space underneath the hall at https://democracy.cambridge.gov.uk/documents/s68691/24-03580-FUL%20Darwin%20College.pdf#page=11."
+    },
+    {
+      "name": "College arms and the open space under the hall",
+      "source": "https://www.darwin.cam.ac.uk/guides/access-to-the-college-gardens-from-newnham-road/",
+      "windows": "The College’s undated photograph, uploaded in October 2024 at https://www.darwin.cam.ac.uk/wp-content/uploads/2024/10/Picture-1.jpg, shows a grey relief of the arms, the board marks on the concrete beam, cobbles, the four piers and blue metalwork at the entrance. Historic England describes the raised dining hall and the glazed connection to No. 1 Newnham Terrace."
+    },
+    {
+      "name": "Glazed bridge to Newnham Terrace",
+      "source": "https://www.geograph.org.uk/photo/5525575",
+      "windows": "N Chadwick, 20 May 2017, and Alan Murray-Rust, 26 December 2010 at https://www.geograph.org.uk/photo/2210861 show the end of the chamfer, narrow glass bridge, pale sill and low screen wall to the left of No. 1."
+    },
+    {
+      "name": "Gate and cycle parking",
+      "source": "https://www.darwin.cam.ac.uk/construction-and-degasification-plans/",
+      "windows": "The College records cycling and delivery access below the hall. The entry for 12 October 2026 announces new access gates and directs pedestrians and cyclists to a side gate. The form of the replacement is unconfirmed."
     }
   ],
   "issues": [
-    "The eaves and lantern follow the regional 9.6 m and 12.3 m levels. The intermediate roof break, slit widths, beam size, glazing and tread count are estimates from the drawings. There was no clear dated photograph of the existing undercroft to compare with the proposal views.",
+    "The eaves and lantern follow the regional 9.6 m and 12.3 m levels. The intermediate roof break, slit widths, beam size, glazing and tread count are estimates from the drawings. The size and colour of the relief, clearances, side gate position and bicycle parking are estimates from the access photograph and works diary.",
     "The mapped hall has a solid footprint. The Newnham Road gates, short screen walls and estimated garden railings follow its perimeter. The stair turns inward below the landing to keep the garden walk clear. The undercroft remains visible but has no through route. A different collision plan would be needed to move the stair out into the garden or open the passage.",
-    "The footprint touches both neighbours. The two glazed bridge spans are shortened to the shared walls. No proposed Garden Room glazing or temporary construction equipment is included."
+    "The mapped hall touches both neighbours. The upper south corner stops about 1.2 m short of No. 1 to show the narrow glazed link. Its depth and the north joint are estimates. No proposed Garden Room glazing or temporary construction equipment is included."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  }
 }

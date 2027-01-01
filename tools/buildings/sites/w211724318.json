@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "41A Green End",
+      "address": "41A Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724318",
+      "windows": "A pale single-storey gable with a two-light window stands behind a stock-brick wall and a flowering shrub. The much taller main house sits diagonally behind that front wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "A tall brown wall reached the pavement in the first comparison and hid much of the roof next door. The photograph places the two-light window in a much lower gable behind a yellow brick wall.",
+    "The street photograph shows the low front wing and part of the garden. The 2022 Environment Agency 1 m surface separates the lower gable from the much taller ridge at the back of the plot. The exact connection to the house, secondary roof forms and unphotographed openings are estimates.",
+    "A separate walking view along w607106571 shows the continuous flank of the low wing. The two mapped buildings leave about 1.16 m at the narrowest point. The garden wall and flowering shrub stand clear of that public path.",
+    "The house remains private."
+  ]
+}

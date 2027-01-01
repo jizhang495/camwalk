@@ -1,0 +1,51 @@
+{
+  "id": "ref-ee99e10191a220d1",
+  "url": "https://cdcstudio.co.uk/uploads/_1801x1350_crop_center-center_none_ns/cdcstudio-y-house-cambridge-overhang-5.jpg",
+  "photographer": "Richard Chivers",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "60524b8cc7f95d95931c94cd7480f280d4f76852b2fb2b5aa6fdabdbe76f1319",
+  "width": 1716,
+  "height": 1286,
+  "views": {
+    "streets-cc/pyh-overhang": {
+      "name": "Y House, court and projecting canopy",
+      "targets": [
+        "w1050828643"
+      ],
+      "role": "support",
+      "context": [
+        "w176195841",
+        "w176195874"
+      ],
+      "cameraBlock": "B588",
+      "status": "Detail control",
+      "note": "Supplementary photograph for the sheltered glazing, canopy soffit and joints in the timber. The photograph appears vertically corrected. The angle of the return and front roofline are estimated. Private court. Source credit Richard Chivers, Y House, Chadwick Dryer Clarke Studio.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1578.54,189.812],
+        "view": [-1571.1088106321781,181.70167173416698],
+        "heading": 42.49786,
+        "pitch": 0.211109,
+        "vfov": 47.14147,
+        "zoom": 1.7587902250297056,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6199957932949065,
+        "eyeY": 7.57345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d2c5794e564194c1b50090593a8751fd0c3fcdaab80694306f9c548e2c8c04f",
+          "elevation": 5.953454206705094,
+          "absoluteEye": 7.57345
+        },
+        {
+          "version": "after",
+          "sha256": "b42da20f266a0bb8ad6b23707d883bedf3f6ce7f94e7bf654baee3c4b3f5be19",
+          "elevation": 5.953454206705094,
+          "absoluteEye": 7.57345
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d354a75-d8bc-45da-b1f2-24af2ad905c4",
+      "description": "3 Iceni Way, Cambridge via Rightmove. Photograph undated. Projecting bay and stepped upper parapet. The entrance to no. 5 appears on the right edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262234093",
+      "description": "Mapped footprint of w262234093. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 9 Iceni Way. The lower ridge turns across the street at this narrow footprint, rising to about 7.7 m. The gable leads into the gap by the service lane.",
+    "The roof direction follows the height grid. No. 3 supplies only a nearby material comparison. The openings and garden are estimates, with access limited to the outside."
+  ]
+}

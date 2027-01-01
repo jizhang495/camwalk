@@ -1,0 +1,94 @@
+{
+  "id": "ref-27d97c40edb4ecef",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-4-1200x800.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04202e7e0c6efeaa481d5c728b51e1cede638be6abaf559a15b51fe36063f731",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-cg/cy-334-terrace": {
+      "name": "334 Cambridge Science Park, the lakeside terrace",
+      "targets": [
+        "w32554635"
+      ],
+      "context": [
+        "w24369011",
+        "w1279028431"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The two projecting wings, head of the barrel roof and central window constrain the fit. The foreground and ends of the wings differ from the mapped outline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1772.649,-3316.726],
+        "view": [1766.8545161921302,-3307.3759220644783],
+        "heading": 211.78756,
+        "pitch": 0.081206,
+        "rollDeg": 0.149,
+        "vfov": 50.715427,
+        "zoom": 1.6190697304002983,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.636474916219705,
+        "eyeY": 7.682
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6a0c84d31f6ffb1412711b5c9bfa89878862da4ebe20666d36cb099ccea8f8b",
+          "elevation": 5.045525083780295,
+          "absoluteEye": 7.682
+        },
+        {
+          "version": "after",
+          "sha256": "9ab228840620c50d812c1dae3eeeadf1e4856993124df35d8fe606084a39f79e",
+          "elevation": 5.045525083780295,
+          "absoluteEye": 7.682
+        }
+      ]
+    },
+    "streets-cg/cy-334-terrace-4x": {
+      "name": "334 Cambridge Science Park, the lakeside terrace detail",
+      "targets": [
+        "w32554635"
+      ],
+      "role": "support",
+      "context": [
+        "w24369011",
+        "w1279028431"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The two projecting wings, head of the barrel roof and central window constrain the fit. The foreground and ends of the wings differ from the mapped outline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1772.649,-3316.726],
+        "view": [1766.8545161921302,-3307.3759220644783],
+        "heading": 211.78756,
+        "pitch": 0.081206,
+        "rollDeg": 0.149,
+        "vfov": 13.514114163572374,
+        "zoom": 6.476278921601194,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.636474916219705,
+        "eyeY": 7.682
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4df7b7ce5e495f98fd925dbccef45f8c420f2a26f34f8d01483149d6fcf4f110",
+          "elevation": 5.045525083780295,
+          "absoluteEye": 7.682
+        },
+        {
+          "version": "after",
+          "sha256": "53c4c34eb5d5a87b68d160b3d2cf04e608b792be69c384f9519e00965013e36b",
+          "elevation": 5.045525083780295,
+          "absoluteEye": 7.682
+        }
+      ]
+    }
+  }
+}

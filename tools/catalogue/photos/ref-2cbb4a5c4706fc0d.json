@@ -1,0 +1,55 @@
+{
+  "id": "ref-2cbb4a5c4706fc0d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/eb11abda-269b-415c-8cb5-2a0df821309d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e7c0308dd/74927165/e7c0308ddcc378304ddc3fadad54d145_max_656x437.jpg"
+  ],
+  "date": "2018-08-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "491a1a58acee8fbcf2d301e9c057b21bbd715ea25d1639a63735f2adb9fd3790",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/norton-4": {
+      "name": "Norton Close · 4 and side store",
+      "targets": [
+        "w430080369",
+        "w3752185"
+      ],
+      "context": [
+        "w169584634",
+        "w169584643"
+      ],
+      "cameraBlock": "B437",
+      "fit": "estimated",
+      "note": "The August 2018 advert shows the left home of the southern pair. The hip, white plain door hood and low store establish the facing and estimate the position. Estimated lens height 1.70 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3006.40923,-751.29511],
+        "view": [3006.4877440169225,-740.2953902058804],
+        "heading": 179.59104,
+        "pitch": 0.07717,
+        "rollDeg": 0.14802,
+        "vfov": 42.03447,
+        "zoom": 1.9971592930881656,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.7050398585757591,
+        "eyeY": 6.48628
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a916b30e03d214df701d1b14ee49d7753e3f55d2ead9d120cd8615619cc04436",
+          "elevation": 4.781240141424241,
+          "absoluteEye": 6.48628
+        },
+        {
+          "version": "after",
+          "sha256": "34ce629f29258c0a7591c5e90e42c1e82e6f431776f82044c459abef4f01335d",
+          "elevation": 4.781240141424241,
+          "absoluteEye": 6.48628
+        }
+      ]
+    }
+  }
+}

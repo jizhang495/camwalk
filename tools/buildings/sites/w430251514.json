@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "16 Green End Road",
+      "address": "16 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.openstreetmap.org/way/430251514",
+      "windows": "Two storeys on the same line as No. 14, with the shared ridge near 7.9 m. The low tiled bay and small hood continue the visible pattern at the other end of the terrace."
+    }
+  ],
+  "issues": [
+    "The mapped terraced plot and Environment Agency roof profile are supported. No direct view of No. 16 was found. The render, openings, green-grey paint and boundary are inferred from the row at https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

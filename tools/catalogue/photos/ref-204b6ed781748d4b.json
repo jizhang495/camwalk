@@ -1,0 +1,50 @@
+{
+  "id": "ref-204b6ed781748d4b",
+  "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0d967ae7b91f927fb3aa047612e6287ae8715f254206a9b997a3fc2948d7e88b",
+  "width": 1613,
+  "height": 1210,
+  "views": {
+    "streets-bq-current/cy-270a": {
+      "name": "270A Cambridge Science Park, approach from the south",
+      "targets": [
+        "w584488550"
+      ],
+      "context": [
+        "w36539910",
+        "w4013848"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Front, canopy and glazed bays fitted to the cover photograph. Brochure dated 26 February 2025. Camera shifted slightly in from the mapped back wall of 270 to preserve sight lines. Source credit Savills, 270 Cambridge Science Park Building A particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1710.07,-3656.57],
+        "view": [1709.942140058341,-3667.569256876504],
+        "heading": 359.334,
+        "pitch": 0.2155,
+        "rollDeg": -0.438,
+        "vfov": 88.507,
+        "zoom": 0.7875869256261072,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.8922431302070617,
+        "eyeY": 8.58
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "472c97d684d0d9092ce867e752bf33eb0989fdb6b21fe56c9985dc4c6a401f9c",
+          "elevation": 6.687756869792938,
+          "absoluteEye": 8.58
+        },
+        {
+          "version": "after",
+          "sha256": "0da8cce944af10f68573336c810d08e619ff1c2263ad29a696d6921f564f2ac8",
+          "elevation": 6.687756869792938,
+          "absoluteEye": 8.58
+        }
+      ]
+    }
+  }
+}

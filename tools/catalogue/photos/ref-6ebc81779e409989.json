@@ -1,0 +1,94 @@
+{
+  "id": "ref-6ebc81779e409989",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e160f961-0444-4e75-b39e-b6669229589c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/3526b4407/173933381/3526b440766785d76e1b0ec2bd99b75c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6ebc81779e4099896a693ef1684aff04b716fca66987f1494e1b3787fd2de93e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/highfieldgarden": {
+      "name": "Garden behind No. 9, pantile extension and adjoining loft",
+      "targets": [
+        "w170739012",
+        "w430531369",
+        "w430531639"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Private garden view of the exterior, fitted to the outbuilding, main eaves and first-floor casements. The new dormer at No. 7 supersedes the older roof survey where the two differ. The archive dates the listing only. Source credit Rightmove, 9 Highfield Avenue, March to November 2026 sales archive, garden photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [691.86,-2154.27],
+        "view": [698.8074025497045,-2145.7416005128534],
+        "heading": 140.83306,
+        "pitch": -0.011488,
+        "rollDeg": -0.145226,
+        "vfov": 66.147603,
+        "zoom": 1.1782545346875113,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5208195971608145,
+        "eyeY": 9.0646
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc9f0f47ef844c73608ff2286f9c195bb4d14951872b12ce2a04477ac0e58923",
+          "elevation": 7.543780402839186,
+          "absoluteEye": 9.0646
+        },
+        {
+          "version": "after",
+          "sha256": "01fbb4a449397e503293744999cf5eb449921999c24155f1acffeb02df3726cc",
+          "elevation": 7.543780402839186,
+          "absoluteEye": 9.0646
+        }
+      ]
+    },
+    "streets-ce/highfieldgarden-4x": {
+      "name": "No. 9 glazed return and pantile roof",
+      "targets": [
+        "w170739012"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Rightmove, 9 Highfield Avenue, March to November 2026 sales archive, garden photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [691.86,-2154.27],
+        "view": [698.8074025497045,-2145.7416005128534],
+        "heading": 140.83306,
+        "pitch": -0.011488,
+        "rollDeg": -0.145226,
+        "vfov": 18.494392,
+        "zoom": 4.7130181962120945,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5208195971608145,
+        "eyeY": 9.0646
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ed1323d6de4c8b81f85089f62aa00ecb94014922df1234128d86a7362e2f622",
+          "elevation": 7.543780402839186,
+          "absoluteEye": 9.0646
+        },
+        {
+          "version": "after",
+          "sha256": "da09e63273ca72d7c4aaa9f5e5510869472097b901186a38d0cfedb0550b04e0",
+          "elevation": 7.543780402839186,
+          "absoluteEye": 9.0646
+        }
+      ]
+    }
+  }
+}

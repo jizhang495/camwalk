@@ -1,0 +1,56 @@
+{
+  "id": "ref-ddb9a2a2fa0ab890",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f072ee32-e0e5-4479-9458-a613e3e1679a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d6577687e/64151774/d6577687e0cd3ccb970841c46ec93273_max_656x437.jpg"
+  ],
+  "date": "2017-01-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "efb1284109ddba714b923ec23160189534e95987ecffc3735c758685bacecc0c",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-cg/pling13": {
+      "name": "Lingholme Close, balconies and screened stair by the garage court",
+      "targets": [
+        "w885693278",
+        "w126946556"
+      ],
+      "context": [
+        "w4076108",
+        "w885693273",
+        "w885693276",
+        "w185133388"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "EXIF records 18 January 2017 and a processing timestamp the following day. The marked parking area in front and the set-back of the next building resolve the first block. Window rhythm and projecting slabs agree with the later listing at No. 14. Vehicles are historical. Source credit Rightmove, 13 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-468.0859,-1929.1067],
+        "view": [-460.4427385135804,-1921.1958162002902],
+        "heading": 135.9861,
+        "pitch": 0.19932,
+        "vfov": 61.6058,
+        "zoom": 1.2870548800086556,
+        "viewSize": [1152,762],
+        "eyeHeight": 1.8616765790879768,
+        "eyeY": 12.9723
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6c55cf536f9b923b0d0410950d8a2b2b34f0aee5b2d17937a3eac370d6bfad6",
+          "elevation": 11.110623420912024,
+          "absoluteEye": 12.9723
+        },
+        {
+          "version": "after",
+          "sha256": "02ff822840b04804bd3a03565550b3953b9a640f86d00808a703da7fb2c6c4fa",
+          "elevation": 11.110623420912024,
+          "absoluteEye": 12.9723
+        }
+      ]
+    }
+  }
+}

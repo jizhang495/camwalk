@@ -1,0 +1,53 @@
+{
+  "id": "ref-35996f48f8d7b11e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dac1a933-4a8f-419f-8a7c-2c34ed7ec0e1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b43cfe660/161446880/b43cfe660f4db259d7fc7e368aa3f242_max_296x197.jpeg"
+  ],
+  "date": "2023-06-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "00224724f5ff88fcce2e9e4cade507fbbc27b1e19e842632733f55eb5d99ea0a",
+  "width": 296,
+  "height": 196,
+  "views": {
+    "streets-ca/may239": {
+      "name": "Osprey Drive across the play area",
+      "targets": [
+        "w995663244"
+      ],
+      "context": [
+        "w1024568480"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "28 June 2023 from EXIF. The north-facing garden wall, near projecting gallery and entrance are the anchors. The reverse view of the play area shows an A-frame, small play fittings, a short rail and a red gate. The lens and elevation are estimated. Source credit Rightmove · 239 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-952.006,4189.151],
+        "view": [-941.7219634076328,4193.054663838863],
+        "heading": 110.786,
+        "pitch": 0.07192,
+        "rollDeg": 0,
+        "vfov": 32.055,
+        "zoom": 2.67114785928781,
+        "viewSize": [1184,784],
+        "eyeHeight": 2.5549570920327476,
+        "eyeY": 14.136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57260e5ed02fa041f6f9c6e476ee83dd9595cd0158c8d5ea1ac09f09006c2f57",
+          "elevation": 11.581042907967252,
+          "absoluteEye": 14.136
+        },
+        {
+          "version": "after",
+          "sha256": "6c9be9cd01ad00cfdd619bc5d930bc4196929f10d76970c6a379ab3d913e079c",
+          "elevation": 11.581042907967252,
+          "absoluteEye": 14.136
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "commons-153108804",
+  "url": "https://commons.wikimedia.org/wiki/File:Nisa_local,_Chesterton_-_geograph.org.uk_-_6754217.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6754217"
+  ],
+  "page": 153108804,
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c535ad33d1ac387ba7e17f7bc5cc1bfa63f66af31d69d3b8895da201256249a8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Nisa_local%2C_Chesterton_-_geograph.org.uk_-_6754217.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bp-current/ger-shans": {
+      "name": "Shan’s convenience store across Green End Road",
+      "targets": [
+        "w135931073"
+      ],
+      "context": [
+        "w49061987",
+        "w135931078",
+        "w135931074",
+        "n1492004498"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The 2019 view shows the change of fascia and dark blue shopfront, the off-licence poster, side glass blocks, bins and cycle rails. Current records confirm the trader, but do not establish whether the national branding has changed again. Source credit N Chadwick / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1973.2642,-1871.4685],
+        "view": [1974.9254690275043,-1860.5946697080442],
+        "heading": 171.3137,
+        "pitch": 0.05992,
+        "vfov": 32.7137,
+        "zoom": 2.6144212337211177,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.62,
+        "eyeY": 4.088759474106136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "959761baa12aa02c1c3a8c1569943340c2b03b6dc7f8cef116c08052faabd308",
+          "elevation": 2.468759474106136
+        },
+        {
+          "version": "after",
+          "sha256": "e9faab63163ee4f1627fb1c97f9d7d5a070d6c9dfd4a1a125d28303b50be1462",
+          "elevation": 2.468759474106136,
+          "absoluteEye": 4.088759474106136
+        }
+      ]
+    }
+  }
+}

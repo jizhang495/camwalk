@@ -3,6 +3,7 @@ import { terrain, type Kit } from '../kit'
 import { sashWindow } from './sashWindow'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { axes, mainId } from '../regional/quaysidePlan'
+import { foy, plazaDining, quayLobby } from '../regional/quayCafe'
 import {
   black,
   cantedBay,
@@ -25,6 +26,8 @@ import {
   type Hole,
 } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
+import { prezzoRiver, prezzoStreet } from '../regional/prezzoFront'
+import { prezzoRoom } from '../regional/prezzoRoom'
 import type { BuildingDetail } from './types'
 
 // Quayside, built for Magdalene College and dated 1989 on its own plaque.
@@ -40,8 +43,6 @@ import type { BuildingDetail } from './types'
 // the number of windows towards the plaza and all rear walls are estimates.
 const dark = 'brick:#ab7a70',
   render = 'matte:#efece4',
-  cream = 'matte:#d3bd98',
-  board = 'enamel:#25282a',
   tileTop = 'slate:#a48b78'
 /** Breaks between the fronts on the quay, in metres from the plaza corner. */
 const breaks = [6.5, 15.5]
@@ -81,7 +82,8 @@ function pavilion(k: Kit, base: number) {
   const shop: Hole = { x: 2.45, sill: -0.33, w: 3.5, h: 3.75 }
   const low = 3.6
   pierced(k, rect(0, base, w, low), [shop], red, 0.34)
-  k.at(0, 0, 0, 0, () => glassFront(k, { l: 0.7, r: 4.2, top: 3.42, foot: -0.33, bays: 3, door: 0 }))
+  glassFront(k, { l: 0.7, r: 4.2, top: 3.42, foot: -0.33, bays: 3, door: 0, clear: true })
+  foy(k)
   const holes: Hole[] = [
     { x: 1.45, sill: 4.25, w: 1.35, h: 2.5 },
     { x: 3.45, sill: 4.25, w: 1.35, h: 2.5 },
@@ -150,8 +152,9 @@ function gabled(k: Kit, base: number) {
     window: Hole = { x: cols[0], sill: 0.45, w: 2, h: 2.95 }
   pierced(k, rect(0, base, w, low), [door, window], dark, 0.24)
   k.at(0, 0, 0.1, 0, () =>
-    glassFront(k, { l: door.x - 1.15, r: door.x + 1.15, top: 3.4, foot: -0.32, bays: 2 })
+    glassFront(k, { l: door.x - 1.15, r: door.x + 1.15, top: 3.4, foot: -0.32, bays: 2, clear: true })
   )
+  quayLobby(k, door.x)
   for (const s of [-1, 1]) sashWindow(k, window.x + s * 0.5, 1.92, -0.2, 0.96, 2.9, 2)
   const first = cols.map((x): Hole => ({ x, sill: 4.6, w: 2.05, h: 2.4 })),
     second = cols.map((x): Hole => ({ x, sill: 8.2, w: 2, h: 2.2, arch: 0.14 })),
@@ -267,23 +270,13 @@ function gabled(k: Kit, base: number) {
 /** The white front to the quay, 14.5 m, in the frame of the whole wall. */
 function whiteQuay(k: Kit, base: number) {
   const [l, r] = [breaks[1], 30],
-    low = 3.35,
+    low = 3.921,
     jut = 9.4,
     out = 0.28,
     ridges = [18.05, 27.2],
     valley = [20.75, 24.45],
     mid = 22.6
-  const shops: Hole[] = [
-    { x: 17.7, sill: -0.32, w: 2.5, h: 3.4 },
-    { x: 22, sill: -0.32, w: 1.5, h: 3.4 },
-    { x: 24.6, sill: -0.32, w: 1.5, h: 3.4 },
-    { x: 27.7, sill: -0.32, w: 2.6, h: 3.4 },
-  ]
-  pierced(k, rect(l, base, r, low), shops, cream, 0.34)
-  for (const s of shops)
-    glassFront(k, { l: s.x - s.w / 2, r: s.x + s.w / 2, top: 3.08, foot: -0.32, fascia: board })
-  for (const x of [16.05, 19.6, 20.9, 26.05, 29.65]) k.box(x, 1.6, 0.05, 0.34, 3.1 - base * 0.2, 0.12, cream)
-  fascia(k, l, r)
+  prezzoRiver(k, base)
   plate(k, rect(l, low, r, jut + 0.02), [], render)
   // Lower windows, and the canted bays that carry the middle part.
   smallPanes(k, 18.05, 4.75, 2, 1.55, 5)
@@ -381,28 +374,14 @@ function littleDormer(k: Kit, x: number, sill: number, z: number, deep = 2.2) {
   }
 }
 
-/** A dark board over the shopfronts, with its light strip. No name: tenants change. */
-function fascia(k: Kit, l: number, r: number) {
-  k.box((l + r) / 2, 3.72, 0.12, r - l, 0.78, 0.26, board)
-  k.box((l + r) / 2, 4.14, 0.2, r - l + 0.04, 0.07, 0.44, leadDark)
-  k.box((l + r) / 2, 3.5, 0.255, r - l - 0.6, 0.05, 0.03, 'enamel:#c9c6bb')
-}
-
 /** The white front to Bridge Street. */
 function whiteStreet(k: Kit, w: number, base: number) {
-  const low = 3.35,
+  const low = 3.921,
     jut = 6.36,
     out = 0.28,
     cols = [2.6, 6.2, 9.3]
-  const shops: Hole[] = [
-    { x: 1.9, sill: 0, w: 2.5, h: 3.1 },
-    { x: 5.4, sill: 0, w: 1.6, h: 3.1 },
-    { x: 8.6, sill: 0.05, w: 3.2, h: 3.05 },
-  ]
-  pierced(k, rect(0, base, w, low), shops, cream, 0.34)
-  for (const s of shops)
-    glassFront(k, { l: s.x - s.w / 2, r: s.x + s.w / 2, top: 3.1, foot: s.sill, fascia: board })
-  fascia(k, -0.12, w)
+  prezzoStreet(k, w, base)
+  prezzoRoom(k)
   plate(k, rect(0, low, w, jut + 0.02), [], render)
   for (const x of [cols[0], cols[2]])
     cantedBay(k, x, 4.65, 2.75, 1.5, 0.4, 4, render, { foot: 4.12, head: jut, cheek: 1 })
@@ -448,8 +427,9 @@ function plaza(k: Kit, w: number, base: number) {
     { x: 11.35, sill: -0.24, w: 5.9, h: 3.5 },
   ]
   pierced(k, rect(0, base, w, low), shops, red, 0.34)
-  glassFront(k, { l: 0.7, r: 6.6, top: 3.3, foot: -0.2, awning: 'matte:#31423a', door: 1 })
-  glassFront(k, { l: 8.4, r: 14.3, top: 3.26, foot: -0.24, awning: 'matte:#2b2d2e', door: 3 })
+  glassFront(k, { l: 0.7, r: 6.6, top: 3.3, foot: -0.2, awning: 'matte:#31423a', door: 1, clear: true })
+  glassFront(k, { l: 8.4, r: 14.3, top: 3.26, foot: -0.24, awning: 'matte:#2b2d2e', door: 3, clear: true })
+  plazaDining(k)
   const holes = xs.flatMap((x): Hole[] => [
     { x, sill: 4.05, w: 1.35, h: 2.5 },
     { x, sill: 7.45, w: 1.35, h: 2.5 },
@@ -471,7 +451,7 @@ const plainWindow = (k: Kit, x: number, sill: number, w = 1.1, h = 1.4) => {
 const model: BuildingDetail = {
   id: mainId,
   name: 'Quayside, Cambridge',
-  aliases: ['Quayside'],
+  aliases: ['Quayside', 'Prezzo Italian', '32 Bridge Street', 'Café Foy', '2 Quayside'],
   view: [-43.8, -661.85, -34.4, -657.8, 7],
   wall: red,
   roof: tile,

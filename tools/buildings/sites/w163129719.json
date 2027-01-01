@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 28 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ab295a76-6558-410a-a418-97cd81a8bf51",
+      "windows": "The low projecting room beside the door rises to a shallow hipped roof. It has four broad panes across its front and red brickwork under the white boards of the upper floor.",
+      "address": "28 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The height rises from about 2.7 m near the drive to 3.3 m above the converted garage, ahead of the main building."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The entrance lies on the short return beside the projecting window. The hipped roof is estimated from the photograph and survey. The rooms remain private."
+  ],
+  "photoViews": [
+    "ref-4893500a23245ccf#streets-cd/pbad27",
+    "ref-97c7499776f6ca33#streets-cd/pbad28"
+  ]
+}

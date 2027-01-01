@@ -1,13 +1,37 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "frontages": [
     {
       "name": "Girton College",
       "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331334",
-      "windows": "Historic England’s 14 September 1984 listing identifies the five stages and the carriage vault of Alfred Waterhouse’s 1886–87 gatehouse. Terracotta dressings, dark courses, pointed heads and tall ridge chimneys follow the description. See also the inner elevation on 8 June 2000 at https://www.cambridge2000.com/cambridge2000/html/0006/P6081165.html and the approach in June 2018 at https://commons.wikimedia.org/wiki/File:Cambridge_-_Girton_College_Main_Gate_-_June_2018.jpg"
+      "windows": "Historic England’s 14 September 1984 listing identifies the five stages and carriage vault of Alfred Waterhouse’s 1886–87 gatehouse. The 8 June 2000 photograph shows the front from Tower Drive, with staggered stair slits, an oriel beneath an open balustrade, a deep pointed recess and a row of three sashes. https://www.cambridge2000.com/cambridge2000/html/0006/P6081165.html"
+    },
+    {
+      "name": "Tower Drive approach",
+      "source": "https://commons.wikimedia.org/wiki/File:Girton_College_entrance_-_geograph.org.uk_-_6766997.jpg",
+      "windows": "Matthew Chadwick, 24 January 2021, CC BY-SA 2.0. The winter view distinguishes the taller roof just right of the tower, the dormered ranges and a flagstaff behind the parapet. The 20 June 2018 view by Quintus Lollius Urbicus shows a small round turret corbelled out above the right corner and four pointed arches with tall lights in the middle pair. https://commons.wikimedia.org/wiki/File:Cambridge_-_Girton_College_Main_Gate_-_June_2018.jpg"
+    },
+    {
+      "name": "Founders’ blue plaque",
+      "source": "https://cambridgeppf.org/girton-college-founders/",
+      "windows": "The plaque commemorates Emily Davies and Barbara Bodichon. It is visible to the right of the arch in January 2021. The June 2018 photograph predates the unveiling at the college’s 150th anniversary in 2019. The lettering is represented at a distance. https://www.girton.cam.ac.uk/events/girton150-festival-opening-ceremony"
     }
   ],
   "issues": [
-    "The 2022 EA composite range of 10.3–13.9 m is for the wing. The 22.35 m parapet, turret heights, ornament, window rhythm and 4.6 m passage width are estimates. The approach faces north-east from the permissive stretch of Tower Drive. The model continues the mapped drive w889221195 through the gate and does not imply public access to the court."
+    "The 2022 EA range of 10.3–13.9 m describes the main wing. The front photographs support lower outer eaves with dormers and a short roof reaching about 17 m beside the tower. Local survey returns support a parapet near 22 m. The stair turret, oriel mouldings, roof junctions and rear window rhythm remain estimates. The upper inner face is visible from Eliza Baker Court on 7 June 2018. https://commons.wikimedia.org/wiki/File:Eliza_Baker_Court_Girton_College.jpg",
+    "The model retains the vaulted passage, two closed doors and 4.6 m walking span on w889221195. The arch looks narrower in the photographs. The approach faces north-east from the permissive stretch w628412554. The inner drive w4195899 is private. The 2025 College visitor map shows the visitor route. https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf",
+    "The 2018 and 2021 views differ in foliage, flag and signs. Tree spacing and crown size are estimates from the photographs and 2022 EA heights. The planters and short posts flank the drive. Temporary notices are omitted."
+  ],
+  "photoViews": [
+    "commons-153215908#streets-bc/girtontower",
+    "commons-69779797#streets-bd/girtonbaker",
+    "commons-70294774#streets-bc/girtonoriel",
+    "commons-70294774#streets-bc/girtonoriel-4x"
   ]
 }

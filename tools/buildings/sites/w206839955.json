@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839955",
+      "description": "Mapped footprint of w206839955. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 43 Graham Road. The first coach house on the other side of the lane has the same measured depth as no. 41. Its ridge continues into no. 45 at roughly 7 m.",
+    "The widths and roof are more certain than the service frontage. The closed doors and upper casements are inferred from the nearby garage range and the related Chambers Drive coach house. No clear exterior view of this complete frontage was found."
+  ]
+}

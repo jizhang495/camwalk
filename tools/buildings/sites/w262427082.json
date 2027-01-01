@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262427082",
+      "description": "Mapped footprint of w262427082. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596859",
+      "description": "Service road leading to the outer court."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Four garage bays behind the Circus Drive row. The longer block of this back-to-back group has an eleven-metre face towards the open court. The roof profile follows it under one low ridge. Keep the service bend clear at its south end.",
+    "The aerial gives the general massing, with no direct view of the doors. The bay count and pale finish are inferred from the plan and nearby garages. The bays remain private."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-cd45ea17e437beff",
+  "url": "https://gilbertash.ams3.digitaloceanspaces.com/uploads/_1280x1140_Fit_center-center_80_none/CD8_1261_LR.jpg",
+  "aliases": [
+    "https://gilbert-ash.com/projects/hotels-leisure/park-street-staycity-aparthotel-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d87cac38fb73304a4741f96f330d00e756ec125ca51cced6fbddfe2f7e7777d5",
+  "width": 1280,
+  "height": 1140,
+  "views": {
+    "streets-bo/wde-headers": {
+      "name": "Round Church Street · projecting brick panels",
+      "targets": [
+        "r18226032"
+      ],
+      "cameraBlock": "B465-U1",
+      "fit": "estimated",
+      "note": "The middle bay from the opposite footway. Compare the paired square openings and timber blinds, pale slats, projecting headers, short louvres and the original upper profile before changing the ground floor. Source credit Gilbert-Ash · Park Street, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [131.248,-549.201],
+        "view": [124.8757506118986,-558.1672945376472],
+        "heading": 324.599,
+        "pitch": 0.59131,
+        "vfov": 73.026,
+        "zoom": 1.0364909906317314,
+        "viewSize": [1152,1026],
+        "eyeHeight": 1.9425120799317952,
+        "eyeY": 3.76
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cae76541d8818b9fd87fd2051927a3c9c001ed95ed35fa801e7134b521dd1ef1",
+          "elevation": 1.8174879200682046,
+          "absoluteEye": 3.76
+        },
+        {
+          "version": "after",
+          "sha256": "4ab595c9fdbb10a0db85ae7490f62b9c47fe6aae107a48b3be0eaa849144cb37",
+          "elevation": 1.8174879200682046,
+          "absoluteEye": 3.76
+        }
+      ]
+    }
+  }
+}

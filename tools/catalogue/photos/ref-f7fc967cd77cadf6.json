@@ -1,0 +1,105 @@
+{
+  "id": "ref-f7fc967cd77cadf6",
+  "url": "https://www.flickr.com/photos/16497759@N07/52714541727/",
+  "aliases": [
+    "https://www.flickr.com/photos/16497759%40N07/52714541727/in/album-72177720306332808",
+    "https://live.staticflickr.com/65535/52714541727_81d293d8d6_b.jpg"
+  ],
+  "photographer": "london road",
+  "date": "2023-02-27",
+  "licence": "https://creativecommons.org/licenses/by/2.0",
+  "licenceName": "CC BY 2.0",
+  "sha256": "ede707ee7fd465159e33bdc0ef513ce0d694bee50746691e93ac381599ddfb35",
+  "width": 1024,
+  "height": 576,
+  "views": {
+    "streets-bc/kestrelpark": {
+      "name": "Trumpington Meadows, Piper Green to the local centre",
+      "targets": [
+        "w620818159",
+        "w532900372",
+        "w653651366"
+      ],
+      "context": [
+        "w921305036",
+        "w833358848",
+        "w453552380",
+        "w620818161"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Flickr date taken. View from Piper Green over Osprey Drive. The corner store in front has two floors of apartments over a recessed glazed and vinyl-covered base. The shared wing ends beside the glazed entrance tower of Trumpington Meadows Primary School. Camera fitted to both corners, the tower and EA TL4050 heights. Vertical correction, pavement slope and map offsets leave small perspective differences.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-923.617,3822.665],
+        "view": [-914.4431964540331,3828.7347058001196],
+        "heading": 123.49,
+        "pitch": 0.11109,
+        "rollDeg": 0,
+        "vfov": 32.416,
+        "zoom": 2.6397810063709435,
+        "viewSize": [1024,576],
+        "eyeHeight": 1.660240077972416,
+        "eyeY": 12.537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b472ece97c29d30758ec1ae39eecd3ac5387f58993d6024aa316a592d60a212e",
+          "elevation": 10.876759922027585,
+          "absoluteEye": 12.537
+        },
+        {
+          "version": "after",
+          "sha256": "4776d7eb02b3cb829bd3c75b670ecab8e5c65fdbeda288e997afe9acfdf34fe6",
+          "elevation": 10.876759922027585,
+          "absoluteEye": 12.537
+        }
+      ]
+    },
+    "streets-bc/kestrelpark-4x": {
+      "name": "Trumpington Meadows, Piper Green to the local centre (4×)",
+      "targets": [
+        "w532900372",
+        "w653651366"
+      ],
+      "role": "support",
+      "context": [
+        "w921305036",
+        "w833358848",
+        "w453552380",
+        "w620818161"
+      ],
+      "cameraBlock": "B834",
+      "status": "Zoom control",
+      "note": "Recentered 4× control from the same station. Centre on the school entrance, its lower wings and the end of the flats. Source centre 529,355.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-923.617,3822.665],
+        "view": [-914.5485356270931,3828.8909901957295],
+        "heading": 124.4717,
+        "pitch": 0.04356,
+        "rollDeg": 0,
+        "vfov": 8.3127,
+        "zoom": 10.55913288150247,
+        "viewSize": [1024,576],
+        "eyeHeight": 1.660240077972416,
+        "eyeY": 12.537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18462ac5fad6e9c0c62bb1242f731c2bd2e49372ee034a828ca843f3ce48d757",
+          "elevation": 10.876759922027585,
+          "absoluteEye": 12.537
+        },
+        {
+          "version": "after",
+          "sha256": "34de4f5a3cedd36ed969e0083140e1e88818442f20be766fa7a83d463d7a5432",
+          "elevation": 10.876759922027585,
+          "absoluteEye": 12.537
+        }
+      ]
+    }
+  }
+}

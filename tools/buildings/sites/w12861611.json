@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Pavilion B, Centre for Mathematical Sciences",
@@ -11,11 +17,34 @@
       "source": "https://www.cullinanstudio.com/project-cms",
       "windows": "Oblique view from the east, about 2003: the raised strip between the lanterns, the curve towards the court and the tall glass behind its bridge.",
       "address": "Wilberforce Road"
+    },
+    {
+      "name": "Car park and lawn ends of Pavilion B, 15 August 2024",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b",
+      "windows": "Recessed automatic pairs with tall sidelights, slim metal masts to the left and square recessed lamps on brick returns. Clipped hedges at the car park, low planting at the lawn and bronze signboards on both approaches."
+    },
+    {
+      "name": "Second screen seen from inside the car park entrance",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b",
+      "windows": "Lime-green lining, black paired leaves with closers and safety notices, mat set in dark tiles, a display board and a round light. Photograph undated."
+    },
+    {
+      "name": "Courtyard bridge doors",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b",
+      "windows": "The survey distinguishes a manual basement door, a first-floor automatic door and a second-floor manual door in addition to the two end entrances. The two stacked approaches are visible in the university aerial of 26 April 2003. https://www.statslab.cam.ac.uk/~grg1000/photos/dfphotos.html"
     }
   ],
   "issues": [
-    "Widths of single windows, both entrances and the west side of the raised strip are estimates.",
-    "Eaves, lanterns and the raised strip follow the height survey flown on 11 December 2019."
+    "The earlier projecting entrance was an estimate. The 2024 survey instead shows recessed pairs at both ends. The two lanterns, curved brick walls, raised strip and separate court bridge doors are retained. Single windows and the side facing away from the court are estimates.",
+    "Eaves, lanterns and the raised strip follow the height survey flown on 11 December 2019.",
+    "The car park opening widths are 1.33 m outside and 1.29 m inside. Its reader is 1.10 m above the sill. Preserve the controlled entrances. The rear lobby layout and paint follow the front as estimates. Only the visible vestibules are fitted.",
+    "The thresholds are lower than the photographs due to terrain smoothing. The dark header and wall lamps fit the resulting ground level. Forecourt widths, mast heights, planting and sign positions are estimated. The service lane remains clear.",
+    "The covered bridge to A was missing above the estimated lower door. The two higher doors face the lower and roof-level walks. Their positions and finishes are inferred. The doors and roof remain closed. See Pavilion A for the bridge levels and photographic evidence."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "ref-9c8fcaa0dccf95be#streets-by/rausingnorth",
+    "ref-bb1d51247a057808#streets-by/rausingsouth",
+    "ref-d84edf38c6185eac#streets-by/rausingpark"
+  ]
 }

@@ -1,0 +1,86 @@
+{
+  "id": "ref-2406765ee2f5ecc6",
+  "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-9-1024x1024.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b6c7939403d14f2cd9548ad9b907630c9ee436e754e692c7b776c4726f54438d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/psr-garden": {
+      "name": "Spens Avenue, view towards Larchfield across the garden",
+      "targets": [
+        "w176193815",
+        "w176193812"
+      ],
+      "context": [
+        "w176193793"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The same garden looking west along the rear wall towards the neighbouring brick gable and the flats. Fit to eaves and the upper windows of the flats. Location of the small gable on the left is uncertain. Camera within a private garden for comparison only. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1241.796,502.436],
+        "view": [-1252.6081020782653,500.41153744189495],
+        "heading": 280.605287,
+        "pitch": -0.075771,
+        "vfov": 73.15666,
+        "zoom": 1.0340234697360347,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.4299873765468636,
+        "eyeY": 7.059725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e0b7ec1d2b1ce9879158549598a1b76c14aa973959c23832841b5a488bf72d4",
+          "elevation": 5.629737623453137,
+          "absoluteEye": 7.059725
+        },
+        {
+          "version": "after",
+          "sha256": "fac725aa98fdf1d2575922dd8213ebecd2bba888ff01201e7046d25cd5fed6d5",
+          "elevation": 5.629737623453137,
+          "absoluteEye": 7.059725
+        }
+      ]
+    },
+    "streets-cf/psr-garden-4x": {
+      "name": "Spens Avenue, view towards Larchfield across the garden at 4×",
+      "targets": [
+        "w176193812",
+        "w176193793"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "4× detail of the neighbouring brick gable and the buff strip between the windows of the Larchfield flats. The house to the right remains in the wider comparison. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1241.796,502.436],
+        "view": [-1252.6081020782653,500.41153744189495],
+        "heading": 280.605287,
+        "pitch": -0.075771,
+        "vfov": 21.020016,
+        "zoom": 4.136093854465081,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.4299873765468636,
+        "eyeY": 7.059725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f0a3cb772999146755d12a5dbe8d8b557c4077e3ed813e98369845d0c7363929",
+          "elevation": 5.629737623453137,
+          "absoluteEye": 7.059725
+        },
+        {
+          "version": "after",
+          "sha256": "ae1105df672f2b3c712cf8c87d16893013eac65f2865229c9ad65721b8853025",
+          "elevation": 5.629737623453137,
+          "absoluteEye": 7.059725
+        }
+      ]
+    }
+  }
+}

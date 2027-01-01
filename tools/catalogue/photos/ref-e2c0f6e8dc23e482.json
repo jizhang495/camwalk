@@ -1,0 +1,46 @@
+{
+  "id": "ref-e2c0f6e8dc23e482",
+  "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1&zoom=150,286,277",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "249dfa7a973012c34690c328c43486c064fb2a39f45cc544fcce05da84957267",
+  "width": 561,
+  "height": 356,
+  "views": {
+    "streets-bw-current/ctnsilvergarden": {
+      "name": "Silver Grove from the garden",
+      "targets": [
+        "w201629978"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "Second photograph on page 1 of the 2018 case study. Exposure date unknown. The long eave, cladding line, chimney and east return windows determine this garden position. Estimated eye height 2.09 m. Leaf cover may differ. The garden is private and this comparison does not open a route through the home. Source credit Cambridge Carbon Footprint, Open Eco Homes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1780.73085,2668.17546],
+        "view": [-1787.5870478409008,2659.5735676985105],
+        "heading": 321.44316,
+        "pitch": 0.11002,
+        "rollDeg": 0.82264,
+        "vfov": 47.64338,
+        "zoom": 1.7379809594700468,
+        "viewSize": [1122,712],
+        "eyeHeight": 2.093894582871199,
+        "eyeY": 15.12346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "745a86d896b79338370f903197882f650e02125ecb6e5a62dcc394696d494ca8",
+          "elevation": 13.0295654171288,
+          "absoluteEye": 15.12346
+        },
+        {
+          "version": "after",
+          "sha256": "f325ff9ad2fd20e6b52035b23b958a3d43d02926e54559b58c6a1688197b20c4",
+          "elevation": 13.0295654171288,
+          "absoluteEye": 15.12346
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road near Holyrood Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4853a6ef-477f-46d2-adfc-2ecfe4fd4d76",
+      "windows": "To the right of the ridge stack, a pale rendered wall has one wide casement and a white door beside a dark vertical panel. Boards close the side drive in front of a low garage."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "High roof samples reach about 4.6 m over a frontage around 6.4 m wide. The lower returns beyond the drive are consistent with the detached garage."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The No. 4 photo is undated. The position follows the street sequence and its neighbour’s projecting wing. Gate width, garage position and rear openings are estimates."
+  ]
+}

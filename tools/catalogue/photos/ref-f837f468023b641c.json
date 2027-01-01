@@ -1,0 +1,56 @@
+{
+  "id": "ref-f837f468023b641c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f5121134-7584-4584-8972-46399999b541",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/44fad7cdd/127797638/44fad7cdd440d9989596af7c620f7cb3_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7bd5a281d0439a9f56d59044c64880298cd4cd0923d978b0f539e4d1405b0599",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bu/osprey142": {
+      "name": "142 Osprey Drive",
+      "targets": [
+        "w860629757",
+        "w860629758",
+        "w860629755",
+        "w860629760"
+      ],
+      "context": [
+        "w833358848",
+        "w860629759"
+      ],
+      "cameraBlock": "B848",
+      "fit": "estimated",
+      "note": "The two entrances below slim asymmetric lights, brick cheeks and lowered front beds. Small sales photograph. Vertical perspective and camera height are approximate. Exposure date unknown. Source credit Rightmove · 142 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-974.606,4052.64],
+        "view": [-985.5874603729321,4053.2783792585296],
+        "heading": 266.673,
+        "pitch": 0.1553,
+        "rollDeg": 0,
+        "vfov": 42.116,
+        "zoom": 1.9929228321941839,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.561796832146804,
+        "eyeY": 11.729
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca06490f438f5de0a8d406ca35da80071d7ff5ad470f2eaf1413dca946661145",
+          "elevation": 10.167203167853195,
+          "absoluteEye": 11.729
+        },
+        {
+          "version": "after",
+          "sha256": "ea320077dfcc4849654b0dd671cd30ca44d37ab771d9f69f48576caa2738d846",
+          "elevation": 10.167203167853195,
+          "absoluteEye": 11.729
+        }
+      ]
+    }
+  }
+}

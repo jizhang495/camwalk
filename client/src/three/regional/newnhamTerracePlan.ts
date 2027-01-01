@@ -25,7 +25,7 @@ export const rear: Vec2[] = [
   [-275, 402.9],
 ]
 const gap = ([x, z]: Vec2, [u, v]: Vec2) => Math.hypot(u - x, v - z)
-/** Where the front bends slightly, between nos. 5 and 6. */
+/** Where the front bends slightly, between nos. 9 and 10. */
 export const bendAt = gap(north, bend)
 export const frontLong = bendAt + gap(bend, south)
 /** A place s metres along the front from the north corner and `out` metres before it. */
@@ -53,10 +53,10 @@ export function rearSpot(s: number): Vec2 {
   }
   return rear[0]
 }
-/** Party walls of no. 7, the only house with four storeys. */
+/** Party walls of no. 11, the only house with four storeys. */
 export const seven: [from: number, to: number] = [50.4, 57.6]
 export const behindSeven: [Vec2, Vec2] = [rearSpot(seven[1]), rearSpot(seven[0])]
-/** Metres along the river side of no. 7 from its south party wall, and out from the wall. */
+/** Metres along the river side of no. 11 from its south party wall, and out from the wall. */
 export function onRiver(t: number, out: number): Vec2 {
   const [a, b] = behindSeven,
     l = gap(a, b),
@@ -76,7 +76,7 @@ export const porch: Vec2[] = [
 /** Levels in metres over the foundation. */
 export const threshold = 1.6
 export const flight = { half: 0.65, landing: 0.5, run: 2.2, risers: 8 }
-/** Middle of each front door, nos. 1 to 8, at the mapped flights w143469286, 291, 283, 281, 273, 282, 287 and 290. */
+/** Middle of each front door, nos. 1 to 4 and 9 to 12, at the mapped flights w143469286, 291, 283, 281, 273, 282, 287 and 290. */
 export const doors = [0.87, 7.66, 14.28, 21.15, 28.1, 45.15, 52, 58.5]
 
 // The same middle height of the corners as in foundations.ts, which loads much more.
@@ -109,11 +109,22 @@ export function wallOut(s: number) {
   return ((x - a) * (d - b) - (z - b) * (c - a)) / gap(...road) - 6.12
 }
 export const wallHigh = 0.75
+// The low red door is set into the narrower of the two bays at No. 9.
+export const gardenPath = { s: 36.34, half: 0.69, depth: 0.82 }
 /** Raised beds between the paths to the doors. */
-export const beds: [from: number, to: number][] = doors.map((s, i) => [
+const plots: [from: number, to: number][] = doors.map((s, i) => [
   s + flight.half,
   doors[i + 1] ? doors[i + 1] - flight.half : frontLong - 0.1,
 ])
+// Keep the other seven garden indices. The part south of the passage
+// comes last so that the mapped stair flights keep the same neighbours.
+const [l, r] = plots[4]
+export const beds: [number, number][] = [
+  ...plots.slice(0, 4),
+  [l, gardenPath.s - gardenPath.half],
+  ...plots.slice(5),
+  [gardenPath.s + gardenPath.half, r],
+]
 /** Railing of the basement windows, and the bed behind it. */
 export const areaOut = 1.2
 export const bedHigh = 0.35
@@ -130,6 +141,16 @@ export const newnhamTerraceEdges: Solid[] = [
       1.1
     )
   }),
+  solidQuad(
+    'newnham-terrace-garden-door',
+    [
+      spot(gardenPath.s - gardenPath.half),
+      spot(gardenPath.s + gardenPath.half),
+      spot(gardenPath.s + gardenPath.half, gardenPath.depth),
+      spot(gardenPath.s - gardenPath.half, gardenPath.depth),
+    ],
+    2.1
+  ),
   ...solidLine(
     'newnham-terrace-side',
     [spot(sideWall.s, 0), spot(sideWall.s, wallOut(0) + wallThick / 2)],

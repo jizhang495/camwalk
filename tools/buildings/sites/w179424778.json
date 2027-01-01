@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The four homes beyond the turn",
+      "address": "Tabrum Close, Grantchester",
+      "source": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "windows": "Four sheltered entrances and bedroom casements under a low tiled ridge behind the footpath."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "description": "HousingCare, Crome Ditch Close, Tabrum Close and Stulpfield Road. The undated view looks along the western row towards the small parking area. Lamps stand at the back of a narrow pavement. A tree and low brick wall screen the hall."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nw",
+      "description": "The public address points fall in a run of nine stepped in groups of four, three and two, a run of eight beside the road and a further four at the north. The positions support the unit counts. They do not label each entrance."
+    },
+    {
+      "url": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7 Tabrum Close, January 2023 sales brochure. The cover and measured plan show a narrow ventilated store, a recessed glazed entrance and a taller sitting-room window. The garden photograph shows the adjoining gable step. Exposure dates unknown."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property/",
+      "description": "The property records list roof airspace transactions at Nos. 3, 20 and 21 in 2014 and No. 6 in 2016. Panel coverage and subsequent changes remain uncertain."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. A continuous ridge about 31 m long and 4.7 m high stands across the northern end of the court."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey model obscured the houses beyond the green. Only a small section appears behind the turn in the available photograph. The openings follow the same module and the plan at No. 7. Garden details and the number of roof panels are estimates. The homes remain private."
+  ]
+}

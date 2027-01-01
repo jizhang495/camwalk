@@ -1,0 +1,54 @@
+{
+  "id": "ref-56a9dc6e400df378",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692671133-MF2NFFKU9F20C660LWYR/CGA-WH-0001.jpg",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/wesley-college/",
+    "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692671133-MF2NFFKU9F20C660LWYR/CGA-WH-0001.jpg?format=750w"
+  ],
+  "photographer": "Peter Cook",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a6b30465df125795dde7f44ce86f0dc34cee1c4137586d734672f7e5614a5bc",
+  "width": 750,
+  "height": 500,
+  "views": {
+    "streets-bl/jwc-gutteridge": {
+      "name": "Gutteridge Building · the bronze oriel on Jesus Lane",
+      "targets": [
+        "w408942229"
+      ],
+      "context": [
+        "w329732237",
+        "w100414432"
+      ],
+      "cameraBlock": "B473",
+      "fit": "estimated",
+      "note": "The architects published this view after completion in 2017. The verticals are corrected in the photograph. Check the proportions and transparency of the first-floor oriel. The Wesley gates and sign reflect the previous occupant, which left in 2025. Source credit Peter Cook for Cowper Griffith Architects · Wesley College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [299.583,-505.48],
+        "view": [301.39852366446746,-516.3291416169095],
+        "heading": 9.5,
+        "pitch": 0.28111,
+        "vfov": 48.274,
+        "zoom": 1.7124133377517867,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6308796533346177,
+        "eyeY": 4.89
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c2dbbb198147ee141b4cead869c9494eba82e9e1b2f1ead86dd025d61e47044",
+          "elevation": 3.259120346665382,
+          "absoluteEye": 4.89
+        },
+        {
+          "version": "after",
+          "sha256": "6d3fca922847058e727a848f4ed21b4ff8f9b3d46d688872515d267ec37aa8f8",
+          "elevation": 3.259120346665382,
+          "absoluteEye": 4.89
+        }
+      ]
+    }
+  }
+}

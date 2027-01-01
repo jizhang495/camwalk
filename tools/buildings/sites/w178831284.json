@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Seven houses at the turning head",
+      "address": "Winchmore Drive, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg",
+      "windows": "Seven fronts step back northwards from the south end. A low window has replaced one garage. Darker casements face the white bench."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg",
+      "photographer": "Howard Slatter",
+      "description": "Howard Slatter, Trumpington Local History Group, September 2023. The south end has seven stepped parapets, two tiers of tall windows, a glazed panel in place of the first garage and a white seat. Five more fronts stand beyond the turn."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/postwartrumpington_hs/",
+      "description": "The Trumpington Local History Group dates the view to September 2023. It places the development in the 1970s, while the council appraisal suggests the 1960s."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=16",
+      "description": "The October 2025 draft conservation area appraisal, section 4.1, identifies the flat roofed, tile hung terraces and their integral garages. The 1 m height grid shows a different roof on the far side of the turning head."
+    }
+  ],
+  "issues": [
+    "The earlier row already stepped across the plot. Its broad horizontal glazing and pitched roofs missed the tall windows, integral garages and flat parapets. The September 2023 photograph and Environment Agency one-metre heights guide the steps. The rear windows, planting heights and exact tile shape are estimates.",
+    "The photographed kerb passes beyond the end wall. The mapped centreline crossed that corner. The last bend shifts south to accommodate the footway and the measured fronts, without moving either end of the road. Drive lengths and planting are approximate. The homes stay closed."
+  ],
+  "photoViews": [
+    "ref-1a57ac5028725f2c#streets-bw-current/pai1"
+  ]
+}

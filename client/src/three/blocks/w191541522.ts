@@ -14,6 +14,7 @@ import {
   type Light,
 } from '../regional/bridgeLaneParts'
 import { joints, shopId } from '../regional/bridgeLanePlan'
+import { gifts } from '../regional/typicallyBritish'
 import { plate } from '../regional/magdaleneRiver'
 import { downpipe } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
@@ -23,19 +24,21 @@ import type { BuildingDetail } from './types'
 // the sixteenth or seventeenth century with one window a floor, incised panels
 // and a steep tiled mansard.
 // https://commons.wikimedia.org/wiki/File:29_Bridge_Street,_Cambridge.jpg (14 August 2022)
-// U3AC identifies the gift shop beside 27–28 in its 2025–26 programme, p. 2.
+// A 2025 photograph places the gift shop beside 27–28. U3AC confirms
+// both the name and neighbouring entrance in its 2026–27 programme, p. 2.
 // The photograph gives a front of 5.1 m, and the 2022 lidar surface puts the
 // joints of the roofs there too, 0.9 m and 0.6 m outside the map plot. Heights
 // are scaled from the photograph. The back is an estimate.
 const render = 'matte:#efebe0',
-  blue = 'enamel:#2f4468',
-  blueDark = 'enamel:#283a59',
+  blue = 'enamel:#154784',
+  blueDark = 'enamel:#194474',
   eaves = 7.45,
   floor = 3.3
 
 const model: BuildingDetail = {
   id: shopId,
   name: '29 Bridge Street',
+  aliases: ['Typically British'],
   view: [-36.2, -606.2, -27.1, -615.4, 4],
   wall: render,
   roof: tileOld,
@@ -52,13 +55,15 @@ const model: BuildingDetail = {
         base,
         blue,
         [
-          { l: 0.2, r: 2.95, bays: 3, sill: 0.98 },
+          { l: 0.2, r: 2.95, bays: 3, sill: 0.778 },
           { l: 3.2, r: 4, bays: 1, door: true },
-          { l: 4.25, r: w - 0.2, bays: 1, sill: 0.98 },
+          { l: 4.25, r: w - 0.2, bays: 1, sill: 0.778 },
         ],
-        { foot: 0.22, head: 2.78, low: 2.84, high: floor, panel: blueDark, cornice: 0.2 }
+        { foot: 0.327, head: 2.78, low: 2.84, high: floor, panel: blueDark, cornice: 0.2, clear: true }
       )
-      k.sign(w / 2, 3.06, 0.136, w - 0.54, 0.36, 'Typically British', 'transparent', '#f8f2df', 0, {
+      gifts(k, w)
+      k.box(w / 2, 3.059, 0.137, w - 0.083, 0.248, 0.015, 'enamel:#213045')
+      k.sign(w / 2 - 0.12, 3.06, 0.148, 1.241, 0.186, 'Typically British', 'transparent', '#f8f2df', 0, {
         font: 'Georgia, serif',
         border: false,
         weight: 600,
@@ -66,7 +71,11 @@ const model: BuildingDetail = {
         tracking: 0.02,
         pixelsPerMetre: 260,
       })
-      k.box(1.55, 0.2, 0.06, 3, 0.2, 0.2, 'stock:#e3dac6')
+      k.box(1.55, 0.146, 0.046, 3, 0.174, 0.189, 'stock:#e3dac6')
+      k.box(w - 0.514, 0.146, 0.046, 0.967, 0.174, 0.181, 'stock:#e3dac6')
+      k.box(4.517, 2.563, -0.067, 0.68, 0.05, 0.077, blue)
+      k.box(3.594, 2.652, -0.681, 0.018, 0.373, 0.016, black)
+      k.ball(3.594, 2.478, -0.68, 0.086, 0.084, 0.085, 'light:#f9e7b8')
       for (let i = 0; i < 3; i++)
         k.box(3.6, 0.1 + i * 0.1, 0.12 - i * 0.14, 1.1 - i * 0.08, 0.1, 0.5, 'stock:#e3dac6')
       for (const x of [0.1, 3.08, 4.12, w - 0.1]) k.box(x, 1.6, 0.05, 0.16, 2.6, 0.1, blue)

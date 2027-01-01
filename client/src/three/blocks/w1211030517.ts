@@ -16,6 +16,7 @@ import {
   type Flight,
 } from '../regional/wesleyRangesPlan'
 import { panel, sheet, type Point } from './botolphMasonry'
+import { roost } from './jesusWestCourt'
 import type { BuildingDetail } from './types'
 
 // The café of West Court by Níall McLaughlin Architects, on a terrace in front
@@ -35,9 +36,9 @@ const brick = 'brick:#e6d2cb',
   steel = 'metal:#c9ccca',
   step = 'brick:#cdb6ab',
   paver = 'pavers:#a88f84',
-  glass = 'glass:#39454a',
+  glass = 'plateGlass:#9caeb5',
   frame = '#4b4640',
-  chair = '#a89d8a'
+  chair = '#d2c6b3'
 const top = 0.1,
   under = 2.62,
   roofLevel = 3.2,
@@ -132,6 +133,25 @@ function steps(k: Kit, f: Flight, ends: Vec2) {
   }
 }
 
+// Green daylight in the eight low panes. The dusk photographs show a shallow
+// vault behind each rectangular frame. Only its head is above the lawn.
+function breweryLight(k: Kit, u: number, low: number, high: number) {
+  const mid = (low + high) / 2
+  panel(k, u, mid, -0.072, 0.94, high - low - 0.04, 'plateGlass:#9ab2a9')
+  panel(k, u, mid, -0.42, 0.98, high - low, 'glass:#497254', 0.7, 1)
+  const curve = (j: number, z: number): Point => {
+    const a = (Math.PI * j) / 10
+    return [u - 0.47 * Math.cos(a), low + 0.027 + 0.314 * Math.sin(a), z]
+  }
+  for (let j = 0; j < 10; j++) {
+    const a = curve(j, -0.09),
+      b = curve(j + 1, -0.09)
+    sheet(k, a, b, [b[0], high, -0.09], [a[0], high, -0.09], '#2e3736')
+    sheet(k, a, curve(j, -0.42), curve(j + 1, -0.42), b, '#637658', 1, 0.55)
+  }
+  k.box(u, low + 0.021, -0.246, 0.94, 0.034, 0.34, '#41463e')
+}
+
 /** Retaining walls of the terrace with the low windows of the bar. */
 function walls(k: Kit) {
   const { east: e, west: w } = flights,
@@ -147,7 +167,7 @@ function walls(k: Kit) {
     for (const { l, r, low, high } of vents) {
       const u = (l + r) / 2,
         y = (low + high) / 2
-      panel(k, u, y, -0.09, 0.98, high - low, 'glass:#3f6f4c', 0.8, 0.5)
+      breweryLight(k, u, low, high)
       for (const s of both) {
         k.box(u + s * 0.47, y, -0.045, 0.04, high - low, 0.09, '#31463a')
         k.box(u, y + s * (high - low - 0.04) * 0.5, -0.045, 0.98, 0.04, 0.09, '#31463a')
@@ -212,7 +232,21 @@ function railings(k: Kit) {
 function room(k: Kit) {
   const { east: l, west: r, south, north } = t.room
   const side = (w: number, joints: number[]) => {
-    panel(k, w / 2, glazed / 2, 0, w, glazed, glass, 1, 0.72)
+    panel(k, w / 2, glazed / 2, 0, w, glazed, glass)
+    // Two rows of small safety marks, visible from both sides of the room.
+    const n = Math.round(w / 0.17)
+    for (let i = 0; i < n; i++) {
+      const x = ((i + 0.5) * w) / n
+      if (joints.some((u) => Math.abs(x - u) < 0.08)) continue
+      for (const y of [0.88, 1.55]) {
+        const tint = '#ece7d8'
+        panel(k, x, y, 0.005, 0.017, 0.03, tint)
+        for (const s of both) {
+          const u = x + s * 0.0085
+          k.tri([u, y - 0.015, 0.005], [x + s * 0.017, y, 0.005], [u, y + 0.015, 0.005], tint)
+        }
+      }
+    }
     k.box(w / 2, 0.05, 0.02, w, 0.1, 0.09, frame)
     k.box(w / 2, glazed + 0.12, -0.02, w + 0.06, 0.24, 0.16, beamPale)
     joints.forEach((x, i) => {
@@ -225,12 +259,19 @@ function room(k: Kit) {
     marks = inner.flatMap((u, i) => (i ? [(u + inner[i - 1]) / 2, u] : [u])).map((u) => u - l)
   k.at(l, 0, north, 0, () => side(r - l, marks))
   const deep = north - south,
-    across = [0, deep / 4, deep / 2, (deep * 3) / 4, deep]
+    across = [0, deep / 2, deep]
   k.at(r, 0, north, Math.PI / 2, () => side(deep, across))
   k.at(l, 0, south, -Math.PI / 2, () => side(deep, across))
-  // Glass sides and rooflights of the link.
-  k.at(r - 0.4, 0, south, Math.PI / 2, () => side(south, [0, south / 2, south]))
-  k.at(l + 0.4, 0, 0, -Math.PI / 2, () => side(south, [0, south / 2, south]))
+  // Glass sides of the link. The manual door is on the east, the pad on the west.
+  const entry = (west: boolean) => {
+    side(south, [0, south / 2, south])
+    k.box(south / 2, 2.32, 0.01, south, 0.064, 0.08, frame)
+    if (west) k.box(south / 2, 0.99, 0.071, 0.094, 0.152, 0.046, steel)
+    else k.box(south / 2 - 0.105, 1.08, 0.058, 0.032, 0.48, 0.047, steel)
+  }
+  k.at(r - 0.4, 0, south, Math.PI / 2, () => entry(true))
+  k.at(l + 0.4, 0, 0, -Math.PI / 2, () => entry(false))
+  for (const x of [l + 0.2, r - 0.2]) k.box(x, 1.55, south, 0.4, 3.1, 0.12, beamPale)
   const y = 3.12
   sheet(
     k,
@@ -245,6 +286,32 @@ function room(k: Kit) {
   // Flat roof over the room, a hand above the slats.
   k.box((l + r) / 2, 3.26, (south + north) / 2, r - l + 0.1, 0.28, deep + 0.1, '#8d9290')
   k.box((l + r) / 2, 3.41, (south + north) / 2, r - l - 0.2, 0.04, deep - 0.2, '#7d827f')
+  // Pale coffers above the oak grid. Keep the posts behind the stair.
+  k.box((l + r) / 2, 3.08, (south + north) / 2, r - l, 0.08, deep, '#ebe1d1')
+  for (const x of inner) {
+    const from = x === l || x === r ? south : 1.185
+    k.box(x, 2.94, (from + north) / 2, 0.155, 0.204, north - from, '#b48a60')
+    if (from < south) {
+      k.cyl(x, 0.49, from, 0.077, 0.061, 0.96, '#bf956c', 9)
+      k.cyl(x, 1.856, from, 0.056, 0.077, 1.772, '#c29b73', 9)
+      k.cyl(x, 2.8, from, 0.031, 0.031, 0.14, steel, 6)
+    }
+  }
+  for (let i = 0; i < 13; i++) {
+    const major = i % 3 === 0
+    k.box(
+      (l + r) / 2,
+      major ? 2.965 : 3.003,
+      south + (i * deep) / 13,
+      r - l,
+      major ? 0.155 : 0.079,
+      major ? 0.106 : 0.051,
+      '#bc976e'
+    )
+  }
+  // The tie rods stay behind the front glass.
+  for (const x of [8.2, 11.85]) k.rod(x, glazed, north - 0.09, 20.05 - x, 0.03, north - 0.09, 0.012, steel, 5)
+  roost(k)
 }
 
 function pergola(k: Kit) {
@@ -323,8 +390,9 @@ function pergola(k: Kit) {
 function furniture(k: Kit) {
   for (const [x, z] of tables)
     k.at(x, 0, z, 0, () => {
-      k.box(0, 0.73, 0, 0.8, 0.035, 0.8, chair)
-      for (const s of both) for (const v of both) k.box(s * 0.36, 0.36, v * 0.36, 0.05, 0.71, 0.05, chair)
+      // The college lists a 68 cm table height above the brick paving.
+      k.box(0, 0.674, 0, 0.8, 0.036, 0.8, chair)
+      for (const s of both) for (const v of both) k.box(s * 0.36, 0.334, v * 0.36, 0.05, 0.644, 0.05, chair)
       for (const s of both)
         k.at(s * 0.66, 0, 0, s < 0 ? 0 : Math.PI, () => {
           k.box(0, 0.44, 0, 0.44, 0.035, 0.46, chair)
@@ -381,6 +449,7 @@ function planting(k: Kit) {
 const model: BuildingDetail = {
   id: 'w1211030517',
   name: 'West Court Café',
+  aliases: ['Roost Café Bar', 'The Roost'],
   partOf: 'w329732238',
   view: [299.6, -588.3, 294.6, -575.2, 2.6],
   mass(k, site) {

@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "6 High Street",
+      "address": "6 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.openstreetmap.org/way/677150657",
+      "windows": "Bands of pale stone and brick run between the upper windows. The street wall follows the pavement towards Musgrave Farmhouse."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "Council appraisal, paragraphs 7.18–7.19. The upper walls alternate clunch and brick bands over gault brick. Pantiles cover the main house and both lower end additions."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6464176",
+      "photographer": "John Sutton",
+      "date": "2020-05-05",
+      "description": "A clear view of the entrance near the western end, small lower window and pale brick arches over the ground floor. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346129",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "Looking along High Street from the junction with Horningsea Road. The right edge shows banded masonry over pale lower brickwork, white frames and a red-brown plinth. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "Looking west across the junction in November 2025. The photographer reports a new roof being fitted at Walled Cottage. Scaffolding conceals some of the striped wall. The jettied front of Musgrave Farmhouse is visible beyond. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first street view showed brown brick over a dark plinth, with a door in the main wall. The 2022 view has an almost white lower wall, a red plinth and bands of brick in clunch above.",
+    "The camera looks almost parallel to the house. Opening positions, the smaller west entrance and the ridge stack are estimates. The 2025 roof work is not modelled.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "geograph-7346129#streets-bw-current/fdwalled",
+    "ref-4afbbc7aa7ccdfe1#streets-bw-current/fdclunch"
+  ]
+}

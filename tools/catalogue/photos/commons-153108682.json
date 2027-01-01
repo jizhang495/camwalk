@@ -1,0 +1,93 @@
+{
+  "id": "commons-153108682",
+  "url": "https://commons.wikimedia.org/wiki/File:Mace,_Green_End_Rd_-_geograph.org.uk_-_6754202.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6754202"
+  ],
+  "page": 153108682,
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d476981a29ea0fd257662ecb3a715006b0bf4533a2b7d1263c19edfbcaef36d6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/51/Mace%2C_Green_End_Rd_-_geograph.org.uk_-_6754202.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bo/ger-mace": {
+      "name": "Green End Road, Mace at No. 135",
+      "targets": [
+        "w135922252"
+      ],
+      "context": [
+        "w49061987"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The later photograph sets the blue fascia, white render, shop window, partly open doorway and projecting right wing. Temporary posters, cone and bicycle may have changed. Surveyed street corners and the common roof determine the viewpoint because the Geograph point is approximate. Source credit N Chadwick / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2061.7363,-2007.7571],
+        "view": [2051.5991712614828,-2012.0277698466077],
+        "heading": 292.8452,
+        "pitch": 0.14051,
+        "vfov": 38.1037,
+        "zoom": 2.221945327303054,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.62,
+        "eyeY": 4.044242912329733
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f750ae39a5e602c54127552bf287d3d327071db2c1baea88605ab69a8ad981ec",
+          "elevation": 2.424242912329733
+        },
+        {
+          "version": "after",
+          "sha256": "8f51df141f92756a5401d6d70cbd62caf5f3b10c5c48d25720c2d749fdedf3a6",
+          "elevation": 2.424242912329733,
+          "absoluteEye": 4.044242912329733
+        }
+      ]
+    },
+    "streets-bo/ger-mace-window": {
+      "name": "Mace window and doorway at four times magnification",
+      "targets": [
+        "w135922252"
+      ],
+      "role": "support",
+      "context": [
+        "w49061987"
+      ],
+      "cameraBlock": "B225",
+      "status": "Detail control",
+      "note": "Close control from the same spot, aimed at the entrance and return display. The shop remains a closed interior in the game. The photographs show the merchandise and lighting nearest to the door only. Source credit N Chadwick / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2061.7363,-2007.7571],
+        "view": [2052.787354992912,-2014.1536915345685],
+        "heading": 305.5567,
+        "pitch": 0.00762,
+        "vfov": 9.8688,
+        "zoom": 8.887777684243455,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.62,
+        "eyeY": 4.044242912329733
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "377451bdb271c6929a280af35204cd70151fc39f078bea0d289b106625fbe02c",
+          "elevation": 2.424242912329733
+        },
+        {
+          "version": "after",
+          "sha256": "18b8276370d8a52fdefbbbc090f438c2e5f05819d5ef549e456ac25b15e09c44",
+          "elevation": 2.424242912329733,
+          "absoluteEye": 4.044242912329733
+        }
+      ]
+    }
+  }
+}

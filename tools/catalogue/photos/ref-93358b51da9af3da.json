@@ -1,0 +1,50 @@
+{
+  "id": "ref-93358b51da9af3da",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c55af748-1c1e-4457-b4c0-ca76bc2e4a78",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/03a8bea0d/49883205/03a8bea0d075ea6c30b53add0efd1ec3.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a90c773d0c746f1db7d854d4585c3da9c6246ed92b0bac96e97bc32bf8722ef3",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/occ48": {
+      "name": "Cranesbill Close · covered drives beside the playing field",
+      "targets": [
+        "w868696711",
+        "w641607152",
+        "w868696710"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The street lamp, red entrance, dividing pier and cream pair frame No. 48. No. 50 abuts the mesh at left, with No. 46 partly visible at right. The dark rear gates are visible beneath the covered bays. Source credit 48 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-230.698885,-3279.267944],
+        "view": [-219.87586861917657,-3281.2332216954997],
+        "heading": 79.708188,
+        "pitch": 0.037844,
+        "vfov": 80.751067,
+        "zoom": 0.9023865962274166,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.936009356027844,
+        "eyeY": 9.686095
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee9f95a753c35b7361b7a802c7ade0649eba1d4425d975ec64ed244c74efb658",
+          "elevation": 7.750085643972156,
+          "absoluteEye": 9.686095
+        },
+        {
+          "version": "after",
+          "sha256": "c0d379bfbdfc732f24a61d632ebeeb44e63086fecbd4448f6a04dadf71662c49",
+          "elevation": 7.750085643972156,
+          "absoluteEye": 9.686095
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-844fc9715f7e580e",
+  "url": "https://cdn.squaremeal.co.uk/restaurants/27961/images/the-ancient-shepherds-review_04082025030338.jpg?w=800",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9f0eff85954f7df8c437f4a3595c161e46cbda55601e50c0a3add3037100dd63",
+  "width": 800,
+  "height": 534,
+  "views": {
+    "streets-bu/fdsroom": {
+      "name": "Ancient Shepherds dining room by the fireplace",
+      "targets": [
+        "w211713399"
+      ],
+      "context": [
+        "w3702267",
+        "w211736230",
+        "w211736226"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "SquareMeal dining photograph. Align the hearth lintel, timber support and circular lights. The exact hearth position and connection between dining rooms are inferred from the available views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3771.5783,-1825.6332],
+        "view": [3772.5166810560745,-1814.67329849526],
+        "heading": 175.1063,
+        "pitch": -0.01946,
+        "vfov": 39.19579,
+        "zoom": 2.1551550818873646,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.2469794898390845,
+        "eyeY": 8.7682
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f45e7875d80f32dcfe9b3f1f7e4e62bcf8269716fba75a02d89d6e787416ac1",
+          "elevation": 7.521220510160916,
+          "absoluteEye": 8.7682
+        },
+        {
+          "version": "after",
+          "sha256": "361fc1e516b05fa4cbb14a8f2a0d7cf2033bf15e327f4ba0912309bca1379711",
+          "elevation": 7.521220510160916,
+          "absoluteEye": 8.7682
+        }
+      ]
+    }
+  }
+}

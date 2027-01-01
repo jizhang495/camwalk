@@ -1,0 +1,57 @@
+{
+  "id": "ref-a1a8bd37af6c8546",
+  "url": "https://novodentalcare.co.uk/gallery/",
+  "aliases": [
+    "https://novodentalcare.co.uk/wp-content/uploads/2026/03/SBV-3-scaled.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "13b8f640f13f2d846b7c8ab64b8083174b2f8a7e9cb2549ce48bc65f2982e1e0",
+  "width": 1707,
+  "height": 2560,
+  "views": {
+    "streets-ca/ger-novo-door": {
+      "name": "Novo Dental Care on the return across the drive",
+      "targets": [
+        "w135931275"
+      ],
+      "context": [
+        "w3905963",
+        "w944046149",
+        "w135931078",
+        "w944046151",
+        "w135931073",
+        "w135931272",
+        "w430102197"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The practice records its frontage at 196 Green End Road. The gallery image shows the projecting tooth sign, three glazed panels and the pale reception counter. The viewpoint follows the sill line and corner pier. The publication date does not establish the capture date. Source credit Novo Dental Care, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1966.6783,-1838.927],
+        "view": [1967.1714432472684,-1827.9380596626575],
+        "heading": 177.4305,
+        "pitch": 0.10373,
+        "vfov": 64.1488,
+        "zoom": 1.2244390034197226,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.298820147721469,
+        "eyeY": 3.7496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9d6b26d2917bb3d1f5741866c54a6456f401e545ccb2a4b1230a9de46b7c971",
+          "elevation": 2.450779852278531,
+          "absoluteEye": 3.7496
+        },
+        {
+          "version": "after",
+          "sha256": "18cfdacd36655b039dde505eee3e92f3e311dbd43ca01f2d57655076c709ce94",
+          "elevation": 2.450779852278531,
+          "absoluteEye": 3.7496
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garage opposite Jupiter Way",
+      "address": "Garage opposite Jupiter Way, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "windows": "Small hipped roof and a wide sectional door towards the road. A narrower door closes the rear elevation."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "date": "2026-08-15",
+      "description": "Mr Ignavy, Geograph 8385441, CC BY-SA 2.0. From the field after harvest. The end windows, stepped flat parapets, visible garages and hedge confirm the length of the row."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/163458560",
+      "description": "Hockeys, 271 Osprey Drive. Detached house with an upper studio over the double garage, rear patio, kitchen and dining area, solar panels and additional front parking."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+      "description": "Hockeys via Rightmove · 271 Osprey Drive, Cambridge. The three-level corner house has a flat parapet, narrow return lights, a broad canopy and low garden walls. From across Osprey Drive the lower hipped roof rises above the garden wall."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The low hipped roof in the original view fits this small footprint. Air grilles on both faces and uninterrupted grass towards the road gave no indication of an entrance.",
+    "Keep the height and roof form. The closed garage door faces w953164782, with a short paved drive behind the footway. The narrow garden door and domestic use are estimates. The photographs give the local materials and roof profiles. They do not establish the particular fittings of this building."
+  ]
+}

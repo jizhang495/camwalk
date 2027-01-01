@@ -1,0 +1,56 @@
+{
+  "id": "ref-224e34241f781eb2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c6430a8e-93c3-4f99-9a45-221dd03aa1a4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b962c9457/65437543/b962c9457be575e047dba225b790894b_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7994bf13c01597f3fc99de3345a337ee4e8d428902d130fa7d863bb5b885b23f",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-45": {
+      "name": "Whitehill Road · Wide semi-detached pair above the bend",
+      "targets": [
+        "w168711277",
+        "w430080400"
+      ],
+      "context": [
+        "w168711300",
+        "w430080386",
+        "w51946808",
+        "w54202526"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Broad shared ridge, altered glazed porch, brick boundary, verge and end store. The lens height and return depth are estimates. Oblique approach from the opposite side of the bend. Estimated camera height 2.42 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2666.948311,-599.837382],
+        "view": [2675.3174753132807,-606.9758054041773],
+        "heading": 49.537699,
+        "pitch": 0.070989,
+        "rollDeg": 0.256763,
+        "vfov": 35.400816,
+        "zoom": 2.4042940959031625,
+        "viewSize": [1200,799],
+        "eyeHeight": 2.424220043717071,
+        "eyeY": 5.258432
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c3ad34cf3eefbeb25ef106ccf3e23834396760d59987767dabdb2b9182d4785",
+          "elevation": 2.834211956282929,
+          "absoluteEye": 5.258432
+        },
+        {
+          "version": "after",
+          "sha256": "15fa62f17cfa8757a37122c4288e990493eb0e7c0aa9abc9f1e3724f6bebb62b",
+          "elevation": 2.834211956282929,
+          "absoluteEye": 5.258432
+        }
+      ]
+    }
+  }
+}

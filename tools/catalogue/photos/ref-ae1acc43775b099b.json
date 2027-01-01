@@ -1,0 +1,46 @@
+{
+  "id": "ref-ae1acc43775b099b",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/IMG_1135-1024x768.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d9cb3d6f37b29ac3e8588a071699e057eb19e4a3b81bf4febe1a0ac8efc6a088",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/gc-rec-swings": {
+      "name": "Grantchester · child and cradle swings",
+      "targets": [
+        "w4159720"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated south from the splayed legs, end caps and seat of the single swing. Cross-check the secondary swings, basket and south hedge against the long view. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1812.03252,2794.5306],
+        "view": [-1814.5806936021595,2805.231385545616],
+        "heading": 193.39436,
+        "pitch": -0.04353,
+        "rollDeg": -0.12635,
+        "vfov": 46.47088,
+        "zoom": 1.787254054811859,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4399000660490984,
+        "eyeY": 14.04928
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f24ca13a6245e61767bddb33fa920e9943420f1d2cf56dee3987484e04d6ee0",
+          "elevation": 12.609379933950901,
+          "absoluteEye": 14.04928
+        },
+        {
+          "version": "after",
+          "sha256": "cf8c7b8e124dd40c7fe45e3e2d116d98f4cab587bc1714b09c9fdfd964a2e753",
+          "elevation": 12.609379933950901,
+          "absoluteEye": 14.04928
+        }
+      ]
+    }
+  }
+}

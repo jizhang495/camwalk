@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Cloister Court",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6081163.html",
+      "windows": "The 8 June 2000 view shows triple lights, broad brick piers and a stepped parapet under the flying buttresses of the Dining Hall. The 21 July 2014 view by Vysotsky shows the pointed gateway and twin lights in its gable. https://commons.wikimedia.org/wiki/File:Girton_College,_Cambridge_university_002.jpg"
+    },
+    {
+      "name": "Eliza Baker Court",
+      "source": "https://commons.wikimedia.org/wiki/File:Eliza_Baker_Court_Girton_College.jpg",
+      "windows": "The back of the gateway appears at left in the 7 June 2018 photograph by Quintus Lollius Urbicus, CC BY-SA 4.0. A paved border, water lilies, flower beds and a bench face the three arches below the Hall window. The water follows w155223841."
+    },
+    {
+      "name": "Restored Cloister Court and terrace",
+      "source": "https://www.girton.cam.ac.uk/news/cloister-court-plaque",
+      "windows": "On 15 December 2026 Girton College reported completing the conversion of the former car park to a garden. Its aerial shows a broad lawn, pale gravel beside the tower range, planting along the cloister and the Frank Wilkinson Terrace. The article gives no exact date for the photograph."
+    }
+  ],
+  "issues": [
+    "The former pitched roof and repeated square sashes in the walk have been replaced with a low parapet and grouped pointed lights. The face toward the Hall has blank sections at shared walls. The private path w155223781 ends at the closed gateway. The covered walk has no public route in the game.",
+    "The low parapet, ornamental brickwork, terrace furniture, bed depths and extent of the new gravel are estimates. The older walking photographs record the architecture. Ground treatment follows the college’s 2026 restoration photograph. The pool and its surroundings are distinct from the larger wildlife pond."
+  ],
+  "photoViews": [
+    "commons-34746537#streets-bd/girtonspire",
+    "commons-69779797#streets-bd/girtonbaker",
+    "ref-9be4c85886765460#streets-bd/girtonhall"
+  ]
+}

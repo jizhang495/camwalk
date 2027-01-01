@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Quainton Close southern terrace",
+      "source": "https://www.rightmove.co.uk/house-prices/details/882a5740-6ff9-4024-b29f-68072b643c3a",
+      "windows": "A pale teal leaf marked 14 stands in a flat side porch. A low white-framed window, golden brick and hedge face the garden path."
+    },
+    {
+      "name": "Quainton Close southern terrace",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0a49bcc6-10dc-4e4a-8cba-2c52ce39d0d3",
+      "windows": "Between the hedges, horizontal white boards separate a low three-light window and the upper casement. A slim flat hood projects over the entrance."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The May 2020 advert identifies 14. The May 2026 advert at 16 repeats an image also used at 5, so it informs the terrace type only. The 2019 survey gives the common pitch and the low side wing. Individual plot widths, concealed openings and hedge ends are approximate. Keep all doors private."
+  ],
+  "photoViews": [
+    "ref-102a29cb7a4efe7a#streets-cg/quainton-14",
+    "ref-a704ee672cd7d9de#streets-cg/quainton-row"
+  ]
+}

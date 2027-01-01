@@ -7,12 +7,19 @@ import type { StreetStudy } from '../streetStudies'
 // Agency 1 m height survey flown on 11 December 2019. The new house at the head is younger.
 //
 // Seen in photographs:
-// - w1343551593, built in 2025 in place of an older house: pale buff brick, a red roof with
-//   solar panels and a roof terrace, cedar boards, black windows, garden walls, carport. Its
-//   height is read from the pictures. https://www.rightmove.co.uk/properties/162067718 (2025)
-// - w176178445 beside it: red brick, dark tiles, a low hipped part with pale green windows.
+// - w1343551593, Goose Architects, 2024–25. The new house occupies part of
+//   the garden of No. 6, as recorded by Greater Cambridge under C/04715/20.
+//   Heights estimated from the photographs. The local painter uses this
+//   plan for the footprint, porch, carport and boundary walls.
+//   https://www.cambridge2000.com/cambridge2000/html/2025/P62310668o.html
+//   https://www.greatercambridgeplanning.org/media/lfcornfk/greater-cambridge-housing-trajectory-and-housing-land-supply-report-2025.pdf#page=450
+// - w176178445 beside it: the red brick side gable, pale windows and a dark
+//   tiled roof are clear in the Bidwells views from the street and garden.
+//   https://www.onthemarket.com/details/17123497/
 // - w192968146 and its neighbour w176178453, dated 1983: red brick below black and white boards,
 //   red-brown pantiles and small tiled porches. https://www.rightmove.co.uk/properties/149966465
+//   No. 1's covered side gate, borders, blue door and the white door next
+//   door are on the cover of https://www.onthemarket.com/details/15174924/
 //
 // Estimates: w176178436, w176178451 and w175888453, all backs, the garage doors and the gardens.
 const buff = 'gault:#b09c7c'
@@ -41,11 +48,10 @@ const sixties: HomeChange = {
 }
 
 export default {
-  // Two lamps on the south side in photographs of 2025, read off to a few metres.
-  posts: [
-    [0, 1, 11, 'lamp'],
-    [0, 1, 19.5, 'lamp'],
-  ],
+  // The kerbside lamp in the view west from No. 5. The lamp beyond the
+  // separate path is part of the planted strip in pearceJunction.
+  // https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg
+  posts: [[0, 1, 13.15, 'lamp', 0.31, 6.17]],
   homes: [
     // South side, from the west, then down the gravel drive.
     {
@@ -81,13 +87,31 @@ export default {
             depth: 6.7,
             wall: brick,
             frame: '#cdd0ad',
+            walls: { left: {} },
             trim: '#4a3a32',
             gutter: '#2f2b29',
             side: false,
             drive: 'none',
             plot: 2.4,
             paving: 'gravel',
-            add: [{ at: [-3.1, 0, 1.6, 8.9], wing: [2.4, 4.2, 'hip'] }],
+            // The old outline includes the north end of the wing in
+            // what is now the lawn of No. 5. Keep only the gabled part
+            // against the house. The front setback is estimated.
+            setBack: 0.24,
+            fill: true,
+            main: [0, 10.918],
+            rear: false,
+            add: [
+              {
+                at: [-3.06, 0, 1.37, 8.32],
+                wing: {
+                  eaves: 2.413,
+                  ridge: 4.095,
+                  roof: 'gable',
+                  walls: { left: {}, front: { lower: [[0.434, 1.51, 3, 2.224, 1.192]] }, rear: {} },
+                },
+              },
+            ],
           },
         ],
         [
@@ -168,18 +192,36 @@ export default {
             plot: 4.5,
             upper: 'board:#36383c',
             paint: '#2c4366',
+            door: 1.991,
+            porchSize: [1.797, 0.726],
+            split: 2.242,
+            thrift: false,
+            walls: { left: {} },
+            frame: '#f1eadc',
+            paving: 'flags',
             lower: [
               [0.5, 1.8, 3],
               [0.84, 0.7, 1],
             ],
             upperWindows: [
-              [0.18, 1.1, 2],
-              [0.56, 0.6, 1],
-              [0.84, 1.2, 2],
+              [0.202, 1.287, 2, 4.674, 1.156],
+              [0.559, 0.55, 1, 4.651, 1.231],
+              [0.84, 1.2, 2, 4.672, 1.187],
             ],
             stack: 'far',
             pots: 2,
-            add: [{ at: [-2.7, 0, 0.7, 5.6], wing: { eaves: 2.4, wall: 'board:#36383c' } }],
+            add: [
+              {
+                at: [-2.7, 0, 0.7, 5.6],
+                wing: {
+                  eaves: 2.321,
+                  ridge: 2.617,
+                  roof: 'lean',
+                  wall: 'board:#36383c',
+                  walls: { front: {}, left: {} },
+                },
+              },
+            ],
           },
         ],
         [
@@ -192,7 +234,17 @@ export default {
             ridges: 'each',
             depth: 10.3,
             upper: 'board:#e8e6de',
-            paint: '#3d5a48',
+            paint: '#e8e8df',
+            // The white door and its sidelight face across the planted
+            // garden, on the flank which projects ahead of No. 1.
+            // pearceClose paints that entrance. Keep the path beside
+            // the corner and leave the street-facing wall blank.
+            doorStyle: 'none',
+            door: -0.694,
+            porch: 'none',
+            drive: 'none',
+            paving: 'flags',
+            walls: { left: {} },
             side: false,
             lower: [],
             upperWindows: [
@@ -233,7 +285,11 @@ export default {
             rearEaves: 6,
             depth: 8.4,
             plot: 1.1,
-            door: 6,
+            setBack: 0.125,
+            fill: true,
+            door: 5.578,
+            paving: 'flags',
+            gardenWall: 'painted:#d7bf9b',
             doorStyle: 'plank',
             paint: black,
             porch: 'none',
@@ -269,13 +325,21 @@ export default {
             pots: 1,
             loft: ['solar'],
             drive: 'none',
-            add: [{ at: [0.2, 3.3, 1.4, 6.6], wing: { eaves: 2.6, open: 2.35, posts: true } }],
+            add: [
+              { at: [0.2, 3.3, 1.4, 6.6], wing: { eaves: 2.6, open: 2.35, posts: true } },
+              // Timber cupboard and compressor behind the pergola.
+              { at: [0.358, 1.141, 4.817, 6.472], wing: 1.873 },
+              { at: [1.194, 2.111, 5.853, 6.472], wing: 1.151 },
+            ],
             fences: [
-              ['fence', [11.95, 0.9], [13.1, 0.9], 2, black],
-              ['wall', [13.1, 0.9], [16.6, 0.9], 2.1],
-              ['wall', [16.6, 0.9], [17.6, 2], 2.1],
-              ['fence', [17.6, 2], [17.7, 9.2], 1.8, '#a9703f'],
-              ['fence', [17.7, 9.2], [8, 9], 1.8, '#a9703f'],
+              ['wall', [0.226, 1.39], [0.226, 6.57], 1.872, '#cdba97'],
+              ['wall', [0.159, 6.57], [3.31, 6.57], 2.429, '#cdba97'],
+              ['wall', [11.89, 0.9], [13.847, 0.9], 2.142, '#cdba97'],
+              ['fence', [13.847, 0.9], [15.014, 0.9], 1.946, black],
+              ['wall', [15.014, 0.9], [16.176, 0.9], 2.142, '#cdba97'],
+              ['fence', [16.176, 0.9], [15.947, 9.24], 1.8, '#a9703f'],
+              ['fence', [15.947, 9.24], [8, 9], 1.8, '#a9703f'],
+              ['fence', [8, 9], [8, 8.39], 1.8, '#a9703f'],
             ],
           },
         ],

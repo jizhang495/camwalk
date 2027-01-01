@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, wide return on the curve",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The shorter 6.9 m roof rises about 7.3 m above the garden. A side wing more than 5 m wide occupies much of the adjoining outline, with lower returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The number of garage bays is uncertain. A single door and a lower roof are inferred at this stage. The drive bends across a deep plot."
+  ]
+}

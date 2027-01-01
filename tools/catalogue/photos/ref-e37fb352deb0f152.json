@@ -1,0 +1,49 @@
+{
+  "id": "ref-e37fb352deb0f152",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/Double-slide-on-activity-equipment-scaled-e1730996517684-1024x427.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0fefcce0d34a368efee316393f4a024a3233757cc0e20408db326b1fd17d97f4",
+  "width": 1024,
+  "height": 427,
+  "views": {
+    "streets-ca/gc-rec-slide": {
+      "name": "Grantchester · the double slide and grass mound",
+      "targets": [
+        "w4159720"
+      ],
+      "context": [
+        "w4159723"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated across the east end of the lawn from the log tower’s four posts and the crest and toe of the double slide. Knoll size checked against EA 1 m terrain. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1796.19407,2802.77056],
+        "view": [-1785.7153185829195,2799.424552119102],
+        "heading": 72.29101,
+        "pitch": 0.00483,
+        "rollDeg": -0.84431,
+        "vfov": 53.19068,
+        "zoom": 1.5326279203839497,
+        "viewSize": [1024,427],
+        "eyeHeight": 1.5270753933697918,
+        "eyeY": 14.04018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ae56013536685cbee9bc64a69b7688807e14ad1604650d36d7ca399171683726",
+          "elevation": 12.513104606630208,
+          "absoluteEye": 14.04018
+        },
+        {
+          "version": "after",
+          "sha256": "028a8b5120b87b9bd7e479182185a7dcb4e895e62995d9a7ac996812218ddf9b",
+          "elevation": 12.513104606630208,
+          "absoluteEye": 14.04018
+        }
+      ]
+    }
+  }
+}

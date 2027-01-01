@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "69 Green End Road",
+      "address": "69 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fe919f19-e145-46ce-9f44-3d531848b40e",
+      "windows": "Two square bays project from the yellow roughcast front. Red brick aprons and white frames sit under a single dark tiled hood. A small white door and timber bracket fill the gap between them."
+    }
+  ],
+  "issues": [
+    "The earlier frontage faced Sherbourne Close. The December 2020 photograph places the door on Green End Road. The rear and the size of the conifer are estimates. No separate dwelling has been inferred from the rear garden proposal."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s55975/2005021FUL%20-%20Report.pdf#page=1",
+      "description": "The June 2021 committee report identifies a detached two-storey house facing Green End Road and a proposed bungalow to the rear."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-62e0172cde1cc95b#streets-bo/ger-69"
+  ]
+}

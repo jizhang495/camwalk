@@ -1,9 +1,11 @@
 import type { StreetStudy } from '../streetStudies'
 
-// Bowling green side of the Fen Causeway paths. The pavilion and its
-// smaller neighbour are positioned from OSM and face the green, away
-// from the footpath. EA 2022 for w210219935. The other height, cladding,
-// verandah colours and glazed door positions are estimates.
+// The club occupies the flat-roofed building. Its neighbour to the
+// north-west is City Cycle Hire (w210219928), a converted convenience.
+// The white fascia and dark boards along the path are visible beyond
+// the workshop in the visitor view. Keep the club door and green-facing
+// windows. EA TL4055 supports a roof a little over three metres high.
+// https://mindtrip.ai/attraction/cambridge-cambridgeshire/city-cycle-hire/at-cCv9zkPo
 export default {
   blocks: [
     [
@@ -13,33 +15,16 @@ export default {
         front: 2,
         eaves: 3.1,
         ridge: 3.1,
-        wall: 'board:#e3ded0',
-        base: 'board:#e3ded0',
+        wall: 'board:#523a32',
+        base: 'board:#4c3730',
         cover: 'felt:#797972',
-        frame: '#415b49',
-        door: '#355047',
-        trim: '#355047',
-        walls: { 2: ['XDX'], 3: ['WwW'], 4: ['swLd'], 5: ['ww'] },
-        bands: [[2.78, 0.2, 'board:#486952']],
+        frame: '#e4e1d5',
+        door: '#49362b',
+        trim: '#e8e5dd',
+        walls: { 2: ['XDX'], 3: ['WwW'], 4: ['swd.'], 5: ['.d'] },
+        bands: [[2.711, 0.389, 'board:#e3e3db']],
         canopy: 'slab',
         overhang: 0.39,
-      },
-    ],
-    [
-      'w210219928',
-      'store',
-      {
-        front: 0,
-        eaves: 2.49,
-        ridge: 3.26,
-        roof: 'gable',
-        wall: 'plank:#87735c',
-        cover: 'felt',
-        trim: '#616253',
-        door: '#355047',
-        street: ['LdL'],
-        usual: ['s'],
-        pitch: 2.8,
       },
     ],
   ],

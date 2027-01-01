@@ -1,0 +1,88 @@
+{
+  "id": "commons-173042603",
+  "url": "https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg",
+  "page": 173042603,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "91519a81e0fbcb2e4eb0b1bcc35a9b7d095c5f31033f3097122d85025bdf09ab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/1331841_II_15_AND_16%2C_BRIDGE_STREET_Cambridge_20250614_0004.jpg",
+  "width": 8256,
+  "height": 5504,
+  "views": {
+    "streets-bw-current/brg-jetties": {
+      "name": "Bridge Street · from the Mitre to Byron",
+      "targets": [
+        "w1288750539",
+        "w1288750540",
+        "w1288750543"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "The June 2025 view shows the clothing alterations windows and CSVPA board, arched lights and Byron projecting sign. The unoccupied white shopfront was repainted by PizzaExpress in September. Fit prioritises first-floor oriels and shop fronts. Verticals, roof edges and the far right differ slightly. Source credit Tilman2007 · 15 and 16 Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [37.179,-533.565],
+        "view": [47.875203564589796,-530.9976610459746],
+        "heading": 103.497,
+        "pitch": 0.23166,
+        "vfov": 49.394,
+        "zoom": 1.6685186419998868,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.827408007755876,
+        "eyeY": 5.025
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "def4edea4e4c16207f13073cfbb0ce1688e7caaa6e38d0355463c8b128d27d98",
+          "elevation": 3.1975919922441243,
+          "absoluteEye": 5.025
+        },
+        {
+          "version": "after",
+          "sha256": "eeba538256db796d05a55e654cf1d5a96859a41352377db3986defbeb96e52f6",
+          "elevation": 3.1975919922441243,
+          "absoluteEye": 5.025
+        }
+      ]
+    },
+    "streets-bw-current/brg-byron-4x": {
+      "name": "Byron · projecting board and cornices · 4×",
+      "targets": [
+        "w1288750543"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-02",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the June 2025 view looking towards the projecting Byron sign. The bottom right extends beyond the source by up to 2.51% of the photograph’s width. Compare only the overlapping façade and sign. Source credit Tilman2007 · 15 and 16 Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [37.179,-533.565],
+        "view": [45.80773108066704,-526.742610393892],
+        "heading": 128.332,
+        "pitch": 0.03637,
+        "vfov": 13.117,
+        "zoom": 6.6741496292994045,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.827408007755876,
+        "eyeY": 5.025
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b2567fbea840e033fb12280fa2e80f32c595d5672ecb38557bb808c005088ef8",
+          "elevation": 3.1975919922441243,
+          "absoluteEye": 5.025
+        },
+        {
+          "version": "after",
+          "sha256": "8c62eeb021ecd8534ede8c84893eec5d56f84ae43f0efda0b14c0931f4ad454c",
+          "elevation": 3.1975919922441243,
+          "absoluteEye": 5.025
+        }
+      ]
+    }
+  }
+}

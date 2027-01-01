@@ -1,0 +1,54 @@
+{
+  "id": "ref-b1f7400c8072ebbf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/36c766a0-7309-46e5-8b57-9933c97f46a8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/7b37d86a5/147028535/7b37d86a52aa5c80a6104d764732423a_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3979615930c6aeb2df5ad1b3eb0030f567fd99206d1acb7a461cbe0629c9ea0a",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cb/rawlyn-41": {
+      "name": "Rawlyn Road · Shuttered windows above the gravel",
+      "targets": [
+        "w169584632",
+        "w430080393",
+        "w54202525"
+      ],
+      "context": [
+        "w430080354"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The April 2024 advert and Bush & Co brochure establish the shuttered lights and white rendered front. Use that fence alignment in preference to the one in the January 2009 advert for No. 43. Exposure date unknown. Estimated lens height 1.46 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2959.674790955632,-815.7321416448813],
+        "view": [2948.737445830952,-814.5597587621884],
+        "heading": 263.88178013580205,
+        "pitch": 0.08590370711694888,
+        "rollDeg": 0.22055272329271366,
+        "vfov": 51.531458963284415,
+        "zoom": 1.5897180319828164,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.4574247921298698,
+        "eyeY": 7.154420278005399
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4760719bb8088101a4cdafecfe71ab0ba6888545954aaadf2aeb97fe565863fb",
+          "elevation": 5.696995485875529,
+          "absoluteEye": 7.154420278005399
+        },
+        {
+          "version": "after",
+          "sha256": "392268c1c7586903fc51a68c3f48f7eaffcf588db703bd2888ad1712c4937ad2",
+          "elevation": 5.696995485875529,
+          "absoluteEye": 7.154420278005399
+        }
+      ]
+    }
+  }
+}

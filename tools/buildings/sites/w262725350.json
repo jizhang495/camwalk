@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+      "description": "52 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Trees and open coach arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/01387991-9d18-460b-8766-a30486b3697e",
+      "description": "54 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Close look through the brick arch."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725350",
+      "description": "Mapped footprint of w262725350. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 48 Stanley Avenue. The roof survey and orientation support a second house facing the cycle path. It shares the pale bay, short dormer and dark eaves seen at no. 50.",
+    "The available photographs look towards the arch beyond no. 50. The arrangement of this façade is inferred."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "references": [
+    {
+      "url": "https://www.brocktoneverlast.com/portfolio/building-418-cambridge-science-park/",
+      "description": "Brockton Everlast, Building 418, Cambridge Science Park. The undated exterior shows two vaulted roofs, six shafts, two exposed stairs and the hedge beside the footway. The property page refers to the Takeda lease."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/10304008",
+      "description": "Companies House, Cerevance Ltd. The registered address is 418 Cambridge Science Park. The latest confirmation statement on the page is dated 28 July 2026."
+    },
+    {
+      "url": "https://search.savills.com/property-detail/gb0405l353274",
+      "description": "Savills, 418 Cambridge Science Park. The first-floor letting describes two occupied levels and the full-height reception."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/737018261328625",
+      "description": "Savills via Rightmove, first-floor advertisement with 2026 availability. Photograph 0060 shows the private entrance, revolving door, curved reception counter and red stair tower. The image date is unknown."
+    },
+    {
+      "url": "https://www.spiral.uk.com/case-studies/astex-pharmaceuticals-cambridge/",
+      "description": "Spiral UK, a similar metal stair at neighbouring 436. The stairs at 418 use the same construction as a visual estimate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The prior building followed the footprint with three rows of office windows, twin hipped roofs and an empty interior. The measured wings have different heights, roof profiles and glazing. The lower one tapers towards the entrance. Environment Agency TL4560 samples put the high roof near 14.4 m, its six raised shafts near 17 m and the lower roof near 10–12 m. Rear panels, tower depth and roof curves are estimates.",
+    "The two external stairs have ground obstacles. The smaller one is tucked back to preserve the mapped path. The gap between the wings follows the measured roof edges. The planted corner remains within the closed footprint. The clipped beds, picnic tables, lamp positions, trees and unit marker are approximate. The footway walker and two people at a picnic table suggest a lunch break. The number alone avoids assuming a current company sign.",
+    "The red stair lining, glass blocks, handrails, seats and counter follow the letting photograph. The camera position, foyer depth and entrance location within the recess are inferred. The reception and stair remain private. The short mapped path still reaches the building."
+  ],
+  "photoViews": [
+    "ref-449a17cc4269e8f5#streets-bv/cy-418-foyer",
+    "ref-56640e2ffc0caf92#streets-bv/cy-418",
+    "ref-56640e2ffc0caf92#streets-bv/cy-418-4x"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ref-3827901633a52af3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c67b2752-24fb-4c2e-9ffc-d5d68d1ef906",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0f67e4e7f/124261805/0f67e4e7fea4336eae8a07c425507ab0_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "afa5d012715bee78e5ff5becbcc074e19a24a40ce9173218b1550c72bfa5f8ba",
+  "width": 625,
+  "height": 437,
+  "views": {
+    "streets-ch/ger-green-15": {
+      "name": "The gable and front door at 15 The Green",
+      "targets": [
+        "w130126637"
+      ],
+      "context": [
+        "w130126633",
+        "w430102137",
+        "w4008241"
+      ],
+      "cameraBlock": "B230",
+      "fit": "estimated",
+      "note": "The agency photograph in the December 2022 sale record shows a red brick gable behind a hedge. The ridge, eaves, near corner and door guide the fit from beside the path. The sale date does not establish the date of the photograph. The side return and the farther roofline are partly screened. Source credit haart Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2177.9716,-2131.4901],
+        "view": [2188.970415609168,-2131.328683781721],
+        "heading": 90.8408,
+        "pitch": 0.26828,
+        "vfov": 69.3535,
+        "zoom": 1.1091222589929577,
+        "viewSize": [1200,839],
+        "eyeHeight": 1.62,
+        "eyeY": 4.409091368891299
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6f4a3ba5fe23ee8ccd8395efa6ce294e87dd7ab195adaaebc5caceb6a7c2871",
+          "elevation": 2.789091368891299
+        },
+        {
+          "version": "after",
+          "sha256": "582f6127455359626187537852d13aeb9117ab43f89e43b5cfe2af9ec2daf510",
+          "elevation": 2.789091368891299,
+          "absoluteEye": 4.409091368891299
+        }
+      ]
+    }
+  }
+}

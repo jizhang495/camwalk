@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "East Anglia’s Children’s Hospices (EACH)",
+      "address": "56–58 Cherry Hinton Road, Cambridge CB1 7BJ",
+      "source": "https://www.each.org.uk/our-shops/",
+      "windows": "Orange and purple fascia above the white shopfront, two large paired first-floor sashes in red brick, a dark timber grid and two gabled dormers. Glazing shows a clothes display and window shelving."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7958711",
+      "date": "2025-01-15",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. Looking east along the shops at the dark gables, fascias and private driveway."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7173038",
+      "date": "2022-05-15",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. The opposite approach shows the paired bays at 52 and 54, the two shop entrances and the display glazing."
+    }
+  ],
+  "issues": [
+    "The earlier street model placed four smaller openings in pale painted brick, with two dormers behind the eaves. The paired sashes, darker front, pale return, roof and broad central chimney follow both street photographs. The local height survey shows the main ridge close to 9.7 m.",
+    "The council describes the retained shop and two duplex flats at 56A and 58A. The rear warehouse and its lower roof remain estimates. A later application for apartments does not establish their completion. https://democracy.cambridge.gov.uk/documents/s56990/2101521FUL%20-%20Report.pdf#page=2",
+    "The shelving, stock, lights and display depth are estimates. Keep the glazed shop and flats closed and leave the rear lane private."
+  ],
+  "photoViews": [
+    "geograph-7173038#streets-ch-next/chshop-opposite0",
+    "geograph-7958711#streets-cf/chshop",
+    "geograph-7958711#streets-cf/chshop-4x"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "commons-186430702",
+  "url": "https://commons.wikimedia.org/wiki/File:The_entrance_to_Abbey_Pool_-_geograph.org.uk_-_8251721.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8251721"
+  ],
+  "page": 186430702,
+  "photographer": "Malcolm Neal",
+  "date": "2026-02-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9f1d815dc4d1506dcd2f12f9b1a47721f5d1c0a9a11cfad704c6b8284926bdea",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/df/The_entrance_to_Abbey_Pool_-_geograph.org.uk_-_8251721.jpg",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-bc/abbeypool-winter": {
+      "name": "Abbey Leisure Complex · Entrance and drop-off",
+      "targets": [
+        "w3752659"
+      ],
+      "context": [
+        "w963958486",
+        "w3752157"
+      ],
+      "cameraBlock": "B452",
+      "fit": "estimated",
+      "note": "The February 2026 photograph confirms the arched roofs, sign panel, cycle parking and pale island with black bollards. A van and temporary banners hide the foot of the entrance. The same front and truss corners are used as for the August view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2574.2703,-548.2291],
+        "view": [2566.4842284942897,-555.999369654778],
+        "heading": 314.9418,
+        "pitch": 0.078154,
+        "rollDeg": 0.0263,
+        "vfov": 53.3868,
+        "zoom": 1.52609781256,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.289969178854678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0fe78eb42b2b7885158c89d99f59f6a009ec93913ef7d9b7ae09b1390ae57330",
+          "elevation": 1.6699691788546778
+        },
+        {
+          "version": "after",
+          "sha256": "d0a887c7abacbfc72ef55987b9c625553a035f211e69363e1a9329f62d721463",
+          "elevation": 1.6699691788546778,
+          "absoluteEye": 3.289969178854678
+        }
+      ]
+    },
+    "streets-bc/abbeypool-winter-4x": {
+      "name": "Abbey Leisure Complex · Entrance and drop-off · 4×",
+      "targets": [
+        "w3752659"
+      ],
+      "role": "support",
+      "context": [
+        "w963958486",
+        "w3752157"
+      ],
+      "cameraBlock": "B452",
+      "status": "Zoom control",
+      "note": "The glazed entrance and two tiers of projecting white steelwork.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2574.2703,-548.2291],
+        "view": [2567.845002805121,-557.1574568453261],
+        "heading": 324.2593,
+        "pitch": 0.094674,
+        "rollDeg": 0,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.289969178854678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "208e51ef36af8f50998466371794835d32e4685a34b1c327d534019779c45a13",
+          "elevation": 1.6699691788546778
+        },
+        {
+          "version": "after",
+          "sha256": "7af8533a5d766194f90965cd459f82d12560085a1c8ab63ef3b8255170516425",
+          "elevation": 1.6699691788546778,
+          "absoluteEye": 3.289969178854678
+        }
+      ]
+    }
+  }
+}

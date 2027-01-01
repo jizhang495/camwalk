@@ -1,0 +1,94 @@
+{
+  "id": "ref-56640e2ffc0caf92",
+  "url": "https://www.brocktoneverlast.com/wp-content/uploads/2021/05/Building-418_CSP_DSK-1-scaled.jpg",
+  "aliases": [
+    "https://www.brocktoneverlast.com/portfolio/building-418-cambridge-science-park/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7c969bcaa3f08052f1547771abecef09af18c891583914652adb663e2af27311",
+  "width": 2560,
+  "height": 1186,
+  "views": {
+    "streets-bv/cy-418": {
+      "name": "418 Cambridge Science Park, south and east wings",
+      "targets": [
+        "w32554651"
+      ],
+      "context": [
+        "w4013864",
+        "w122110254"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Elevated property portrait, undated. The upload path indicates May 2021. The glazing, roof ends and six raised shafts constrain the fit. The source verticals appear corrected, so edges are approximate. Source credit Brockton Everlast, Building 418, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1399.57,-3475.5],
+        "view": [1393.2960925862242,-3484.5353796690215],
+        "heading": 325.225,
+        "pitch": -0.1403,
+        "rollDeg": 0.096,
+        "vfov": 30.604,
+        "zoom": 2.8044904374720154,
+        "viewSize": [1280,593],
+        "eyeHeight": 9.820374937891959,
+        "eyeY": 16.584
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ba986af425cee2279d656617ec6a3a994e4aac0cf18b7608d6dd1c029072584",
+          "elevation": 6.763625062108041,
+          "absoluteEye": 16.584
+        },
+        {
+          "version": "after",
+          "sha256": "b1cad10b1a7d67fc5daeb1cdd99b12169ebda28a452625e31035e3f72a7502c5",
+          "elevation": 6.763625062108041,
+          "absoluteEye": 16.584
+        }
+      ]
+    },
+    "streets-bv/cy-418-4x": {
+      "name": "418 Cambridge Science Park, south and east wings (4×)",
+      "targets": [
+        "w32554651"
+      ],
+      "role": "support",
+      "context": [
+        "w4013864",
+        "w122110254"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold detail on the curved end bay and its window rails. The same elevated property photograph and camera position are used. Source credit Brockton Everlast, Building 418, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1399.57,-3475.5],
+        "view": [1393.2960925862242,-3484.5353796690215],
+        "heading": 325.225,
+        "pitch": -0.1403,
+        "rollDeg": 0.096,
+        "vfov": 7.82606,
+        "zoom": 11.217962246628186,
+        "viewSize": [1280,593],
+        "eyeHeight": 9.820374937891959,
+        "eyeY": 16.584
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "704b74005cd95ee83fad1613f234ab3ae6f16c92f97aa919a7d60d2593e6ed7b",
+          "elevation": 6.763625062108041,
+          "absoluteEye": 16.584
+        },
+        {
+          "version": "after",
+          "sha256": "8f86006cee3dadacb291236d56147710c06e67e0660d843417374bfcc42a9009",
+          "elevation": 6.763625062108041,
+          "absoluteEye": 16.584
+        }
+      ]
+    }
+  }
+}

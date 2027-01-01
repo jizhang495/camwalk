@@ -1,0 +1,53 @@
+{
+  "id": "ref-855d0dbf2acb6330",
+  "url": "https://www.sharmanquinney.co.uk/properties/22297233/sales/ORP102514",
+  "aliases": [
+    "https://mr2.homeflow-assets.co.uk/files/photo/image/48814/4297/1100x_/ORP10251412.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5b624265cca4853d0b8bc495335eb7d4f08d4d5183666038297cd7a3ea32be59",
+  "width": 1100,
+  "height": 734,
+  "views": {
+    "streets-bs-current/osp29sq": {
+      "name": "Sweetpea Way · projecting bay at no. 29",
+      "targets": [
+        "w262596720",
+        "w262596719",
+        "w262596722"
+      ],
+      "context": [
+        "w70091053"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Current marketing photograph, date of exposure unknown. More frontal shot from the cycle track. Match to the brick piers, pink door, trellis and step in the eaves at the drive. The original appears to have corrected verticals. Source credit Sharman Quinney, Orchard Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [185.442533,-3139.391052],
+        "view": [178.9048321377309,-3148.2374336012813],
+        "heading": 323.534657,
+        "pitch": 0.261575,
+        "vfov": 60.245543,
+        "zoom": 1.322496826511482,
+        "viewSize": [1100,734],
+        "eyeHeight": 1.6649980763350136,
+        "eyeY": 8.623314
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cfdadc2cd280ea46f8c6bddc26dbf549dc66fe1d91265d100567fbc0380c2025",
+          "elevation": 6.958315923664987,
+          "absoluteEye": 8.623314
+        },
+        {
+          "version": "after",
+          "sha256": "c17876d47d06404337d771847e896300e000fda4d6c2db49193d398d3fd7f3bb",
+          "elevation": 6.958315923664987,
+          "absoluteEye": 8.623314
+        }
+      ]
+    }
+  }
+}

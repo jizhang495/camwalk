@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 30 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a51bda33-ea46-4c70-8213-0a1bae394c9c",
+      "windows": "A slim vertical brick pier divides two stretches of upper hanging tiles. The garage apron has two concrete wheel strips, with a shorter path of individual paving slabs towards the front door.",
+      "address": "30 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The two roof planes meet at about 7.2 m above this pair of houses. A much lower roof crosses the side drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The colours of the gravel and the irregular edges of the apron are estimated. The garage is private."
+  ],
+  "photoViews": [
+    "ref-d1db64ffbf9619a9#streets-cd/pbad30"
+  ]
+}

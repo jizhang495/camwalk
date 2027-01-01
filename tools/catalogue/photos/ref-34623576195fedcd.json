@@ -1,0 +1,54 @@
+{
+  "id": "ref-34623576195fedcd",
+  "url": "https://www.rightmove.co.uk/house-prices/details/72848909-965b-48ad-91f7-ec7fe43f1fc0",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/66c3c7a78/71826991/66c3c7a78828c0e4f789837cbf8c6a48.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "43e2a8550b2e8262463d3236bc47307465acf0874c7cdec3e2385449f7671ecf",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/oie28": {
+      "name": "Iceni Way · one-way street from the west",
+      "targets": [
+        "w868757911",
+        "w868757904",
+        "w868757905",
+        "w868757906",
+        "w868757907",
+        "w868757908",
+        "w868757909"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. No. 28 identified by its projecting bay and house plate, with a lamppost to its left. Fit to No. 32 at the left margin, paired openings, roof steps and street alignment. The houses beyond the second blue pair are screened by trees. Source credit 28 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-102.054593,-3128.014476],
+        "view": [-91.23445853622724,-3129.995559084042],
+        "heading": 79.624505,
+        "pitch": 0.158274,
+        "vfov": 63.326956,
+        "zoom": 1.2441814906985642,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7099995840759874,
+        "eyeY": 8.834408
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de5f7166e2f8d795bd8fa824c6048047120aeb5ff89730eee0633c6eddda57fe",
+          "elevation": 7.124408415924012,
+          "absoluteEye": 8.834408
+        },
+        {
+          "version": "after",
+          "sha256": "ca661810fcd41fa167a36dd37a5d34946da7e3005133741e9724be295a2b096a",
+          "elevation": 7.124408415924012,
+          "absoluteEye": 8.834408
+        }
+      ]
+    }
+  }
+}

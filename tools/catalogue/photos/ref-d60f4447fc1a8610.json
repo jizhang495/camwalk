@@ -1,0 +1,52 @@
+{
+  "id": "ref-d60f4447fc1a8610",
+  "url": "https://www.rightmove.co.uk/house-prices/details/42eaa07f-fcee-4492-a2dc-47bbded31821",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c59bc5b81/122236394/c59bc5b817759b3b112953b4c2116a48.jpg"
+  ],
+  "photographer": "Rob Holding",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "363cbee0d6124c2c19e76d0e689383ea6ced187a60600dd781bfb5f48872e7de",
+  "width": 800,
+  "height": 533,
+  "views": {
+    "streets-bc/og55": {
+      "name": "Graham Road · stair tower and glass rails by Topper Street",
+      "targets": [
+        "w869928211"
+      ],
+      "context": [
+        "w8066463"
+      ],
+      "cameraBlock": "B008",
+      "fit": "estimated",
+      "note": "Link only. EXIF credits Rob Holding. The photograph is undated. Fit to the stair, square lights and balcony rails at the north end of 55–65. The opposite pavement limits the available distance. Allow for corrected verticals and a slightly wider lens. Source credit Rob Holding via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [618.722756,-3486.529647],
+        "view": [607.7376734101002,-3485.956968649544],
+        "heading": 267.015737,
+        "pitch": 0.206643,
+        "vfov": 50.596665,
+        "zoom": 1.6234150763751047,
+        "viewSize": [800,533],
+        "eyeHeight": 1.6056606937990203,
+        "eyeY": 8.772302
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8221d558cd0e54d5f6d3effe8183c35e0e218b01a29491bab104a8e0642d4b24",
+          "elevation": 7.1666413062009795,
+          "absoluteEye": 8.772302
+        },
+        {
+          "version": "after",
+          "sha256": "bcdef1c477b76d90eb4e479768cb71c488e10daff1572424463d976db86678ab",
+          "elevation": 7.154641837551605,
+          "absoluteEye": 8.772302
+        }
+      ]
+    }
+  }
+}

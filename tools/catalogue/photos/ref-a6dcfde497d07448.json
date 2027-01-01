@@ -1,0 +1,46 @@
+{
+  "id": "ref-a6dcfde497d07448",
+  "url": "https://assets.savills.com/properties/GB0405L301739/eb5a0dccde5e3b285148ad53cde3ceb1-306-cambridge-science-park.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5dd670d7b4e9bfc3e191afb17418b10a21a739c915026a74903ff577e38b2e40",
+  "width": 1030,
+  "height": 656,
+  "views": {
+    "streets-ce/cy-306-office": {
+      "name": "306 Cambridge Science Park, fitted first floor",
+      "targets": [
+        "w33831197"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Savills 2025 brochure, PDF p. 2. This crop isolates the upper right photograph. The facing windows, desk rows and glazed rooms suggest the long office shown in the indicative first floor plan on PDF p. 5. The camera height and furniture layout are approximate. Visitor access remains restricted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1595.898,-3177.936],
+        "view": [1585.677775984806,-3182.003802979405],
+        "heading": 291.7033,
+        "pitch": -0.106641,
+        "rollDeg": 0.0676,
+        "vfov": 55.90638,
+        "zoom": 1.4459808679751454,
+        "viewSize": [1030,656],
+        "eyeHeight": 4.963051173782348,
+        "eyeY": 10.3441
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ce05cb4f630723f2df2d5cfe8da3063a5b9729193d10b54d74080a0e1728f1e",
+          "elevation": 5.3810488262176515,
+          "absoluteEye": 10.3441
+        },
+        {
+          "version": "after",
+          "sha256": "ec713965d2062b0dad75dcb179698be4dd909c4cfb559254b67e858d51588eed",
+          "elevation": 5.3810488262176515,
+          "absoluteEye": 10.3441
+        }
+      ]
+    }
+  }
+}

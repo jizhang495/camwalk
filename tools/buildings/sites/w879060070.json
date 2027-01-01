@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "143 Green End Road",
+      "address": "143 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6d41dfb2-08fb-460e-bae5-d5dad0a3b098",
+      "windows": "A dark door faces a paved drive. The hall light and canted bay sit beneath paired upper windows. A low dark cycle store and bins separate this entrance from No. 145."
+    }
+  ],
+  "issues": [
+    "The May 2025 listing shows the frontage from an elevated angle. The fit uses the shared gutter and chimneys. Paving, hedge and cycle store depth are approximate. The opposite pavement is checked separately at eye level."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and ground models show a shared roof over all six homes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-c7630f53c54fdab8#streets-bu/ger-143"
+  ]
+}

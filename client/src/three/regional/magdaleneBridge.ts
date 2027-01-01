@@ -1,5 +1,5 @@
 import type { Kit } from '../kit'
-import { yawOf } from '../streetPlan'
+import { yawOf } from '../roadPlan'
 
 // Magdalene Bridge, the cast-iron arch of 1823 on Bridge Street: slim balusters
 // over a pierced band, one shallow arch with gilt lines on its rib, and stone
@@ -21,6 +21,7 @@ export const ironRails = new Set(['w1447831381', 'w1447830675'])
 /** Metres from the start of the mapped bridge between the faces of its abutments. */
 const from = 1.5,
   to = 16.9
+export const magdaleneNorthPier = to + 0.6
 /** Under side of the rib over the water, at the banks and in the middle. */
 const foot = 0.45,
   crown = 2.02,
@@ -127,7 +128,7 @@ export function ironSpan(k: Kit, deck: Deck[], left: boolean) {
     }
   // Stone piers at both ends, with a quatrefoil in a sunk round towards the river.
   const yaw = Math.atan2(u, v)
-  for (const s of [from - 0.6, to + 0.6]) {
+  for (const s of [from - 0.6, magdaleneNorthPier]) {
     const [x, y, z] = at(s),
       out = 0.24
     k.at(x + u * out, 0, z + v * out, yaw, () => {

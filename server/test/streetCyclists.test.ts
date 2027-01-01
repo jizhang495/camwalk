@@ -5,6 +5,7 @@ import * as T from 'three'
 import { bridgeSection, camDeckHeight, terrainHeight } from '@camwalk/shared'
 import { region } from '../../client/src/geo/region'
 import { nearest, roadWidth, streetAxes, streetClear } from '../../client/src/three/streetPlan'
+import { regionalDeckHeight } from '../../client/src/three/regional/bridgeDecks'
 import { roadSection } from '../../client/src/three/regional/roadSection'
 import { pavementLift } from '../../client/src/three/pavementHeight'
 import { roadDeckHeight, walkHeight } from '../../client/src/three/walkHeight'
@@ -76,26 +77,40 @@ test('Cycle tracks stay on public ways, return on the left and follow both faces
   assert.ok(highRoad, 'Only bridges should impose the climbing speed limit')
 })
 
+// Two paths may cross only beneath a supported deck with clear headroom.
+// A high ramp on solid earth still counts as a conflict.
+function above(p: T.Vector3, q: T.Vector3, route: ReadonlySet<string>) {
+  const head = q.y + 2.4
+  return (
+    p.y > head &&
+    regionalDeckHeight(p.x, p.z, undefined, route) !== undefined &&
+    regionalDeckHeight(p.x, p.z, head, route) === undefined
+  )
+}
+
 test('Riders beyond the centre keep left on their own path, on the ground and clear of everything beside it', () => {
   const [p, before, ahead, other] = Array.from({ length: 4 }, () => new T.Vector3())
   const step = 0.25
-  const lanes: { name: string; bounds: T.Box3; points: T.Vector2[] }[] = []
+  const lanes: { name: string; bounds: T.Box3; ids: ReadonlySet<string>; points: T.Vector3[] }[] = []
   for (const path of cycleRoutes()) {
-    // Two routes never meet, so no rider can pass through another.
+    // Two routes never meet at the same level.
     const bounds = path.bounds.clone().expandByScalar(1)
     const points = Array.from({ length: Math.ceil(path.length) }, (_, m) => {
       path.sample(m, p)
-      return new T.Vector2(p.x, p.z)
+      return p.clone()
     })
     if (beyond.has(path.name))
       for (const lane of lanes)
         if (lane.bounds.intersectsBox(bounds))
           for (const a of points)
             assert.ok(
-              lane.points.every((b) => a.distanceToSquared(b) > 1.4),
+              lane.points.every(
+                (b) =>
+                  (a.x - b.x) ** 2 + (a.z - b.z) ** 2 > 1.4 || above(a, b, path.ids) || above(b, a, lane.ids)
+              ),
               path.name + ' meets ' + lane.name
             )
-    lanes.push({ name: path.name, bounds, points })
+    lanes.push({ name: path.name, bounds, ids: path.ids, points })
     if (!beyond.has(path.name)) continue
     const ways = path.ways.map((id) => region.roads.find((f) => f.id === id)!)
     const floors: number[] = []
@@ -164,6 +179,47 @@ test('Riders beyond the centre keep left on their own path, on the ground and cl
       before.copy(p)
     }
   }
+})
+
+test('Abbey–Chesterton separates cyclists from the footway and the Cam Towpath below', async () => {
+  const way = region.roads.find((f) => f.id === 'w508703888')!
+  const paths = cycleRoutes()
+  const bridge = paths.find(({ ids }) => ids.has(way.id))!
+  const towpath = paths.find(({ ids }) => ids.has('w586715859'))!
+  const [[x, z], [u, v]] = way.points
+  const d = Math.hypot(u - x, v - z)
+  const along = (p: T.Vector3) => ((p.x - x) * (u - x) + (p.z - z) * (v - z)) / d
+  const west = (a: number, b: number) => ((b - z) * (u - x) - (a - x) * (v - z)) / d
+  const p = new T.Vector3(),
+    next = new T.Vector3()
+  let north = Infinity,
+    south = -Infinity
+  for (let m = 0; m < bridge.length; m += 0.25) {
+    bridge.sample(m, p)
+    const s = along(p)
+    if (s < 0 || s > d) continue
+    const r = west(p.x, p.z)
+    // A 35 cm half-handlebar stays west of the white stripe and inside the rail.
+    assert.ok(r > 0.2 && r < 1.9)
+    bridge.sample(m + 0.25, next)
+    if (along(next) < s) north = Math.min(north, r)
+    else south = Math.max(south, r)
+  }
+  assert.ok(Number.isFinite(north - south) && north - south > 0.9)
+  const scene = await import('../../client/src/three/life/streets/w508703888')
+  const people = streetCast(way, scene.default)
+  assert.ok(
+    people.length && people.every(({ x, z, dx, dz }) => west(x, z) < -0.5 && west(x + dx, z + dz) < -0.5)
+  )
+
+  const below = new T.Vector3(2689.1, terrainHeight(2689.1, -1819.95), -1819.95)
+  const deck = below.clone().setY(walkHeight(below.x, below.z))
+  assert.ok(above(deck, below, bridge.ids))
+  assert.ok(!above(deck, below.clone().setY(deck.y - 2.4), bridge.ids))
+  assert.ok(onStreet(below, towpath.ids) && !onStreet(below, bridge.ids))
+  assert.ok(onStreet(deck, bridge.ids) && !onStreet(deck, towpath.ids))
+  const ramp = new T.Vector3(2675, walkHeight(2675, -1778.5), -1778.5)
+  assert.ok(!above(ramp, ramp.clone().setY(terrainHeight(ramp.x, ramp.z)), bridge.ids))
 })
 
 test('A path beyond the centre places its riders when someone first comes near', () => {

@@ -1,0 +1,53 @@
+{
+  "id": "ref-5a4d3423823683ba",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c6758cad-43cc-4790-bdab-4c504ad5ce6b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/5743bc255/94047894/5743bc255a15ab90adab766b327bbffd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07fee4bf2fa3401ac195d9e1b05b2ac18d50d909b55df95108dd0eb849ca54c6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-be/og37": {
+      "name": "Graham Road · three dormers opposite the blue houses",
+      "targets": [
+        "w869928192",
+        "w869928193",
+        "w206839961"
+      ],
+      "context": [
+        "w8066464"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. The three front doors, square lights, eaves and dormer heads constrain a broad view from the paved apron. The camera stays on the forecourt just before no. 33. The high ridge is less certain. Source credit 37 Graham Road via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [559.533066,-3430.258967],
+        "view": [548.5983022258754,-3429.062747453223],
+        "heading": 263.756896,
+        "pitch": -0.089144,
+        "vfov": 89.582201,
+        "zoom": 0.772942812034011,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.665003069811224,
+        "eyeY": 8.4012
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "da2868fa538e45703f6c601c1a812943d46247a62a84ae2dc82caedc7b1b124e",
+          "elevation": 6.736196930188775,
+          "absoluteEye": 8.4012
+        },
+        {
+          "version": "after",
+          "sha256": "0b0335d422920ed9b7bb380b2752c45f2e5b16064109f1625b21e3cff389048e",
+          "elevation": 6.736196930188775,
+          "absoluteEye": 8.4012
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-189c85387eb470dc",
+  "url": "https://www.rightmove.co.uk/house-prices/details/910bf229-38b1-4d86-8092-c27432de931d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/059697ed7/41714710/059697ed7d266af20ccf4cc3669f211a.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9f4d2e721f47a9895441ed0e001a8d0bfc031ae18bd2ead26c4f39dd1dfef7b5",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/ot16": {
+      "name": "Topper Street · pair of dormers and square brick porch",
+      "targets": [
+        "w869928245",
+        "w869928243"
+      ],
+      "context": [
+        "w1562801860",
+        "w8066465"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the green door, projecting porch, three side lights and corner eaves. The later photograph from no. 18 corroborates the casement layout and shows some colour variation in the neighbouring render. Source credit 16 Topper Street via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [447.57863,-3446.179954],
+        "view": [454.1871440847472,-3437.386346003751],
+        "heading": 143.074648,
+        "pitch": 0.159039,
+        "vfov": 38.522796,
+        "zoom": 2.1958835035030724,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650100182214942,
+        "eyeY": 8.344883
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3583df66b77ea7c0fb81d737487dfdb4d09763a62642e7fc6c37cad756c516b",
+          "elevation": 6.679872981778505,
+          "absoluteEye": 8.344883
+        },
+        {
+          "version": "after",
+          "sha256": "331ed63511adc64735a3f8d718ef9c4aec29946e34bc24eab996c9ae3577b231",
+          "elevation": 6.679872981778505,
+          "absoluteEye": 8.344883
+        }
+      ]
+    }
+  }
+}

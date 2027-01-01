@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40721005-32c2-48af-b1a4-17c0f3b029fe",
+      "description": "49 Chariot Way, Cambridge via Rightmove. Undated. Leafless view shows all seven entrances, alternating windows, six visible chimney stacks and the western balcony."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/88470141",
+      "description": "Sharman Quinney, Cambridge via Rightmove. Photograph undated. Published 14 May 2026. Red door, pale upper parapet and first six entrances to the curve."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+      "description": "2 Buttercup Road, Cambridge via Rightmove. Photograph undated. Coral upper floor over a carport. The opposite row of garages and rear of Chariot Way are visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269419",
+      "description": "Mapped footprint of w262269419. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 43 Chariot Way. The last white house ends against a buff brick stair wall and balcony stack. Two broad upper windows sit on the left of two small windows over the right-hand door. The door hood hangs from two rods.",
+    "The end wall against the flats and rear window positions are estimated. The occupied house remains private."
+  ],
+  "photoViews": [
+    "ref-ea56c850a92ca04f#streets-bx/och43"
+  ]
+}

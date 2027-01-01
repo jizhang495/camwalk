@@ -1,0 +1,95 @@
+{
+  "id": "ref-12bce81ca2bac4b7",
+  "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "75849687b5eddb0d0c8c3c59e6da1177c0c98c1a2170216bfc70296e98206742",
+  "width": 303,
+  "height": 203,
+  "views": {
+    "streets-bj/lammas-cycle": {
+      "name": "Lammas Land cycle entrance from the Driftway",
+      "targets": [
+        "w342788311",
+        "w48714564",
+        "w1125664162"
+      ],
+      "context": [
+        "w44960948",
+        "w1553987451",
+        "w3997872"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "Published in 2013. The south-west entrance on the Driftway leads to the path across Lammas Land. The turn, signals, verge, hedgerow and path direction constrain an approximate fit. The age of the photograph leaves the individual posts uncertain. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-467.737,838.273],
+        "view": [-462.82195264991543,828.4321509743099],
+        "heading": 26.54,
+        "pitch": -0.046,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1212,812],
+        "eyeHeight": 1.5800377776935095,
+        "eyeY": 5.557139
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1cf7eb2b5f6ae2742145214ab53d28406c01ca273b43a72e20f74b22765f59a7",
+          "elevation": 3.9771012223064908,
+          "absoluteEye": 5.557139
+        },
+        {
+          "version": "after",
+          "sha256": "1663375fd7382268d689e27a401b21d2b25936d5649fb74acfca2356fb8f8fcf",
+          "elevation": 3.9771012223064908,
+          "absoluteEye": 5.557139
+        }
+      ]
+    },
+    "streets-bj/lammas-cycle-4x": {
+      "name": "Lammas Land cycle entrance · 4×",
+      "targets": [
+        "w342788311",
+        "w48714564",
+        "w1125664162"
+      ],
+      "role": "support",
+      "context": [
+        "w44960948",
+        "w1553987451",
+        "w3997872"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Published in 2013. The south-west entrance on the Driftway leads to the path across Lammas Land. The turn, signals, verge, hedgerow and path direction constrain an approximate fit. The age of the photograph leaves the individual posts uncertain. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-467.737,838.273],
+        "view": [-462.19565209785463,828.7707127265385],
+        "heading": 30.249,
+        "pitch": 0.0366,
+        "vfov": 11.8242,
+        "zoom": 7.409964772363502,
+        "viewSize": [1212,812],
+        "eyeHeight": 1.5800377776935095,
+        "eyeY": 5.557139
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "539757be8002c83bafaf42326c20c5b088976c17bfe535d0f9734cb8e909eb6f",
+          "elevation": 3.9771012223064908,
+          "absoluteEye": 5.557139
+        },
+        {
+          "version": "after",
+          "sha256": "a35af131c4933784481498c947b72249c1e8edb6e99267870ce6477b4c37d259",
+          "elevation": 3.9771012223064908,
+          "absoluteEye": 5.557139
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "26 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8b1e0fa9-8682-491b-9a90-3d70dd1adfb1",
+      "windows": "A white entrance with a tall glazed side panel stands under a short hood. A narrow upper light and small lower casement flank larger windows. An open timber carport and low wooden palings continue to the side."
+    },
+    {
+      "name": "26 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/433b8840-bfd3-4888-82b3-6f88d50c0900",
+      "windows": "The November 2012 listing at 24a shows the shared roof, garden division and timber fence as seen looking across the green."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2021 advert supplies the entrance and recent fence treatment. The November 2012 photograph at 24a places both halves of the building beside the green. Entrances to upper flats are uncertain. The depth of the carport and the position of the parked car are estimates."
+  ],
+  "photoViews": [
+    "ref-3795b6c9a67b3c65#streets-cb/rawlyn-26",
+    "ref-bd37756888c405d8#streets-cb/rawlyn-24a"
+  ]
+}

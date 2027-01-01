@@ -1,0 +1,50 @@
+{
+  "id": "ref-7c9474903b612f8e",
+  "url": "https://img05.restaurantguru.com/r49b-The-Mermaid-Takeaway-facade-2025-06.jpg",
+  "date": "2023-08-25",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "030e4c6887ed297ae888f4e1bb41160ead947d352b74c6e5bfad5b48abf07085",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cd/ger-mermaid-shop": {
+      "name": "The takeaway counter and louvred fanlights",
+      "targets": [
+        "w135932565"
+      ],
+      "context": [
+        "n269763272",
+        "w135932550",
+        "w3905963"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The date is EXIF DateTimeOriginal. The sign joint, metal vent frames and tiled step anchor this close view. Reflections obscure the lower counter. The camera and display depth are estimates. The photograph catches the entrance open. The shop remains closed to walking in the game. Source credit Photographer unlisted, via Restaurant Guru, credited there as a Google user photo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2000.7293,-1722.4271],
+        "view": [1994.621651533348,-1731.575686240934],
+        "heading": 326.2727,
+        "pitch": -0.04843,
+        "vfov": 43.0105,
+        "zoom": 1.9474497258069288,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9503092391341923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8253738afb6d81f08282f6b5fb10db0df969f46312ac26e111499387d11bc6d",
+          "elevation": 2.330309239134192
+        },
+        {
+          "version": "after",
+          "sha256": "e16a2f93f25367d740b4da4e8c5a9577a6c4300695cb70f023703f1fb82c23ff",
+          "elevation": 2.330309239134192,
+          "absoluteEye": 3.9503092391341923
+        }
+      ]
+    }
+  }
+}

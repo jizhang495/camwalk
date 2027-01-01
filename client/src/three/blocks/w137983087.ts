@@ -19,6 +19,9 @@ import {
   type Opening,
   type Point,
 } from '../regional/magdaleneVillage'
+import { lining } from './displayJoinery'
+import { clothesRail, foldedTable } from './marketStreetDisplays'
+import { mannequin } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
 // 20 Magdalene Street and the long wing beside the college passage. The
@@ -136,9 +139,11 @@ function shopfront(k: Kit, holes: Opening[], w: number, base: number, grade: (x:
   // Half-glazed door with a raised panel
   const step = Math.max(0.03, grade(door.x)) + 0.06
   k.box(door.x, (step + base) / 2 - 0.01, -0.02, door.w + 0.04, step - base, 0.32, 'stone:#a7a193')
-  k.box(door.x, (step + 2.13) / 2, -0.13, door.w, 2.13 - step, 0.05, green)
+  k.box(door.x, (step + 1) / 2, -0.13, door.w, 1 - step, 0.05, green)
+  k.box(door.x, 2.084, -0.13, door.w, 0.092, 0.05, green)
+  for (const s of [-1, 1]) k.box(door.x + s * 0.39, 1.52, -0.13, 0.16, 1.052, 0.05, green)
   k.box(door.x, 2.28, -0.12, door.w, 0.26, 0.05, '#234237')
-  panel(k, door.x, 1.52, -0.1, 0.62, 1, 'glass:#39444a')
+  panel(k, door.x, 1.52, -0.114, 0.62, 1, 'plateGlass:#9dacaa')
   for (const s of [-1, 1]) k.box(door.x + s * 0.33, 1.52, -0.09, 0.04, 1.06, 0.03, green)
   for (const y of [1, 2.04]) k.box(door.x, y, -0.09, 0.7, 0.04, 0.03, green)
   k.box(door.x, 0.48, -0.095, 0.6, 0.46, 0.03, '#31594a')
@@ -147,7 +152,22 @@ function shopfront(k: Kit, holes: Opening[], w: number, base: number, grade: (x:
   k.ball(door.x + 0.34, 0.86, -0.07, 0.03, 0.03, 0.03, '#a88a4c')
   // The wide shop window slides in two horizontal sashes.
   const mid = (show.sill + show.head) / 2
-  panel(k, show.x, mid, -show.depth, show.w, show.head - show.sill, 'glass:#46525a')
+  panel(k, show.x, mid, -show.depth, show.w, show.head - show.sill, 'plateGlass:#9dacaa')
+  // The Fridge shop is closed to the player. Both leaves look into a
+  // single room, independent of the college staircases behind it.
+  const fabric = ['#1e252e', '#943f31', '#d6aa67', '#577681', '#405440', '#ede6db']
+  k.at(0, step, -0.151, 0, () => {
+    lining(k, w - 0.315, 2.573, 4.53, '#e3e0d4', 'weatheredOak:#845942')
+    k.at(-1.933, 0, -2.682, Math.PI / 2, () => clothesRail(k, 2.375, fabric))
+    k.at(1.952, 0, -2.452, -Math.PI / 2, () => clothesRail(k, 2.972, fabric))
+    k.at(0, 0, -3.994, 0, () => clothesRail(k, 2.86, fabric))
+    k.at(-0.128, 0, -2.238, 0, () => foldedTable(k, 1.405, 0.856, 'weatheredOak:#a07b56', fabric))
+    k.box(show.x, 0.259, -0.416, show.w, 0.518, 0.62, '#d5ccba')
+    k.at(show.x, 0.518, -0.636, 0, () => {
+      mannequin(k, -0.386, '#253648', false, 0)
+      mannequin(k, 0.434, '#94453e', true, 0)
+    })
+  })
   for (const [y, z, h] of [
     [show.head - 0.03, -0.09, 0.07],
     [mid + 0.02, -0.08, 0.07],
@@ -163,7 +183,8 @@ function shopfront(k: Kit, holes: Opening[], w: number, base: number, grade: (x:
   k.box(left + 2.66, 2.79, 0.14, 5.3, 0.13, 0.3, green)
   k.box(left + 2.66, 2.87, 0.17, 5.42, 0.05, 0.38, green)
   k.box(left + 2.66, 2.95, 0.15, 5.44, 0.035, 0.4, leadwork, 0.24)
-  // The board carries only the house number.
+  // The pale moulded board survives in the 2022 view. The current name
+  // follows https://fridgestores.com/ and the October 2026 street survey.
   const x = left + 2.56,
     y = 3.4
   k.box(x, y, 0.045, 4.5, 0.6, 0.07, '#e9e7e2')
@@ -171,7 +192,15 @@ function shopfront(k: Kit, holes: Opening[], w: number, base: number, grade: (x:
     k.box(x, y + s * 0.29, 0.09, 4.3, 0.035, 0.03, '#f3f1ec')
     k.box(x + s * 2.24, y, 0.09, 0.035, 0.42, 0.03, '#f3f1ec')
   }
-  k.sign(x, y, 0.09, 4.3, 0.5, '20', '#e9e7e2', '#33363a', 0, { border: false, height: 0.34 })
+  k.sign(x, y, 0.09, 2.9, 0.5, 'FRIDGE', '#e9e7e2', '#232422', 0, { border: false, height: 0.48 })
+  for (const side of [-1, 1]) {
+    k.sign(x + side * 1.903, y, 0.09, 0.39, 0.305, '20', '#e9e7e2', '#33363a', 0, {
+      border: false,
+      height: 0.475,
+    })
+    for (const s of [-1, 1])
+      k.rod(x + side * 2.143, y + s * 0.286, 0.089, x + side * 2.23, y + s * 0.202, 0.089, 0.022, '#f3f1ec', 6)
+  }
   // First-floor lights
   casement(k, first, 3, { bars: [2, 3], paint: '#e9e6da', curtain: '#bfb1ad' })
   for (const s of [-1, 1]) {

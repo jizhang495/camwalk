@@ -1,0 +1,57 @@
+{
+  "id": "commons-112908596",
+  "url": "https://commons.wikimedia.org/wiki/File:Mace_off_licence_-_geograph.org.uk_-_2794956.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2794956"
+  ],
+  "page": 112908596,
+  "photographer": "Hugh Venables",
+  "date": "2011-11-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9366bd75719e34adcc96b84bc1bd7264cc8d30e0db1ba3f547acb46a9bb383ef",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/Mace_off_licence_-_geograph.org.uk_-_2794956.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-bo/ger-mace-road": {
+      "name": "Green End Road, Mace and the neighbouring pair",
+      "targets": [
+        "w135922252",
+        "w879060067",
+        "w879060068"
+      ],
+      "context": [
+        "w49061987"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Wider angle across Green End Road. The left-hand pair, hipped roof, off-licence fascia, right-hand wing and lit interior are visible. The 2019 view supersedes this older display. The shop corners and neighbouring doors refine the approximate Geograph position. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2071.4892,-2006.5964],
+        "view": [2060.7811135935267,-2009.113717125731],
+        "heading": 283.2292,
+        "pitch": 0.03142,
+        "vfov": 49.3769,
+        "zoom": 1.6691747683591092,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.040616085916757
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb695c46fff05f8198a9f4984911c74b25ee6d01a68e839e5241fecf978d6370",
+          "elevation": 2.420616085916757
+        },
+        {
+          "version": "after",
+          "sha256": "19b0a087ed85da1de7e7dc072625c71a42cc3cbb25b0208451d0f42ab5328279",
+          "elevation": 2.420616085916757,
+          "absoluteEye": 4.040616085916757
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-89eb31f04bc345d0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/440f5691-3e7f-40d8-8cd5-3730cec38f52",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/bb317a2e1/72450731/bb317a2e15618691928150bf837a5037_max_656x437.jpg"
+  ],
+  "date": "2018-04-06",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "296304593bf665b9eda83e8bb3534ec2dea69607405ce57b79f96bf607874c94",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-85": {
+      "name": "White bays and the gravel side path at 85 and 87 Green End Road",
+      "targets": [
+        "w130125957",
+        "w430102651"
+      ],
+      "context": [
+        "w49061987",
+        "w430102646",
+        "w130125952"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The original EXIF date matches the month of the archived sale listing. The paired gutter, corner quoins and red door place the camera facing obliquely across the drive. The angle is approximate where the neighbouring fronts meet the mapped gap. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2128.2567,-2227.7698],
+        "view": [2117.602256581151,-2225.0343228141073],
+        "heading": 255.6006,
+        "pitch": 0.01449,
+        "vfov": 46.0515,
+        "zoom": 1.8054526822571784,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.431781991824508
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b81f67e54f381db00dbd56efea7c806218e456ed5ba3ef84c83e7dd61ad95a15",
+          "elevation": 2.8117819918245077
+        },
+        {
+          "version": "after",
+          "sha256": "7b1c1556d4cb32bb727500866ac1394770d8633a6507acdfbf14564ab45c9c62",
+          "elevation": 2.8117819918245077,
+          "absoluteEye": 4.431781991824508
+        }
+      ]
+    }
+  }
+}

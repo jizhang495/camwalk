@@ -1,0 +1,55 @@
+{
+  "id": "ref-fbe666da71b24196",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cb651f3e-5815-4b4c-8cbb-78fa571da883",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d539d5409/159715751/d539d540969e9f32dc28fbe795fa222a_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8a33cf01eb12c7e5a7db69be9d90e0be41f12b7814cfae9d1455e5f240ea4d6e",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-31a": {
+      "name": "Elfleda Road · Raised bays and metal stair near Holyoake Court",
+      "targets": [
+        "w168719514",
+        "w808168130"
+      ],
+      "context": [
+        "w168719524",
+        "w168717739",
+        "w51946807"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The canopy above each upper bay, external stair, shallow broken wall and flat-roofed neighbour fix the stagger. The flat number 31a identifies the building without establishing the internal division. The listing shows February 2026. The photograph is undated. Estimated lens height 1.61 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2697.7721053476903,-861.8635941599742],
+        "view": [2699.1272438037913,-850.9473860378837],
+        "heading": 172.92350311512476,
+        "pitch": 0.09070135753336157,
+        "rollDeg": 0.5723075706619706,
+        "vfov": 46.70444139628952,
+        "zoom": 1.7772527699540694,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.6100311427135727,
+        "eyeY": 6.801066333494823
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "310b6d92aedd8999b2c1c1534e0583e2a282fb7555b7407f5c2854384238a0cd",
+          "elevation": 5.191035190781251,
+          "absoluteEye": 6.801066333494823
+        },
+        {
+          "version": "after",
+          "sha256": "19913001dd82f4dd452305171b6e621100d84570fd25bcc09bbd5c58ba6cb195",
+          "elevation": 5.191035190781251,
+          "absoluteEye": 6.801066333494823
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 11 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6c839bee-73b9-4cf7-bf74-492132c5d243",
+      "windows": "The adjacent pair in the continuous five-house terrace provides the comparison for a flat-topped entrance and the brown band between the casements."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge continues through the plot at around 7.2 m. The side of a low projection joins the previous entrance."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "No direct street view of this house was established. Openings and tile colour are estimates."
+  ]
+}

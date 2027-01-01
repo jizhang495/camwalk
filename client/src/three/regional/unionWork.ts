@@ -178,10 +178,20 @@ export const lined = (low: number, high: number, tint = stone): Band[] => [
 ]
 
 /** White sash in an opening, with the middle rail where the photographs show it. */
-export function sash(k: Kit, x: number, low: number, w: number, h: number, z = -0.2, rail = 0.5, blind = 0) {
+export function sash(
+  k: Kit,
+  x: number,
+  low: number,
+  w: number,
+  h: number,
+  z = -0.2,
+  rail = 0.5,
+  blind = 0,
+  clear = false
+) {
   const [l, r, high] = [x - w / 2, x + w / 2, low + h],
     e = 0.055
-  flat(k, l, r, low, high, z - 0.03, glass)
+  flat(k, l, r, low, high, z - 0.03, clear ? 'plateGlass:#8da1a3' : glass)
   if (blind) flat(k, l + e, r - e, high - h * blind, high, z - 0.026, '#bcb7a8')
   for (const s of both) k.box(x + s * (w / 2 - e / 2), low + h / 2, z, e, h, 0.06, white)
   k.box(x, high - e / 2, z, w, e, 0.06, white)
@@ -207,6 +217,8 @@ export type Lights = {
   /** Height of a stone or timber transom above the sill. */
   transom?: number
   blind?: number
+  /** Use only where a room closes the view behind the sash. */
+  clear?: boolean
 }
 const wide = (o: Lights) => o.w * (o.n ?? 2) + (o.gap ?? 0.28) * ((o.n ?? 2) - 1)
 export const lightHole = (o: Lights): Vec2[] => {
@@ -236,7 +248,7 @@ export function lights(k: Kit, o: Lights) {
   face(k, outer, rings, tint, 0.014)
   for (const ring of rings) reveal(k, ring, 0.014, -0.2, tint)
   for (const c of centres) {
-    sash(k, c, o.low, o.w, o.high - o.low, -0.19, o.rail ?? 0.5, o.blind)
+    sash(k, c, o.low, o.w, o.high - o.low, -0.19, o.rail ?? 0.5, o.blind, o.clear)
     if (o.transom) k.box(c, o.low + o.transom, -0.13, o.w, 0.12, 0.14, white)
   }
   // Sloping sill.
@@ -433,7 +445,7 @@ export function stage(
   [sill, head]: Vec2,
   [front, side]: Vec2,
   tint: string,
-  { n = 1, rail = 0.5, transom = 0, blind = 0 } = {}
+  { n = 1, rail = 0.5, transom = 0, blind = 0, clear = false } = {}
 ) {
   canted(k, bay, (w, at) => {
     const o: Lights = {
@@ -449,6 +461,7 @@ export function stage(
       rail,
       transom,
       blind,
+      clear,
     }
     face(k, rect(0, w, low, high), [lightHole(o)], tint)
     lights(k, o)

@@ -1,0 +1,50 @@
+{
+  "id": "ref-ddd5fa2cb497912a",
+  "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/Richard-Fraser-Photography-1176-copy.jpg",
+  "aliases": [
+    "https://www.bbcarchitects.co.uk/project/cambridge-union-society/"
+  ],
+  "photographer": "Richard Fraser",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "429cd955ab6e34805b7d1ea06936595d28c32468ea0a4567627a5780bb2e45d9",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-br-current/ora-bar": {
+      "name": "The Orator · bar towards the bay beside the Round Church",
+      "targets": [
+        "w132297255"
+      ],
+      "role": "support",
+      "cameraBlock": "B465-U1",
+      "status": "Detail control",
+      "note": "Interior comparison from a non-playable camera. Orientation from the canted bay facing the trees, and the triple windows along Round Church Street. Exact table spacing, height, room length and camera position are estimates. Source credit Richard Fraser · bb+c architects.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [111.486,-527.087],
+        "view": [103.0791651583753,-519.9929794230884],
+        "heading": 229.841,
+        "pitch": 0.00378,
+        "vfov": 47.6,
+        "zoom": 1.7397631750373839,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.6803223357200636,
+        "eyeY": 4.961
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "03712c476d5f8b4fb5d71b074b808d228ba4fafa19b27fca3703de9894087aeb",
+          "elevation": 2.2806776642799367,
+          "absoluteEye": 4.961
+        },
+        {
+          "version": "after",
+          "sha256": "aa12875035bb05695b48d57d60c9bced6308e7e1b8afec897404b28500b34c85",
+          "elevation": 2.2806776642799367,
+          "absoluteEye": 4.961
+        }
+      ]
+    }
+  }
+}

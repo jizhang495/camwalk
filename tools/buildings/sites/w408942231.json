@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Principal’s Lodge",
@@ -8,6 +14,28 @@
     }
   ],
   "issues": [
-    "The roofs follow the public laser survey. The east side faces private gardens. Its windows and the positions of two stacks are estimates."
+    "The roofs follow the public laser survey. The east side faces private gardens. Its windows and the positions of two stacks are estimates.",
+    "The former Principal’s Lodge now contains postgraduate rooms. The three bays, the window pairs either side of the door and the gabled corner already agree with the architectural views. Both court doors and all private rooms remain closed.",
+    "The court approach follows the 2017 plan and the two eastern corners of lawn w408880836. The 1 m Environment Agency surface gives a crown 5.33 m high near the east lawn. Its position is adjusted for a 1–2 m offset between the survey and the buildings. The species and current spread are uncertain.",
+    "The photographic record covers parts of the north and upper court elevations. The whole court elevation from across the grass is an additional view for checking the paving, without a matching photograph."
+  ],
+  "references": [
+    {
+      "url": "https://www.wesley.cam.ac.uk/about/about-3/history/",
+      "description": "Wesley House records the 2025 transfer of the site to Jesus College and the move to St Giles Court."
+    },
+    {
+      "url": "https://www.linkedin.com/posts/jesus-college-cambridge_our-newest-postgraduate-rooms-are-complete-activity-7442983617024151553-kRNQ",
+      "description": "Jesus College announced occupation of the new postgraduate rooms. Wesley House identified the converted house as the former Principal’s Lodge in its response."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728728421-Y927Z6ZEIZMLG82U3U5Z/CGA-WH-0021.jpg",
+      "photographer": "Peter Cook",
+      "description": "A partial view of the upper storey beside the chapel. This image does not cover the Fellows Garden elevation."
+    },
+    {
+      "url": "https://www.archdaily.com/888128/jesus-college-niall-mclaughlin-architects/5a722060f197cc7f6e00012f-jesus-college-niall-mclaughlin-architects-site-plan",
+      "description": "The West Court plan distinguishes the two lawns, the route to the former lodge and the small crown in the eastern lawn."
+    }
   ]
 }

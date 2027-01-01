@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "3 Oxbow Place",
+      "address": "3 Oxbow Place, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "windows": "Three dark casements paired with vertical brick panels and one narrow end light. The two sectional doors stand to the right of the sheltered entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The first view down w838298602 had a green house door and four regular upper windows. The photograph shows a red hip with slate tiles, two garage openings, edge pipes and irregular tall lights above.",
+    "The upper windows, doors and strip of solar panels follow the street view. The height of the rear hip, side openings and position of the bins are estimates. The parked car is set back from the public footway.",
+    "Both garage doors and the house stay private. The service lane w1255736795 remains open."
+  ],
+  "photoViews": [
+    "geograph-7675774#streets-bv/oxbowbend",
+    "geograph-7675774#streets-bv/oxbowbend-4x"
+  ]
+}

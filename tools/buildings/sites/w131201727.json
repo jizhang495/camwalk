@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "11 Green End Road",
+      "address": "11 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7006687d-efe8-4dc1-b214-5480d6fdf282",
+      "windows": "White sash frames and a deep green panelled door sit beside a pale door. The two hedges frame a straight narrow path across the lawn."
+    },
+    {
+      "name": "17 Green End Road",
+      "address": "17 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/29643c7d-a11c-422f-b839-6a53d5d46cea",
+      "windows": "A pale green door opens onto a gravel drive with a bicycle and dark car. A clipped hedge shields the path, with low planting between the car and paired windows."
+    },
+    {
+      "name": "19 Green End Road",
+      "address": "19 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf",
+      "windows": "A light canopy runs above two sashes beside the white door at the end of the terrace. Timber screens flank the block paving."
+    }
+  ],
+  "issues": [
+    "The 2017 and 2019 photographs of Nos. 19 and 17 and the undated view of No. 11 listed in 2025 establish the order of the doors. The six houses share one mapped outline. Their division and the ridge near 8 m are estimates using the views and Environment Agency height data. The unseen doors and rear treatment are inferred. There is no public interior."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3a3cef214a77742e#streets-bm-current/ger-19",
+    "ref-8c2c4d741078ae07#streets-bm-current/ger-11",
+    "ref-afb71416a4ccf28c#streets-bm-current/ger-17"
+  ]
+}

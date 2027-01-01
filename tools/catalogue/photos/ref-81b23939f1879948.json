@@ -1,0 +1,90 @@
+{
+  "id": "ref-81b23939f1879948",
+  "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-013.jpg",
+  "date": "2013-07-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fd51348c3f6a0adafb573dfccecb0b831c3c750a3d13af2f2311a01ea3634db9",
+  "width": 1124,
+  "height": 749,
+  "views": {
+    "streets-ce/psp-junction": {
+      "name": "Spens Avenue, paired garages opposite the junction",
+      "targets": [
+        "w432922452"
+      ],
+      "context": [
+        "w432922455",
+        "w432922453"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Look north from the leg of Spens Avenue opposite the attached garage fronts. Fit to the two ridges, stair windows and the lamp by the path. The source JPEG gives 46 mm. The 2013 planting has changed. Source credit NP Architects, Spens Avenue, photograph Spens-013.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1235.522,498.993],
+        "view": [-1234.3460780024657,488.05603481509996],
+        "heading": 6.13676,
+        "pitch": 0.023955,
+        "vfov": 29.26021,
+        "zoom": 2.939481088737267,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.6199837796215961,
+        "eyeY": 7.207413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1e5ec820ebf47c041f06154ef984b2af826bf238921562958ee4c89286fd089",
+          "elevation": 5.587429220378404,
+          "absoluteEye": 7.207413
+        },
+        {
+          "version": "after",
+          "sha256": "f96e70426383c6326c23c0b88835e49d86a7a8a95c98d5dfe4896d26ffa8b19a",
+          "elevation": 5.587429220378404,
+          "absoluteEye": 7.207413
+        }
+      ]
+    },
+    "streets-ce/psp-junction-4x": {
+      "name": "Spens Avenue, paired garages opposite the junction at 4×",
+      "targets": [
+        "w432922452"
+      ],
+      "role": "support",
+      "context": [
+        "w432922455",
+        "w432922453"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same view at 4×. Check the glazed garage fronts and porch supports. Source credit NP Architects, Spens Avenue, photograph Spens-013.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1235.522,498.993],
+        "view": [-1234.3460780024657,488.05603481509996],
+        "heading": 6.13676,
+        "pitch": 0.023955,
+        "vfov": 7.467703,
+        "zoom": 11.757924223908809,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.6199837796215961,
+        "eyeY": 7.207413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e9a4fdfd7fc0cdc0a16d13101e437554b79a87397af03b933df01aa8d574b62",
+          "elevation": 5.587429220378404,
+          "absoluteEye": 7.207413
+        },
+        {
+          "version": "after",
+          "sha256": "f7ce176e69b20b4f2ab037460f623d7598c1a44c41098dd80333fe8bb7facd37",
+          "elevation": 5.587429220378404,
+          "absoluteEye": 7.207413
+        }
+      ]
+    }
+  }
+}

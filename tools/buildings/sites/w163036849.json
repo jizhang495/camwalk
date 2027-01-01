@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Carisbrooke Road, detached house, deep side wing (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A crest about 7.2 m above ground runs parallel to the street. The side garage roof begins just under 5 m behind the main wall and projects beyond it at the rear."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The window, boarding and door colours are estimated from neighbouring detached houses. The rear elevation is approximate."
+  ]
+}

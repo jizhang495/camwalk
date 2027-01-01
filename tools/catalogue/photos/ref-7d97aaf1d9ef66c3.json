@@ -1,0 +1,50 @@
+{
+  "id": "ref-7d97aaf1d9ef66c3",
+  "url": "https://media.onthemarket.com/properties/14050568/1499566984/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/14050568/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b892e12633929bb865dc4b48e7a7e0a3f56675ef5aefd6175d7ab2e9beb9887f",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-bu/kw78turn": {
+      "name": "Kendal Way · the folded frontage and second bay at No. 78A",
+      "targets": [
+        "w430102629",
+        "w1546989162"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "Fitted the change of direction, fence line and right return. Ground and eaves were checked at all three corners. The survey strip does not show this return. Verge, new hip, lights and low entry ramp are estimated from the two photographs. Source credit Kendal Way, Cambridge · OnTheMarket listing 14050568.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1999.6348,-2136.7169],
+        "view": [1989.2355954395696,-2140.3025023915548],
+        "heading": 289.02398,
+        "pitch": 0.081542,
+        "rollDeg": -0.0733,
+        "vfov": 47.815937,
+        "zoom": 1.7309218112174052,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.560900342029334,
+        "eyeY": 4.437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af77f275bc1bfd378a9b8c109dfbf84614d4eefaffcd5945e78ce292557798d7",
+          "elevation": 2.8760996579706664,
+          "absoluteEye": 4.437
+        },
+        {
+          "version": "after",
+          "sha256": "866f80a0ccad049197647bcc7da2504648a9ca8223e7b9ce205938b5c0f7a195",
+          "elevation": 2.8760996579706664,
+          "absoluteEye": 4.437
+        }
+      ]
+    }
+  }
+}

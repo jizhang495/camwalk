@@ -15,6 +15,7 @@ type Hex = `#${string}`
 type Walling =
   | 'brick'
   | 'gault'
+  | 'uprightGault'
   | 'portland'
   | 'flint'
   | 'render'
@@ -167,6 +168,8 @@ export type DoorStyle =
   | 'panel'
   | 'half'
   | 'fan'
+  /** Half-round light cut into the leaf above four moulded panels. */
+  | 'sunburst'
   | 'tall'
   /** Two long panels under a fanlight. For the terraces with `thrift`. */
   | 'long'
@@ -330,7 +333,7 @@ export type HomeOptions = Extra & {
   topSashHeight?: number
   /** Tops of the ground and first-floor windows. The upper ones follow the eaves up to 5.75 m. */
   heads?: [lower: number, upper: number]
-  glazing?: 'mixed' | 'top' | 'plain' | 'bars' | 'sash'
+  glazing?: 'mixed' | 'top' | 'leaded' | 'plain' | 'bars' | 'sash'
   frame?: Hex
   sill?: Hex
   /** Heads of the window openings. */
@@ -399,6 +402,8 @@ export type HomeOptions = Extra & {
   dividerHigh?: number
   /** Colour of hedges and privet, for example of copper beech. */
   leaves?: Hex
+  /** Paint or weathered timber on the front pickets. */
+  pickets?: Hex
   /** Height of the brick foot under a `rail`, 0.41 m by default. */
   railFoot?: number
   /**
@@ -411,7 +416,7 @@ export type HomeOptions = Extra & {
    * `garage` leads to a garage in front of the house. The paving is picked by ID unless it is named.
    */
   drive?: 'side' | 'front' | 'full' | 'garage' | 'none'
-  paving?: 'block' | 'gravel' | 'concrete' | 'tarmac' | 'flags' | 'tiles'
+  paving?: 'block' | 'gravel' | 'shingle' | 'concrete' | 'tarmac' | 'flags' | 'tiles'
   /** Brick of a front wall, also below a railing. The ID picks gault or red where it is not named. */
   gardenWall?: Finish
   /** Front boundary and drive picked by ID where the row and the home name neither. */

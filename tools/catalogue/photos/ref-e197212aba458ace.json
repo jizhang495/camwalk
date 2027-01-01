@@ -1,0 +1,90 @@
+{
+  "id": "ref-e197212aba458ace",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2014/P41464257e.html",
+  "date": "2014-04-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "17e9539a3c915d7f30dd0b460dc406b8c3bd46c9ae95249c2cbdce060e1d3017",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ce/psp-nine": {
+      "name": "Spens Avenue, No. 9 and its stair window",
+      "targets": [
+        "w432922455"
+      ],
+      "context": [
+        "w432922454",
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Second of four houses facing the avenue. The garage on the right and neighbouring roofs on both sides distinguish this plot. Fit the lower eaves, three-storey ridge, porch posts and stair window. The bicycle and shadow are transient. Source credit Cambridge 2000, P41464257e.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1244.454,477.296],
+        "view": [-1241.748234341717,466.63397241597744],
+        "heading": 14.239679,
+        "pitch": 0.094716,
+        "vfov": 34.410907,
+        "zoom": 2.4779980099344807,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6299988323750512,
+        "eyeY": 7.068919
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a7ea0c2b0990c47a8205ef55fddbfb3c012ed54c4513e23d57d94364a9eb365",
+          "elevation": 5.438920167624949,
+          "absoluteEye": 7.068919
+        },
+        {
+          "version": "after",
+          "sha256": "04f1da9f21932e662cbf9a2bc554412a2177fc811e352aca5b43755322db8155",
+          "elevation": 5.438920167624949,
+          "absoluteEye": 7.068919
+        }
+      ]
+    },
+    "streets-ce/psp-nine-4x": {
+      "name": "Spens Avenue, No. 9 and its stair window at 4×",
+      "targets": [
+        "w432922455"
+      ],
+      "role": "support",
+      "context": [
+        "w432922454",
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint at 4×. Check the zinc seams and porch junction. Source credit Cambridge 2000, P41464257e.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1244.454,477.296],
+        "view": [-1241.748234341717,466.63397241597744],
+        "heading": 14.239679,
+        "pitch": 0.094716,
+        "vfov": 8.853334,
+        "zoom": 9.91199175596535,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6299988323750512,
+        "eyeY": 7.068919
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "be6d8472b97084bdb57a8ad92cf428bba23e3398f644db4c9023cf981232754c",
+          "elevation": 5.438920167624949,
+          "absoluteEye": 7.068919
+        },
+        {
+          "version": "after",
+          "sha256": "51bc65a723c9011a7ea183aea8b4007da46dbec4b7e91d4de3a44af7bf396b55",
+          "elevation": 5.438920167624949,
+          "absoluteEye": 7.068919
+        }
+      ]
+    }
+  }
+}

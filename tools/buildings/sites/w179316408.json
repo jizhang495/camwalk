@@ -1,0 +1,89 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "West cottage and oriel",
+      "address": "1 Symonds Lane, Grantchester",
+      "source": "https://fs-03.apex27.co.uk/data_ab80/listing_68380_0076_13cdab4a.pdf#page=1",
+      "windows": "The porch opens on the gravel beside a white triangular stair oriel with diagonal bars. Three divided ground-floor windows look down the lane. A four-light casement fills the gable above."
+    },
+    {
+      "name": "Recessed middle house",
+      "address": "2 Symonds Lane, Grantchester",
+      "source": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=1",
+      "windows": "A painted six-panel door with a small fanlight and shallow pediment stands between larger, simpler casements. A brick path runs past the young tree."
+    },
+    {
+      "name": "Ivy-covered gable",
+      "address": "3 Symonds Lane, Grantchester",
+      "source": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=1",
+      "windows": "The vine frames the three low windows. The wider casement above has three lights and slender white bars. The side door is beyond the garden."
+    },
+    {
+      "name": "Garden gable",
+      "address": "3 Symonds Lane, Grantchester",
+      "source": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=4",
+      "windows": "Three pairs of divided lights beneath the ridge, a small service window and a wider casement beside the green door. The east boundary continues behind the washing line."
+    },
+    {
+      "name": "Timber outbuilding",
+      "address": "Symonds Lane, Grantchester",
+      "source": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=4",
+      "windows": "One dark casement in the boarded gable. A single door and two pairs of timber doors open towards the lawn."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://local-heritage-list.org.uk/cambridgeshire/asset/9185",
+      "description": "The Cambridgeshire local heritage account credits H. C. Hughes with the 1938 H-shaped group. It records two triangular oriel windows reused from an older cottage, one at each end."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s129657/December%202022%20Appendix%201%20-%20Decisions%20made.pdf#page=1",
+      "description": "South Cambridgeshire District Council, December 2022 decisions. The appeal to join and extend Nos. 1 and 2 under 22/00524/FUL was dismissed on 3 November 2022."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/13485168/",
+      "description": "Pocock & Shaw, Cambridge. The particulars for No. 1 describe the sheltered entrance on the side and the projecting stair window."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17014049/",
+      "description": "Pocock & Shaw, Cambridge. The middle house has a fanlight, a brick path and clipped box at the entrance. Its lawn looks over pasture."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/18625579/",
+      "description": "Pocock & Shaw, Cambridge. The end house for sale in 2026 shares a gravel drive. Its adjoining timber garage measures about 5.8 by 4 m."
+    },
+    {
+      "url": "https://fs-03.apex27.co.uk/data_ab80/listing_68380_0076_13cdab4a.pdf#page=1",
+      "description": "Pocock & Shaw, Cambridge, cover of the No. 1 particulars issued in March 2025. The letting date is January 2024. Exposure undated. The west gate, pots, side porch, oriel and brick detail are visible."
+    },
+    {
+      "url": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=1",
+      "description": "Pocock & Shaw, Cambridge, June 2026 particulars for No. 3. The cover gives the newer view of the central entrance and lower borders. Exposure undated."
+    },
+    {
+      "url": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=4",
+      "description": "Pocock & Shaw, Cambridge, June 2026 particulars, page 4. The photographs show the east garden and the north window and side doors of the timber outbuilding. Exposure dates unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite survey, TL4055. The three ridges meet about 24.1 m above datum. The smaller roof about 29 m to the south has a ridge of 22.3 m. The fitted eaves and the extent of each gable are estimates."
+    }
+  ],
+  "issues": [
+    "The earlier low hipped roof missed both gables and their four valleys. The old walls lay about 3 m northwest of the measured roofs. The far side door, middle garden windows and planting remain estimates.",
+    "The timber range follows a separate roof in the survey. Its orientation and individual bays are estimated from the garden photograph. The quoted 5.8 by 4 m applies to one garage.",
+    "All three cottages and the garage remain private with closed doors. The lane, gravel and approaches remain accessible."
+  ],
+  "photoViews": [
+    "ref-8e030ca2f6eb353c#streets-cb/ctn-lane-garage",
+    "ref-c63490601e0f854a#streets-cb/ctn-lane-rear",
+    "ref-e8a4eb7beac68c64#streets-cb/ctn-lane-west",
+    "ref-ffbd1da434565f8d#streets-cb/ctn-lane-ivy"
+  ]
+}

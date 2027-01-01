@@ -1,0 +1,54 @@
+{
+  "id": "ref-0b0b2d2508768515",
+  "url": "https://www.rightmove.co.uk/house-prices/details/068ef555-cd91-4615-8bfc-5cb508729f50",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/309b800b2/163367966/309b800b2730cab80b1ac8eb14cd3008.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0e8683099c4e093e4c7064a57b472fda4532236523efc251cc24d7d721b96fd0",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bs-next/ocir53": {
+      "name": "Circus Drive · corner flats and return to the crescent",
+      "targets": [
+        "w262269409",
+        "w262269418",
+        "w262269417",
+        "w262269416"
+      ],
+      "context": [
+        "w262269415"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Match the high balcony stack, first low parapet beside the narrower black doors, the pale brick parking surface and the verge. The mapped join between flats and first house is offset slightly from the change in cladding. Source credit 53 Circus Drive, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [100.795556,-3227.979034],
+        "view": [108.28254252854606,-3219.9201858986044],
+        "heading": 137.106705,
+        "pitch": 0.181079,
+        "vfov": 53.493729,
+        "zoom": 1.5225561463010602,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649973615402587,
+        "eyeY": 8.792752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "72e35cfea29257fb7a28d8b91c05ccd6673a4e116a26402017a391dc5484c680",
+          "elevation": 7.127754638459741,
+          "absoluteEye": 8.792752
+        },
+        {
+          "version": "after",
+          "sha256": "58f2c4a73d326dfef901d798dc45ed9b2f7dc3667fc0e1bc457dc622e0b3a5af",
+          "elevation": 7.127754638459741,
+          "absoluteEye": 8.792752
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+      "description": "haart Cambridge, 3 Aster Way via Rightmove. Photograph undated. Covered drive between nos. 1 and 3."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596736",
+      "description": "Mapped footprint of w262596736. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596864",
+      "description": "Service lane through no. 6."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/70091051",
+      "description": "Public street outside the drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 6 Aster Way. The upper floor spans the asphalt lane to the court. The mapped angle of the drive cuts through the short axis of the footprint, with the survey showing an unbroken two-storey ridge over it. The two sides of the passage have separate ground walls.",
+    "No direct view of this entrance was found. The nearby lanes with rooms above them guide the soffit and walls. The 2.43 m clearance, materials, front openings and exact position of the jambs are estimates. The drive is open and the house is closed."
+  ]
+}

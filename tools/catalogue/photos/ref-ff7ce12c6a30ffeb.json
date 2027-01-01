@@ -1,0 +1,53 @@
+{
+  "id": "ref-ff7ce12c6a30ffeb",
+  "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-25-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/18559895/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5a4926f85fbd5ce5eaa80946805ed12d2bc591f27c64400952f8fedbc3d78ab1",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/pae3": {
+      "name": "Front of 2 Hereward Road",
+      "targets": [
+        "w389554568"
+      ],
+      "context": [
+        "w389554555",
+        "w389554559"
+      ],
+      "cameraBlock": "B825",
+      "fit": "estimated",
+      "note": "Undated property photograph. The stock brickwork, two silver-edged dormers flanking a slim solar pair, off-centre wooden porch and bay give a front-on match. Vertical correction implies an effective 3.9 m lens height. The door and garage are private. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-817.277,3619.724],
+        "view": [-807.1715854846715,3624.0691809482905],
+        "heading": 113.267,
+        "pitch": -0.012182,
+        "rollDeg": 0.216,
+        "vfov": 69.173,
+        "zoom": 1.1128646870028303,
+        "viewSize": [1152,770],
+        "eyeHeight": 3.8932748652696603,
+        "eyeY": 14.073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10e91c408e7c42679c599f961cff50debcdf2f74f4f9eafa2af1de82b8dc309a",
+          "elevation": 10.17972513473034,
+          "absoluteEye": 14.073
+        },
+        {
+          "version": "after",
+          "sha256": "04551403b9943d843514c26edd55e3dd82c29c81b24fda7e18128861ff478c68",
+          "elevation": 10.17972513473034,
+          "absoluteEye": 14.073
+        }
+      ]
+    }
+  }
+}

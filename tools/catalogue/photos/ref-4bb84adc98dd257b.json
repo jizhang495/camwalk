@@ -1,0 +1,93 @@
+{
+  "id": "ref-4bb84adc98dd257b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/355cb377-3d2a-4a1c-b4d3-f71e6afb42cf",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ef859398c/149169221/ef859398c9cccf80679c7610af5fe242.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4bb84adc98dd257bbade6d8c4799aae487dd2944f6125374e2cbfd8a4669e55d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cg/highfieldblue": {
+      "name": "30 Highfield Avenue, blue doors under a long roof slope",
+      "targets": [
+        "w170756167",
+        "w430531499"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Fit to the garage and door, upper dormer, cross gable and two roof ends. The left edge confirms the newer garage at No. 28. A proposed 2026 front extension is unconfirmed on site. The archive dates the listing only. Source credit Rightmove, 30 Highfield Avenue, June 2024 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [644.62,-2067.13],
+        "view": [648.5408607198589,-2056.8525075424272],
+        "heading": 159.11816,
+        "pitch": 0.081829,
+        "rollDeg": 1.033803,
+        "vfov": 32.234769,
+        "zoom": 2.655442458664806,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.1423180737257006,
+        "eyeY": 9.6021
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef53552a35187d71e4d951bfc7f289fc42457f132312a0b71331d0bde3a1c416",
+          "elevation": 7.4597819262742995,
+          "absoluteEye": 9.6021
+        },
+        {
+          "version": "after",
+          "sha256": "f408b16b92660ce81f68e46e8b5127ecada63f37d7b4eec4e3d61c7aa9aa835e",
+          "elevation": 7.4597819262742995,
+          "absoluteEye": 9.6021
+        }
+      ]
+    },
+    "streets-cg/highfieldblue-4x": {
+      "name": "No. 30 projecting gable and dormer",
+      "targets": [
+        "w170756167"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same matched view. Photograph date unknown. Source credit Rightmove, 30 Highfield Avenue, June 2024 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [644.62,-2067.13],
+        "view": [648.5408607198589,-2056.8525075424272],
+        "heading": 159.11816,
+        "pitch": 0.081829,
+        "rollDeg": 1.033803,
+        "vfov": 8.26385,
+        "zoom": 10.62176983024397,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.1423180737257006,
+        "eyeY": 9.6021
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68d45df4e9d665246e9483767e98660366564d5edb00151b0fa9dc8a30a7cc75",
+          "elevation": 7.4597819262742995,
+          "absoluteEye": 9.6021
+        },
+        {
+          "version": "after",
+          "sha256": "4c074f4c328ecb2e16bf256bc37030e99bced7a458fd8eb97fccda6087cfbadc",
+          "elevation": 7.4597819262742995,
+          "absoluteEye": 9.6021
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ee599629-fa4d-4e58-aa2b-2ac5eadbdf98",
+      "description": "67 Cranesbill Close, Cambridge via Rightmove. Undated. The open drive at left and shutter at right stand below two transomed windows. The projecting cream face continues to No. 69. The camera remains at the road edge, so the corrected verticals and cropped roofline are approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b78d08e7-8955-4420-9bf2-ced3ab60118b",
+      "description": "61 Cranesbill Close, Cambridge via Rightmove. EXIF 6 November 2019. The side bay, upper landing window and cream projection locate No. 61 from the opposite corner. The paired drives and No. 59 at left recede sharply, with a parked car hiding the central threshold. Vertical correction and the wide lens make the far roofline approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721089013",
+      "description": "Mapped footprint of w721089013. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 65 Cranesbill Close. The closer photograph shows the left green door and open covered bay under a white transomed light. The shared ridge with No. 67 is higher than the outer pairs.",
+    "The cream left projection is foreshortened in the No. 61 view. Planting and private rear gate depth are estimates. The unrelated dark-windowed group filed under No. 65 was excluded."
+  ],
+  "photoViews": [
+    "ref-2bbfdafb990d6a2b#streets-cd/occ61",
+    "ref-67233bedb0156eba#streets-ce/occ67"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-0d6e33439f46d5aa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/71381c49-1be8-410b-8cf0-28d7f136e698",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/32c3a4229/133624550/32c3a42293738604971d29452dba6b64_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8d434f55ab7e9c4696565457c2a24116ef3cde40dbd5f40afc60e8400915be68",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-59": {
+      "name": "Green End Road at No. 59",
+      "targets": [
+        "w131201736",
+        "w131201728"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "Listed April to September 2023. The dark gridded bay and render distinguish the detached house. The adjoining garage, rooflines and edge of the gravel drive fix the view. The date of the photograph is unknown. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2076.5011,-2367.3547],
+        "view": [2070.2629282890175,-2358.294610943909],
+        "heading": 214.5487,
+        "pitch": 0.05308,
+        "vfov": 39.8996,
+        "zoom": 2.1139746673409983,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.217984650589526
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9cd5ded2a041b464c2b3040b02e59a545bd6097d20455e06170f944e1d17d8ba",
+          "elevation": 3.5979846505895257
+        },
+        {
+          "version": "after",
+          "sha256": "463ce7355f20c63d328d533cfe22752c81c64b06db1e835432581b9bc6b41b37",
+          "elevation": 3.5979846505895257,
+          "absoluteEye": 5.217984650589526
+        }
+      ]
+    }
+  }
+}

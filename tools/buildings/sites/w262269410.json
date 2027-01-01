@@ -1,0 +1,37 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a172321f-fb3e-44c4-8ad7-ed6805c7c095",
+      "description": "18 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Turning the corner on Circus Drive."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81fe7933-aa81-4680-b8c6-717584d603c0",
+      "description": "65 Circus Drive, Cambridge via Rightmove. 2016-04-05 from EXIF. The white arc below the slate roofs."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial across Sweetpea Way. The white rear wall and slate roof curve away behind the flats."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269410",
+      "description": "Mapped footprint of w262269410. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/140358722",
+      "description": "Orchard Park parking court off Circus Drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 71 Circus Drive. A plain white end wall completes the curved row. The chimney, slate slope and smaller lights above the dark front door are visible opposite the much taller pale brick corner of the flats. The lane between the buildings remains open.",
+    "The lower face is partly obscured by planting in the photograph from the north. The upper rear windows show in the aerial, while the hedge gap and rear ground floor are estimates."
+  ],
+  "photoViews": [
+    "ref-c3cb5ea81c55d2c7#streets-br-next/osp18"
+  ]
+}

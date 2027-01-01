@@ -1,0 +1,46 @@
+{
+  "id": "ref-9abba8c94f190aaf",
+  "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery5.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d1ab9f45f912f51f92316564408757ce840804e07bd23ff0a4b65fca437fa7b1",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-bd/fdterrace": {
+      "name": "The Plough, terrace and garden room",
+      "targets": [
+        "w211724267",
+        "w305516915"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Public operator gallery at https://www.theploughfenditton.co.uk/aboutus, image 5. The 2026 series follows the refurbishment. Exact photo date unknown. Match the black-framed glass extension, low white porch, two-storey red-brick bay, rope deck and signal trees. Levels estimated from the bank and relative eaves. Source credit The Plough, Fen Ditton · Premium Country Pubs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3435.2055,-2217.9698],
+        "view": [3446.106744316285,-2219.440470716598],
+        "heading": 82.3167,
+        "pitch": -0.08227,
+        "vfov": 66.2422,
+        "zoom": 1.17613022797639,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7023227811165138,
+        "eyeY": 3.0001
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "581879e7d37a56a9f0954f00f27ebc80fe2b8c3ece1a77a0529424b528048985",
+          "elevation": 1.2977772188834864,
+          "absoluteEye": 3.0001
+        },
+        {
+          "version": "after",
+          "sha256": "f5ed08f1c069553a3081a20c8d43e8b80e27591d0264803a27d04babfae25bca",
+          "elevation": 1.2977772188834864,
+          "absoluteEye": 3.0001
+        }
+      ]
+    }
+  }
+}

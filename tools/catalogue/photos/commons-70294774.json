@@ -1,0 +1,92 @@
+{
+  "id": "commons-70294774",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Girton_College_Main_Gate_-_June_2018.jpg",
+  "page": 70294774,
+  "photographer": "Quintus Lollius Urbicus",
+  "date": "2018-06-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "ee3051a7857afe2b271d715aed5d0010ab95e874bdbc9f6f6fc5b5683512ea63",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Cambridge_-_Girton_College_Main_Gate_-_June_2018.jpg",
+  "width": 3383,
+  "height": 4511,
+  "views": {
+    "streets-bc/girtonoriel": {
+      "name": "Girton College gatehouse and oriel",
+      "targets": [
+        "w155223719"
+      ],
+      "context": [
+        "w4195899",
+        "w889221195"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Quintus Lollius Urbicus, 20 June 2018. Match the gate, terracotta corbels and arch orders to the later winter view. The station on the drive is estimated from the tower edges and projected parapet. The flag and planting change.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2346.972,-2671.38],
+        "view": [-2340.098826679341,-2679.9683344429627],
+        "heading": 38.67,
+        "pitch": 0.23985,
+        "vfov": 39.704,
+        "zoom": 2.125278731276963,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 20.87866921138764
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b954865eb6e38a257c134ecd1fb2b18cc340d67a2221ace4f3752f4fb774ccf",
+          "elevation": 19.258669211387637
+        },
+        {
+          "version": "after",
+          "sha256": "3f71b5f7e6ae35dc8b119ee1043f9595b692dfd0ddf8553ce13d9212ba6bb751",
+          "elevation": 19.258669211387637,
+          "absoluteEye": 20.87866921138764
+        }
+      ]
+    },
+    "streets-bc/girtonoriel-4x": {
+      "name": "Girton College oriel and pointed hood at 4×",
+      "targets": [
+        "w155223719"
+      ],
+      "role": "support",
+      "context": [
+        "w4195899",
+        "w889221195"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Same station. Check the vault, corbelled base, canted window and openwork balustrade below the recessed arch.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2346.972,-2671.38],
+        "view": [-2340.0763660520115,-2679.9503111061003],
+        "heading": 38.82,
+        "pitch": 0.107,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 20.87866921138764
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b7f4873f86f112d3ad74353bc0dcc888ee8e304352264c58441eea55b404017",
+          "elevation": 19.258669211387637
+        },
+        {
+          "version": "after",
+          "sha256": "425cb41f7bc76d0b867b413bb64daf456d67e314fe8cfb38928f18bdd3614bed",
+          "elevation": 19.258669211387637,
+          "absoluteEye": 20.87866921138764
+        }
+      ]
+    }
+  }
+}

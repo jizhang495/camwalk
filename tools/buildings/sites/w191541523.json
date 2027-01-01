@@ -7,6 +7,40 @@
     }
   ],
   "issues": [
-    "The open floor is 1.3 m deep by estimate, and walkers cannot enter it. The list text calls the front rendered brick on a timber frame. The strip of the neighbouring plot w191541524 beside it has no building in the 2022 lidar surface. The back is an estimate."
+    "The undercroft, posts, paired sashes, shared label, parapet and dormers already follow the 2022 evidence. The sheltered strip stays walkable between the posts, with a closed shop set back an estimated 1.3 m. Temporary tables and rope are omitted to preserve that access.",
+    "The August 2024 review and June 2025 view supersede the red posts and damaged maroon fascia in the original photograph. The new fascia carries gold lettering on a dark ground. Preserve the adjacent private door and a clear view to the menu, desk, back steps and tables.",
+    "The front room and steps follow the street photograph. Interior dimensions, the upper tables and the disposition of lights and framed pictures are estimated from the review. The back remains approximate. The adjoining plot w191541524 is outside the footprint in the 2022 lidar surface."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126263_II_29,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. Typically British, the dark sign and pale column bases of the Chinese Canteen and the western steps and handrail of 27–28."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2024/08/24/chinese-canteen-bridge-street/",
+      "description": "Simon Tompkins, The Cambridge Foodies, review published 24 August 2024. The entrance, blue-grey posts, food board and raised rear dining area. Exact photo dates unknown."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/08/messenger_creation_b9942270-f467-4f98-8f31-5320451799ac7768262111613847992-576x1024.jpeg",
+      "description": "The Cambridge Foodies. Detail of the white wall, gold frames, warm light strings, dark padded booth and plain dining tables."
+    },
+    {
+      "url": "https://chinesecanteen.com/",
+      "description": "Chinese Canteen, Cambridge. The operator confirms the current name and 30 Bridge Street address."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-122127644#streets-ca/steak-canteen",
+    "commons-122127644#streets-ca/steak-canteen-4x",
+    "commons-173042445#streets-ca/steak-gift",
+    "ref-df1348418de04227#streets-ca/steak-foodies"
   ]
 }

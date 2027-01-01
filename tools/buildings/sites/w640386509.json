@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Veteran Oak Gardens, fold at the west path",
+      "windows": "Tall glazing with narrow paired lights, a dark balcony recess and slender metal guards. The eaves turn inwards above the angle of the two garden walls.",
+      "source": "https://www.geograph.org.uk/photo/6317755"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6317755",
+      "description": "John Sutton, 10 November 2019, Eddington, up Turing Way, Geograph 6317755 (CC BY-SA 2.0). View across Veteran Oak Gardens showing the completed frontages, floor lines, overhanging roofs and young trees."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. The architects describe three faceted buildings with projecting cornices, concrete courses, inset balconies and a two-storey link."
+    },
+    {
+      "url": "https://www.ribaj.com/buildings/knights-park-cambridge-by-pollard-thomas-edwards-alison-brooks/",
+      "description": "RIBA Journal, 15 May 2025. The judges describe Knights Park’s mix of housing and its public realm. The report includes photographs of the finished estate."
+    }
+  ],
+  "issues": [
+    "The fan-shaped footprint, shared door on Rudduck Way and private entrances already followed the plan. The public path between Oak and Ash remains clear.",
+    "Only the garden corner is visible in the Turing Way view. The bright projecting edge, recessed openings and upper guard pattern follow that photograph. Heights retain the 2022 survey estimate of about 16 m. The north side and upper returns remain estimates."
+  ],
+  "photoViews": [
+    "geograph-6317755#streets-bz/pvo-turing"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-ff81699c63c3f5da",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "40a494782053d8f8df1f44492b00f78b206577703b67cfb299add6db2e65ff28",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-ce/psp-approach": {
+      "name": "Spens Avenue, the end of the cul-de-sac",
+      "targets": [
+        "w432922453"
+      ],
+      "context": [
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The easternmost plot faces the street tree, with a verge and timber boundary at the end of the road. Align the porch, left corner window, garage door and turn in the kerb. The source corrects verticals. The branches obscure part of the turret. Source credit Cheffins Cambridge, Spens Avenue, street approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1234.306,487.978],
+        "view": [-1226.1065201925649,480.645297163565],
+        "heading": 48.194091,
+        "pitch": 0.011205,
+        "vfov": 36.112348,
+        "zoom": 2.3537351099798807,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.7199912008047091,
+        "eyeY": 7.202
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0bfaa45a310fb02a9f8fa4acdcccf2e75bae22189431e38fb49e6a1f6665d869",
+          "elevation": 5.482008799195291,
+          "absoluteEye": 7.202
+        },
+        {
+          "version": "after",
+          "sha256": "51f8c949b6fe90053aebe221606aade131fa2b5d1851a4180d45133037602f7c",
+          "elevation": 5.482008799195291,
+          "absoluteEye": 7.202
+        }
+      ]
+    },
+    "streets-ce/psp-approach-4x": {
+      "name": "Spens Avenue, the end of the cul-de-sac at 4×",
+      "targets": [
+        "w432922453"
+      ],
+      "role": "support",
+      "context": [
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint at 4×. Check the garage, verge and tree. Source credit Cheffins Cambridge, Spens Avenue, street approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1234.306,487.978],
+        "view": [-1226.1065201925649,480.645297163565],
+        "heading": 48.194091,
+        "pitch": 0.011205,
+        "vfov": 9.318729,
+        "zoom": 9.414940684646847,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.7199912008047091,
+        "eyeY": 7.202
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0469ba339e6319c1db50b98680eaf6f09f3c686389bab8ef20dda7527942953f",
+          "elevation": 5.482008799195291,
+          "absoluteEye": 7.202
+        },
+        {
+          "version": "after",
+          "sha256": "61be8838dd02ebaa54008b9a6418ae7cceac803d26feb1fbfe9845a8a921ad3a",
+          "elevation": 5.482008799195291,
+          "absoluteEye": 7.202
+        }
+      ]
+    }
+  }
+}

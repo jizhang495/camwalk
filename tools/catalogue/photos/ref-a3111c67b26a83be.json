@@ -1,0 +1,98 @@
+{
+  "id": "ref-a3111c67b26a83be",
+  "url": "https://www.rightmove.co.uk/properties/171153677",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d0cd4f363/171153677/d0cd4f363f4117ddb1e73599d6492450.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "de6de6c9b3a92727ba739d3155e760e0f6d5f54e96b78115410322ff525226e4",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bo/chargermeadow": {
+      "name": "Charger Road, the paved seat overlooking the meadow",
+      "targets": [
+        "w638606884"
+      ],
+      "context": [
+        "w638606130",
+        "w638606126",
+        "w638606886",
+        "w638606885"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Bidwells listing dated 19 January 2026, photograph undated. A yellow timber bench between two planters, low clipping, wild grasses and a young tree frame the red brick and vertical grey balcony structures. Fitted to the near garden wing, northern shoulder and roof terrace. Camera about 2.9 m above sloping ground, tilt approximate. Source credit Bidwells via Rightmove · 60 Charger Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-930.641,3635.75],
+        "view": [-929.5173481921855,3646.692458892534],
+        "heading": 174.137,
+        "pitch": -0.01396,
+        "rollDeg": 0,
+        "vfov": 66.33,
+        "zoom": 1.1741633620631677,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.9059370602965355,
+        "eyeY": 11.234
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d01e16a8a802a10d45a8619d1bf736711eb3a3bb38e6f88e3c9474c26d050dfd",
+          "elevation": 8.328062939703464,
+          "absoluteEye": 11.234
+        },
+        {
+          "version": "after",
+          "sha256": "ada4079579dfa91b4a94f67a5c6aceac79a3313326f68d7095011235bbdad56a",
+          "elevation": 8.328062939703464,
+          "absoluteEye": 11.234
+        }
+      ]
+    },
+    "streets-bo/chargermeadow-4x": {
+      "name": "Charger Road, balcony construction facing the meadow (4×)",
+      "targets": [
+        "w638606884"
+      ],
+      "role": "support",
+      "context": [
+        "w638606130",
+        "w638606126",
+        "w638606886",
+        "w638606885"
+      ],
+      "cameraBlock": "B830",
+      "status": "Zoom control",
+      "note": "Recentered at original pixel 528,252 from the same No. 60 viewpoint. Balcony balusters, dark sill panels, a thin sunshade and upright corner supports. Listing added 19 January 2026. Exposure date unknown. Source credit Bidwells via Rightmove · 60 Charger Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-930.641,3635.75],
+        "view": [-929.8524791308153,3646.72170154711],
+        "heading": 175.8893,
+        "pitch": 0.15491,
+        "rollDeg": 0,
+        "vfov": 18.5577,
+        "zoom": 4.69665701950823,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.9059370602965355,
+        "eyeY": 11.234
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a0129bc01f21052df55c65b740b561644e8827e727ad855a1c20e8b705801e09",
+          "elevation": 8.328062939703464,
+          "absoluteEye": 11.234
+        },
+        {
+          "version": "after",
+          "sha256": "1cb371e0ac937c02b8141f49fe288225af9ead5d1c5d9b68bdaf8c9eeaee20c8",
+          "elevation": 8.328062939703464,
+          "absoluteEye": 11.234
+        }
+      ]
+    }
+  }
+}

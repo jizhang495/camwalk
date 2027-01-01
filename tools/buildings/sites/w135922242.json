@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "Brick gable between 142 and 146 Green End Road",
+      "address": "Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9006914f-b0c4-452e-8066-eef40dfafd66",
+      "windows": "The next brick gable has a pale verge, a tiled front bay and a dark red door. A low roof returns along the side towards a gate opening onto the next drive."
+    }
+  ],
+  "issues": [
+    "Both detached outlines carry 142. The postcode records and the views from 142 and 146 suggest this second gable is 144. Its number remains uncertain. The centre of the front, the depth of its side room and the private rear are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2138ee3b-6ba1-46fc-a96e-7fc75f64e447",
+      "description": "The other side of the carport shows the edge of the projecting bay and the pale verge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+      "description": "The wider view includes the second gable and low roof above the red entrance."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-1rn.html",
+      "description": "The postcode archive distinguishes the two addresses, unlike the shared map label."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey places the second transverse ridge between the carport and the garden of No. 146."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-70a216bd026ca92e#streets-bz/ger-142",
+    "ref-7eda4887857e4699#streets-bz/ger-148"
+  ]
+}

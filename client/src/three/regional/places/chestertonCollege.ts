@@ -104,25 +104,23 @@ function* grounds(k: Kit) {
     flags
   )
   yield
-  // The modern forecourt, with two strips of large flags across the
-  // pale blocks and a narrow drainage channel at the drive.
+  // The 2020 entrance looks across a single field of warm grey blocks.
+  // Carry it over the end of w126946551, stopping at Science and the
+  // edge of the drive. The service spur remains open and level.
   pave(
     k,
     [
       point(97.8, 0),
-      point(134.4, 0),
-      point(133.5, 15.4),
-      point(124.1, 21.5),
+      point(144.1, 0),
+      point(144.1, 21.45),
       point(120.7, 21.5),
       point(120.7, 29.2),
       point(98, 29.2),
     ],
-    -0.03,
-    'herringbone:#c6bfae'
+    -0.013,
+    'herringbone:#a6b2bc'
   )
-  pave(k, rect(98.2, 117.5, 16.84, 19.52), -0.024, flags)
-  pave(k, rect(123.72, 132.2, 12.85, 16.48), -0.024, flags)
-  pave(k, rect(130.94, 131.19, 1.95, 16.45), -0.022, edge)
+  pave(k, rect(137.02, 137.19, 1.95, 20.85), -0.009, edge)
   yield
 
   // Former entrance court. Keep the paths to the auditorium and

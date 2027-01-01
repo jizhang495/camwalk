@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Western house on Spens Avenue",
+      "source": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-015.jpg",
+      "windows": "Over the garage, the window at the upper corner returns along the gable. The central windows step up the roof beside the stair lights."
+    },
+    {
+      "name": "Playing field side",
+      "source": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "windows": "Two wide sets of doors rise one above the other on the projecting part. Glazed balustrades protect the upper doors and the terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-015.jpg",
+      "description": "NP Architects, Spens-015. The two western houses, dark engineering brick, glazed corner, covered entrance, upper window and gutter. Captured 7 July 2013 according to EXIF."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "description": "NP Architects, Spens Avenue. The development of four houses has weathered buff walls, darker garages and a standing-seam zinc roof. The gallery shows the full-height stair window and rear terraces."
+    },
+    {
+      "url": "https://news.velfac.co.uk/commercial/commercial/spens-avenue-cambridge",
+      "description": "VELFAC. The manufacturer describes slim frames in dark blue-grey outside and white inside, with sliding doors to the upper living space."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s8536/11-1175-FUL.pdf#page=2",
+      "description": "Cambridge City Council, 11/1175/FUL. Alternating garage positions on four plots beyond No. 5, linking porches, stepped eaves and approximate ridge height."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/SE03_EDITED.jpg",
+      "description": "NP Architects, dusk view of the family houses from the garden. The upper sitting room and its railing are visible. The exact plot is uncertain."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/SE04_EDITED.jpg",
+      "description": "NP Architects, upstairs sitting room. The sofa, lamp and wall fittings inform the partial interior. Furnishings are indicative of the development."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/SE05_EDITED.jpg",
+      "description": "NP Architects. Reverse angle facing the hall. A long stove and dark wall panel stand opposite a framed mirror."
+    }
+  ],
+  "issues": [
+    "The stepped roofs and garages follow the Environment Agency height survey of 11 December 2019. The window dimensions, posts, pipe positions and planting are estimated from photographs.",
+    "The kitchen doors, railing divisions and parts of the garden elevation use the eastern house as a guide. Planting may have changed since the first photographs.",
+    "The visible sitting room represents this house type. The interior photographs do not establish a particular plot.",
+    "The house, garage and side gate remain private."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-d1a31c986da9b1d8#streets-ce/psp-west",
+    "ref-d1a31c986da9b1d8#streets-ce/psp-west-4x"
+  ]
+}

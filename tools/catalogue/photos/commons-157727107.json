@@ -1,0 +1,59 @@
+{
+  "id": "commons-157727107",
+  "url": "https://commons.wikimedia.org/wiki/File:Pillbox_and_bridges_-_geograph.org.uk_-_7196658.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7196658"
+  ],
+  "page": 157727107,
+  "photographer": "John Sutton",
+  "date": "2022-06-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2df17d9d8a164265fc1025db44c119b70a4fe1c2f264aa05a5be870a5e2526a3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Pillbox_and_bridges_-_geograph.org.uk_-_7196658.jpg",
+  "width": 1024,
+  "height": 1280,
+  "views": {
+    "streets-cb/chestertonpillbox": {
+      "name": "Chesterton pillbox from the north ramp",
+      "targets": [
+        "n5071069021"
+      ],
+      "context": [
+        "w1024638285",
+        "w508703888",
+        "w4276086",
+        "w208455524"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Look southwest from the west edge of the raised cycle ramp. Fit the end of the timber rails, the concrete roof line and the blocked aperture. The EA surface lies roughly five metres east of the OSM point. The 4.515 mm Canon portrait has a small crop. The 2022 tree guards predate later planting growth.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2695.581,-1846.803],
+        "view": [2690.208009021869,-1837.204512205096],
+        "heading": 209.239,
+        "pitch": -0.15667,
+        "vfov": 62.1808,
+        "zoom": 1.2724944910515754,
+        "viewSize": [1024,1280],
+        "eyeHeight": 1.5879957180541666,
+        "eyeY": 4.926
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ceed3237a04c842f0bcefa7b10d79d9aa821b056b3ee9939f038c21cf2ce33bd",
+          "elevation": 3.3380042819458335,
+          "absoluteEye": 4.926
+        },
+        {
+          "version": "after",
+          "sha256": "2bfa4f4f06bca590455235a5d3d692c51cc05b9952df66a33d96b2673c2b6303",
+          "elevation": 3.3380042819458335,
+          "absoluteEye": 4.926
+        }
+      ]
+    }
+  }
+}

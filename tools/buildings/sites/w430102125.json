@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "156 Green End Road",
+      "address": "156 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b1741e9c-0514-4f45-912c-f77b6f3067ba",
+      "windows": "A white glazed porch reaches out beside the broad divided bay. A clipped hedge and a mature tree distinguish the approach from its neighbour's wider paved drive."
+    }
+  ],
+  "issues": [
+    "The 17 October 2018 photograph shows the porch and the tree. The March 2024 view of No. 154 also shows the tree, with part of the roof behind the hedge. The canopy width, porch depth and rear openings are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fecbf380-821b-4c9b-bad9-0e517f299a6e",
+      "description": "The newer picture looking across from the adjoining house confirms the side hedge and the tree."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The local surface model gives the outer hip and traces of the front tree."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-59748840477b5ab9#streets-bz/ger-156",
+    "ref-bb105d0cdbc4eb31#streets-bz/ger-154"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "ref-2f7f81e9b670c23e",
+  "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2f7f81e9b670c23e5d9606b2e186dc456559bc82636b926661a7929b5d847abe",
+  "width": 838,
+  "height": 388,
+  "views": {
+    "streets-bq-current/cy-140": {
+      "name": "140 Cambridge Science Park, reception and entrance drive",
+      "targets": [
+        "w36539927"
+      ],
+      "context": [
+        "w4013854",
+        "w237384090"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Fitted to the projecting west range, glazed entrance and return in the upper left photograph. Reused on page 6 of the 5 March 2025 report. The DisplayLink panel predates the 2020 lease assignment to Featurespace. Use it only for the marker shape. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2102.07,-3218.72],
+        "view": [2094.981997043718,-3227.131909063449],
+        "heading": 319.882,
+        "pitch": -0.0308,
+        "rollDeg": 0.361,
+        "vfov": 62.599,
+        "zoom": 1.262055995401753,
+        "viewSize": [980,454],
+        "eyeHeight": 1.3764917483329748,
+        "eyeY": 5.384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "da711af752db55b1417610a397ad5620c14354c547d465c05b10447e80798fb8",
+          "elevation": 4.0075082516670255,
+          "absoluteEye": 5.384
+        },
+        {
+          "version": "after",
+          "sha256": "1fb545b1b77faa696b708a6845e979a6b924ea78339f16f68a44ca4e928d87d5",
+          "elevation": 4.0075082516670255,
+          "absoluteEye": 5.384
+        }
+      ]
+    },
+    "streets-bq-current/cy-140-4x": {
+      "name": "140 Cambridge Science Park, reception and entrance drive (4×)",
+      "targets": [
+        "w36539927"
+      ],
+      "role": "support",
+      "context": [
+        "w4013854",
+        "w237384090"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the west return and revolving entrance. Source credit Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2102.07,-3218.72],
+        "view": [2094.981997043718,-3227.131909063449],
+        "heading": 319.882,
+        "pitch": -0.0308,
+        "rollDeg": 0.361,
+        "vfov": 17.285537,
+        "zoom": 5.048224079468265,
+        "viewSize": [980,454],
+        "eyeHeight": 1.3764917483329748,
+        "eyeY": 5.384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b19acc1b28d0bd9fb0cad008cb86a8b5b8dbe6487ff4759bf6ef739a5e1aa8b5",
+          "elevation": 4.0075082516670255,
+          "absoluteEye": 5.384
+        },
+        {
+          "version": "after",
+          "sha256": "da9f23f91f30696978945f49bc2610ad772c16cebd4fd7cbd999280ca894d8da",
+          "elevation": 4.0075082516670255,
+          "absoluteEye": 5.384
+        }
+      ]
+    }
+  }
+}

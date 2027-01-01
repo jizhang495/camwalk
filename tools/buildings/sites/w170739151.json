@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Numbers 40 and 38 Hurst Park Avenue",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/BHO_2om3fUSsApWCRHfqZA.pdf#page=1",
+      "windows": "The front bays project over a red brick base. Leaded upper lights, stepped brick lozenges in the rendered gables and a pair of adjoining arches give this pair its outline. The nearer doorway is white, the far casements have fewer divisions, and a low trellis separates the approaches."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4560. Main ridge about 8.7 m high. The eaves line and bay positions are set back slightly from the mapped front."
+    }
+  ],
+  "issues": [
+    "The estate brochure is undated. It shows most of No. 40 but only part of No. 38. Rear openings, side gate depth, ground hidden behind the shrubs and paving beneath the document footer are estimates. The two houses remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-03305472568ca3ac#streets-by/hurst40",
+    "ref-03305472568ca3ac#streets-by/hurst40-4x"
+  ]
+}

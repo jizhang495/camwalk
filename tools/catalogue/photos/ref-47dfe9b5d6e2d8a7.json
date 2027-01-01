@@ -1,0 +1,56 @@
+{
+  "id": "ref-47dfe9b5d6e2d8a7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/420e3ecf-2781-4656-ac35-c6165da58415",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9dd348701/83406137/9dd3487019d40b4c489799c949cd6632_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04884ea29e1f2642258560eb849fdb81e8cc5fdd3bf8c8a089a1a015aae8b115",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bu/stanesfield-37": {
+      "name": "Stanesfield Road · White and red doors between the pairs",
+      "targets": [
+        "w430080343",
+        "w168706429",
+        "w168706434"
+      ],
+      "context": [
+        "w168707203",
+        "w430080349",
+        "w3752198"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "Separate red and white openings flank the small service window under a low flat cap. The lamp, verge, dark gate and short hardstanding are all approximate. The listing shows December 2019. The photograph is undated. Estimated lens height 2.11 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2892.5740716793252,-703.6559742158731],
+        "view": [2888.5605785613243,-713.8976475650753],
+        "heading": 338.6008476048756,
+        "pitch": 0.04117903831122472,
+        "rollDeg": -0.6406768398173652,
+        "vfov": 39.4718224330683,
+        "zoom": 2.138836200122873,
+        "viewSize": [1200,796],
+        "eyeHeight": 2.106477516265884,
+        "eyeY": 5.8254294858310205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed441c7043fef9e49ec222c4e8d4d7a104f5d52391597da06a9c899ea57867f2",
+          "elevation": 3.7189519695651363,
+          "absoluteEye": 5.8254294858310205
+        },
+        {
+          "version": "after",
+          "sha256": "084c338f8503ac4eb533fe1cce7e8de4f4245277ca5b46089d7d8a75b5e1b150",
+          "elevation": 3.7189519695651363,
+          "absoluteEye": 5.8254294858310205
+        }
+      ]
+    }
+  }
+}

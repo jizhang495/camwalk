@@ -1,0 +1,57 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/62ce3b84-9c2d-49a2-b62c-0cc1407e287d",
+      "description": "39 Cranesbill Close, Cambridge via Rightmove. Undated. Wider fit using the two lower wings, landing lights and entrance hood. Bearing by the curved parking court is approximate. Parked vehicles and the sale boards seen in other photographs are transient."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c7111775-cbcf-4cdb-8de6-00b7ea1fd033",
+      "description": "27 Cranesbill Close, Cambridge via Rightmove. Undated. Fit from the edge of the parking court to the paired brick piers, full-height glazing and two white doors. The photograph appears to have vertical perspective correction. The clipped wings and vehicles are secondary."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bb76b57d-715e-48c6-82fb-c8b621466f75",
+      "description": "29 Cranesbill Close, Cambridge via Rightmove. Undated. Oblique view from across the bend. Original white side margins retained. Fit based on the projecting cream bay, bowed stair, corbel heights and long lower wing. Foreground kerbs are estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ff3e3691-2252-4044-bc78-c431b0c24c05",
+      "description": "49 Cranesbill Close, Cambridge via Rightmove. Undated. Small gable, low front walls and open covered bay locate this view across the bend. The five-storey stair is visible at rear left. The bin positions vary."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7d5694e4-4458-4aba-9b86-2e981d5d42b8",
+      "description": "87 Cranesbill Close, Cambridge via Rightmove. Undated. The two white doors, dark window band and detached cream return at far right align the end wall. The path to the service court appears narrow from this angle. The square edge of the flats is cropped."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133305",
+      "description": "Mapped footprint of w552133305. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/364131022",
+      "description": "Access from the east to the paved court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/364131020",
+      "description": "Bend opposite the projecting glazed stair."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/890127223",
+      "description": "Footway beside the north store, kept clear."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. Cranesbill Close flats at Ring Fort Road. The five-storey section follows the bend. A bowed glass stair faces the road, opposite the tall glazed stair over the central canopy. Warm brick, banded cream render, dark frames, white wing doors and timber panels are visible in the parking court. EA returns fix both three-storey ends and the lift roof. The narrow side path at No. 87 reveals a second cream projection with dark glazed doors at the north end.",
+    "The angle of the bowed panels, window layout on hidden returns, planting, roof plant and court parking are estimates. Some vehicles and sale signs differ between views. Entrances and private stores remain shut. The public road and footway stay clear."
+  ],
+  "photoViews": [
+    "ref-0b845e67adc9902b#streets-cd/orc49",
+    "ref-0e6e2b65f1302e94#streets-cd/orc39",
+    "ref-15be79a3bd3ed2d2#streets-cd/orc27",
+    "ref-2771f63dbe49564f#streets-cd/orc29",
+    "ref-df9dd0888555a0a3#streets-cd/occ87"
+  ]
+}

@@ -1,4 +1,5 @@
 import { pavilion } from '../regional/mathsCentreParts'
+import { outerEntrance } from './mathsPavilionDoors'
 import type { BuildingDetail } from './types'
 
 // Pavilion H, 2003, towards Clarkson Road.
@@ -12,7 +13,7 @@ const model: BuildingDetail = {
   eaves: 7.9,
   roofRise: 0,
   mass(k, site) {
-    pavilion(k, site)
+    pavilion(k, site, outerEntrance('H'))
     return true
   },
 }

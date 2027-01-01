@@ -1,0 +1,50 @@
+{
+  "id": "ref-27ce703908dc211f",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,71,597",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f983b9d347e54ef6ed5bc8067cbb06df180bcaf5b85691d57fc611fc1bd8288b",
+  "width": 230,
+  "height": 173,
+  "views": {
+    "streets-bw-current/fdjasmine": {
+      "name": "The thatched cottages next to the National School",
+      "targets": [
+        "w309196002",
+        "w211713415"
+      ],
+      "context": [
+        "w3702267",
+        "w211713393"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Image Im0 (35 0 R), PDF page 9 of the 2006 appraisal. Fit the straw gable, low end additions and eyebrow. One mapped house covers both halves of the ridge in the 2022 survey. The separate address at No. 19 includes the lower return to the east. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 7.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3667.9005,-1878.9591],
+        "view": [3670.2494050386945,-1868.2128148223585],
+        "heading": 167.6703,
+        "pitch": 0.08149,
+        "vfov": 38.85634,
+        "zoom": 2.1755284734659623,
+        "viewSize": [1072,806],
+        "eyeHeight": 1.4629073003268065,
+        "eyeY": 8.6791
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b5ab75fd79e50a7d7d655d1a6157243dc2f746c4eb8db5a90c94f6007213b8a",
+          "elevation": 7.2161926996731935,
+          "absoluteEye": 8.6791
+        },
+        {
+          "version": "after",
+          "sha256": "74131947c9684dae3d4e3332ee5d63ca70ed5dd5ca61207c63d0f55c8b8e43ce",
+          "elevation": 7.2161926996731935,
+          "absoluteEye": 8.6791
+        }
+      ]
+    }
+  }
+}

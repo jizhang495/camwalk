@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596855",
+      "description": "Mapped footprint of w262596855. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 8 Sweetpea Way. The roof drops from three storeys to two between the taller gable and the corner. The change falls part way across this mapped house in both the aerial view and the surface survey. Keep the shared ridge with no. 10 and lighter lintels over the dark frames.",
+    "The boundary between houses is hard to resolve from above. Lower windows, the dark door and position of the hedge are estimates. No access to private rooms."
+  ]
+}

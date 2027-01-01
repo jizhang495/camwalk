@@ -139,20 +139,34 @@ export default {
     },
   ],
   blocks: [
-    // Three-storey range of Anglia Ruskin University, a long way behind the houses.
+    // Ruskin, south studios. The Environment Agency 2022 composite
+    // TL4555 has the ridge 13.2 m above the lane, set well back.
+    // The projecting low entrance is in w135077622 and aruCampus.
     [
       'w135077622',
       'courtFlats',
       {
         front: 3,
         floors: 3,
-        eaves: 10.2,
-        ridge: 13.1,
-        wall: gault,
+        roof: 'gable',
+        eaves: 9.366,
+        ridge: 13.183,
+        ground: 3.116,
+        storey: 3.059,
+        bars: [
+          { at: [-1.51, 3.808, -1.5, 12], roof: 'flat', eaves: 9.382, parapet: 0.203 },
+          { at: [3.808, 30, 0, 10.744], roof: 'gable', ridges: 'along', ridgeAt: 7.51, rearEaves: 11.811 },
+        ],
+        wall: 'brick:#a65f44',
+        base: 'brick:#874937',
         cover: slate,
+        paths: false,
+        glazing: 'bars',
+        frame: '#e5e3d8',
+        sizes: { W: [1.617, 1.922, 4] },
         bands: [],
-        street: ['w'],
-        usual: ['w'],
+        usual: ['.'],
+        walls: { 0: ['.'], 1: ['WWWWWWWWWW'], 2: ['.'], 3: ['.'] },
       },
     ],
   ],

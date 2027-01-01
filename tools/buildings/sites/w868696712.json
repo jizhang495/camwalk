@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e4994d2b-11be-4a5f-9103-4e00302c0984",
+      "description": "44 Cranesbill Close, Cambridge via Rightmove. Undated. The blue-grey dormer, high brick verge and green door anchor this portrait looking across the bend. Only the start of No. 42’s covered drive is visible at right. The shrubs hide the side bay sill."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696712",
+      "description": "Mapped footprint of w868696712. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 44 Cranesbill Close. The brick corner house steps up to a single dormer. Grey horizontal boards separate stacked square windows beside the green door. The exposed side has a small landing light and a low hipped bay behind shrubs. Low walls frame the entrance path.",
+    "Rear lights, roof pitch and the exact extent of the hedges are estimated. Aerial and dish omitted. The entrance stays closed."
+  ],
+  "photoViews": [
+    "ref-b3457f975f9413d6#streets-ce/occ44"
+  ]
+}

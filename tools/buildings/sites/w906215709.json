@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Florey Terrace, house behind the trees",
+      "windows": "A pale door surround and strips of brick and metalwork are visible between the leaves. The exact handing and upper light are uncertain.",
+      "source": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/",
+      "description": "Bidwells, Florey Terrace, Cambridge, reference CAL250166. Photograph 02 looks along the planted walk towards the east. No exposure date supplied."
+    },
+    {
+      "url": "https://www.thinkhouse.org.uk/site/assets/files/3030/cqp0824.pdf#page=55",
+      "description": "Stephen Platt, Cambridgeshire Quality Panel evaluation, 1 June 2024, page 55. The walking route and footbridges across the swale."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, June 2023 brochure, page 6. The site plan distinguishes the two runs of Florey Terrace on either side of Milne Avenue. This illustration is a design reference."
+    }
+  ],
+  "issues": [
+    "The end of this five-house run is screened by the tree beyond the second bridge. The repeated door and screened recess follow the preceding houses, with an estimated 9.6–10.5 m roof section from the survey.",
+    "The last crossing is inferred from the available space at the end of the planted walk. The far doorway, rear windows and flank remain estimates. No house number has been assigned."
+  ],
+  "photoViews": [
+    "ref-43d9037c3f27b667#streets-by/pff-bridge"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-038850d495d2a9dd",
+  "url": "https://www.onthemarket.com/details/15996437/#/photos/22",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15996437/1514666480/image-21-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2212e2a82154d4e3c4df3cabe0698a7b46ec55dd70204fcad8e2744d09314ac7",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/deaconkitchen": {
+      "name": "The garden elevation of 12 Deacon Drive",
+      "targets": [
+        "w1165312197"
+      ],
+      "context": [
+        "w1165312198",
+        "w1165312078",
+        "w864011509"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Photo 22 in the same gallery, looking back across the gated garden at the kitchen projection, water butt, rooflights and side store. The kitchen was not shown in the original street-facing view. Fit based on the gable and door extents, with some uncertainty in the vertical correction. The address is inferred from the opposite pair. Private survey viewpoint only. Source credit haart Cambridge · Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-754.04266,4261.41706],
+        "view": [-764.9920448600747,4260.363033821024],
+        "heading": 275.49855,
+        "pitch": 0.10495,
+        "rollDeg": 0,
+        "vfov": 74.43335,
+        "zoom": 1.0103052816399598,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.482347646758555,
+        "eyeY": 13.83651
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5e20b782972567ad07f7711f67631fc81ed8a6c0f95e41ba5aa26eea63b2668e",
+          "elevation": 12.354162353241446,
+          "absoluteEye": 13.83651
+        },
+        {
+          "version": "after",
+          "sha256": "0014b75a495d80dfe191acd978bb69a2378fd7f428b8289e5943ed21661da9e7",
+          "elevation": 12.354162353241446,
+          "absoluteEye": 13.83651
+        }
+      ]
+    }
+  }
+}

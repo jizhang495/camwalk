@@ -1,0 +1,117 @@
+{
+  "id": "geograph-7689436",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows_nearer_completion_-_geograph.org.uk_-_7689436.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7689436"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-01-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d8f5ab3b83c53b816a5b04b7da8580c3d4085212590165a855a5c2630b4a5f8c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Trumpington_Meadows_nearer_completion_-_geograph.org.uk_-_7689436.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-cd/ospreyedge": {
+      "name": "The approach to Deacon Drive from Hauxton Road",
+      "targets": [
+        "w1087794832",
+        "w1087794829",
+        "w1087794828",
+        "w1279993011",
+        "w1180020647"
+      ],
+      "context": [
+        "w650349227",
+        "w1165312476",
+        "w1165312477",
+        "w1255736805",
+        "w1232975883",
+        "w1279993012"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "At TL4416 5393 looking along Osprey Drive. The two projecting sections and recess fix the western block. On the right, compare the eastern stair, loggias, forecourt railings and beds. The eastern block has no separate mapped footprint in the December 2026 extract. Its frontage is linked to the forecourt footway and the short arm of Deacon Drive. The temporary site equipment is excluded. The survey used OS OpenMap Local, October 2026. Contains OS data © Crown copyright and database rights 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-767.809,4352.506],
+        "view": [-776.996129332679,4346.4564831081625],
+        "heading": 303.364,
+        "pitch": 0.072634,
+        "rollDeg": 0,
+        "vfov": 63.767,
+        "zoom": 1.2335540468622783,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.7680612524151798,
+        "eyeY": 15.076
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92f686a47d8b79aeb372a80ceb70c160e662a8452f3bc9155d8cc1ad0fb19189",
+          "elevation": 13.30793874758482,
+          "absoluteEye": 15.076
+        },
+        {
+          "version": "after",
+          "sha256": "7a377039f5167d375150a205e780a8005febc455f731b6c5dca6e738f11b83d6",
+          "elevation": 13.30793874758482,
+          "absoluteEye": 15.076
+        }
+      ]
+    },
+    "streets-ce/gatewaymeadows-4x": {
+      "name": "Four-storey wing and landing windows by Deacon Drive",
+      "targets": [
+        "w1279993011",
+        "w1180020647"
+      ],
+      "role": "support",
+      "context": [
+        "w650349227",
+        "w864011510",
+        "w1165312477"
+      ],
+      "cameraBlock": "B845",
+      "status": "Zoom control",
+      "note": "The right side of the Osprey Drive photograph at 4×. Compare the recessed light, four-storey return, entrance screen and bays on the east frontage. The outermost edge extends slightly beyond the photograph. The two mapped subjects are the approach footway and the branch of Deacon Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -767.809,
+          4352.506
+        ],
+        "view": [
+          -772.6435373310527,
+          4342.625349778752
+        ],
+        "heading": 333.9278,
+        "pitch": 0.174924,
+        "rollDeg": 0,
+        "vfov": 17.67869,
+        "zoom": 4.934216617093159,
+        "viewSize": [
+          1280,
+          853
+        ],
+        "eyeHeight": 1.7680612524151798,
+        "eyeY": 15.076
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb08d56f611a8d0ae70a162a87bb62e851bc071e09c65ca8b94528d1dc9bbc12",
+          "elevation": 13.30793874758482,
+          "absoluteEye": 15.076
+        },
+        {
+          "version": "after",
+          "sha256": "3a9f691cd2462dbfdff5ae7b957c6737c7a11c7744d5bc320a7f14853c94d2b8",
+          "elevation": 13.30793874758482,
+          "absoluteEye": 15.076
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-053c8d813d10da04",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0f52e23d-6348-4de3-aeda-aebbae2b6ac8",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/04a0feaf0/155283638/04a0feaf047de4b5c89ac06884fdcca4.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3a78679e5e6b07cad262713706576fabbf4fb42e58f1f50e69bf43463430fa94",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bq-current/osp37": {
+      "name": "Sweetpea Way · Yellow and blue doors at the second arch",
+      "targets": [
+        "w262596729",
+        "w262596726",
+        "w262596724",
+        "w262596723"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Match to the two contrasting doorways, raised brick fins and step in the eaves, with the lower passage just visible on the right and the garden bench on the left. The archive is undated and the exact colour of the paintwork may have changed. Source credit 37 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [221.986845,-3165.498276],
+        "view": [211.13080025469557,-3167.2720551542207],
+        "heading": 279.279612,
+        "pitch": 0.136605,
+        "vfov": 36.448032,
+        "zoom": 2.3305455018561703,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6650009201101383,
+        "eyeY": 8.682018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef12a90f775d407cd21e8738d899811991f849598e66cf68654c0adcf2c585a4",
+          "elevation": 7.017017079889861,
+          "absoluteEye": 8.682018
+        },
+        {
+          "version": "after",
+          "sha256": "c78d20650376aa6eb64ccde1a75520d3630670787b4dad8859d3741d93c2813c",
+          "elevation": 7.017017079889861,
+          "absoluteEye": 8.682018
+        }
+      ]
+    }
+  }
+}

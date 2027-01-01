@@ -1,0 +1,96 @@
+{
+  "id": "ref-480e24c425fab8b7",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/building-320-329-cambridge-science_142370/328-329-csp.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/cambridge-science-park-milton-road/142370/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a043cdbf1488871d982f915b4783a61791d75da2a0bf6b0c8321ea49d47625bd",
+  "width": 2637,
+  "height": 1982,
+  "views": {
+    "streets-cf/cy-320-front": {
+      "name": "320–329 Cambridge Science Park, the Innovation Centre reception wing",
+      "targets": [
+        "w36539900"
+      ],
+      "context": [
+        "w53015731",
+        "w237346550",
+        "w1320824385"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells external view, undated. The junction of the two wings, stepped roof and stone piers determine the viewpoint. The entrance is corroborated by the September 2026 letting brochure. Parking, vegetation and lens correction are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1476.582,-3366.281],
+        "view": [1486.9693821904168,-3369.900708721736],
+        "heading": 70.788,
+        "pitch": 0.156974,
+        "rollDeg": -1.9018,
+        "vfov": 48.961627,
+        "zoom": 1.6852406710777168,
+        "viewSize": [1280,962],
+        "eyeHeight": 1.398885341852905,
+        "eyeY": 7.8095
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cee1ab629d3257d4d2115f57a3cb4b376d65f7d3ca470d14591511357e9ee1d6",
+          "elevation": 6.410614658147095,
+          "absoluteEye": 7.8095
+        },
+        {
+          "version": "after",
+          "sha256": "c8343eb870c5486a0cbba74df46a87d3932d4eef35372271ab19670657b60c2f",
+          "elevation": 6.410614658147095,
+          "absoluteEye": 7.8095
+        }
+      ]
+    },
+    "streets-cf/cy-320-front-4x": {
+      "name": "320–329 Cambridge Science Park, the Innovation Centre reception wing detail",
+      "targets": [
+        "w36539900"
+      ],
+      "role": "support",
+      "context": [
+        "w53015731",
+        "w237346550",
+        "w1320824385"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Bidwells external view, undated. The junction of the two wings, stepped roof and stone piers determine the viewpoint. The entrance is corroborated by the September 2026 letting brochure. Parking, vegetation and lens correction are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1476.582,-3366.281],
+        "view": [1486.9693821904168,-3369.900708721736],
+        "heading": 70.788,
+        "pitch": 0.156974,
+        "rollDeg": -1.9018,
+        "vfov": 12.988106918897051,
+        "zoom": 6.740962684310867,
+        "viewSize": [1280,962],
+        "eyeHeight": 1.398885341852905,
+        "eyeY": 7.8095
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f4da2fc55bf6497e663e87b15524097f68e08a537da58f0b062ee051cfd65bd",
+          "elevation": 6.410614658147095,
+          "absoluteEye": 7.8095
+        },
+        {
+          "version": "after",
+          "sha256": "31854618a846fdbc866c28ca3a68b3100a35705abe649f13eba84d99dfd6c14d",
+          "elevation": 6.410614658147095,
+          "absoluteEye": 7.8095
+        }
+      ]
+    }
+  }
+}

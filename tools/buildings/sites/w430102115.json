@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "148 Green End Road",
+      "address": "148 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+      "windows": "A row of panels crosses the front slope over the small upper casement. A brown door and short tiled roof stand beside a broad bay. The gravel drive lies between a hedge and timber boundary."
+    }
+  ],
+  "issues": [
+    "The white door and bare roof in the September 2017 archive have changed in the view from No. 146 in May 2023. The panel size, older boundary and rear are estimates. The older image has an unreliable camera date."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9006914f-b0c4-452e-8066-eef40dfafd66",
+      "description": "The newer view shows a changed front door and roof panels."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports the hipped end. The two views locate the chimney and the shared eaves."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-7eda4887857e4699#streets-bz/ger-148",
+    "ref-c6aa24643c4d0d99#streets-bz/ger-146"
+  ]
+}

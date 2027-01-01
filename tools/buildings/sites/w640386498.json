@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Western end of Florey Terrace, nearest doorway",
+      "windows": "The dark door marked 2 is on the left of a pale panel. The broad upper window is to its right. A young tree hides the near corner.",
+      "source": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/",
+      "description": "Bidwells, Florey Terrace, Cambridge, reference CAL250166. Photograph 02 looks along the planted walk towards the east. No exposure date supplied."
+    },
+    {
+      "url": "https://www.thinkhouse.org.uk/site/assets/files/3030/cqp0824.pdf#page=55",
+      "description": "Stephen Platt, Cambridgeshire Quality Panel evaluation, 1 June 2024, page 55. The walking route and footbridges across the swale."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, June 2023 brochure, page 6. The site plan distinguishes the two runs of Florey Terrace on either side of Milne Avenue. This illustration is a design reference."
+    }
+  ],
+  "issues": [
+    "The paired entrances flank the nearest timber bridge. A slim sidelight fits alongside the door at the end. A dark shrub screens the base of its pale panel. The path and apron remain open.",
+    "The five-bay western row fits the photograph and measured heights. The upper metalwork at the end is obscured. Its design follows the next house. The return windows and the shallow fall of the roof above the 9.9 m end are estimates."
+  ],
+  "photoViews": [
+    "ref-43d9037c3f27b667#streets-by/pff-bridge",
+    "ref-43d9037c3f27b667#streets-by/pff-bridge-4x"
+  ]
+}

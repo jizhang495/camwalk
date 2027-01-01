@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Elm Cottage",
+      "address": "14 Church Lane, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets_resource/Church_Lane.htm",
+      "windows": "Two upper sashes, one wide lower sash and a navy door. The black downpipe bends across the white dentil course next to the paired doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6bda6b03f/96365559/6bda6b03fddc751153751219075deaaf.jpeg",
+      "description": "Trumpington Group photograph for No. 15. The EXIF date is 2 December 2026. The photograph shows both entrances, sashes, white paint, dentils, contrasting chimneys and the boundary beside No. 15.",
+      "date": "2026-12-02"
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=26",
+      "description": "The October 2025 draft conservation area appraisal shows all three gault fronts from the west, with the two white cottages beyond the gate. The photograph has no capture date."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets_resource/Church_Lane.htm",
+      "description": "Trumpington Local History Group dates the gault terrace by its occupants and gives its present numbers as 17, 18 and 19. Elm and Cedar Cottages at 14 and 15 were under construction in 1901."
+    }
+  ],
+  "issues": [
+    "The historical records mention a grocer’s shop. The December 2026 photograph shows the painted domestic frontage, sash windows and white stack. The older use has no current display or sign.",
+    "The camera fit and Environment Agency surface grid support the revised position, shared roof height and a short rear wing. Rear glazing, the end of the wing and small rainwater details are estimates. Both homes and the garden gate remain private."
+  ],
+  "photoViews": [
+    "ref-ea412e6b0a5fff08#streets-bg/pac3",
+    "ref-ea412e6b0a5fff08#streets-bg/pac3-4x"
+  ]
+}

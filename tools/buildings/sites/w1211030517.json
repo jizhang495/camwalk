@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "West Court Café",
@@ -7,9 +13,39 @@
       "windows": "Nick Kane’s 2017 views show the pergola of pale slats, the oak posts and beams, the glass room and the brick walls with stone copings from both sides. The view of June 2018 shows the whole front with both flights, eight low windows and the balustrade. https://cambridge2000.com/cambridge2000/html/2018/P60314529m.html"
     }
   ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P60314529m.html",
+      "date": "2018-06-03",
+      "description": "Cambridge 2000 view across the orchard. Both flights, terrace furniture, eight basement lights and three gables behind the pergola."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes77.jpg",
+      "photographer": "Nick Kane",
+      "description": "East screen at dusk. The safety marks, timber ceiling grid, slatted sofas, lamp shades, rugs and round tables are visible through the glass."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes75.jpg",
+      "photographer": "Nick Kane",
+      "description": "The garden front at dusk shows the crossed ties and shallow vaults behind eight low panes. The upload path does not establish a capture date."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/image_gallery/jesus_college_website_pictures-5.jpg",
+      "description": "The college’s accommodation gallery confirms the pale ceiling between the oak beams, dark cushions, green coffee tables, central stair rail and open links to the counter beneath the Webb Library."
+    }
+  ],
   "issues": [
     "The survey has the deck 1.2 m above the lawn. The ground of the walk is higher at the east end, so the east flight has fewer steps than the real one.",
     "The garden of the bar lies about 3 m below the lawn. The walk shows its walls and railings with paving at lawn level.",
-    "The furniture and the plants follow the 2018 view and may have changed."
+    "The existing pergola, balustrade and basement openings agree closely with the orchard view. The model has an extra outer post in the east view. The planting and outdoor furniture follow the 2018 photo and may have changed.",
+    "The college calls the joint venue the Roost Café Bar. Its accessibility guide describes the two orchard entrances, platform lift, brick and carpet flooring and 68 cm outdoor tables. The exterior doors remain closed to players. https://www.jesus.cam.ac.uk/college/life-jesus/accessibility/roost-brewery",
+    "The east screen and close orchard view showed opaque glass. The clear screen now reveals three sofa groups, the stair guard and the Webb wall behind them. The service counter belongs in w329732238. The arrangement, lift head, furnishings, lighting and door widths are estimates. The Brewery Room below is represented only by its lights at lawn level.",
+    "Nick Kane’s dusk view and the college guest photograph show a curved ceiling behind each low rectangular pane. The depth and rise are estimates. Daylight gives the glass a green cast. https://www.jesus.cam.ac.uk/fabulous-stay"
+  ],
+  "photoViews": [
+    "ref-556384c806250bc5#streets-bc/jwc-roost-side",
+    "ref-9eab987512220852#streets-bb/jwc-roost",
+    "ref-9eab987512220852#streets-bb/jwc-roost-4x",
+    "ref-9eab987512220852#streets-be/jwc-roost-lights"
   ]
 }

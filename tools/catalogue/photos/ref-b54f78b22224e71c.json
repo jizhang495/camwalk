@@ -1,0 +1,48 @@
+{
+  "id": "ref-b54f78b22224e71c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e1233cb7-67f7-4419-a5b8-c4847f42ddb9",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/5266698c2/94352814/5266698c2dd60060a8a1eb266cf9f3cf.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "01224e8fe73cef77628c4c7394bcad693543129ed86d71f8cb25e930ad0abcdd",
+  "width": 1024,
+  "height": 765,
+  "views": {
+    "streets-bn-next/oh7": {
+      "name": "Chieftain Way · tall render and recessed glass corner",
+      "targets": [
+        "w870571523"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the stepped top floor, glass pocket, side windows and protected entrance at the guided busway. The frontage has three levels either side of this four-storey range. Numbered image from the archive at 7. Source credit 7 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [425.098517,-3327.706235],
+        "view": [414.098640375089,-3327.6541366628203],
+        "heading": 269.728634,
+        "pitch": 0.091303,
+        "vfov": 50.355927,
+        "zoom": 1.6322820990999851,
+        "viewSize": [1024,765],
+        "eyeHeight": 1.6650075930786112,
+        "eyeY": 8.41041
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50da3fd5df3ee2c26c1f879d59c6f74fb79e0625f9802c7678a5fe4447d59af5",
+          "elevation": 6.745402406921389,
+          "absoluteEye": 8.41041
+        },
+        {
+          "version": "after",
+          "sha256": "b61a466eada27fd4af3ac765b6a10ba437f8dc10951b32daf8d2e1bcc54cdb79",
+          "elevation": 6.745402406921389,
+          "absoluteEye": 8.41041
+        }
+      ]
+    }
+  }
+}

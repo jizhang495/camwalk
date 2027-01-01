@@ -1,0 +1,55 @@
+{
+  "id": "ref-b1dc91fb3e86d022",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4f3e6e14-d823-4e32-b5a1-5d00b014b1b8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3f4f31cbe/82508120/3f4f31cbe4793af4d54f5bb175916733_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "346a47a8967fab03747e38ce07fd079225957cc88a87627d4090136505fa3bfc",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-6": {
+      "name": "Thorleye Road · Red entrance and timber gate on the bend",
+      "targets": [
+        "w168714068",
+        "w430080377"
+      ],
+      "context": [
+        "w430080176",
+        "w3752195",
+        "w718122878"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The two short pitches meet at a turn in the road. The left gable, red door and broad lower opening constrain the nearer face. The footway has a separate mapped line beside the grass. The advert is dated June 2019. Estimated lens height 1.98 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2725.688741001039,-551.5091375901978],
+        "view": [2731.22862392568,-542.0059961526904],
+        "heading": 149.75983295285783,
+        "pitch": 0.07864180043254068,
+        "rollDeg": -0.012994732390412461,
+        "vfov": 67.09312294489285,
+        "zoom": 1.1572601860437242,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.9302802131497439,
+        "eyeY": 5.334565691452904
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "855435ba4698b68ccaf2bcdfec5ab14d5b1bd7a31a93676cdb30135818c4d399",
+          "elevation": 3.4042854783031604,
+          "absoluteEye": 5.334565691452904
+        },
+        {
+          "version": "after",
+          "sha256": "03e36424a977485d2cdfc0826e5a80f13e9449992c78d246eea4aa99ab047c80",
+          "elevation": 3.4042854783031604,
+          "absoluteEye": 5.334565691452904
+        }
+      ]
+    }
+  }
+}

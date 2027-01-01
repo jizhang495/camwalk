@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97001831-dcc8-4bb5-9bac-bb013d6cbdcc",
+      "description": "Haart Cambridge, 40 Cranesbill Close via Rightmove. Undated. The two garage lintels and the outer cream bays determine the fit. The white panelled door at left belongs to No. 40. The photograph has a Haart mark and the projection of the bright roof edge is approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40682f92-0872-4b2c-be84-f936897564ab",
+      "description": "38 Cranesbill Close, Cambridge via Rightmove. Undated. The house number, right-hand projection and drainpipe place No. 38 relative to its neighbour. Perspective correction is likely and bins hide some of the lower wall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696714",
+      "description": "Mapped footprint of w868696714. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 40 Cranesbill Close. A red door beneath an off-white hood faces the brick apron. The white recessed garage panels distinguish this half from the straight roller at No. 38. Pale lower boards sit below the cream bay and the solar bank follows the front roof pitch.",
+    "Panel proportions, back windows and shrub planting are approximate. The garage stays closed."
+  ],
+  "photoViews": [
+    "ref-76a0ba81dedaf4f9#streets-ce/occ40",
+    "ref-cdb985d82b74eb8f#streets-ce/occ38"
+  ]
+}

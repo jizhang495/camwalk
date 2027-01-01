@@ -1,0 +1,94 @@
+{
+  "id": "geograph-6554313",
+  "url": "https://commons.wikimedia.org/wiki/File:Lammas_Land_bowling_green_-_geograph.org.uk_-_6554313.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6554313"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e922c8d57007da59b9f19a413129c2e06acec72400d0a3c67264741839e5cb1c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Lammas_Land_bowling_green_-_geograph.org.uk_-_6554313.jpg",
+  "width": 1024,
+  "height": 731,
+  "views": {
+    "streets-bs-current/lammas-pickets": {
+      "name": "Lammas Land bowling green from the southwest path",
+      "targets": [
+        "w31875113"
+      ],
+      "context": [
+        "w3997856"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "The mesh corner, measured gate posts, pale pickets and far right return fix the public approach. Compare the same shed and clipped planting from across the fence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-282.037449,791.671711],
+        "view": [-275.49830907596254,782.8263930829402],
+        "heading": 36.474664,
+        "pitch": 0.060251,
+        "vfov": 47.00816,
+        "zoom": 1.764387659053519,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.7096128684420444,
+        "eyeY": 4.703713
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d8d391e517dcc05c6586f2ee80c30ff3bb86cfb5c02cce413ea2580965df465",
+          "elevation": 2.994100131557955,
+          "absoluteEye": 4.703713
+        },
+        {
+          "version": "after",
+          "sha256": "ca686fe3b00d7d5ac30c7cc11a2297062bebb569a2cd7eed6387c4f8c16f6ae7",
+          "elevation": 2.994100131557955,
+          "absoluteEye": 4.703713
+        }
+      ]
+    },
+    "streets-bs-current/lammas-pickets-4x": {
+      "name": "Lammas Land bowling green from the southwest path · 4×",
+      "targets": [
+        "w31875113"
+      ],
+      "role": "support",
+      "context": [
+        "w3997856"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "The mesh corner, measured gate posts, pale pickets and far right return fix the public approach. Compare the same shed and clipped planting from across the fence.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-282.037449,791.671711],
+        "view": [-275.110298383289,783.1268538137505],
+        "heading": 39.031014,
+        "pitch": -0.028594,
+        "vfov": 12.410136,
+        "zoom": 7.057550643625592,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.7096128684420444,
+        "eyeY": 4.703713
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b4f1e5f7d9cacc60ebab07fc86c5cad150b5d64ac046b0a25bef567aa5d8ba1",
+          "elevation": 2.994100131557955,
+          "absoluteEye": 4.703713
+        },
+        {
+          "version": "after",
+          "sha256": "fabbefe954ba02d7e373ec5382667eb9bdf7ac07ed9d14198a1a8d868c931a9f",
+          "elevation": 2.994100131557955,
+          "absoluteEye": 4.703713
+        }
+      ]
+    }
+  }
+}

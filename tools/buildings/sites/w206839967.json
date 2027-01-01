@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839967",
+      "description": "Mapped footprint of w206839967. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/207099947",
+      "description": "Service approach to the photographed garage wall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928191",
+      "description": "Pedestrian approach on the opposite side."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 41 Graham Road. The rear facing the service court has three pale-blue ribbed garage doors and three smaller upper lights. Pale yellow brick continues round the short return beside the shrubs. The service outbuilding is lower, with dark boards and a shallow hip.",
+    "Keep the photographed garages shut. The entrance on the opposite pedestrian side is inferred from the footprint and w869928191. The exact store outline and parked car positions are estimates."
+  ],
+  "photoViews": [
+    "ref-9a3d3374dd7375a4#streets-be/og41"
+  ]
+}

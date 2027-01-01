@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "25 Stanbury Close",
+      "address": "25 Stanbury Close, Fen Ditton, Cambridge CB5 8UP",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "windows": "The frontage steps back beside a smaller side range. The taller pitch crosses the party wall with No. 23."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "description": "Paragraph 7.48 dates the housing on Stanbury Close to the late twentieth century. Paragraph 9.4 distinguishes the simpler houses behind the frontage."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/2026/260836ttca/",
+      "description": "Planning application 26/0836/TTCA at No. 25, received in August 2026, records permission to cut back a maple. The result of the work is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The repeated tall window bays obscured the drop to the side range. A short drive now reaches a lower garage beneath its own roof.",
+    "The larger opening faces a drive. Its finish and current use, the smaller lights and the extent of later tree work are uncertain.",
+    "The house remains private."
+  ]
+}

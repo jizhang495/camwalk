@@ -132,13 +132,16 @@ test('The service way beside Cory House stays open', () => {
     }
 })
 
-test('The corner shops name no tenant and pave only the full district', () => {
+test('The corner shops carry documented signs and pave only the full district', () => {
   for (const model of models) {
     const [x, z] = model.view
     assert.ok(streetClear(x, z, 0.45), `${model.id} view`)
     for (const scope of ['building', 'district'] as const) {
       const { points, signs } = survey(model, scope)
-      for (const text of signs) assert.match(text, /^(MAGDALENE STREET|NORTHAMPTON STREET|Cory House)$/)
+      for (const text of signs) {
+        if (model === eighteen && (text === 'COUNTRY TRADITIONALS' || text === '18')) continue
+        assert.match(text, /^(MAGDALENE STREET|NORTHAMPTON STREET|Cory House)$/)
+      }
       const paving = points.some(({ finish }) => /^(pavement|flags:#bdb5a8|cobble)/.test(finish))
       assert.equal(paving, scope === 'district', `${model.id} ${scope}`)
     }

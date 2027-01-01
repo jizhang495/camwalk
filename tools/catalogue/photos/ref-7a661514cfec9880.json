@@ -1,0 +1,54 @@
+{
+  "id": "ref-7a661514cfec9880",
+  "url": "https://www.rightmove.co.uk/house-prices/details/54a45e7a-6993-49b8-abe2-4c5878c3275b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a7c115d3c/27126423/a7c115d3c2c3afd9e03ddc7b7ffe1788.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1427443fc08d82f1c6e67e291e4b9c98e01b4c316033fd5ba04425d9d3839d1",
+  "width": 694,
+  "height": 520,
+  "views": {
+    "streets-bs-next/oca33": {
+      "name": "Central Avenue · paired dormers and red bay",
+      "targets": [
+        "w262596806",
+        "w869928372",
+        "w869928371"
+      ],
+      "context": [
+        "w262596820",
+        "w262596818"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Link only. The frame includes a small horizontal end window at no. 33, the stepped dormers and raised verge, and a sliver of the red projection at right. Retain the pedestrian approach beside the rails. This is the original smaller archive image. Source credit 33 Central Avenue, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [209.540534,-3297.656408],
+        "view": [209.92894791169334,-3286.6632676555305],
+        "heading": 177.976445,
+        "pitch": 0.144511,
+        "vfov": 41.338469,
+        "zoom": 2.0339742956838203,
+        "viewSize": [694,520],
+        "eyeHeight": 1.6649996948242176,
+        "eyeY": 8.465
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0335ab58a52b4c8e164b7a5b91a8a0d9c134eb0b43199046de49f30d55632aa4",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.465
+        },
+        {
+          "version": "after",
+          "sha256": "2eb0bcee748dc18b2e39c553650ca335023c672c12b50a8f2a84623577327b18",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.465
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Petersfield Green",
+      "source": "https://www.onthemarket.com/details/19416322/",
+      "windows": "Shallow three-sided bays with white horizontal divisions alternate with wider, flat-fronted stair bays. The middle section rises one storey higher than the adjoining brick walls."
+    },
+    {
+      "name": "Mill Road vehicle entrance",
+      "source": "https://www.geograph.org.uk/photo/4040435",
+      "windows": "A single shallow bow with five horizontal lights sits above the tall concrete entrance. The adjoining wall has wide white-framed windows split into three horizontal lights beside smaller openings and two sheltered doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8159992",
+      "description": "Hugh Venables, 25 August 2020. The play area view records the varied roof heights and the line of trees along the park."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/658107",
+      "description": "Keith Edkins, 14 January 2008. Winter view across the green toward the south-west corner."
+    },
+    {
+      "url": "https://rah.co.uk/property/petersfield-mansions-cambridge/",
+      "description": "Redmayne Arnold and Harris apartment particulars describe the mid-1990s development, bay-fronted rooms, shared courtyard garden and undercroft parking."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARSCAS150283/CAS150283_CAS18003210.PDF#page=1",
+      "description": "Savills particulars for a ground-floor apartment by the north-west corner confirm the entrance intercom, controlled Mill Road gate and planted terrace within the courtyard."
+    },
+    {
+      "url": "https://cambridge2000.com/cambridge2000/html/0004/P4050449.html",
+      "description": "Cambridge 2000, 5 April 2000. The corner tower and adjoining façades by Rowland Carmichael Architects."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6456033",
+      "description": "John Sutton, 27 April 2020. The projecting stair, lower brick courses and low wall seen from the path."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/zjzh4vxb/the-kite-conservation-area-appraisal.pdf",
+      "description": "The Kite Conservation Area Appraisal, 2014, identifies the four-storey Art Deco style facing the green."
+    }
+  ],
+  "issues": [
+    "The Mill Road entrance follows N Chadwick’s photograph of 28 May 2014. The 2022 Environment Agency 1 m composite supports the roof heights. The precise passage depth, position of the blind and root position of the tree beside the west railings are estimates.",
+    "The north wing, courtyard elevations and some southern bay spacing are estimates. The flats and undercroft parking remain private. The green and path to Mill Road remain open."
+  ],
+  "photoViews": [
+    "geograph-4040435#streets-bv/anu-mill-arch",
+    "geograph-4040435#streets-bv/anu-mill-arch-4x",
+    "ref-056606cf8fab7a76#streets-bv/anu-mansion-park",
+    "ref-056606cf8fab7a76#streets-bv/anu-mansion-park-4x"
+  ]
+}

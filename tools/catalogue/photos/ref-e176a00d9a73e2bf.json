@@ -1,0 +1,50 @@
+{
+  "id": "ref-e176a00d9a73e2bf",
+  "url": "https://commons.wikimedia.org/wiki/File:Rear_of_main_building_at_the_MRC_Cognition_and_Brain_Sciences_Unit.jpg",
+  "photographer": "BSEKevin",
+  "date": "2026-04-20",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "89316d86546e7f18339bad4de327d482f1f7ffd697fd08b4c7f18e595bc551bc",
+  "width": 1536,
+  "height": 2048,
+  "views": {
+    "streets-cf/pauc6": {
+      "name": "Red brick house from the garden",
+      "targets": [
+        "w33173057"
+      ],
+      "role": "support",
+      "cameraBlock": "B750-U13",
+      "status": "Detail control",
+      "note": "April 2026 exterior study. The rear bay, first floor window lintels, edge of the deck and far wall anchor the oblique comparison. Furniture and the exact reach of the bay are estimates. Source credit BSEKevin / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [100.165,1272.409],
+        "view": [111.15987536050288,1272.7447317485835],
+        "heading": 91.749,
+        "pitch": -0.130236,
+        "rollDeg": 0.105,
+        "vfov": 69.687,
+        "zoom": 1.1022522088830469,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.6634394179880632,
+        "eyeY": 6.366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b688ad6fd51c41c3ca25dc39142b77f5e49759f4516ea81904eeea9113a3e76c",
+          "elevation": 4.7025605820119365,
+          "absoluteEye": 6.366
+        },
+        {
+          "version": "after",
+          "sha256": "03d98ff834e4839b18acf7bd400f5bcefca2d0433e4cfe48416db4dbdec37178",
+          "elevation": 4.7025605820119365,
+          "absoluteEye": 6.366
+        }
+      ]
+    }
+  }
+}

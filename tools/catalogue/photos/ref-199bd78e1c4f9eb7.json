@@ -1,0 +1,48 @@
+{
+  "id": "ref-199bd78e1c4f9eb7",
+  "url": "https://cb1group.co.uk/wp-content/uploads/2024/06/Fitzbillies-Bridge-Street_2616x1260px_1-scaled.jpg",
+  "aliases": [
+    "https://cb1group.co.uk/project/fitzbillies-bridge-street/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7b58f26b6734c09b3681dae864adc6a60e88b0ef6ceda423962245120ffe40eb",
+  "width": 2560,
+  "height": 1233,
+  "views": {
+    "streets-ce/granby-counter": {
+      "name": "Fitzbillies · counter and service wall",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "Non-playable comparison inside the café from the seating side, aiming across the timber counter towards the glazed brickwork. CB1 Group gallery published June 2024. The layout, heights and distances are approximate. Public access ends at the entrance. Source credit CB1 Group · Fitzbillies, Bridge Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-52.251,-619.718],
+        "view": [-44.39408440715892,-612.0193717217305],
+        "heading": 134.417,
+        "pitch": -0.02014,
+        "vfov": 51.12,
+        "zoom": 1.6044084692404776,
+        "viewSize": [1260,606],
+        "eyeHeight": 1.550481357783077,
+        "eyeY": 3.654
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2f502b6c2b78f39d9588ca51d5750bef0fab39f05aef4b56e0ee0caf61dab76",
+          "elevation": 2.103518642216923,
+          "absoluteEye": 3.654
+        },
+        {
+          "version": "after",
+          "sha256": "bc9a8391e738ac2f1a3182c5bea50d5e01c12e75125421e072f9f5d47a180812",
+          "elevation": 2.103518642216923,
+          "absoluteEye": 3.654
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "ref-d681774b33179d60",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3e5516a377cabdc2ff1389eea17ee7c0ecb85f0b2e930337c3ca6c2f3d4b56e5",
+  "width": 2068,
+  "height": 1557,
+  "views": {
+    "streets-bo/cy-101": {
+      "name": "101 Cambridge Science Park, west stair",
+      "targets": [
+        "w28875290"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Fit to the roof, glazed corner and external columns. Before the AVEVA redevelopment announced in May 2026. Compare form, glazing and stair, not the previous tenant panel. Source credit JLL, 101 Cambridge Science Park, July 2023 letting brochure 156016, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2150.75,-3203.82],
+        "view": [2159.7955512938283,-3197.5607666770825],
+        "heading": 124.682,
+        "pitch": 0.179,
+        "rollDeg": -0.872,
+        "vfov": 50.098,
+        "zoom": 1.6418706068166895,
+        "viewSize": [1280,964],
+        "eyeHeight": 1.5105048695503314,
+        "eyeY": 5.507
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0fa60a8503ce8298d4116ce8fee3aecec76f63f1f215d72c71348c8a3cb252b6",
+          "elevation": 3.9964951304496683,
+          "absoluteEye": 5.507
+        },
+        {
+          "version": "after",
+          "sha256": "39f17fee0b7cbf8135f2ab6c0d14871be24ceb3c9907a8193a4b25d29873f897",
+          "elevation": 3.9964951304496683,
+          "absoluteEye": 5.507
+        }
+      ]
+    },
+    "streets-bo/cy-101-4x": {
+      "name": "101 Cambridge Science Park, escape stair detail",
+      "targets": [
+        "w28875290"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the exterior stair, dark posts and reflected glass. Source credit JLL, 101 Cambridge Science Park, July 2023 letting brochure 156016, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2150.75,-3203.82],
+        "view": [2159.7955512938283,-3197.5607666770825],
+        "heading": 124.682,
+        "pitch": 0.179,
+        "rollDeg": -0.872,
+        "vfov": 13.328142,
+        "zoom": 6.567482203332175,
+        "viewSize": [1280,964],
+        "eyeHeight": 1.5105048695503314,
+        "eyeY": 5.507
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97b6fafc50a8465d770964da7115688937e6db1ab236b7d1049510417c57e8e0",
+          "elevation": 3.9964951304496683,
+          "absoluteEye": 5.507
+        },
+        {
+          "version": "after",
+          "sha256": "c70f03c048fe3f33bd0995228fdfeb78ffd92798dcddc403b0576e23c307c9fa",
+          "elevation": 3.9964951304496683,
+          "absoluteEye": 5.507
+        }
+      ]
+    }
+  }
+}

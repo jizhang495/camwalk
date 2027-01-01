@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "52 High Street",
+      "address": "52 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,62",
+      "windows": "A long flat fascia runs below the church tower. Two high-set windows face west from the projecting rendered wing, beside the buff brick end wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,62",
+      "description": "Section 7.27 and its photograph on page 10 identify the flat-roofed buff brick and render bungalow below the west tower of St Mary’s. The wing facing High Street has broad and narrow side windows under pale fascias."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/south-cambridgeshire/26-02586-s73",
+      "description": "Planning reference 26/02586/S73 at 52 High Street concerns changes to the sides and front including an enlarged side garage. The application does not establish the extent of construction."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The tall brick shell blocked the church tower. The lower wings and flat roof reopen the view through the garden trees.",
+    "The proposed work is excluded until confirmed. The front garage opening, entrance, rear elevation, access from the iron gate and current tree crowns are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-77d5590ff7d767ba#streets-ce/fdwesttower"
+  ]
+}

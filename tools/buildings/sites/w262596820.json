@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/54a45e7a-6993-49b8-abe2-4c5878c3275b",
+      "description": "33 Central Avenue, Cambridge via Rightmove. Photograph undated. Paired dormers and red bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596820",
+      "description": "Mapped footprint of w262596820. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. L-shaped garages behind 7 Aster Way. The back of this low court appears at the far left of the Central Avenue view. Retain the slate roof against the red brick and turn the shorter range into the paved space behind the houses.",
+    "The lower part is behind a wall and the door elevations face away. Their arrangement and the ridge junction inside the corner are estimates. No entry into private bays."
+  ]
+}

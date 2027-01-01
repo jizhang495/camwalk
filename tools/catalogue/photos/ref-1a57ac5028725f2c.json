@@ -1,0 +1,54 @@
+{
+  "id": "ref-1a57ac5028725f2c",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/postwartrumpington_hs/"
+  ],
+  "photographer": "Howard Slatter",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a8ba9dca067730c2064a2c649c6476279ea3d9c9b9411f045f198b20b920498",
+  "width": 756,
+  "height": 567,
+  "views": {
+    "streets-bw-current/pai1": {
+      "name": "Winchmore Drive, seven stepped fronts and the turn",
+      "targets": [
+        "w178831284",
+        "w178831281"
+      ],
+      "context": [
+        "w4079891"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "September 2023, day unknown. View north-west from the turning head. Align the seven receding parapets, the converted garage and the side wall of the next five. Driveway edges and planting are estimates. Source credit Howard Slatter / Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-346.699,3119.356],
+        "view": [-353.9951508898823,3111.123978243951],
+        "heading": 318.449,
+        "pitch": 0.04807,
+        "rollDeg": 1.246,
+        "vfov": 49.968,
+        "zoom": 1.6467384788257087,
+        "viewSize": [756,567],
+        "eyeHeight": 1.4644593173861526,
+        "eyeY": 13.377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1edce2efa4e44fa35e4fa8eb7793220f6c34d38f923239d18d98f396bf87b0d6",
+          "elevation": 11.912540682613848,
+          "absoluteEye": 13.377
+        },
+        {
+          "version": "after",
+          "sha256": "35aa87370e8a987363bf9962fb656171c51de73fa6173ba215b37366bcf35a1c",
+          "elevation": 11.912540682613848,
+          "absoluteEye": 13.377
+        }
+      ]
+    }
+  }
+}

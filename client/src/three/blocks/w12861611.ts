@@ -1,4 +1,5 @@
 import { twinPavilion } from '../regional/bulstrodePavilion'
+import { rausingDoors } from './rausingDoors'
 import type { BuildingDetail } from './types'
 
 // Pavilion B, 2000, the long curved one towards Wilberforce Road.
@@ -15,7 +16,7 @@ const model: BuildingDetail = {
   mass(k, site) {
     // Another outline falls back to the default building
     if (site.points.length !== 23) return false
-    twinPavilion(k, site)
+    twinPavilion(k, site, rausingDoors)
     return true
   },
 }

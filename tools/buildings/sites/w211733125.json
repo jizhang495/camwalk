@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "3 Horningsea Road",
+      "address": "3 Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23",
+      "windows": "A buff brick house stands behind a low wall with a dark garage door and narrow upper opening facing the road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23",
+      "description": "The view of Nos. 1 and 3 in the 2006 appraisal faces the west side of Horningsea Road. Paragraph 7.79 distinguishes the rendered nineteenth-century house at the pavement from the modern detached house set back to its right."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7348573",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "Looking north up Horningsea Road from the crossing. A newer check on the low brick boundary and screening on the west side. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/2026/260908ttca/",
+      "description": "Tree application 26/0908/TTCA records permission to reduce a magnolia at No. 3. The extent of work carried out is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The earlier generic block stood on bare grass with a central door and repeated windows. The new house sits behind the wall and drive with brickwork, a pitched roof and narrower upper openings.",
+    "The wall and planting limit the street view. The finish and smaller windows follow the older survey photograph. The exact position of the magnolia and later pruning are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-997dd8efbecde27c#streets-cc/fdhorning"
+  ]
+}

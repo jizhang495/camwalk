@@ -1,0 +1,53 @@
+{
+  "id": "ref-483b171045e71052",
+  "url": "https://www.rightmove.co.uk/properties/90030873",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9cc0a47f0/90030873/9cc0a47f06740855d9196b1472db2b4e_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3ac3ba68022fbe056191af399c2877412f49eeaf4cad8d2fb9254f9a95d30a4",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel5": {
+      "name": "Belmore Close, two-storey side extension",
+      "targets": [
+        "w162923930"
+      ],
+      "context": [
+        "w4076109",
+        "w430114102",
+        "w906588819"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The integral garage, lower side ridge, broad front projection, side door at No. 4 and white boarding at No. 6 fit the only extended pair with this arrangement. See council approval C/01/0191 at No. 5. The photograph itself is undated. The front of No. 4 is closer on the map by about one metre. Source credit Bush & Co via Rightmove, Belmore Close listing published in June 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-430.0019,-2057.7381],
+        "view": [-438.84337753246365,-2064.2824315199446],
+        "heading": 306.5083,
+        "pitch": 0.05924,
+        "vfov": 45.9393,
+        "zoom": 1.8103747483185957,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6274764009457012,
+        "eyeY": 11.2443
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f70f35c25f167253bc6885f79d3a13c5c0071a2784b570869506371b404c8882",
+          "elevation": 9.6168235990543,
+          "absoluteEye": 11.2443
+        },
+        {
+          "version": "after",
+          "sha256": "8a9c3369616bad7204cc51d567c178a40bf2b10f828676ba4d8d5e2d01d938e6",
+          "elevation": 9.6168235990543,
+          "absoluteEye": 11.2443
+        }
+      ]
+    }
+  }
+}

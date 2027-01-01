@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Block 8A, Ridgeway Corner",
+      "windows": "Thirteen pairs of slender bronze-framed lights face the square above seven tall screened openings. Low guards span groups of two or three windows. Bicycles are visible inside the store.",
+      "source": "https://architecturetoday.co.uk/ryle-yard/"
+    },
+    {
+      "name": "Covered entrance facing the Ridgeway",
+      "windows": "The red brick turns across the underside of the overhang. The back wall runs at an angle to the upper floors and has two recessed seats behind a low timber bench.",
+      "source": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://architecturetoday.co.uk/ryle-yard/",
+      "description": "Hans van der Heijden, Architecture Today, 6 March 2018. David Grandorge photographs the two five-storey ends, the lower terrace and the glazed brickwork at the south lobby. The exact exposure dates are unreported."
+    },
+    {
+      "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf",
+      "description": "Maccreanor Lavington and Witherford Watson Mann, Ryle Yard plans published by Architecture Today. The north corner has separate ground-floor doors and upper gallery access."
+    },
+    {
+      "url": "https://wwmarchitects.co.uk/projects/northwest-cambridge",
+      "description": "Witherford Watson Mann, North West Cambridge. Building form, sheltered entrances and material of the residential frontage."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s45818/190156finalreport.pdf#page=3",
+      "description": "Cambridge City Council, 19/0156/FUL, section 1.6. The court serves the rear of the key worker homes and includes private amenity space. The shared vehicle route does not establish a public path through the housing."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/PF19304_UOC_Eddington-Map-Digital_v3-96dpi.pdf#page=2",
+      "description": "University of Cambridge, Eddington map, January 2024. Public routes are shown around the housing. A public passage through the entrance lobby is unconfirmed."
+    },
+    {
+      "url": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2021/east/key-worker-housing-eddington-cambridge/",
+      "description": "RIBA East 2021, Stanton Williams. The ground plan places the long seats across the forecourt on the approach from Market Square. Compare Grandorge’s photographs W02 and W04."
+    }
+  ],
+  "issues": [
+    "The south entrance cuts across two sides of the mapped footprint. Fit the lobby wall to the ground plan. The opening reported in 2018 predates the hotel. The short footway w1153597160 does not establish a public right of way today. Maintain the closure behind the bench, with no access to the lift, flats or cycle store.",
+    "The 11 December 2019 Environment Agency survey gives about 16.7 m at the roof. The model meets the short high end of w501347122 along their shared wall. The door positions behind the recess, lift, mailboxes, parked bicycles, glazing divisions and bench dimensions are estimates.",
+    "The two freestanding benches and the edges of the herringbone paving are estimates. The mapped path to Market Square runs east of both seats. Keep the mature trees even where they now obstruct the 2018 sightline."
+  ],
+  "photoViews": [
+    "ref-16afb3ba6498bfb5#streets-ce/pry-recess",
+    "ref-8bff8c4850b5fb68#streets-ce/pry-ridgeway",
+    "ref-a92e5b31ba055157#streets-ce/pry-approach"
+  ]
+}

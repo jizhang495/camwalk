@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e6e88532-bdb0-4526-b83d-fd2710a99041",
+      "description": "haart Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.krispyhouse.com/adverts/room-in-shared-accommodation-room-2-chambers-drive-cambridge-aHAwajttoWLnwGFY",
+      "date": "2015-01-22",
+      "description": "Chambers Drive, exterior via Krispyhouse. Capture date from EXIF. The widths and paired openings fit nos. 10–14. Later growth hides the sapling guards."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928233",
+      "description": "Mapped footprint of w869928233. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882130",
+      "description": "Pedestrian route closely following the fronts of nos. 10–14."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 10 Chambers Drive. The end of the three-storey stock terrace projects past the rendered return of no. 8. A white-framed square light and satellite dish sit above the red entrance on the left. The paired white casements have a pale blue panel between them.",
+    "The 2015 image shows planting tubes closer to the busway. The later growth in the two street views takes precedence. Keep the narrow mapped path free of solid planting and retain closed doors."
+  ],
+  "photoViews": [
+    "ref-e0e08b84d0e7ff6b#streets-be/oc8"
+  ]
+}

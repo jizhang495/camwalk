@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/503ffdc3-c9be-4e29-9871-ba4d6c44331b",
+      "description": "52 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42eaa07f-fcee-4492-a2dc-47bbded31821",
+      "description": "Rob Holding via Rightmove. Photograph undated.",
+      "photographer": "Rob Holding"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928217",
+      "description": "Mapped footprint of w869928217. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 42–52 Topper Street. The white-framed French doors, cross-braced glass guards and deep-blue stair face the bend in Topper Street. The corner mirrors the block on Graham Road, with square lights between the Juliet balconies and the entrance.",
+    "The roof profile uses the L-shaped return and the LiDAR crest. Front hedge, canopy depth, two foreground tree pits and the covered doorstep are estimated. The path runs around the building and access stops at the door."
+  ],
+  "photoViews": [
+    "ref-ba2265239d826a06#streets-bc/ot52"
+  ]
+}

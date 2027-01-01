@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Newnham Bowls Club",
+      "address": "Lammas Land, Newnham, Cambridge",
+      "source": "https://www.cambowls.co.uk/newnham/child_newnham_home.php",
+      "windows": "The clubhouse across the path from City Cycle Hire has dark boards under a broad white fascia. Pale corner boards frame a round light, vertical battens and the high pane over its closed door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://mindtrip.ai/attraction/cambridge-cambridgeshire/city-cycle-hire/at-cCv9zkPo",
+      "description": "City Cycle Hire visitor photograph on Mindtrip, undated. This view shows cycles on the apron, the blue bin and the adjacent dark timber clubhouse. The sign colours differ from the dated view."
+    },
+    {
+      "url": "https://static1.squarespace.com/static/67c7620c2ba7e3286aa30c79/t/67cc51e7920dc00c3f5cd5f8/1741443577734/History%2Bof%2BLammas%2BLand%2BMarch%2B25.pdf#page=33",
+      "description": "Michelle Bullivant, History of Lammas Land, pages 32–33, March 2025. Her 2019 view shows the red brick plinth, white panels and black framing, high windows, repair signs, clay hip and pair of hooded vents. The preceding text distinguishes the converted public convenience from the purpose-built clubhouse."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency TL4055 surface supports a low flat roof about 3.1 m above grade."
+    }
+  ],
+  "issues": [
+    "Only the path side and part of the short return appear in the visitor image. The openings and canopy on the green side remain estimates. There is no modelled interior."
+  ],
+  "photoViews": [
+    "ref-e9c14803f91d0ce0#streets-bo/lammas-repairs",
+    "ref-e9c14803f91d0ce0#streets-bo/lammas-repairs-4x"
+  ]
+}

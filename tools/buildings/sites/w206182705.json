@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://kerbsight.co.uk/street/topper-street-cb4/",
+      "description": "Land Registry record via Kerbsight. The 2007 sale identifies no. 2 as a flat. No direct photograph of this frontage was found."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206182705",
+      "description": "Mapped footprint of w206182705. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "default",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 2 Topper Street. No. 2 is recorded as a flat. The mapped building and survey indicate a low roof with a crest around 7.6 m. Nearby photographs document the scale of the over-garage flats elsewhere on the estate.",
+    "Retain the existing exterior pending a photograph of this particular frontage. Neither the relationship to the neighbouring flat nor the arrangement of entrances and garage doors is clear enough to change. No access change."
+  ]
+}

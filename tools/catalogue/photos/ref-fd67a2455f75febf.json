@@ -1,0 +1,86 @@
+{
+  "id": "ref-fd67a2455f75febf",
+  "url": "https://www.onthemarket.com/details/10332457/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/10332457/1347881587/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c4cfb2e9f129961c19d1ebea4f1e142364e4bf7653431aaa2f248ce325167a8d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bu/hursttwo": {
+      "name": "2 Hurst Park Avenue and the paired 1930s frontage",
+      "targets": [
+        "w170739124"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. Capture date unknown. Fitted to the front parapet end, joint between dwellings, white window heads and recessed front step. The sale reference identifies No. 2. The 2024 practice release shows the other wall of the same end. Source credit Bidwells, Cambridge Residential Sales, 2 Hurst Park Avenue via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [833.15,-1672.69],
+        "view": [843.8667498109363,-1675.1701761005615],
+        "heading": 76.96945,
+        "pitch": 0.154664,
+        "rollDeg": -1.117223,
+        "vfov": 55.531606,
+        "zoom": 1.4574730127164852,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6170914891123704,
+        "eyeY": 8.1806
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "232cf51ef8b374d3579baecb5249ffd442ddcc2a39215b77498858f91fd24a4f",
+          "elevation": 6.56350851088763,
+          "absoluteEye": 8.1806
+        },
+        {
+          "version": "after",
+          "sha256": "4c5930df7697f254036e7e567e22e0676450fa79a392d6739666b38d33cc2e48",
+          "elevation": 6.56350851088763,
+          "absoluteEye": 8.1806
+        }
+      ]
+    },
+    "streets-bu/hursttwo-4x": {
+      "name": "Hurst Park Avenue, recessed doorway and concrete canopy",
+      "targets": [
+        "w170739124"
+      ],
+      "role": "support",
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Fourfold zoom on the concrete canopy and horizontal window bars from the same eye. Upper lintel height and adjacent sash estimated. Source credit Bidwells, Cambridge Residential Sales, 2 Hurst Park Avenue via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [833.15,-1672.69],
+        "view": [843.8667498109363,-1675.1701761005615],
+        "heading": 76.96945,
+        "pitch": 0.154664,
+        "rollDeg": -1.117223,
+        "vfov": 14.99627,
+        "zoom": 5.8298935121789315,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6170914891123704,
+        "eyeY": 8.1806
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f62c520a131eac7bfedd924770380dc9a0c6290b145560fc4156ae2a4604b04c",
+          "elevation": 6.56350851088763,
+          "absoluteEye": 8.1806
+        },
+        {
+          "version": "after",
+          "sha256": "e5aea90c32675ed576c3e0fca287e9ede68ffb685b3114fc799191b18487321c",
+          "elevation": 6.56350851088763,
+          "absoluteEye": 8.1806
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-9a04f365332143e3",
+  "url": "https://media.onthemarket.com/properties/4360650/510125251/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "393919ef4eec9f1fd4083a1cd8b4f386f77214ea37e280896a9b92bb31b2b4c3",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-cd/fdarches": {
+      "name": "The recessed porches at Nos. 9 and 11",
+      "targets": [
+        "w211733118",
+        "w211733122"
+      ],
+      "context": [
+        "w211733153",
+        "w211733108",
+        "w98957831"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Public sales brochure, page 1, embedded image 9 0 R. Oblique private garden view. Fit the upper lights and porch arch. Ivy coverage is seasonal and the planting may have changed. Source credit Pocock & Shaw · No. 9 Horningsea Road, brochure KBG/17005, cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3843.4796,-1888.4054],
+        "view": [3837.0881012474497,-1897.3579830739595],
+        "heading": 324.4759,
+        "pitch": 0.0372,
+        "vfov": 75.05206,
+        "zoom": 0.9990598855508346,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.952161838138112,
+        "eyeY": 10.6382
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b770ab9081c8c3a6b4385ecfed57c34de4d3b4c6a3fedc26e089af5ad21818b3",
+          "elevation": 8.686038161861887,
+          "absoluteEye": 10.6382
+        },
+        {
+          "version": "after",
+          "sha256": "aa7c762a09df7bda5303b803e5b1416de3577ecfab459e85350c5b492eb92cb3",
+          "elevation": 8.686038161861887,
+          "absoluteEye": 10.6382
+        }
+      ]
+    }
+  }
+}

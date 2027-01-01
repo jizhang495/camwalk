@@ -1,0 +1,52 @@
+{
+  "id": "ref-8d20f100883a775d",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0006/P6041099.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0006/P6041099.jpg"
+  ],
+  "date": "2000-06-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "084881da093072db2e7adbb2e4d6c56f093177a5a0afd7db908ffe208b43ea9f",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bg/girtonflat": {
+      "name": "Girton College, garden elevation of the Mistress’s Flat",
+      "targets": [
+        "w155223730"
+      ],
+      "context": [
+        "w155223732",
+        "w155223757"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, 4 June 2000. Garden elevation of David Roberts’s building facing the lawn, with the 1902 hall behind it. Match the glazed projection, brick return, turret, stacks and finial. Doors remain closed. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2180.796,-2759.019],
+        "view": [-2191.769909648957,-2758.2618295987477],
+        "heading": 266.053,
+        "pitch": 0.0811,
+        "vfov": 23.814,
+        "zoom": 3.639024028024798,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 19.826949434518816
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b4da367528f497a9a538b2cda63a25b235004a1c55e490bf3bdd8ed6982d16c",
+          "elevation": 18.206949434518815
+        },
+        {
+          "version": "after",
+          "sha256": "9e6ce000b40b914e98e34246d734046910d337c38988f12af44247fa53bf7997",
+          "elevation": 18.206949434518815,
+          "absoluteEye": 19.826949434518816
+        }
+      ]
+    }
+  }
+}

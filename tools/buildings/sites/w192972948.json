@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Wei Wang House, Wolfson College",
+      "address": "40 Barton Road, Cambridge",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Wei%20Wang",
+      "windows": "A pair of small circular windows flank the door under a swept copper canopy. Two wide casements stand near the corners. A low garage to the west has a white door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=9",
+      "description": "The 2026–27 accommodation guide describes seven bedrooms and shared facilities at Wei Wang House."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=19",
+      "description": "Barton Road, Cambridge Suburbs and Approaches, 2009. Architectural context for the north side of the road at Barton Close."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6829486",
+      "date": "2021-05-02",
+      "photographer": "David Howard",
+      "description": "The east gable of No. 40 appears to the left behind 38 Barton Road. The two small white-framed windows and red tiles are visible above the hedge."
+    }
+  ],
+  "issues": [
+    "The guide shows the south-west corner and the porch. The tree partly obscures the windows nearest Barton Close.",
+    "The guide was issued in November 2026. The photograph is undated. The roof follows the 2019 Environment Agency survey. Positions of the desks, chairs, curtains, lamps and planting are estimates. The house stays private."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-8a1183722cf9be98#streets-bb/wbp-wei",
+    "ref-8a1183722cf9be98#streets-bb/wbp-wei-4x"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-a969d26ec14daa79",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/IMG_1186-scaled-e1730996994353-1024x625.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "baf89cddb48aafe25018c4d04450577b72b4902b20138e2c3f56078c64551311",
+  "width": 1024,
+  "height": 625,
+  "views": {
+    "streets-ca/gc-rec-picnic": {
+      "name": "Grantchester · picnic lawn",
+      "targets": [
+        "w4159720"
+      ],
+      "context": [
+        "w179424771"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Estimated back west from the table widths, board fence, existing tree and terrace behind it. Two round tables and the end of the concrete table-tennis top. Parish gallery updated 7 November 2024 after the August works. Capture date unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1837.89189,2804.81551],
+        "view": [-1848.1218917652338,2800.7723597575136],
+        "heading": 291.56516,
+        "pitch": -0.05008,
+        "rollDeg": -1.9629,
+        "vfov": 54.02176,
+        "zoom": 1.5052573137922987,
+        "viewSize": [1024,625],
+        "eyeHeight": 1.7328474338841424,
+        "eyeY": 14.58298
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff2254c383c7c4ee8fde2e09213a63778f4885a7626039d20d414ff9edd133c1",
+          "elevation": 12.850132566115857,
+          "absoluteEye": 14.58298
+        },
+        {
+          "version": "after",
+          "sha256": "15d5f1fe58fe9fcb26c5b8189024b3dccb4c2433fc1dcde00ee877ad1a057b9e",
+          "elevation": 12.850132566115857,
+          "absoluteEye": 14.58298
+        }
+      ]
+    }
+  }
+}

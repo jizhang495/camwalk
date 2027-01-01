@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · eastern corner",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "windows": "Two low dormers sit over the white upper floor. A round light and a shallow arch pick out the entrance between the brick panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "description": "Rightmove, Long Road CB2 8PP. No. 1, recorded sale 25 July 2025. The photograph shows a cream garage to the right, a gravel turning space, hedges and a small tree. The sale date does not date the exposure."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/d54de1cc2/157564535/d54de1cc2bade55d5a150a38eaf71c54_max_296x197.jpeg",
+      "description": "Rightmove, lead photograph for No. 1. Low-resolution exterior view used for the stepped roof, entrance and dormers only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4655. Regional eave and ridge estimates near 6.4 m and 8.8 m respectively."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/hwbb4mep/suburbs-and-approaches-long-road.pdf#page=24",
+      "description": "Cambridge City Council, Long Road, Character Area 4, March 2012. The neighbourhood study describes the brick, render, timberwork and stair windows of the older north-east houses. Individual details follow the house photograph."
+    }
+  ],
+  "issues": [
+    "The earlier hipped roof was close to the measured height. Its five equal bays filled the frontage and left no entrance. Keep the footprint and lower the garage wing to reveal the narrower upper storey.",
+    "The precise depth of the garage, position of the hedges, ground-floor returns and appearance of the rear are estimates. The projected garage remains closed and its guard leaves the public cycleway clear.",
+    "Keep this a private residence. No interior or destination is advertised."
+  ]
+}

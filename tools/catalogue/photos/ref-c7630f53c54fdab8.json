@@ -1,0 +1,55 @@
+{
+  "id": "ref-c7630f53c54fdab8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6d41dfb2-08fb-460e-bae5-d5dad0a3b098",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/26fd27e0d/161855273/26fd27e0def6fa545adcefb2b2e0c9c8_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cd0d9766a3782191bc7eb039eb79e92a052b715a0c753635f9f91f74a25003de",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/ger-143": {
+      "name": "The bays and shared roof at 141–147 Green End Road",
+      "targets": [
+        "w879060069",
+        "w879060070",
+        "w879060071",
+        "w135922249"
+      ],
+      "context": [
+        "w49061987",
+        "w879060068"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The May 2025 listing uses an elevated view of the entrance and block paving. The fitted camera is about six metres above the road, based on the near gutter, two ridge stacks and two adjacent doors. Verticals are straighter in the photograph. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.2628,-1984.0439],
+        "view": [2039.3772057115718,-1985.6262517269363],
+        "heading": 278.2707,
+        "pitch": -0.17269,
+        "vfov": 43.6637,
+        "zoom": 1.91536577542348,
+        "viewSize": [1200,799],
+        "eyeHeight": 5.950009699012338,
+        "eyeY": 8.3928
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6268f2c4c3250434b356240e0cff13ee0b5fd7b48fccb3ccbca52f7ea630845",
+          "elevation": 2.442790300987661,
+          "absoluteEye": 8.3928
+        },
+        {
+          "version": "after",
+          "sha256": "abd622ceccbee7a8eb791a91e821c49135fa870de94bf82b8ed23d19f68bb66f",
+          "elevation": 2.442790300987661,
+          "absoluteEye": 8.3928
+        }
+      ]
+    }
+  }
+}

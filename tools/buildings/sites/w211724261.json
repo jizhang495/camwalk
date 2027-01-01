@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "12 High Street",
+      "address": "12 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "windows": "The later house lies behind the wall to the east of the former Rectory."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "Paragraphs 7.21 and 7.24 place modern homes behind the brick walls on both sides of Flendyshe House. Two bungalows stand behind the wall towards Jubilee Cottages."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1157197",
+      "description": "The listed eighteenth-century boundary east of the former Rectory is red brick with a projecting plinth and half-round gault copings."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6464173",
+      "date": "2020-05-05",
+      "photographer": "John Sutton",
+      "description": "The oblique view from the west shows the dormer, brick chimneys, iron gate, plinth and garden wall. The crown of a large tree partly screens the return. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first view showed a tall two-storey house facing directly onto open grass. The measured roof is much lower. The brick boundary and planting along the eastern approach were absent.",
+    "The summer photograph resolves part of the wall. The face of the house is largely screened. Its openings and the exact extent of later wall repairs are estimates.",
+    "The home remains private."
+  ]
+}

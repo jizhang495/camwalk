@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5ea1fad-a3dd-4f8c-80f3-102e54562dcf",
+      "description": "33 Graham Road, Cambridge via Rightmove. Original EXIF date.",
+      "date": "2021-04-16"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c6758cad-43cc-4790-bdab-4c504ad5ce6b",
+      "description": "37 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839958",
+      "description": "Mapped footprint of w206839958. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. Garage range behind 33 Graham Road. The low hipped roof and blank brick end appear beyond the parked cars beside no. 33. Its ridge runs along the longer dimension at about 4.5 m.",
+    "The west garage fronts are inferred from the apron alignment. Leave the service apron clear and keep all storage doors shut."
+  ],
+  "photoViews": [
+    "ref-e60072b92620faae#streets-bc/og33"
+  ]
+}

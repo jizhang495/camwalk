@@ -1,0 +1,110 @@
+{
+  "id": "geograph-8247206",
+  "url": "https://www.geograph.org.uk/photo/8247206",
+  "photographer": "John Sutton",
+  "date": "2026-02-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3e42a4f75fa575dfdd26ffe439cd3fe52f0b6c47b99bfc581250d1101e5ef5e0",
+  "download": "https://s0.geograph.org.uk/geophotos/08/24/72/8247206_2f436687.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-by/psf-lane": {
+      "name": "Stickfast Place across Milne Avenue, Eddington",
+      "targets": [
+        "w993665359",
+        "w1127507077",
+        "w1255756258",
+        "w1251814388",
+        "w1251814389",
+        "w860345162",
+        "w914709259"
+      ],
+      "context": [
+        "w777140734",
+        "w585442408",
+        "w501347214",
+        "w1178631260",
+        "w993665357"
+      ],
+      "cameraBlock": "B253",
+      "fit": "estimated",
+      "note": "Looking northeast at the street-name plate, paired zinc gables, short rear access and the Cavendish villa across Gildenhowe. The source grid reference falls well northwest of this junction. The sign, the orientation and the far villa establish the view from Milne Avenue. The photograph has very straight verticals. The roof tips and apparent width between the two end houses are a partial fit. Eye height about 1.59 m. Source credit John Sutton, Geograph 8247206, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2052.40585,-1920.66202],
+        "view": [-2045.4498103533406,-1929.183376255556],
+        "heading": 39.22499,
+        "pitch": 0.157,
+        "rollDeg": -0.17762,
+        "vfov": 51.869366,
+        "zoom": 1.5778161155510289,
+        "viewSize": [960,960],
+        "eyeHeight": 1.5920710983610142,
+        "eyeY": 19.89
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89ad7e65f3de26b85bc23484e9f2846bed5e546a4ca1c5653d9e5652de4fca47",
+          "elevation": 18.297928901638986,
+          "absoluteEye": 19.89
+        },
+        {
+          "version": "after",
+          "sha256": "ad5e68562ea32c798d95edc29bcadcbd40c55ef6eb06cba6f8b61f0645169db6",
+          "elevation": 18.297928901638986,
+          "absoluteEye": 19.89
+        }
+      ]
+    },
+    "streets-by/psf-lane-4x": {
+      "name": "Stickfast Place, rear access and Gildenhowe villa, 4×",
+      "targets": [
+        "w1255756258",
+        "w1251814388",
+        "w1251814389",
+        "w860345162",
+        "w993665357",
+        "w914709259"
+      ],
+      "role": "support",
+      "context": [
+        "w585442408",
+        "w1178631260",
+        "w585442404"
+      ],
+      "cameraBlock": "B253",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the same position, aimed farther down the lane. Use the pale zinc folds at the far villa, solid garage piers at right and side windows of the smaller building to the left. The exact plot limits and hidden side of the corner building are uncertain. Source credit John Sutton, Geograph 8247206, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2052.40585,-1920.66202],
+        "view": [-2045.658298863486,-1929.3493989867904],
+        "heading": 37.83675,
+        "pitch": 0.0570137,
+        "rollDeg": -0.17762,
+        "vfov": 13.86406,
+        "zoom": 6.311264289884219,
+        "viewSize": [960,960],
+        "eyeHeight": 1.5920710983610142,
+        "eyeY": 19.89
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f94f4e1af7d679f9a69c4cedf039ce7938038f2dfe0b0bbbc6619750a21dd813",
+          "elevation": 18.297928901638986,
+          "absoluteEye": 19.89
+        },
+        {
+          "version": "after",
+          "sha256": "1560cddcd43acf770f61227af5c76f666f807f8164a931bef8c264c90191cd12",
+          "elevation": 18.297928901638986,
+          "absoluteEye": 19.89
+        }
+      ]
+    }
+  }
+}

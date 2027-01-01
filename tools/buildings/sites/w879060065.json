@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "131 Green End Road",
+      "address": "131 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ebcd5370-b35f-4624-a0ff-dd7b5a42fa33",
+      "windows": "One white upper casement and a strip of buff wall are visible beyond the hedge at No. 133. A bay and a door line up with the neighbouring pair."
+    }
+  ],
+  "issues": [
+    "A tall hedge hides the lower wall. The central stack and eaves follow the roof survey. The door, lower casements, paving and rear are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports a shared ridge and lower hips at both ends of the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-153cb4d360a91053#streets-bu/ger-133"
+  ]
+}

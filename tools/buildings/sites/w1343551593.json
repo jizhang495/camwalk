@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "5 Pearce Close from the street",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2025/P62310668o.html",
+      "windows": "Four tall upper windows sit below the inset roof terrace. Cedar screens rise to dark fanlights either side of the slim black door."
+    },
+    {
+      "name": "South garden and side gate",
+      "source": "https://www.onthemarket.com/details/17123497/",
+      "windows": "Two gables rise above the Juliet balconies. Deep black frames enclose the two banks of glazing facing the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P62310668o.html",
+      "date": "2025-06-23",
+      "description": "Cambridge 2000, P62310668o. The photograph identifies the new house by Goose Architects on part of the former garden of No. 6."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/lfcornfk/greater-cambridge-housing-trajectory-and-housing-land-supply-report-2025.pdf#page=450",
+      "description": "Greater Cambridge housing report, 2025, p. 450. C/04715/20 records one additional home on land adjacent to No. 6."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/residential/document/bidwells-ss26-ed1-v2-compressed.pdf#page=88",
+      "description": "Bidwells, Spring and Summer 2026, p. 88. South garden, roof terrace and carport."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17123497/",
+      "description": "Bidwells photographs 36–38, 41 and 42 show the inset terrace, side elevation, kitchen and street. Eight solar panels face the street. The description confirms a second array at the back. Photographs undated."
+    }
+  ],
+  "issues": [
+    "The house postdates the December 2019 Environment Agency height survey. Heights, northern windows, depth of the terrace and layout of the rear array are estimated from the new outline and photographs.",
+    "The street plan retains the carport and boundary guards. The garden doors remain closed. The visible kitchen island and lights are a partial study of the private room."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired",
+    "ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired-4x",
+    "ref-52a25149a81095ec#streets-ca/ppc-five",
+    "ref-52a25149a81095ec#streets-ca/ppc-five-4x"
+  ]
+}

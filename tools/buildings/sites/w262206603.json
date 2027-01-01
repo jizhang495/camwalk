@@ -1,0 +1,43 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93b4418c-1fd9-44a9-85b8-da10917f8d10",
+      "description": "46 Chariot Way, Cambridge via Rightmove. Undated. The paired windows on the tower, glazed entrance, hedge, black rail and terrace balcony align this view from the opposite pavement. Wide lens correction makes the overhanging gable approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ece71e76-9310-49c8-bccf-a99cb357e991",
+      "description": "44 Chariot Way, Cambridge via Rightmove. Undated. The diagonal stair gable, left balcony and first bay along Chariot Way locate the approach. Ring Fort Road houses recede at left. The roof angle and tree positions are less certain at this distance."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b74a7e02-bea8-4447-b8ac-412bc7238edb",
+      "description": "Tucker Gardner, 40 Chariot Way, Cambridge via Rightmove. Undated. The gable tip, corner returns and two porch hoods locate this view across the junction. The second balcony stack on the adjoining block is partly cropped on the right. The wide lens and rising roofline leave small edge discrepancies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be34fb61-b0ad-4f26-af7f-890016f93583",
+      "description": "9 Foxglove Way, Cambridge via Rightmove. EXIF 22 December 2020. Archived at 9 Foxglove Way. The gabled stair, corner windows, street blade and two balconies identify the Chariot Way elevation. The logo masks the near hedge at right. Vertical correction, parallax and crop leave the outer corners less precise. The attached house behind the east return is out of sight."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206603",
+      "description": "Mapped footprint of w262206603. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/929923069",
+      "description": "The asphalt footway follows the bend in front of the stair and grit bin."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. Chariot Way and Ring Fort Road flats. The Chariot Way corner has a diagonal gable, broad soffit, tall wraparound stair windows, peach returns and two different entrance hoods. A hedge, low rails, grit bin and street blade stand clear of the walking route.",
+    "The slate roof intersections, rear openings and exact projection of the stair are estimates. Glazing at both entrances is sealed. The corner footway remains open."
+  ],
+  "photoViews": [
+    "ref-48a5aa765fb4acd4#streets-cf/ofc44",
+    "ref-4f4621881fb52f46#streets-cf/ofc40",
+    "ref-66ce4068bc8980a0#streets-cf/ofc46"
+  ]
+}

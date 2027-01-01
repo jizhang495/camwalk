@@ -1,0 +1,89 @@
+{
+  "id": "ref-e9c14803f91d0ce0",
+  "url": "https://mindtrip.ai/attraction/cambridge-cambridgeshire/city-cycle-hire/at-cCv9zkPo",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d65fa719dc1949740bbfd496a44d05eda4732b1eb9890c0ddaec08aa7ee320c2",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bo/lammas-repairs": {
+      "name": "Cycle hire and the Newnham Bowls Club entrance",
+      "targets": [
+        "w210219928",
+        "w210219935"
+      ],
+      "context": [
+        "w4679008"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Undated visitor view with the shop open. The ends of the tiled roof, stall window, eaves, front corner and the adjacent clubhouse fascia constrain the station. The 2019 photo has a different sign. The current operator confirms the rental and repair services. Source credit Mindtrip · City Cycle Hire visitor listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-343.308123,666.305317],
+        "view": [-332.32801990889175,665.6440030740661],
+        "heading": 86.553331,
+        "pitch": 0.033404,
+        "vfov": 38.684347,
+        "zoom": 2.1859824530311367,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4922725573158262,
+        "eyeY": 4.75236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6d2d35c4aa22e5287d99e02195edc694e81211f1fc52445e7e6711f9e23474d",
+          "elevation": 3.260087442684174,
+          "absoluteEye": 4.75236
+        },
+        {
+          "version": "after",
+          "sha256": "035552b3a847e12613e83300948329d637abfad9f84f3421c0ca94613b20cbe0",
+          "elevation": 3.260087442684174,
+          "absoluteEye": 4.75236
+        }
+      ]
+    },
+    "streets-bo/lammas-repairs-4x": {
+      "name": "Cycle hire and the Newnham Bowls Club entrance · 4×",
+      "targets": [
+        "w210219928",
+        "w210219935"
+      ],
+      "role": "support",
+      "context": [
+        "w4679008"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Undated visitor view with the shop open. The ends of the tiled roof, stall window, eaves, front corner and the adjacent clubhouse fascia constrain the station. The 2019 photo has a different sign. The current operator confirms the rental and repair services. Source credit Mindtrip · City Cycle Hire visitor listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-343.308123,666.305317],
+        "view": [-332.3470528812657,667.2299476571762],
+        "heading": 94.82182,
+        "pitch": 0.007634,
+        "vfov": 10.030332,
+        "zoom": 8.743929768607291,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4922725573158262,
+        "eyeY": 4.75236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a43e18f8f1c8482f6a98d222f727d0544bb69af7becab73d2c676661dc40249f",
+          "elevation": 3.260087442684174,
+          "absoluteEye": 4.75236
+        },
+        {
+          "version": "after",
+          "sha256": "e023ccdb864db3edb973c6c604f0eb5d2750fb8101565cbfda4b639a6b8cd3a5",
+          "elevation": 3.260087442684174,
+          "absoluteEye": 4.75236
+        }
+      ]
+    }
+  }
+}

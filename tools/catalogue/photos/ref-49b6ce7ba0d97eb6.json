@@ -1,0 +1,53 @@
+{
+  "id": "ref-49b6ce7ba0d97eb6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c81c3b2c-0a46-45ac-b428-5a76963de6e4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/719577ebf/127975502/719577ebf9b6e9179dc595e3f3efddba_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a6c75dc4e0ed4a90cab29bc1fd1ceec20f1b4b5e5f94ef50b590abfcd3e15c60",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cg/ger-franks-39-return": {
+      "name": "The shared garden gable behind Nos. 37 and 39",
+      "targets": [
+        "w430102357",
+        "w130127372"
+      ],
+      "context": [
+        "w4008206",
+        "w430102332",
+        "w130127363"
+      ],
+      "cameraBlock": "B230",
+      "fit": "estimated",
+      "note": "Exterior survey from the garden in the property record indexed in July 2023. The broad gable spans the two houses. The four windows, peak and rear wall constrain the fit. The foreground screens and patio level are less certain. This camera does not indicate public access. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2270.5208,-1989.9761],
+        "view": [2260.053285160875,-1986.5951041270805],
+        "heading": 252.0996,
+        "pitch": -0.03297,
+        "vfov": 59.7172,
+        "zoom": 1.3366565935236419,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8605704069808118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a3a0d5caf15d8f22609ea9d087864ba48ab51b048f72ca56966124a9fa80f33",
+          "elevation": 2.2405704069808117
+        },
+        {
+          "version": "after",
+          "sha256": "dd68337633eb3879f269246e2b754de7dfa65d5355d40695a5db315f25eee985",
+          "elevation": 2.2405704069808117,
+          "absoluteEye": 3.8605704069808118
+        }
+      ]
+    }
+  }
+}

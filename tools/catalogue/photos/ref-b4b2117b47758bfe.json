@@ -1,0 +1,56 @@
+{
+  "id": "ref-b4b2117b47758bfe",
+  "url": "https://abbeypeople.org.uk/barnwell-verge/",
+  "aliases": [
+    "https://abbeypeople.org.uk/wp-content/uploads/2026/04/IMG-20251106-WA0003.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b90c363bc1ba6f22eec0ac9ee937c04db8c4fa60ba94ba4efb9585dece156e4",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-ce/rayson-garden": {
+      "name": "Rayson Way · Pocket garden by the steps",
+      "targets": [
+        "w1578772761",
+        "w30163013"
+      ],
+      "context": [
+        "w248685105",
+        "w248685092",
+        "w52015560",
+        "w169584669"
+      ],
+      "cameraBlock": "B451",
+      "fit": "estimated",
+      "note": "The working party photograph has 6 November 2025 in its filename. The exposure date is uncertain. The top rail and the steps locate the near corner. The far houses give approximate direction. Abbey People’s report of 16 July 2026 confirms the new garden was open. Its photograph dated 13 July shows the mature meadow and timber posts. The game depicts summer planting. Estimated lens height 1.40 m above game terrain. No private access implied. Source credit Abbey People · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3090.34032,-642.20334],
+        "view": [3098.108435460039,-634.4151192661287],
+        "heading": 135.07405,
+        "pitch": -0.30218,
+        "rollDeg": 0.92711,
+        "vfov": 50.58606,
+        "zoom": 1.6238040262556312,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3986837408619968,
+        "eyeY": 6.36816
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "279c132ec85f4f5658bd5ddd67208593b6f6c6a062c1d33ab825f2e7eb7764ea",
+          "elevation": 4.969476259138003,
+          "absoluteEye": 6.36816
+        },
+        {
+          "version": "after",
+          "sha256": "cca22b8fd16573a7dd82d2cac5023732e76fb3f13c87c984a7e2266d0ad4c335",
+          "elevation": 4.969476259138003,
+          "absoluteEye": 6.36816
+        }
+      ]
+    }
+  }
+}

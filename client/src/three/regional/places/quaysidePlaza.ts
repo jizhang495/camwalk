@@ -74,11 +74,10 @@ function treeGuard(k: Kit) {
   k.box(0, 0.004, 0, 1.1, 0.012, 1.1, 'metal:#4b4e4d')
 }
 
-/** Round table and four light chairs, with a green parasol on its foot. */
-function table(k: Kit, open: boolean) {
+/** Round table and four light chairs, with a parasol on its foot. */
+function table(k: Kit, open: boolean, cloth = 'matte:#5f8a74') {
   const steel = 'metal:#a9aeae',
-    seat = 'matte:#7d8f83',
-    cloth = 'matte:#5f8a74'
+    seat = 'matte:#7d8f83'
   k.cyl(0, 0.72, 0, 0.36, 0.36, 0.03, 'matte:#cfcabd', 16)
   k.cyl(0, 0.36, 0, 0.035, 0.035, 0.7, steel, 6)
   k.cyl(0, 0.03, 0, 0.22, 0.24, 0.04, steel, 10)
@@ -197,7 +196,12 @@ function* paint(k: Kit) {
   cityMap(k, totem.at, totem.yaw)
   stand(k, kiosk.at, kiosk.yaw, () => telephone(k))
   yield
-  for (const { at, yaw, open } of tables) stand(k, at, yaw, () => table(k, open))
+  // Las Iguanas has turquoise shades on the north terrace.
+  // https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_23.jpg
+  for (const { at, yaw, open } of tables) {
+    const north = at[1] < -678
+    stand(k, at, yaw, () => table(k, north || open, north ? 'matte:#149cba' : undefined))
+  }
   yield
 
   // Landing stage, hut and boats lie on the river, whose surface is level.
@@ -227,23 +231,32 @@ function* paint(k: Kit) {
     const [hx, hz] = quay(hut.s, -0.1 - hut.d / 2)
     k.at(hx, stage.level, hz, along, () => {
       const { w, d } = hut
-      const deal = 'matte:#a77d49',
-        navy = 'enamel:#1d2744'
-      k.box(0, 1.05, 0, w, 2.1, d, deal)
-      for (let i = 0; i <= 8; i++) k.box((i / 8 - 0.5) * w, 1.05, 0, 0.03, 2.1, d + 0.03, 'matte:#8c6638')
-      k.box(-w * 0.2, 1.35, d / 2 + 0.012, 1.3, 0.8, 0.03, 'plateGlass:#5d686c')
-      k.box(-w * 0.2, 0.93, d / 2 + 0.08, 1.45, 0.05, 0.22, navy)
-      k.box(w * 0.28, 0.98, d / 2 + 0.012, 0.8, 1.96, 0.03, navy)
-      // Low barrel roof with a blue board towards the water and another towards the quay.
-      for (let i = 0; i < 6; i++) {
-        const a = ((i + 0.5) / 6 - 0.5) * 1.5,
-          R = 1.18
-        k.box(0, 2.1 + R * Math.cos(a) - R * Math.cos(0.75) + 0.02, R * Math.sin(a), w + 0.3, 0.06, 0.32, 'metal:#3a4046', a)
-      }
+      // The 2022 view shows a grey fascia, white boards and a small end
+      // window on the kiosk in place of the older timber barrel roof.
+      // https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_25.jpg
+      const boards = 'enamel:#d6d4cc',
+        navy = 'enamel:#262635',
+        seam = 'matte:#a9a9a4',
+        metal = 'metal:#7d8182'
+      k.box(0, 1.05, 0, w, 2.1, d, boards)
+      for (let i = 1; i < 20; i++) k.box((i / 20 - 0.5) * w, 1.05, 0, 0.012, 2.1, d + 0.013, seam)
+      // Ticket shutter and narrow door on the quay.
+      k.box(-w * 0.153, 1.383, d / 2 + 0.032, 1.836, 1.131, 0.042, navy)
+      for (let i = 0; i < 10; i++)
+        k.box(-w * 0.153, 0.879 + i * 0.11, d / 2 + 0.054, 1.748, 0.095, 0.016, 'metal:#585856')
+      k.box(-w * 0.153, 0.81, d / 2 + 0.084, 1.925, 0.05, 0.21, metal)
+      k.box(w * 0.27, 0.979, d / 2 + 0.023, 0.78, 1.967, 0.031, navy)
+      k.box(0, 2.159, 0, w + 0.247, 0.22, d + 0.232, metal)
+      k.at(-w / 2, 0, 0, -Math.PI / 2, () => {
+        for (let i = 1; i < 11; i++) k.box(d * (i / 11 - 0.5), 0.997, 0.006, 0.013, 1.993, 0.011, seam)
+        k.box(0.057, 1.418, 0.027, 0.61, 0.761, 0.046, metal)
+        k.box(0.057, 1.418, 0.054, 0.529, 0.675, 0.034, navy)
+        k.box(0.057, 1.412, 0.073, 0.487, 0.612, 0.013, 'glass:#63757c')
+      })
       for (const s of [-1, 1])
         k.at(0, 0, 0, s > 0 ? 0 : Math.PI, () => {
           k.box(0, 2.1, d / 2 + 0.1, w + 0.2, 0.34, 0.05, navy)
-          // Read on the hut in the view of 12 January 2019.
+          // The name is visible in 2019 and 2022.
           k.sign(0, 2.1, d / 2 + 0.128, w - 0.4, 0.26, 'SCUDAMORE’S', '#1d2744', '#e9e7df', 0, {
             border: false,
             height: 0.72,
@@ -251,8 +264,7 @@ function* paint(k: Kit) {
             pixelsPerMetre: 260,
           })
         })
-      for (const s of [-1, 1])
-        k.box((s * w) / 2, 2.22, 0, 0.05, 0.3, d, deal)
+      k.box(0, 2.288, 0, w + 0.263, 0.041, d + 0.272, 'metal:#535858')
     })
   })
   yield

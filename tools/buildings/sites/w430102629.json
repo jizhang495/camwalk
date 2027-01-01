@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "78 Kendal Way",
+      "address": "78 Kendal Way, Cambridge CB4 1LR",
+      "source": "https://www.onthemarket.com/details/17061118/",
+      "windows": "Aligned the common ridge and eaves with the bay and pipe below. A green door, white gridded casements, dark number plaque, utility box and low tiled bay sit beside the larger paved drive. Estimated chimney depth, side and rear openings. The house numbers and the location of the service box establish the division with 78A more accurately than the mapped plot line."
+    }
+  ],
+  "issues": [
+    "The individual tiled roof, red brick, sash windows and grass in the old view disagree with both listing photographs. The shared wall is farther right than the mapped division.",
+    "Both photographs are undated. The house doors remain closed. The photographs show different planting and opening angles of the roof lights."
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/14050568/",
+      "description": "Undated view along the drive, including the corner, second bay, paving and the edge of the older house at the left."
+    },
+    {
+      "url": "https://sab.co.uk/en/property/detail/room-3-kendal-way-cambridge/103035004858/?sort=price_asc",
+      "description": "The agent records a shared vehicle entrance serving 78 and 78A."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports the older ridge. The separate hip at 78A is absent."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3762f88a9155d0f6#streets-bu/kw78",
+    "ref-3762f88a9155d0f6#streets-bu/kw78-4x",
+    "ref-7d97aaf1d9ef66c3#streets-bu/kw78turn"
+  ]
+}

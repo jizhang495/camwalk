@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "8 Galfrid Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Barnwell,_Galfrid_Road_-_geograph.org.uk_-_6518384.jpg",
+      "windows": "White glazed front porch, two small upper casements and a short red garden wall with foliage. The eaves and ridge join number 6 at the downpipe."
+    },
+    {
+      "name": "8 Galfrid Road",
+      "source": "https://www.cambridge.gov.uk/media/wptjq1k2/schedule-2569-cambridge-city-council.pdf",
+      "windows": "Galfrid sites and trees page 155. Rawlyn page 181, Rawlyn Court page 180. Avoid treating tree work as completed."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 26 June 2020 photo gives the facade and part of the plot. The exact return of the boundary and the shape of the glazed entrance behind the planting are estimated."
+  ],
+  "photoViews": [
+    "commons-150717539#streets-cd/galfrid-school"
+  ]
+}

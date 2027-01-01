@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Holyrood Close, last east pair, long side drive (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A compact low roof beside the rear garden sits beyond the left gable. The main tiled slope continues across the junction with the deeper corner property."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The freestanding store is modelled as a garage. The facing brick and gravel drive are estimated."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-f9fbd6cb071a7c96",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2673e263-60e2-4c12-a3d0-dddfeda2517d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/744cc56aa/163945058/744cc56aaf75eab748669fbbdfb3282e.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8639facd913d6a1ce9ac6ebf1a0ed779ac12e21ce788fa21a75146b1b10039f6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bp-current/oa2": {
+      "name": "Aster Way · pale brick at the bend",
+      "targets": [
+        "w262596841",
+        "w262596842"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Tight crop of no. 2. Match the casements, slab lintels, canopy, pipe, lamp and junction with the cream upper floor. The garage beyond the junction is only partly visible. Source credit 2 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [200.137862,-3241.970146],
+        "view": [190.30149806388536,-3237.046128888301],
+        "heading": 243.407764,
+        "pitch": 0.138769,
+        "vfov": 51.089466,
+        "zoom": 1.6055074256592305,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649966438813806,
+        "eyeY": 8.628117
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ce111ba7f6a676ffdfab14e367490b19e3cb1e24f36b6322d6c5de8e887c448",
+          "elevation": 6.963120356118619,
+          "absoluteEye": 8.628117
+        },
+        {
+          "version": "after",
+          "sha256": "c2609d7a4dc1464dfd5d8d94f8d8b225830cde8cc72598ca3b80907d38fa9f3b",
+          "elevation": 6.963120356118619,
+          "absoluteEye": 8.628117
+        }
+      ]
+    }
+  }
+}

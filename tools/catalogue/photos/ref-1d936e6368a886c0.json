@@ -1,0 +1,55 @@
+{
+  "id": "ref-1d936e6368a886c0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b1137556-5c81-44b4-ab24-6b0537827c5f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f5472facb/73165733/f5472facb8eccf3ddcdbe9fdbccb9473_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c9fbe5f9bf22add020236cd89ac31789d34244332f141b0e1abc71125a42aa28",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-bz/thorleye-12": {
+      "name": "Thorleye Road · Light utility door under a flat roof",
+      "targets": [
+        "w168714065",
+        "w430080097"
+      ],
+      "context": [
+        "w430080008",
+        "w168714077",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The ridge, broad lower windows, utility door, wall returns identify the paired houses. Ground treatment is estimated outside the image. The advert is dated May 2018. Estimated lens height 1.86 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2767.2538376912053,-554.573422491165],
+        "view": [2773.4201903803337,-545.4643009905329],
+        "heading": 145.90425368195343,
+        "pitch": 0.02140357524473609,
+        "rollDeg": -0.03377680428880533,
+        "vfov": 66.58758786269317,
+        "zoom": 1.1684194799882066,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.8570313531973532,
+        "eyeY": 5.584802957049497
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4c3d3a5fa0f80787888c2261709a47981aab9f1e368faca49e26b4c26cd8b2f",
+          "elevation": 3.727771603852144,
+          "absoluteEye": 5.584802957049497
+        },
+        {
+          "version": "after",
+          "sha256": "bade7877f69880ec9e6c6d3c893cdabe7ef4d7486266f0bef8c9ebf547ea2f70",
+          "elevation": 3.727771603852144,
+          "absoluteEye": 5.584802957049497
+        }
+      ]
+    }
+  }
+}

@@ -94,7 +94,28 @@ export default {
       type: 'cubeTown',
       ...cavendish,
       homes: [
-        ['w914709259', 'C'],
+        // From Stickfast Place, Sutton's 4 February 2026 view frames a
+        // single wide opening in the sloping crown. The dark metal
+        // ground floor runs from the study to the garage.
+        // https://www.geograph.org.uk/photo/8247206
+        [
+          'w914709259',
+          'C',
+          {
+            wall: 'brick:#c7b7a4',
+            upper: 'brick:#c7b7a4',
+            cover: 'zinc:#bcae98',
+            dormerWall: 'zinc:#b7aa95',
+            frame: '#373432',
+            paint: '#383434',
+            dormers: [[0.575, 3.54, 2, 9.57, 2.73]],
+            patches: [[0.5, 10.7, 0, 3.2, 'zinc:#3d3a38']],
+            upperWindows: [
+              [0.34, 1.24, 1],
+              [0.67, 2.46, 2],
+            ],
+          },
+        ],
         ['w914709260', 'C', { paint: '#594c41' }],
       ],
     },

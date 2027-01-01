@@ -1,0 +1,48 @@
+{
+  "id": "ref-72b3aa2e4103badc",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2006/P62014182e.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2006/P62014182e.jpg"
+  ],
+  "date": "2006-06-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d946b7bba1e6574834cf01d4d11f304f8b029cd679cb06a4b7cd20fa027dddc7",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bh/castlewing": {
+      "name": "Castle School, Courtney Way classroom wing",
+      "targets": [
+        "w166075644"
+      ],
+      "cameraBlock": "B245-S1",
+      "fit": "estimated",
+      "note": "Restricted link only. The 2006 curved teaching wing viewed across the playing field, fitted to the corner, circular relief and length of the covered walk. Gentle grade and exact eaves are estimates. Source credit © cambridge2000.com, Cambridge 2000 project, P62014182e.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [577.59,-1782.41],
+        "view": [566.7192529406752,-1780.7286736271083],
+        "heading": 261.208,
+        "pitch": 0.0123,
+        "vfov": 44.71,
+        "zoom": 1.86583285476496,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.210252848565577
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "150ca87c3d79c26f4b77ceb386cd9beb41b284789f1c3391392cb2bc9407ae85",
+          "elevation": 6.590252848565577
+        },
+        {
+          "version": "after",
+          "sha256": "209761c3328dc2c967fc7ed529b4144d7b88f8e9f40b51cf87560b0e128048bd",
+          "elevation": 6.5902528485655765,
+          "absoluteEye": 8.210252848565577
+        }
+      ]
+    }
+  }
+}

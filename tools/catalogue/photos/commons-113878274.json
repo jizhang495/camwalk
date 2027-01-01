@@ -1,0 +1,99 @@
+{
+  "id": "commons-113878274",
+  "url": "https://commons.wikimedia.org/wiki/File:South_Green_Road,_evening_sunlight_-_geograph.org.uk_-_2978149.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2978149"
+  ],
+  "page": 113878274,
+  "photographer": "John Sutton",
+  "date": "2012-06-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4fe21d4c53e5f04fa10cb598c0434e7ff4ebe2510bd808b460a39e387937dadb",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/14/South_Green_Road%2C_evening_sunlight_-_geograph.org.uk_-_2978149.jpg",
+  "width": 1024,
+  "height": 776,
+  "views": {
+    "streets-cf/gc-sg-lane": {
+      "name": "Newnham · South Green Road looking towards South Green Lodge",
+      "targets": [
+        "w175266561",
+        "w263621285",
+        "w3997794"
+      ],
+      "context": [
+        "w175266562"
+      ],
+      "cameraBlock": "B732",
+      "fit": "estimated",
+      "note": "Historical long view fitted to permanent features. Checked against John Sutton’s 17 February 2019 view, the 2022 survey and the 2026 No. 4 listing. Innisfree at the right predates the works in 2019. The later replacement consent is not evidence of a completed house.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-767.12176,1211.94405],
+        "view": [-770.4927701859522,1201.4733150531968],
+        "heading": 342.15425,
+        "pitch": 0.05389,
+        "rollDeg": -0.00248,
+        "vfov": 23.00114,
+        "zoom": 3.7713405960516067,
+        "viewSize": [1024,776],
+        "eyeHeight": 1.7905251512145997,
+        "eyeY": 6.4268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9f59a528c35a5ff2ef815fce87e4ab3695c56323433e1a83228df05d2ced6551",
+          "elevation": 4.6362748487854,
+          "absoluteEye": 6.4268
+        },
+        {
+          "version": "after",
+          "sha256": "216c2394edce6b44f7e79cead896fd0884ab75118a934370d7207de54043c937",
+          "elevation": 4.6362748487854,
+          "absoluteEye": 6.4268
+        }
+      ]
+    },
+    "streets-cf/gc-sg-lane-4x": {
+      "name": "Newnham · South Green Lodge bays at 4×",
+      "targets": [
+        "w263621285"
+      ],
+      "role": "support",
+      "context": [
+        "w3997794"
+      ],
+      "cameraBlock": "B732",
+      "status": "Zoom control",
+      "note": "Same approach looking at the staggered college houses behind the terrace. Compare hipped bay tops, entrance arches, dormers and end stacks.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-767.12176,1211.94405],
+        "view": [-771.5873340927596,1201.8912569541808],
+        "heading": 336.04862,
+        "pitch": 0.02544,
+        "rollDeg": -0.00248,
+        "vfov": 5.82376,
+        "zoom": 15.08535374402946,
+        "viewSize": [1024,776],
+        "eyeHeight": 1.7905251512145997,
+        "eyeY": 6.4268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "024dfa158425353331b49b67e62958dedf45f2e13ef46568a1997fd2281752f6",
+          "elevation": 4.6362748487854,
+          "absoluteEye": 6.4268
+        },
+        {
+          "version": "after",
+          "sha256": "d3726dbdf620204e73fec0bb7ae3dc25cce018c58b95c11e4d9e650a15553fa3",
+          "elevation": 4.6362748487854,
+          "absoluteEye": 6.4268
+        }
+      ]
+    }
+  }
+}

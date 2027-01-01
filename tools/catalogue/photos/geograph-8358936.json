@@ -1,0 +1,57 @@
+{
+  "id": "geograph-8358936",
+  "url": "https://www.geograph.org.uk/photo/8358936",
+  "photographer": "John Sutton",
+  "date": "2026-07-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "697618c2b44a630bea5c9f6dee0e6b052a395c605d62fc9a22a5b90178e25785",
+  "download": "https://s0.geograph.org.uk/geophotos/08/35/89/8358936_edfa119c.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cf/dittonbramble": {
+      "name": "Riverside scrub looking west from Ditton Meadows",
+      "targets": [
+        "w148820820"
+      ],
+      "context": [
+        "w143619731",
+        "w147142347",
+        "w131037276",
+        "w508703888",
+        "w4276086"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Compare the dark clump on the left bank, just before the river bends towards the bridges. The estimated camera is about 7 m from the map pin. Fit the near grass edge and both bridge decks. The White House chimney lands about 20 pixels to the right. The summer weed cover and train in the distance are transient.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2931.407268,-1838.630374],
+        "view": [2920.4487770699775,-1839.585086803211],
+        "heading": 274.979084,
+        "pitch": 0.008331,
+        "rollDeg": -0.727809,
+        "vfov": 41.600704,
+        "zoom": 2.0199651696413627,
+        "viewSize": [640,427],
+        "eyeHeight": 1.5205929783649763,
+        "eyeY": 2.239795
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4382b99f13ae922aaebfe028d9331cd4a76eade91353027c0fdec73b6fee8ed",
+          "elevation": 0.7192020216350237,
+          "absoluteEye": 2.239795
+        },
+        {
+          "version": "after",
+          "sha256": "4801f5fbf565bbfe22d830e0a3fe87e1f52c5e9e4828cb9374724017fb04531b",
+          "elevation": 0.7192020216350237,
+          "absoluteEye": 2.239795
+        }
+      ]
+    }
+  }
+}

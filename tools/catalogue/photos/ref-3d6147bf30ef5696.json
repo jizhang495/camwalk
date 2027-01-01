@@ -1,0 +1,94 @@
+{
+  "id": "ref-3d6147bf30ef5696",
+  "url": "https://www.onthemarket.com/details/20988386/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bdc0a589acbb8c06467d0acd5c6b304092bdb55f9b903e8689458f8681fbd4bd",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bv/pgi-17": {
+      "name": "Gildenhowe, six east houses from the Milne Gardens walk",
+      "targets": [
+        "w1127507050",
+        "w1127507051",
+        "w1127507052",
+        "w1127507053",
+        "w1127507054",
+        "w1127507055"
+      ],
+      "context": [
+        "w585442405",
+        "w906215726"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Link only. Savills advertised this end house on 18 December 2026 according to Zoopla listing 75018831. The photograph is undated. The elevated camera fits the individual parapets, garage sill, reveal and terrace at the crossing, about 4 m above local ground. The nearest end-wall perspective and the last entrance are less certain. No. 17 and No. 19 are legible in the photograph. Source credit Savills Cambridge via OnTheMarket, 17 Gildenhowe, Front.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2048.42759,-2036.97862],
+        "view": [-2049.8938046436315,-2047.8804645512125],
+        "heading": 352.34012,
+        "pitch": 0.0251734,
+        "vfov": 63.124984,
+        "zoom": 1.249103709445003,
+        "viewSize": [1280,854],
+        "eyeHeight": 3.9948470435631265,
+        "eyeY": 22.33062
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48798119286104d9cb07810fe373b1da40e6c0671970701327dd28b80337122c",
+          "elevation": 18.335772956436873,
+          "absoluteEye": 22.33062
+        },
+        {
+          "version": "after",
+          "sha256": "e810e3fb85dc1f3ca372059a4d46237401516c8c73c5a484d4f531388a07c48d",
+          "elevation": 18.335772956436873,
+          "absoluteEye": 22.33062
+        }
+      ]
+    },
+    "streets-bv/pgi-17-4x": {
+      "name": "Gildenhowe, bronze link above the first garage, 4×",
+      "targets": [
+        "w1127507050"
+      ],
+      "role": "support",
+      "context": [
+        "w585442405",
+        "w906215726"
+      ],
+      "cameraBlock": "B212",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the same elevated eye. The garage sill, reveal and parapet at No. 17 establish the fit. The perspective of the nearest end wall is approximate. Source credit Savills Cambridge via OnTheMarket, 17 Gildenhowe, Front.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2048.42759,-2036.97862],
+        "view": [-2049.8938046436315,-2047.8804645512125],
+        "heading": 352.34012,
+        "pitch": 0.0251734,
+        "vfov": 17.462027,
+        "zoom": 4.996415001995657,
+        "viewSize": [1280,854],
+        "eyeHeight": 3.9948470435631265,
+        "eyeY": 22.33062
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df9782c3555dd0c53e402b71dc24e66c24905ef0d9b1f3cf3c0a738a15d895f6",
+          "elevation": 18.335772956436873,
+          "absoluteEye": 22.33062
+        },
+        {
+          "version": "after",
+          "sha256": "da58e638b74a6c573be7cd9df4ed33625153d5eb0cce36bf7204c30fe0b048bc",
+          "elevation": 18.335772956436873,
+          "absoluteEye": 22.33062
+        }
+      ]
+    }
+  }
+}

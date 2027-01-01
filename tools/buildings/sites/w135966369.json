@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "37 Fallowfield",
+      "address": "37 Fallowfield, Cambridge CB4 1PD",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The entrance and narrow upper light sit on the right, with broad casements facing the bend to their left."
+    }
+  ],
+  "issues": [
+    "The photograph of No. 39 shows part of the pair beyond the parked car. The roof survey places the shared ridge and a short central stack. The windows and door colour are estimates.",
+    "The exposed brick finish is an estimate. Application 26/00441/FUL includes this pair, but the completion of the external insulation work is unconfirmed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9190ea37-071f-4e4b-8cf3-fa80b5cae1fe",
+      "description": "The sale archive for the flats shows the neighbouring brick end and the low garden boundary beyond the driveway."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260214/179/T9Z8GWDXK4300/ijfndst46y7wqknf.pdf#page=1",
+      "description": "The February 2026 application for external insulation identifies Nos. 34–38."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

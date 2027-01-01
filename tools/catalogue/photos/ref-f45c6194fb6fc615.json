@@ -1,0 +1,57 @@
+{
+  "id": "ref-f45c6194fb6fc615",
+  "url": "https://media.onthemarket.com/properties/16983071/1583868734/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/16983071/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eeaef1511ee28066dac5a2d204c2258cb153aa7030b5efd2a11a6fed6b48bd4b",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/pax6": {
+      "name": "Greenway House and Otter Close from the picnic tables",
+      "targets": [
+        "w453551424",
+        "w453551420"
+      ],
+      "context": [
+        "w453551419",
+        "w453548760",
+        "w453548761",
+        "w305486818",
+        "w305486817"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Undated field view. The south gable, long return with two rows of panels, stepped roofs and west balcony stacks establish the bearing. Fitted eye 1.65 m. The two groups of picnic tables and young trees are estimated from the grass sightline. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1002.569,3565.39],
+        "view": [-991.696206926491,3563.721956001583],
+        "heading": 81.278,
+        "pitch": 0.037106,
+        "rollDeg": -0.694,
+        "vfov": 34.113,
+        "zoom": 2.500990062439052,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.6532669182121769,
+        "eyeY": 8.563
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e31f8209b5252cf7277c809d897e74566092983dca09996b5377e1f34629686d",
+          "elevation": 6.909733081787824,
+          "absoluteEye": 8.563
+        },
+        {
+          "version": "after",
+          "sha256": "39f9b69e4602b66bc9383cab09d37374b3f1295e54f8814655bc6f204ee45647",
+          "elevation": 6.909733081787824,
+          "absoluteEye": 8.563
+        }
+      ]
+    }
+  }
+}

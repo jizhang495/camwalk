@@ -1,0 +1,59 @@
+{
+  "references": [
+    {
+      "url": "https://163cambridgesciencepark.co.uk/",
+      "description": "Stanhope's 2026 consultation locates 163 beside Milton Road. It describes a vacant single-storey office dating from the 1980s, with surface parking."
+    },
+    {
+      "url": "https://www.scambs.gov.uk/community-and-people/community-forums/northeast-cambridge-community-forum",
+      "description": "South Cambridgeshire District Council. The update on 26/02610/FUL identifies a July 2026 application for the redevelopment of Plot 163. The proposed replacement is outside this study."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/163-cambridge-science-park-milton/347219/",
+      "description": "Bidwells, listing 347219. Office accommodation includes a small mezzanine above part of the ground floor."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, May 2026 submission, existing development schedule. Units 161, 162 and 163 are all one storey. The adjacent parking provision is recorded separately."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/163-cambridge-science-park-milton_347219/img_9338.jpg?width=1600&height=900",
+      "description": "Bidwells, undated. A gabled canopy spans the approach between grey brick wings. Parking bays and the yellow and black hump face the west windows."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/163-cambridge-science-park-milton_347219/img_9329.jpg?width=1600&height=900",
+      "description": "Bidwells, undated. The enclosed office has a dropped ceiling and a radiator under a grey roller blind."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/163-cambridge-science-park-milton_347219/img_9322.jpg?width=1600&height=900",
+      "description": "Bidwells, undated. White steel trusses span a former kitchen with corner glazing, worktops, a central counter and a timber floor."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/163-cambridge-science-park-milton_347219/img_9316.jpg?width=1600&height=900",
+      "description": "Bidwells, undated. The main work hall has grey floor tiles, white trusses, posts and suspended fittings."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=6",
+      "description": "Bidwells, 161 Cambridge Science Park, March 2026. The aerial looking north shows the two pale hips of 163 and the marked upper deck beside the parking aisle. Photograph date unknown."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=12",
+      "description": "Bidwells, March 2026. The oblique view includes the short west gable at 163, the tree belt and the foreground deck with white rails, a corner planter and an array over the stair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier two-storey brick house had sash windows and a lawn inside. The 2022 Environment Agency TL4560 surface shows two low hips from about 3.0 m at the eaves to 5.3 m at the ridge. Keep the mapped boundary, with the walls inset under the overhangs. The link canopy, far returns and wall colours are estimates.",
+    "The photos show empty offices. The existing site is modelled without naming a tenant or assuming demolition for the proposed redevelopment. Room positions, rear glazing, the slight rise of the hall floor and the kitchen orientation are estimates. The small mezzanine is omitted. All interiors remain closed.",
+    "Keep w53024412 and its turn from w4013853 clear. Bay spacing, cars, the speed hump, plantings and the height of the tree screen toward Milton Road are estimated from the photographs."
+  ],
+  "photoViews": [
+    "ref-5a2e772d96a193a8#streets-bk/cy-163-west",
+    "ref-5a2e772d96a193a8#streets-bk/cy-163-west-4x"
+  ]
+}

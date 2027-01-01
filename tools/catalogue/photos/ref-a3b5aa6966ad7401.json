@@ -1,0 +1,49 @@
+{
+  "id": "ref-a3b5aa6966ad7401",
+  "url": "https://www.rightmove.co.uk/house-prices/details/edc30ec1-da14-442e-b963-4393edd571ef",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/eed6199c4/163868891/eed6199c4646e5e8c16fb4ae9fd067e5.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b0c68dfdcbce95a15db409ebbbcda4042fda7700816b1a42c88041586a39815",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bp-current/oa45": {
+      "name": "Aster Way · paired balconies over the green",
+      "targets": [
+        "w262521917",
+        "w262521916"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Alignment from the grass in front of the first-return tree line. Fit the lamp, twin balcony bays, end of the picket fence, stair windows and low slate ridge. Vertical correction in the archive leaves the edges of the frame uncertain. Source credit 45 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [271.81259,-3267.97522],
+        "view": [263.1179357164348,-3261.2370461458104],
+        "heading": 232.22507,
+        "pitch": 0.12032,
+        "vfov": 69.671462,
+        "zoom": 1.1025710124090948,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649990095223188,
+        "eyeY": 8.951992
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ad58ce72d5eaa3b1c3802d7b347630585953be64301006e2b5b63df285bf2f3a",
+          "elevation": 7.286992990477682,
+          "absoluteEye": 8.951992
+        },
+        {
+          "version": "after",
+          "sha256": "8ef34df9041bd77fa625b57f25529724d66bf350028dece8adfe479947b3344a",
+          "elevation": 7.286992990477682,
+          "absoluteEye": 8.951992
+        }
+      ]
+    }
+  }
+}

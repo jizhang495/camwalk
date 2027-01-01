@@ -6,7 +6,7 @@
     "type": "Feature",
     "id": "B416",
     "properties": {
-      "photoViews": ["commons-126546129#finishes/fn-verge","commons-159484277#photo-first/p090","commons-159484277#regional-second/p090","commons-159484277#regional-second/p090-1x","commons-159484277#regional-second/p090-4x"],
+      "photoViews": ["commons-126546129#finishes/fn-verge","commons-13147683#streets-bc/slbwing","commons-13147683#streets-bc/slbwing-4x","commons-159484277#photo-first/p090","commons-159484277#regional-second/p090","commons-159484277#regional-second/p090-1x","commons-159484277#regional-second/p090-4x","commons-159484277#streets-bc/slbfield","commons-159484277#streets-bc/slbfield-4x","geograph-6743373#streets-cd/aurorahq","geograph-6743373#streets-cd/aurorahq-4x","ref-07102503da6f4990#streets-bc/slbentry","ref-07102503da6f4990#streets-bc/slbentry-4x","ref-910ac21a5357c570#streets-bc/slbdesk"],
       "name": "Cambridge West",
       "category": "university",
       "buildings": {
@@ -22,7 +22,7 @@
     "type": "Feature",
     "id": "B420",
     "properties": {
-      "photoViews": ["commons-136260465#photo-first/p089","commons-152724649#photo-first/p092","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-168381161#frontages/fr-dolby-4x","commons-168381161#frontages/fr-dolby-doors","commons-168381161#frontages/fr-dolby-stair","commons-168381161#frontages/fr08","commons-173256186#architecture/public-dolby","commons-173256186#architecture/public-dolby-b"],
+      "photoViews": ["commons-136260465#photo-first/p089","commons-152724649#photo-first/p092","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-168381161#frontages/fr-dolby-4x","commons-168381161#frontages/fr-dolby-doors","commons-168381161#frontages/fr-dolby-stair","commons-168381161#frontages/fr08","commons-173256186#architecture/public-dolby","commons-173256186#architecture/public-dolby-b","geograph-1290016#streets-bh/vetdrum","geograph-1290016#streets-bh/vetdrum-4x","ref-04882e130c6671bb#streets-bh/vetnorth","ref-24a03cfbb3f866c0#streets-bh/vetport","ref-24a03cfbb3f866c0#streets-bh/vetport-4x","ref-2f761a15f869dd53#streets-cg/maxwellnorth","ref-70705e97842db08f#streets-cg/maxwellramp","ref-70705e97842db08f#streets-cg/maxwellramp-4x","ref-b2eb74de8094a893#streets-ce/occidente","ref-b2eb74de8094a893#streets-ce/occidente-4x"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The Ray Dolby Centre, West Hub and veterinary hospital anchor the northern part of Cambridge West.",
@@ -120,6 +120,7 @@
     "type": "Feature",
     "id": "B427-U1",
     "properties": {
+      "photoViews": ["geograph-6438086#streets-cd/aurorapole","geograph-6743373#streets-cd/aurorahq","geograph-6743373#streets-cd/aurorahq-4x"],
       "name": "British Antarctic Survey",
       "category": "office",
       "description": "Research offices and service buildings on High Cross.",
@@ -319,7 +320,7 @@
     "type": "Feature",
     "id": "B440",
     "properties": {
-      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x","commons-27639988#streets-s/cmsplaza","commons-27639988#streets-s/cmsplaza-4x","ref-edbecdce149c6a07#streets-s/cmsentry"],
+      "photoViews": ["commons-116224603#streets-br-current/mooredrum","commons-116224603#streets-br-current/mooredrum-4x","commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x","commons-27639988#streets-s/cmsplaza","commons-27639988#streets-s/cmsplaza-4x","geograph-751106#streets-bs-current/faulkeast","geograph-751106#streets-bs-current/faulkeast-4x","ref-06fc1bbac00f6a4e#streets-bu/inicrossing","ref-0ef968edbbbad134#streets-bu/inirear","ref-30e89787bacd8235#streets-bx/pavcentry","ref-44ec500105a6bb99#streets-bx/pavhentry","ref-4973ce1d2968d065#streets-ca/mathslink","ref-4973ce1d2968d065#streets-ca/mathslink-4x","ref-62ec504f9eb67d84#streets-bx/pavcpark","ref-68fc38a266f4287c#streets-bs-current/faulkwest","ref-7e6828b838d27778#streets-bv/pavecourt","ref-7e6828b838d27778#streets-bv/pavecourt-4x","ref-80dd95bb24f28d9a#streets-bv/pavflawn","ref-8c78d86d8fbb8240#streets-bu/faulkreturn","ref-8ee7a49bf6f25582#streets-bu/inicourt","ref-9115ebc8a7427110#streets-bu/faulklift","ref-920f6178bbe39e2f#streets-br-current/mooreentry","ref-94457b4445f1447e#streets-bv/pavfentry","ref-9c8fcaa0dccf95be#streets-by/rausingnorth","ref-a1363e6a6281b328#streets-bx/pavhlawn","ref-b80e02f9a5fd478b#streets-bx/pavgentry","ref-bb1d51247a057808#streets-by/rausingsouth","ref-bc91a09ee096e9c3#streets-bu/faulkapproach","ref-d84edf38c6185eac#streets-by/rausingpark","ref-dc8b95e24569a110#streets-bu/inientry","ref-dc8b95e24569a110#streets-bu/inientry-4x","ref-edbecdce149c6a07#streets-s/cmsentry","ref-f02a1dd2b37af374#streets-bv/paveentry","ref-f912db216d064565#streets-bv/pavepark","ref-fe7293cc8c143ff7#streets-bx/pavglawn"],
       "name": "Centre for Mathematical Sciences (University of Cambridge)",
       "category": "university",
       "group": "Centre for Mathematical Sciences",
@@ -398,7 +399,7 @@
     "type": "Feature",
     "id": "B449",
     "properties": {
-      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-143542297#streets-o/ou11","commons-143542297#streets-o/ou11-4x","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe-4x","ref-60d7af67dab46431#streets-q/gatescycle","ref-60d7af67dab46431#streets-q/gatescycle-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
+      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-141087895#streets-bo/rnwest","commons-141087895#streets-bo/rnwest-4x","commons-143538772#streets-bp-current/nanogreen","commons-143538772#streets-bp-current/nanogreen-4x","commons-143542297#streets-o/ou11","commons-143542297#streets-o/ou11-4x","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915810#streets-bk/mwest","commons-149915810#streets-bk/mwest-4x","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","commons-8146498#streets-ce/ifmnorth","commons-8146498#streets-ce/ifmnorth-4x","ref-07f46de7231bff5c#streets-cf/cebdoor","ref-0d6ba8c863cb9698#streets-cf/civilleaf","ref-243b45c9431667ae#streets-cf/cebramp","ref-2f761a15f869dd53#streets-cg/maxwellnorth","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe-4x","ref-4daccf9e2233a868#streets-ce/hauserbrew","ref-4daccf9e2233a868#streets-ce/hauserbrew-4x","ref-5a1c0a1d476d191b#streets-cf/civildesk","ref-5bb046a7a7bf2d10#streets-cf/cebbooth","ref-60d7af67dab46431#streets-q/gatescycle","ref-60d7af67dab46431#streets-q/gatescycle-4x","ref-70705e97842db08f#streets-cg/maxwellramp","ref-70705e97842db08f#streets-cg/maxwellramp-4x","ref-7928fb6b9a2b5ee7#streets-cf/civilwest","ref-7928fb6b9a2b5ee7#streets-cf/civilwest-4x","ref-97b685eaaa1782d8#streets-cf/cebrise","ref-97b685eaaa1782d8#streets-cf/cebrise-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3","ref-ab6051a7374aa5e2#streets-cf/civilwalk","ref-e7d03253afd78531#streets-cf/cebscreen","ref-f5b709dcab621c9d#streets-cc/sporthall","ref-f5b709dcab621c9d#streets-cc/sporthall-4x","ref-ffc1b72001298e36#streets-cf/civilfoyer"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The William Gates Building, Cavendish Laboratory buildings and engineering departments form the southern part of Cambridge West.",
@@ -1056,7 +1057,7 @@
     "type": "Feature",
     "id": "B588",
     "properties": {
-      "photoViews": ["commons-13747432#entrances/en-penarth-4x","commons-13747432#entrances/en05","commons-13748729#architecture/a06","commons-13748729#architecture/a06-b","ref-411c4f8f23ef7744#heldout-100/r-w23"],
+      "photoViews": ["commons-13747432#entrances/en-penarth-4x","commons-13747432#entrances/en05","commons-13748729#architecture/a06","commons-13748729#architecture/a06-b","ref-411c4f8f23ef7744#heldout-100/r-w23","ref-52894e42b76c8ae5#streets-cc/pyh-west","ref-52894e42b76c8ae5#streets-cc/pyh-west-4x","ref-a60707cc9251f3aa#streets-cc/pyh-terrace","ref-a60707cc9251f3aa#streets-cc/pyh-terrace-4x","ref-ee99e10191a220d1#streets-cc/pyh-overhang"],
       "name": "Gough Way & Dane Drive",
       "category": "residential",
       "description": "This group includes 64 residential footprints around Gough Way. Median house footprints range from 138 to 146 m² across the original blocks.",
@@ -1274,7 +1275,7 @@
     "type": "Feature",
     "id": "B615",
     "properties": {
-      "photoViews": ["commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step"],
+      "photoViews": ["commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step","geograph-2210861#streets-ce/newnham-terrace-course","geograph-5426559#streets-ce/newnham-granta-passage","geograph-5525575#streets-ce/newnham-terrace-garden","geograph-6438338#streets-ce/newnham-passage-roof","ref-8e9122a6a652e295#streets-by/newnham-bean-mill"],
       "name": "Gonville & Caius College Fellows' Garden",
       "category": "college",
       "description": "The Fellows’ Garden covers 62% of the block, but confirm the affiliations of Newnham House and Mogford Lodge before naming the whole site.",
@@ -1289,7 +1290,7 @@
     "type": "Feature",
     "id": "B617-01",
     "properties": {
-      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-8599e53466af3c6d#streets-ay/barton-williams","ref-8599e53466af3c6d#streets-ay/barton-williams-4x","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"],
+      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","geograph-8138689#streets-bs-next/wbp-centre","geograph-8138689#streets-bs-next/wbp-centre-4x","geograph-8138691#streets-bq-current/wbp-hall-court","ref-04cb4a01b22de03f#streets-bk/wbp-bredon-garden","ref-04cb4a01b22de03f#streets-bk/wbp-bredon-garden-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-161ccadcbe87b3af#streets-bk/wbp-east-b","ref-161ccadcbe87b3af#streets-bk/wbp-east-b-4x","ref-1666b819ecd55050#streets-bz/wbp-field-v","ref-1666b819ecd55050#streets-bz/wbp-field-v-4x","ref-1cd51774ac89a7bd#streets-bz/wbp-field-s","ref-1cd51774ac89a7bd#streets-bz/wbp-field-s-4x","ref-1f084d02d313897c#streets-bz/wbp-field-r","ref-1f084d02d313897c#streets-bz/wbp-field-r-4x","ref-3c4442ea6874101c#streets-bo/wbp-selwyn-link","ref-3d8d8daedb25addf#streets-bz/wbp-field-octagon-s","ref-511b7b451c8439c4#streets-bc/wbp-norton","ref-511b7b451c8439c4#streets-bc/wbp-norton-4x","ref-54b19f6c37bcde3d#streets-bc/wbp-barton","ref-54b19f6c37bcde3d#streets-bc/wbp-barton-4x","ref-6c08fd7a4e760740#streets-bc/wbp-chadwick","ref-6c08fd7a4e760740#streets-bc/wbp-chadwick-4x","ref-7184eab6690de10c#streets-bm-current/wbp-ksj","ref-79b130ff06ff7d29#streets-bq-current/wbp-lee-hall","ref-79b130ff06ff7d29#streets-bq-current/wbp-lee-hall-4x","ref-7a7a9132492b4ec2#streets-bc/wbp-plommer","ref-7a7a9132492b4ec2#streets-bc/wbp-plommer-4x","ref-7bff4404c695a4a5#streets-bv/wbp-west-h","ref-7bff4404c695a4a5#streets-bv/wbp-west-h-4x","ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t","ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t-4x","ref-8599e53466af3c6d#streets-ay/barton-williams","ref-8599e53466af3c6d#streets-ay/barton-williams-4x","ref-89f64a4b51012dc6#streets-bv/wbp-west-c","ref-89f64a4b51012dc6#streets-bv/wbp-west-c-4x","ref-8ccb7d01f4f37528#streets-bu/wbp-centre-drum","ref-8ccb7d01f4f37528#streets-bu/wbp-centre-drum-4x","ref-96071a5391c85cc3#streets-bi/wbp-flats","ref-96071a5391c85cc3#streets-bi/wbp-flats-4x","ref-9b04d4df196783ba#streets-bu/wbp-centre-drive","ref-a1073fa29a6062f0#streets-bu/wbp-alborada","ref-a1073fa29a6062f0#streets-bu/wbp-alborada-4x","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x","ref-be604dad510b3dc8#streets-bk/wbp-bredon-yard","ref-be604dad510b3dc8#streets-bk/wbp-bredon-yard-4x","ref-c0de7b0accdc7fac#streets-bu/wbp-centre-bell","ref-cdb6c4df59289dba#streets-bc/wbp-toda","ref-cdb6c4df59289dba#streets-bc/wbp-toda-4x","ref-d56239f093cf6dda#streets-bq-current/wbp-hall-gate","ref-d56239f093cf6dda#streets-bq-current/wbp-hall-gate-4x","ref-f26bb2504aaa3932#streets-bz/wbp-field-planting","ref-f26bb2504aaa3932#streets-bz/wbp-field-planting-4x"],
       "name": "Wolfson College",
       "category": "college",
       "description": "Wolfson’s courts, family flats, Lee Seng Tee Library and hall.",
@@ -1383,6 +1384,7 @@
     "type": "Feature",
     "id": "B617-04",
     "properties": {
+      "photoViews": ["ref-024a615abfef8409#streets-cd/plc-north","ref-024a615abfef8409#streets-cd/plc-north-4x","ref-2406765ee2f5ecc6#streets-cf/psr-garden-4x","ref-cedcbbda861ce697#streets-cd/plc-south","ref-cedcbbda861ce697#streets-cd/plc-south-4x"],
       "name": "Larchfield",
       "category": "residential",
       "description": "Homes in the Larchfield development on Gough Way.",
@@ -1420,7 +1422,7 @@
     "type": "Feature",
     "id": "B617-06",
     "properties": {
-      "photoViews": ["ref-37c31554acf5ac43#streets-ag/croft-ashworth-4x","ref-37c31554acf5ac43#streets-ag/croft-kings","ref-37c31554acf5ac43#streets-ag/croft-kings-4x"],
+      "photoViews": ["geograph-6829486#streets-bg/wbp-corner","geograph-6829486#streets-bg/wbp-corner-4x","ref-0c962b3a2ed1f538#streets-bg/wbp-close","ref-0c962b3a2ed1f538#streets-bg/wbp-close-4x","ref-37c31554acf5ac43#streets-ag/croft-ashworth-4x","ref-37c31554acf5ac43#streets-ag/croft-kings","ref-37c31554acf5ac43#streets-ag/croft-kings-4x","ref-6c08fd7a4e760740#streets-bc/wbp-chadwick","ref-6c08fd7a4e760740#streets-bc/wbp-chadwick-4x","ref-8a1183722cf9be98#streets-bb/wbp-wei","ref-8a1183722cf9be98#streets-bb/wbp-wei-4x"],
       "name": "Selwyn Gardens and Barton Close",
       "category": "residential",
       "description": "Detached and paired houses around Selwyn Gardens and Barton Close, Tyndale Court flats and the southern Grange Road frontage.",
@@ -1575,6 +1577,7 @@
     "type": "Feature",
     "id": "B617-07",
     "properties": {
+      "photoViews": ["ref-06773f5a28a5a51e#streets-ca/ppc-one","ref-06773f5a28a5a51e#streets-ca/ppc-one-4x","ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired","ref-233e7a8e8b5a7b9b#streets-ca/ppc-paired-4x","ref-2406765ee2f5ecc6#streets-cf/psr-garden","ref-2406765ee2f5ecc6#streets-cf/psr-garden-4x","ref-2b1a720d6f8c7566#streets-ce/psp-garden","ref-2b1a720d6f8c7566#streets-ce/psp-garden-4x","ref-4f2894fbfc5d69a3#streets-cf/psr-gable","ref-4f2894fbfc5d69a3#streets-cf/psr-gable-4x","ref-52a25149a81095ec#streets-ca/ppc-five","ref-52a25149a81095ec#streets-ca/ppc-five-4x","ref-55f17eb1198fb926#streets-ce/psp-terrace","ref-55f17eb1198fb926#streets-ce/psp-terrace-4x","ref-81b23939f1879948#streets-ce/psp-junction","ref-81b23939f1879948#streets-ce/psp-junction-4x","ref-8bdcac3dced4ddf3#streets-cf/psr-porch","ref-8bdcac3dced4ddf3#streets-cf/psr-porch-4x","ref-c1f55a7d6bd7f102#streets-cf/pjc-north","ref-c1f55a7d6bd7f102#streets-cf/pjc-terrace","ref-d1a31c986da9b1d8#streets-ce/psp-west","ref-d1a31c986da9b1d8#streets-ce/psp-west-4x","ref-d496ef800f9a5b0a#streets-cf/psr-patio","ref-d496ef800f9a5b0a#streets-cf/psr-patio-4x","ref-e197212aba458ace#streets-ce/psp-nine","ref-e197212aba458ace#streets-ce/psp-nine-4x","ref-fa62c25dbb67a772#streets-cf/psr-path","ref-fa62c25dbb67a772#streets-cf/psr-path-4x","ref-ff81699c63c3f5da#streets-ce/psp-approach","ref-ff81699c63c3f5da#streets-ce/psp-approach-4x"],
       "name": "Pearce Close and Barton Road",
       "category": "residential",
       "description": "Homes around Pearce Close and the Barton Road frontage.",
@@ -1695,7 +1698,7 @@
     "type": "Feature",
     "id": "B628-R1",
     "properties": {
-      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01","ref-fc27f786c43f1c71#streets-au/barton-97-front"],
+      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-4e2aea0db533ad95#streets-cg/pstuke-west","ref-4e2aea0db533ad95#streets-cg/pstuke-west-4x","ref-5c3a020b0fec2816#streets-cg/pstuke-lodge","ref-c1f55a7d6bd7f102#streets-cf/pjc-north","ref-c1f55a7d6bd7f102#streets-cf/pjc-terrace","ref-ec0f26e6f836a54b#streets-cg/pstuke-east","ref-ec0f26e6f836a54b#streets-cg/pstuke-east-4x","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01","ref-fc27f786c43f1c71#streets-au/barton-97-front"],
       "name": "Barton Road, Gough Way and Stukeley Close",
       "category": "residential",
       "description": "The houses on Barton Road, Gough Way and Stukeley Close sit east of the farmyard. Their block includes two garages and a service building.",
@@ -1820,6 +1823,7 @@
     "type": "Feature",
     "id": "B630-03",
     "properties": {
+      "photoViews": ["geograph-4124265#streets-ca/newnham-parade","geograph-4124265#streets-ca/newnham-parade-4x","geograph-4124267#streets-ca/newnham-dental-row","geograph-5396670#streets-cb/newnham-clare-court","geograph-5396670#streets-cb/newnham-clare-court-4x","geograph-6771861#streets-cb/newnham-clare-bend","geograph-7097621#streets-cd/newnham-academy-bend"],
       "name": "Clare Court",
       "category": "residential",
       "description": "Clare Court and neighbouring Newnham Road homes.",
@@ -1914,7 +1918,7 @@
     "type": "Feature",
     "id": "B630-05-U1",
     "properties": {
-      "photoViews": ["commons-123873949#landmarks/p064","commons-123873949#landmarks/p064-1x","commons-123873949#landmarks/p064-4x","commons-123873949#photo-first/p064","commons-126003650#heldout-100/r-s17","commons-126003680#heldout-100/r-s17-support-1","commons-130676864#landmarks/p064-garage","commons-130676864#landmarks/p064-garage-1x","commons-130676864#landmarks/p064-garage-4x","commons-13463764#entrances/en-bay-4x","commons-13463764#entrances/en07","commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step"],
+      "photoViews": ["commons-123873949#landmarks/p064","commons-123873949#landmarks/p064-1x","commons-123873949#landmarks/p064-4x","commons-123873949#photo-first/p064","commons-126003650#heldout-100/r-s17","commons-126003680#heldout-100/r-s17-support-1","commons-130676864#landmarks/p064-garage","commons-130676864#landmarks/p064-garage-1x","commons-130676864#landmarks/p064-garage-4x","commons-13463764#entrances/en-bay-4x","commons-13463764#entrances/en07","commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step","geograph-2211155#streets-cd/newnham-academy","geograph-2211155#streets-cd/newnham-academy-4x","geograph-4124247#streets-bu/fen-west","geograph-4124247#streets-bu/fen-west-4x","geograph-5011498#streets-ca/newnham-mansard-row","geograph-5011498#streets-ca/newnham-mansard-row-4x","geograph-5011499#streets-bz/newnham-dining-flat","geograph-5011499#streets-bz/newnham-dining-flat-4x","geograph-5396669#streets-ca/newnham-mansard","geograph-5396669#streets-ca/newnham-mansard-4x","geograph-7097621#streets-cd/newnham-academy-bend"],
       "name": "Newnham Walk and Wordsworth Grove · 1",
       "category": "residential",
       "group": "Newnham Walk and Wordsworth Grove",
@@ -2053,6 +2057,7 @@
     "type": "Feature",
     "id": "B630-05-U8",
     "properties": {
+      "photoViews": ["geograph-6524198#streets-bz/newnham-dining-mill","ref-99d133bc018c87bc#streets-by/newnham-bean-corner"],
       "name": "The Malting House",
       "category": "college",
       "description": "Darwin College building on Malting Lane.",
@@ -2148,6 +2153,7 @@
     "type": "Feature",
     "id": "F010",
     "properties": {
+      "photoViews": ["ref-52894e42b76c8ae5#streets-cc/pyh-west","ref-52894e42b76c8ae5#streets-cc/pyh-west-4x"],
       "name": "Further Field and Bin Brook",
       "category": "farm",
       "description": "Further Field and adjoining fields extend south towards Bin Brook. This group includes part of the mapped Laundry Farm grounds. The university buildings remain in their own block.",

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "44 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0bbec070-9ca1-463a-83c3-4db3b65972d9",
+      "windows": "The paired dark doors have long sidelights. Above the flat hood the narrow casements sit in horizontal timber cladding. Cream render separates it from the red brick below. Low rails and clipped beds border the brick court."
+    },
+    {
+      "name": "44 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/189b9306-ed4d-4209-9e7b-db134a6cb9bd",
+      "windows": "The closer view from 46 shows the door lights, timber and shaft above the ridge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The offset in the eaves and the rear of the boxed roof vent are inferred. The images are undated."
+  ],
+  "photoViews": [
+    "ref-3a38f473546d266f#streets-bu/stanesfield-44"
+  ]
+}

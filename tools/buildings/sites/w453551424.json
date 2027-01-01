@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Greenway House",
+      "address": "Otter Close, Trumpington",
+      "source": "https://media.onthemarket.com/properties/16983071/1583868734/image-0-1024x1024.jpg",
+      "windows": "Three levels of nearly full-height windows face the meadow. Weathered timber posts support the balconies, with light metal railings below an open frame of timber rafters. The ridge turns towards the court and carries solar panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/16983071/1583868734/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. A second long block with panels extends from the gable towards the parking court. The picnic tables and tree are foreground landmarks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562213. Across the meadow the red detached house and the lower pair lead to the pale terrace and two sets of balconies on the higher return."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The northern end entrance faces the side path. The four dormers follow a small step in the roof line."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-22-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated elevated view. The garage links, divided roofs, narrow planting beds and stepped groups overlook the park."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16983071/",
+      "description": "Cooke Curtis & Co. The listing identifies Greenway House, completed in 2016, and the secure entrance to the flats."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/20772409/1659134221/image-0-1024x1024.jpg",
+      "description": "Ensum Brown via OnTheMarket, listing for November 2026. The undated view from Nos 22 and 24 Charger Road distinguishes the grain on the square timber supports from the narrow metal bars and rails."
+    }
+  ],
+  "issues": [
+    "The low hipped block lacked its third floor, the gabled return and the projecting balconies. The view from the field also had no trestles or nearby tree.",
+    "The two measured wings form a single L-shaped building. The northern gable is largely blind. The upper rails and corner columns are visible against the pale stock walls. The camera across the park also picks out the two timber tables and the near tree.",
+    "The building contains secure flats. Leave the passages between the posts open and the residential entrances closed. The courtyard glazing and exact solar array are estimates."
+  ],
+  "photoViews": [
+    "geograph-7562213#streets-cd/pax1",
+    "ref-08bea8423535bc00#streets-cd/pax5",
+    "ref-f45c6194fb6fc615#streets-cd/pax6"
+  ]
+}

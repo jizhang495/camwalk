@@ -1,0 +1,54 @@
+{
+  "id": "ref-a279f2e948722956",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3cf4ca4e-2d7c-4b83-a469-e57791fd1b83",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/634f8ca8f/34436549/634f8ca8f9a71c48aa0fe6bc35efd7e1_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a2013b1ae0fadd9812f7616c522e96ba1c9310e1b43e2698a9c61bc85b8472e2",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel3": {
+      "name": "Belmore Close, tiled pair beside the paving",
+      "targets": [
+        "w162923907",
+        "w430114102"
+      ],
+      "context": [
+        "w4076109",
+        "w430114047",
+        "w932155229"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Undated, low resolution. The side door, broad glazing and pale upper panels are clearer than the obscured drive. Fit from the end wall, roof and the central stack. Source credit Rightmove, 3 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-444.1713,-2038.0522],
+        "view": [-448.79813099630576,-2048.0318009405],
+        "heading": 335.1262,
+        "pitch": 0.07227,
+        "vfov": 30.3679,
+        "zoom": 2.8273625528932484,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.1843476238578106,
+        "eyeY": 10.9896
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deaf4cab3a05ae86994ae7c0162046ecc3acfbed40c94db749c7599284837555",
+          "elevation": 9.805252376142189,
+          "absoluteEye": 10.9896
+        },
+        {
+          "version": "after",
+          "sha256": "f5d9d4e8a9aebdca725b6a7db393a0e18c47722eef6b5fde48af2a2aea77fd1a",
+          "elevation": 9.805252376142189,
+          "absoluteEye": 10.9896
+        }
+      ]
+    }
+  }
+}

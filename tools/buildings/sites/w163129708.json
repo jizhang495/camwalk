@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 13 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/17205ba4-7e7d-46dc-b275-40b43afe2d97",
+      "windows": "The shelter over the drive covers a private door and reaches a second storey set behind the main gable. Pale boarding carries across the pair.",
+      "address": "13 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge reaches approximately 7.4 m. The deep rear wing has an independent slope and the side return rises above the adjoining garage roof."
+    },
+    {
+      "name": "Badminton Close, address list in CB4 3NW",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3nw",
+      "windows": "Compare public property numbers with the OS Open UPRN points to check which end of each pair faces the drive."
+    },
+    {
+      "name": "OS Open UPRN, 13 Badminton Close",
+      "source": "https://uprns.io/uprns/200004192856",
+      "windows": "The address point supports the position in the street sequence. Horizontal offsets from the mapped fronts vary. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The open parking bay is passable up to the private door. The rear cross wing and canopy overhang are estimated from the height profile and low-resolution view."
+  ],
+  "photoViews": [
+    "ref-be8b1cab157b3ca0#streets-cd/pbad14",
+    "ref-d86e87f7e5179d04#streets-cd/pbad13"
+  ]
+}

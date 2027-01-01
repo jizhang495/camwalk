@@ -41,6 +41,7 @@ solids = []
 paths = []
 tracks = []
 crossings = []
+level_crossings = []
 places = {}
 # Names and IDs selected from this extract. Include one destination per
 # landmark, even where several stops and buildings carry the same name.
@@ -226,6 +227,57 @@ def add(layer, uid, t, shape, keys):
             raise ValueError('Recheck the Lammas Field drive against the garden walls')
         path[1] = (-476, 918.9)
         shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w4079891':
+        # Winchmore Drive turns beside the seven bays of w178831284.
+        # Keep its entrances and endpoints. The simplified chord crosses
+        # the corner of the building. Fit the kerbs in H. Slatter's view:
+        # https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg
+        path = list(shape.coords)
+        if path[-3:] != [(-352, 3106.1), (-358.8, 3111.3), (-376.4, 3115.6)]:
+            raise ValueError('Recheck the turn beside the houses on Winchmore Drive')
+        path[-3:-1] = [(-350.2, 3107.2), (-355.7, 3116.5)]
+        shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w368373412':
+        # The Orchard Park branch (guide_kerb=no) runs alongside the
+        # separate 2 m cycleway w42582139. The two mapped axes pass
+        # within 2.02 m. Ease the estimated 6 m bus lane south on the
+        # bend, retaining both ends and the cycleway as surveyed.
+        path = list(shape.coords)
+        if path[3:] != [(754.8, -3438.6), (746.9, -3432.4), (737.9, -3426.7),
+                        (728.8, -3421.7), (718.8, -3417.5), (708.3, -3414.1),
+                        (696.7, -3411), (625.3, -3397.7)]:
+            raise ValueError('Recheck the Orchard Park busway beside the cycleway')
+        path[4:-1] = [(746.9, -3432), (738.2, -3425.3), (729.3, -3420.5),
+                      (719.2, -3416), (708.8, -3412.1), (697.1, -3408.9),
+                      (679, -3405.2), (663.4, -3402.4), (643, -3399.5)]
+        shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w3752200':
+        # Gerard Close bends towards the gardens of Nos 1 and 2 at its
+        # west end. Fit both kerbs in the views from Nos 3 and 7 against
+        # the December 2019 EA survey. Keep the Gerard Road junction.
+        if list(shape.coords) != [(2828.6, -633.5), (2768.8, -628.8)]:
+            raise ValueError('Check Gerard Close against the new road survey')
+        shape = s.LineString([(2828.6, -633.5), (2790.7, -630.3), (2769.1, -624.4)])
+    if layer == 'roads' and uid in ('w3752192', 'w718122888', 'w718122887'):
+        # Whitehill Close. Follow the raised green in the 2019 EA terrain
+        # and the kerbs in the views from 6A and 8A. Keep the southern
+        # entrance on w4678104 and join both walks to the corrected oval.
+        loop = [(2846.8, -461.9), (2839.6, -465.6), (2836.9, -468.8), (2835.7, -473.3),
+                (2835.5, -476), (2836, -482.9), (2839.7, -492.2), (2843, -496.6),
+                (2846.4, -498.9), (2850.2, -499.7), (2854.1, -499), (2858.1, -497.3),
+                (2860.9, -494.6), (2862.8, -491.1), (2863.4, -486.4), (2863.1, -480),
+                (2861.9, -474.1), (2860.4, -470.3), (2857.6, -466.6), (2846.8, -461.9)]
+        path = list(shape.coords)
+        if uid == 'w3752192':
+            if len(path) != len(loop) or path[0] != loop[0] or path[-1] != loop[-1]:
+                raise ValueError('Recheck the oval around Whitehill Close')
+            path = loop
+        else:
+            old, index = ((2837.1, -478.6), 4) if uid == 'w718122888' else ((2863.3, -470.3), 17)
+            if path[0] != old:
+                raise ValueError('Recheck the Whitehill Close footpath junctions')
+            path[0] = loop[index]
+        shape = s.LineString(path)
     if layer == 'roads' and uid == 'w4159734':
         # Bridle Way, Grantchester. The straight chord passes 1.02 m from
         # the corner of No 3. Follow the curve between the hedge lines
@@ -268,6 +320,14 @@ def add(layer, uid, t, shape, keys):
             # Leave room for pavements alongside the bridge deck.
             radius = 3 if t.get('highway') in ('steps','footway','cycleway','path') else 6
             crossings.append(shape.buffer(radius))
+        elif layer == 'roads' and uid == 'w58739416':
+            # Fen Road public level crossing, n2187493137 and n21137493.
+            # Clear the 4.43 m half-width including both pavements and
+            # allow for rounding the diagonal reserve edges to decimetres.
+            approach = list(shape.coords)[1:4]
+            if approach != [(2654.3, -1861.2), (2689.1, -1886.5), (2724, -1908.2)]:
+                raise ValueError('Check the Fen Road level crossing against the track alignment')
+            level_crossings.append(s.LineString(approach).buffer(4.7))
         if (layer == 'roads' and t.get('access') != 'private' and t.get('foot') != 'no'
                 and t.get('highway') not in ('motorway', 'trunk', 'primary', 'secondary', 'motorway_link')):
             paths.append(shape)
@@ -361,11 +421,21 @@ for uid, pools in mouths.items():
 rows['water'] = [(uid, props, polygon(water[uid])) for uid, props, _ in rows['water']]
 solids.extend(water.values())
 
-# The flat outer terrain represents overpasses as openings across the tracks.
+# The flat outer terrain represents bridges and level crossings as openings.
 # Use the same polygons for rail fences, path finding and physical barriers.
 tracks_area = s.union_all([track.buffer(2.15, quad_segs=3) for track in tracks])
 reserves = tracks_area.difference(s.union_all(crossings))
-add('railReserves', 'rail', {}, reserves, '')
+# Append the smaller pieces created by level crossings so existing reserve
+# IDs elsewhere on the railway remain stable.
+openings = s.union_all(level_crossings)
+extra = []
+for reserve in s.get_parts(reserves):
+    if reserve.intersects(openings):
+        reserve, *pieces = sorted(s.get_parts(reserve.difference(openings)), key=lambda p: -p.area)
+        extra.extend(pieces)
+    add('railReserves', 'rail', {}, reserve, '')
+for reserve in extra:
+    add('railReserves', 'rail', {}, reserve, '')
 
 # Pick approaches by proximity to a named site, never the centre of a solid.
 path_index, solid_index = s.STRtree(paths), s.STRtree(solids)

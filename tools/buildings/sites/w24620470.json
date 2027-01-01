@@ -3,7 +3,7 @@
     {
       "name": "S and T Blocks, court side",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7211799.html",
-      "windows": "Photograph of 21 July 2000. Three storeys of buff brick with tall white-framed windows, stone bays, a door in the corner and a glazed octagon with a lead roof and a vane."
+      "windows": "Photograph of 21 July 2000. Buff brick, dark casements, pale stone stair bays, a door under the corner stair and a glazed octagon with a lead roof and vane."
     },
     {
       "name": "S, T and V Blocks",
@@ -14,12 +14,69 @@
       "name": "S Block, west end",
       "source": "https://www.rightmove.co.uk/properties/162067718",
       "windows": "Seen behind a garden wall in Pearce Close in 2025: a blank brick gable with a broad raised pier and a stone slot of windows."
+    },
+    {
+      "name": "S and T below the octagon",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/styles/hero/public/2025-07/wolfson_accommodation_block.jpg?h=9396f34a&itok=q4lDT8LI",
+      "windows": "Long bronze-framed casements and a pale stair bay stand either side of the sheltered corner. A timber door below the stair gives card access to T and V."
+    },
+    {
+      "name": "V facing east and T facing north",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=17",
+      "windows": "The bays of three tall lights and the lead fascias distinguish the V return. Six bedroom windows run across each storey on the north side of T."
     }
   ],
   "issues": [
-    "Eaves, ridges, gables and the octagon come from the lidar survey of December 2019.",
-    "No photograph shows the north and west sides or the other two ends. Their bays are estimates in the pattern of the court side.",
-    "Which staircases have doors on the outer sides is not known. Only the two doors seen are modelled."
+    "The existing 2019 Environment Agency survey and mapped footprint determine the roof profile. First returns over the octagon peak at 17.1 m. Lantern fittings and the weather vane are estimated.",
+    "The west elevations, the return near S and the gable ends remain approximate. The two visible entries to T and V keep their access restriction. The R and S passage is part of the adjoining R Block.",
+    "The view into the lobby and study rooms is partial. Exact furnishings, room numbers and the allocation of bedrooms to staircases are uncertain.",
+    "The newer accommodation page shows more planting than the older photographs. The flower beds and tree centres follow the junction of the paths. Heights, species and timing of the planting are approximate."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/styles/hero/public/2025-07/wolfson_accommodation_block.jpg?h=9396f34a&itok=q4lDT8LI",
+      "description": "Current accommodation page photograph. The July 2025 directory does not date the exposure. The glazed octagon, wooden door, four clipped evergreens and three dark-leaved trees with small flower beds are clear."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=16",
+      "description": "Wolfson College, 2026–27 guide, p. 16, right photograph. Two projecting bays of S with four wide windows between them. The old view shows less planting."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=17",
+      "description": "Same guide, p. 17. The upper photograph looks across T towards the octagon. The lower photograph shows V and its two groups of stone lights. Both are undated."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3851-1024x683.jpg",
+      "description": "Cambridge Colleges, undated close view of the lantern, vane, upright stone lights and metal roof seams. The photographed return is uncertain. The photograph supports the detailing only."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "description": "The two marked doors to T and V are on opposite sides, both with sloping approaches. The guide specifies 84 cm openings and 98 cm card readers. S has its own gated route near R."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2024-10/Wolfson%20Review%202023_2024_Online.pdf#page=24",
+      "description": "The 2023–24 Wolfson Review shows salvia and campanula in the Western Field. This supports the flower colours. The species and season are estimates."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/accommodation",
+      "description": "College room descriptions support typical desks, chairs and shelves. The view into each private room is illustrative."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "photoViews": [
+    "ref-1666b819ecd55050#streets-bz/wbp-field-v",
+    "ref-1666b819ecd55050#streets-bz/wbp-field-v-4x",
+    "ref-1cd51774ac89a7bd#streets-bz/wbp-field-s",
+    "ref-1cd51774ac89a7bd#streets-bz/wbp-field-s-4x",
+    "ref-3d8d8daedb25addf#streets-bz/wbp-field-octagon-s",
+    "ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t",
+    "ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t-4x",
+    "ref-f26bb2504aaa3932#streets-bz/wbp-field-planting",
+    "ref-f26bb2504aaa3932#streets-bz/wbp-field-planting-4x"
+  ]
 }

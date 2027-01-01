@@ -6,15 +6,17 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, ridges, hips and low garages, from the Environment Agency 1 m height
 // survey flown on 11 December 2019.
 //
-// Seen: 1 Barton Close from the corner, with its black boarded fence under a beech hedge,
-// https://www.geograph.org.uk/photo/6829486 (no date noted).
-// Described: the same house in the report on application 26/00797/FUL (2026), with
-// brown-red plain tiles, white frames, roof lights and off-street parking, and the
-// close as detached houses in brick under hipped roofs of pantiles.
+// The college house at 1 Barton Close is the pale house immediately south of Barton House.
+// Wolfson College, Accommodation Guide 2026–27 p. 8 and Cambridge report 26/00797/FUL.
+// The report concerns other elevations. Proposed solar panels on the south are unconfirmed.
+// https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8
 // https://democracy.cambridge.gov.uk/documents/s72988/26-00797-FUL%201%20Barton%20Close%20Committee%20final.pdf
 //
-// Estimates: doors and windows of all five, and the colours of the four in the loop.
-// No photograph of these was found.
+// The red house behind the black fence is 38 Barton Road. See the appeal, paragraph 10,
+// and David Howard, 2 May 2021. Door, hidden ground floor and rear elevations estimated.
+// https://democracy.cambridge.gov.uk/documents/s12366/11-1587-FUL%20Appendix%20A.pdf#page=3
+// https://www.geograph.org.uk/photo/6829486
+// The other three houses in the loop retain estimated joinery and colours.
 const brick = 'brick:#935d4a'
 /** Long wall towards the sun. */
 const south: WallPlan = {
@@ -31,6 +33,67 @@ const south: WallPlan = {
 }
 
 export default {
+  blocks: [
+    [
+      'w175664020',
+      'councilFlats',
+      {
+        front: 0,
+        floors: 2,
+        eaves: 5.7,
+        ridge: 7.2,
+        roof: 'hip',
+        bars: [
+          { at: [-0.04, 9.32, -0.02, 12.1], ridges: 'across' },
+          // The low wing's coping passes above the full brick arch.
+          { at: [9.28, 13.68, -0.35, 7.14], roof: 'flat', eaves: 2.96, parapet: 0.06 },
+        ],
+        wall: 'gault:#c6a777:#ae966f:0.29',
+        trim: '#c5b08e',
+        gutter: '#493d31',
+        cover: 'pantile:#8e5139',
+        crest: '#995942',
+        overhang: 0.33,
+        head: 2.37,
+        glazing: 'bars',
+        frame: '#f0eee7',
+        door: '#eeeae3',
+        garageDoor: '#465246',
+        canopy: 'none',
+        displayWindows: { 0: [0.79, 2.39] },
+        // The blind bay beside the garage carries the arched timber gate.
+        widths: { 0: [4.02, 1.29, 4.01, 1.52, 2.79] },
+        walls: {
+          0: ['W.W..', 'WdW.G'],
+          1: ['..', '.w'],
+          2: ['..', '.w'],
+          3: ['.w', '.w'],
+          4: ['w.w.w', 'W.w.W'],
+          5: ['W.w.W', 'W.w.W'],
+        },
+        sizes: {
+          W: [1.55, 1.24, 3],
+          w: [1.06, 1.18, 2],
+          d: [1.1, 2.58, 0],
+          G: [2.29, 2.06, 0],
+        },
+        fences: [
+          ['hedge', [-1.44, -13.6], [-1.44, -0.9], 1.16],
+          ['fence', [-3.94, 2.66], [-1.25, 2.66], 1.91, '#775237'],
+          ['hedge', [14.12, -3.96], [14.12, -0.9], 1.16],
+        ],
+        paths: [
+          [
+            [4.665, 0],
+            [4.665, -3.35],
+            [8.33, -5.31],
+            [8.33, -9.4],
+          ],
+        ],
+        mitrePaths: true,
+      },
+    ],
+  ],
   homes: [
     {
       type: 'detached',
@@ -61,68 +124,66 @@ export default {
           'C',
           {
             edge: 0,
-            cover: 'plain:#66473c',
-            crest: '#66473c',
+            wall: 'brick:#77483f:#936d5e:0.75',
+            upper: 'brick:#77483f:#936d5e:0.75',
+            cover: 'plain:#4b4140',
+            crest: '#50423f',
+            gutter: '#393634',
             eaves: 6.1,
             ridge: 8.2,
-            depth: 7.6,
-            roof: ['gable', 'hip'],
+            depth: 9.35,
+            roof: 'hip',
             door: 8.4,
             paint: '#2d3b38',
+            glazing: 'top',
+            heads: [2.43, 5.48],
+            tall: [1.4, 1.47],
             lower: [
               [0.13, 2, 4],
               [0.32, 1.2, 2],
               [0.62, 1.2, 2],
               [0.85, 2, 4],
             ],
-            // A tall window lights the stair.
+            // Tall stair light, paired roof lights and a small gable on
+            // the short return to Barton Road (see bartonCornerParts).
             upperWindows: [
-              [0.13, 1.7, 3],
-              [0.31, 1.2, 2],
-              [0.455, 1, 2, 5.1, 2.3],
-              [0.63, 1.2, 2],
-              [0.85, 1.7, 3],
+              [0.126, 1.09, 2],
+              [0.286, 1.04, 2, 5.48, 2.34],
+              [0.48, 1.45, 2],
+              [0.75, 1.52, 2],
             ],
             walls: {
               left: {
                 lower: [[0.5, 2.6, 5]],
-                upper: [[0.5, 1.8, 4]],
+                upper: [
+                  [0.244, 1.72, 3],
+                  [0.706, 3.11, 5],
+                ],
               },
             },
             loft: ['lights'],
-            roofLights: [0.2, 0.52, 0.77],
-            stack: 'door',
-            stackIn: 1.6,
-            flank: 'hedge',
+            roofLights: [0.222, 0.442, 0.493],
+            stack: 'left',
+            stackIn: 4.65,
+            stackHigh: 1.16,
+            stackWall: 'brick:#5f4b43',
+            potColour: '#965944',
+            pots: 2,
+            garden: 'open',
+            leaves: '#747345',
             drive: 'none',
-            // Black boards in front of the hedge, round the corner with Barton Road.
+            // The black fence turns the corner in front of a clipped
+            // hedge. Leave the original path and gate clear.
             fences: [
-              ['hedge', [-11, -5.5], [0, -5.5], 1.7],
-              ['hedge', [-11, -5.5], [-11, 2], 1.7],
-              ['hedge', [-11, 2], [-9.4, 9], 1.7],
-              ['fence', [-11.6, -6.1], [6, -6.1], 1, '#2a2c2d'],
-              ['fence', [-11.6, -6.1], [-11.6, 2.1], 1, '#2a2c2d'],
-              ['fence', [-11.6, 2.1], [-10, 9], 1, '#2a2c2d'],
-            ],
-          },
-        ],
-        [
-          'w175664020',
-          'R',
-          {
-            edge: 0,
-            main: [0, 9.3],
-            depth: 12.1,
-            door: 5.3,
-            ridges: 'across',
-            ridge: 7.2,
-            side: { eaves: 2.4, garage: true },
-            walls: { left: south },
-            paint: '#2f4a3e',
-            lower: [[0.82, 2, 4]],
-            upperWindows: [
-              [0.4, 1.1, 2],
-              [0.82, 1.8, 4],
+              ['hedge', [-11, -5.5], [7.4, -5.65], 2.45],
+              ['hedge', [9.44, -5.65], [19.82, -6.04], 2.24],
+              ['hedge', [19.82, -6.04], [19.82, 7.6], 1.49],
+              ['hedge', [-11, -5.5], [-11, 2], 2.45],
+              ['hedge', [-11, 2], [-9.4, 9], 2.45],
+              ['fence', [-11.6, -6.1], [7.58, -6.25], 1.16, '#1b2121'],
+              ['fence', [9.22, -6.25], [19.9, -6.64], 1.16, '#1b2121'],
+              ['fence', [-11.6, -6.1], [-11.6, 2.1], 1.16, '#1b2121'],
+              ['fence', [-11.6, 2.1], [-10, 9], 1.16, '#1b2121'],
             ],
           },
         ],

@@ -1,0 +1,51 @@
+{
+  "id": "ref-0d6ba8c863cb9698",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/c08ecf92-4f41-d743-9fa4-880ffebbbcc0",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "deff071bac38da66a0be9cd6e8d0843d93bb5e503a03b47dcee158f0c554720e",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/civilleaf": {
+      "name": "Accessible door and guard",
+      "targets": [
+        "r9133710"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 14:06:27, 24 mm equivalent. Fit the frame of the 93 cm opening and its neighbouring fixed lights. The reader and guard are partly foreshortened. Keep the controlled entrance closed. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1594.98255204,-748.80841016],
+        "view": [-1584.5056932978778,-752.160339589093],
+        "heading": 72.2586292,
+        "pitch": -0.04658999,
+        "rollDeg": 0.05202879,
+        "vfov": 53.38681085,
+        "zoom": 1.5260974525231932,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.2760603312278622,
+        "eyeY": 11.97330746
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc5736e03a854ba8776ecf78b3046a339660cb0997e508354613b66c2250950b",
+          "elevation": 10.697247128772137,
+          "absoluteEye": 11.97330746
+        },
+        {
+          "version": "after",
+          "sha256": "4ee45dc3ea383b3507c83776cbd60071870dd66e05dac2315da647f77b9f590c",
+          "elevation": 10.697247128772137,
+          "absoluteEye": 11.97330746
+        }
+      ]
+    }
+  }
+}

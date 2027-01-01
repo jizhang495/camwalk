@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "40 Tavistock Road",
+      "source": "https://www.zoopla.co.uk/to-rent/details/65764498/",
+      "windows": "A white boarded porch contains a high horizontal light and black glazed door with a numbered sidelight. The stair window sits higher up the wall below the stepped eave. The main dormer extends over the party line to No. 38.",
+      "address": "40 Tavistock Road, Cambridge"
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "At the exposed red gable the crest reaches about 7.2 m. The slope is steeper behind it, falling to the upper windows at the rear."
+    },
+    {
+      "name": "40 Tavistock Road, drive from the front of No. 42",
+      "source": "https://homes.bidwells.co.uk/properties/tavistock-road-cambridge/rps_bid-CAM250243/",
+      "windows": "In the 2026 Bidwells listing two concrete wheel strips run between the red brick gables to a pair of garages. The pale doors of the garage on the left also appear behind No. 40 in its own listing."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Both photographs are undated. The numbered side panel and porch confirm the house. Its end wall is set back from the mapped line to leave a drive to the garages. The porch width, garage depth, upper glass and back walls are estimates. The boat is transient. Both house and garage remain private."
+  ],
+  "photoViews": [
+    "ref-32e6c0374abf82c3#streets-bp-current/tavp38",
+    "ref-5cb39bb82fa67f99#streets-bp-current/tavp40",
+    "ref-5cb39bb82fa67f99#streets-bp-current/tavp40-4x"
+  ]
+}

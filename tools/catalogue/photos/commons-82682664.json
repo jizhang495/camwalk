@@ -1,0 +1,92 @@
+{
+  "id": "commons-82682664",
+  "url": "https://commons.wikimedia.org/wiki/File:Bene%27t_House.jpg",
+  "page": 82682664,
+  "photographer": "DroitetLiberté",
+  "date": "2019-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "b448b50b7b44de584cd40af50269502736111ab3f0f08379f347228577d42dd4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Bene%27t_House.jpg",
+  "width": 3024,
+  "height": 2908,
+  "views": {
+    "streets-bc/pmp-benet": {
+      "name": "Bene’t House through the trees",
+      "targets": [
+        "w147318771"
+      ],
+      "context": [
+        "w147318967",
+        "w147318790"
+      ],
+      "cameraBlock": "B395-06",
+      "fit": "estimated",
+      "note": "Fitted to the door hood, roughcast split, east return, ground-level casements and eaves. The square crop and foreground canopy make the exact position approximate. The source photograph shows a car parked across the entrance. Source credit DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0. The Commons description gives 17 September 2019. The JPEG EXIF timestamps give 29 September 2019 at 16:25:09. The citation retains the Commons date. The exposure day is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-537.8774,-938.0376],
+        "view": [-548.6411484567021,-935.7700640772764],
+        "heading": 258.10378,
+        "pitch": 0.196778,
+        "vfov": 53.3807,
+        "zoom": 1.526300251037359,
+        "viewSize": [1080,1039],
+        "eyeHeight": 1.62,
+        "eyeY": 13.05485518245698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99a3fdbe208c7bf71581b849aad5183fc1df452b919e8e3af0c97f6b54579ca8",
+          "elevation": 11.434855182456978
+        },
+        {
+          "version": "after",
+          "sha256": "edcd0a3d15846970b29339c03e7b9fcc02bd6702192221e3fc78edd437ad7f9a",
+          "elevation": 11.434855182456978,
+          "absoluteEye": 13.05485518245698
+        }
+      ]
+    },
+    "streets-bc/pmp-benet-4x": {
+      "name": "Bene’t House through the trees · 4×",
+      "targets": [
+        "w147318771"
+      ],
+      "role": "support",
+      "context": [
+        "w147318967",
+        "w147318790"
+      ],
+      "cameraBlock": "B395-06",
+      "status": "Zoom control",
+      "note": "Detail from the same position. Check the doorway, brick dressings, fine casements, paving and lower wall. Source credit DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0. The Commons description gives 17 September 2019. The JPEG EXIF timestamps give 29 September 2019 at 16:25:09. The citation retains the Commons date. The exposure day is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-537.8774,-938.0376],
+        "view": [-548.4315866554352,-934.9377380607789],
+        "heading": 253.632,
+        "pitch": 0.044,
+        "vfov": 14.3272,
+        "zoom": 6.105208618059614,
+        "viewSize": [1080,1039],
+        "eyeHeight": 1.62,
+        "eyeY": 13.05485518245698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d79fe6d82261de035754d70358a85ddb0b74da7d9194d52086b3d31e01d4cbbc",
+          "elevation": 11.434855182456978
+        },
+        {
+          "version": "after",
+          "sha256": "c2e081425d1738be9b5bc5c7f914f9c4cd113a0420c0a672e11bc887a65e7948",
+          "elevation": 11.434855182456978,
+          "absoluteEye": 13.05485518245698
+        }
+      ]
+    }
+  }
+}

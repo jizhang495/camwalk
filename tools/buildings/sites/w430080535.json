@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "8 Gerard Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e4419026-f243-48fe-b4db-043fbcba4797",
+      "windows": "The photographed section of the terrace has brown casements, a projecting dark timber porch, a recessed opening beyond it and a shared black pipe. There is a paved forecourt at the verge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The May 2010 advert supplies the frontal reference. The 2019 survey supports the ridge line but not the precise internal boundary. The camera fit prioritises the join between the projecting bays."
+  ],
+  "photoViews": [
+    "ref-ea449557c878889a#streets-bz/gerard-road-8"
+  ]
+}

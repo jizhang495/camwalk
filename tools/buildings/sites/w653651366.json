@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cafe Trumpington",
+      "address": "77 Osprey Drive, Trumpington Meadows, Cambridge",
+      "source": "https://ratings.food.gov.uk/cy/business/1904729/cafe-trumpington-south-trumpington",
+      "windows": "The 3 March 2026 inspection names Cafe Trumpington. The September 2026 photographs show wood tables and pale upholstered seating, slatted joinery, a lit counter and a drinks fridge. Earlier La Reina branding is superseded."
+    },
+    {
+      "name": "Local centre, Unit 2",
+      "source": "https://d39qj8qlyfrchd.cloudfront.net/images/20210713/1-94127103.pdf#page=2",
+      "windows": "The Bidwells particulars distinguish the smaller 68.8 m² unit from Unit 3. Keep this separate shop beside the cycle room glazed and unbranded. No recent evidence confirms the trading name or fit-out."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://restaurantguru.com/Cafe-Trumpington-Cambridge-England",
+      "date": "2026-09-16",
+      "photographer": "John Revuelta",
+      "description": "Restaurant Guru visitor photographs. EXIF of the breakfast table view establishes the date. Wood surfaces, wall mouldings and paired chairs appear beside the window. The wider interior view shows the slat wall and ceiling strips. No images or likenesses are included in the scene."
+    },
+    {
+      "url": "https://mapcarta.com/N11735179667",
+      "description": "OpenStreetMap node 11735179667, shown on Mapcarta, places the café on the school side of the public link at the end of 13–23 Dove Drive."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37385/Local%20Centre%20JDCC%20Report.pdf#page=36",
+      "description": "Cambridge City Council, Local Centre JDCC report, pages 36–38. The indicative elevations and ground plan put the two glazed units either side of the hall, through path and cycle store. The higher end adjoins the school. Use the later photographs for finished brick and canopy colours."
+    },
+    {
+      "url": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-12/EBGCLPDGCRLSNov25.pdf#page=105",
+      "description": "The April 2025 Greater Cambridge Retail and Leisure Study confirms a food store and two smaller ground-floor units in the south block."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/southwesttrumpington_5000years/",
+      "date": "2020-05-22",
+      "photographer": "Andrew Roberts",
+      "description": "Trumpington Local History Group, TM_1961_0520. The white canopy, open passage and two rows of dark casements face the sculpture in the paved square."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The 2022 Environment Agency TL4050 last returns put the long parapet at about 10 m and the raised corner at about 11.3 m."
+    }
+  ],
+  "issues": [
+    "The former low hip and repeated windows concealed the pedestrian passage and provided no shop displays. Keep the surveyed outline and the shared wall with w620818159. The new opening follows w1250772823 between w1250772822 and w836069817. Its width, height and jamb positions are estimates.",
+    "The café sign, precise frontage widths, rear doors and counter position are estimates. No current straight-on photograph of the café frontage was found. The dated customer view supports the furnishings only. Keep the shop, store room and flats closed."
+  ],
+  "photoViews": [
+    "ref-7ee68c8fcc7497b8#streets-bd/kestrelhop",
+    "ref-f7fc967cd77cadf6#streets-bc/kestrelpark",
+    "ref-f7fc967cd77cadf6#streets-bc/kestrelpark-4x"
+  ]
+}

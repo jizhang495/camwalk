@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c6758cad-43cc-4790-bdab-4c504ad5ce6b",
+      "description": "37 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928193",
+      "description": "Mapped footprint of w869928193. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 37 Graham Road. The middle of the short terrace has a red door, pale-blue spandrel below the tall upper casement, single central dormer and a level band beneath the gutter. The photograph shows a paved approach with small pots against the wall.",
+    "Use the continuous roof section and thresholds of the two adjacent houses. Eave heights, dormer depth and the position of the pots are estimates. The private doorway stays closed."
+  ],
+  "photoViews": [
+    "ref-5a4d3423823683ba#streets-be/og37"
+  ]
+}

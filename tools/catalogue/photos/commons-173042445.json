@@ -1,0 +1,88 @@
+{
+  "id": "commons-173042445",
+  "url": "https://commons.wikimedia.org/wiki/File:1126263_II_29,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173042445,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "9c927ee7ec5cfc71da2528cdb80ff891822e4d1a9e1044b0794295f546901043",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/1126263_II_29%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg/1920px-1126263_II_29%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "width": 1920,
+  "height": 2880,
+  "views": {
+    "streets-ca/steak-gift": {
+      "name": "Typically British · shop and mansard",
+      "targets": [
+        "w191541522",
+        "w191541523",
+        "w191541529"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "June 2025 from the opposite pavement. Align the two upper sashes, pargeted panels and shopfront. The adjacent restaurant has a newer green sign and the office shows two yellow steps. The original has straighter verticals. Source credit Tilman2007 · 29 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-26.802,-602.442],
+        "view": [-27.00453401448951,-613.4401352952659],
+        "heading": 358.945,
+        "pitch": 0.22029,
+        "vfov": 53.467,
+        "zoom": 1.5234402249641663,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.7552870949506767,
+        "eyeY": 4.091
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ec914117cf9b1f94b55c09b24622b8e98c52ab6559ef07b43d6dda4e9b0fc8c",
+          "elevation": 2.3357129050493235,
+          "absoluteEye": 4.091
+        },
+        {
+          "version": "after",
+          "sha256": "cb13ea5063c82d1821c1d33bafd79fcc05e4e239e31640e4b34644bcb40df5fa",
+          "elevation": 2.3357129050493235,
+          "absoluteEye": 4.091
+        }
+      ]
+    },
+    "streets-ca/steak-gift-4x": {
+      "name": "Typically British · window display",
+      "targets": [
+        "w191541522"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Frame the left display lights with the Union flag, checked scarves and gift shelves. Source credit Tilman2007 · 29 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-26.802,-602.442],
+        "view": [-27.33244410968627,-613.4292029673843],
+        "heading": 357.236,
+        "pitch": -0.02063,
+        "vfov": 14.354,
+        "zoom": 6.09368995627856,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.7552870949506767,
+        "eyeY": 4.091
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "59b01054a3d20012e230f58bf6a7c99721b824bbcb68040f3ffb738fcc7bab65",
+          "elevation": 2.3357129050493235,
+          "absoluteEye": 4.091
+        },
+        {
+          "version": "after",
+          "sha256": "39e5ec5a1e953e8b9b24bcd721d411c5d0b358cb8147dc27d81b90530bd92028",
+          "elevation": 2.3357129050493235,
+          "absoluteEye": 4.091
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-3dd2ed64b2f4c8e3",
+  "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/18559895/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cf9592b374bc916fa94c2cd7b84c5c27bdc7bbf727dd8d32e9dfbe70e7539454",
+  "width": 1024,
+  "height": 576,
+  "views": {
+    "streets-ce/pae6": {
+      "name": "Hereward Road junction from the south-west",
+      "targets": [
+        "w389554568",
+        "w389556891"
+      ],
+      "context": [
+        "w389554555",
+        "w389554559",
+        "w389556894",
+        "w389556987"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Undated property photograph. Low aerial at about 10.8 m. Both street elevations, lower garage range with paired solar panels and the foot of the fenced corner are clear. The five distant gables behind the green provide a second check. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-829.991,3631.78],
+        "view": [-819.4662180222375,3628.58172478974],
+        "heading": 73.097,
+        "pitch": -0.183958,
+        "rollDeg": 0.035,
+        "vfov": 53.46,
+        "zoom": 1.523671889726961,
+        "viewSize": [1280,720],
+        "eyeHeight": 10.780450968146322,
+        "eyeY": 20.68
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f0a6950e38b4e4486d2440269c9e0c2b3ad5b4cfdba801ada9c3a81293ee856",
+          "elevation": 9.899549031853677,
+          "absoluteEye": 20.68
+        },
+        {
+          "version": "after",
+          "sha256": "09d060785cd1ac1fe953d0c6c0ddc15173e4c8f9374e20b331e3276cbd7e4d76",
+          "elevation": 9.899549031853677,
+          "absoluteEye": 20.68
+        }
+      ]
+    }
+  }
+}

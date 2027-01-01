@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Dalegarth, south-east block on Hurst Park Avenue",
+      "source": "https://www.onthemarket.com/details/16334713/",
+      "windows": "Three storeys between red brick piers. The tall ground-floor pair frames the end of a pale plinth. The two tile-hung storeys carry wide end casements and narrower pairs linked by white infill. Small white nameplate in the first intervening bay, two downpipes on red brick and dark fascia above."
+    },
+    {
+      "name": "Corner facing Milton Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4100690.html",
+      "windows": "The photograph on 10 April 2000 shows a window strip between buff and red brick panels, a second white plate around the return, a thin dark roof edge and the off-centre wide panes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4555 and TL4560. Level roof around 8.4 m above the lower ground near the corner."
+    }
+  ],
+  "issues": [
+    "The Hockeys listing gives no capture date. It shows a staked sapling, slim lighting column and low planting in place of the older tree and rail. The loose summer hedge, window divisions and tile pattern are approximations. The shared door and courtyard side are estimates. The flats remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-625654a1526657b2#streets-bu/dalegarth2000",
+    "ref-7e576cd09affdd36#streets-bu/dalegarth",
+    "ref-7e576cd09affdd36#streets-bu/dalegarth-4x",
+    "ref-8df92c1ef3d92b07#streets-by/hurstbend"
+  ]
+}

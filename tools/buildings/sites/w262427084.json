@@ -1,0 +1,43 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0ddef4af-d956-4ad6-a776-94e91c7d1133",
+      "description": "Daniela K Photography via Rightmove. 9 May 2025, from EXIF. Looking past 17–39 Aster Way towards 8–22 Cornell Court in the right background."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c914619e-40d5-4680-9009-13501680cb90",
+      "description": "37 Aster Way via Rightmove. Undated. Vehicle forecourt, paired doors and overhead canopy."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/11fe4d1f-aea4-4f93-bfc5-d6e40eaaab80",
+      "description": "25 Aster Way via Rightmove. Undated. Green-facing elevation and planting edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262427084",
+      "description": "Mapped footprint of w262427084. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1394192795",
+      "description": "Pedestrian approach alongside the flats."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205970400",
+      "description": "Service entrance between the hedge and the rear parking."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 17–39 Aster Way. The three-storey corner has pale brick shoulders, bowed render panels and dark casements. The lower steel balconies turn around the corners over hedges. The higher platforms stand above the central doors and planting. The shared paths remain open outside the hedge.",
+    "The south-east stair recess, roof drainage and parking dimensions are estimates. The car positions follow the archive forecourt view. The entrance remains private."
+  ],
+  "photoViews": [
+    "ref-94e2931d14cbcba2#streets-bp-current/oa25",
+    "ref-a8bddebd862437dd#streets-bp-current/oa37",
+    "ref-cbcba85a6ff6d3d3#streets-bp-current/oa39"
+  ]
+}

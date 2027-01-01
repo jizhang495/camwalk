@@ -1,0 +1,52 @@
+{
+  "id": "ref-5c96664d17efcd2b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/674a6a39-c1cb-4f9b-9fc1-3046ee19dfc3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a954e1c31/82631645/a954e1c312052dce4adaf8b00e187497_max_656x437.jpg"
+  ],
+  "date": "2019-05-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "251134a8f6caecab6ae6dd7185461b4d1228e1745106f2b5a0948af5ff8ea509",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bk/ger-50": {
+      "name": "Green End Road at No. 50",
+      "targets": [
+        "w131219901",
+        "w876585932"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "The recessed centre door, low eaves, paired bowed windows, ridge and shared chimney align this gravel drive. Listed June to December 2019. The original and digitized EXIF stamps indicate 21 May 2019. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2082.6608,-2389.6162],
+        "view": [2092.3304253256133,-2394.860086541704],
+        "heading": 61.5288,
+        "pitch": -0.07158,
+        "vfov": 71.542,
+        "zoom": 1.0650609337583052,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 5.33674284832478
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0646c74326601deab3361225b7626419e1304e72d91fa4e5c937f229154aae27",
+          "elevation": 3.71674284832478
+        },
+        {
+          "version": "after",
+          "sha256": "60da8633d18d8ad8e5262d3ff71414c46e55f87e023dd41ebc6fc912cc8c8b86",
+          "elevation": 3.71674284832478,
+          "absoluteEye": 5.33674284832478
+        }
+      ]
+    }
+  }
+}

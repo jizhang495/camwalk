@@ -7,6 +7,48 @@
     }
   ],
   "issues": [
-    "No photograph shows the middle of the front, so its division into two bands of six lights is an estimate. The long rear range follows the 2022 lidar surface with estimated windows. The shop carries no name."
+    "The Cheffins letting photograph fills the former gap in the middle of the frontage. It shows three lights either side of recessed double doors, a projecting brick pier, and layered blue panels. Retain the tiled roof, dark metal windows and long rear range based on the 2022 lidar surface.",
+    "The 2026–27 U3AC directions still describe Wildwood as closed. An application for Megan’s in February 2026 does not establish occupation. Retain the inset doors and blue fittings without asserting a trading name. Room depth, surviving interior fittings and the current state of the fascia are estimates.",
+    "The main entrance to U3AC remains closed. The two yellow steps, handrail and bell are based on the gift shop view and U3AC access information. Upper rooms and the rear courtyard are outside this assessment."
+  ],
+  "references": [
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/de7a73e78c2ab3ef74997841adbd8eae-letting385486.pdf#page=1",
+      "description": "Cheffins, letting particulars for 27–28 Bridge Street. The undated cover photograph shows the former frontage, the two sets of triple lights and the recessed entrance."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126263_II_29,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. Typically British, the dark sign and pale column bases of the Chinese Canteen and the western steps and handrail of 27–28."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1331842_II_25_AND_26,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. Kobe’s green, gold and orange shopfront. Two dormers and the coved cornice above, two topiaries on the paving and a covered way next to Côte."
+    },
+    {
+      "url": "https://www.u3ac.org.uk/programme-final-for-website/#page=2",
+      "description": "University of the Third Age in Cambridge, 2026–27 programme, page 2. Printed in June 2026. Names the gift shop and the closed restaurant and describes the steps, bell and portable ramp."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260225/179/TAX11LDXL2500/uxu9nbxj6w62urnc.pdf#page=1",
+      "description": "Heritage statement dated 19 February 2026. Proposed replacement of the former Wildwood ground floor restaurant. No later confirmation of a completed change of operator was found."
+    },
+    {
+      "url": "https://www.cheffins.co.uk/about/news/view,cheffins-secures-new-restaurant-and-deli-occupiers-for-magdalene-and-sidney_1820.htm",
+      "description": "Cheffins’ account of the new Quayside lettings describes a Bridge Street unit under offer to Megan’s. It gives no street number or opening date."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-173042445#streets-ca/steak-gift",
+    "ref-098037a2481ee459#streets-ca/steak-office",
+    "ref-098037a2481ee459#streets-ca/steak-office-4x"
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "id": "ref-4e160d35d5c0787a",
+  "url": "https://coulson.co.uk/project/chartwell-house-cambridge/",
+  "aliases": [
+    "https://coulson.co.uk/wp-content/uploads/2023/02/picture-no.-31.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bb23249310c36b1989471e06932afba41dfb97a403c68d6d063b067992029610",
+  "width": 1100,
+  "height": 733,
+  "views": {
+    "streets-bj/chartwell": {
+      "name": "Chartwell House · View from across Newmarket Road",
+      "targets": [
+        "w169994348"
+      ],
+      "context": [
+        "n5694055102",
+        "w169994347",
+        "w31278731"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "The contractor’s case study shows the completed dormers, clipped east gable, canopied upper balcony and the neighbouring salon at 618. The photograph appears corrected for perspective. The fitted height is about 2.57 m over the opposite verge. The image date is unknown. Omit temporary letting boards and construction fencing. Source credit Coulson Building Group · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3009.28502,-940.21257],
+        "view": [3002.3477976864906,-931.6758875897805],
+        "heading": 219.09858,
+        "pitch": -0.00444782,
+        "rollDeg": -0.01468,
+        "vfov": 40.31474,
+        "zoom": 2.090331720961875,
+        "viewSize": [1100,733],
+        "eyeHeight": 2.569618708326818,
+        "eyeY": 10.79215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "147785ad79432d2fd4ca7cce1233f35f1ac45fe3b62da3ce31f8d02f2a73db98",
+          "elevation": 8.222531291673182,
+          "absoluteEye": 10.79215
+        },
+        {
+          "version": "after",
+          "sha256": "f8045fb4a7445f26f9f8acdec4dba3c2e8a29754b14659a20d229683bb7c98c5",
+          "elevation": 8.222531291673182,
+          "absoluteEye": 10.79215
+        }
+      ]
+    },
+    "streets-bj/chartwell-4x": {
+      "name": "Chartwell House · Porch and salon · 4×",
+      "targets": [
+        "w169994348"
+      ],
+      "role": "support",
+      "context": [
+        "n5694055102",
+        "w169994347",
+        "w31278731"
+      ],
+      "cameraBlock": "B397",
+      "status": "Zoom control",
+      "note": "Turned towards the porch and salon from the matched position, to check the openings and the junction with the west slate roof. Source credit Coulson Building Group · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3009.28502,-940.21257],
+        "view": [2999.810023745342,-934.6246861452462],
+        "heading": 239.47,
+        "pitch": -0.00444782,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1100,733],
+        "eyeHeight": 2.569618708326818,
+        "eyeY": 10.79215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a6b0776990a02a765ea8dc1ed3f43a520c8d533ec8f59d2ff8ca1547ed6ad76",
+          "elevation": 8.222531291673182,
+          "absoluteEye": 10.79215
+        },
+        {
+          "version": "after",
+          "sha256": "b5ad3c2911a7bcebda334d5cbf946b8a9c81124fe7c8502be18a52cf7446b27e",
+          "elevation": 8.222531291673182,
+          "absoluteEye": 10.79215
+        }
+      ]
+    }
+  }
+}

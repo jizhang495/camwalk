@@ -1,0 +1,50 @@
+{
+  "id": "ref-f7c04fa90b113e9e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/854c6860-6704-4915-842f-4974ade8d1ea",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/fd88312cf/159609623/fd88312cf8f307a9458a6b499fd90bac_max_296x197.jpeg"
+  ],
+  "date": "2024-08-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b7547ca59377823cafe426d0cbfbd43d62f53b6407c90b16f2e55499f6c67d8",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bx/ploughsquare": {
+      "name": "203 Osprey Drive from the play area",
+      "targets": [
+        "w694358302"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "A near-frontal view of the long gallery beside the play area. The width between the corner columns, the positions of the stair piers and both coping heights set the framing. Upper-storey perspective correction and the planting bed are approximate. The EXIF exposure timestamp is 1 August 2024 at 12:23:23. Source credit Rightmove · 203 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-929.617,4184.544],
+        "view": [-933.8112590160387,4174.375018177498],
+        "heading": 337.586,
+        "pitch": 0.0436,
+        "rollDeg": 0,
+        "vfov": 53.011,
+        "zoom": 1.5386499446025865,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.9801607429385175,
+        "eyeY": 13.542
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b35aaed68dd12b8080920c364f19d78f1583d69bb84e7df6b99bdfb21a10c0ec",
+          "elevation": 11.561839257061482,
+          "absoluteEye": 13.542
+        },
+        {
+          "version": "after",
+          "sha256": "68139cfb95a2271f47b91f96812e504240953ef22948d2c27839eb307346ddbe",
+          "elevation": 11.561839257061482,
+          "absoluteEye": 13.542
+        }
+      ]
+    }
+  }
+}

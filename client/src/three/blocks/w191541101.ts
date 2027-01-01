@@ -4,17 +4,10 @@ import type { Kit } from '../kit'
 import { footway, front, planes, sides, type Light } from '../regional/bridgeLaneParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
-import {
-  barWindow,
-  basket,
-  dark,
-  gilt,
-  green,
-  hangingSign,
-  lantern,
-  rect,
-  windowBox,
-} from '../regional/mitreParts'
+import { barWindow, basket, dark, lantern, rect, windowBox } from '../regional/mitreParts'
+import { baronSign } from '../regional/blackmoorSigns'
+import { baronDoor, baronRoom, baronLights } from '../regional/blackmoorPubs'
+import { bead } from '../regional/shopProps'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
@@ -67,9 +60,15 @@ const model: BuildingDetail = {
         },
       ])
       front(k, w, low, parapet, paint, lights)
-      k.box(w / 2, 9.55, 0.02, w, 0.07, 0.07, paint)
+      for (const x of [1.546, w - 1.546]) k.box(x, 9.55, 0.027, 3.08, 0.07, 0.085, paint)
       k.box(w / 2, parapet + 0.04, -0.1, w + 0.04, 0.09, 0.38, '#e4e1d8')
-      for (const x of [1.4, 6.3]) windowBox(k, x, 4, 1.1, '#3c3a35', x > 3 ? 2 : 0)
+      for (const x of [1.4, 6.3]) {
+        windowBox(k, x, 4, 1.1, '#3c3a35', x > 3 ? 2 : 0)
+        for (const i of [-2, -1, 0, 1, 2]) {
+          const h = 4.322 + 0.09 * Math.cos(i * 2)
+          bead(k, x + i * 0.157, h, 0.273, 0.081, 0.069, 0.082, x > 3 ? '#a2325a' : '#d89830')
+        }
+      }
 
       // Brick piers and white bar windows below the board.
       const [sill, high] = [foot + 0.85, 1.75]
@@ -79,41 +78,49 @@ const model: BuildingDetail = {
         rect(4.8, sill, 6.9, sill + high),
         rect(door.x - door.w / 2, foot, door.x + door.w / 2, foot + door.h),
       ]
-      plate(k, rect(0, base, w, low), holes, 'brick:#c9a084')
-      barWindow(k, 1.6, sill, 2.1, high)
-      barWindow(k, 5.85, sill, 2.1, high)
-      k.box(w / 2, foot + 0.18, 0.03, w, 0.42, 0.08, dark)
-      // Timber door case with a dark lobby.
-      k.box(door.x, foot + door.h / 2, -0.75, door.w, door.h, 0.03, '#1c1917')
+      plate(k, rect(0, base, w, low), holes, 'stock:#b09283')
+      for (const x of [1.6, 5.85]) {
+        barWindow(k, x, sill, 2.1, high, -0.12, true)
+        baronLights(k, x, sill)
+        k.at(0, 0, -0.081, 0, () => windowBox(k, x, sill - 0.298, 1.648, '#443626'))
+      }
+      for (const [a, b] of [
+        [0, door.x - door.w / 2],
+        [door.x + door.w / 2, w],
+      ])
+        k.box((a + b) / 2, foot + 0.18, 0.03, b - a, 0.42, 0.08, dark)
+      baronRoom(k, foot)
+      baronDoor(k, door.x, foot)
       for (const s of sides) {
         k.box(door.x + s * (door.w / 2 + 0.17), foot + 1.24, 0.06, 0.34, 2.5, 0.16, 'matte:#a98256')
         k.box(door.x + s * (door.w / 2 + 0.17), foot + 1.3, 0.15, 0.2, 1.9, 0.02, 'matte:#94703f')
         k.box(door.x + s * (door.w / 2 - 0.02), foot + 1.21, -0.36, 0.04, door.h, 0.76, 'matte:#5f4630')
       }
       k.box(door.x, foot + door.h, -0.36, door.w, 0.04, 0.76, 'matte:#4c3826')
-      k.box(door.x - 0.32, foot + 1.02, -0.6, 0.06, 2, 0.5, green)
+      k.box(door.x, foot + 2.432, 0.025, 1.821, 0.102, 0.328, '#b18e62')
       k.box(door.x, foot + 0.03, -0.3, door.w, 0.08, 0.95, 'stone:#b5ab97')
       // Name board, which every photograph of the street shows.
       const y = 3
-      k.box(w / 2, y, 0.09, w, 0.62, 0.2, green)
+      k.box(w / 2, y, 0.09, w, 0.62, 0.2, 'enamel:#10624f')
+      for (const s of sides) k.box(w / 2, y + s * 0.267, 0.193, w - 0.473, 0.015, 0.013, '#876638')
       k.box(w / 2, y + 0.36, 0.17, w + 0.04, 0.12, 0.38, dark)
       k.box(w / 2, y - 0.35, 0.12, w, 0.09, 0.26, dark)
       for (const x of [0.17, w - 0.17]) {
         k.box(x, foot + 1.34, 0.06, 0.3, 2.7, 0.14, dark)
         k.box(x, y, 0.2, 0.3, 0.66, 0.1, dark)
       }
-      k.sign(w / 2 + 0.05, y, 0.197, 4.9, 0.46, 'THE BARON OF BEEF', 'transparent', gilt, 0, {
+      k.sign(w / 2, y, 0.204, 4.91, 0.447, 'THE BARON OF BEEF', 'transparent', '#d9986f', 0, {
         border: false,
         weight: 600,
-        height: 0.78,
-        tracking: 0.05,
-        font: 'Georgia, serif',
+        height: 0.81,
+        tracking: 0.062,
+        font: 'Arial, sans-serif',
         pixelsPerMetre: 260,
       })
-      hangingSign(k, 4.35, 4.95, 0.85, 1.05, '#2a3f35', gilt)
+      baronSign(k)
       lantern(k, 0.35, 4.35, 0.5, 1.15)
       lantern(k, w - 0.35, 4.35, 0.5, 1.15)
-      basket(k, 2.98, 2.3, 0.36)
+      basket(k, 0.441, 2.3, 0.36)
       basket(k, 7.2, 2.3, 0.36)
       downpipe(k, 0.12, low + 0.1, parapet - 0.6, '#2b2d2e', 0.08)
     })

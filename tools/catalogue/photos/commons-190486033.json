@@ -1,0 +1,107 @@
+{
+  "id": "commons-190486033",
+  "url": "https://commons.wikimedia.org/wiki/File:Cattle_back_on_Ditton_Meadows_-_geograph.org.uk_-_8279205.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8279205"
+  ],
+  "page": 190486033,
+  "photographer": "John Sutton",
+  "date": "2026-03-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "88a483408937093b783ed0be598b62a9736254b98b9f89447625663a407d0539",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Cattle_back_on_Ditton_Meadows_-_geograph.org.uk_-_8279205.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-ce/dittoncattle": {
+      "name": "Cattle on Ditton Meadows from beside the Chisholm Trail",
+      "targets": [
+        "w143619731"
+      ],
+      "context": [
+        "w131037271",
+        "w131037289",
+        "w131037276",
+        "w1039418256",
+        "w147135385",
+        "w1190510316"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "East across the grazed field from the south approach to Abbey–Chesterton Bridge. Fit the Fen View Court and White House rooflines with John Sutton’s 6.561 mm EXIF and a standing eye. The estimated camera is about 25 m from the recorded grid position. The cattle had returned in late March. Compare the loose groups of resting stock and patches of taller pasture. Their positions and markings vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2666.88,-1700.647],
+        "view": [2676.2235337478455,-1706.4520303274724],
+        "heading": 58.14779,
+        "pitch": 0.041339,
+        "rollDeg": 0.0774,
+        "vfov": 35.11721,
+        "zoom": 2.4249985668208653,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.6259008338265128,
+        "eyeY": 2.15
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4dadf7af8d7066c7a6f35025eb6039eaa01f21510ca75e3720829391f85afef",
+          "elevation": 0.5240991661734871,
+          "absoluteEye": 2.15
+        },
+        {
+          "version": "after",
+          "sha256": "a5712275176a7ff852db646db0303f739af2bc6c225ef5d4b03ed5440e966ec8",
+          "elevation": 0.5240991661734871,
+          "absoluteEye": 2.15
+        }
+      ]
+    },
+    "streets-ce/dittoncattle-4x": {
+      "name": "Ditton Meadows, resting herd",
+      "targets": [
+        "w143619731"
+      ],
+      "role": "support",
+      "context": [
+        "w131037271",
+        "w131037289",
+        "w131037276",
+        "w1039418256",
+        "w147135385",
+        "w1190510316"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "The central group below the line of trees. Match the dark backs and white faces of the resting cattle, with one standing grazer just behind. Retain both grass paths through the pasture.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2666.88,-1700.647],
+        "view": [2676.2283380297235,-1706.444290408633],
+        "heading": 58.19524,
+        "pitch": -0.023486,
+        "rollDeg": 0.0774,
+        "vfov": 9.04603,
+        "zoom": 9.699997530660863,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.6259008338265128,
+        "eyeY": 2.15
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f150339c2f04b708fadbafd743a1172bb598dcc92526a276a2063b6804e35e6",
+          "elevation": 0.5240991661734871,
+          "absoluteEye": 2.15
+        },
+        {
+          "version": "after",
+          "sha256": "bca485aa64243972e39abe070d9204d60ac9fa056ae8657886cf3f030c3feae7",
+          "elevation": 0.5240991661734871,
+          "absoluteEye": 2.15
+        }
+      ]
+    }
+  }
+}

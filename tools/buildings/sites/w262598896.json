@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+      "description": "29 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Brick terrace and planting along the busway."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0f52e23d-6348-4de3-aeda-aebbae2b6ac8",
+      "description": "37 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Yellow and blue doors at the second arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6472f28b-2670-40b2-a750-5d7528b5d610",
+      "description": "49 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Light bay and top-floor render at the eastern end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262598896",
+      "description": "Mapped footprint of w262598896. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 43 Sweetpea Way. The wider half of the pair is continuous with no. 41 and changes depth at no. 45. The roof follows the surveyed ridge and the entry is handed toward the shared path.",
+    "Direct evidence is limited to the distant profile. The lintels, colours and private rear use the facing group as a guide."
+  ]
+}

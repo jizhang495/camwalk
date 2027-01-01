@@ -1,12 +1,95 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Wilde Aparthotel, Park Street",
       "source": "https://gilbert-ash.com/projects/hotels-leisure/park-street-staycity-aparthotel-cambridge",
-      "windows": "The contractor’s photographs of the finished building, summer 2025, show three buff brick bays between ribbed stone ones on Round Church Street, each with two rows of square windows, a chequer of projecting headers and a stone frame on the third floor; eight bays of square windows under a zinc mansard on Park Street; and four bays over the mouth of the car park. The architect’s page shows New Jordan’s Yard with its cream frames, white render and glazed link. https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge"
+      "windows": "The contractor’s photographs of the finished building, summer 2025, show three buff brick bays between ribbed stone ones on Round Church Street, each with two rows of square windows, a chequer of projecting headers and a stone frame on the third floor. They show eight bays of square windows under a zinc mansard on Park Street and four bays over the mouth of the car park. The architect’s page shows New Jordan’s Yard with its cream frames, white render and glazed link. https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge"
     }
   ],
   "issues": [
-    "The height survey of 2022 shows the old car park, so all heights are estimates of 3.65 m for the ground floor and 2.75 m for each floor above. The walls towards Portugal Place, Blackmoor Head Yard and Jordan’s Yard have not been photographed: their windows, heights and the open floor with its piers are estimates that follow the mapped ways. The mouth of the car park is closed behind its barriers."
+    "Cambridge 2000 photographed the Park Street splay on 10 July 2025, four days before opening. The occupied view by Studio Moren confirms the broad lounge window, yellow chair and brick door surround. The surround is about two fifths of the width of the splay. Temporary window coverings are omitted.",
+    "The three brick panels, stone ribs, zinc roofs, rounded ends, court grid, cut lettering and separate parking signs already followed the photographs. The timber bench, table positions and pedestrian routes are retained.",
+    "A tall light with a low curtain stands between the brickwork and the large terrace doors. Its position relative to the pale grid connects the architect’s court photograph with Wilde’s view from the lounge. A second interior photograph places the bar beside tall windows with a long corner seat beyond it.",
+    "The hotel remains closed to players. Views into reception and Oscar’s are through the glass. Room depth, the positions of the counter, shop shelves, seats and reception, and the sizes of the saplings in the bed are estimated.",
+    "The central mullion divides two full-height panes on each of the four upper crossings. The public walk remains open through New Jordan’s Yard and retains 3 m headroom under the link. The car park is in use. Its vehicle barriers are retained.",
+    "The 2022 height survey predates the aparthotel. Retained estimates allow 3.65 m for the ground floor and 2.75 m for each floor above. Heights, windows and the piers of the open floor towards Portugal Place, Blackmoor Head Yard and Jordan’s Yard follow the mapped ways where photographs are lacking."
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P71010802o.html",
+      "date": "2025-07-10",
+      "description": "Cambridge 2000 shows the entrance from Park Street, the loading bay and covered glazing on Round Church Street. The page gives an opening date of 14 July 2025."
+    },
+    {
+      "url": "https://www.wilde.com/oscars-cambridge",
+      "description": "Wilde identifies Oscar’s as the Cambridge hotel’s café and lounge, with a U-shaped bar, banquettes, all-day service and a courtyard terrace."
+    },
+    {
+      "url": "https://www.wilde.com/cambridge/city-centre",
+      "description": "The operator describes reception, the small produce shop, the lounge and the outdoor terrace. Current photographs establish the finishes."
+    },
+    {
+      "url": "https://cdn.staycity.com/media/robdb4jw/lobby-chains-retouched-2.jpeg?format=webp&height=400&quality=70&width=400",
+      "description": "Tall stools with pale striped upholstery run along a dark counter. A long banquette with muted orange cushions lines the corner under a large pendant."
+    },
+    {
+      "url": "https://cdn.staycity.com/media/4j0jalru/cambridge-27.jpg?format=webp&height=400&quality=70&width=400",
+      "description": "Low seating, shaded table lamps and a pendant near the terrace doors. The pale lower blinds run across the end window."
+    },
+    {
+      "url": "https://cdn.staycity.com/media/rbljtrbq/foh-2.jpg?format=webp&height=300&quality=70&width=400",
+      "description": "Oscar’s corner seating in the lounge. The current operator photograph shows a low table opposite a continuous upholstered seat."
+    },
+    {
+      "url": "https://www.marickrealestate.com/project/cambridge-park-street/",
+      "description": "Marick confirms the central courtyard is publicly accessible and connects Jordan’s Yard with Park Street."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/park-street-car-park",
+      "description": "Cambridge City Council identifies the separate cycle park and payment at the car park exit."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s48445/191159FUL%2520-%2520Report.pdf#page=4",
+      "description": "Section 2.2 places the reception, café, lounge, gym and service areas on the ground floor. The planning report predates the final arrangement."
+    },
+    {
+      "url": "https://studiomoren.co.uk/media/pages/work/wilde-aparthotel-by-staycity-cambridge/2ea315a367-1774447091/studio-moren-wilde-aparthotel-by-staycity-new-jordan-yard-courtyard-view-840x-q80.jpg",
+      "description": "Studio Moren shows New Jordan’s Yard with a glazed link, the pale grid, a separate curtain behind the tall window beside the grid, a planted bench and three striped parasols."
+    },
+    {
+      "url": "https://studiomoren.co.uk/media/pages/work/wilde-aparthotel-by-staycity-cambridge/88f85e6e59-1774447167/studio-moren-wilde-aparthotel-by-staycity-new-jordan-yard-glazed-bridge-840x-q80.jpg",
+      "description": "On each of four levels above the public passage a single mullion separates two full-height panes. The rooms opposite are visible through the bridge."
+    },
+    {
+      "url": "https://studiomoren.co.uk/media/pages/work/wilde-aparthotel-by-staycity-cambridge/9ba16ad143-1774446776/studio-moren-wilde-aparthotel-by-staycity-new-jordan-yard-street-view-cover-840x-q80.jpg",
+      "description": "Studio Moren shows the Park Street entrance in use with dark louvres, a brick surround about two fifths of the width of the splay and a broad clear pane beside the doors."
+    },
+    {
+      "url": "https://gilbertash.ams3.digitaloceanspaces.com/uploads/_1280x1140_Fit_center-center_80_none/CD8_1261_LR.jpg",
+      "description": "A contractor’s photograph of the middle bay on Round Church Street with nine rows of projecting headers across the face."
+    },
+    {
+      "url": "https://gilbertash.ams3.digitaloceanspaces.com/uploads/_1280x1140_Fit_center-center_80_none/CD8_1137-HDR_LR.jpg",
+      "description": "The upper hotel link has green returns and a dark soffit with downlights. This image does not show the ground-level approach."
+    },
+    {
+      "url": "https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge",
+      "description": "Studio Moren records the hotel, glazed link and courtyard. The current terrace and shop window details follow these completed elevations."
+    }
+  ],
+  "photoViews": [
+    "ref-70c034b35c72c4f3#streets-bo/wde-oscars-terrace",
+    "ref-859c75894818160b#streets-bo/wde-oscars-bar",
+    "ref-a0e7dd04cafa8b62#streets-bo/wde-park",
+    "ref-a0e7dd04cafa8b62#streets-bo/wde-park-4x",
+    "ref-cd45ea17e437beff#streets-bo/wde-headers",
+    "ref-d9cc17cf23c68cc0#streets-bo/wde-link",
+    "ref-f581bab7f3c2cecd#streets-bo/wde-yard"
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "id": "ref-885f319dbe736119",
+  "url": "https://www.rightmove.co.uk/house-prices/details/438bb0bb-5c92-473d-94bf-cd5fdd0e8dab",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9d4dfbf57/58991809/9d4dfbf5715266bd2ad2ed9dc8dbe590.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ff348adf66080c63d694d66a85163c0d843d48998bb9d37d77487b7ea6354090",
+  "width": 1024,
+  "height": 693,
+  "views": {
+    "streets-ca/oie10": {
+      "name": "Iceni Way · two covered drives and timber bay",
+      "targets": [
+        "w262226512",
+        "w262226511",
+        "w192671135",
+        "w262296069"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Fitted at the bend to the eaves, solar array, two open drives and black railings. Bay offset is estimated. No. 12 flank at the left margin. The open garage seen through the left drive confirms the low roof and alignment but gives no right of access. Source credit 10 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-36.993071,-3167.592411],
+        "view": [-45.87911509403473,-3174.076099792568],
+        "heading": 306.116304,
+        "pitch": 0.159056,
+        "vfov": 60.279388,
+        "zoom": 1.3215974415112826,
+        "viewSize": [1024,693],
+        "eyeHeight": 1.7000002670288072,
+        "eyeY": 9.1
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3deb27e3744b5b901d5b4bcd21a618305a9bc6f483e1a1719aab1fb28f8c1e85",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.1
+        },
+        {
+          "version": "after",
+          "sha256": "bc360f967b3ae71523c8277ed5b09cecbeaab9148ce975987b9d52ec3ae28cb1",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.1
+        }
+      ]
+    }
+  }
+}

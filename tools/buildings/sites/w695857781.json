@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Mount Pleasant Halls, Block B, end of the service court",
+      "source": "https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/",
+      "windows": "The partly obscured end of the four-storey red range has deep dark-framed openings with solid lower panels. A low wall follows the higher terrace in the developer’s image."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/",
+      "description": "Howard Group and Osborne, undated completion photograph. The night view shows the dark ground floor under G, low pale seats, railings and the end of B. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=14",
+      "description": "The college distinguishes Blocks A and B from C, D, E, F and G in its fire assembly arrangements. Names in the planning application differ from the current letters."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council application 16/1389/FUL, sections 2.7–2.9 and 8.17–8.22. These are proposals. The photographs and December 2019 Environment Agency surface take precedence for the built scheme."
+    }
+  ],
+  "issues": [
+    "The old four-storey outline and central access already agreed with the survey and the available views. The finish and joinery follow nearby Block G. The planning report calls this block B2.",
+    "Only part of the range is visible in the undated view. The position of the doors, stairs, roof plant and windows along the other elevations are estimates. The terrace wall is omitted at the service turning and no rooms are open."
+  ],
+  "photoViews": [
+    "ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"
+  ]
+}

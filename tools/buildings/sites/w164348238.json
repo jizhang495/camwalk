@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "frontages": [
     {
       "name": "Schlumberger Gould Research Centre",
@@ -15,17 +21,39 @@
       "name": "Membrane seen across the east field",
       "source": "https://commons.wikimedia.org/wiki/File:Horses_grazing_by_the_Schlumberger_building_-_geograph.org.uk_-_7362881.jpg",
       "windows": "Hugh Venables, 15 December 2022, Geograph 7362881. Looking northwest, the three raised bays sit between dark pairs of masts. Paired folds run down each skirt to a horizontal joint. Low winter sun lights the south end and leaves much of the east face in shade."
+    },
+    {
+      "name": "Eastern office range",
+      "source": "https://www.geograph.org.uk/photo/600911",
+      "windows": "Hugh Venables, 23 September 2007. The view southwest shows paired lights, dark steelwork and intermittent blinds below the Pratt trusses. The roof folds, cables and frame divisions agree with the December 2022 photograph, which partly obscures the windows. The undated Hopkins photographs scr-db-n6 and scr-db-n7 show the roof lattice, crossed ties, partition, desk and shelving."
+    },
+    {
+      "name": "Winter Garden and Test Station",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1438644",
+      "windows": "The listing records office posts on a 3.6 m grid, escape doors at each truss, aluminium steps, ribbed end walls, a central south door and a loading entrance facing the yard. The glazed partition separates the staff dining area from the Test Station. The undated Hopkins photograph scr-dg-n4 shows polished tiles, planted trees and glass tables with light chairs."
+    },
+    {
+      "name": "East field and retaining edge",
+      "source": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2025-11/EBGCLPGCHIAP1PFDec25.pdf#page=18",
+      "windows": "The West Cambridge heritage assessment records open ground immediately east and west of the laboratory. In the 2022 photograph a broken line of shrubs screens the foot of the building. Historic England describes the embanked concrete wall rising northwards towards the service yard."
     }
   ],
   "issues": [
-    "The 3.7–5.4 m Environment Agency range represents the side wings. The model fits three equal bays between the mapped end walls, giving about 19.4 m of fabric per bay against TensiNet’s nominal 18 m.",
-    "Fold heights, fabric bow, seam widths, cable connections and colours are estimates. The west side mirrors the photographed east side. Glazing divisions and recesses remain approximate. The High Cross camera gives no access to the private site."
+    "The 3.7–5.4 m Environment Agency range represents the side wings. The 2022 composite on TL4055 uses flight P_10771 of 11 December 2019. The office decks are close to 25.15 m OD, about 4.56 m above the model datum. The three equal bays between mapped end walls each give about 19.4 m of fabric against TensiNet’s nominal 18 m.",
+    "Fold heights, fabric bow, seam widths, cable connections and colours are estimates. The west side mirrors the photographed east side. The office grid fits the mapped ends. The escapes are recessed to keep the outer grass clear. Exact stair positions, loading doors, glazing divisions, blind drops and room assignments are uncertain.",
+    "Only a few office bays and the front of the Winter Garden are visible through glass. Furnishings follow the types shown by Hopkins. Current layouts, occupancy and signs are unconfirmed. All entries remain closed and the private Test Station is screened.",
+    "The low wall and hedge follow the laboratory and the eastern edge of grass w164348443. The terrain dips within 5 m of the office windows. Last returns exceed ground in patches 18–20 m out, thinning towards the north. The wall section, hedge heights and gaps opposite the four escape bays are estimates. The Geograph photographs span different seasons and fifteen years of growth. Neither resolves the retaining edge in full."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
+    "commons-13147683#streets-bc/slbwing",
+    "commons-13147683#streets-bc/slbwing-4x",
     "commons-159484277#photo-first/p090",
     "commons-159484277#regional-second/p090",
     "commons-159484277#regional-second/p090-1x",
-    "commons-159484277#regional-second/p090-4x"
+    "commons-159484277#regional-second/p090-4x",
+    "commons-159484277#streets-bc/slbfield",
+    "commons-159484277#streets-bc/slbfield-4x",
+    "ref-910ac21a5357c570#streets-bc/slbdesk"
   ]
 }

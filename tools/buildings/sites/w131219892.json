@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "26 Green End Road",
+      "address": "26 Green End Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858",
+      "windows": "The return of the red brick house at the left of No. 28 has two small high windows, a dark gutter and a red tiled slope."
+    }
+  ],
+  "issues": [
+    "Only the return is in the 2025 listing. The Green Park doorway and other openings are estimates. Its alignment follows the mapped plot at the corner. The photograph is undated."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-ee951775aa008a22#streets-bh/ger-28"
+  ]
+}

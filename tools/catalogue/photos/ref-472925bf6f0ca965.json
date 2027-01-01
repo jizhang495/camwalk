@@ -1,0 +1,96 @@
+{
+  "id": "ref-472925bf6f0ca965",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2014/P31563869e.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2014/P31563869e.jpg"
+  ],
+  "date": "2014-03-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "37f5981c4e06da2d69d2b19e71417a76fcf9c11d697b5f88a416eccafb69a221",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bl/girtonash": {
+      "name": "Girton College, Ash Court stair, kitchens and colonnade",
+      "targets": [
+        "w273081498",
+        "w274229458",
+        "w273081503"
+      ],
+      "context": [
+        "w67028485",
+        "w155223764",
+        "w155223724"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Fit the near brick corner, projecting kitchens, round stair, eaves and the end of the open walkway. The 2026 college aerial confirms the footprint and planted court remain. Parked cars and trees can vary. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2387.701,-2816.361],
+        "view": [-2377.1595065307183,-2819.5037560257024],
+        "heading": 73.399,
+        "pitch": 0.15276,
+        "vfov": 43.906,
+        "zoom": 1.9036955047231319,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.19574760639668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dd4454cbe4fd353e14df96519b6a79f16dc124f2f0b0841388962c98326acca1",
+          "elevation": 18.57574760639668
+        },
+        {
+          "version": "after",
+          "sha256": "47e3167083238d6868e7644c6a9a18475856f73a4bb60c815a6618bbb6145ce5",
+          "elevation": 18.57574760639668,
+          "absoluteEye": 20.19574760639668
+        }
+      ]
+    },
+    "streets-bl/girtonash-4x": {
+      "name": "Girton College, Ash Court stair cladding at 4×",
+      "targets": [
+        "w273081498",
+        "w274229458"
+      ],
+      "role": "support",
+      "context": [
+        "w67028485",
+        "w155223764",
+        "w155223724"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Same station. Inspect the terracotta screen, white columns and projecting sun shades. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2387.701,-2816.361],
+        "view": [-2377.5420025088074,-2820.5793847588784],
+        "heading": 67.45,
+        "pitch": 0.147,
+        "vfov": 11.5,
+        "zoom": 7.62033104502479,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.19574760639668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7bee04fe7de94e10fe624dc63f6d291056ba9226b764a5d7598d5e2fb8c1c47",
+          "elevation": 18.57574760639668
+        },
+        {
+          "version": "after",
+          "sha256": "1a3c804827b9c7d91339a2550ef17d26edfbde5ecc41af9ff64b3c379e8fa8a5",
+          "elevation": 18.57574760639668,
+          "absoluteEye": 20.19574760639668
+        }
+      ]
+    }
+  }
+}

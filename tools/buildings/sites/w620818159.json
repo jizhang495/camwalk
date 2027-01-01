@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Sainsbury’s Local",
+      "address": "Kestrel Rise, Trumpington Meadows, Cambridge",
+      "source": "https://stores.sainsburys.co.uk/5036/cambridge-trumpington-meadows-local",
+      "windows": "Pale checkout backs, glazed sliding leaves, security gates and stocked aisle ends follow the 2019 view. The bakery and fruit patterns stand in for the printed glass. The tills, produce and chilled shelves are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.flickr.com/photos/16497759@N07/52714541727/",
+      "date": "2023-02-27",
+      "description": "london road, CC BY 2.0, looking over Osprey Drive from Piper Green. The short sign, strawberry wrap, metal-framed window pair, pale balcony rails and deeply set doors locate the corner. The top of the parapet sits above the two storeys of flats."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/southwesttrumpington_5000years/",
+      "date": "2019-02-24",
+      "description": "Andrew Roberts, Trumpington Local History Group, TM_0562_0219. The wide pier separates the cash machine from the entrance. Note the dark brick, maroon fascias, projecting sign and pale and dark bands of paving."
+    },
+    {
+      "url": "https://trumpingtonmeadowscommunity.wordpress.com/2018/08/30/sainsburys-opens-local-store-at-trumpington-meadows/",
+      "description": "Trumpington Meadows community report on the store opening in August 2018."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37385/Local%20Centre%20JDCC%20Report.pdf#page=37",
+      "description": "Cambridge City Council, Local Centre JDCC report, southern block plan. The early layout locates the anchor shop, service court, shared entrance and adjacent smaller units. Follow the photographs for the built frontage."
+    },
+    {
+      "url": "https://www.mylocalservices.co.uk/Sainsburys%2BLocal-Cambridge-3010480.html",
+      "description": "The business listing mentions a free cash machine, bakery and self-service checkouts."
+    },
+    {
+      "url": "https://find-open.co.uk/cambridge/sainsburys-local-2747643",
+      "description": "Verified listing updated 9 September 2026. The regular hours on the fascia match this listing and the non-holiday dates on the operator’s December 2026 and January 2027 calendar. Omit seasonal notices and promotions."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns put the main L-shaped roof around 10.1 m above the ground."
+    }
+  ],
+  "issues": [
+    "The original three-storey shell had a broad apartment entrance, red brick and opaque windows across the entire shop. Retain the scale, flat roof, party wall with w653651366 and closed street boundary. The former model had no display behind the glass.",
+    "Views from the square and Piper Green establish the store and the first balcony recess. The upper sill levels, repeating bays along Osprey Drive, rear loading shutters and residential door are estimated. Neither the private flats nor the shop is open to the player.",
+    "The pedestrian surface w921305036 runs past the cash machine and the glazed bay. Keep the service court and footway w835065507 clear at the back."
+  ],
+  "photoViews": [
+    "ref-d0f7a34a2d36477f#streets-bc/kestrelshop",
+    "ref-d0f7a34a2d36477f#streets-bc/kestrelshop-4x",
+    "ref-f7fc967cd77cadf6#streets-bc/kestrelpark"
+  ]
+}

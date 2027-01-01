@@ -8,6 +8,75 @@
     }
   ],
   "issues": [
-    "The top of 34 and 35 is outside both pictures, so its parapet follows the 2022 lidar surface. The yard side, its windows and the chimneys on the rear ranges are estimates. The shop names were read in 2020 and 2023 and have not been checked since. The wording of the notices on the gates is left out. A single-storey shed between 34–35 and 33 is not on the map and is not drawn."
+    "The sash rows, changing parapet heights, contrasting brick arches and two closed gates agree with the photographs. The upper part of Nos 34–35 and rear ranges follow the 2022 lidar and remain estimates.",
+    "The operator’s central door at No. 37 replaces the earlier guessed side entrance. The narrow mapped bay limits the width of both displays. Prints, stock, staff areas and the positions of furnishings are estimates. The shops and offices remain closed to players.",
+    "A recent photograph could not be found to confirm the final gate finish after the Granby Court works. The timber gate and grille remain. A single-storey shed between Nos 34–35 and 33 is missing from the map.",
+    "The pavement seating follows the July 2023 view. Its exact positions vary. The bakery door, both private entrances, the cycle hoops and the route along Bridge Street remain clear."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/744002",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-03-22",
+      "description": "Overall geometry of the four shop windows and adjacent doors at Nos 34 and 35. The more recent photographs and branch listings establish the lettering and present occupiers."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6958084",
+      "photographer": "N Chadwick",
+      "date": "2020-10-05",
+      "description": "Looking along the street from the bridge. Pale Oxfam frontage, parapets, gates and pavement furniture."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7807461",
+      "photographer": "N Chadwick",
+      "date": "2023-07-16",
+      "description": "The Oxfam blade sign and first window, bakery tables with pressed metal stools and dark timber gates towards No. 37."
+    },
+    {
+      "url": "https://www.oxfam.org.uk/shops/oxfam-shop-bridge-street/",
+      "description": "Oxfam occupies 34–35 and sells clothes, accessories, books and homewares."
+    },
+    {
+      "url": "https://www.fitzbillies.com/pages/bridge-street",
+      "description": "Fitzbillies at No. 36. Chelsea buns, coffee, cold drinks and takeaways."
+    },
+    {
+      "url": "https://cb1group.co.uk/project/fitzbillies-bridge-street/",
+      "description": "CB1 Group photographs uploaded in June 2024. Gold BRIDGE STREET lettering, scoop cones, fascia lights, pavement benches, blue service wall and long dark counter on the left."
+    },
+    {
+      "url": "https://talkingts.co.uk/wp-content/uploads/2025/10/shop-photo-cropped-1.jpg",
+      "description": "Talking T’s shop photograph uploaded in October 2025. Pale blue-green timber, a central door, fluted pilasters and two display windows with printed T-shirts. Two display heads occupy the left window."
+    },
+    {
+      "url": "https://talkingts.co.uk/bridge-street-shop/",
+      "description": "Talking T’s at No. 37. Views labelled 18 September 2025 show a wall of shirts, a table of folded stock and a pale counter."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20241105/179/SMH3ARDXJRK00/fo8t8itg5u40yhez.pdf",
+      "description": "The 2024 plans distinguish Nos 34–37, the Warehouse and the riverside office at 33A. The proposed changes include the gate at the carriage arch."
+    },
+    {
+      "url": "https://coulson.co.uk/project/granby-court-st-johns-college/",
+      "description": "Coulson describes the Granby Court refurbishment and the work on the shopfronts and upper sashes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-13415717#streets-ce/granby-charity",
+    "commons-13415717#streets-ce/granby-charity-4x",
+    "commons-155195389#streets-ce/granby-line",
+    "commons-155195389#streets-ce/granby-line-4x",
+    "commons-168221042#streets-ce/granby-36",
+    "commons-168221042#streets-ce/granby-36-4x",
+    "ref-199bd78e1c4f9eb7#streets-ce/granby-counter",
+    "ref-65b76b49360faf24#streets-ce/granby-37",
+    "ref-7918886c7b75b57c#streets-ce/granby-36-close"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "173 Osprey Drive",
+      "address": "173 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+      "windows": "Warm brick below a flat coping. The entrance has a narrow sidelight and a dark hood. Narrow outer lights and taller divided panes sit between pale lintels and sills on the upper floors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+      "date": "2024-10-28",
+      "description": "Rightmove, 151 Osprey Drive. Exposure date in EXIF. The two wide fronts at the end of the eastern row. A slim window over each door, full-height paired lights, dark hoods, low railings, hedges and a white car along the grass verge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fdaaab-708c-4817-8ad4-dfb98143d4db",
+      "description": "Rightmove, 178 Osprey Drive. Undated. Looking along the four-storey wing past the dark service door and balconies towards three pairs of pale three-storey houses."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The initial walk at the turn showed two-storey walls below raised slate hips. Survey returns of 8.6 to 8.9 m across these plots support three flat-roofed storeys like the adjoining row.",
+    "These attached plots share an unbroken parapet. The door positions, pale brick and planted verge are estimated from 151 on the same side of Osprey Drive. There is no close view of this individual opening.",
+    "Private homes. The door screens and curtains show estimated room colours. No house or gated garden has a public entrance."
+  ]
+}

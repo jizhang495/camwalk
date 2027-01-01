@@ -1,0 +1,55 @@
+{
+  "id": "ref-32e6c0374abf82c3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/86c76106-0c69-4022-aac8-126b1ae52a78",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/858540137/49615023/858540137785d3ddde1706286edc984f_max_656x437.jpg"
+  ],
+  "date": "2017-08-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d49b0515fd53562a4eb12b0baada0cc77712f026643ed4c90cb7c062062d310d",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bp-current/tavp38": {
+      "name": "Tavistock Road, projecting gable of No. 38",
+      "targets": [
+        "w190443591",
+        "w163036858"
+      ],
+      "context": [
+        "w4076114",
+        "w163036883"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Image EXIF DateTimeOriginal 2017-08-31. Elevated camera fits chimney, porch, dormers and external gable. Compare the later No. 40 view and the first garden addition visible in the survey. Roof perspective and roll are estimates. Source credit Redmayne Arnold & Harris via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-673.019,-2298.582],
+        "view": [-670.5716708125975,-2287.857701428602],
+        "heading": 167.145,
+        "pitch": -0.23281,
+        "rollDeg": 2.337,
+        "vfov": 64.8905,
+        "zoom": 1.2070057770521896,
+        "viewSize": [1152,768],
+        "eyeHeight": 5.175449455142019,
+        "eyeY": 15.235
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a22a96a1568b51553f7038bede54334d98f5fc1a65087f1e89410cd096181cce",
+          "elevation": 10.05955054485798,
+          "absoluteEye": 15.235
+        },
+        {
+          "version": "after",
+          "sha256": "407ae445aa6cd16a4c3c835dc3bcea79b21b9e1cb72ce7ac8b2dad0b81cc3f90",
+          "elevation": 10.05955054485798,
+          "absoluteEye": 15.235
+        }
+      ]
+    }
+  }
+}

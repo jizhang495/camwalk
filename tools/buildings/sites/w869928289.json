@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+      "description": "52 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Trees and open coach arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/01387991-9d18-460b-8766-a30486b3697e",
+      "description": "54 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Close look through the brick arch."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928289",
+      "description": "Mapped footprint of w869928289. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928281",
+      "description": "Service line through this footprint."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928282",
+      "description": "Open approach to the drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Covered drive between 46 and 48 Stanley Avenue. A second drive lies under the intermediate section of pitched roof. A room on two jambs follows the better documented bridge at the next pair.",
+    "The drive is mapped. Headroom, piers and the first-floor window are transferred from w869928288."
+  ]
+}

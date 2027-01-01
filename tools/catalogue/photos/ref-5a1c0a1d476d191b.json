@@ -1,0 +1,52 @@
+{
+  "id": "ref-5a1c0a1d476d191b",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/b1de5ba2-e6c3-3c42-a6ff-a62cb6809f12",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4c6d9768930aef90ba0e2b97fd808e067826a8c6d2357d287a986d50c0ec0e88",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/civildesk": {
+      "name": "Level 0 reception counter",
+      "targets": [
+        "r9133710"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Supplementary view",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 14:20:13, 24 mm equivalent. Fitted view of a closed interior. Fit the 118 cm oak slatted counter and lower side table. Its location on the right, glazing to the south, sorting trays and parcels are evidence for sightlines and fit only. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1590.97701817,-746.17204792],
+        "view": [-1593.815277783495,-735.5445231674339],
+        "heading": 194.95282189,
+        "pitch": -0.02136546,
+        "rollDeg": 0.15789173,
+        "vfov": 53.68622209,
+        "zoom": 1.5162133972847673,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.2510453124023382,
+        "eyeY": 11.90646484
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3b66c1ef18fa9ee6eff1501aebac3ce32c59fbbfe5d04e9cc258f092af45678",
+          "elevation": 10.655419527597662,
+          "absoluteEye": 11.90646484
+        },
+        {
+          "version": "after",
+          "sha256": "86f5fbf8e5dd4123591704523251864ccf979b24c47c4f0442b22e24f9a04df2",
+          "elevation": 10.655419527597662,
+          "absoluteEye": 11.90646484
+        }
+      ]
+    }
+  }
+}

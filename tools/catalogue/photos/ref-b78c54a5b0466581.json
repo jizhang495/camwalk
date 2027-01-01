@@ -1,0 +1,84 @@
+{
+  "id": "ref-b78c54a5b0466581",
+  "url": "https://cdn.shopify.com/s/files/1/0799/5601/7477/files/Cambridge_Store_480x480_6a4c9145-00f2-44dd-8660-73bce70153e0.jpg?v=1738422018",
+  "aliases": [
+    "https://avc.digital/pages/cambridge-store"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "777f09af21b568b2e38bd98a139fcffb195bd1098c58a09466837d7e394030fa",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cf/ms-audio": {
+      "name": "Audio Visual Consultancy · Magdalene Street",
+      "targets": [
+        "w137983082"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "The shop’s own undated image shows the newer name on the fascia. Align the red jetty, window divisions, doorway and Cross Keys Yard from the college pavement. Camera height and eaves are estimates. Source credit Audio Visual Consultancy · Cambridge shop photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-80.079,-669.551],
+        "view": [-91.0787693976512,-669.6222263890434],
+        "heading": 270.371,
+        "pitch": -0.00189,
+        "vfov": 30.512,
+        "zoom": 2.8133618159225557,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4161277441978486,
+        "eyeY": 3.457
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e420c12234991f01563d8c149d5fc6e37d99bd0621027393a62571895c9996a3",
+          "elevation": 2.0408722558021513,
+          "absoluteEye": 3.457
+        },
+        {
+          "version": "after",
+          "sha256": "dd285b1cf78050a6d92cfcb69c338cecbc35ef0833ae28bd5313c7638e0af0fa",
+          "elevation": 2.0408722558021513,
+          "absoluteEye": 3.457
+        }
+      ]
+    },
+    "streets-cf/ms-audio-4x": {
+      "name": "Audio Visual Consultancy · display and doors",
+      "targets": [
+        "w137983082"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the speakers and display screen in the left-hand window and the glazed double doors. Keep the same station on the college pavement. Source credit Audio Visual Consultancy · Cambridge shop photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-80.079,-669.551],
+        "view": [-91.07240587212655,-669.1701754594395],
+        "heading": 268.016,
+        "pitch": 0.00285,
+        "vfov": 7.801,
+        "zoom": 11.254111045988626,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4161277441978486,
+        "eyeY": 3.457
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9ff36e515f4ba4ccb0ee404427e362828dd53e66e28188f4003b850fd4802af",
+          "elevation": 2.0408722558021513,
+          "absoluteEye": 3.457
+        },
+        {
+          "version": "after",
+          "sha256": "b6e1fbac953e7761fc7f283fb10b144b3a4fb3c21765382d5760bdb62a93320e",
+          "elevation": 2.0408722558021513,
+          "absoluteEye": 3.457
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-1172f5a3d8950f38",
+  "url": "https://visitsouthcambs.co.uk/media/bmkj5oy4/842422eb-19c4-4ce6-a829-1321e69d2968.jpg?height=1000&mode=max&width=1000",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "83056b450d39191588efa39687722f1ce5474182896040ffd8674fa2819630a6",
+  "width": 1000,
+  "height": 624,
+  "views": {
+    "streets-bu/fdspub": {
+      "name": "Ancient Shepherds from the east drive",
+      "targets": [
+        "w211713399"
+      ],
+      "context": [
+        "w3702267",
+        "w211736230",
+        "w211736226"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Fit the paired front sashes, shallow projecting bay, dormers and eaves from the car park approach. Earlier restaurant signage is superseded by current operator information. Source credit Visit South Cambs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3779.8041,-1825.6529],
+        "view": [3768.832036293248,-1824.8694346114971],
+        "heading": 265.9157,
+        "pitch": 0.14463,
+        "vfov": 33.40381,
+        "zoom": 2.5573251261090184,
+        "viewSize": [1200,749],
+        "eyeHeight": 1.3305346430033396,
+        "eyeY": 8.7671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd2cba7a05942d3de3f7fcf5385c4c66a69827e8c4d3a34cc36ea3f695c5cd0e",
+          "elevation": 7.43656535699666,
+          "absoluteEye": 8.7671
+        },
+        {
+          "version": "after",
+          "sha256": "9c857d007c18a692c0e38938e322bb2432dd0d33cf6d487ca5c9bf4ad477771b",
+          "elevation": 7.43656535699666,
+          "absoluteEye": 8.7671
+        }
+      ]
+    }
+  }
+}

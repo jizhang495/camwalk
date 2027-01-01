@@ -1,0 +1,52 @@
+{
+  "id": "ref-4be595b5c20118d2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f122df3c-951c-4e1e-a5be-f62212b6aef5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d0c498d70/167298953/d0c498d709a22df3deb0dc2ccd511ca7_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2e8cc2af3e1ad368eff09fba7886c1ceac7da3ece10fd55dd841951ef49f39fd",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ca/may231": {
+      "name": "Osprey Drive corner by the park",
+      "targets": [
+        "w995663244"
+      ],
+      "context": [
+        "w694358301"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Walking view at the Osprey Drive bend. The near corner, three loggia stacks and the eastern block across the play area establish the angle. The photo includes an earlier unfinished road edge. Source credit Rightmove · 231 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-942.826,4205.15],
+        "view": [-931.8402038696877,4205.708823212844],
+        "heading": 92.912,
+        "pitch": -0.01092,
+        "rollDeg": 0,
+        "vfov": 84.107,
+        "zoom": 0.8506043557993487,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.5626329578161258,
+        "eyeY": 13.277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2cf559f89ea67642caa9ac6e63272e9d9f85deb75d139a0edf72c38c9690e87",
+          "elevation": 11.714367042183873,
+          "absoluteEye": 13.277
+        },
+        {
+          "version": "after",
+          "sha256": "7610a79f7fe8eb28d4cad77f37689de9db151f30e73312ca16c55523b9c4819d",
+          "elevation": 11.714367042183873,
+          "absoluteEye": 13.277
+        }
+      ]
+    }
+  }
+}

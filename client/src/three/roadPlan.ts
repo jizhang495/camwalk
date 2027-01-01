@@ -1,10 +1,5 @@
 import { city, type Feature, type Vec2 } from '../geo'
 
-// The single mapped axis through the railway cutting covers both concrete
-// guideways. Two 2.6 m running lanes with an estimated 0.8 m gap.
-// https://transeko.pl/publik/konf2011/1.1_Maslowski-Autobus_sterowany_Cambridgeshire_Guided_Busway.pdf#page=13
-export const hillsGuideway = new Set(['w89356187', 'w135754544', 'w89333401'])
-
 // Measurements of the mapped roads. This file imports only the map, so the
 // plans of walls and posts can use it before the street plan is ready.
 export function roadWidth({ id, tags }: Feature) {
@@ -17,6 +12,9 @@ export function roadWidth({ id, tags }: Feature) {
   // Estimate from the five windows at the bend by Grantchester Village Hall.
   // https://www.geograph.org.uk/photo/6816807
   if (id === 'w4159700') return 3.6
+  // The single shared drive at 1 Symonds Lane, between the hedge and
+  // the cottage entrances. https://fs-03.apex27.co.uk/data_ab80/listing_68380_0076_13cdab4a.pdf#page=1
+  if (id === 'w4159762') return 3.6
   // Bridle Way, Grantchester. Estimate the single lane between grass
   // verges from the signs and bend in https://www.geograph.org.uk/photo/3424005.
   if (id === 'w4159734') return 3.85
@@ -26,7 +24,6 @@ export function roadWidth({ id, tags }: Feature) {
   // Leys playing fields. A single lane, parking and the margin at the boards.
   // Estimate from https://www.geograph.org.uk/photo/7559920, August 2023.
   if (id === 'w4040838') return 5.5
-  if (hillsGuideway.has(id)) return 6
   // The tagged width includes footways through the Trumpington junction.
   if (id === 'w3993100') return 7.04
   if (id === 'w365877271') return 3.05
@@ -48,6 +45,9 @@ export function roadWidth({ id, tags }: Feature) {
   // https://www.rightmove.co.uk/properties/87712341 (seen in 2026). The tag for its class is 5.9 m.
   if (id === 'w307506876') return 8
   if (tags.bridge) {
+    // Minimum clear deck on the Abbey–Chesterton crossing. The floor
+    // and rails in abbeyChestertonBridge follow the widening at midspan.
+    if (id === 'w508703888') return 4.51
     // FP11. Estimate the spacing of the two post lines from the deck
     // and handrail proportions in Geograph 1824176 and 8362257.
     if (id === 'w103994052') return 1.18
@@ -64,6 +64,16 @@ export function roadWidth({ id, tags }: Feature) {
   const explicit = Number.parseFloat(tags.width)
   if (explicit > 0 && explicit < 15) return explicit
   switch (tags.highway) {
+    case 'bus_guideway':
+      // Cambridge has paired 2.6 m tracks in a 6 m section. A separate
+      // one-way track or the alternating approach to Trumpington gets
+      // one track and its two guide kerbs. Exclude the parallel path.
+      // https://www.greatshelfordparishcouncil.gov.uk/wp-content/uploads/sites/105/2021/03/ITL16234-R-01c-Technical-Feasibility-of-Shelford-Alignment_FINAL_ISSUED.pdf#page=13
+      return tags.oneway === 'yes' || tags.oneway === 'alternating' ? 3 : 6
+    case 'busway':
+      // Unguided bus lanes, estimated between kerbs at the Trumpington
+      // stands. Use the ordinary carriageway width for two-way links.
+      return tags.oneway === 'yes' ? 3.6 : 5.9
     case 'pedestrian':
       return 5
     case 'residential':

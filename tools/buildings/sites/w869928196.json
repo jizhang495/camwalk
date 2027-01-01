@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5a68e8e9-977d-456e-9db0-1332a45ff2fe",
+      "description": "haart Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ecb48f3c-b8ab-4374-818e-2092e45c2ab1",
+      "description": "27 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928196",
+      "description": "Mapped footprint of w869928196. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 29 Graham Road. The two views of the blue splay show part of the higher gable behind it. The next footprint is wider, with roof samples suggesting an attic.",
+    "The central entrance and dormers are estimated using the comparable house across the service way. The height evidence is stronger than the window and brick details. Keep the side road clear."
+  ],
+  "photoViews": [
+    "ref-9bd31ad90e14defa#streets-bc/og23"
+  ]
+}

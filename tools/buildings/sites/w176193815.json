@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Spens Avenue footpath",
+      "source": "https://www.onthemarket.com/details/12823203/",
+      "windows": "A narrow white sidelight stands beside the entrance. The white casements have glazing bars and a short tiled roof extends over the door and the window beside it."
+    },
+    {
+      "name": "Garden and utility door",
+      "source": "https://media.onthemarket.com/properties/12823203/1663141431/image-10-1024x1024.jpg",
+      "windows": "A gable projects on the east. Two upper casements rise above the sitting room window. The lower kitchen window is beside the utility door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/12823203/",
+      "description": "Bidwells, Spens Avenue. The four-bedroom house has a dark door beside a white sidelight beneath a low tiled roof. The next house has a pale projecting entrance. Photograph undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-10-1024x1024.jpg",
+      "description": "Bidwells, garden elevation. A gable with a broad four-light window faces the lawn. The utility door and the smaller kitchen window sit in the return beside it."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-9-1024x1024.jpg",
+      "description": "Bidwells, view towards Larchfield. The gable end of the neighbouring house and the central buff bay of the flats line up over a timber fence. A low trampoline stands between paving and lawn."
+    },
+    {
+      "url": "https://assets.reapit.net/bid/live/pdf.php?p=CAL230005&t=L",
+      "description": "Bidwells, letting particulars. The plan has the entrance at the top of the sheet, utility room lower left and the projecting living room lower right. The kitchen photograph shows timber units, a dark worktop and a window over the sink."
+    }
+  ],
+  "issues": [
+    "Roof heights and the position of the ridges follow the Environment Agency 1 m survey of 11 December 2019. Window sizes, frame colours and garden boundaries are estimates.",
+    "The upper corner seen beyond the patio and the flats behind fix the side of the junction. Garden equipment, planting and the kitchen fittings may have changed since the letting photographs.",
+    "Private dwelling. The doors and windows stay closed."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-2406765ee2f5ecc6#streets-cf/psr-garden",
+    "ref-4f2894fbfc5d69a3#streets-cf/psr-gable",
+    "ref-4f2894fbfc5d69a3#streets-cf/psr-gable-4x",
+    "ref-fa62c25dbb67a772#streets-cf/psr-path",
+    "ref-fa62c25dbb67a772#streets-cf/psr-path-4x"
+  ]
+}

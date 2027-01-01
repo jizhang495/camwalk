@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "121 Green End Road",
+      "address": "121 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/043d1ae6-fe26-4a7d-bfac-fdeec2963815",
+      "windows": "An exposed warm brick upper wall and pale casement stand above the tall hedge at the right of the drive to No. 123. The roof returns towards Green End Road."
+    }
+  ],
+  "issues": [
+    "The front angles towards the separate path. Its lower wall, door and side details are inferred because of the hedge. The June 2022 photograph records only part of the front."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof survey supports a single ridge along the row angled towards the path."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-a6ef1181b60513d7#streets-bw-current/ger-123"
+  ]
+}

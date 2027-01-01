@@ -1,0 +1,53 @@
+{
+  "id": "ref-e2d55adaf550c038",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f5becb1e-3963-42f5-b03b-06e23cd94452",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/bbac35026/95834280/bbac350260d5ba726abd2337dfdca97c.jpeg"
+  ],
+  "date": "2026-11-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3563193159fb227bf55df0c3f4cbecd9a1a51a10762ffac33aa065dadcd91b53",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/oie20": {
+      "name": "Iceni Way · paired panels and pale doors",
+      "targets": [
+        "w868757908",
+        "w868757909",
+        "w868757910",
+        "w868757912",
+        "w868757907"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. EXIF 23 November 2026. Fit across the parked cars to the two darkened blue bays, lintels, pale doors and three piers. No. 16 is partial at the right, No. 24 at the left. The oblique listing views show cleaner render and other door colours. Source credit 20 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-68.571719,-3115.196432],
+        "view": [-67.0604548263536,-3126.0921229187743],
+        "heading": 7.896709,
+        "pitch": 0.109391,
+        "vfov": 81.33528,
+        "zoom": 0.8931197486538985,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6042502050840373,
+        "eyeY": 8.755691
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6bcc212f8cba74810ed1c0f582f58642a30de98c1d0d90ae297664bf83102e84",
+          "elevation": 7.151440794915963,
+          "absoluteEye": 8.755691
+        },
+        {
+          "version": "after",
+          "sha256": "66cd363613bca069b9ef6ff3043735e32128e7b2b431f66765002abb15acf52f",
+          "elevation": 7.151440794915963,
+          "absoluteEye": 8.755691
+        }
+      ]
+    }
+  }
+}

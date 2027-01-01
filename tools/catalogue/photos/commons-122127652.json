@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127652",
+  "url": "https://commons.wikimedia.org/wiki/File:16_Round_Church_Street,_Cambridge.jpg",
+  "page": 122127652,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "a58eb3f8c385132013e9e5b6824c90dab18dd051b77756103c96a28c40c783a0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/74/16_Round_Church_Street%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bu/rcs-coffee": {
+      "name": "Round Church Street · the original Bould Brothers",
+      "targets": [
+        "w1288750542"
+      ],
+      "cameraBlock": "B465",
+      "fit": "estimated",
+      "note": "The 2022 view shows the café shopfront and bench, window boxes, salon campaign displays and old tile roof. The newer January 2026 survey shows changes to furniture and access details. Source credit Smb1001 · 14 August 2022 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [81.613,-504.035],
+        "view": [77.17733951740789,-514.1010278205046],
+        "heading": 336.219,
+        "pitch": 0.17512,
+        "vfov": 50.2,
+        "zoom": 1.6380677146041531,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6084278007149697,
+        "eyeY": 4.933
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68206863104e41b05da6e3c06e52e20fa1c696beb0107509de253cc16b3ba8f9",
+          "elevation": 3.32457219928503,
+          "absoluteEye": 4.933
+        },
+        {
+          "version": "after",
+          "sha256": "13a959cd81b99a849abf2c71133ae95ce2ec49330f733fc70137f5d81ffe2b69",
+          "elevation": 3.32457219928503,
+          "absoluteEye": 4.933
+        }
+      ]
+    },
+    "streets-bu/rcs-coffee-4x": {
+      "name": "No. 16 · café counter and bench · 4×",
+      "targets": [
+        "w1288750542"
+      ],
+      "role": "support",
+      "cameraBlock": "B465",
+      "status": "Zoom control",
+      "note": "From the same position. Check the café doorway, seating, lighting, and counter visible through the front glass. Source credit Smb1001 · 14 August 2022 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [81.613,-504.035],
+        "view": [80.52564087172762,-514.9811248908535],
+        "heading": 354.327,
+        "pitch": -0.04007,
+        "vfov": 13.359,
+        "zoom": 6.55217410943688,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6084278007149697,
+        "eyeY": 4.933
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c9fa4d416a113dbc7e085f5d28f3a741541657ef0e7722de45191975e8813481",
+          "elevation": 3.32457219928503,
+          "absoluteEye": 4.933
+        },
+        {
+          "version": "after",
+          "sha256": "fd2ffe0f1bfa880e8f445991f0b02b5f4e43f90a9dbfe6c7b4dcd92eecb1f2f0",
+          "elevation": 3.32457219928503,
+          "absoluteEye": 4.933
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928225",
+      "description": "Mapped footprint of w869928225. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882130",
+      "description": "Footway along the guided busway. Its centreline is about a metre from the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 7 Chadwick Court. The intermediate house has about 5.1 m of frontage and a measured crest just over 10 m. It links the projecting end at no. 9 to the narrower busway run.",
+    "The arrangement of windows and doors is inferred from neighbouring houses. Keep the short approach clear and the dwelling shut."
+  ]
+}

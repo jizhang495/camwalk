@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "163 Green End Road",
+      "address": "163 Green End Road, Cambridge CB4 1RW",
+      "source": "https://democracy.cambridge.gov.uk/documents/s49505/Appendix1GreaterCambridgeHT5YSDocumentFINAL2.pdf#page=373",
+      "windows": "The council records permission 19/0184/FUL on this detached plot. The upper casements, lower windows and entrance are estimated from the scale of the current footprint and nearby houses."
+    }
+  ],
+  "issues": [
+    "The historical archive view from No. 165 predates the more recent building record. Neither its small fragment of the neighbouring boundary nor the height sample establishes the current facade. The street view is an approach check only.",
+    "Two storeys, the roof height and the material choices are estimates. No present-day photograph has been matched to this house and no private rooms are modelled."
+  ],
+  "references": [
+    {
+      "url": "https://ukpropertylooker.com/uk/cb-4/cb4-1rw/163-green-end-road-cambridge-cb4-1rw",
+      "description": "The January 2021 energy certificate summary records a 228 m² detached house."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c0047ae2-79a6-4519-8741-697c10b324bb",
+      "description": "The historic garden archive at No. 165 gives context only."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

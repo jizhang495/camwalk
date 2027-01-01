@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "6 Deacon Drive",
+      "address": "6 Deacon Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1c3e0afd-ee8a-494f-a95c-4a81fe6459f0",
+      "windows": "Three floors of tall divided casements with pale heads, a private entrance below the metal hood and a smaller recessed garage with two upper lights per bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1c3e0afd-ee8a-494f-a95c-4a81fe6459f0",
+      "date": "2024-04-26",
+      "description": "Rightmove, 8 Deacon Drive. Exposure date from EXIF. Brick gables, two upper lights over each dark door and a smaller rail enclosing a front bed."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/659243f2-1265-402e-a650-13c51762f939",
+      "date": "2024-07-08",
+      "description": "Rightmove, 10 Deacon Drive. Exposure date from EXIF. A pale corner, red gables, two lower garage links, paired tall lights with dark frames and an open paved apron."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/",
+      "description": "haart Cambridge, Deacon Drive. A pale corner house, the linked red gables beyond it, inset private metal rails and change of paving at the crossing. The position at the junction is inferred by comparison with the photographs at 8 and 10."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/249k/248864/150215048/248864_102812008071_DOC_05_0000.pdf#page=2",
+      "description": "Cooke Curtis & Co, Deacon Drive letting particulars, pages 2 and 3. The 2023 townhouse has a room over the garage, a paved patio and space for cycles and bins. Vehicle access is from the street."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19017133/",
+      "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    }
+  ],
+  "issues": [
+    "The first view kept the approach from Anchor Road and the intervals between the three-storey houses. It missed the pale corner gable, lower garage roofs and the run of railings. The open grass between houses gave a misleading view into the private gardens.",
+    "The long view from the corner is the main guide to the house beyond 8. The colours, openings, driveway details and canopy are estimates from 8 and 10.",
+    "The documented room dimensions and the matching gables support about 4.5 m across the outer brick faces. The lower garages stand back from the pavement. Their returns, side access and rear openings are estimates. All house and garage doors remain private."
+  ],
+  "photoViews": [
+    "ref-b6a802821cf38ea1#streets-bz/deacon12",
+    "ref-f6d07dd813747e59#streets-bz/deacon8"
+  ]
+}

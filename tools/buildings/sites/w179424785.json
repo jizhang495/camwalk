@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The hipped pair on Burnt Close",
+      "address": "4 Burnt Close, Grantchester",
+      "source": "https://www.openhousecambridgeshire.co.uk/properties/2-bedroom-semi-detached-house-for-rent-in-burnt-close-grantchester-cambridge/",
+      "windows": "White three-light casements with outer fanlights, pale blinds, red brick heads and a narrow side light beside the panelled door. Two smaller windows face the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.openhousecambridgeshire.co.uk/properties/2-bedroom-semi-detached-house-for-rent-in-burnt-close-grantchester-cambridge/",
+      "description": "Open House Cambridgeshire letting particulars, advertised for November 2024. Exposures undated. The front view shows the five-pot stack, small rooflight and paired stock brick frontage just above the hedge and close-board fence."
+    },
+    {
+      "url": "https://www.openhousecambridgeshire.co.uk/wp-content/uploads/2024/02/RG_IMG_1089.jpg",
+      "description": "The letting agent’s reverse photograph shows the rear eaves, the pale single-storey return and broad timber shed behind No. 4. Trees and shrubs obscure much of the adjoining elevation."
+    },
+    {
+      "url": "https://www.openhousecambridgeshire.co.uk/wp-content/uploads/2024/02/RG_IMG_1092.jpg",
+      "description": "The accompanying garden photograph places the No. 4 bins along the return. The shed has a double window facing the garden, with a glasshouse beyond."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface survey. The hipped roof measures about 10.66 by 6.84 m at the walls and reaches 26.60 m above datum. The stack and return distinguish this pair from the similar roof farther south."
+    }
+  ],
+  "issues": [
+    "The earlier view had separate roofs, a plain side wall with six windows and a front door almost on the carriageway. The photographs show a shared hip, a red brick band over each opening and fenced front gardens.",
+    "The old pair lay about 3.7 m north and 2.8 m west of the surveyed corner. Matching the hip slopes restores the strip between the house and the roadside boundary.",
+    "The photographed blinds limit views inside. The side window, return details, garden boundaries, planting and shed depth are estimates. The brown gate and private house remain closed."
+  ],
+  "photoViews": [
+    "ref-826f593e8f9ae878#streets-ce/ctnburntgarden",
+    "ref-9eeec73d4b93b8d9#streets-ce/ctnburntfront"
+  ]
+}

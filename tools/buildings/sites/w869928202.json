@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928202",
+      "description": "Mapped footprint of w869928202. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 9 Graham Road. The end of the blue pair lies behind no. 11 in the walk along the guided busway. Its lower wall and the upper brick course continue across the party line.",
+    "The left edge and planting screen the lower windows. Infer the casement dimensions and private rear from the neighbouring elevation. Keep the adjacent footway open."
+  ],
+  "photoViews": [
+    "ref-30fd01159e147c4a#streets-bc/og13"
+  ]
+}

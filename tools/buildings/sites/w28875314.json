@@ -1,0 +1,43 @@
+{
+  "frontages": [
+    {
+      "name": "Excelitas Noblelight",
+      "address": "161 Cambridge Science Park, Milton Road, Cambridge",
+      "source": "https://www.excelitas.com/location/cambridge-united-kingdom",
+      "windows": "Red steel mullions surround a recessed glazed court. Two office rooms, desks and a row of chairs are visible behind closed doors and full-height glass."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=8",
+      "description": "Bidwells, March 2026. Front court, rear aerial and office photographs show the inset doors, two glazed wings and lower red roof over the loading bay. The 2.8 m figure is clearance to the lattice."
+    },
+    {
+      "url": "https://www.excelitas.com/location/cambridge-united-kingdom",
+      "description": "Excelitas identifies its Cambridge operation at 161. The image shows red metal trim, glazing at lawn level and a bank of shrubs."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=9",
+      "description": "Bidwells explains the change of tenant from Heraeus Noblelight to Excelitas. The address and purpose remain the same."
+    },
+    {
+      "url": "https://omedhealth.com/wp-content/uploads/2025/07/Untitled-design-23.png",
+      "description": "OMED Health directions, in a July 2025 media directory. The approach to 161 and 162 shows the Excelitas sign, utility cabinets, tall conifer, low planting and white markings. Photo date unknown."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original two-storey brick office missed the low steel frame, red flashing and entrance on the south side. The 2022 Environment Agency TL4560 survey gives a flat roof about 3.7 m above the foundation and a break at the front. The door setback and planter sizes are estimated from the brochure.",
+    "The production hall and loading yard remain private. The entrance court stays within the mapped footprint and its collision boundary. Only the visible office furnishings are represented. Service grilles, rooftop equipment and canopy framing are simplified.",
+    "The w4013853 turn and w898112258 crossing remain open. The signage, lawns, kerbs and trees are estimated from the operator directions."
+  ],
+  "photoViews": [
+    "ref-da60eb33acbbe42f#streets-bd/cy-east",
+    "ref-eb18c8912e5942c4#streets-bd/cy-161"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-b74b64a2c62431f9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f1f5c0e9-bc63-4520-827b-c1378f005bd3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/96c50038b/169479716/96c50038b85edbd6f55a7171471a2400_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f60346388e0879db4be6f32db2b3732010990e88b4f5f9feb177d3795374e0a3",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/whitehill-close-4": {
+      "name": "Whitehill Close · Gravel and side approach at 4",
+      "targets": [
+        "w168714066",
+        "w430080379"
+      ],
+      "context": [
+        "w168714078",
+        "w3752192"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The eaves, ridge, chimney, right door and the return beside it set this view from the bend. The old photograph of 3 confirms the left end but gives no current evidence for the garden. The advert is dated November 2025. Estimated lens height 1.58 m above game terrain. No private access implied. The EXIF clock reads 13 June 2023 at 02:27:01. The time is inconsistent with the daylight scene and the capture date is unconfirmed. Source credit Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2844.5253477113656,-495.788668399787],
+        "view": [2835.0596085014613,-501.3922191678339],
+        "heading": 300.6247848943511,
+        "pitch": 0.032352282385140194,
+        "rollDeg": 0.2890952420337441,
+        "vfov": 57.89739016997642,
+        "zoom": 1.3872225675229553,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5770330812696018,
+        "eyeY": 5.862857383952061
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "952768bbc6730f25e99db3d8caa6f47ce8c2b5345f343aee50f435b30824a99e",
+          "elevation": 4.285824302682459,
+          "absoluteEye": 5.862857383952061
+        },
+        {
+          "version": "after",
+          "sha256": "df3c7a8d97961bc46725ff71677fe1b00721ce220310a9c2b7c67c9f18ee66a8",
+          "elevation": 4.285824302682459,
+          "absoluteEye": 5.862857383952061
+        }
+      ]
+    }
+  }
+}

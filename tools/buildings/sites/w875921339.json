@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "27 Green End Road",
+      "address": "27 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/875921339",
+      "windows": "A narrow middle house in the second run with a continuous ridge. A short door hood and paired ground-floor openings face the drive."
+    }
+  ],
+  "issues": [
+    "The mapped width and Environment Agency roof data are supported. No direct photo covers this plot. The hood, door finish, opening sizes and concrete paving are estimates. The same row is visible in part at https://www.rightmove.co.uk/house-prices/details/29643c7d-a11c-422f-b839-6a53d5d46cea"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

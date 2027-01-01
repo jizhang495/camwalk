@@ -12,15 +12,18 @@ import {
   leadDark,
   leaf,
   outline,
+  pane,
   pierced,
   red,
   soldier,
   steel,
   tile,
   troughWindow,
+  white,
   type Hole,
 } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
+import { northFront } from '../regional/quayNorth'
 import type { BuildingDetail } from './types'
 
 // North side of the Quayside plaza, by Hughes and Bicknell with Nicholas Ray Associates, 1983-89:
@@ -84,7 +87,16 @@ function plaza(k: Kit, w: number, base: number) {
   pierced(k, rect(0, 3.55, stone, 10.4), [arch, square], sand, 0.14, red)
   margin(k, arch)
   margin(k, square)
-  glassFront(k, { l: 1, r: 4.5, top: 3.14, foot: -0.36, bays: 4, door: 1, fascia: 'matte:#7a5632' })
+  glassFront(k, {
+    l: 1,
+    r: 4.5,
+    top: 3.14,
+    foot: -0.36,
+    bays: 4,
+    door: 1,
+    fascia: 'enamel:#192327',
+    clear: true,
+  })
   // Glass above a deep louvred panel, with no plants in the big window.
   troughWindow(k, { ...arch, sill: arch.sill + 0.75, h: arch.h - 0.75 }, 3, false)
   k.box(arch.x, arch.sill + 0.38, -0.12, arch.w - 0.06, 0.74, 0.03, 'enamel:#22282c')
@@ -112,8 +124,18 @@ function plaza(k: Kit, w: number, base: number) {
     { x: 15.4, sill: -0.2, w: 3.7, h: 3.35 },
   ]
   pierced(k, rect(stone, base, w, low), shops, red, 0.34)
-  glassFront(k, { l: 6.7, r: 12.8, top: 3.15, foot: -0.3, bays: 6, door: 3, awning: 'matte:#2f4a40' })
-  glassFront(k, { l: 13.55, r: 17.25, top: 3.15, foot: -0.2, bays: 4, door: 2 })
+  glassFront(k, {
+    l: 6.7,
+    r: 12.8,
+    top: 3.15,
+    foot: -0.3,
+    bays: 6,
+    door: 3,
+    awning: 'matte:#168b96',
+    clear: true,
+  })
+  glassFront(k, { l: 13.55, r: 17.25, top: 3.15, foot: -0.2, bays: 4, door: 2, clear: true })
+  northFront(k)
   const holes = xs.flatMap((x, i) =>
     sills.map((sill, j) => ({ x, sill, w: 1.25, h, bare: i === 5 || (i === 4 && !j) }))
   )
@@ -219,7 +241,14 @@ function quiet(k: Kit, xs: number[], levels: number[]) {
       for (const o of holes) {
         const y = o.sill + 0.8
         plate(k, outline(o), [], steel, -0.11)
-        for (const s of sides) leaf(k, o.x + s * 0.27, y, -0.08, 0.52, 1.52, 1, 2)
+        // The paired leaves share a glazed backing behind the two centre stiles.
+        plate(k, rect(o.x - 0.526, y - 0.753, o.x + 0.526, y + 0.753), [], pane, -0.07)
+        for (const s of sides) {
+          k.box(o.x + s * 0.505, y, -0.058, 0.05, 1.52, 0.05, white)
+          k.box(o.x + s * 0.035, y, -0.058, 0.05, 1.52, 0.05, white)
+          k.box(o.x, y + s * 0.735, -0.059, 1.019, 0.05, 0.048, white)
+        }
+        k.box(o.x, y, -0.064, 1.012, 0.02, 0.022, white)
         k.box(o.x, o.sill - 0.05, 0.03, 1.3, 0.09, 0.14, 'portland:#d8c8a6')
         k.box(o.x, o.sill + 1.86, 0.003, 1.42, 0.2, 0.02, soldier)
       }
@@ -230,6 +259,7 @@ function quiet(k: Kit, xs: number[], levels: number[]) {
 const model: BuildingDetail = {
   id,
   name: 'Quayside, North Range',
+  aliases: ['Las Iguanas', '1 Quayside'],
   partOf: mainId,
   view: [-20.4, -674.4, -9.8, -682.6, 6.6],
   wall: red,

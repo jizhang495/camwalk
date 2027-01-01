@@ -1,0 +1,54 @@
+{
+  "id": "ref-71d8af20e26cf8af",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ba66d2f4-e933-4506-a758-cc712e8c27ff",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f77ec806c/39521919/f77ec806cc43d1399ee0327dd39a1013.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ce32ddacb65bc461509e6a94659b1b20dcdf1fa697f9c842d762d59906446681",
+  "width": 1024,
+  "height": 750,
+  "views": {
+    "streets-be/og57": {
+      "name": "Graham Road · Juliet rails turning the corner onto Topper Street",
+      "targets": [
+        "w869928211",
+        "w869928212"
+      ],
+      "context": [
+        "w8066463",
+        "w8066462",
+        "w206413823"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Oblique counterpart to the close frontal view at no. 55. Both faces of the hipped end and glass guards visible, with a narrow slice of the coach house on Topper Street beyond. Planting changes between the two references. Source credit 57 Graham Road via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [622.504628,-3511.994849],
+        "view": [615.739794267229,-3503.320921137263],
+        "heading": 217.950822,
+        "pitch": 0.10616,
+        "vfov": 31.771065,
+        "zoom": 2.696306154613264,
+        "viewSize": [1024,750],
+        "eyeHeight": 1.6650050545841744,
+        "eyeY": 8.819641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee0b5df2c4ca9b6f3e02f77ddd8024e3cce72337076c98745b24945c8aed5be0",
+          "elevation": 7.154635945415826,
+          "absoluteEye": 8.819641
+        },
+        {
+          "version": "after",
+          "sha256": "12ad5c389165260c8a6f214a82bcd2983f67c5c8696a98d357468195e22634ce",
+          "elevation": 7.154635945415826,
+          "absoluteEye": 8.819641
+        }
+      ]
+    }
+  }
+}

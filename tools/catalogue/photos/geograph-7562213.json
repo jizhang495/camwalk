@@ -1,0 +1,64 @@
+{
+  "id": "geograph-7562213",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7562213"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "973e6381a42b31ea4d94bd320539b6862d10bd6bb3861e3ade9e146c632166e9",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cd/pax1": {
+      "name": "Otter Close and Avalon Way across Trumpington Meadows",
+      "targets": [
+        "w453551419",
+        "w453548760",
+        "w453548761",
+        "w453551420",
+        "w453551424"
+      ],
+      "context": [
+        "w389552511",
+        "w389552514",
+        "w389552517",
+        "w389550489",
+        "w389548168",
+        "w449183914"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "July 2023 panorama. From the field fit the stepped red pair, the pale dormer terrace, recessed balconies and Greenway House against the four western Avalon roofs. The taller red apartments farther south are context only. The meadow path and planting positions are approximate. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-954.127,3433.585],
+        "view": [-946.3335002566363,3441.347819188297],
+        "heading": 134.887,
+        "pitch": -0.06997,
+        "rollDeg": 1.284,
+        "vfov": 57.083,
+        "zoom": 1.4108026887454554,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6778410511910895,
+        "eyeY": 9.201
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c125b1a764fc96cd996e6c0a620d897b37c80c39d9cd565d50200c4e26d18929",
+          "elevation": 7.523158948808911,
+          "absoluteEye": 9.201
+        },
+        {
+          "version": "after",
+          "sha256": "a752d075c98ae8966b1e34beb96d9642229039211e21f7dda1fc7b9948e31b46",
+          "elevation": 7.523158948808911,
+          "absoluteEye": 9.201
+        }
+      ]
+    }
+  }
+}

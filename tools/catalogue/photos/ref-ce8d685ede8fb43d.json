@@ -1,0 +1,48 @@
+{
+  "id": "ref-ce8d685ede8fb43d",
+  "url": "https://cdn.shopify.com/s/files/1/0423/2622/9152/files/frederics_1024x1024.jpg",
+  "aliases": [
+    "https://huskandhoney.co.uk/blogs/our-journal/meet-the-stockists-frederics"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6cfa1ccb43d23ac641e01fea429e64cb76e08db2017e39bc73167ef620d11345",
+  "width": 750,
+  "height": 581,
+  "views": {
+    "streets-cf/ms-deli": {
+      "name": "Frédéric’s · the lettered shopfront",
+      "targets": [
+        "w137992362"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Supplier feature published 17 August 2021. Fit to the framed upper sashes, board and low white display windows. Retain the coloured paint seen in 2023. The white photographic border and inferred ground level introduce a small framing error. Source credit Husk & Honey · Meet the Stockists · Frédéric’s.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.056,-658.306],
+        "view": [-79.72275131427752,-650.4179758947488],
+        "heading": 224.185,
+        "pitch": -0.00246,
+        "vfov": 48.727,
+        "zoom": 1.694431367088865,
+        "viewSize": [990,767],
+        "eyeHeight": 1.2155940730753403,
+        "eyeY": 3.537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97f1400ecd0e20af346acb6887fabc4509dde4d5dd8a93b99ad88d9beb7a0b83",
+          "elevation": 2.3214059269246596,
+          "absoluteEye": 3.537
+        },
+        {
+          "version": "after",
+          "sha256": "16e4e7ab76fa7da101ad0b002238838a517224ea02d6449292bfeed0db2d101c",
+          "elevation": 2.321406284552528,
+          "absoluteEye": 3.537
+        }
+      ]
+    }
+  }
+}

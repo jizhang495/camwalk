@@ -1,0 +1,50 @@
+{
+  "references": [
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/39495424-df71-478a-99bc-602e0db5f6c4/b59a3edb982eb34c5e990b9ac99c6b03/BROCHURE_20018900.pdf#page=1",
+      "description": "Carter Jonas, Allia Future Business Centre T02 letting brochure, PDF p. 1. The exterior shows the suspended gold screens, projecting window shades, western return and glazing on Kings Hedges Road. The April 2026 PDF does not date the photograph."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/39495424-df71-478a-99bc-602e0db5f6c4/b59a3edb982eb34c5e990b9ac99c6b03/BROCHURE_20018900.pdf#page=3",
+      "description": "Carter Jonas, T02 brochure, PDF p. 3. The tall photograph of the shared atrium shows the junction of the galleries, coloured fascia panels, exposed concrete, timber and glass."
+    },
+    {
+      "url": "https://www.realestate.bnpparibas.co.uk/sites/default/files/styles/max_1300x1300/public/externals/d9449d12f34418b4db5c566849203025.jpg.webp?itok=dOaX6tsQ",
+      "description": "BNP Paribas Real Estate, undated Kings Hedges Road listing. Earlier view of the court entrance, smooth concrete, high opening lights, blue and yellow folding doors, metal trim and paving. The old funding notice is omitted."
+    },
+    {
+      "url": "https://www.camsight.org.uk/news/our-new-home-at-the-allia-future-business-centre",
+      "description": "Cam Sight, guidance for visitors to the centre. The walking and parking directions identify the path to Building 1, registration at reception, seating and café."
+    },
+    {
+      "url": "https://alliaworkspace.co.uk/cambridge/",
+      "description": "Allia Workspace, Cambridge campus. The operator confirms a two-building site with offices, conferencing, coworking, a café and a sun terrace."
+    },
+    {
+      "url": "https://www.chriswoodlight.art/future-business-park-a-step-up",
+      "description": "Chris Wood, A Step Up. The early straight-on view places the concrete balcony and Allia name at the east end. The workshop in the background still has its previous signage."
+    },
+    {
+      "url": "https://www.5thstudio.co.uk/projects/future-business-centre/",
+      "description": "5th Studio describes the design of Building 1 to RIBA Stage E and the shared landscaped space. The proposal views predate construction."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Building 1 follows the mapped outline and the Environment Agency TL4560 roof levels. The four-storey range is about 14 m high with a lower triangular rear terrace near 7 m. The upper screen depths, window spacing, side elevations and planting are estimates.",
+    "The atrium proportions follow the published gallery photograph. The exact location of its open void, reception furniture, café seating and internal rooms are inferred. The visitor and workshop doors stay closed and the rear approach remains clear.",
+    "The earlier east-end photograph reads pale green on the cladding. The more recent brochure shows gold across the main face. The small glass accents suggest reflections on the end wall. The artwork and funding board are omitted.",
+    "The two signals stand behind the kerbs at the mapped cycle crossing. Their offsets, the verge lights and the young maples are estimates. Three trees on the nearest woodland edge follow the TL4560 canopy samples. The road width and the cycleway alignment are retained."
+  ],
+  "photoViews": [
+    "ref-0ef261c9dcebf623#streets-cc/cy-allia-hall",
+    "ref-594e853633d9210d#streets-cc/cy-allia-rear",
+    "ref-dc34ffd3f0c263b6#streets-cc/cy-allia",
+    "ref-dc34ffd3f0c263b6#streets-cc/cy-allia-4x"
+  ]
+}

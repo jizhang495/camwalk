@@ -1,0 +1,139 @@
+{
+  "id": "commons-168327311",
+  "url": "https://commons.wikimedia.org/wiki/File:Grumpy%27s_Pet_Shop_-_geograph.org.uk_-_7815959.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7815959"
+  ],
+  "page": 168327311,
+  "photographer": "Hugh Venables",
+  "date": "2024-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "56fa83ee864fe77cfde8887a7fdd6ca13b63d84a26543c0e21ad6da7a4db8bac",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Grumpy%27s_Pet_Shop_-_geograph.org.uk_-_7815959.jpg",
+  "width": 5472,
+  "height": 3648,
+  "views": {
+    "streets-bp-current/ger-cb4": {
+      "name": "CB4 Café and Grumpy’s Pet Shop at the Scotland Road junction",
+      "targets": [
+        "w135919625",
+        "w135919639"
+      ],
+      "context": [
+        "w944046149",
+        "w944046150",
+        "w3713812"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The 2024 view shows the timber apron, orange doorway beyond the café window and the sharply angled return of the pet shop. The nearest café posts, shop corners and upper casements refine the approximate Geograph position. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1957.8609,-1833.8822],
+        "view": [1951.1138416502824,-1825.1944382844883],
+        "heading": 217.8335,
+        "pitch": 0.05713,
+        "vfov": 45.7666,
+        "zoom": 1.8179954716218105,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.08337107409537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f15c623bbef7f1610d079279f5b0e80ce2c2d944b668d8299efc5f645f629142",
+          "elevation": 2.4633710740953703
+        },
+        {
+          "version": "after",
+          "sha256": "4b3dec745fc1ac9e72e41b1c76e70dfa5b969277a64a7b83d13ec5ba113dcdf5",
+          "elevation": 2.4633710740953703,
+          "absoluteEye": 4.08337107409537
+        }
+      ]
+    },
+    "streets-bp-current/ger-cb4-window": {
+      "name": "CB4 Café entrance under the canopy",
+      "targets": [
+        "w135919625",
+        "w135919639"
+      ],
+      "role": "support",
+      "context": [
+        "w944046149",
+        "w944046150",
+        "w3713812"
+      ],
+      "cameraBlock": "B262",
+      "status": "Detail control",
+      "note": "Close control at four times magnification. The closed double door is on the short face of the neighbouring footprint, under the café fascia. The photograph shows the nearest tables, glass and warm ceiling lights. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1957.8609,-1833.8822],
+        "view": [1951.7935160338388,-1824.7068606707342],
+        "heading": 213.4755,
+        "pitch": 0.00825,
+        "vfov": 12.0469,
+        "zoom": 7.271997145219099,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.08337107409537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84c7d65a8ae84eefb1f76230a409d9ddb5e376e5f17884deca8ebfbeea0ec8cd",
+          "elevation": 2.4633710740953703
+        },
+        {
+          "version": "after",
+          "sha256": "abfbb2bf1fad838a4a971660704a2d19289fc989e96a6596965762f5109f3c77",
+          "elevation": 2.4633710740953703,
+          "absoluteEye": 4.08337107409537
+        }
+      ]
+    },
+    "streets-bp-current/ger-grumpy": {
+      "name": "Grumpy’s display window on the curved corner",
+      "targets": [
+        "w135919639"
+      ],
+      "role": "support",
+      "context": [
+        "w944046149",
+        "w944046150",
+        "w3713812"
+      ],
+      "cameraBlock": "B262",
+      "status": "Detail control",
+      "note": "Four times magnification from the same public approach, turned towards the dark green fascia. The window is densely filled with pet supplies in the photograph. The inner aisles are screened. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1957.8609,-1833.8822],
+        "view": [1949.8710325911966,-1826.3216432222393],
+        "heading": 226.5814,
+        "pitch": 0.0127,
+        "vfov": 12.0469,
+        "zoom": 7.271997145219099,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.08337107409537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "06484d2b4e17ad50129cfecca5d4f2da371997d35273b826216bde1297f42c0f",
+          "elevation": 2.4633710740953703
+        },
+        {
+          "version": "after",
+          "sha256": "4ee7f485a75539ea4d14ddea53143a45b9b9c38b80caaca7218d40c06a7458ee",
+          "elevation": 2.4633710740953703,
+          "absoluteEye": 4.08337107409537
+        }
+      ]
+    }
+  }
+}

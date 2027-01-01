@@ -1,0 +1,55 @@
+{
+  "id": "ref-9cfb88e1d2f76275",
+  "url": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/11065801/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "044c32da0f4b3ce9d51e67cca0b004e2bd1fbeb8d7c0ddd6336323933b7e88a2",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/pax7": {
+      "name": "Bead Road, north elevation of Nos 10 to 16",
+      "targets": [
+        "w389547787",
+        "w389547785",
+        "w389547789",
+        "w389547793"
+      ],
+      "context": [
+        "w375514455"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Undated Bidwells marketing view of No 16 and the neighbouring red fronts. The angle is slightly raised at an estimated 2.8 m. Fit the near gable, contrasting dormers, roof steps and double doors, using the February 2024 reverse for the far corner. Perspective correction and shrub positions are estimates. Source credit Bidwells via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-696.111,3464.529],
+        "view": [-703.7198622597836,3472.472879097245],
+        "heading": 223.766,
+        "pitch": 0.042028,
+        "rollDeg": -0.064,
+        "vfov": 74.161,
+        "zoom": 1.0153061942171158,
+        "viewSize": [1152,767],
+        "eyeHeight": 2.804950125098234,
+        "eyeY": 14.869
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aff99d4989eb7ac231ce545f7cce6bc08a9d6b7a19a0beb75e3224c04a604f2d",
+          "elevation": 12.064049874901766,
+          "absoluteEye": 14.869
+        },
+        {
+          "version": "after",
+          "sha256": "08421c5e6a13326bab7b7c489d776a0e34fe027a5949eb85d95862899c1253e9",
+          "elevation": 12.064049874901766,
+          "absoluteEye": 14.869
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, outer gable next to the side lane",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "The short first-floor casement is towards the adjoining house. The deeper pair is against the exposed end of the row. The lower doors look onto a square patio."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The third and last gable on the right is identifiable by the sloping verge over the lane. Its blind return and stagger against the pedestrian route already read well. The patio now stops inside the garden boundary.",
+    "The angle conceals the entrance and almost all the flank wall. The extent of the timber return and the end wall details are estimated. The lane stays clear of the patio."
+  ],
+  "photoViews": [
+    "ref-905e5ed903c76146#streets-br-current/pay-terraces"
+  ]
+}

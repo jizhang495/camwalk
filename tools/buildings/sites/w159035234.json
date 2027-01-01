@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.miltonvillage.org.uk/sm/pc200304.html",
+      "description": "Milton Parish Council minutes, April 2003, item 149/03. Napp proposed a temporary sports and social club building from the Terrapin range."
+    },
+    {
+      "url": "https://www.miltonvillage.org.uk/sm/pc200307.html",
+      "description": "Milton Parish Council minutes, July 2003, item 280/03. The sports and social club building at the Science Park received approval."
+    },
+    {
+      "url": "https://www.rcc-cambridge.co.uk/wp-content/uploads/2017/03/IMG_4226mod.jpg",
+      "description": "RCC Cambridge, 5 November 2016. A small pale pavilion appears near the upper right behind the main warehouse. Projection places this outline in that area, but the view is too distant and obstructed to confirm identification."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "default",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The mapped pavilion is separate from the large ribbed headquarters at 191 Cambridge Science Park. The 2022 Environment Agency TL4560 surface has a flat return about 3.7 m above ground across part of the outline, with ground-level returns near the edges. It does not establish the full extent of the walls.",
+    "The earlier club proposal does not establish the present use or appearance of this footprint. Retain the existing exterior and closed access until a photograph resolves the entrance, cladding and outline."
+  ]
+}

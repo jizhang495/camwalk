@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7a7e3c0e-c353-4f50-ab0f-9d3ecc203aba",
+      "description": "OpenRent, 15 Foxglove Way, Cambridge via Rightmove. Undated. Aerial height data and the front windows, entrance and white door at the former parking opening locate No. 15. The far right contains a narrow strip of No. 17’s side elevation, with a gated walk between. The original black side bars are retained. The view is fitted at the centre."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4a66ef88-113a-403c-a8b4-244bae0a87c4",
+      "description": "haart, 13 Foxglove Way, Cambridge via Rightmove. Undated. The corner downpipe, entrance canopy, projecting bay and barred opening identify No. 13. Only a partial bay of No. 11 appears at left. The earlier sliver of the next gate at right is superseded by the direct evidence for No. 15. This archive image carries a translucent agency watermark."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206609",
+      "description": "Mapped footprint of w262206609. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 15 Foxglove Way. The OpenRent view shows a white door and a ground-floor window where a dark gate appears in the neighbouring photograph. The brick wall continues across the former drive. Retain the separate red main door, timber-faced bay, grass and low planting.",
+    "The photograph is undated. The more complete view shows the enclosed room. The path beside the end gable stops at the black gate. No through-route into the rear court is assumed."
+  ]
+}

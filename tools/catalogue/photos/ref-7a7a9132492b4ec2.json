@@ -1,0 +1,85 @@
+{
+  "id": "ref-7a7a9132492b4ec2",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Plommer",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c276782bd437b00f7fa04f5345b2f13a299d9a46d6e1b7d44a632181553f2fc8",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bc/wbp-plommer": {
+      "name": "Plommer House, south elevation",
+      "targets": [
+        "w24620650"
+      ],
+      "context": [
+        "w24620646"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "November 2026 edition of the college guide, last photograph on p. 8. No exposure date. The broad white dormer, southern hip and two casements identify the elevation. A tree covers the upper centre and a neighbouring roof hides the ground at right. The distance from the dormer and the exact field of view remain estimates. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1069.697,576.591],
+        "view": [-1064.0744590829675,567.1365283787883],
+        "heading": 30.7398,
+        "pitch": 0.12166,
+        "vfov": 36,
+        "zoom": 2.36158963853312,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.257452026665213
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "667a6321b033cd95d153e87e6b6bb6f3d99df724a9a879eff1f45afcba0658a0",
+          "elevation": 5.637452026665213
+        },
+        {
+          "version": "after",
+          "sha256": "b787d80b0d3cc447287c9659b21e600b7b36f97ad83df732e38c1e3cdd778c1c",
+          "elevation": 5.637452026665213,
+          "absoluteEye": 7.257452026665213
+        }
+      ]
+    },
+    "streets-bc/wbp-plommer-4x": {
+      "name": "Plommer House, south elevation at 4×",
+      "targets": [
+        "w24620650"
+      ],
+      "role": "support",
+      "context": [
+        "w24620646"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "November 2026 edition of the college guide, last photograph on p. 8. No exposure date. The broad white dormer, southern hip and two casements identify the elevation. A tree covers the upper centre and a neighbouring roof hides the ground at right. The distance from the dormer and the exact field of view remain estimates. Same camera position and direction as the full frame. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1069.697,576.591],
+        "view": [-1064.0744590829675,567.1365283787883],
+        "heading": 30.7398,
+        "pitch": 0.12166,
+        "vfov": 9.2879,
+        "zoom": 9.44632934058257,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.257452026665213
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d29fbca8c9e0a0d71e31e07243cf5eb3f0c9e38b804aba128ae613ba22f5b7fc",
+          "elevation": 5.637452026665213
+        },
+        {
+          "version": "after",
+          "sha256": "aef9d19b694b60902e6f41d63f638777c8e9834b40f3e513d5d6314c660eb87e",
+          "elevation": 5.637452026665213,
+          "absoluteEye": 7.257452026665213
+        }
+      ]
+    }
+  }
+}

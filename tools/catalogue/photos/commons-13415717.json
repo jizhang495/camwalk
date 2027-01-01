@@ -1,0 +1,89 @@
+{
+  "id": "commons-13415717",
+  "url": "https://www.geograph.org.uk/photo/744002",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Oxfam_-_Bridge_Street_-_geograph.org.uk_-_744002.jpg"
+  ],
+  "page": 13415717,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-03-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fed542989e8ac20fe79982f58119cf500df53053317fe75b8b0eb43ea234b4da",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/61/Oxfam_-_Bridge_Street_-_geograph.org.uk_-_744002.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ce/granby-charity": {
+      "name": "34–37 Bridge Street · Oxfam and the arches",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Compare the four upper bays, shop windows, end wall and arches from the bridge. The 2008 photograph predates current tenants and street furniture. The 2020 and 2023 views and recent shop galleries guide the shopfronts. Position adjusted slightly to avoid a lamp column. Source credit Sebastian Ballard · Geograph 744002 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-56.414,-645.72],
+        "view": [-55.119372744808615,-634.7964501983048],
+        "heading": 173.241,
+        "pitch": 0.13621,
+        "vfov": 31.723,
+        "zoom": 2.700608406800873,
+        "viewSize": [976,732],
+        "eyeHeight": 1.5361661147888226,
+        "eyeY": 4.023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0515f3d0f6eb23620468eb13b15108c6986a2fabe043f5330af8cb654d04f371",
+          "elevation": 2.486833885211177,
+          "absoluteEye": 4.023
+        },
+        {
+          "version": "after",
+          "sha256": "e88dc771cb3eac03134fa273e50da4802d88726fe8b1e86389d01de9ed31cb1b",
+          "elevation": 2.486833885211177,
+          "absoluteEye": 4.023
+        }
+      ]
+    },
+    "streets-ce/granby-charity-4x": {
+      "name": "34–35 Bridge Street · paired entrances",
+      "targets": [
+        "w158913937"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold enlargement from the bridge to check the two shop doorways, window frames and fascia depth. Use recent lettering and stock. Source credit Sebastian Ballard · Geograph 744002 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-56.414,-645.72],
+        "view": [-55.42067439807458,-634.7649416136398],
+        "heading": 174.819,
+        "pitch": 0.04684,
+        "vfov": 8.126,
+        "zoom": 10.802579257440524,
+        "viewSize": [976,732],
+        "eyeHeight": 1.5361661147888226,
+        "eyeY": 4.023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b73352fed8d22b800541b64afc3b677a169f2412ce14b87ec86cdbcaf5a3cc0b",
+          "elevation": 2.486833885211177,
+          "absoluteEye": 4.023
+        },
+        {
+          "version": "after",
+          "sha256": "ee34d028b56bbfcbc9bab5e6873fc7aea1018af86e2632e0d5777bfb7d138ba7",
+          "elevation": 2.486833885211177,
+          "absoluteEye": 4.023
+        }
+      ]
+    }
+  }
+}

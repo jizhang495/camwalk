@@ -7,6 +7,49 @@
     }
   ],
   "issues": [
-    "Dated 1989 by the plaque on the east side of the plaza. The breaks between the three fronts, the number of windows towards the plaza and the dormers there are estimates. The walls to the service yard and towards Thompson’s Lane have not been photographed: their windows and doors are estimates. Roofs, the ridge and the plant room follow the 2022 lidar surface. Shop boards carry no names, because the tenants of 2019 are not confirmed for today."
+    "The 1989 plaque stands on the east range. Retain the red and white wings, stone heads, canted bays, dormers, plant room and roofs measured from 2022 lidar. The joints between the three ranges, number of plaza bays and service yard openings towards Thompson’s Lane are estimates.",
+    "The anonymous fronts and office pictures gave little indication of the two restaurants. The Prezzo Italian gallery shows blue frames, striped blinds, screens and string lights in place of the earlier black shopfront. Café Foy occupies the red corner. The K6 telephone box, older street furniture and route through the arch remain.",
+    "The public approaches stay open and all doors stay closed. The striped booths, pendant lights, espresso equipment and beer pumps follow the galleries. The room layouts, levels, terrace density and screen positions are estimates. The last bay beside the east range has no visible name. Its use as a dining room is inferred."
+  ],
+  "references": [
+    {
+      "url": "https://www.cheffins.co.uk/about/news/view,cheffins-secures-new-restaurant-and-deli-occupiers-for-magdalene-and-sidney-sussex-colleges_1820.htm",
+      "date": "2026-11-17",
+      "description": "Cheffins. November 2026 confirmation of Café Foy and Prezzo at Quayside."
+    },
+    {
+      "url": "https://www.prezzo.co.uk/restaurants/cambridge",
+      "description": "Prezzo Italian, Cambridge. The restaurant gives 32 Bridge Street."
+    },
+    {
+      "url": "https://www.prezzo.co.uk/media/zz1djmyz/cambridge-exterior-1.jpg?width=667&height=340&v=1dc48e94eec6f90",
+      "description": "Prezzo Italian. Current blue corner shopfront, gooseneck lamps, striped blinds, divided screens and pavement menu. Image undated."
+    },
+    {
+      "url": "https://www.prezzo.co.uk/media/un5dwd11/cambridge-interior-1.jpg?width=667&height=340&v=1dc48e94ed1e2b0",
+      "description": "Prezzo Italian. Booth seating, dark chairs, cream tables, shades and blue edged red tiles inside the corner. Image undated."
+    },
+    {
+      "url": "https://www.cafefoy.com/",
+      "description": "Café Foy, 2 Quayside. Tables, lamps, counter and private hire photographs."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2025/04/26/cafe-foy-quayside/",
+      "date": "2025-04-26",
+      "description": "Cambridge Foodies. The bar, drink shelves, double pumps and espresso machine at Café Foy."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-143119747#streets-cc/quay-bank-walk",
+    "ref-0cbb979732de2676#streets-cb/quay-stripes",
+    "ref-cbe9fc9e24502c4d#streets-cb/quay-prezzo-4x",
+    "ref-cbe9fc9e24502c4d#streets-cd/quay-threshold"
   ]
 }

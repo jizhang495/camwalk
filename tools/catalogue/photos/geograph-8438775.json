@@ -1,0 +1,103 @@
+{
+  "id": "geograph-8438775",
+  "url": "https://www.geograph.org.uk/photo/8438775",
+  "photographer": "Stephen Craven",
+  "date": "2026-10-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ff8d4e596ea7e3a7b1eb280579adbdcdfe407ad109060b488f5df696dcb769f",
+  "download": "https://s0.geograph.org.uk/geophotos/08/43/87/8438775_8636e1fd.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-cg/northsquare": {
+      "name": "One Cambridge Square and Novotel",
+      "targets": [
+        "w1072416444",
+        "w496339910"
+      ],
+      "context": [
+        "w495036682",
+        "w464097348",
+        "w496190510",
+        "w1187943834",
+        "w1187943835",
+        "n11361853128",
+        "n11361923497"
+      ],
+      "cameraBlock": "B067-U10",
+      "fit": "estimated",
+      "note": "Wide lens across the square. Match the nose and projecting roof of the office, the return at the north end and the break between the two wings of the hotel. The office footprint is mapped approximately. The foreground path is public.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2725.483307,-2230.688494],
+        "view": [2727.471580561011,-2241.5073094733584],
+        "heading": 10.413573,
+        "pitch": 0.100876,
+        "rollDeg": -0.164777,
+        "vfov": 89.568065,
+        "zoom": 0.7731335410576146,
+        "viewSize": [640,480],
+        "eyeHeight": 1.61351375760658,
+        "eyeY": 3.851551
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "23cafb2d6922d2532dea9c882a21166fdd866fd6a397c069a8223c2102921934",
+          "elevation": 2.2380372423934203,
+          "absoluteEye": 3.851551
+        },
+        {
+          "version": "after",
+          "sha256": "9d06bc62c774727a4176785305dbee62a3e236b1aa782fb6c61a8b7ead0f6e6d",
+          "elevation": 2.2380372423934203,
+          "absoluteEye": 3.851551
+        }
+      ]
+    },
+    "streets-cg/northshops-4x": {
+      "name": "The shops at One Cambridge Square",
+      "targets": [
+        "w1072416444"
+      ],
+      "role": "support",
+      "context": [
+        "n11361853127",
+        "n11361853128",
+        "n11361923496",
+        "n11361923497"
+      ],
+      "cameraBlock": "B067-U10",
+      "status": "Zoom control",
+      "note": "Look from the footway between the hotel and the station towards the two shop fronts. The 2026 source shows the column line, glazing and brick spandrels. Current tenants are independently verified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2725.483307,-2230.688494],
+        "view": [2722.2092928536595,-2241.189962057827],
+        "heading": 342.68423,
+        "pitch": 0.0504,
+        "rollDeg": -0.164777,
+        "vfov": 27.8699,
+        "zoom": 3.0925337546558374,
+        "viewSize": [640,480],
+        "eyeHeight": 1.61351375760658,
+        "eyeY": 3.851551
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b08effd39627ae6e0ca4910ae4f63f8520f56c7a6b5afc84cb67bafb2ac7ddd",
+          "elevation": 2.2380372423934203,
+          "absoluteEye": 3.851551
+        },
+        {
+          "version": "after",
+          "sha256": "9aaea3e9d072c62b1bf0c2d6079e2f88cf435b61420f6e9a291f9b71fbfb1fe2",
+          "elevation": 2.2380372423934203,
+          "absoluteEye": 3.851551
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · timbered entrance porch",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "Brick under white panels and black framing. The forward gable frames two rounded central lights. The smaller gabled porch shelters a pale door to the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, Hills Road CB2 8QE. The index associates this exterior with No. 256 and records the sale on 24 Sep 2012. The exposure date is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/c93c07dbc/33455089/c93c07dbc1df3d477534608991244219_max_296x197.jpg",
+      "description": "Rightmove public lead image at No. 256. High gable, stepped entry, grouped leaded windows, two chimney stacks and clipped hedging at the open gravel drive."
+    },
+    {
+      "url": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=23",
+      "description": "Cambridge City Council, Hills Road, page 19. The local study describes roofs, brick, render and exposed timber near the Long Road junction. The house-specific details follow the indexed photograph."
+    }
+  ],
+  "issues": [
+    "Keep the red brick base and northern chimney. The earlier regular sash front placed the door on the right. The photograph puts the porch to the left of the taller framed gable.",
+    "The step forward of the central bay, width of the porch, heights, hedge lines and rear are estimated. The house is identified provisionally by the position of its neighbours north of the school gate.",
+    "This is a private home. Keep the entrances closed and avoid a visitor destination."
+  ]
+}

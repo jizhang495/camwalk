@@ -16,6 +16,7 @@ import {
 } from '../regional/wesleyCourt'
 import { length, yawOf } from '../streetPlan'
 import { elevation, opening, panel, sheet, stroke, type Point } from './botolphMasonry'
+import { gatePassage, orielSeat, readingRoom } from './gutteridgeRooms'
 import type { BuildingDetail } from './types'
 
 // The Gutteridge Building by Cowper Griffith Architects, built for Wesley
@@ -25,9 +26,9 @@ import type { BuildingDetail } from './types'
 // https://www.cowpergriffith.co.uk/wesley-college/ (2017)
 // https://www.geograph.org.uk/photo/7342595 (16 November 2022)
 // https://en.wikipedia.org/wiki/Wesley_House (opening)
-// The college announced a move from this site for August 2025. The gates
-// record the lettering in the photographs, not a present occupier.
-// https://www.wesley.cam.ac.uk/faq/ (planned move, read December 2026)
+// Wesley House moved to St Giles Court in 2025. The historic letterwork
+// identifies the gates. The sign plate stays blank pending a newer photograph.
+// https://www.wesley.cam.ac.uk/about/about-3/history/
 const red = 'enamel:#bd1a10',
   glass = 'glass:#2c3438',
   seam = 'metal:#4a413e'
@@ -202,7 +203,12 @@ function face(k: Kit, w: number, base: number, floor: number, side: number) {
     for (const s of both)
       if (s < 0) k.tri([-l, 3.84, -0.1], [-l, 4.06, out], [-l, 4.06, -0.1], bronze)
       else k.tri([l, 3.84, -0.1], [l, 4.06, -0.1], [l, 4.06, out], bronze)
-    panel(k, 0, 5.5, -0.13, 3.3, 2.95, bronze, 0.8, 0.6)
+    // Retain the folded surround, opening the two lights through to the
+    // fitted bay. The window seat meets the underside of the bronze sill.
+    for (const s of both) {
+      panel(k, s * 1.536, 5.5, -0.13, 0.228, 2.95, bronze, 0.8, 0.6)
+    }
+    orielSeat(k)
     for (const y of [4.12, 6.88]) k.box(0, y, 0.12, 2 * l, 0.13, 0.52, bronze)
     for (const s of both) {
       k.box(s * (l - 0.06), 5.5, 0.12, 0.12, 2.86, 0.52, bronze)
@@ -212,7 +218,7 @@ function face(k: Kit, w: number, base: number, floor: number, side: number) {
         k.box(x + t * 0.62, 5.5, 0.35, 0.07, 2.6, 0.07, seam)
         k.box(x, 5.5 + t * 1.27, 0.35, 1.3, 0.07, 0.07, seam)
       }
-      panel(k, x, 5.5, 0.34, 1.24, 2.52, glass, 1, 0.82)
+      panel(k, x, 5.5, 0.34, 1.24, 2.52, 'plateGlass:#798e9c', 1, 0.82)
       k.at(s * (l + 0.002), 5.5, 0.11, (s * Math.PI) / 2, () => panel(k, 0, 0, 0, 0.3, 2.5, glass))
     }
     if (side < 0) {
@@ -238,7 +244,14 @@ function loggia(k: Kit, w: number, side: number) {
   const l = side * (w / 2 - 0.12)
   // Work from the Rank Building towards the far end on either front.
   const place = (a: number, b: number) => ({ x: l - (side * (a + b)) / 2, w: b - a })
-  k.box(0, coping - 0.02, z / 2 - 0.15, w, 0.12, -z, '#8f7b65')
+  // Narrow timber deck and a capped return where the upper walkway ends.
+  k.box(0, coping - 0.02, z / 2 - 0.15, w, 0.12, -z, '#664a32')
+  for (let i = 0; i < 7; i++)
+    k.box(0, coping + 0.051, -0.413 - i * 0.155, w - 0.053, 0.026, 0.149, i % 2 ? '#aa8058' : '#b99168')
+  if (side > 0) {
+    k.box(-w / 2 + 0.037, coping + 0.34, -0.874, 0.072, 0.594, 1.14, '#b39373')
+    k.box(-w / 2 + 0.042, coping + 0.645, -0.874, 0.096, 0.023, 1.16, zinc)
+  }
   panel(k, 0, (top + coping) / 2, z, w, top - coping, '#a98b6a', 0.9, 0.62)
   const boards = (a: number, b: number, n: number, slat: boolean) => {
     const p = place(a, b)
@@ -260,6 +273,10 @@ function loggia(k: Kit, w: number, side: number) {
   k.box(g.x, 9.24, z + 0.04, g.w, 1.92, 0.06, seam)
   for (const s of both)
     panel(k, g.x + (s * g.w) / 4, 9.24, z + 0.08 + s * 0.006, g.w / 2 - 0.09, 1.8, glass, 1, 0.8)
+  for (const s of both) {
+    k.box(g.x + s * (g.w / 2 + 0.044), 9.28, z + 0.13, 0.091, 2, 0.261, '#c19668')
+    k.box(g.x, 9.26 + s * 0.945, z + 0.118, g.w, 0.061, 0.153, seam)
+  }
   k.box(0, top + 0.02, z + 0.13, w, 0.18, 0.2, oakGrey)
   // Stainless handrail along the back of the coping.
   k.box(0, coping + 0.62, -0.3, w - 0.1, 0.045, 0.045, 'metal:#a9aaa5')
@@ -345,6 +362,8 @@ const model: BuildingDetail = {
       const q = p.map(local)
       const roof = (...points: Point[]) => slope(k, wesleySlate, ...points)
       const back = q[9][1]
+      readingRoom(k, q[9][0], back)
+      gatePassage(k, q[9][0], back)
       // Street and court eaves, with one flat lead top between the pitches.
       roof(at(0, 0.32, eaves), at(wide, 0.32, eaves), at(wide, 2.6, crown), at(0, 2.6, crown))
       const D = at(q[8][0] - 0.02, back - 0.05, eaves),
@@ -434,8 +453,17 @@ const model: BuildingDetail = {
         lo = Math.min(floor, north)
       const Q = (i: number, y: number) => at(far[i], back - 0.55, y),
         P = (i: number, y: number) => at(near[i], 0.6, y)
-      sheet(k, P(0, lo - 0.1), Q(0, lo - 0.1), Q(0, 2.8), P(0, 2.8), 'portland:#d8c4a8', 0.72, 0.6)
-      sheet(k, Q(1, lo - 0.1), P(1, lo - 0.1), P(1, 2.8), Q(1, 2.8), 'portland:#d8c4a8', 0.72, 0.6)
+      // Measure courses along each flank. Projecting this almost north-south
+      // passage onto the street X axis stretches a stone across its full depth.
+      for (const [a, b] of [
+        [P(0, 0), Q(0, 0)],
+        [Q(1, 0), P(1, 0)],
+      ]) {
+        const run = Math.hypot(b[0] - a[0], b[2] - a[2])
+        k.at((a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2, Math.atan2(a[2] - b[2], b[0] - a[0]), () =>
+          panel(k, 0, (lo + 2.7) / 2, 0, run, 2.9 - lo, 'portland:#d8c4a8', 0.72, 0.6)
+        )
+      }
       sheet(k, P(0, 2.8), Q(0, 2.8), Q(1, 2.8), P(1, 2.8), '#b9a78f', 0.55, 0.55)
       const step = (i: number, v: number) => at(near[i] + ((far[i] - near[i]) * v) / back, v, -0.03)
       terrain(k, () => {

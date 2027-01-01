@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://files.tijorifinance.com/insight/india/87/Annual%20Report/AR-11.pdf#page=49",
+      "description": "Dr Reddy’s Laboratories, Annual Report 2010–11, printed p. 47, PDF p. 49. The labelled Chirotech Technology Centre exterior shows the revolving entrance, two bands of windows, screened roof, side stair and clipped hedges. The photograph is historical."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026. The existing building schedule lists two storeys at 410 and a footprint of 1,644 square metres."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/01729064",
+      "description": "Companies House, Dr Reddy’s Laboratories (UK) Limited. The registered office is 410 Cambridge Science Park. The confirmation statement is dated 30 April 2026."
+    },
+    {
+      "url": "https://nsearchives.nseindia.com/corporate/DRREDDY_30062026194205_Integrated_Annual_Report_signed.pdf#page=135",
+      "description": "Dr Reddy’s Integrated Annual Report FY 2025–26, PDF p. 135. The current facilities list still places the Technology Development Centre at 410."
+    },
+    {
+      "url": "https://www.drreddys.uk/contact-us",
+      "description": "Dr Reddy’s UK contact page lists 410 Cambridge Science Park."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Environment Agency TL4560 samples still show two distinct roof levels near 8–10 m and 12–13 m. The model keeps the mapped outline and both approach paths. The detailed entrance alignment, roof screens and more distant elevations are estimates.",
+    "The 2010–11 photograph informs the brick and glass, clipped hedge and external stair. Current photographs of the entrance are lacking. The old forecourt sign and company lettering are omitted. Tree heights and the lamp position are approximate.",
+    "Only the outer glass and revolving door are visible in the historical view. The small vestibule, mat and seat are inferred. Both entrances and the stair stay closed."
+  ],
+  "photoViews": [
+    "ref-59139d015a82d683#streets-bx/cy-410"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Orchard Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf",
+      "windows": "The college visitor map places Orchard Wing behind the ranges of Emily Davies Court. Its mapped bays, staggered end, pitched returns, stacks and closed entry are already represented by the Girton court model."
+    }
+  ],
+  "issues": [
+    "The matched Emily Davies Court photograph shows Hospital and Old Wings, which screen this range. No close contemporary view establishes its window rhythm. The existing bespoke mass and door placement are retained pending a clearer view from Ash Court. The review covers the outline and neighbouring elevations only.",
+    "Review of the adjacent Ash Court project helped distinguish the newer residence from this range. https://www.alliesandmorrison.com/projects/ash-court"
+  ]
+}

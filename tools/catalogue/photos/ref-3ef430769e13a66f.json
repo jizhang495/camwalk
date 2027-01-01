@@ -1,0 +1,87 @@
+{
+  "id": "ref-3ef430769e13a66f",
+  "url": "https://millcam.co.uk/case-studies/crufc-changing-rooms/",
+  "aliases": [
+    "https://millcam.co.uk/wp-content/uploads/2018/09/20180831_182657.jpg",
+    "https://millcam.co.uk/wp-content/uploads/2018/09/20180831_182657-1024x768.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ec0fd56eb78e4b67972e1a419965d8939ce3be4ecf0a49aefdf9c1d2f6363552",
+  "width": 1920,
+  "height": 1440,
+  "views": {
+    "streets-cg/gc-rugby-timber": {
+      "name": "Cambridge Rugby · New changing wing",
+      "targets": [
+        "w3997835"
+      ],
+      "cameraBlock": "B692",
+      "fit": "estimated",
+      "note": "Millcam Construction, filename dated 31 August 2018, posted September 2018. The image has no embedded capture date. Fitted to both paired sliders, plinth and return. Later fitness extension beyond the south end. Private doors stay shut. Source credit Millcam Construction · Cambridge Rugby Club Changing Rooms.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1381.97004,1104.95392],
+        "view": [-1389.7303546183414,1112.7499136521494],
+        "heading": 224.86859,
+        "pitch": 0.04977,
+        "rollDeg": -0.05156,
+        "vfov": 63.82019,
+        "zoom": 1.2322783506229336,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.464409723368881,
+        "eyeY": 6.26739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b5ef1b137c009a2d4ec00808a4405303c6f0cc41ebc041de8ffda4c885bf8ba0",
+          "elevation": 4.802980276631119,
+          "absoluteEye": 6.26739
+        },
+        {
+          "version": "after",
+          "sha256": "ecd08fb656cc1523f455827a4f827a8e34ba1bac97dd6c9eda1d0a11e46fa0f9",
+          "elevation": 4.802980276631119,
+          "absoluteEye": 6.26739
+        }
+      ]
+    },
+    "streets-cg/gc-rugby-timber-4x": {
+      "name": "Cambridge Rugby · Changing wing screens at 4×",
+      "targets": [
+        "w3997835"
+      ],
+      "role": "support",
+      "cameraBlock": "B692",
+      "status": "Zoom control",
+      "note": "Same position. Check the sliding door meeting rail, dark frames and vertical boarding. The reflecting glass conceals the changing rooms. Source credit Millcam Construction · Cambridge Rugby Club Changing Rooms.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1381.97004,1104.95392],
+        "view": [-1389.66383988329,1112.8155638074925],
+        "heading": 224.3818,
+        "pitch": 0.12724,
+        "rollDeg": -0.05156,
+        "vfov": 17.6967,
+        "zoom": 4.929114431598501,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.464409723368881,
+        "eyeY": 6.26739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b927308f5ef30832a398417310e01e6b455f13bf336f3b76a20c099bf1e3207",
+          "elevation": 4.802980276631119,
+          "absoluteEye": 6.26739
+        },
+        {
+          "version": "after",
+          "sha256": "5fd06c87c8674449434e5521704ecc422ecf09159abb26eb9f28a96f059415b1",
+          "elevation": 4.802980276631119,
+          "absoluteEye": 6.26739
+        }
+      ]
+    }
+  }
+}

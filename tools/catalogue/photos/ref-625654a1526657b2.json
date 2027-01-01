@@ -1,0 +1,51 @@
+{
+  "id": "ref-625654a1526657b2",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4100690.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0004/P4100690.jpg"
+  ],
+  "date": "2000-04-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fd91c70b71f19f9fd89b4237d2cb8d96df03d5586faa62b96d256f1c181f764",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bu/dalegarth2000": {
+      "name": "Dalegarth, Hurst Park Avenue end and paired range in 2000",
+      "targets": [
+        "w191235193",
+        "w27117957"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. Dated archive used to fit the exposed south-east brick gable, corner plate, narrow stair strip, first brick pier and shared parapet. Trees, streetlights and pavement have changed since the photograph. Source credit © Cambridge 2000, Hurst Park Avenue, Dalegarth flats.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [874.33,-1627.77],
+        "view": [863.4850425340072,-1629.6103525642675],
+        "heading": 279.63115,
+        "pitch": 0.099087,
+        "rollDeg": -1.426124,
+        "vfov": 40.910098,
+        "zoom": 2.0572280525888016,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.6738320050120334,
+        "eyeY": 7.0788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3fb229d40f1961217ad19f37020b8a60720879e78b4214f7d7ebe791e5ede5d",
+          "elevation": 5.404967994987967,
+          "absoluteEye": 7.0788
+        },
+        {
+          "version": "after",
+          "sha256": "39376586035c6af58cb84ccf8024e4f509901592f8b7ce0f426de9c816abb340",
+          "elevation": 5.404967994987967,
+          "absoluteEye": 7.0788
+        }
+      ]
+    }
+  }
+}

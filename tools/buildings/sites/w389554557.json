@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Eastern pair",
+      "address": "6 Hereward Road, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "windows": "Two thin central lights over a shared porch divide the broader outer bedroom windows. A low garage adjoins the exposed gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562206, 29 July 2023. From No 10 the gabled fronts, lower garage roofs and narrow bedroom windows give way to a pair with doors close together. The red row is partly obscured."
+    }
+  ],
+  "issues": [
+    "The nearer return has a single broad wall in place of the original two wide flank windows. The hip, sash grid and separate brightly painted doors in the previous view missed the pair’s proportions.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ],
+  "photoViews": [
+    "geograph-7562206#streets-cb/pav7"
+  ]
+}

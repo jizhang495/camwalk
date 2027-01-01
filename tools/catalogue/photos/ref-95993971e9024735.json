@@ -1,0 +1,58 @@
+{
+  "id": "ref-95993971e9024735",
+  "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+  "aliases": [
+    "https://trumpingtonresidentsassociation.org/meadows/trumpingtonmeadows_2016/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2016-03-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "423908e5ae3bc8b62d0db6e088e607ac5dd8e126c3d55cab615d5ce3d07687b5",
+  "width": 398,
+  "height": 262,
+  "views": {
+    "streets-cb/pav6": {
+      "name": "Hereward Road looking towards Avalon Way",
+      "targets": [
+        "w389554565",
+        "w389554546",
+        "w389554548"
+      ],
+      "context": [
+        "w389554559",
+        "w389554563",
+        "w389554547"
+      ],
+      "cameraBlock": "B818",
+      "fit": "estimated",
+      "note": "Early view of the first occupied houses. The tile lines, front garages and solar arrays register Nos 13 and 15 and part of No 11. The Bead Road bend and pale gable are secondary checks. This is a low resolution source, so use the 2023 reverse view too. Source credit Andrew Roberts / Trumpington Residents Association.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-784.3301,3573.3676],
+        "view": [-783.2582357799196,3562.4199469595665],
+        "heading": 5.5919,
+        "pitch": 0.106303,
+        "rollDeg": 0.3747,
+        "vfov": 42.0163,
+        "zoom": 1.99810558118231,
+        "viewSize": [995,655],
+        "eyeHeight": 1.4186641971952874,
+        "eyeY": 12.555
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c009b7faf331b403d6fb24b3fc5acff3a367e5247a64e0ff04fd214cf215e331",
+          "elevation": 11.136335802804712,
+          "absoluteEye": 12.555
+        },
+        {
+          "version": "after",
+          "sha256": "a5babc035e92103d93e13744a04b04151231d1ea2461691c54a65abb63b48a71",
+          "elevation": 11.09247246720195,
+          "absoluteEye": 12.555
+        }
+      ]
+    }
+  }
+}

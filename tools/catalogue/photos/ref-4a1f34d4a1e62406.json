@@ -1,0 +1,49 @@
+{
+  "id": "ref-4a1f34d4a1e62406",
+  "url": "https://ehsmithclayproducts.co.uk/case_studies/perse-school-performing-arts-centre/",
+  "aliases": [
+    "https://ehsmithclayproducts.co.uk/wp-content/uploads/2019/07/IMG_1660.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "422eee78270cee1a8d8ad26e32f20562b58d99a9050d7774c5ed07e21940a714",
+  "width": 2000,
+  "height": 1333,
+  "views": {
+    "streets-bg/phac-rouse": {
+      "name": "The Perse · Rouse Building and Peter Hall entrance",
+      "targets": [
+        "w1513761945",
+        "w648181527"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "The EH Smith daylight photograph includes the Rouse block under the near parapet, then the eastern glass corner and screened ventilation tower of Peter Hall. Independent perspective fit weights the Rouse roof slope and end of the wall, with the tower, transoms, piers and eaves beyond. The camera remains on the footway. There is residual parallax at the angled corner. The date of exposure is unknown. Source credit EH Smith · Perse School Performing Arts Centre, Cambridge · IMG_1660.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1487.994,2643.541],
+        "view": [1479.8348404998737,2650.918541341904],
+        "heading": 227.88,
+        "pitch": 0.31723,
+        "rollDeg": 2.34,
+        "vfov": 56.2957,
+        "zoom": 1.4341917327781322,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 12.470000495910647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7867b6705a57893424a76d6195f1f6185300288baf15db21382a80b956215cf1",
+          "elevation": 10.850000495910646
+        },
+        {
+          "version": "after",
+          "sha256": "4963e6d8ba647ecfef7839d98ed1cd18d75f2a8d9b132057b295fd34c0dee6af",
+          "elevation": 10.850000495910646,
+          "absoluteEye": 12.470000495910647
+        }
+      ]
+    }
+  }
+}

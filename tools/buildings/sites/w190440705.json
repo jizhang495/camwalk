@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, low roof at the end of the detached run",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The roof falls back to a single-storey profile with a crest of about 4.6 m on this 6.8 m frontage. The neighbouring left half has a projection."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The side door and two front casements follow the nearby bungalow type. The finish of the exposed brick return is uncertain."
+  ]
+}

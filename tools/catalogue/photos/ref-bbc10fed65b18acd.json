@@ -1,0 +1,50 @@
+{
+  "id": "ref-bbc10fed65b18acd",
+  "url": "https://www.rightmove.co.uk/house-prices/details/25430b3b-51f0-4e87-a2ac-f759e46b70de",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/81b5c63f8/60021331/81b5c63f8139029d4117ebdb0596c233.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "20f371d14d3aab31f06b25932b7a701b4d4ebba6d25460c7ea8f0c84c0fc7a3d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orce4": {
+      "name": "Cranesbill Close · rose bed beside the carport",
+      "targets": [
+        "w868696697",
+        "w868696696",
+        "w868696693"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fitted to the undercroft, green door and two projecting bays. No. 29 Ring Fort Road is visible beyond the boundary wall. The footway and rear gate depth are estimated. Source credit 4 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-194.340037,-3207.66993],
+        "view": [-190.3305448830974,-3197.426689645283],
+        "heading": 158.623229,
+        "pitch": 0.072825,
+        "vfov": 66.289495,
+        "zoom": 1.1750701678684412,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5298766794364074,
+        "eyeY": 9.084624
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "06904aa5ecb7d97bc2761a92f73c6f107a6f786f0d30aa0f6b7d88e265bd0fc3",
+          "elevation": 7.554747320563592,
+          "absoluteEye": 9.084624
+        },
+        {
+          "version": "after",
+          "sha256": "3a54e6ed0a96d5d751f96ed8a17f52d664ee92b2c61593984ea1ef496354848b",
+          "elevation": 7.554747320563592,
+          "absoluteEye": 9.084624
+        }
+      ]
+    }
+  }
+}

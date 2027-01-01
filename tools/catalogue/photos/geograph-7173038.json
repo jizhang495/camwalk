@@ -1,0 +1,56 @@
+{
+  "id": "geograph-7173038",
+  "url": "https://www.geograph.org.uk/photo/7173038",
+  "photographer": "John Sutton",
+  "date": "2022-05-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "453ca3aa12a3cb33d98f8c7f12c4f7cdf09b57959e9965b89eb83e9d1a6e91ae",
+  "download": "https://s0.geograph.org.uk/geophotos/07/17/30/7173038_2c064542.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ch-next/chshop-opposite0": {
+      "name": "Cherry Hinton Road · the charity shop, Eddie’s and the paired bays",
+      "targets": [
+        "w172917596",
+        "w172917610",
+        "w172917615"
+      ],
+      "context": [
+        "w44367572",
+        "w466367334"
+      ],
+      "cameraBlock": "B749",
+      "fit": "estimated",
+      "note": "Look back across the junction at the two shopfronts, dark dormer framing, twin gables and faceted bays. Position fitted to the four street corners and fascias. The January 2025 view shows the same two occupants and the updated charity fascia lettering.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1507.3764402173617,1676.3046307421953],
+        "view": [1500.1216874230524,1684.5731591417027],
+        "heading": 221.26350277631695,
+        "pitch": 0.055656014331038575,
+        "rollDeg": -0.7230290387019939,
+        "vfov": 45.7821534250126,
+        "zoom": 1.8173069177858219,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.5859248246651347,
+        "eyeY": 13.255721576022985
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bbc4d6015ed5c82f33c2c7a5e656c583b8e5e35b54ffc5c4c96ee6d4826d661",
+          "elevation": 11.66979675135785,
+          "absoluteEye": 13.255721576022985
+        },
+        {
+          "version": "after",
+          "sha256": "9e2250f62df684cfa6ba3227d89e8b74b5f7ddf57849a11f70617914b327dcb6",
+          "elevation": 11.66979675135785,
+          "absoluteEye": 13.255721576022985
+        }
+      ]
+    }
+  }
+}

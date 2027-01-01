@@ -1,0 +1,55 @@
+{
+  "id": "ref-a704ee672cd7d9de",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0a49bcc6-10dc-4e4a-8cba-2c52ce39d0d3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/465ffb81b/88618278/465ffb81b02c0025bdcc0a59121e4768_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "526f74e5a36c0bb9c533b5970ae3cb65211b3eaca15e28015421a6252f0d3c97",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cg/quainton-row": {
+      "name": "Quainton Close · White boards and garden path",
+      "targets": [
+        "w169995053",
+        "w3752190"
+      ],
+      "role": "support",
+      "context": [
+        "w169994964",
+        "w169995325"
+      ],
+      "cameraBlock": "B423",
+      "status": "Supplementary view",
+      "note": "May 2026 advert for 16. The upper and lower lights, white boards and hedge match the row visible from 14. A near-identical image was previously used in the May 2025 record at 5. Treat this as evidence of a terrace type. The precise unit and planting are uncertain. The marketing overprint is omitted. Estimated lens height 1.59 m above game terrain. No private access implied. Source credit OpenRent marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2853.12038,-885.94181],
+        "view": [2851.558606946209,-875.0532442115937],
+        "heading": 188.1624,
+        "pitch": 0.06246,
+        "rollDeg": -0.84255,
+        "vfov": 54.07701,
+        "zoom": 1.5034653368103754,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.593362744991179,
+        "eyeY": 8.68364
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5634b07866cb10c0633bec883d33700826531cd83ec66cb4fc6bb925aaab502",
+          "elevation": 7.0902772550088216,
+          "absoluteEye": 8.68364
+        },
+        {
+          "version": "after",
+          "sha256": "922a64bf3018390d3364b5f889d490a04d25f12bc10b7097c577b2f325c14550",
+          "elevation": 7.0902772550088216,
+          "absoluteEye": 8.68364
+        }
+      ]
+    }
+  }
+}

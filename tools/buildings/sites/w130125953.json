@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "113 Green End Road",
+      "address": "113 Green End Road, Cambridge CB4 1RS",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The first end hip faces the gap beside No. 111. The broad front and the bay under a small roof continue the scale of the next terrace."
+    }
+  ],
+  "issues": [
+    "The end shape and ridge follow the height survey. The near wall scarcely enters the November 2021 view. The window sizes, door and drive finish are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/64783bb4-0eea-4bd4-9499-2a2d6738bec0",
+      "description": "The 2021 view shows the separation between the terraces at its left edge."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

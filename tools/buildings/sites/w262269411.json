@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81fe7933-aa81-4680-b8c6-717584d603c0",
+      "description": "65 Circus Drive, Cambridge via Rightmove. 2016-04-05 from EXIF. The white arc below the slate roofs."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial across Sweetpea Way. The white rear wall and slate roof curve away behind the flats."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a172321f-fb3e-44c4-8ad7-ed6805c7c095",
+      "description": "18 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Turning the corner on Circus Drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269411",
+      "description": "Mapped footprint of w262269411. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 69 Circus Drive. The frontage is seen near the right edge of the 2016 image. The row of small upper lights continues over the black door, beside pairs of taller windows in pale stone surrounds. A pale block parking apron follows the bend.",
+    "Most of the wall is visible with strong perspective correction. The view across the corner of the adjoining flats only shows the end of the row. The two upper rear windows repeat behind the taller flats in the aerial. The hidden lower floor is inferred."
+  ],
+  "photoViews": [
+    "ref-0d61b34cd1598232#streets-bs-next/ocir65"
+  ]
+}

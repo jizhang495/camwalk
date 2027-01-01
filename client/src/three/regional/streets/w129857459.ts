@@ -5,7 +5,7 @@ import type { StreetStudy } from '../streetStudies'
 // side of w129857459. The Council’s 24 November 1999 report places stabling
 // and teaching accommodation together near Innes and the equine facilities.
 // https://www.admin.cam.ac.uk/reporter/1999-2000/weekly/5792/24.html
-// https://www.geograph.org.uk/photo/6438071 (Innes Building, 2018)
+// https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/biomedical-services-innes-building
 // No allocation of individual uses to the unlabelled buildings. Orient
 // their doors to the 16 Dec 2026 OSM yards. Heights from the EA 2022
 // regional composite, except for w164348295 and w164365626 (estimates).
@@ -208,8 +208,8 @@ export default {
         usual: ['.'],
       },
     ],
-    // Innes: the high gable is visible from Charles Babbage Road.
-    // Keep the upper windows running over the lower east neighbour.
+    // Innes. The guide confirms two floors. The gable and windows
+    // over the lower east neighbour remain estimates.
     [
       'w164348349',
       'store',

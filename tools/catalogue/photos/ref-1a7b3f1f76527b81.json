@@ -1,0 +1,55 @@
+{
+  "id": "ref-1a7b3f1f76527b81",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8f7dd76b-3be8-4775-b2f0-9e5ff0699919",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ccb153dfb/62597623/ccb153dfb1e4f3d2efc767105e25d4e2_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0b06e165df3069fb22a892951258b74bed6813990df994021e7a35e433e26a8f",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-bp-current/whitehill-35a": {
+      "name": "Whitehill Road · Buff infill at the Stanesfield turn",
+      "targets": [
+        "w168721703",
+        "w430080333"
+      ],
+      "context": [
+        "w430553340",
+        "w430080000",
+        "w3752191"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The completed house is visible in this listing. The planning application is context only. The photo sets a broader street elevation than the mapped footprint. Fit uses the front door, two broad ground-floor windows, eaves and the kink to the adjoining range. Ground finish and planting are approximate. Estimated camera height 1.46 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2702.638462,-744.462024],
+        "view": [2712.138335048832,-738.9165382632877],
+        "heading": 120.273953,
+        "pitch": 0.014074,
+        "rollDeg": 0.019918,
+        "vfov": 62.288217,
+        "zoom": 1.2698012762198885,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.4609611933453088,
+        "eyeY": 4.763847
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "729a64d926a98ca567673881b3472d3f9aec48dcde26cda4c269067ecf0100e4",
+          "elevation": 3.3028858066546913,
+          "absoluteEye": 4.763847
+        },
+        {
+          "version": "after",
+          "sha256": "a75307f05f8185b8c9b47b2d965b1a464394677b8a08baa2c30438e46baec9c0",
+          "elevation": 3.3028858066546913,
+          "absoluteEye": 4.763847
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ref-67da92eb4f4d6824",
+  "url": "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf#page=4",
+  "aliases": [
+    "https://images.portalimages.com/35351/30220856/brochure/s1/637417606865442237/d425a45d78eb59d9159e8b37af49c1530f2c0f25.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "da019cceb0ef1a7bbd74615b8cf49aa525a4dd1d4d8d75dae0e2e2222ab35f0a",
+  "width": 762,
+  "height": 508,
+  "views": {
+    "streets-ch/ospreyshed": {
+      "name": "Garden at No. 83 towards Dove Drive",
+      "targets": [
+        "w502718609",
+        "w694358289",
+        "w531239967",
+        "w531239965",
+        "w531239964"
+      ],
+      "context": [
+        "w502718607",
+        "w502718611",
+        "w837853786"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Cheffins brochure, p. 4, original embedded image 57. Estimate from the dormer and three separate rear gables beyond the studio. Garden walls and store are less certain. Private survey viewpoint only. PDF created November 2020, capture unknown. The foreground is the garden of No. 83, including its shed, bin enclosure, paving and fences. The house itself lies outside the frame. Source credit Cheffins Cambridge · 83 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-922.50359,3884.26097],
+        "view": [-921.8287639241715,3895.2402509312533],
+        "heading": 176.48282,
+        "pitch": -0.02148,
+        "rollDeg": 0,
+        "vfov": 70.38415,
+        "zoom": 1.0880748275488237,
+        "viewSize": [762,508],
+        "eyeHeight": 1.588132900314335,
+        "eyeY": 12.82402
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60b820ce86baaa1c98abcb44366058d9d879cd731f4f404fa17f528b35ea3178",
+          "elevation": 11.235887099685666,
+          "absoluteEye": 12.82402
+        },
+        {
+          "version": "after",
+          "sha256": "d77bed13b409df351c13826911240501329ef1137b43608947d93791907f93f0",
+          "elevation": 11.235887099685666,
+          "absoluteEye": 12.82402
+        }
+      ]
+    }
+  }
+}

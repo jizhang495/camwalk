@@ -1,0 +1,95 @@
+{
+  "id": "ref-43d9037c3f27b667",
+  "url": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0676b773af9f7ff57a603fc0e759243f2bc806dee208f77d3f4a4ddc0f319f5a",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-by/pff-bridge": {
+      "name": "Florey Terrace, paired timber bridges west of Milne Avenue",
+      "targets": [
+        "w640386498",
+        "w906215712",
+        "w906215711",
+        "w906215710",
+        "w906215709"
+      ],
+      "context": [
+        "w906215674",
+        "w640386490"
+      ],
+      "cameraBlock": "B253",
+      "fit": "estimated",
+      "note": "Link only. Nos. 2, 4, 6 and 8 are legible. The western row fits the 6.35 m bay spacing, measured 10 m parapets and width of planting between the street and end houses. The view looks east from just behind the swale. The two porch pairs, second rail and brick corners constrain a camera about 2.4 m above the ground, with straightened verticals in the photograph. The leftmost house is partly behind a tree. The exposure date is unknown. Source credit Bidwells, Florey Terrace Cambridge CAL250166, Picture No. 02.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2070.56423,-1859.3407],
+        "view": [-2059.5855340241837,-1858.6564232499932],
+        "heading": 93.5665,
+        "pitch": -0.0415093,
+        "vfov": 69.972079,
+        "zoom": 1.0964250043459838,
+        "viewSize": [1280,720],
+        "eyeHeight": 2.4455885458481283,
+        "eyeY": 20.2531
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cff14246cb00ada2c5c40556ac8611dd422779344d408f90409f41e834edfb4",
+          "elevation": 17.80751145415187,
+          "absoluteEye": 20.2531
+        },
+        {
+          "version": "after",
+          "sha256": "103441e5b79745cfe0ffb50ed942b77da15dd53f791cdb7b529f657a9f5d95fb",
+          "elevation": 17.80751145415187,
+          "absoluteEye": 20.2531
+        }
+      ]
+    },
+    "streets-by/pff-bridge-4x": {
+      "name": "Florey Terrace, recessed entrances and balcony screen, 4×",
+      "targets": [
+        "w640386498",
+        "w906215712",
+        "w906215711"
+      ],
+      "role": "support",
+      "context": [
+        "w906215674",
+        "w640386490"
+      ],
+      "cameraBlock": "B253",
+      "status": "Zoom control",
+      "note": "Re-centred 4× detail from the same position. Compare the middle door pair below the pierced metal screens, paving, planting and timber rails. Source credit Bidwells, Florey Terrace Cambridge CAL250166, Picture No. 02.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2070.56423,-1859.3407],
+        "view": [-2059.834488694169,-1856.9173445762244],
+        "heading": 102.72695,
+        "pitch": 0.0508778,
+        "vfov": 19.848168,
+        "zoom": 4.385700035161822,
+        "viewSize": [1280,720],
+        "eyeHeight": 2.4455885458481283,
+        "eyeY": 20.2531
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5b52947c711a71157684321bb53263d0b40239f24e252bc3bb37869019c0ad2",
+          "elevation": 17.80751145415187,
+          "absoluteEye": 20.2531
+        },
+        {
+          "version": "after",
+          "sha256": "8584681865f11a4797c0d369a9c20f6dcc8c1eed753b6c3ddfd175a252be34aa",
+          "elevation": 17.80751145415187,
+          "absoluteEye": 20.2531
+        }
+      ]
+    }
+  }
+}

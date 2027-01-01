@@ -1,15 +1,17 @@
 import type { Kit } from '../kit'
 import { brick, deck, felt, from, lead, range, rect, ribbon, shell } from '../regional/wolfsonParts'
+import { courtEnd } from '../regional/wolfsonFrontCourt'
 import type { BuildingDetail } from './types'
 
 // Jack King Building of Wolfson College: Lee Room above, seminar room below. It mirrors the
 // Alborada Building across the front court. Ferrey and Mennim, 1977.
-// Seen: south and west side in an air photograph of about 2018.
+// Seen: south and west sides from the air in about 2018. West front on 25 August 2025.
+// https://www.geograph.org.uk/photo/8138691
 // https://www.wolfson.cam.ac.uk/about/our-history
 // Rooms: college plan of July 2023.
 // https://www.wolfson.cam.ac.uk/sites/default/files/2023-07/college_plan_colour_latest.pdf
 // Measured: roof 6.5 m. Environment Agency lidar, December 2019.
-// Estimated: the court side, both ends of the link and the doors.
+// Estimated: the entrance depth, room layout and both ends of the link.
 const h = 6.5
 const model: BuildingDetail = {
   id: 'w137260092',
@@ -29,8 +31,9 @@ const model: BuildingDetail = {
         (d) => range(k, d, 'wwwwwww', low),
         (d) => range(k, d, 'w..', low),
         (d) => range(k, d, 'wwwwwww', low),
-        (d) => range(k, d, 'wDw', low),
+        null,
       ])
+      k.at(0.1, 0, -10.4, -Math.PI / 2, () => courtEnd(k, 10.4, h, 'king'))
       deck(k, ring, h - 0.05, felt)
       const link = rect(w, w + 2.8, -9.2, -7)
       shell(k, link, [-0.35, 5.6], brick, [

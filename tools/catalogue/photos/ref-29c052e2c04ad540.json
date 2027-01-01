@@ -1,0 +1,58 @@
+{
+  "id": "ref-29c052e2c04ad540",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d77f24cd-f376-44bf-8a4c-2780c5759439",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4a1830e5b/89655570/4a1830e5b3798e27562990c602b78403_max_296x197.jpeg"
+  ],
+  "date": "2026-04-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c41842aada1974a39e4f101afc655f8854f88ea987a597e4ed3e2ee1eb02e26e",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cd/ospreycorner": {
+      "name": "The broad crossing at Shepherd’s Green",
+      "targets": [
+        "w1201814949",
+        "w1255736754",
+        "w1201814950"
+      ],
+      "context": [
+        "w1255736806",
+        "w1165510786",
+        "w1021983267",
+        "w500805698"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Rightmove photograph exposed on 24 April 2026 according to EXIF. The two parapets, triple loggia and heights of the four posts on the left locate this view. The listing appears to have straightened the verticals. The heights of the street fittings and the setback of the side wing are estimates from this and the view from No. 240. Source credit Rightmove · 226 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-947.711,4188.122],
+        "view": [-951.5185758180576,4198.441998371596],
+        "heading": 200.2516,
+        "pitch": 0.105826,
+        "rollDeg": 0,
+        "vfov": 52.948,
+        "zoom": 1.5407703816889855,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.928210660600664,
+        "eyeY": 13.4429
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5690232927f7706ece6dac5d1c3b11966c06134d26f4cdd16987b0b043d9da9d",
+          "elevation": 11.514689339399336,
+          "absoluteEye": 13.4429
+        },
+        {
+          "version": "after",
+          "sha256": "971fe7c765ca106e1baabbd6fad8ba982c779ed4648330eba08395dbc179427a",
+          "elevation": 11.514689339399336,
+          "absoluteEye": 13.4429
+        }
+      ]
+    }
+  }
+}

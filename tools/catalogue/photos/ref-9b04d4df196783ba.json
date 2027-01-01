@@ -1,0 +1,45 @@
+{
+  "id": "ref-9b04d4df196783ba",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3762-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "91fe481d5a856613c8036b962efc36ae662b67cb8d79c7a0fda73340e647f83b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bu/wbp-centre-drive": {
+      "name": "Dome and east towers of the Chancellor’s Centre along the main drive",
+      "targets": [
+        "w137260097"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Second view along the drive from the Cambridge Colleges gallery. The photograph is undated. Estimated from the clock, brick towers, entrance and dome. The 2025 view is a better reference for planting and the absence of temporary signs. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1138.376,643.491],
+        "view": [-1149.3120105391336,642.3062327283554],
+        "heading": 276.1831,
+        "pitch": 0.04854,
+        "vfov": 20.7758,
+        "zoom": 4.1858144404100575,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200071964619154,
+        "eyeY": 7.048181
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "337d0b0bf2acd1d5da9fa8aa1c5165b5ef76c3b4216de7ae0ae37acb9700dd2d",
+          "elevation": 5.428173803538084,
+          "absoluteEye": 7.048181
+        },
+        {
+          "version": "after",
+          "sha256": "fe98da1878fbf386b45d29605bcb293f2f2cbef63ef20d8062b3c88e5c9b8f15",
+          "elevation": 5.428173803538084,
+          "absoluteEye": 7.048181
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "31 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cb651f3e-5815-4b4c-8cbb-78fa571da883",
+      "windows": "Only the upper casement projects. The white boarded gable, flared support, larger lower window, side stair and rough centre wall distinguish this converted pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The listing identifies 31a within this outline. Internal divisions and the upper landing are uncertain. The outside stair remains closed."
+  ],
+  "photoViews": [
+    "ref-fbe666da71b24196#streets-bu/elfleda-31a"
+  ]
+}

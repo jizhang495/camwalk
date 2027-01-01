@@ -1,19 +1,40 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Department of Veterinary Medicine",
       "address": "West Cambridge Site, Madingley Road, Cambridge CB3 0ES",
       "source": "https://www.vet.cam.ac.uk/news/celebrating-70-years-cambridge-vet-school-building",
-      "windows": "The Department's 20 October 2025 anniversary account dates the teaching block to 1955. The Architects’ Journal (27 October 1955, https://www.usmodernist.org/AJUK/AJUK-1955-10-27.pdf#page=82) shows the projecting staircase and long pitched range. See also the brickwork, white casements and lawn at https://www.bio.cam.ac.uk/departments/veterinary-medicine and https://www.vet.cam.ac.uk/about."
+      "windows": "The Department’s 20 October 2025 anniversary account dates the block to 1955. Its early aerial photograph and the Architects’ Journal of 27 October 1955 (https://www.usmodernist.org/AJUK/AJUK-1955-10-27.pdf#page=82) distinguish the long teaching range from the rounded west return."
     },
     {
       "name": "Department Reception",
       "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-veterinary-medicine-main-teaching-block",
-      "windows": "Signed main entrance on the front with steps. The east projection meets the heads of w164365665 and w164365671 beside the curved drive. Keep the five entrances distinct and the game viewpoint on the footway across the lawn. The department's directions describe controlled vehicle access (https://www.vet.cam.ac.uk/about/directions)."
+      "windows": "The main entrance is signed Department Reception and reached by steps. The guide records a 1 m counter with glazing, chairs with arms and coffee tables at the front. The separate ramped route is on the left. The department describes controlled vehicle access at https://www.vet.cam.ac.uk/about/directions."
+    },
+    {
+      "name": "East lawn and stepped entrance",
+      "source": "https://www.vet.cam.ac.uk/about",
+      "windows": "The undated university photograph from the south shows white opening lights, two projecting stair windows, shrubs, side steps, black rails and a pale three-bay portico below three round-headed lights. The oblique view from the north at https://www.bio.cam.ac.uk/departments/veterinary-medicine also shows the hip above a lower flat wing with three brick arches."
+    },
+    {
+      "name": "Main range and north wing heights",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m surface and terrain composites for TL4055, flight P_10771 of 11 December 2019. Local cross sections put the main eaves near 10 m and the ridge near 12.8 m above a datum around 19.8 m OD. The north wing falls to 6.8 m and the west return to 3.8 m. The higher square end at the south belongs to w129857426. Terrain source https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc"
     }
   ],
   "issues": [
-    "No regional height fit for w28103209. Three visible banks of windows are modelled on the front. The access guide records four internal levels. The extent of the upper floor, roof pitches, bay counts, mullions, canopy, colours and side and rear door positions are estimates.",
-    "The two mapped stair approaches retain their shared ground levels. Step profiles, ramp gradients and rails remain unresolved. The rounded west return follows the 16 December 2026 map. The hospital reception to the south belongs to adjoining w129857426."
+    "No regional height fit. The local profiles and two approaches constrain the front and roof sections. The three visible rows of sashes do not resolve the four levels recorded inside. Gable depth, rail pattern, planting, rear lights and small projections on the west roof are estimates.",
+    "The five entrances remain closed in play. Only the teaching reception is suggested behind the front doors. Its layout and finishes, side and rear door positions and steps are estimates. The side ramp is unresolved. The private approaches w164365665 and w164365671 keep their mapped ground levels, with the stone steps inside the entrance footprint."
+  ],
+  "photoViews": [
+    "ref-04882e130c6671bb#streets-bh/vetnorth",
+    "ref-24a03cfbb3f866c0#streets-bh/vetport",
+    "ref-24a03cfbb3f866c0#streets-bh/vetport-4x"
   ]
 }

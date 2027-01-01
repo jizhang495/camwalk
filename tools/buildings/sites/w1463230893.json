@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, partially visible western end beside w1463230890",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "The right edge of this garden elevation is visible at the extreme left of the photograph. The two unequal upper openings follow the neighbouring gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The ridge centre lies outside the photograph. A fragment of the solar slope, the valley and the line of garden fencing locate the house. The existing width and position of the pitched roof were retained.",
+    "This is a partial assessment. The position of the wider light, the unseen end wall and the entrance rely on the narrow house plan. The adjoining photograph does not establish an interior."
+  ],
+  "photoViews": [
+    "ref-905e5ed903c76146#streets-br-current/pay-terraces"
+  ]
+}

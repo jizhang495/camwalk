@@ -1,0 +1,55 @@
+{
+  "id": "ref-6dcde2b551e1f592",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c7cb516c-c570-4e3d-aee3-636510fae1fd",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/aa7c3b776/25729808/aa7c3b77679be8e090c022e0337806f6_max_656x437.jpg"
+  ],
+  "date": "2018-08-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "47a6cda649e30a50769a41722b456d82951395d3c98ce93dfd5801fd8cd0b81c",
+  "width": 649,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad23": {
+      "name": "Badminton Close, converted garage beyond the evergreen screen",
+      "targets": [
+        "w190432049",
+        "w163129717"
+      ],
+      "context": [
+        "w4076120",
+        "w163129729",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "EXIF dates the view to August 2018. The short flat roof, low trellis and hanging tiles remain consistent with the 2022 section. Exact planting is an estimate. Source credit Rightmove, 23 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.2356,-2184.4389],
+        "view": [-401.44544769750723,-2186.5772669678076],
+        "heading": 78.7905,
+        "pitch": 0.05269,
+        "vfov": 41.207,
+        "zoom": 2.041061785056356,
+        "viewSize": [1152,776],
+        "eyeHeight": 1.639950167187763,
+        "eyeY": 10.4637
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e858be7d51bfac1dbf7fc52bd5501fa2c60f0792433888095c6b6102f492a37",
+          "elevation": 8.823749832812236,
+          "absoluteEye": 10.4637
+        },
+        {
+          "version": "after",
+          "sha256": "4edfc003a446427eca257ba3977e72237eb95d14d3f4159c684d300ec3e09d0e",
+          "elevation": 8.823749832812236,
+          "absoluteEye": 10.4637
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-f273d463f9770551",
+  "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit_West_Wing.jpg",
+  "photographer": "BSEKevin",
+  "date": "2026-09-10",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "c97d200a70a9d453ad5428e898bd8170526d9f649bca2ae4719023a6deefcb08",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-cf/pauc4": {
+      "name": "Gallery facing the MRC garden",
+      "targets": [
+        "w33173057"
+      ],
+      "role": "support",
+      "cameraBlock": "B750-U13",
+      "status": "Detail control",
+      "note": "September 2026 exterior study from within the grounds. Looking up to the steel gallery on the West Wing. The projection of the eave and length of the rail are approximate. Source credit BSEKevin / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [98.357,1272.892],
+        "view": [90.34636648154053,1265.353449036258],
+        "heading": 313.261,
+        "pitch": 0.479372,
+        "rollDeg": -0.435,
+        "vfov": 55.001,
+        "zoom": 1.4739900236860293,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5374200748205196,
+        "eyeY": 6.243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7fa4ba8e599834507d9f6ece663df9e8b57c623cb5f947957bc77324ad274b61",
+          "elevation": 4.705579925179481,
+          "absoluteEye": 6.243
+        },
+        {
+          "version": "after",
+          "sha256": "ed2a7f5bec9c602c5b70a8dc903e17a015849c2758d65e00d3f90c8bba918ac3",
+          "elevation": 4.705579925179481,
+          "absoluteEye": 6.243
+        }
+      ]
+    }
+  }
+}

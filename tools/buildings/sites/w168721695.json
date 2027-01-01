@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "23 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c784cfb2-c5c4-4b9e-9283-cb3a0163aacc",
+      "windows": "The right edge shows a set-forward red brick flank and part of the front behind a hedge."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The image constrains the step in the building line. The other openings follow nearby houses and remain unassessed."
+  ],
+  "photoViews": [
+    "ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a"
+  ]
+}

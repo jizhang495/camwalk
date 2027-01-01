@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · red gables and south return",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "Projecting brick bays, with a pair of sash lights above each larger ground-floor window. A narrow upper sash aligns with the arched entrance. The gable end facing No. 242 is light render."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove public index for Hills Road CB2 8QE. No. 240 has a sale dated 12 June 2009. This does not establish the date of its photograph."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/ec061dce3/21204337/ec061dce3ba8384e807b7983d9bd57c2_max_296x197.jpg",
+      "description": "Winter view from the south drive. A gravel approach, dark timber frontage, white posts, pale end wall, two forward gables and chimney stacks are visible."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite 1 m surface and terrain models. The local TL4555 profiles suggest a continuous ridge around 9.2 m high, three stacks and a separate projecting wing behind each half."
+    }
+  ],
+  "issues": [
+    "The previous sash rhythm and dark door were plausible. The photograph places the entrance centrally, beneath an arch between red gables. The former hipped roofs and uninterrupted lawn missed the continuous ridge, fence and gravel drive.",
+    "A winter photograph and the roof profile support two projecting gables, a central arch and a high continuous ridge. The party wall lies north of the centre of the combined frontage.",
+    "The bay depth, arch moulding, rear windows and exact timber and hedge lines are estimated. A more recent front view would help check the openings and planting.",
+    "Both houses are private. Retain closed doors and omit a visitor destination."
+  ]
+}

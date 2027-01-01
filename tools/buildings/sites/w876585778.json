@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "41 Green End Road",
+      "address": "41 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c",
+      "windows": "The left edge of the No. 37 view includes part of a second blue door, pale brick and another pair of tall upper lights."
+    }
+  ],
+  "issues": [
+    "Only part of this elevation can be paired with the mapped walls. Door position, planting and the lower sashes are inferred across the adjoining plots. The 2021 listing has no confirmed date for the photograph."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3a476d9a8778f8da#streets-bh/ger-37"
+  ]
+}

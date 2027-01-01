@@ -1,0 +1,51 @@
+{
+  "id": "ref-a8bddebd862437dd",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c914619e-40d5-4680-9009-13501680cb90",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/88f7b6bd1/150272888/88f7b6bd1766e573f605de3afc88acb6.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "792a028446ab31f45886eaa548ce7e9cc0f570b73b1e0231f492f7c10ba0a461",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bp-current/oa37": {
+      "name": "Aster Way · parking court and canopy at the flats",
+      "targets": [
+        "w262427084"
+      ],
+      "context": [
+        "w262521917"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. No date in the original. Match the entrance, two cars, brick shoulders, line of the parapet and the narrow view along the end. The corrected verticals and small amount of the opposite building in shot limit the precision of the fit. Source credit 37 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [263.175483,-3236.025962],
+        "view": [273.72078771668515,-3239.155905838515],
+        "heading": 73.468625,
+        "pitch": 0.128587,
+        "vfov": 48.08265,
+        "zoom": 1.7201046730887715,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650032527419327,
+        "eyeY": 8.562586
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a890aca36c181db4e93e4ad72e4be95867927fbf8912574b3beae9436969564",
+          "elevation": 6.897582747258067,
+          "absoluteEye": 8.562586
+        },
+        {
+          "version": "after",
+          "sha256": "2ef407e7db82b1889c1047101be4a27ffee4bb7173919083d794bc13c192e68d",
+          "elevation": 6.897582747258067,
+          "absoluteEye": 8.562586
+        }
+      ]
+    }
+  }
+}

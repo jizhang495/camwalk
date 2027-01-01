@@ -9,7 +9,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://pmwhitlockltd.co.uk/lot-2-north-west-cambridge-development/
 // OSM levels and footprints at b4224293 and EA 2022 regional height ranges.
 // The exact piers, cores, upper setbacks, colours and window spacings are
-// estimates. The glazing around Market Square carries no tenant names.
+// estimates. Street-level signs and furniture are in the local place studies.
 
 const stone = 'render:#e2dacb'
 const grid = {
@@ -81,17 +81,28 @@ export default {
             'nnnnnnnnnnnnnnnnnn',
             'nnnnnnnnnnnnnnnnnn',
             'ssssssssssssssssss',
-            '...D..XXXXT.LLFFFF',
+            '...D..XXXXT.LLLLWW',
           ],
-          1: ['FFPFFPFFPFF', 'XXXXXDXXXXX'],
+          // Bronze-lined fronts in Bidwells 341190 image 7, facing east.
+          // wilemanWay.ts fits the four portals between the piers.
+          1: ['FnFFFFFFF', '.........'],
           3: ['FPFFPFF', 'FFFDFFF'],
           4: ['FFP.FFF', 'LLL.LLL'],
           5: ['FFPFFF', 'FPFFDF'],
         },
-        clad: { 0: ['.', '.', '.', 'b', '.'], 4: ['.', 't'] },
+        widths: { 1: [4.99, 3.12, 3.55, 3.58, 3.51, 3.61, 3.61, 4.36, 5] },
+        displayWindows: { 0: [0.02, 4.06], 1: [0.02, 4.06] },
+        clad: { 0: ['.', '.', '.', 'b', '.'], 1: ['.', 'b', '.'], 4: ['.', 't'] },
         finishes: { ...square.finishes, b: square.base },
-        sizes: { ...grid.sizes, n: [0.82, 2.37, 1], s: [0.84, 2.05, 1], T: [2.8, 3.15, 0] },
+        sizes: {
+          ...grid.sizes,
+          W: [2.805, 2.52, 2],
+          n: [0.82, 2.37, 1],
+          s: [0.84, 2.05, 1],
+          T: [2.8, 3.15, 0],
+        },
         recesses: {
+          1: { deep: 0.26, sill: 0.22 },
           0: {
             deep: 0.22,
             sill: 0.23,

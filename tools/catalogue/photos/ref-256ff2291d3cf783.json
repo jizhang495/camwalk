@@ -1,0 +1,51 @@
+{
+  "id": "ref-256ff2291d3cf783",
+  "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2022/10/The-Pavilion4.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "10980ecb84c9d07bfd20246af8540dea884514615afd33f0fa5034df8813c1db",
+  "width": 640,
+  "height": 478,
+  "views": {
+    "streets-cf/fdserve": {
+      "name": "The serving hatch and the hall doors",
+      "targets": [
+        "w94342171"
+      ],
+      "role": "support",
+      "context": [
+        "w94342170",
+        "w305516903",
+        "w367700625"
+      ],
+      "cameraBlock": "B202",
+      "status": "Supplementary view",
+      "note": "Fourth photo on the same page. Compare the side windows, roof trusses, wall pictures, hatch and stored furniture. The hire-only room has no public entry. Source credit Fen Ditton Parish Council · The Pavilion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3551.1005,-2171.1763],
+        "view": [3558.5923805896045,-2179.2305985561193],
+        "heading": 42.9281,
+        "pitch": -0.02119,
+        "vfov": 39.33875,
+        "zoom": 2.146675909183686,
+        "viewSize": [1024,765],
+        "eyeHeight": 1.4704972600608883,
+        "eyeY": 8.549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ecf0121962b8a61be0c7c3d20fad485f6d3625ce3f08db106f0d360f3a4f415",
+          "elevation": 7.078502739939111,
+          "absoluteEye": 8.549
+        },
+        {
+          "version": "after",
+          "sha256": "7500363464f936ee9583cfb0d2c1ad5e8538a9b2f5ca8344d01eb59d8164b2e1",
+          "elevation": 7.078502739939111,
+          "absoluteEye": 8.549
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ref-86fa7f41907b1f8d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dd965a72-d14e-4649-9643-ba67fc812fab",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0c2215b5a/172164467/0c2215b5af3166f6bb3ff47c79c824ef_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "81a324f7b91912b8a6e050ae863396dbe6f566024651cef252946d50f3876f6b",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-cc/jupiterone": {
+      "name": "The red gable at 1 Jupiter Way",
+      "targets": [
+        "w1165492968"
+      ],
+      "context": [
+        "w953164782"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "From the west side of the approach towards No. 1. The outer gable, two upper casements, low garden walls and neighbouring pale return anchor the fit. The archival image appears to have corrected verticals. Source credit haart Cambridge · Rightmove, 1 Jupiter Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-933.212,4275.264],
+        "view": [-930.1718698249805,4285.835547120405],
+        "heading": 163.956,
+        "pitch": 0.20506,
+        "rollDeg": 0,
+        "vfov": 72.05,
+        "zoom": 1.055166493032039,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.8118979668617428,
+        "eyeY": 15.203
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2a3a2719b506e5838153b056923a2173ba45bd8e72472bdb95ceb39144edfe3",
+          "elevation": 13.391102033138257,
+          "absoluteEye": 15.203
+        },
+        {
+          "version": "after",
+          "sha256": "01752c63657a7b7e54fef5cd96556574330942248b2a471fa9987526a5324acd",
+          "elevation": 13.391102033138257,
+          "absoluteEye": 15.203
+        }
+      ]
+    }
+  }
+}

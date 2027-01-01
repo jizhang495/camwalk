@@ -2,13 +2,13 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { reveal } from '../regional/batemanParts'
 import {
   at,
   footway,
   front,
   halfRound,
   lead,
-  lining,
   planes,
   rect,
   roundRing,
@@ -18,6 +18,8 @@ import {
   tileOld,
   type Light,
 } from '../regional/bridgeLaneParts'
+import { fitzbillies } from '../regional/granbyBakery'
+import { oxfam, talkingTs } from '../regional/granbyShops'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { axes } from '../regional/quaysidePlan'
@@ -36,7 +38,7 @@ import type { BuildingDetail } from './types'
 const brick = 'stock:#efdcc6',
   arch = 'stock:#dcc6ac',
   coping = 'stone:#a9a190',
-  teal = 'enamel:#7fa9ab',
+  teal = 'enamel:#a8c6c4',
   navy = 'enamel:#3b4650',
   pale = 'enamel:#dfe2e2',
   gates = 'enamel:#2d2421',
@@ -77,6 +79,7 @@ function carriageGate(k: Kit, foot: number) {
 export default {
   id: 'w158913937',
   name: '34–37 Bridge Street',
+  aliases: ['Fitzbillies Bridge Street', 'Talking T’s', 'Oxfam Bridge Street'],
   view: [-43.6, -629.3, -49.2, -621.1, 4.4],
   wall: brick,
   roof: slate,
@@ -135,12 +138,14 @@ export default {
           base,
           teal,
           [
-            { l: 0.2, r: 2.05, bays: 2, sill: 0.55 },
-            { l: 2.3, r: 3.12, bays: 1, door: true },
+            { l: 0.198, r: 1.237, bays: 1, sill: 0.798 },
+            { l: 1.291, r: 2.008, bays: 1, door: true },
+            { l: 2.078, r: 3.118, bays: 1, sill: 0.798 },
           ],
-          { foot: low37, head: 2.75, low: 2.95, high: 3.45 }
+          { foot: low37, head: 2.622, low: 2.891, high: 3.325, clear: true }
         )
       )
+      talkingTs(k, low37, teal)
       k.at(0, 0, -0.03, 0, () => {
         const ring = roundRing(gate.x, base, gate.w, gate.spring),
           over = sash(5.35, 4.45, 1.76, 1.15),
@@ -148,9 +153,9 @@ export default {
           r = joint.bakery
         const cut = rect(over.x - over.w / 2, over.sill, over.x + over.w / 2, over.sill + over.h)
         plate(k, rect(l, base, r, tops.eave), [ring, cut], brick)
-        lining(k, cut, 0, -0.12, brick)
+        reveal(k, cut, 0.12, brick)
         joinery(k, over, arch)
-        lining(k, ring, 0, -gate.deep - 0.1, brick)
+        reveal(k, ring, gate.deep + 0.1, brick)
         halfRound(k, gate.x, gate.spring, gate.w / 2, 0.36, arch)
         carriageGate(k, archFoot)
         k.box((l + r) / 2, tops.eave - 0.1, 0.05, r - l, 0.14, 0.12, brick)
@@ -192,14 +197,15 @@ export default {
             navy,
             [
               { l: 0.36, r: 1.2, bays: 1, door: true },
-              { l: 1.5, r: 2.9, bays: 3, sill: 0.42 },
+              { l: 1.5, r: 2.9, bays: 1, sill: 0.42 },
               { l: 2.98, r: 3.74, bays: 1, door: true },
-              { l: 3.82, r: 5.24, bays: 3, sill: 0.42 },
+              { l: 3.82, r: 5.24, bays: 1, sill: 0.42 },
               { l: 5.56, r: 6.16, bays: 1, sill: 0.42 },
             ],
-            { foot: foot(10.5), head: 2.98, low: 3.12, high: 3.68, cornice: 0.36, bar: 2.52, dining: true }
+            { foot: foot(10.5), head: 2.98, low: 3.12, high: 3.68, cornice: 0.36, bar: 2.52, clear: true }
           )
         )
+        fitzbillies(k, foot(10.5), navy)
         // Pilasters on both sides of each window, as far as the fascia.
         for (const x of [0.22, 1.42, 5.46, 6.4]) k.box(x, 1.5, 0.09, 0.22, 3.25, 0.1, navy)
         k.box(w / 2 - 0.03, 3.85, 0.22, w + 0.02, 0.05, 0.44, 'metal:#7d8488')
@@ -212,7 +218,7 @@ export default {
             height: 0.86,
             pixelsPerMetre: 260,
           })
-        k.sign(3.35, 3.41, 0.166, 1.9, 0.42, 'Fitzbillies', 'transparent', gold, 0, {
+        k.sign(3.259, 3.41, 0.166, 1.353, 0.37, 'Fitzbillies', 'transparent', gold, 0, {
           border: false,
           font: 'Georgia, serif',
           weight: 700,
@@ -226,7 +232,7 @@ export default {
         const ring = roundRing(door.x, base, door.w, door.spring),
           f = foot(door.x)
         plate(k, rect(joint.passage, base, joint.tall, tops.passage), [ring], brick)
-        lining(k, ring, 0, -0.62, brick)
+        reveal(k, ring, 0.62, brick)
         halfRound(k, door.x, door.spring, door.w / 2, 0.24, arch)
         plate(k, roundRing(door.x, base, door.w + 0.1, door.spring), [], '#181a1a', -0.6)
         k.box(door.x, (f + 1.7) / 2, -0.52, door.w, 1.7 - f, 0.06, 'enamel:#232a2f')
@@ -274,13 +280,13 @@ export default {
             [
               { l: 0.3, r: 2.5, bays: 1, sill: 0.42 },
               { l: 2.68, r: 3.56, bays: 1, door: true },
-              { l: 3.95, r: 4.9, bays: 1, sill: 0.8 },
-              { l: 5.25, r: 6.15, bays: 1, door: true },
-              { l: 6.35, r: 8.1, bays: 1, sill: 0.8 },
+              { l: 4.254, r: 5.175, bays: 1, door: true },
+              { l: 5.337, r: 8.101, bays: 1, sill: 0.451 },
             ],
-            { foot: foot(20), head: 2.95, low: 3.1, high: 3.78, cornice: 0.2, bar: 2.42 }
+            { foot: foot(20), head: 2.95, low: 3.1, high: 3.78, cornice: 0.2, bar: 2.42, clear: true }
           )
         )
+        oxfam(k, foot(20))
         // So lettered on both dates.
         k.sign(1.75, 3.44, 0.166, 1.5, 0.36, 'OXFAM', 'transparent', '#6aa52e', 0, {
           border: false,
@@ -358,7 +364,7 @@ export default {
           [cut],
           brick
         )
-        lining(k, cut, 0, -0.12, brick)
+        reveal(k, cut, 0.12, brick)
         joinery(k, o, arch)
         downpipe(k, w - 0.42, 3.1, 10.2)
       })

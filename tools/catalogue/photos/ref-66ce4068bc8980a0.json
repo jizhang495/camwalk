@@ -1,0 +1,48 @@
+{
+  "id": "ref-66ce4068bc8980a0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/93b4418c-1fd9-44a9-85b8-da10917f8d10",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/02dadb80e/69318773/02dadb80ebed99b67f90ccc2740be609.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b3c1d3e94a2118c0f7d61feb7a4c55009b0cde1883ad822dbf141d38d99da3fe",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/ofc46": {
+      "name": "Chariot Way · recessed stair entrance",
+      "targets": [
+        "w262206603"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. The paired windows on the tower, glazed entrance, hedge, black rail and terrace balcony align this view from the opposite pavement. Wide lens correction makes the overhanging gable approximate. Source credit 46 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-59.947113,-3241.106458],
+        "view": [-55.135922458619184,-3250.9984975053057],
+        "heading": 25.936895,
+        "pitch": 0.178848,
+        "vfov": 49.328072,
+        "zoom": 1.6710506439273616,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.650005303668408,
+        "eyeY": 8.922708
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b02cf87533460f52aabbf125fe705911432fdb8c650069c899bda8b4e59f727f",
+          "elevation": 7.272702696331592,
+          "absoluteEye": 8.922708
+        },
+        {
+          "version": "after",
+          "sha256": "9f2e3ce11735944977ec9e94914bf081ddd949b979fc803bc7c33f75f03bf682",
+          "elevation": 7.272702696331592,
+          "absoluteEye": 8.922708
+        }
+      ]
+    }
+  }
+}

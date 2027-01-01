@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Linked end",
+      "address": "2 Carmine Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "windows": "The first portion of the front wall, metal bay and neighbouring chimney are visible at the right edge. A second high ridge steps down above the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. No 4 has three first-floor lights, a kitchen bay, timber screen, closed garage shutter and low brick beds. The edges show part of Nos 6 and 2. The sales particulars appeared in September 2026. The photograph is undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/floor-plan-0-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. The indicative floor plan of No 4 shows a shallower bedroom wing above the carport. The two projecting elements are the bay and a store under the canopy."
+    }
+  ],
+  "issues": [
+    "The adjoining frontage is difficult to distinguish in the earlier wide view. The far chimney and a sliver of brickwork help locate it in the photograph.",
+    "The two adjoining roof volumes and the change above the shutter follow the one-metre survey. The entrance, rear and window spacing are inferred from No 4. No separate full frontage photograph was found.",
+    "The drive and garden are private. The shutter facing Carmine Road stays closed."
+  ]
+}

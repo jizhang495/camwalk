@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 3 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/91424be4-68b1-439d-bfb2-958f12f8ae02",
+      "windows": "The front door beside the middle pier has small glass panels. A broad three-light casement sits to its right beneath a pair of upper windows. The brick piers rise to the eaves.",
+      "address": "3 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The crest of the broader bay stands near 7.2 m. A lower return behind the house drops towards 3 m at its eaves."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The footpath is separate from that of the next bay. Rear glazing and the width of the low rear return are estimated. The door remains closed."
+  ],
+  "photoViews": [
+    "ref-f49ad4dc04ac342c#streets-cd/pbad3"
+  ]
+}

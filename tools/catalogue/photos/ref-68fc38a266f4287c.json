@@ -1,0 +1,54 @@
+{
+  "id": "ref-68fc38a266f4287c",
+  "url": "https://www.cms.cam.ac.uk/files/about/history/images/4.jpg",
+  "aliases": [
+    "https://www.cms.cam.ac.uk/history-construction-cms-buildings"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5f5a99a7b1124cd98bacc8d075e8859adbb7db24561910cadf13fe36c548a08a",
+  "width": 1344,
+  "height": 1008,
+  "views": {
+    "streets-bs-current/faulkwest": {
+      "name": "Faulkes Gatehouse from the south-west",
+      "targets": [
+        "w31775561"
+      ],
+      "context": [
+        "w135774064",
+        "w135774065",
+        "w37715966"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The university caption dates this to June 2001 before opening. Day, photographer and licence unstated. Compare the portal below the slot, four stone courses, curved roof and stair tower only. Omit construction barriers and tools. The tower perspective and foreground have residual differences. EXIF DateTimeOriginal reads 21 May 2001 at 11:50:55. The university’s June 2001 caption differs, so the exposure date is uncertain. Source credit University of Cambridge · Centre for Mathematical Sciences.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1003.81314851,-645.98323157],
+        "view": [-993.4134084541637,-649.5672805053571],
+        "heading": 70.98457875,
+        "pitch": 0.07541,
+        "rollDeg": 0.55057,
+        "vfov": 45.20395426,
+        "zoom": 1.8432054144970962,
+        "viewSize": [1344,1008],
+        "eyeHeight": 1.7160823718499785,
+        "eyeY": 6.925
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff2b31e641baf7b038366f37616c4f2084655384a76e1d6203fd2664ae1e13bf",
+          "elevation": 5.208917628150021,
+          "absoluteEye": 6.925
+        },
+        {
+          "version": "after",
+          "sha256": "92ae3895dd2f146608231e0ea6e0891601b719596c7ca7eac230fb21af90d6b1",
+          "elevation": 5.208917628150021,
+          "absoluteEye": 6.925
+        }
+      ]
+    }
+  }
+}

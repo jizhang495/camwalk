@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The path beside the southern pair",
+      "address": "1 Widnall Close, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/93d16228-6148-46cb-a1f9-34b494859651",
+      "windows": "A three-light casement and a smaller companion under the shallow eaves. A white door stands beside the narrow hall light. The east end window looks onto the footpath."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93d16228-6148-46cb-a1f9-34b494859651",
+      "description": "Rightmove sale history, 1 Widnall Close. Undated oblique view from the path. A short flat roof shelters the white door and a narrow high light in the projecting brick entrance. Mottled gault brick continues round the side window."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c54fd38c-d88a-4b7b-931b-3b6d4a68b169",
+      "description": "Rightmove sale history, 3 Widnall Close. Undated frontal view. A broad lean-to, white pipe, pale casements, low brick garden wall and an opening in the hedge at the path."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. A paired gable with two inset stacks, eaves near 5 m, ridge near 6.7 m and taller rear extensions on the south side."
+    }
+  ],
+  "issues": [
+    "The previous domestic block stood too close to the path. The survey puts the main wall roughly 2.4 m farther south and continues the gable to the rear. The low paling fence and planting retain the break in front of the door.",
+    "The photograph has a wide angle and does not date the joinery. Rear windows, hedge line and garden planting are estimates. The house stays private."
+  ]
+}

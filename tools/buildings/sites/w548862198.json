@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "University Eye Clinic, Bradmore Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+      "windows": "A long recessed window above pale render, then taller glazing at the western entrance. Two strips of dark aluminium windows interrupt the buff brick above."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aru.ac.uk/community-engagement/university-eye-clinic",
+      "description": "Anglia Ruskin University confirms the Bradmore Street clinic, optical dispensary and consulting rooms."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4704/10-1272%20ARU%20Cycle%20Shed%20Bradmore%20St.pdf#page=5",
+      "description": "Cambridge City Council, 10/1272/FUL, sections 2.7–2.10. The proposal places reception below teaching rooms, with the monopitch falling to Bradmore Lane. The revised rear treatment uses horizontal buff brickwork and narrow timber panels."
+    }
+  ],
+  "issues": [
+    "The earlier residential study was flat-roofed. The Environment Agency’s 2022 1 m composite for TL4555 shows the slope rising about 1.4 m towards Bradmore Street. The western end of that slope is extrapolated.",
+    "The 21 August 2026 photograph is oblique and does not show the eastern end or the rear. The entrance divisions and internal waiting and dispensing layout are indicative. Doors stay closed and the consulting rooms are private. The adjoining substation is separate."
+  ],
+  "photoViews": [
+    "geograph-8389178#streets-bo/anu-eye-4x"
+  ]
+}

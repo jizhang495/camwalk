@@ -1,0 +1,53 @@
+{
+  "id": "ref-19c0686a3bffaf3e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d51b7077-671f-4f87-91ee-bdeb91b496d7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a12b44e37/45099146/a12b44e37fed3088fb2b891b2d39976d_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f571d67c085d14a41fc90d16d14c7a56b52cd31a40598e01f676d757e70f6eaf",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-140": {
+      "name": "The enclosed white porch at 140 Green End Road",
+      "targets": [
+        "w135922246",
+        "w430102113"
+      ],
+      "context": [
+        "w49061987",
+        "w430102107",
+        "w135922243"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The February 2014 listing shows the exposed red brick corner and the two matching tile covers. The adjoining red gable places the right end. This older image predates the later sale, and there is no verified image date. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2069.5367,-2004.9804],
+        "view": [2080.406794791423,-2003.2948617401312],
+        "heading": 98.8142,
+        "pitch": 0.17962,
+        "vfov": 60.1588,
+        "zoom": 1.3248060907188233,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0355658523142335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8aa45a515f20e2beb60ebe2688d09346738edfdf05627460492aa489fc6386b",
+          "elevation": 2.4155658523142334
+        },
+        {
+          "version": "after",
+          "sha256": "c797624cecc9cc699ca1e81fd6e9a557713ab1015764098fdaf1a39c4716d9b4",
+          "elevation": 2.4155658523142334,
+          "absoluteEye": 4.0355658523142335
+        }
+      ]
+    }
+  }
+}

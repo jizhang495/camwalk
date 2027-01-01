@@ -1,0 +1,89 @@
+{
+  "id": "ref-f5b709dcab621c9d",
+  "url": "https://commons.wikimedia.org/wiki/File:Sports_Centre_Exterior_2.jpg",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/67/Sports_Centre_Exterior_2.jpg"
+  ],
+  "photographer": "LaurenTho 31",
+  "date": "2014-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "d17b86a2bd6f67337345812be2780aa9556a2f031118b2035cb264b07ece1744",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-cc/sporthall": {
+      "name": "University Sports Centre across the cycle court",
+      "targets": [
+        "w225277280"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Date stated by photographer on Commons, no separate EXIF date. Fitted to the automatic and manual pairs, centre larch blades, low seat rails and upper glazing. Eye height, module spacing, lens and canopy line inferred. The access guide confirms both entrances and the operator still lists front parking bays. The 2024 café refit postdates this view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2178.51744321,-513.62377724],
+        "view": [-2171.322489312373,-505.30316197362555],
+        "heading": 139.1495637,
+        "pitch": 0.14435314,
+        "rollDeg": -0.37993802,
+        "vfov": 36.36242385,
+        "zoom": 2.3364201510837064,
+        "viewSize": [960,640],
+        "eyeHeight": 1.436242222049522,
+        "eyeY": 12.25936055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d70555becd539031fa23e7c60865c655cd9a75883a1d2bfb82c8889a1024c37e",
+          "elevation": 10.823118327950478,
+          "absoluteEye": 12.25936055
+        },
+        {
+          "version": "after",
+          "sha256": "c3ba0802587e830f5411ab72509e194cb2085023c0c3b0a9bea47b37443fa220",
+          "elevation": 10.823118327950478,
+          "absoluteEye": 12.25936055
+        }
+      ]
+    },
+    "streets-cc/sporthall-4x": {
+      "name": "University Sports Centre, upper lights and short centre blades at 4×",
+      "targets": [
+        "w225277280"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "Date stated by photographer on Commons, no separate EXIF date. Fitted to the automatic and manual pairs, centre larch blades, low seat rails and upper glazing. Eye height, module spacing, lens and canopy line inferred. The access guide confirms both entrances and the operator still lists front parking bays. The 2024 café refit postdates this view. Fourfold crop to check timber edges and high lights.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2178.51744321,-513.62377724],
+        "view": [-2171.322489312373,-505.30316197362555],
+        "heading": 139.1495637,
+        "pitch": 0.14435314,
+        "rollDeg": -0.37993802,
+        "vfov": 9.38748191,
+        "zoom": 9.345680599812303,
+        "viewSize": [960,640],
+        "eyeHeight": 1.436242222049522,
+        "eyeY": 12.25936055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3fb03a4b25ab2fac4d1fb171dbaf8006a61db893af95857caec1cb823051cc7f",
+          "elevation": 10.823118327950478,
+          "absoluteEye": 12.25936055
+        },
+        {
+          "version": "after",
+          "sha256": "a1d5e303e1887e246288f3a5de903157ddd512103908aa29b994c57dfaf77019",
+          "elevation": 10.823118327950478,
+          "absoluteEye": 12.25936055
+        }
+      ]
+    }
+  }
+}

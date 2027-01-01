@@ -1,0 +1,46 @@
+{
+  "id": "ref-c63490601e0f854a",
+  "url": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c63490601e0f854acb6a8e89e06b2d5c4c2a317040bd016c6a50cdf3ce7d5aed",
+  "width": 1920,
+  "height": 1278,
+  "views": {
+    "streets-cb/ctn-lane-rear": {
+      "name": "Garden gable at 3 Symonds Lane",
+      "targets": [
+        "w179316408"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Upper garden photograph, page 4 of the brochure created on 11 June 2026. Exposure date unknown. The gable, three upper casements and chimney define the fit from the lower lawn at an estimated height of 2.03 m. Planting, ground levels and lens length are approximate. This private viewpoint leaves all entrances closed. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1840.26346,2442.49091],
+        "view": [-1840.3616711646835,2453.4904715624957],
+        "heading": 180.51156,
+        "pitch": 0.080335,
+        "rollDeg": -0.44258,
+        "vfov": 50.88642,
+        "zoom": 1.6128465936020453,
+        "viewSize": [960,639],
+        "eyeHeight": 2.0257902101820644,
+        "eyeY": 13.17496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ad38359fcaedc55628df74804cdbf5c7173e4787db87541e9ba5330d48a22592",
+          "elevation": 11.149169789817936,
+          "absoluteEye": 13.17496
+        },
+        {
+          "version": "after",
+          "sha256": "f1b7025bf854cd193a95b3ff9c06ade7830f245b211535d9c74be70cba93927c",
+          "elevation": 11.149169789817936,
+          "absoluteEye": 13.17496
+        }
+      ]
+    }
+  }
+}

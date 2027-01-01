@@ -1,0 +1,45 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/baeaeaae-62b2-43c1-bbc0-c5e23396e350",
+      "description": "44 Sweetpea Way, Cambridge via Rightmove. 3 December 2020 from EXIF. Sheltered entrance under the red gable."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262427078",
+      "description": "Mapped footprint of w262427078. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/886314989",
+      "description": "Mapped lane through the house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/886314988",
+      "description": "Short approach below the camera."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/886314987",
+      "description": "Shared drive and rear parking court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/756149712",
+      "description": "Sweetpea Way turning head."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 36 Sweetpea Way. The north-facing elevation at the turning head has two upper brick parapets, dark paired windows, a white garage door and a pale plinth framing the shared drive. The ground route runs below the actual overhead rooms and has a pair of short posts outside the adjacent front door.",
+    "The height board on the street side can be seen but the exact lettering and clearance are unresolved. The 2.36 m soffit and rear openings are estimates. Front door and private garage stay closed."
+  ],
+  "photoViews": [
+    "ref-2ec3f1e9aee00fd2#streets-bq-next/osp36"
+  ]
+}

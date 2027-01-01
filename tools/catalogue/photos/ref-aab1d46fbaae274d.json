@@ -1,0 +1,54 @@
+{
+  "id": "ref-aab1d46fbaae274d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/069b6d87-f2d8-408b-b849-d942951ef160",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3b70f5723/114800858/3b70f57233ec480f968f99d81c0a83ae_max_656x437.jpg"
+  ],
+  "date": "2021-10-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "42cab0be5d4b099b909c3b5f5c85225ccf7749abfb6a666e261d7b16232b1b09",
+  "width": 556,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-101": {
+      "name": "Pale bays and low garden fences at 101 and 103 Green End Road",
+      "targets": [
+        "w130125958",
+        "w430102050",
+        "w430102662"
+      ],
+      "context": [
+        "w49061987",
+        "w130125961"
+      ],
+      "cameraBlock": "B195",
+      "fit": "estimated",
+      "note": "The date comes from the original EXIF field. The camera faces along two main gutters past the timber divisions at the edge of the gravel. No. 99 is partly visible at right, with its door and bay still in the 2013 positions. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2122.4815,-2165.7443],
+        "view": [2113.5536029621576,-2172.1702360782447],
+        "heading": 305.7448,
+        "pitch": 0.05397,
+        "vfov": 47.9265,
+        "zoom": 1.7264239361420175,
+        "viewSize": [1200,943],
+        "eyeHeight": 1.62,
+        "eyeY": 4.370000114440918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2ff646ed2e0631b02168c1b9b7aab03a0523651802e5393fe15171f130b385f",
+          "elevation": 2.750000114440918
+        },
+        {
+          "version": "after",
+          "sha256": "da204099388fa9d32364a0761667098a6c39bd4643b7cd3f5c8692842f8af539",
+          "elevation": 2.750000114440918,
+          "absoluteEye": 4.370000114440918
+        }
+      ]
+    }
+  }
+}

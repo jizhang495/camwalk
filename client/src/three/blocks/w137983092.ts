@@ -21,6 +21,7 @@ import {
   white,
   type Point,
 } from '../regional/magdaleneStreet'
+import { footballFinery, universityGrocers } from '../regional/magdaleneDisplays'
 import { groundOver } from '../regional/magdaleneGrounds'
 import { bollards } from '../regional/magdaleneKerb'
 import { lowerRow, shopKerb } from '../regional/magdalenePlan'
@@ -45,7 +46,13 @@ export const profile = { eave: 4.98, knee: 7.1, ridge: 8.95 }
 const model: BuildingDetail = {
   id: 'w137983092',
   name: '26–28A Magdalene Street',
-  aliases: ['26 Magdalene Street', '27 Magdalene Street', '28 Magdalene Street'],
+  aliases: [
+    '26 Magdalene Street',
+    '27 Magdalene Street',
+    '28 Magdalene Street',
+    'Football Finery',
+    'University Grocers and Newsagents',
+  ],
   // The pavement outside the college's street range.
   view: [-94, -680.4, -106, -679.8, 4],
   wall: ochre,
@@ -150,7 +157,16 @@ const model: BuildingDetail = {
       // Sashes tucked up under the eaves.
       for (const x of [2.72, 6.95, 10.95]) framedSash(k, x, 4.03, 1.02, 1.36, green, 3, 0.12)
       // Two shops share the long white fascia over painted brick.
-      k.box(w / 2, 1.3, -0.4, w - 0.04, 2.9, 0.05, '#2d2b28')
+      k.box(w / 2, 2.524, -0.062, w, 0.215, 0.123, green)
+      for (const [l, r] of [
+        [0, 0.62],
+        [3.1, 3.5],
+        [4.46, 5.49],
+        [7.42, 7.88],
+        [8.84, 9.54],
+        [12.5, w],
+      ])
+        k.box((l + r) / 2, 1.1, -0.087, r - l, 2.75, 0.123, green)
       const top = 2.42
       const shop = { top, ledge: green }
       shopWindow(k, {
@@ -160,8 +176,8 @@ const model: BuildingDetail = {
         sill: 0.72,
         cols: 2,
         foot: grade(1.9),
-        riser: green,
-        stock: 'prints',
+        riser: brick,
+        stock: 'clear',
         seed: 28,
       })
       shopWindow(k, {
@@ -169,8 +185,8 @@ const model: BuildingDetail = {
         x: 6.45,
         w: 1.96,
         sill: 1.02,
-        cols: 3,
-        bars: [1.55],
+        cols: 4,
+        bars: [1.69],
         foot: grade(6.4),
         riser: brick,
         stock: 'shelves',
@@ -184,11 +200,11 @@ const model: BuildingDetail = {
         cols: 3,
         foot: grade(11),
         riser: green,
-        stock: 'shelves',
+        stock: 'clear',
         seed: 26,
       })
-      streetDoor(k, { x: 3.98, w: 0.98, foot: grade(4) + 0.1, top, paint: green, glass: 1.12 })
-      streetDoor(k, { x: 8.36, w: 0.98, foot: grade(8.4) + 0.08, top, paint: green, glass: 0.8 })
+      streetDoor(k, { x: 3.98, w: 0.98, foot: grade(4) + 0.1, top, paint: green, glass: 1.12, clear: true })
+      streetDoor(k, { x: 8.36, w: 0.98, foot: grade(8.4) + 0.08, top, paint: green, glass: 0.8, clear: true })
       for (const [x, pw, tint] of [
         [0.24, 0.52, brick],
         [0.55, 0.14, green],
@@ -207,6 +223,8 @@ const model: BuildingDetail = {
         [w - 0.4, '26'],
       ])
       k.box(w / 2, 2.9, 0.07, w + 0.04, 0.06, 0.26, green)
+      footballFinery(k, grade(4) + 0.1)
+      universityGrocers(k, grade(8.4) + 0.08)
       pipe(k, -0.04, 0.08, grade(0), eave)
       // Yard flank and back.
       on(k, [ql, qd], [0, 0], () => {

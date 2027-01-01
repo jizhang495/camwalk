@@ -1,0 +1,53 @@
+{
+  "id": "ref-7892d66bf2612cd0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0e6da696-6c1e-434f-93a0-8c840c384473",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3a44e261a/11122223/3a44e261a7882eedc5708dc628f4e61f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a62d10bc9fe0abd54bfd8c8881c8e34bbcc9af82e22f4dfb05231932b15e1f4c",
+  "width": 310,
+  "height": 232,
+  "views": {
+    "streets-bz/ger-172": {
+      "name": "The last bayed pair beside Enniskillen Road",
+      "targets": [
+        "w135922240",
+        "w430102157"
+      ],
+      "context": [
+        "w49061987",
+        "w135922239",
+        "w4008221"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The smaller photograph comes from the February 2006 property archive. No. 170 also appears in the March 2021 view from No. 168, with its later door visible. The older picture still helps place both bays, the quoined end and the shared ridge. The present colours of the far door and the glazing at 172 are uncertain. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2010.6856,-1900.9652],
+        "view": [2021.1358620811254,-1897.5312485682246],
+        "heading": 108.1905,
+        "pitch": 0.07571,
+        "vfov": 49.5083,
+        "zoom": 1.664143865507054,
+        "viewSize": [1200,898],
+        "eyeHeight": 1.62,
+        "eyeY": 4.056076610823184
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7f6fd40f4222ce6f29e075461da58fd5718e1038bff03754d2d3d5f11740a237",
+          "elevation": 2.436076610823184
+        },
+        {
+          "version": "after",
+          "sha256": "4add6c65a271bb7d66adae03d733965381a4b565c7312543f86599f6ceca0db2",
+          "elevation": 2.436076610823184,
+          "absoluteEye": 4.056076610823184
+        }
+      ]
+    }
+  }
+}

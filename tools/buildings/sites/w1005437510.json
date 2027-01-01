@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "EA TL4060 composite, 2022, eastern pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge reaches about 7.3 metres, with the same stepped alignment as the neighbouring block and a much narrower open lawn in front."
+    },
+    {
+      "name": "Rightmove, 21 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/af3f84fb-10e4-457f-b7a9-d24257a51639",
+      "windows": "The two halves of the block face an open lawn. Narrow and wide casements repeat above one another on the lower and upper floors, with light panels between the larger windows. The entrance paths are on the ends."
+    },
+    {
+      "name": "City Council, arboricultural order 02225, page 31",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=31",
+      "windows": "Items 59 to 61 identify Sorbus on the three verges outside Nos. 15 to 25. The exact locations of the trunks are estimates from first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The upper corner of this pair is visible beyond the nearer maisonettes. It has the same number and spacing of mapped entrance paths. Window divisions and door colours follow the closer pair. Both flats remain closed."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "21 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/3e7dcd10-2fe4-46b5-970b-a429fcc82ca7",
+      "windows": "A timber fence and low pickets enclose the long terrace. Two doors share a shallow hood under narrow white casements. A projecting bay stands next to the centre gate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "One mapped footprint spans four apparent houses. Their precise divisions are estimated. The April 2013 advert is earlier than the survey and its sale board is omitted."
+  ],
+  "photoViews": [
+    "ref-c80c7dd8ba335d98#streets-bu/stanesfield-21"
+  ]
+}

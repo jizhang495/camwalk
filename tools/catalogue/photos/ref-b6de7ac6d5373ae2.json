@@ -1,0 +1,89 @@
+{
+  "id": "ref-b6de7ac6d5373ae2",
+  "url": "https://drmmstudio.com/wp2020/wp-content/uploads/2020/08/Doors.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "51cee31467977595f44adcaf0ad918087efdbfdc757831c283aee77aecbf1bc5",
+  "width": 900,
+  "height": 621,
+  "views": {
+    "streets-cd/plk-hyatt": {
+      "name": "Hyatt Centric, the timber entrance on Eddington Avenue",
+      "targets": [
+        "w914709258"
+      ],
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B277",
+      "fit": "estimated",
+      "note": "Link only. The photograph is undated. EXIF identifies a 9 March 2023 edit. Compare the oak lining, folded metal canopy, timber leaves, side glass and individual lettering. The camera fits the portal within about 13 px RMS at original width. The game doors stay closed. Source credit dRMM Architects, Doors photograph, Locke Turing and Hyatt Centric, Eddington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2021.417835,-1667.94861],
+        "view": [-2027.5872822272815,-1677.055635909142],
+        "heading": 325.884787,
+        "pitch": 0.0567479,
+        "rollDeg": -0.36526,
+        "vfov": 33.775824,
+        "zoom": 2.5274874827212073,
+        "viewSize": [1200,828],
+        "eyeHeight": 1.318035354152439,
+        "eyeY": 17.865672
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0912ef4275b04d7e42289c2a79e4acaed359e95d1b5c8fbf3765f2bfd262fc69",
+          "elevation": 16.54763664584756,
+          "absoluteEye": 17.865672
+        },
+        {
+          "version": "after",
+          "sha256": "e216a182b745ec253f4b4cba0486c39ddb3edc53ac545472433610398fc3764e",
+          "elevation": 16.54763664584756,
+          "absoluteEye": 17.865672
+        }
+      ]
+    },
+    "streets-cd/plk-hyatt-4x": {
+      "name": "Hyatt Centric, the timber entrance on Eddington Avenue, 4×",
+      "targets": [
+        "w914709258"
+      ],
+      "role": "support",
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B277",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. The height and board pattern of the doors matter more here than the position of the movable leaf. Source credit dRMM Architects, Doors photograph, Locke Turing and Hyatt Centric, Eddington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2021.417835,-1667.94861],
+        "view": [-2027.5872822272815,-1677.055635909142],
+        "heading": 325.884787,
+        "pitch": 0.0567479,
+        "rollDeg": -0.36526,
+        "vfov": 8.68065,
+        "zoom": 10.109949972482054,
+        "viewSize": [1200,828],
+        "eyeHeight": 1.318035354152439,
+        "eyeY": 17.865672
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7d4ec427829eab4fe14d33e8e0c557403eac9ede80349eaeb83fc3790d27b44",
+          "elevation": 16.54763664584756,
+          "absoluteEye": 17.865672
+        },
+        {
+          "version": "after",
+          "sha256": "a7108e8768b72819f28b5dc282eb438f696c860844fc3a17b3adb35a6828bf46",
+          "elevation": 16.54763664584756,
+          "absoluteEye": 17.865672
+        }
+      ]
+    }
+  }
+}

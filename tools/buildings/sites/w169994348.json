@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Chartwell House",
+      "address": "620–622 Newmarket Road, Cambridge CB5 8LP",
+      "source": "https://coulson.co.uk/project/chartwell-house-cambridge/",
+      "windows": "The contractor confirms conversion of the former offices into eleven flats. The work includes dormer extensions and steel and glass balconies. The oblique photograph shows slate roofs, a projecting entrance and red brick heads over dark frames. The old office use at n5694055101 does not describe the completed building."
+    },
+    {
+      "name": "Like It Beauty Salon",
+      "address": "618 Newmarket Road, Cambridge CB5 8LP",
+      "source": "https://nailscambridge.com/",
+      "windows": "The salon lists nail and hair services at 618. The small pale lettering over the shop window is visible at the right of the contractor’s photograph."
+    },
+    {
+      "name": "Like It Beauty Salon",
+      "address": "618 Newmarket Road, Cambridge CB5 8LP",
+      "source": "https://redshawfamily.wixsite.com/nailsandbeauty",
+      "windows": "The business confirms a rear customer car park serving the salon."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The contractor’s photograph is undated. The 11 December 2019 Environment Agency survey on TL4555 predates conversion. Its ridge above the front pavement is about 10.6 m over the offices and 10 m over the salon. The model follows the photographed dormer faces and stepped roofline. Rear openings and balcony positions are estimates.",
+    "The glazed salon remains closed. Styling and manicure stations, lighting, products and desk positions are inferred from the services. Treatment rooms and private flats are outside the model.",
+    "The hedge and ironwork have been set back to keep w169994347 clear. Tree positions and crowns are estimates. The east canopy remains part of the mapped solid footprint. Temporary sale signs and construction barriers have been omitted."
+  ],
+  "photoViews": [
+    "ref-4e160d35d5c0787a#streets-bj/chartwell",
+    "ref-4e160d35d5c0787a#streets-bj/chartwell-4x"
+  ]
+}

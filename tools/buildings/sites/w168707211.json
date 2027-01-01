@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "32 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/30ad024d-5b2b-4a30-b0c7-37376f6871a8",
+      "windows": "The upper windows continue under the tiled pitch and chimney, with a narrow lower casement partly visible."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The old sale sign hides much of the ground floor. The entrance and garden are inferred."],
+  "photoViews": [
+    "ref-b8c93e842feaa6ee#streets-bu/stanesfield-34"
+  ]
+}

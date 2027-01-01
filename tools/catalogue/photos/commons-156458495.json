@@ -1,0 +1,61 @@
+{
+  "id": "commons-156458495",
+  "url": "https://commons.wikimedia.org/wiki/File:On_the_north-bank_steps_of_the_Abbey-Chesterton_Bridge_-_geograph.org.uk_-_7056787.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7056787"
+  ],
+  "page": 156458495,
+  "photographer": "John Sutton",
+  "date": "2021-12-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a5dab4ecd369214234b928e00db14c9164115b196152e1168d9d420aeaf50f7a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6c/On_the_north-bank_steps_of_the_Abbey-Chesterton_Bridge_-_geograph.org.uk_-_7056787.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-ca/abbeysteps": {
+      "name": "Chisholm Trail from the north step landing",
+      "targets": [
+        "w1013754914",
+        "w1013754915",
+        "w1024638285"
+      ],
+      "context": [
+        "w508703888",
+        "w208455524",
+        "w4276086"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Facing southwest on the north landing. Fit the near end of the span and the two corners of the truss. The exact stair edges and field of view after the square crop are estimates. December 2021 opening view for step materials and wall profile, superseded by summer 2026 for planting and wall decoration.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2700.44406,-1838.19246],
+        "view": [2693.3060384411706,-1829.8229529520497],
+        "heading": 220.45955,
+        "pitch": -0.17433,
+        "rollDeg": 0.47829,
+        "vfov": 61.67601,
+        "zoom": 1.2852638849056504,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.619999885559082,
+        "eyeY": 5.2
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17b726d886b512562cafdae6158f4418c7d48476b662b23be9b5bb8437330c58",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.2
+        },
+        {
+          "version": "after",
+          "sha256": "3e22a48e8f4d4ef026a090e934eff095caaea9de573ab2b96b4f674ff7ba89cc",
+          "elevation": 3.580000114440918,
+          "absoluteEye": 5.2
+        }
+      ]
+    }
+  }
+}

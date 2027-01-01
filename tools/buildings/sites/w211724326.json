@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Aquila",
+      "address": "11 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.openstreetmap.org/way/211724326",
+      "windows": "The frontage is largely hidden behind planting and the boundary wall. The long pitched range and lower eastern return are based on the survey. Window spacing, entrance and finishes are inferred."
+    }
+  ],
+  "issues": [
+    "The earlier description of a flat-roofed bungalow conflicts with the 2022 Environment Agency 1 m surface. The imported model also had one continuous three-storey block. The roof heights now follow the two later peaks near 8.5 and 5.2 m with a low flat link.",
+    "The game camera is a diagnostic view from Green End. No matched photograph establishes the present elevations or private interior. Wall alignment, screening, side ranges and entries remain estimates. The building stays closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=18",
+      "description": "The 2006 conservation appraisal, paragraph 7.50, records an earlier low building screened by a wall and heavy vegetation on the bend."
+    }
+  ]
+}

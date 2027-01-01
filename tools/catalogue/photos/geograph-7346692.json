@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7346692",
+  "url": "https://www.geograph.org.uk/photo/7346692",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b4f5b74d647cde0d51b82d70adaa4fedd898ba34f616fe64eba1d75b54eea58c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/66/7346692_f6effc15.jpg",
+  "width": 427,
+  "height": 640,
+  "views": {
+    "streets-cc/fdplinth": {
+      "name": "The post from High Street",
+      "targets": [
+        "n13812536211",
+        "w834244571"
+      ],
+      "context": [
+        "w98957831",
+        "w1113762793",
+        "w211733114"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Placement of the western board and cap in front of the houses, viewed from the green.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3814.3672,-1829.3666],
+        "view": [3824.933601137418,-1832.424567789754],
+        "heading": 73.8593,
+        "pitch": 0.01624,
+        "vfov": 63.85187,
+        "zoom": 1.2315194484303749,
+        "viewSize": [808,1211],
+        "eyeHeight": 1.7340889304876157,
+        "eyeY": 9.4314
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b7d1b7449e11c21c7fd162345aebe2c936aece56821f1ca9bab953296a0001e",
+          "elevation": 7.697311069512384,
+          "absoluteEye": 9.4314
+        },
+        {
+          "version": "after",
+          "sha256": "2747c3bdd207cebffca786b033ade9f4e65e244f7fe963281b750b6562645883",
+          "elevation": 7.697311069512384,
+          "absoluteEye": 9.4314
+        }
+      ]
+    }
+  }
+}

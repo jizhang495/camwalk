@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "10 and 12 Whitehill Road",
+      "source": "https://rah.co.uk/property/whitehill-road-cambridge-3/",
+      "windows": "The upper right roof has two lights. Dark bay frames, a narrow entrance and a second black door in a low tiled addition face a short picket fence, trees and a timber shed."
+    },
+    {
+      "name": "10 and 12 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f0ed608c-8699-4ff8-8da6-0459ca2df84e",
+      "windows": "Another angle on 10 shows the dark frames, tiled side roof, black doors and two lights on the main roof. The October 2023 listing gives no date for the image."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The addressed October 2023 listing identifies this third pair and the second black door. The 11 December 2019 Environment Agency 1 m survey supports the enlarged roof and stagger. The positions of the rear extension and garden shed are estimates."
+  ],
+  "photoViews": [
+    "ref-0b0d617c52edfaa3#streets-bp-current/whitehill-10"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ref-840d33f688ea1626",
+  "url": "https://www.bidwells.co.uk/contentassets/f03fdef917bb45daba566c41a30d1a24/building-400-csp.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/news/pragmatic-semiconductor-doubles-footprint-at-cambridge-science-park-to-25000-sq.-ft"
+  ],
+  "date": "2022-08-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "43659d4dc75837b937f28dc0d7f938003096a436f84cd0d1597f6eaf6e6f7fb9",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-by/cy-400": {
+      "name": "400 Cambridge Science Park, parking court",
+      "targets": [
+        "w36538544"
+      ],
+      "context": [
+        "w53018323",
+        "w53015738"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Date and equivalent 28 mm focal length from EXIF. The 2024 release identifies this as Building 400. The eaves, gable, drainpipes and measured footprint constrain the view across the visitor bays. Source credit Bidwells, 14 February 2024 release on Pragmatic Semiconductor at Building 400.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1439.47,-3415.14],
+        "view": [1442.5293140199067,-3425.70601143893],
+        "heading": 16.148,
+        "pitch": 0.197,
+        "rollDeg": -0.381,
+        "vfov": 49.823,
+        "zoom": 1.6521960683766304,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6249996948242185,
+        "eyeY": 8.425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8c55110c723a59bba2d2a38110e5070bba6d6c4a904b724edec94f0d1c4e1ae",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.425
+        },
+        {
+          "version": "after",
+          "sha256": "06f364062171904b367746d386fbc08682b6d35a448901c89b148ef5507fd566",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.425
+        }
+      ]
+    },
+    "streets-by/cy-400-4x": {
+      "name": "400 Cambridge Science Park, parking court (4×)",
+      "targets": [
+        "w36538544"
+      ],
+      "role": "support",
+      "context": [
+        "w53018323",
+        "w53015738"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold central detail on the projecting white gable, louvred shades and the transoms below. Source credit Bidwells, 14 February 2024 release on Pragmatic Semiconductor at Building 400.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1439.47,-3415.14],
+        "view": [1442.5293140199067,-3425.70601143893],
+        "heading": 16.148,
+        "pitch": 0.197,
+        "rollDeg": -0.381,
+        "vfov": 13.24559,
+        "zoom": 6.608783806075516,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6249996948242185,
+        "eyeY": 8.425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdd9eabedd7d1378dde2063a6c11f72524882cfe3f87d6e6c9229deecf2bdbab",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.425
+        },
+        {
+          "version": "after",
+          "sha256": "5fd73b86becb7badc285b50ba1332d676171fa6c40b933e7f062c8777a94a9a6",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 8.425
+        }
+      ]
+    }
+  }
+}

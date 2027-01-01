@@ -1,0 +1,57 @@
+{
+  "id": "ref-540f74ccf4df35b1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c784cfb2-c5c4-4b9e-9283-cb3a0163aacc",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/7d4261c32/105618566/7d4261c32e14eb547870168a86bb1c13_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a36ffd1f512e48aab4d6f738cf519800e0512e9f9d1d097aeaf72ab4302b8586",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-21a": {
+      "name": "Whitehill Road · The staggered front gardens at Elfleda Road",
+      "targets": [
+        "w168721702",
+        "w430080192",
+        "w168721691",
+        "w430080167",
+        "w168721695"
+      ],
+      "context": [
+        "w430080229",
+        "w3752191"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Camera fitted from the opposing kerb, ridge ends, first-floor windows, garden wall and both setback changes. The street trees, evergreen hedge and driveway gates are estimates. Estimated camera height 1.66 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2713.624896,-795.825628],
+        "view": [2724.5909242813477,-794.96178557648],
+        "heading": 94.50414,
+        "pitch": 0.024796,
+        "rollDeg": 0.282046,
+        "vfov": 36.075263,
+        "zoom": 2.3563225853120984,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.6608774452323445,
+        "eyeY": 5.764851
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b22ede7b639a1d38072c266c1fbf5f7a356582726f53a2616e8420d55ec61e56",
+          "elevation": 4.103973554767656,
+          "absoluteEye": 5.764851
+        },
+        {
+          "version": "after",
+          "sha256": "5a308b91d1aaa5a5124d33101b9f2f490bb2bcefe6c3d0e8a8b019b9094fd3f6",
+          "elevation": 4.103973554767656,
+          "absoluteEye": 5.764851
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Highfield Avenue pair adjoining No. 10",
+      "source": "https://www.rightmove.co.uk/properties/93785538",
+      "windows": "Pale brickwork, a red corner and a side door are visible to the left from the street. The garden view shows the orange-brown tiles, light buff rear wall and upper windows across the side passage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m terrain and last returns, TL4560. The main ridge reaches approximately 8.2 m between hipped ends. The lower extension follows the deeper half of the mapped pair."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/adf41a07a/93785538/adf41a07a45a83ad4166af7a8c5aacbc.jpeg",
+      "description": "Rear garden at No. 10 in the December 2026 letting gallery."
+    }
+  ],
+  "issues": [
+    "The neighbouring December 2026 letting views show one side and part of the back. The front arrangement and the far dwelling are estimates from the same row. Both houses remain closed. Keep the path beside the side door open."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-65fb07c4bd21b423#streets-ce/highfieldten",
+    "ref-e1958b4045d9ee51#streets-ce/highfieldorchard"
+  ]
+}

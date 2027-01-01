@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, glazed porch beside No. 16",
+      "source": "https://www.grayandtoynbee.com/property/34856494/cb4/cambridge/tavistock-road/semi-detached-bungal/2-bedrooms",
+      "windows": "In the 2026 sale listing for No. 16 the left neighbour has a low white frontage, a broad living-room light and a fully glazed porch. Its roof runs on under the same unbroken crest."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The longer half of this pair has a crest near 4.6 m and a flat rear extension near 2.7 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The listing was active in 2026 but the photograph is undated. The survey shows the extension, while the rear wall and the width of the porch are estimates."
+  ],
+  "photoViews": [
+    "ref-e5058aecfb2143d7#streets-bp-current/tavp16"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-2b1a720d6f8c7566",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/YRec27zrrkuNvU6aznHljQ.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a3d514240359409e041ecabeda52b1583347d143592a9af7cf15cc63d54d993a",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-ce/psp-garden": {
+      "name": "Spens Avenue, upper terrace and garden doors",
+      "targets": [
+        "w432922453"
+      ],
+      "context": [
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Eastern end house seen from the garden, with plot three to its west on the right. Fit to the two rear planes, door openings and the dormer over the terrace. Camera above a private lawn for comparison only. Source credit Cheffins Cambridge, Spens Avenue, rear garden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1212.432,441.996],
+        "view": [-1214.954310402197,452.70291133030287],
+        "heading": 193.255919,
+        "pitch": -0.099831,
+        "vfov": 73.549123,
+        "zoom": 1.0266571457134783,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.5599983783721925,
+        "eyeY": 7.04885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a56606a1b74544b1e31caf36735dbba83647e6869015d4994e5ffd57104193b7",
+          "elevation": 5.488851621627807,
+          "absoluteEye": 7.04885
+        },
+        {
+          "version": "after",
+          "sha256": "82dbd088a3571789cacf8ec3a98eb358d4cda2d43069963c6dc1b84182978baa",
+          "elevation": 5.488851621627807,
+          "absoluteEye": 7.04885
+        }
+      ]
+    },
+    "streets-ce/psp-garden-4x": {
+      "name": "Spens Avenue, upper terrace and garden doors at 4×",
+      "targets": [
+        "w432922453"
+      ],
+      "role": "support",
+      "context": [
+        "w432922452"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint at 4×. Check the terrace and garden lights. Source credit Cheffins Cambridge, Spens Avenue, rear garden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1212.432,441.996],
+        "view": [-1214.954310402197,452.70291133030287],
+        "heading": 193.255919,
+        "pitch": -0.099831,
+        "vfov": 21.16744,
+        "zoom": 4.106628566299802,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.5599983783721925,
+        "eyeY": 7.04885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44730d6e1dffe06983f9b34d2d0f8fbc4749cb4964254b6c67faabbb35d089b9",
+          "elevation": 5.488851621627807,
+          "absoluteEye": 7.04885
+        },
+        {
+          "version": "after",
+          "sha256": "ee8a6dd80877182c681d3a98f83f7230525e6304dc5cabbc440d82d9bcf7ef6d",
+          "elevation": 5.488851621627807,
+          "absoluteEye": 7.04885
+        }
+      ]
+    }
+  }
+}

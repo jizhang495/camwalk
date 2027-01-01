@@ -1,0 +1,54 @@
+{
+  "id": "ref-f9b830d21e87caec",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dd0c865f-64ad-474b-b9bc-531567742e8d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/15a94b7bb/49182221/15a94b7bbb794835d254bad9534c5d8b_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0fbd2b3d091f1875b2fffeaf5de6fc050d0d2fa909bc2a996f933c94a1495c7",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-18": {
+      "name": "Stanesfield Road · Canopy and garage beside a low wall",
+      "targets": [
+        "w430080154",
+        "w168711274"
+      ],
+      "context": [
+        "w168711302",
+        "w3752198"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "A low side return carries a small roof light beside the tiled canopy. The width of the new roof, the upper wall behind and extent of the garage are approximate. The listing shows April 2015. The photograph is undated. Estimated lens height 1.69 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2767.608049534268,-690.5723411741312],
+        "view": [2764.604405739266,-679.9903695264303],
+        "heading": 195.84634839087505,
+        "pitch": 0.03171248754320613,
+        "rollDeg": -0.05049772625862859,
+        "vfov": 60.51838138265942,
+        "zoom": 1.3152724581870796,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.6183820805011848,
+        "eyeY": 4.736172331716904
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46f470703962e9164544234215cf2f99e52cb5b0e735c2827817b58439729d4a",
+          "elevation": 3.1177902512157196,
+          "absoluteEye": 4.736172331716904
+        },
+        {
+          "version": "after",
+          "sha256": "477965d266628a6feb7988dfe44f3e793f658556436f566ce8cacc6c6f19d1f1",
+          "elevation": 3.1040149761381164,
+          "absoluteEye": 4.736172331716904
+        }
+      ]
+    }
+  }
+}

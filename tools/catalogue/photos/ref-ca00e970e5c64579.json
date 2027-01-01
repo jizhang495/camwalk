@@ -1,0 +1,54 @@
+{
+  "id": "ref-ca00e970e5c64579",
+  "url": "https://hockeys.co.uk/properties/sale/uncategorized/cambridge/warwick-road-cambridge-cb4/",
+  "aliases": [
+    "https://tpjcdn.co.uk/wp-hockeys.iomart.thepropertyjungle.com/resize/a44bfec2-4e7b-42b5-8d96-aa3ee19dbe85/0/1200.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c406b59758f59e611002b01be82d8d9e57bdd890f1fd44249875928145eb2a3d",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-ch/pwarwick24": {
+      "name": "Warwick Road, slated fascias and the path to the green",
+      "targets": [
+        "w126946674",
+        "w126946567"
+      ],
+      "context": [
+        "w4076106",
+        "w932155234",
+        "w932155236"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "The agency image has no camera timestamp. The numbering on the bins, pair of front doors, neighbouring extension, hedge and school-side paths identify Nos. 24 and 22. The high viewpoint is an estimate. Seasonal moss and individual plants are approximate. Source credit Hockeys, Warwick Road listing with 24 February 2026 offer deadline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-576.3167,-1957.1945],
+        "view": [-565.5801643343005,-1954.8014262654142],
+        "heading": 102.5653,
+        "pitch": -0.35164,
+        "vfov": 37.0503,
+        "zoom": 2.2899576526271823,
+        "viewSize": [1152,768],
+        "eyeHeight": 10.875499543499945,
+        "eyeY": 20.7371
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f835c39e8c0e4bd156c194abc2852e83457e02f1887735b405711ae48a48532",
+          "elevation": 9.861600456500057,
+          "absoluteEye": 20.7371
+        },
+        {
+          "version": "after",
+          "sha256": "81d62fe8fc53257fd7b8a957ab2b73e0ec5cc62b932c730f1b423cb83e38ee24",
+          "elevation": 9.861600456500057,
+          "absoluteEye": 20.7371
+        }
+      ]
+    }
+  }
+}

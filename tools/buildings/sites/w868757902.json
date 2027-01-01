@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f6a5b2ba-9b2d-47f6-a953-552adda370f5",
+      "description": "23 Iceni Way, Cambridge via Rightmove. Photograph undated. Middle of the southern terrace. Pale timber frames, blue doors and short front hedges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ae314bb-76e1-411d-970a-272144b488fe",
+      "description": "16 Buttercup Road, Cambridge via Rightmove. Photograph undated. Upper view back along the guided busway. Shows the tower and the projecting gables in sequence."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757902",
+      "description": "Mapped footprint of w868757902. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 25 Iceni Way. Plain stock brick resumes at no. 25. There are narrow single lights above the left entrance, paired lights on the right, and a satellite dish by the pipe.",
+    "The camera shows the flanking wall better than the roof. Eaves and rear openings are estimated, retaining the closed front door."
+  ],
+  "photoViews": [
+    "ref-3ed817996fb82e77#streets-bx/oic23"
+  ]
+}

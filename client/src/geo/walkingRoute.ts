@@ -25,6 +25,7 @@ import { grantaApproach, landingRoute } from './landingRoute'
 import { servicePinLevel } from './servicePin'
 import { coreJunctions, parsonsGate, parsonsPassage } from './coreJunctions'
 import {
+  chisholmCut,
   cityStops,
   dockPoint,
   millQuay,
@@ -736,6 +737,11 @@ const streetViewsAlongRoad = new Set([
   'St Andrew’s Street',
   'Trinity Street shops',
   'King’s Parade shops',
+  // Village and suburb views look down a road from the public stop.
+  // In Fen Ditton the sightline ends at the Ancient Shepherds drive.
+  ...region.pois.flatMap(({ tags }) =>
+    tags.place === 'village' || tags.place === 'suburb' ? [tags.name] : []
+  ),
 ])
 const physicalPins = new Map<string, Vec2>()
 for (const site of [...viewpoints, ...shopApproaches, ...regionalApproaches])
@@ -937,6 +943,14 @@ const gardenWalks = new Set([
   'w289757389',
   // The path from Bridge Street past the Round Church to the garden of the Cambridge Union.
   'w1087907234',
+  // Blackmoor Head Yard narrows again beyond the lock-ups. Follow the
+  // lane to its blind end beside Wilde, without cutting through the hotel.
+  'w3992993',
+  // The short end turns at the doorways of the Carisbrooke and
+  // Farringford flats leave little room between opposite end walls.
+  'w1005437474',
+  'w1005437476',
+  'w1005437541',
   // The paths between the terraces of Thoday Street and Ross Street.
   'w151748339',
   'w152277741',
@@ -983,6 +997,10 @@ const gardenWalks = new Set([
   'w367700634',
   // The narrow asphalt path between the gardens off Chieftain Way.
   'w206882126',
+  // The 1.23 m alley between the houses on Graham Road.
+  'w869928194',
+  // Footpath through the gap beside Harvest House, Fen Ditton.
+  'w607106571',
 ])
 function grid() {
   const graph = navigationGrid()
@@ -991,6 +1009,16 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
+    // The 80 cm gate at Ditton Meadows and the dogleg between the
+    // maisonettes at Lisa Court are both narrower than a grid cell.
+    if (f.id === 'w1190510314' || f.id === 'w781135434') {
+      graph.guide(f.points)
+      continue
+    }
+    // Keep the lower route along the jetty and round the base of the
+    // Chisholm Trail ramp. Retain the full width for joining paths.
+    if (f.id === 'w1272168382') graph.guide(f.points)
+    if (f.id === 'w508703890') graph.guide(f.points.slice(2, 5))
     // Wellbrook Way. The surveyed footway runs between w486138192 and
     // w1098930166. Its mapped axis is only 24 cm from the first wall,
     // 69 cm from the opposite corner. Follow the middle through the pinch.
@@ -1012,6 +1040,8 @@ function grid() {
         ((riversideWalk(f) || f.id === 'w1421108252' || f.id === 'w3992997') && 'centreline')
     )
   }
+  // Join the two trail ramps beneath the road deck at ground level.
+  stroke([chisholmCut.north, chisholmCut.south], 1.8, false, true)
   for (const f of streetAxes)
     stroke(
       f.points,

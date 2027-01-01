@@ -303,7 +303,7 @@ export function oriel(k: Kit, l: number, r: number, low: number, high: number, s
   k.box(m, high - 0.05, out / 2, w, 0.1, out, steel)
   flat(k, l, r, low, foot, out, steel)
   flat(k, l + 0.04, r - 0.04, foot, high - 0.1, out - 0.01, 'glass:#7d94a3')
-  if (chance(seed) < 0.6) flat(k, l + 0.1, l + w * 0.38, foot + 0.04, high - 0.14, out - 0.006, blind)
+  flat(k, l + 0.051, r - 0.051, high - 0.327 - chance(seed) * 0.3, high - 0.108, out - 0.006, 'glass:#a3bbc0')
   for (const [x, turn] of [
     [l, -1],
     [r, 1],
@@ -318,16 +318,17 @@ export function oriel(k: Kit, l: number, r: number, low: number, high: number, s
 
 /** Diamond of bricks on end that stand out of the head of a gable. */
 export function diamond(k: Kit, x: number) {
-  for (let j = 0; j < 14; j++) {
-    const y = 12.14 + 0.16 * j,
-      reach = j < 6 ? 0.55 + 0.1 * j : 1.05 - 0.13 * (j - 6)
-    for (let i = -5; i <= 5; i++)
-      if ((i + j) % 2 === 0 && Math.abs(i) * 0.215 <= reach + 0.02) {
-        const c = x + i * 0.215
-        k.box(c, y, 0.035, 0.105, 0.225, 0.07, i % 3 ? 'brick:#ffd9bf' : 'brick:#e8b79c')
-        // The brick throws a short shadow down and to one side.
-        flat(k, c + 0.052, c + 0.1, y - 0.16, y + 0.08, 0.006, '#4a221a')
-      }
+  // Richard Fraser's close elevation for bb+c shows ten rows. A shorter
+  // horizontal header joins each pair of projecting upright bricks.
+  const rows = [6, 7, 6, 7, 6, 5, 4, 3, 2, 1],
+    pitch = 0.337
+  for (const [j, n] of rows.entries()) {
+    const y = 12.01 + 0.225 * j
+    for (let i = 0; i < n; i++) {
+      const c = x + (i - (n - 1) / 2) * pitch
+      k.box(c, y, 0.042, 0.106, 0.215, 0.09, (i + j) % 3 ? 'brick:#ffc9a7' : 'brick:#f3ad89')
+      if (i > 0) k.box(c - pitch / 2, y, 0.029, 0.212, 0.067, 0.063, 'brick:#eeab8c')
+    }
   }
 }
 
@@ -365,7 +366,7 @@ export function stack(k: Kit, t0: number, t1: number, s0: number, s1: number, ba
         const e = width / 2
         flat(k, -e, e, base, 17.18, 0, brick)
         soldiers(k, -e, e, 17.18, top, 0)
-        openBrick(k, -e + 0.33, e - 0.33, 15.66, 17.1, 0.008, [0.14, 0.09])
+        openBrick(k, -e + 0.33, e - 0.33, 15.66, 17.1, 0.008, [0.112, 0.0375])
       })
     k.box(0, top + 0.03, 0, w + 0.06, 0.06, d + 0.06, '#3a3d3e')
   })

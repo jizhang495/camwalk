@@ -4,6 +4,7 @@ import { flatRoof } from '../regional/lasdunRange'
 import { sheet, threshold, walls, type P3 } from '../regional/placeParts'
 import { panel, reveal } from '../regional/westCambridgeLabs'
 import type { BuildingDetail, Elevation } from './types'
+import { vetReception } from './vetReception'
 import {
   clinicalDoor,
   coping,
@@ -27,6 +28,7 @@ const eaves = 3.32,
   back = 4.81,
   north = 14.09,
   drum = 5.12,
+  clear = 'plateGlass:#9bb5ba',
   deck = 'metal:#656b69'
 
 function entrance(k: Kit, site: Feature, face: Elevation) {
@@ -34,24 +36,40 @@ function entrance(k: Kit, site: Feature, face: Elevation) {
   // centre of the opening at the head of w164348380.
   const w = face.w
   k.at(0, threshold(k, site, face, 0), 0, 0, () => {
-    k.box(0, 1.516, 0.035, w, 3.032, 0.093, cream)
     const l = -w / 2 + 0.065
+    k.box(0, 0.165, 0.035, w, 0.33, 0.093, cream)
+    for (const x of [l, l + 0.83, -l]) k.box(x, 1.525, 0.063, 0.079, 3.05, 0.095, cream)
     for (const [x, width] of [
       [l + 0.395, 0.79],
       [0.49, w - 0.995],
     ]) {
-      panel(k, x, 1.264, 0.094, width, 1.884, 'glass:#41545f')
+      panel(k, x, 1.264, 0.094, width, 1.884, clear)
       panel(k, x, 1.264, 0.113, 0.032, 1.884, cream)
       for (const y of [0.79, 1.26, 1.73]) panel(k, x, y, 0.121, width, 0.033, cream)
     }
     k.box(l + 0.747, 1.09, 0.156, 0.032, 0.36, 0.085, 'metal:#aeb7b9')
     k.box(l - 0.008, 0.92, 0.143, 0.105, 0.18, 0.072, 'metal:#737c80')
     k.box(0, 0.028, 0.057, w + 0.095, 0.082, 0.268, 'stone:#bbb4a9')
-    panel(k, 0, 2.67, 0.098, w - 0.11, 0.63, 'glass:#495963')
+    panel(k, 0, 2.71, 0.098, w - 0.11, 0.68, clear)
     k.box(0, 2.31, 0.122, w + 0.07, 0.16, 0.147, cream)
     k.box(0, 2.46, 0.162, 1.18, 0.24, 0.086, 'enamel:#244765')
     k.sign(0, 2.46, 0.213, 0.99, 0.181, 'Hospital', 'transparent', '#f7f2e4')
   })
+}
+
+// A continuous run of small panes beside the entrance. The waiting
+// room is visible between the bars. The upper storey remains screened.
+function waitingRoomLight(k: Kit, w: number) {
+  const half = w / 2 - 0.086,
+    n = w > 1.6 ? 4 : 2
+  panel(k, 0, 1.65, 0.024, 2 * half, 2.81, clear)
+  for (let j = 0; j <= n; j++) {
+    const x = half * ((2 * j) / n - 1)
+    if (j % 2) panel(k, x, 1.65, 0.052, 0.035, 2.81, cream)
+    else k.box(x, 1.65, 0.055, 0.059, 2.81, 0.094, cream)
+  }
+  for (let i = 0; i <= 5; i++) panel(k, 0, 0.249 + i * 0.554, 0.076, 2 * half, i % 4 ? 0.036 : 0.065, cream)
+  k.box(0, 0.208, 0.064, w - 0.038, 0.092, 0.201, coping)
 }
 
 function fanlight(k: Kit, w: number) {
@@ -99,19 +117,29 @@ function rotunda(k: Kit, site: Feature) {
     (face, base, i) => {
       const { w } = face,
         publicSide = i < 7
-      wall(k, w, publicSide ? base : eaves - 0.095, drum, 'brick:#9e5b49')
+      wall(k, w, 3.043, drum, 'brick:#9e5b49')
       k.box(0, drum - 0.028, 0.029, w + 0.117, 0.115, 0.302, rain)
       k.box(0, 3.38, 0.053, w + 0.12, 0.283, 0.294, coping)
       k.box(0, 3.546, 0.06, w + 0.133, 0.059, 0.306, rain)
       lights(k, 0, 3.723, w - 0.288, 1.139, Math.max(2, Math.round(w / 0.46)), 3, i)
-      if (publicSide) {
-        if (i === 3) entrance(k, site, face)
-        else lights(k, 0, 0.245, w - 0.174, 2.81, w > 1.6 ? 4 : 2, 5, 2 + i)
-        fanlight(k, w - 0.17)
+      if (!publicSide) {
+        panel(k, 0, 1.53, 0, w, 3.06, '#667479')
+        return
       }
+      for (const s of [-1, 1]) k.box(s * (w / 2 - 0.044), 1.62, -0.038, 0.112, 2.87, 0.172, 'brick:#9e5b49')
+      if (i === 3) {
+        entrance(k, site, face)
+        k.at(0, 0.041, 0, 0, () => vetReception(k, true))
+      } else {
+        wall(k, w, base, 0.247, hospitalBrick)
+        waitingRoomLight(k, w)
+      }
+      fanlight(k, w - 0.17)
     },
     ring
   )
+  flatRoof(k, ring, 0.041, 'stone:#ccc9bc')
+  flatRoof(k, ring, 3.081, '#8e928b')
   // The drum, rim and lantern share one centre in map coordinates.
   const centre: Vec2 = [-1999, -781.1]
   const rim = ring.map(

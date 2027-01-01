@@ -1,0 +1,89 @@
+{
+  "id": "commons-168221042",
+  "url": "https://www.geograph.org.uk/photo/7807461",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fitzbillies_-_geograph.org.uk_-_7807461.jpg"
+  ],
+  "page": 168221042,
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ae2a893d6d84fd25ea4f0ddf6fa8074797175f48bd65dfa3ede5458fb69743a1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Fitzbillies_-_geograph.org.uk_-_7807461.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/granby-36": {
+      "name": "Fitzbillies · main door and gates",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Match the bakery fascia and sash run between the two arches. Perspective and height estimated from the opposite pavement. Compare furniture, door signs, shutters and the adjacent projecting sign. Both gates remain closed. Source credit N Chadwick · Geograph 7807461 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.101,-626.925],
+        "view": [-46.28358663435647,-620.8685899492737],
+        "heading": 236.593,
+        "pitch": 0.09971,
+        "vfov": 39.496,
+        "zoom": 2.137417270492406,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.8037167497426259,
+        "eyeY": 3.872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "212c2fb14e409942dc390f2fddb216aabed69d82fa6f30e6f1a5b54d5372d5cb",
+          "elevation": 2.068283250257374,
+          "absoluteEye": 3.872
+        },
+        {
+          "version": "after",
+          "sha256": "ea56c6885247d0930c0b12c20ca9c0d900da131f7163782b41d07e222b2db833",
+          "elevation": 2.068283250257374,
+          "absoluteEye": 3.872
+        }
+      ]
+    },
+    "streets-ce/granby-36-4x": {
+      "name": "Fitzbillies · fanlights and fascia",
+      "targets": [
+        "w158913937"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold enlargement from the opposite side of Bridge Street. Check the main door, bay lights and mounted lettering. Source credit N Chadwick · Geograph 7807461 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.101,-626.925],
+        "view": [-46.46042658460183,-621.1456285802477],
+        "heading": 238.305,
+        "pitch": 0.08904,
+        "vfov": 10.257,
+        "zoom": 8.549697153777998,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.8037167497426259,
+        "eyeY": 3.872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "358f45f1deb3ebe83fb330b8359904bc5be461d7db1397e2a456675baf203788",
+          "elevation": 2.068283250257374,
+          "absoluteEye": 3.872
+        },
+        {
+          "version": "after",
+          "sha256": "f78a2dc077a5368c0dfae28a6a8fce303322155eb1881f8a79a466b324887043",
+          "elevation": 2.068283250257374,
+          "absoluteEye": 3.872
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "29 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dc376e84-50a2-40f6-bbcd-038ba32192a8",
+      "windows": "The square lower bay projects over an open drive. A flat entrance canopy, low brick store, dark boarded gate and shared central chimney set out this half of the pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The lead pattern in the glazing is simplified. The depth of the low store is uncertain."],
+  "photoViews": [
+    "ref-ba3d1b18bc771155#streets-bu/stanesfield-29"
+  ]
+}

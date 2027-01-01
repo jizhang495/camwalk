@@ -1,0 +1,53 @@
+{
+  "id": "geograph-1614369",
+  "url": "https://www.geograph.org.uk/photo/1614369",
+  "photographer": "Richard Humphrey",
+  "date": "2009-12-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eb0d06dcfea47b52edc5af546294dce20e627d2ea93878f0c10a623815ad4f77",
+  "download": "https://s0.geograph.org.uk/geophotos/01/61/43/1614369_09272df0.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-cg/ctnscaleswall": {
+      "name": "The high windows facing Coton Road",
+      "targets": [
+        "w179316434"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The older west view from the verge exposes the half-hip, deep eaves, low band of dark brick and six narrow lights. The camera is about 1.65 m high. Compare the wall and roof profile. The 2016 repair changed the top dressing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1827.46441,2526.59583],
+        "view": [-1816.8641082587333,2523.657530662952],
+        "heading": 74.50715,
+        "pitch": 0.153394,
+        "rollDeg": -0.27834,
+        "vfov": 38.39397,
+        "zoom": 2.2038363597697397,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.6464228948938828,
+        "eyeY": 13.51602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc0d60e04679719868cbb856eaf4e99cdfbc7ec5f2971fbf8dcd5ec83b7bc5b7",
+          "elevation": 11.869597105106116,
+          "absoluteEye": 13.51602
+        },
+        {
+          "version": "after",
+          "sha256": "9ec02eabf89a055f5e23d982834f4d423d6c8898b100d5bcd6c818ace6183fff",
+          "elevation": 11.869597105106116,
+          "absoluteEye": 13.51602
+        }
+      ]
+    }
+  }
+}

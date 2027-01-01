@@ -1,0 +1,83 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Sole & Duck",
+      "address": "18 High Street, Trumpington",
+      "source": "https://www.soleandduck.co.uk/",
+      "windows": "The old inn has three pairs of casements above and below the dark timber rail. A projecting slate-roofed range has pale sash windows and two blind arches beside a fanlight. The entrance turns into the lower wing on the north side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.soleandduck.co.uk/",
+      "description": "The restaurant confirms No. 18 and the former Coach & Horses. Its street photograph and dining-room gallery are undated."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1800129/sole-duck-cambridge",
+      "description": "Food Standards Agency record for Sole & Duck, 18 High Street, with an inspection on 21 February 2026."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=17",
+      "description": "October 2025 draft conservation area appraisal, section 4.3.6. An undated photograph shows two black doors, flowers in the windows, tilted top panes, dark corner boards and a grey wing. The old tile roof and vertical sashes survive."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7010160.jpg",
+      "date": "2021-10-28",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 7010160. Looking north over the forecourt. The paired red pots, tiled hip, light below the wall lettering and raised hanging sign set the silhouette. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7017477.jpg",
+      "date": "2021-10-28",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 7017477. The portrait framing shows the roughcast finish, dark lower beam, fanlight and the low hedge on the drive. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7017476.jpg",
+      "date": "2021-10-28",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 7017476. Looking south into the garden. The north sign has pale letters on charcoal brick. The low entrance has a glazed black door, side lights and a slate hip roof. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://static.wixstatic.com/media/50b332_5710b9ba79d446ebaa7a8995ee252d13~mv2.jpg/v1/fill/w_1805%2Ch_774%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/50b332_5710b9ba79d446ebaa7a8995ee252d13~mv2.jpg",
+      "description": "Sole & Duck, undated exterior. The oblique photograph gives the width of the three bays and the cornice brackets. This view is across High Street, beyond the playable limit."
+    },
+    {
+      "url": "https://www.soleandduck.co.uk/private-dining-events",
+      "description": "The restaurant describes the Georgian and Lounge rooms. The photographs show upholstered chairs, warm timber and a deep blue-green palette."
+    },
+    {
+      "url": "https://www.visitcambridge.org/place/sole-duck/",
+      "description": "Visit Cambridge, undated Georgian Room photograph. Mustard and blue chairs face each other across light wooden tables. Long curtains flank the sashes."
+    },
+    {
+      "url": "https://static.wixstatic.com/media/50b332_9b4e289c67d84b9e860ef3af2eee2dd6~mv2.jpg/v1/fit/w_643%2Ch_429%2Cq_90%2Cenc_avif%2Cquality_auto/50b332_9b4e289c67d84b9e860ef3af2eee2dd6~mv2.jpg",
+      "description": "Sole & Duck, Interior 1c. Painted square panelling, wood floor, upholstered chairs and vases, date unknown."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/subjects_pubs_coachhorses/",
+      "description": "Trumpington Local History Group documents the early timber structure and projecting north-east addition. The entrance moved to the north side during the earlier restaurant conversion. Sole & Duck reopened in 2021."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331848",
+      "description": "The listing for Nos. 18 and 20, under The Coach and Horses, records a dentilled cornice, carved supports and rear gabled blocks. It calls the sash wing west. The photograph and local history place the street projection on the north-east."
+    }
+  ],
+  "issues": [
+    "The previous three-storey brick block had a single hipped roof, repeated dark glazing and a lawn across the drive. The two photographed ranges have different heights and materials. The Environment Agency one-metre heights guide the hips, twin pots and stepped rear roofs. The gable junctions, low annexe depths and garden edges are estimates. Two sparse high returns align with trees seen behind the roof and beside the north car park. Crown spread is estimated.",
+    "The two dining rooms are visible through the windows. The seating plan, table count and depth are estimated. The historic doors and the north entrance stay closed, with no access to kitchens or private rooms.",
+    "The earlier Wok ’n’ Grill signs and the temporary 2021 offer are omitted. The photographed kerb lies closer to the old inn than the mapped road."
+  ],
+  "photoViews": [
+    "geograph-7010160#streets-bu/pad1",
+    "geograph-7017476#streets-bu/pad3",
+    "geograph-7017477#streets-bu/pad2",
+    "ref-f4b20f4648813c5a#streets-bu/pad4"
+  ]
+}

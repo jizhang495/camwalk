@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Mount Pleasant Halls, Block G, service drive",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
+      "windows": "Six bays of recessed windows in two red brick storeys over a dark grille. Three low horizontal lights face the seating. A glazed door and a small G plaque stand at the far end."
+    },
+    {
+      "name": "Mount Pleasant Halls, Block G, lawn",
+      "source": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
+      "windows": "Three glazed ground-floor entrances alternate with tall windows between paths and clipped hedges. The upper openings have dark sills, narrower opening lights and blue curtains."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
+      "description": "DroitetLiberté, 17 September 2019, Wikimedia Commons, CC BY-SA 4.0. The tower and seating court are visible from the service drive."
+    },
+    {
+      "url": "https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/",
+      "description": "Howard Group and Osborne, undated completion photograph. The night view shows the dark ground floor under G, low pale seats, railings and the end of B. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
+      "description": "St Edmund’s College accommodation photograph, camera timestamp 7 March 2024. The court side of Block G and the pale arm behind it show the blue curtains, bottom panels, clipped planting and lamps. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=14",
+      "description": "The college distinguishes Blocks A and B from C, D, E, F and G in its fire assembly arrangements. Names in the planning application differ from the current letters."
+    }
+  ],
+  "issues": [
+    "The previous model had the right height and a central entrance in five bays of buff brick. Both sides are visible in the photographs. The end facing Huntingdon Road is largely blank.",
+    "The stepped levels between the mews and the court use the existing slope. Seat positions, rail profiles, lighting and hedge depths are estimated. The glazed doors remain closed and the private rooms have no interior."
+  ],
+  "photoViews": [
+    "commons-82682519#streets-bc/pmp-approach",
+    "commons-82682519#streets-bc/pmp-approach-4x",
+    "ref-42f2ceb56811a09b#streets-bc/pmp-court",
+    "ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"
+  ]
+}

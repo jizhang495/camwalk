@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Rawlyn Court",
+      "address": "Rawlyn Close, Cambridge CB5 8NR",
+      "source": "https://www.cambridge.gov.uk/rawlyn-court-sheltered-housing-scheme",
+      "windows": "Cambridge City Council confirms 26 flats on two floors and tenant and visitor parking with accessible bays. Its undated photograph shows white casements in buff brick, a projecting dormer, metal canopy over paired glass doors, handrails and a taller wing with a rooflight and shallow balcony guard. The page was reviewed on 28 November 2025."
+    },
+    {
+      "name": "Rawlyn Court",
+      "source": "https://democracy.cambridge.gov.uk/documents/s30078/Building%20Cleaning%20-%20Specification%20LOT%203.pdf#page=11",
+      "windows": "The earlier council specification identifies the scheme at Rawlyn Close as SH11. The doorway leads to residents’ facilities."
+    },
+    {
+      "name": "Rawlyn Court, Newmarket Road side",
+      "source": "https://greatercambridgeplanning.org/media/zexlm0tk/suburbs-and-approaches-newmarket-road.pdf#page=21",
+      "windows": "The October 2011 council study describes a brick boundary screening the rear of the flats. Its current form is unverified. This study covers the entrance on the other side."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The previous shell had at least three storeys across the entrance and no visible lobby. The Environment Agency TL4555 1 m survey flown on 11 December 2019 shows lower ranges of roughly 4–6 m and eastern and northern ridges at 7–8 m. The return elevations, courtyard windows and junctions between the roofs are estimates.",
+    "The ramp follows the ground model. Its grade and the position of the rails, lamp posts, parking hatch and planting are estimated from the photograph. The area of the canopy within the mapped footprint remains solid. The flats, common rooms and garden have no public entrance."
+  ],
+  "photoViews": [
+    "ref-2eccccc6db2615b5#streets-bl/rawlyn",
+    "ref-2eccccc6db2615b5#streets-bl/rawlyn-4x"
+  ]
+}

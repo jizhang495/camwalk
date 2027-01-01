@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "54 Green End Road",
+      "address": "54 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5a4c2a9d-fc84-45c2-a51e-b4227c105e06",
+      "windows": "A steep rendered gable faces the street. Both floors have a larger window on the left. The door on the right sits beside a small square light, with a narrow window overhead."
+    }
+  ],
+  "issues": [
+    "The archive shows a 2007–08 sale. The image has no precise date and gives little detail at the eaves. The later Environment Agency roof profile agrees with the front gable, replacing the low hip and external stack. Current joinery and paint are uncertain."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-aba4dc9a86ce258f#streets-bk/ger-54"
+  ]
+}

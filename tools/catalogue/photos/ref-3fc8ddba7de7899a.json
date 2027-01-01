@@ -1,0 +1,94 @@
+{
+  "id": "ref-3fc8ddba7de7899a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/183e86e6-8047-422b-9801-778b9c42651c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e18dede19/15762058/e18dede1916f6d3967b9b0af99f3251d.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fc8ddba7de7899af330f7ac4adc2c100df3eb2847d7408759e666b2e08f323b",
+  "width": 310,
+  "height": 233,
+  "views": {
+    "streets-cg/highfieldpaired": {
+      "name": "23 and 25 Highfield Avenue, paired timber gables",
+      "targets": [
+        "w170739131"
+      ],
+      "context": [
+        "w4075971",
+        "w170739110"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The early view confirms the recessed porch, paired gables and low bay roofs. Its limited resolution supports the door, bay massing and stack position. The later survey takes priority for roof heights. The archive dates the listing only. Source credit Rightmove, 25 Highfield Avenue, August 2007 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [661.61,-2073.64],
+        "view": [656.7038343943507,-2083.485280039183],
+        "heading": 333.5117,
+        "pitch": 0.038671,
+        "rollDeg": 0.004543,
+        "vfov": 40.912665,
+        "zoom": 2.0570873176813826,
+        "viewSize": [620,466],
+        "eyeHeight": 2.243852844369414,
+        "eyeY": 9.8067
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2731f7552f347bd8ea78b361dba2a1a9fc199e4a5ff69fdb0a9f1ec5b6443892",
+          "elevation": 7.562847155630585,
+          "absoluteEye": 9.8067
+        },
+        {
+          "version": "after",
+          "sha256": "c26acc8ca68eed9d8fc8aa4e9e6148d4a41065577a920f8dfd7cc3a86b6d80ec",
+          "elevation": 7.562847155630585,
+          "absoluteEye": 9.8067
+        }
+      ]
+    },
+    "streets-cg/highfieldpaired-4x": {
+      "name": "No. 25 low bay and arched porch",
+      "targets": [
+        "w170739131"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971",
+        "w170739110"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same matched view. Photograph date unknown. Source credit Rightmove, 25 Highfield Avenue, August 2007 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [661.61,-2073.64],
+        "view": [656.7038343943507,-2083.485280039183],
+        "heading": 333.5117,
+        "pitch": 0.038671,
+        "rollDeg": 0.004543,
+        "vfov": 10.655312,
+        "zoom": 8.22834946370138,
+        "viewSize": [620,466],
+        "eyeHeight": 2.243852844369414,
+        "eyeY": 9.8067
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb75d8cc77f426f7c09602bd7e51ac745536e18f0a3dda2d1af6382798bb8dca",
+          "elevation": 7.562847155630585,
+          "absoluteEye": 9.8067
+        },
+        {
+          "version": "after",
+          "sha256": "9e178a45464883a08af9a18a15cf18e3e468aa0186ee8d3d9c32afc2914b5110",
+          "elevation": 7.562847155630585,
+          "absoluteEye": 9.8067
+        }
+      ]
+    }
+  }
+}

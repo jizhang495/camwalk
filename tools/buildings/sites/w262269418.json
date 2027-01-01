@@ -1,0 +1,42 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd2d1920-f58f-4148-8255-e47181da49f8",
+      "description": "57 Circus Drive, Cambridge via Rightmove. Undated. The change from pale brick and railed balconies at left to the continuous white render behind the hedges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/068ef555-cd91-4615-8bfc-5cb508729f50",
+      "description": "53 Circus Drive, Cambridge via Rightmove. Photograph undated. Corner flats and return to the crescent."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/12669d8e-e862-4620-9841-bcbeb455ff59",
+      "description": "59 Circus Drive, Cambridge via Rightmove. Photograph undated. Black doors under shallow steel canopies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial across Sweetpea Way. The white rear wall and slate roof curve away behind the flats."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269418",
+      "description": "Mapped footprint of w262269418. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/140358722",
+      "description": "Orchard Park parking court off Circus Drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 57 Circus Drive. The front crosses the change of material. The tall pale brick end and its slate roof step down to three white storeys, with a black door to the left of a tall two-light window. Narrow steel ties support the shallow canopy above the entrance.",
+    "The join is estimated using the upper roof step and the tall rainwater pipe beside the white render. The first chimney is partly hidden behind the higher roof. No view into the private house."
+  ],
+  "photoViews": [
+    "ref-0b0b2d2508768515#streets-bs-next/ocir53",
+    "ref-be542edd4988b829#streets-bs-next/ocir59"
+  ]
+}

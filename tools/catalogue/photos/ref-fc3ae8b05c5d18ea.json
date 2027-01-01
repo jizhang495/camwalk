@@ -1,0 +1,61 @@
+{
+  "id": "ref-fc3ae8b05c5d18ea",
+  "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fb4602e4b94f11f83ad401bce97d88359d9061503d2c83b9e6c344c853e1de64",
+  "width": 1200,
+  "height": 675,
+  "views": {
+    "streets-br-current/pay-east": {
+      "name": "Ayrton Avenue, elevated view from the east",
+      "targets": [
+        "w1302322112",
+        "w1302322114",
+        "w1302322113",
+        "w1302322115",
+        "w1302322116",
+        "w1302322117",
+        "w1302322118",
+        "w1302322119",
+        "w1302322120",
+        "w1302322121"
+      ],
+      "context": [
+        "w1360908054",
+        "w1302322123",
+        "w1302322155",
+        "w1302322147"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Link only. Elevated construction reference, with no date of exposure. Use permanent architecture only. The stepped line of ten gables, full-height garden screens and the inset flat links fix the eastern return. Solar panels face the open sky on the opposing rows. The camera is estimated at 52 m above local ground. Source credit Bennett Construction, Present Made of Eddington, project gallery photograph 30.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1903.7912,-2113.4455],
+        "view": [-1914.6511712126755,-2115.195078594935],
+        "heading": 279.15191,
+        "pitch": -0.256958,
+        "rollDeg": 0.55,
+        "vfov": 45.870892,
+        "zoom": 1.8133868914382734,
+        "viewSize": [1200,675],
+        "eyeHeight": 52.43080260436535,
+        "eyeY": 70.016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bb81a07d202805388803e89044786380ce25272f5631ecc61ae4388b1bcbd0f",
+          "elevation": 17.58519739563466,
+          "absoluteEye": 70.016
+        },
+        {
+          "version": "after",
+          "sha256": "8b4c2a6f07517f8a75fcf23870cba551178d527e08179a5c5fe6d00c1188495c",
+          "elevation": 17.58519739563466,
+          "absoluteEye": 70.016
+        }
+      ]
+    }
+  }
+}

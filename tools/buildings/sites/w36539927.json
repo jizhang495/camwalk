@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=2",
+      "description": "Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary, 5 March 2025, upper left photograph. The blue glazed lobby rises above two long white wings. Seven potted trees face the bend."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=6",
+      "description": "The same report, p. 6. DisplayLink assigned the lease to Featurespace in 2020. The sign in the photograph predates that change."
+    },
+    {
+      "url": "https://ico.org.uk/ESDWebPages/Entry/Z3252294",
+      "description": "Information Commissioner’s Office, registration for Featurespace at 140 Cambridge Science Park."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s143282/Appendix%20C%20-%20Q4%20Action%20Plan%20Report%20Scrutiny.pdf#page=17",
+      "description": "South Cambridgeshire District Council, Q4 Action Plan report, p. 17. Over-roofing finished in December 2025. The work allows for future solar panels."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier model had three brick storeys, bare grass and no entrance. The mapped stepped outline and drives remain. The two clad ranges, glazed lobby, revolving door, topiary and numbered marker follow the council photograph.",
+    "Environment Agency TL4560 heights suggest a parapet near 7.7 m and a screen near 10.3 m. The lobby projects about 1.4 m, with matching collision. Panel divisions, plant screen, marker and pot positions are estimates. Leave the changing tenant panel and any future solar array blank.",
+    "The lobby floor, counter, lights and entrance mat behind the glass are inferred. The offices and revolving entrance remain private and closed."
+  ],
+  "photoViews": [
+    "ref-2f7f81e9b670c23e#streets-bq-current/cy-140",
+    "ref-2f7f81e9b670c23e#streets-bq-current/cy-140-4x"
+  ]
+}

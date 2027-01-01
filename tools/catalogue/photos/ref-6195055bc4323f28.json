@@ -1,0 +1,52 @@
+{
+  "id": "ref-6195055bc4323f28",
+  "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008382066-TWIQG96YQZ6HSVBT88U9/IMG_9941.jpeg",
+  "photographer": "Colin Bass",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e43d9f3ad49f89660fb7351240f261d61bc6d03f578615433934a6c86ac5d07b",
+  "width": 1000,
+  "height": 674,
+  "views": {
+    "streets-bm-current/ctnbend": {
+      "name": "Stulpfield Road at the south corner of Nutters Close",
+      "targets": [
+        "w179424816",
+        "w4159703"
+      ],
+      "context": [
+        "w4159715",
+        "w179424788"
+      ],
+      "cameraBlock": "B798",
+      "fit": "estimated",
+      "note": "Colin Bass, IMG_9941. The first gable, two doorways, three stacks and the drop in the paired roofs locate this oblique view across Stulpfield Road. The undated photograph shows an older rooflight configuration than IMG_9940. The measured roof positions and the road sign guide the match. Source credit Colin Bass / Michelle Bullivant Archives, Bass Collection.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1862.66501,2606.28223],
+        "view": [-1853.9161700700106,2612.9498982490522],
+        "heading": 127.31176,
+        "pitch": 0.17624,
+        "rollDeg": -1.8609,
+        "vfov": 39.74576,
+        "zoom": 2.1228563857449556,
+        "viewSize": [1000,674],
+        "eyeHeight": 1.6613736075043732,
+        "eyeY": 14.81008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d522e22e6769f07c95b4b090f8cb724910ff9695752fd56ec5dc363b6bdfe5f",
+          "elevation": 13.148706392495626,
+          "absoluteEye": 14.81008
+        },
+        {
+          "version": "after",
+          "sha256": "9323ed8a29c58a92dc2cf59250e9f1f52392f0515c0d9ed74ceadf354d32122a",
+          "elevation": 13.148706392495626,
+          "absoluteEye": 14.81008
+        }
+      ]
+    }
+  }
+}

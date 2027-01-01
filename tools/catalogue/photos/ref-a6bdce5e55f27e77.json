@@ -1,0 +1,92 @@
+{
+  "id": "ref-a6bdce5e55f27e77",
+  "url": "https://www.rightmove.co.uk/house-prices/details/caa1a074-bd1e-4ed4-adfe-6ad8791abe57",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/41641609f/151782473/41641609ffea90aed3d16eac8bffbe36.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fa62654c2bc8893827a5145531abc5f246d8040583bc40c0c435deddadc6302a",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-by/hurst26": {
+      "name": "26 Hurst Park Avenue, front gable, porch and low outbuilding",
+      "targets": [
+        "w170739026"
+      ],
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. The sale date is not a photograph date. Front approach at the left of the lawn. Fitted to both gables, the extended bay, eaves and drive. 2022 EA last returns show the roof line, lower extension and detached wing. The road is west of the camera. Source credit Rightmove, 26 Hurst Park Avenue, undated exterior from the 2025 sales archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [759.66,-1779.84],
+        "view": [770.331288689478,-1782.5090068763152],
+        "heading": 75.95777,
+        "pitch": 0.015356,
+        "rollDeg": -0.007641,
+        "vfov": 60.527685,
+        "zoom": 1.3150271517613934,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7718622704029077,
+        "eyeY": 9.6458
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d7ee2ee965263aa668fcfd24ee3bc1767ac9c5fe05dc9df3d3b89ebd69298dd",
+          "elevation": 7.873937729597092,
+          "absoluteEye": 9.6458
+        },
+        {
+          "version": "after",
+          "sha256": "501ddbaf56207801655cd20b3b0072b415035beea4ecbf21923dab12b7716364",
+          "elevation": 7.873937729597092,
+          "absoluteEye": 9.6458
+        }
+      ]
+    },
+    "streets-by/hurst26-4x": {
+      "name": "26 Hurst Park Avenue, recessed side entrance and buff brick",
+      "targets": [
+        "w170739026"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Corresponding high detail of the white side porch, entrance, gate and thin upper casements. No public access. Source credit Rightmove, 26 Hurst Park Avenue, undated exterior from the 2025 sales archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [759.66,-1779.84],
+        "view": [770.331288689478,-1782.5090068763152],
+        "heading": 75.95777,
+        "pitch": 0.015356,
+        "rollDeg": -0.007641,
+        "vfov": 16.59915,
+        "zoom": 5.260108458041454,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7718622704029077,
+        "eyeY": 9.6458
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10afcc0ab3703e5f2c9a0e6d5532c36811482c465a5d523253d415f8a189fe3d",
+          "elevation": 7.873937729597092,
+          "absoluteEye": 9.6458
+        },
+        {
+          "version": "after",
+          "sha256": "4249ba02adef4781c587bd561fd8ed66b9fb6eb7ae4a8d5489dc779706e6c407",
+          "elevation": 7.873937729597092,
+          "absoluteEye": 9.6458
+        }
+      ]
+    }
+  }
+}

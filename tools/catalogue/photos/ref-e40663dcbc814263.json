@@ -1,0 +1,92 @@
+{
+  "id": "ref-e40663dcbc814263",
+  "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Maccreanor-Lavington-Ryle-Yard-ph-David-Grandorge-10.jpg",
+  "photographer": "David Grandorge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "786dfb8138dfa2904ea9294a2010d82c94fbc374afb5bd4191082621f3df5d12",
+  "width": 1200,
+  "height": 832,
+  "views": {
+    "streets-ce/pry-oak": {
+      "name": "Ryle Yard from the north end of the Ridgeway",
+      "targets": [
+        "w583164336",
+        "w583164335",
+        "w501347122"
+      ],
+      "context": [
+        "w501347162"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Published in Architecture Today, 6 March 2018. No exposure date. The calibrated camera approximates straightened verticals at a standing eye height, with about 30 px RMS at source width. The piers around the first two floors and the taller corner doorway are the best controls. The bays behind the corner recede towards the lower terrace. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2172.84811,-1747.516],
+        "view": [-2162.7536217029815,-1743.1454959076377],
+        "heading": 113.410655,
+        "pitch": 0.2767284,
+        "vfov": 55.410017,
+        "zoom": 1.4612321677006048,
+        "viewSize": [1200,832],
+        "eyeHeight": 1.7677717835807805,
+        "eyeY": 17.85
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bd46c38cf62de7b665f05a0a5f1f55bd0aa03c97be64d03f34767cae5158839",
+          "elevation": 16.08222821641922,
+          "absoluteEye": 17.85
+        },
+        {
+          "version": "after",
+          "sha256": "c6c9133e28dd92db79e919bb105b3ac5ac86987b430fe140273d62062bd1294f",
+          "elevation": 16.08222821641922,
+          "absoluteEye": 17.85
+        }
+      ]
+    },
+    "streets-ce/pry-oak-4x": {
+      "name": "Ryle Yard from the north end of the Ridgeway, 4×",
+      "targets": [
+        "w583164336"
+      ],
+      "role": "support",
+      "context": [
+        "w501347162",
+        "w583164335",
+        "w501347122"
+      ],
+      "cameraBlock": "B299",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. Compare the pressed concrete frame, buff brick infill, pale sills and recessed black balcony guards near the north-west corner. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2172.84811,-1747.516],
+        "view": [-2162.7536217029815,-1743.1454959076377],
+        "heading": 113.410655,
+        "pitch": 0.2767284,
+        "vfov": 14.958132,
+        "zoom": 5.844928558847469,
+        "viewSize": [1200,832],
+        "eyeHeight": 1.7677717835807805,
+        "eyeY": 17.85
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ad7d6035ee36a0fddf61209ea98e6a7407ad40b6ab21dce9ddd081ce7e5f054",
+          "elevation": 16.08222821641922,
+          "absoluteEye": 17.85
+        },
+        {
+          "version": "after",
+          "sha256": "eb9256b1998ebe91d228aefad421c9dc1507d2d02ca4832f69a304ef2aa15780",
+          "elevation": 16.08222821641922,
+          "absoluteEye": 17.85
+        }
+      ]
+    }
+  }
+}

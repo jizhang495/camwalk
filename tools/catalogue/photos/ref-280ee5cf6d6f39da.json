@@ -1,0 +1,56 @@
+{
+  "id": "ref-280ee5cf6d6f39da",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1ee2cc56a9ffeedcc2dac0756cd4a35e3015e5ba97a2d970625c994f0c892554",
+  "width": 680,
+  "height": 481,
+  "views": {
+    "streets-bl/riverfront": {
+      "name": "Renard Way, Riverside face and recessed entrance",
+      "targets": [
+        "w694358323",
+        "w638606129",
+        "w638606128",
+        "w638606885"
+      ],
+      "context": [
+        "w918251008",
+        "w918251006"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Redmayne Arnold & Harris, 46 Renard Way, front cover. Exposure date unknown. The cover includes the agent’s printed footer. The entrance screens and parapet on the left constrain the view, and the small pair with projecting upper windows sits behind the main block. Corrected verticals, variable kerb offsets and vegetation affect the foreground. Source credit Redmayne Arnold & Harris · 46 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-956.351,3771.018],
+        "view": [-958.2136553288755,3760.1768508392415],
+        "heading": 350.251,
+        "pitch": -0.01001,
+        "rollDeg": 0,
+        "vfov": 68.011,
+        "zoom": 1.137373518324108,
+        "viewSize": [1190,842],
+        "eyeHeight": 1.5935397244880036,
+        "eyeY": 10.864
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "250dd7155edccf22916de43bb0c5933f4c2054f303c4372412a9b8f905bbf545",
+          "elevation": 9.270460275511997,
+          "absoluteEye": 10.864
+        },
+        {
+          "version": "after",
+          "sha256": "05de668b2aa72e344f6bb301fbda1129a4b8a558ad3280b19db8217cb8531f38",
+          "elevation": 9.270460275511997,
+          "absoluteEye": 10.864
+        }
+      ]
+    }
+  }
+}

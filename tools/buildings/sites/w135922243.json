@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "142 Green End Road",
+      "address": "142 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2138ee3b-6ba1-46fc-a96e-7fc75f64e447",
+      "windows": "The freestanding brick gable has a small tiled hood above a white entrance, a narrow hall light and two unequal casements upstairs. An open carport stands beside the house."
+    }
+  ],
+  "issues": [
+    "The May 2018 listing shows a white picket fence and the drive on the right. Both detached outlines carry 142. The gables and adjoining pairs place this entrance on the northern outline. Rear openings are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d51b7077-671f-4f87-91ee-bdeb91b496d7",
+      "description": "The earlier view shows the gable and gap immediately after No. 140."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9006914f-b0c4-452e-8066-eef40dfafd66",
+      "description": "The opposite end shows the second gable and return."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey gives two separate transverse ridges with a low strip between."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-70a216bd026ca92e#streets-bz/ger-142"
+  ]
+}

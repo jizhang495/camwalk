@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Communal Hall",
+      "address": "Tabrum Close, Grantchester",
+      "source": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "windows": "Low recessed entrance next to a wider cross-gable, partly screened by the tree and brick wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "description": "HousingCare, Crome Ditch Close, Tabrum Close and Stulpfield Road. The undated view looks along the western row towards the small parking area. Lamps stand at the back of a narrow pavement. A tree and low brick wall screen the hall."
+    },
+    {
+      "url": "https://haysouthcambs.co.uk/activities/community-hubs/",
+      "description": "The local community hub directory gives the venue as Grantchester Communal Hall, Tabrum Close."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nw",
+      "description": "The public address points fall in a run of nine stepped in groups of four, three and two, a run of eight beside the road and a further four at the north. The positions support the unit counts. They do not label each entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. The irregular building in the court has a shallow roof and a short projecting transverse ridge about 4.2 m high."
+    }
+  ],
+  "issues": [
+    "The previous model rose to three storeys and intruded into the side of the lane. The new lower hall leaves the path at the back clear. Only the west side is partly visible beyond the turning area. The porch, window arrangement and finishes are estimated. The interior remains closed in play."
+  ],
+  "photoViews": [
+    "ref-304921469e6b6fee#streets-bo/ctntabrum"
+  ]
+}

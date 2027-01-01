@@ -1,58 +1,5 @@
-import { bayedMaisonettes } from '../chatsworthFlats'
-import type { BlockOptions } from '../homeBlocks'
+import { bayedMaisonettes, panelled } from '../chatsworthFlats'
 import type { StreetStudy } from '../streetStudies'
-
-// Pairs west of the road and the buff pair across the green have flat
-// slab hoods over separate entrances on the gables. Two mapped paths
-// already reach each return, at 5.3 and 8 m behind the front wall.
-// https://www.onthemarket.com/details/16757992/
-// https://www.rightmove.co.uk/house-prices/details/63994740-c60b-478a-b99b-76d9b393dcbd
-// White render to the garden follows the photograph of No. 11.
-// https://media.onthemarket.com/properties/9750302/1334958911/document-0.pdf
-function panelled(side: 'left' | 'right', front: 0 | 3 = 0): BlockOptions {
-  const left = side === 'left'
-  const back = (front + 2) % 4
-  const end = (front + (left ? 3 : 1)) % 4
-  return {
-    front,
-    roof: 'gable',
-    ridges: 'along',
-    floors: 2,
-    eaves: 5.55,
-    ridge: 7.64,
-    overhang: 0.19,
-    wall: 'brick:#a17457',
-    cover: 'concrete:#665d51',
-    crest: '#756956',
-    frame: '#eeeee7',
-    head: 2.24,
-    glazing: 'top',
-    sill: '#e0ddd2',
-    gutter: '#dfddd2',
-    canopy: 'slab',
-    slab: '#dedbcf',
-    door: '#4b3b33',
-    sizes: { W: [2.16, 1.32, 3], w: [1.39, 1.31, 2], s: [0.84, 0.79, 1] },
-    finishes: { p: 'render:#deded5', b: 'board:#795442' },
-    usual: ['.'],
-    walls: {
-      [front]: [left ? '.w.W.' : '.W.w.'],
-      [end]: left ? ['..wss.', '.d.ds.'] : ['.ssw..', '.sd.d.'],
-      [back]: left ? ['Ww', 'Ws'] : ['wW', 'sW'],
-    },
-    widths: {
-      [front]: left ? [0.98, 1.91, 0.82, 2.53, 0.56] : [0.56, 2.53, 0.82, 1.91, 0.98],
-      [end]: left ? [1.95, 1.43, 1.13, 1.45, 1.3, 3.35] : [3.35, 1.3, 1.45, 1.13, 1.43, 1.95],
-    },
-    clad: {
-      [front]: [left ? '...p.' : '.p...'],
-      [end]: ['..bb..', '......'],
-      [back]: ['pp'],
-    },
-    stacks: left ? [] : [[0.61, 5.29, 1]],
-    paths: false,
-  }
-}
 
 const left = panelled('left')
 const right = panelled('right')

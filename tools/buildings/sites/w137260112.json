@@ -1,14 +1,45 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Court side",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "The KSJ Room looks onto East Court through three glazed bays, with two timber benches outside and a band of light timber frames above the lead sill."
     },
     {
       "name": "Yard side",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "The metal roof continues above a shorter row of high lights in the yard."
     }
   ],
-  "issues": [],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The December 2019 EA roof survey sets the height. The frame spacing and the yard elevation are estimates.",
+    "Only the front part of the room is modelled behind closed glazing. The oar arrangement, furniture layout and colours are illustrative. College access is unchanged."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3771-1024x683.jpg",
+      "description": "Cambridge Colleges gallery. East Court glazing, closed centre leaves, benches and lamps. The December 2020 upload directory gives no date of exposure."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3774-1024x683.jpg",
+      "description": "Second view of the East Court facade, the clerestory and the pot beside Bredon House."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-main-buildings",
+      "description": "The college describes two internal entrances, an oar wall, loose seating, tables, carpet and a 1.4 m coffee machine."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2024-11/wolfson_fellows_handbook_1.pdf#page=9",
+      "description": "The Fellows’ handbook records newspapers and Karen Spärck Jones’s books."
+    }
+  ],
+  "photoViews": [
+    "ref-7184eab6690de10c#streets-bm-current/wbp-ksj"
+  ]
 }

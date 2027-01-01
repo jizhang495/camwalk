@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 13 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd18a7c1-0277-498d-b1e6-df7ab2ad27e3",
+      "windows": "To the left of the brick pier a paler front, low windows and duller tile hanging follow the same proportions. The entrance sits further left."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main ridge aligns with the two beside it. There is a small high return near the centre and a clear strip beyond the back."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, page 66",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=66",
+      "windows": "The tree schedule lists an ash, nettle tree and Swedish whitebeam opposite Nos. 12 to 17. Trunk positions are estimates from first-return heights."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The far end is obscured. The door and rear openings are estimates. The grass and path at the front remain open."
+  ],
+  "photoViews": [
+    "ref-3cc2fc759ddcda38#streets-cf/plex13"
+  ]
+}

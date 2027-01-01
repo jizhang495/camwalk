@@ -1,0 +1,49 @@
+{
+  "id": "ref-140f62d9c92cbcae",
+  "url": "https://www.rightmove.co.uk/house-prices/details/86359942-b417-4250-b268-f23228dc9765",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/78016a161/69167659/78016a16195141008d3b979dfb46c5fc.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7127ac4dd62ffd8ccaf93ed13eadeb91d1736a89ab0b894f462d01859f427297",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/occ28": {
+      "name": "Cranesbill Close · paired shutter and drive",
+      "targets": [
+        "w868696720",
+        "w868696721"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The white shutter, transoms and blue door locate this frontal view. No. 26's drive appears at right and the narrow path to No. 30 is visible at left. Camera kept on the road edge. Source credit 28 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-172.398279,-3215.081222],
+        "view": [-168.98027786471022,-3225.5367118612717],
+        "heading": 18.103071,
+        "pitch": 0.075906,
+        "vfov": 46.197147,
+        "zoom": 1.7990970657700696,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9360053216522957,
+        "eyeY": 9.674515
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50d550f90c3812eab335ac17b5615b04360daf5bb90207a91b50839b8bdf8fae",
+          "elevation": 7.738509678347704,
+          "absoluteEye": 9.674515
+        },
+        {
+          "version": "after",
+          "sha256": "8b6741f8b0762aa0c0e918c4c1dc64ef09d369e65dd66de2d66371d27ec90d39",
+          "elevation": 7.738509678347704,
+          "absoluteEye": 9.674515
+        }
+      ]
+    }
+  }
+}

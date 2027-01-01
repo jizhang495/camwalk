@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, middle house of the three eastern gables",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "The upper openings have different sill heights. The short window is towards the valley shared with w1463230891 and the tall light is above the right side of the glazed doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The photograph shows three separate ridges above the lowest houses. The middle one needs no extra flat link. Its patio sits between two timber returns, where the first study showed an undivided lawn.",
+    "The lower part of the paving is partly screened by the nearer terrace. The fence lengths and door divisions are estimates. The entrance stays on Milne Avenue."
+  ],
+  "photoViews": [
+    "ref-905e5ed903c76146#streets-br-current/pay-terraces"
+  ]
+}

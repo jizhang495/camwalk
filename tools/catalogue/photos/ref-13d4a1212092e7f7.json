@@ -1,0 +1,51 @@
+{
+  "id": "ref-13d4a1212092e7f7",
+  "url": "https://alliaworkspace.co.uk/wp-content/uploads/2022/06/Untitled-design-5-1.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "381ab0a5b8443a3ebbaedf820475e926d43ebef295ad3e11050fc03b19953a5c",
+  "width": 589,
+  "height": 700,
+  "views": {
+    "streets-cc/cy-allia-two": {
+      "name": "Allia, Building 2 workshop from the service court",
+      "targets": [
+        "w262729746"
+      ],
+      "context": [
+        "w1568574342",
+        "w764029984",
+        "w690497919"
+      ],
+      "cameraBlock": "B011",
+      "fit": "estimated",
+      "note": "Allia, June 2022 acquisition announcement. Left 589 × 700 photographic panel only. The right-hand interior visualisation is excluded. The original photograph date is unknown and the sign may be a proposal. Match the surviving workshop fascia, canopy, glazing and taller west wing. Allow for perspective correction and the mapped angle of the court. Source credit Allia Workspace.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [859.961,-3450.279],
+        "view": [861.0920425518557,-3461.220697434397],
+        "heading": 5.9017,
+        "pitch": 0.115087,
+        "rollDeg": 0.5846,
+        "vfov": 45.10051,
+        "zoom": 1.8479051663213875,
+        "viewSize": [589,700],
+        "eyeHeight": 1.7858176230311393,
+        "eyeY": 8.8842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f255f45e42418a8480076727b9a79bc1127c57e8285b1d86b4441ab515a3bf77",
+          "elevation": 7.0983823769688605,
+          "absoluteEye": 8.8842
+        },
+        {
+          "version": "after",
+          "sha256": "eead586c7410b025b72369f675e14d539dd2dc4187453b5897f7175c5fc5d8d3",
+          "elevation": 7.0983823769688605,
+          "absoluteEye": 8.8842
+        }
+      ]
+    }
+  }
+}

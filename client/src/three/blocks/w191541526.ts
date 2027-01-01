@@ -10,11 +10,12 @@ import {
   shopfront,
   slate,
   stone,
-  stripedAwning,
   wall,
   type Light,
 } from '../regional/bridgeLaneParts'
 import { laneMouth } from '../regional/bridgeLaneStreet'
+import { coteBlind, coteBoard, coteMenu, coteGlass } from '../regional/coteShopfront'
+import { barDining, cornerDining } from '../regional/coteDining'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { axes } from '../regional/quaysidePlan'
@@ -29,9 +30,11 @@ import type { BuildingDetail } from './types'
 // https://www.geograph.org.uk/photo/7906678 (28 July 2023)
 // https://www.geograph.org.uk/photo/7061831 (5 June 2021)
 // Parapets and roofs follow the 2022 lidar surface. The yard side is an estimate.
+// The 2024 refit is visible in the restaurant gallery and in June 2025.
+// https://www.cote.co.uk/restaurant/cambridge
 const gault = 'stock:#c3d0d4',
-  navy = 'enamel:#2a333d',
-  navyDark = 'enamel:#222a33',
+  navy = 'enamel:#154670',
+  navyDark = 'enamel:#12334d',
   tall = 10.6,
   lower = 9.3,
   shop = 3.85,
@@ -111,21 +114,23 @@ const model: BuildingDetail = {
           { l: 5.15, r: 6.1, bays: 1, door: true },
           { l: 6.5, r: w - 0.35, bays: 4, sill: 0.62 },
         ],
-        { foot: -0.08, head: 2.72, low: 2.8, high: low, panel: navyDark, dining: true, bar: 2.4 }
+        { foot: -0.08, head: 2.72, low: 2.8, high: low, panel: navyDark, clear: true, bar: 2.4 }
       )
       front(k, w, low, lower, gault, [
-        ...[2, 4.1, 7.3, 9.5].map((x) => first(x, 3.72, x > 5)),
+        ...[2, 4.1, 7.3, 9.5].map((x) => first(x, 3.72, true)),
         ...[2, 4.1, 7.3, 9.5].map((x) => second(x, 6.5)),
       ])
       parapet(k, w, lower)
-      stripedAwning(k, 0.4, 4.8, 3.12, 1.05, 0.48)
-      stripedAwning(k, 6.45, w - 0.3, 3.12, 1.05, 0.48)
+      coteBlind(k, 0.4, 4.8, false, true)
+      coteBlind(k, 6.45, w - 0.3, false, false)
+      coteMenu(k, 4.942, 1.55)
+      coteGlass(k, 0.4, 4.75, 2.72, 4, false)
+      coteGlass(k, 6.5, w - 0.35, 2.72, 4)
+      barDining(k, w)
       downpipe(k, 5.72, low + 0.1, lower - 0.75, 'enamel:#8d928f', 0.08)
       k.box(5.72, lower - 0.68, 0.1, 0.24, 0.26, 0.2, 'enamel:#8d928f')
       downpipe(k, w - 0.14, low + 0.1, lower - 0.3, black, 0.08)
-      // Hanging board on its bracket. The 2022 photograph shows the restaurant's name.
-      k.rod(5.35, 5.55, 0, 5.35, 5.55, 0.95, 0.018, black, 5)
-      k.box(5.35, 5.08, 0.52, 0.05, 0.82, 0.66, 'enamel:#23282c')
+      coteBoard(k)
     })
 
     // Nos 21 and 22.
@@ -139,26 +144,30 @@ const model: BuildingDetail = {
         navy,
         [
           { l: 0.35, r: 1.3, bays: 1, door: true },
-          { l: 1.6, r: 4.75, bays: 3, sill: 0.6 },
-          { l: 5.2, r: w - 0.12, bays: 2, sill: 0.6 },
+          { l: 1.6, r: 4.75, bays: 4, sill: 0.6 },
+          { l: 5.2, r: w - 0.12, bays: 4, sill: 0.6 },
         ],
-        { foot: 0.05, head: 3.16, low: 3.26, high: shop, panel: navyDark, dining: true, bar: 2.78 }
+        { foot: 0.05, head: 3.16, low: 3.26, high: shop, panel: navyDark, clear: true, bar: 2.78 }
       )
       front(k, w, shop, tall, gault, [
-        ...[1.15, 3.2, 5.45, 7.4].map((x) => first(x, 4.35, x > 5)),
+        ...[1.15, 3.2, 5.45, 7.4].map((x) => first(x, 4.35, true)),
         ...[1.15, 3.2, 5.45].map((x) => second(x, 7.25)),
         { ...second(7.4, 7.25), h: 1.6, blank: gault },
       ])
       parapet(k, w, tall)
-      stripedAwning(k, 1.45, 4.95, 3.62, 1.05, 0.52)
-      stripedAwning(k, 5.1, w + 0.1, 3.62, 1.05, 0.52)
+      coteBlind(k, 1.45, 4.95, true, true)
+      coteBlind(k, 5.1, w + 0.1, true, false)
+      coteMenu(k, 0.138, 1.814)
+      coteGlass(k, 1.6, 4.75, 3.16, 4, false)
+      coteGlass(k, 5.2, w - 0.12, 3.16, 4)
+      cornerDining(k)
     })
     for (let i = 0; i < n; i++)
       along(k, arc[i], arc[i + 1], (w) => {
         plate(k, rect(0, base, w, 0.66), [], navy)
         plate(k, rect(0, 3.16, w, shop), [], navy)
         plate(k, rect(0, shop, w, tall), [], gault)
-        k.box(w / 2, 1.91, -0.12, w, 2.5, 0.012, 'plateGlass:#a1b7be')
+        plate(k, rect(0, 0.66, w, 3.16), [], 'plateGlass:#849ca3', -0.113)
         if (i % 3 === 0) k.box(0, 1.91, -0.1, 0.07, 2.54, 0.12, navy)
         k.box(w / 2, 3.13, -0.1, w, 0.08, 0.1, navy)
         k.box(w / 2, 0.64, 0, w + 0.05, 0.08, 0.2, navy)
@@ -167,20 +176,19 @@ const model: BuildingDetail = {
         k.box(w / 2, shop + 0.03, 0.11, w + 0.1, 0.09, 0.24, navy)
         parapet(k, w, tall)
       })
-    // The dining room behind the curved glass.
+    // The updated lettering sits directly above the rounded window.
     k.at(c[0], 0, c[1], Math.PI / 2 - (start - turn / 2), () => {
-      k.box(0, 1.9, -0.13, 2.6, 2.7, 0.04, 'matte:#4a3d31')
-      k.box(0, 0.62, 0.5, 1.9, 0.04, 1.3, 'matte:#3a2f27')
-      k.box(0, 3.2, 0.5, 1.9, 0.04, 1.3, 'matte:#57493b')
-      for (const s of [-1, 1]) k.box(s * 0.75, 0.86, 0.75, 0.9, 0.5, 0.1, 'matte:#6b2b28', 0, s * 0.7)
-      k.cyl(0, 2.55, 0.8, 0.05, 0.14, 0.16, '#b98a4a', 10)
-      k.ball(0, 2.45, 0.8, 0.05, 0.05, 0.05, '!#ffe2b0')
-    })
-    // The name stands on the rounded board in both photographs of 2021 and 2023.
-    k.at(c[0], 0, c[1], Math.PI / 2 - (start - turn / 2), () => {
-      const letters = { border: false, weight: 500, height: 0.72, tracking: 0.04, pixelsPerMetre: 260 }
-      k.sign(0, 3.64, radius + 0.16, 0.8, 0.28, 'CÔTE', 'transparent', '#ece9df', 0, letters)
-      k.sign(0, 3.42, radius + 0.16, 0.8, 0.12, 'BRASSERIE', 'transparent', '#ece9df', 0, letters)
+      k.sign(0, 3.538, radius + 0.147, 1.068, 0.291, 'CÔTE', 'transparent', '#e4c89c', 0, {
+        border: false,
+        weight: 600,
+        height: 0.83,
+        tracking: 0.044,
+        pixelsPerMetre: 370,
+      })
+      k.box(0, 2.486, 1.218, 1.366, 0.475, 0.029, '#c4b8a1')
+      k.box(0, 2.248, 1.219, 1.358, 0.025, 0.036, '#f0e7d4')
+      k.box(0, 2.574, 0.967, 0.013, 1.387, 0.013, black)
+      k.ball(0, 2.021, 0.967, 0.116, 0.119, 0.116, 'light:#ffdc9f')
     })
 
     // Return to Thompson's Lane, with the side door at its right end.
@@ -197,18 +205,19 @@ const model: BuildingDetail = {
           { l: 0.12, r: 3.75, bays: 2, sill: 0.62 },
           { l: 4.05, r: end - 0.02, bays: 1, door: true },
         ],
-        { foot: 0.1, head: 3.16, low: 3.26, high: shop, panel: navyDark, dining: true, bar: 2.78 }
+        { foot: 0.1, head: 3.16, low: 3.26, high: shop, panel: navyDark, clear: true, bar: 2.78 }
       )
       front(k, w, shop, tall, gault, [
         first(0.95, 4.35, true),
-        first(3.65, 4.35),
+        first(3.65, 4.35, true),
         second(0.95, 7.25),
         second(3.65, 7.25),
       ])
       parapet(k, w, tall)
       const letters = { border: false, weight: 500, height: 0.62, tracking: 0.04, pixelsPerMetre: 260 }
-      k.sign(1.9, 3.54, 0.15, 1.9, 0.3, 'CÔTE BRASSERIE', 'transparent', '#ece9df', 0, letters)
-      k.sign(0.02, 4.1, 0.02, 0.95, 0.2, 'THOMPSONS LANE', '#ece9df', '#20231f', 0, {
+      coteGlass(k, 0.12, 3.75, 3.16, 4)
+      k.sign(1.9, 3.54, 0.15, 1.21, 0.301, 'CÔTE', 'transparent', '#e4c89c', 0, letters)
+      k.sign(0.568, 4.108, 0.049, 1.081, 0.2, 'THOMPSON’S LANE', '#ece9df', '#20231f', 0, {
         weight: 600,
         height: 0.5,
         pixelsPerMetre: 300,

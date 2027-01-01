@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "7 Frank’s Lane",
+      "address": "7 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "windows": "An inset green door stands between the flat roof over the side passage and a canted bay. A narrow upper light sits over the entrance and two taller casements rise above the bay."
+    }
+  ],
+  "issues": [
+    "The hedge and boarded return appear in both the second photograph on page two and the older property image. The short roof height comes from the surface survey. The side door, paving extent and rear windows are estimates. The house remains private."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/815b43f0-0abc-4887-a73f-4e859de3008a",
+      "description": "The archived property photograph of No. 7 shows the boarded side return and the hedge. One end of No. 9 appears above the hedge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0b0b6590d92937d6#streets-cf/ger-franks-7",
+    "ref-59250a51b5605ac7#streets-cf/ger-franks-7-low"
+  ]
+}

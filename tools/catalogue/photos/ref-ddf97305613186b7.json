@@ -1,0 +1,55 @@
+{
+  "id": "ref-ddf97305613186b7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7ba90702-ef92-4515-ab6c-12bb9995985b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b3210aeb3/91794891/b3210aeb35e701d4428fffd42a3c656a_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f93c744e8b2f472cbb76678e5243a5b74bef40c044faa5230fb3d3f98d113e0",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-61": {
+      "name": "Elfleda Road · Hipped roof and clipped front path",
+      "targets": [
+        "w808168135"
+      ],
+      "context": [
+        "w430080460",
+        "w168721699",
+        "w168721694",
+        "w3752203"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The three upper windows are centred on the door between the two lower openings. The curved wall at the left obscures the foot of the wing. The latest available listing postdates the 2019 survey. The listing shows November 2026. The photograph is undated. Estimated lens height 2.12 m above game terrain. No private access implied. Source credit IAD Estate Agents via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2805.354896000564,-821.5997332324848],
+        "view": [2808.438082079558,-832.1588034378722],
+        "heading": 16.2774922949705,
+        "pitch": 0.06385740919681492,
+        "rollDeg": -0.21867194419433858,
+        "vfov": 43.49504846592372,
+        "zoom": 1.9235617782525596,
+        "viewSize": [1200,801],
+        "eyeHeight": 2.120851276134294,
+        "eyeY": 7.3435321183113675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3bfaec0fb9e5041cdb73b8d659887cbffba85c5d8a7b14005a937552b5b4f1b9",
+          "elevation": 5.222680842177073,
+          "absoluteEye": 7.3435321183113675
+        },
+        {
+          "version": "after",
+          "sha256": "b7387d976ede973a6fc6d6bbad5b2739a7b08c823994ebad8c7dbdee998e6a16",
+          "elevation": 5.284287665364934,
+          "absoluteEye": 7.3435321183113675
+        }
+      ]
+    }
+  }
+}

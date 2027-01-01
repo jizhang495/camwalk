@@ -1,0 +1,62 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Wildlife Trust Office",
+      "address": "Trumpington Meadows, off Grantchester Road, Trumpington",
+      "source": "https://www.wildlifebcn.org/nature-reserves/trumpington-meadows",
+      "windows": "A narrow office casement sits beside the grey door. The black-clad range continues past the two vehicle shutters to the north gable with its triangle of swift boxes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wildlifebcn.org/nature-reserves/trumpington-meadows",
+      "description": "The Wildlife Trust for Bedfordshire, Cambridgeshire and Northamptonshire confirms its Trumpington Meadows reserve entrance on Grantchester Road."
+    },
+    {
+      "url": "https://actionforswifts.blogspot.com/2018/05/trumpington-meadows-nature-reserve.html",
+      "description": "Action for Swifts documented the ten-chamber installation on 18 May 2018. The account records a 30-degree roof and also mentions a starling box. A follow-up records occupied chambers in October 2019."
+    },
+    {
+      "url": "https://david-miller.co.uk/news/wildlife-trust-office-opens/",
+      "description": "David Miller Architects, project news on 2 August 2017. The office, store and maintenance bay use weatherboards, brick and roof tiles like those on the neighbouring Anstey Hall Barns."
+    },
+    {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjrTy2uEvomY0qgjS84hLisWtF5NZjoHGbidEXjnO5wP_59djLvqwJJoKWdIu8EA46KBSootQ-_G8FI4KuVC4lSm1msw2ccIIe76nlxl5FBVMMwdBuM7rjccTQddyn78iIhCmvXwfCz-3w/s320/DSCN2992.jpg",
+      "date": "2018-05-13",
+      "description": "Action for Swifts, DSCN2992. The north gable, boundary fence, lower brick courses and nest boxes at both corners. The date is embedded in the image."
+    },
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2017/08/Wildlife-Trust_03.jpg?fit=768%2C512&ssl=1",
+      "description": "David Miller Architects, image 03. Long court elevation, stepped eave, grey doors and closed shutters. Published by 2 August 2017. The swift boxes came later."
+    },
+    {
+      "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTjGIIEcpE6uW_fxO8Ku4e3lRs8NUhrWbxQkofyiyUiuAjqRwP5MNGpJ68jR6W7N27gIKH4nHBQh2cAsttRDO3z6KRooTLMW2-6ZYSRD98lK9r7ElfOPGr7iej0_gvJHB3wsU6VpqxDVo/s320/DSCN2993.jpg",
+      "date": "2018-05-13",
+      "description": "Action for Swifts, DSCN2993. The staggered dark slots sit below the lips on the four shelves. The date is embedded in the image."
+    },
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2017/08/Wildlife-Trust_08.jpg?fit=768%2C512&ssl=1",
+      "description": "David Miller Architects, image 08. The first shutter opens onto a trailer, quad and mower with a maintenance vehicle behind. Undated, published by 2 August 2017."
+    },
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2017/08/Wildlife-Trust_07.jpg?fit=768%2C512&ssl=1",
+      "description": "David Miller Architects, image 07. Inside the maintenance bay, showing the trailer tongue, work vehicles and light block walls. Undated, published by 2 August 2017."
+    }
+  ],
+  "issues": [
+    "The original three-storey brick block filled the gable and court views. Its rows of curtained windows also hid both the low working range and the swift boxes. The Environment Agency one-metre heights put the ridge about three metres west of the mapped centre. The corrected floor and low extended porch preserve the service road and path. The positions of the rear wall, gutter ends, yard edges and plantings are estimates.",
+    "The office and store stay private. One shutter is partly raised so the maintenance equipment remains visible, with less than standing room underneath. The opening height, equipment spacing and depth of the bay are estimates."
+  ],
+  "photoViews": [
+    "ref-05844325ca5f1ad9#streets-ca/pat4",
+    "ref-23e8d001480981c6#streets-ca/pat3",
+    "ref-24aff547e12f7896#streets-ca/pat2",
+    "ref-ab8da0ba6430b859#streets-ca/pat1"
+  ]
+}

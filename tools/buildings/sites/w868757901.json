@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f6a5b2ba-9b2d-47f6-a953-552adda370f5",
+      "description": "23 Iceni Way, Cambridge via Rightmove. Photograph undated. Middle of the southern terrace. Pale timber frames, blue doors and short front hedges."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757901",
+      "description": "Mapped footprint of w868757901. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 23 Iceni Way. The blue panel continues over the centre of the clipped hedge. Small fittings flank the white ground lights. The right side has a narrow casement above a recessed navy door.",
+    "The frontage is measured from the photo. The unseen rear and depth behind the porch are estimates. No private rooms are accessible."
+  ],
+  "photoViews": [
+    "ref-3ed817996fb82e77#streets-bx/oic23"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College swimming pool",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.alliesandmorrison.com/projects/ash-court",
+      "windows": "Nick Guttridge, undated exterior and interior photographs. The low gable faces Orchard Drive. A bright opening is visible at the end of the pool from inside. The standing seam roof has a ridge offset from the overall footprint. The college reports the 2013 refurbishment and restricted use. https://www.girton.cam.ac.uk/sports-facilities"
+    }
+  ],
+  "issues": [
+    "The EA 2022 survey puts the ridge near 6.5 m. The previous pitch centred on the whole footprint. The asymmetric ends and single light follow the photographs. Its precise position and tint are estimates.",
+    "The pool is enclosed. Most of the interior is screened by adjoining buildings and masonry. Keep the rooms and surrounding service entrances closed."
+  ],
+  "photoViews": [
+    "ref-86b48160e004be58#streets-bm-current/girtonashgarden-b"
+  ]
+}

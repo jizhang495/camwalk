@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Musgrave Farmhouse",
+      "address": "10 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331305",
+      "windows": "A three-light casement rises under the cross-wing gable. On the west side, a fanlight and sash windows face the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331305",
+      "description": "Historic England 1331305, Grade II* Musgrave Farmhouse. The entry describes a jettied cross-wing with an attic light, a later east range and a gault brick west wall with sash windows and a door beneath a fanlight."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "The street photograph shows the projecting gable of Musgrave Farmhouse, a warmer rendered face, pale joinery and a low wall following the road."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "Looking west across the junction in November 2025. The photographer reports a new roof being fitted at Walled Cottage. Scaffolding conceals some of the striped wall. The jettied front of Musgrave Farmhouse is visible beyond. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2025/08/Agenda-Sep-V2-2025.pdf#page=2",
+      "description": "The September 2025 parish council agenda records a proposed crown reduction for two mature ash trees at No. 10. Completion was not verified."
+    }
+  ],
+  "issues": [
+    "The first west view showed a broad grey house under a hipped slate roof, with four ground-floor windows and the door on High Street. The council photograph and listing put a projecting gable at the front and the main entrance on the garden side.",
+    "The ridge heights and the lower return follow the 2022 Environment Agency surface. The garden openings follow the listing. Their spacing, the unseen rear elevation and the planting are estimates. A 2025 parish agenda describes ash trees at the address. Only the crown visible behind the house in the survey is represented.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-a5293c8c42545b42#streets-bw-current/fdmusgrave"
+  ]
+}

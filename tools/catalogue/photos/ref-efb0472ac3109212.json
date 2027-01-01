@@ -1,0 +1,55 @@
+{
+  "id": "ref-efb0472ac3109212",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6fd5df92-b6bb-4edd-973b-82d18b0781d4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9bf8a1d20/126947597/9bf8a1d2078b92d9482aebc6aaae08fd_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "160f87acd5efd8489d1d4f4e855fd3548355b10fefd0e9571ea49c3164383f3a",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cg/rawlyn-close-14": {
+      "name": "Rawlyn Close · 14 and the side porch",
+      "targets": [
+        "w169584654",
+        "w430080135",
+        "w3752186"
+      ],
+      "context": [
+        "w430080059",
+        "w169584655"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The September 2022 advert shows the number on the wall, two-storey hipped pair, lower side wing, raised lean-to porch and screen-block garden walls. The right return is less well constrained. The difference in roll across the image may reflect lens distortion. Estimated lens height 1.62 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3038.08207,-824.51166],
+        "view": [3044.2102688932355,-815.376826759872],
+        "heading": 146.1439,
+        "pitch": 0.03348,
+        "rollDeg": -0.98887,
+        "vfov": 60.43959,
+        "zoom": 1.3173526743413206,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.589367243693463,
+        "eyeY": 8.2186
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f0d37685cec5ca22d61fa147f6f49ab955ca258502168c68040d2af688513d9b",
+          "elevation": 6.629232756306537,
+          "absoluteEye": 8.2186
+        },
+        {
+          "version": "after",
+          "sha256": "c492acf87170db5d54359c943ccd0f3b9d6e24d8c45959ce7753ebd2961efd84",
+          "elevation": 6.615269442183612,
+          "absoluteEye": 8.2186
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-c5005b260cf000bd",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e12641798379b1ad1dc4dc7b859116f63fe5d37b964bc0e8dc18609d38f4b375",
+  "width": 1641,
+  "height": 1127,
+  "views": {
+    "streets-cc/ctnterracestudio": {
+      "name": "The garden studio behind No. 81",
+      "targets": [
+        "w201115571"
+      ],
+      "context": [
+        "w179316407"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The bottom right of page 4 shows the private studio behind No. 81. Its position at the north end of the long outbuilding is inferred from the garden boundary and surveyed ridge. The timber sidelights, gutter and capped wall constrain the fit from about 1.68 m above the garden, with foliage and ground levels estimated. The April 2021 particulars reuse a photograph from the August 2019 particulars. Exposure undated. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1617.22921,2245.26856],
+        "view": [-1628.2199229918153,2245.7204758456414],
+        "heading": 267.64544,
+        "pitch": -0.076032,
+        "rollDeg": 0.39895,
+        "vfov": 46.83095,
+        "zoom": 1.7718749011718373,
+        "viewSize": [1092,750],
+        "eyeHeight": 1.6800444167289026,
+        "eyeY": 8.92055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "861c8617bf4e8987be8cc4f1feb0d3641a08c735db2e788f9dd7c122d58fb488",
+          "elevation": 7.240505583271098,
+          "absoluteEye": 8.92055
+        },
+        {
+          "version": "after",
+          "sha256": "4bf2b1f3d37e77b52ff75f5df096f3b1bc9bcf2b7e7eae09ff3e17a1a708d7b2",
+          "elevation": 7.240505583271098,
+          "absoluteEye": 8.92055
+        }
+      ]
+    }
+  }
+}

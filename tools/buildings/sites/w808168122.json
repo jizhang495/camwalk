@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "14 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/996552e5-f1d8-4460-964f-99d6fa9e7fbb",
+      "windows": "The white boards of the front gable overhang a two-storey bay beside the flat entrance hood. A timber gate closes the passage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The fall to the footway is estimated. The image does not show the rear."],
+  "photoViews": [
+    "ref-8409e5b6b7242bff#streets-bu/elfleda-14"
+  ]
+}

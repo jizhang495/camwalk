@@ -1,0 +1,48 @@
+{
+  "id": "ref-d9cc17cf23c68cc0",
+  "url": "https://studiomoren.co.uk/media/pages/work/wilde-aparthotel-by-staycity-cambridge/88f85e6e59-1774447167/studio-moren-wilde-aparthotel-by-staycity-new-jordan-yard-glazed-bridge-840x-q80.jpg",
+  "aliases": [
+    "https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "243f4182c6b764ffc7317c4a639bdbafb4013351bcc786a8136b317b3b3545e0",
+  "width": 840,
+  "height": 1260,
+  "views": {
+    "streets-bo/wde-link": {
+      "name": "Park Street · glazed link above New Jordan’s Yard",
+      "targets": [
+        "r18226032"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "The photographer has kept the corner verticals parallel. Match the four storeys, central mullion and view through the link rather than the perspective at both eaves. This is a high look from Park Street. Keep the route open below. Source credit Studio Moren · glazed bridge from Park Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [142.399,-610.29],
+        "view": [133.4108488084585,-603.9486170153514],
+        "heading": 234.796,
+        "pitch": 0.4675,
+        "vfov": 52.19,
+        "zoom": 1.566655293232059,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.9811440800130349,
+        "eyeY": 3.749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66434e8604c5b49923360ee50094e0ac3b445f2ceec9fb3beafcc6782a496763",
+          "elevation": 1.7678559199869652,
+          "absoluteEye": 3.749
+        },
+        {
+          "version": "after",
+          "sha256": "838fc8549223e3e8243ea72d5cc31c69ef56a6b1d733164612c0c6ac4cd0bd69",
+          "elevation": 1.7678559199869652,
+          "absoluteEye": 3.749
+        }
+      ]
+    }
+  }
+}

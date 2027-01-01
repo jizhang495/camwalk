@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "88–112 Renard Way",
+      "address": "88–112 Renard Way, Trumpington, Cambridge CB2 9FZ",
+      "source": "https://www.rightmove.co.uk/house-prices/details/18a285d2-c6af-44b5-9e11-38b7c6f52f9d",
+      "windows": "The front and return at No. 98 have light brick, metal balconies, a shaded central entrance and a deep top light. The view at No. 90 gives the park elevation with two lower stacks, a railed terrace and a black estate rail."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/09213f79-16c3-4d9d-b1cd-1aa2a40fe3eb",
+      "date": "2023-05-10",
+      "description": "Rightmove index at 108 Renard Way, Canon EOS 6D EXIF date. The angled stair glazing, low planting and tall vent panels match the 2026 view. A newer sapling stands between paved bays in the later photograph."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c963f606-c524-461c-b632-b053d5f4671c",
+      "date": "2026-03-25",
+      "description": "Rightmove index, 94 Renard Way, Sony ILCE-7M4 EXIF date. A second view confirms pale brick, four banks of ground-floor vents, the high corner window and exposed balcony supports. The freestanding sapling partly covers the stair."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, printed pp. 24–25. Sections 8.16 to 8.23 identify four-storey Villa A, two-storey Villa B, tall glazed entrances, the green corridors and brick changes around the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface against bare terrain. Upper samples near 12.5 m above ground. The roof drops to about 9 m on the park side. Footprints follow the map where the rasters differ."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0cd0c0c0-6e11-4365-914a-a2160ff4e3b9",
+      "description": "Rightmove index, 90 Renard Way, undated. A three-storey garden wing, roof terrace and stacked balconies flank the park path. An open black rail encloses part of the grass."
+    },
+    {
+      "url": "https://d2xokewp4q7xcs.cloudfront.net/properties/1594631809_32871_bpha_Domovo_-_Trumpington_Meadow_Riverside_-_eBrochure-v5-AW.pdf#page=4",
+      "description": "BPHA and Domovo, Trumpington Meadows Riverside. The site plan on printed p. 4 locates the cluster. The later plans show the paired third-floor balconies, and pp. 16–17 give 88–112 Renard Way as the address. Plot labels predate house numbers."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3e6f5db1-82bd-4ac0-b791-57dc1f106384",
+      "description": "Rightmove, 112 Renard Way. Undated closer view of the flank, dark entrance hood, parapet and repeated narrow window groups."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey shell had a hip roof and regular grid windows. The stair and landings are visible through closed glazing. Their internal arrangement, furnishings and curtain colours are estimates. Keep both the common entrance and the private apartments closed.",
+    "Keep the path w921305032 clear between the terrace ends. The rail follows the garden corner in the view from the park. It ends short of the path. The exact plot boundary and hedge limits are estimates.",
+    "Bays, planting and parked vehicles are approximate. The herringbone margin is distinct from the retained service route w921305033. Vehicle positions vary between sources. The public path w918251006 remains separate."
+  ],
+  "photoViews": [
+    "ref-00e529c09362dfd9#streets-bl/rivercourt",
+    "ref-46c156b04a151811#streets-bn-current/riverseason",
+    "ref-8a2dd595919d1b75#streets-bl/rivergarden"
+  ]
+}

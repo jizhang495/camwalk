@@ -1,0 +1,50 @@
+{
+  "id": "ref-18a43ac814d2685b",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=8&zoom=215,293,546",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a83680bbb2b9637f1dece6299ae2983e5ef49b60c0264e9b3c20214f982e69de",
+  "width": 230,
+  "height": 167,
+  "views": {
+    "streets-cb/fdcoach": {
+      "name": "The white gable by No. 29",
+      "targets": [
+        "w211713407"
+      ],
+      "context": [
+        "w211713418",
+        "w677150651",
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Image Im3 (28 0 R), PDF page 8 of the 2006 appraisal. Compare the white gable and dark door to the set-back lower roof. Recent planting and repairs are uncertain. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 6.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3621.9097,-1894.5523],
+        "view": [3612.8597047485523,-1888.2994937540996],
+        "heading": 235.3587,
+        "pitch": 0.0691,
+        "vfov": 45.51231,
+        "zoom": 1.829316108834349,
+        "viewSize": [1110,806],
+        "eyeHeight": 1.5624805647969326,
+        "eyeY": 7.9822
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f4815dd26b8c0c7dd189571e1872406642ceda75abf2328b4bc8b42cab7d5f7",
+          "elevation": 6.419719435203067,
+          "absoluteEye": 7.9822
+        },
+        {
+          "version": "after",
+          "sha256": "7c51fc433b4260409d84156df6186869ee78d3f25dee2b2ebedd3312184ac60e",
+          "elevation": 6.419719435203067,
+          "absoluteEye": 7.9822
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "154 Green End Road",
+      "address": "154 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fecbf380-821b-4c9b-bad9-0e517f299a6e",
+      "windows": "The red door, small square hall window and broad lower pane stand in buff brick under a single dark tiled cover. Three upper lights sit to the right of the exposed brick corner."
+    }
+  ],
+  "issues": [
+    "The March 2024 photograph records new hardstanding and a narrow planted edge. The older view from No. 156 shows more greenery. The rear, exact canopy depth and planting positions are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b1741e9c-0514-4f45-912c-f77b6f3067ba",
+      "description": "The older view shows the shared chimney behind the tree."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The hipped ridge continues over the next house to the south."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-bb105d0cdbc4eb31#streets-bz/ger-154"
+  ]
+}

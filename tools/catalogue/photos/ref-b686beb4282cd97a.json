@@ -1,0 +1,51 @@
+{
+  "id": "ref-b686beb4282cd97a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/774b05c0-2793-4528-8594-b370188e2d7f",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/bab9c873f/34578327/bab9c873ff2d23e78850ea89ceb4e46b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f78ceade366e25b253c02555b9d8ae90ac1b8cdebe28bb6b68c0966032c8bec4",
+  "width": 1024,
+  "height": 686,
+  "views": {
+    "streets-bp-current/oa67": {
+      "name": "Aster Way · white dormer between the trees",
+      "targets": [
+        "w232635647",
+        "w1024286497",
+        "w262521914",
+        "w262521915"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Fit to the tall right gable, white bay, rooflights, front door, blue post, tree pits and iron railings. The foliage hides the lower parts of both end houses. Source credit 67 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [249.785244,-3305.709912],
+        "view": [241.8127970039612,-3298.130988006757],
+        "heading": 226.449544,
+        "pitch": 0.195296,
+        "vfov": 39.970064,
+        "zoom": 2.109928438393089,
+        "viewSize": [1024,686],
+        "eyeHeight": 1.664995816023703,
+        "eyeY": 8.748709
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39f273b4937819fead13692f78865a9cd5305ec382da7999eed8c05255169892",
+          "elevation": 7.083713183976297,
+          "absoluteEye": 8.748709
+        },
+        {
+          "version": "after",
+          "sha256": "73cfa130daf0b7ff292f2f160d043862fca006ba37fbacbf30833914be7b68ec",
+          "elevation": 7.083713183976297,
+          "absoluteEye": 8.748709
+        }
+      ]
+    }
+  }
+}

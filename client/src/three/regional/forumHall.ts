@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import { scholarsCounter } from '../blocks/scholarsCounter'
 import type { Kit } from '../kit'
 import { length } from '../streetPlan'
 import {
@@ -101,10 +102,7 @@ function interior(k: Kit, p: Hall) {
   side(k, p.range, p.link, (w) => {
     k.box(0, mid, 0.05, w, h, 0.08, chalk)
     k.box(w / 2 - 6.9, floor + 5.1, 0.12, 13, 3.9, 0.06, red)
-    k.box(w / 2 - 6.5, floor + 1.4, 0.12, 9.4, 2.4, 0.06, 'matte:#5a4c42')
-    k.box(w / 2 - 6.5, floor + 0.55, 1.1, 8.4, 1.1, 0.7, 'matte:#d98c2c')
-    k.box(w / 2 - 6.5, floor + 1.12, 1.1, 8.6, 0.05, 0.85, chalk)
-    k.box(w / 2 - 6.5, floor + 2.55, 0.3, 9, 0.08, 0.3, '!#ffe3b0')
+    k.at(w / 2 - 6.5, floor, 0, 0, () => scholarsCounter(k))
     k.box(-6.8, floor + 5.2, 0.1, 10, 1.9, 0.06, 'glass:#58686c')
     k.box(-6.8, floor + 1.4, 0.1, 9, 2.4, 0.05, 'matte:#b4774a')
     for (let i = -3; i < 4; i++) k.box(i * 1.6 - 6.8, floor + 5.2, 0.14, 0.06, 1.9, 0.06, white)

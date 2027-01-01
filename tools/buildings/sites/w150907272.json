@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "The Old House",
+      "address": "20 Church Lane, Trumpington",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1111864",
+      "windows": "The lane elevation has two lower leaded casements, three upper openings with projecting brick labels and two small lights round the corner. The lower wing has two white dormers and a white casement in the brickwork."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=1",
+      "description": "Cover of the October 2025 draft Trumpington Conservation Area Appraisal. The photograph shows the red brick front, patched masonry, steep weathered tiles, two stepped gables and white dormers. The image has no published capture date."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trold.jpg",
+      "date": "2019-11-21",
+      "photographer": "Jo Edkins",
+      "description": "The photograph facing south-west shows the end gable, shaped ties, rebuilt stack, side gate and boundary. The embedded date applies to the photograph. The later appraisal confirms the arrangement of the front windows."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1111864",
+      "description": "Historic England identifies The Old House, Grade II*, by the narrow brickwork and stepped gables at the ends and back. The lower south-west wing dates to the 1924 restoration."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets_resource/Church_Lane.htm",
+      "description": "Trumpington Local History Group identifies the restored building as 20 Church Lane. The smaller terrace at Nos 17–19 is a separate group."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=25",
+      "description": "The 2025 draft appraisal, §4.8.6, records the late sixteenth-century house next to a lower mansard-roofed extension of 1924."
+    }
+  ],
+  "issues": [
+    "The original long hip, repeated sash windows and central door obscured the two roof heights. The public face has no door. The timber gate closes the private yard and the house has no accessible interior.",
+    "The Environment Agency height grid supports a higher north-east range and two small returns. The roof break, flue caps and casement spacing follow the two street photographs. The depth of the returns, garden openings and extent of repairs are estimates.",
+    "The house and its solid outline sit behind the Church Lane pavement. This clears the view of the School House opposite."
+  ],
+  "photoViews": [
+    "ref-092ea45764de9c0e#streets-bb/pao1",
+    "ref-092ea45764de9c0e#streets-bb/pao1-4x",
+    "ref-b15c79bff2547ab5#streets-bb/pao2"
+  ]
+}

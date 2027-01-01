@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "7 High Street",
+      "address": "7 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "windows": "A lower roof towards Ancient Shepherds, with taller brickwork towards No. 9 and a clipped hedge along the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "Paragraph 7.15 dates the neighbouring brick house to the mid nineteenth century and records the wall, hedges and yew next to Ancient Shepherds."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7348572",
+      "date": "2022-08-25",
+      "photographer": "Geographer",
+      "description": "The close view of the pub sign shows the clipped front boundary and a much taller dark crown behind it. The lettering on the board predates the current business. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346691",
+      "date": "2022-08-25",
+      "photographer": "Geographer",
+      "description": "The photograph looks west to the clipped hedge, low roof and pale brick faces beyond Ancient Shepherds. The pavement curves slightly beside the garden. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "date": "2025-11-11",
+      "photographer": "John Sutton",
+      "description": "The sightline from the crossroads towards the old pub and the planting farther west. A distant check on scale and screening. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The old roof and bare garden were too prominent in the view past the pub. The east wing now sits lower beside the shared ridge and the hedge turns along the garden.",
+    "The measured roof drops nearer the pub. Little of the east end can be seen from the crossroads. The finish, opening sizes and rear range are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "geograph-7346691#streets-cb/fdyewlane",
+    "geograph-7348572#streets-cb/fdyewsign"
+  ]
+}

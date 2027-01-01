@@ -1,3 +1,4 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { archLine } from '../regional/jesusWork'
@@ -81,6 +82,7 @@ function greatDoor(k: Kit, foot: number) {
     )
   }
   // Each leaf: glass with one rounded corner in a broad oak frame.
+  const holes: Vector2[][] = []
   for (const s of both) {
     const leaf = half - 0.14,
       y0 = foot + 0.24
@@ -92,20 +94,20 @@ function greatDoor(k: Kit, foot: number) {
       [leaf - 0.42, spring + 0.24],
       [0.13, spring + 0.32],
     ]
+    holes.push(glass.map(([u, v]) => new Vector2(x + s * u, v)))
     const at = ([u, v]: Vec2, d: number): Point => [x + s * u, v, d]
     for (let i = 2; i < glass.length; i++) {
       const t = [glass[0], glass[i - 1], glass[i]].map((q) => at(q, z + 0.045))
       if (s < 0) t.reverse()
-      k.tri(t[0], t[1], t[2], 'glass:#333c3c')
+      k.tri(t[0], t[1], t[2], 'plateGlass:#889fa4')
     }
     k.box(x + s * 0.17, foot + 1.12, z + 0.09, 0.03, 0.34, 0.05, 'metal:#8d8675')
     k.box(x + s * 0.065, (foot + spring + 0.42) / 2, z + 0.03, 0.115, spring + 0.42 - foot, 0.07, '#b18a5c')
   }
-  // The oak of both leaves behind the glass.
-  for (let i = 2; i < inner.length; i++) {
-    const [a, b, c] = [inner[0], inner[i - 1], inner[i]].map(([u, v]): Point => [x + u, v, z + 0.02])
-    k.tri(c, b, a, oakWarm)
-  }
+  const rim = inner.map(([u, v]) => new Vector2(x + u, v)),
+    points = [...rim, ...holes.flat()]
+  const at = (i: number): Point => [points[i].x, points[i].y, z + 0.02]
+  for (const [a, b, c] of ShapeUtils.triangulateShape(rim, holes)) k.tri(at(a), at(b), at(c), oakWarm)
   // Two rings of brick on edge between stone springers.
   const n = 27
   for (const [grow, wide] of [
@@ -141,9 +143,77 @@ function greatDoor(k: Kit, foot: number) {
   k.box(x, spring + rise + 0.54, 0.08, 0.06, 0.05, 0.16, iron)
 }
 
+// The College's exhibition views show the arched doors from inside, a pale
+// board floor, white beams with short lighting tracks and trestle vitrines.
+// Only the displays visible from the terrace are suggested. The doors stay shut.
+function gallery(k: Kit, foot: number) {
+  const plaster = '#d4d2cb',
+    edge = '#775e47'
+  // The surveyed ground rises 0.20 m under the rear wall. The top of
+  // the closed door's oak foot rail keeps the boards above that rise.
+  k.at(0, foot + 0.225, 0, 0, () => {
+    // The west wall follows the acute angle of the shared wall with the Forum.
+    sheet(k, [-3.55, 2.88, -0.17], [2.89, 2.88, -0.17], [0.89, 2.88, -7.13], [-3.55, 2.88, -7.13], plaster)
+    k.box(-1.805, 2.91, 0.405, 3.49, 0.06, 1.15, plaster)
+    k.box(-1.805, -0.02, 0.405, 3.49, 0.04, 1.15, '#d3ae85')
+    const boardEnd = (i: number): Point => [2.89 - i / 24, 0, -0.17 - 0.145 * i]
+    for (let i = 0; i < 48; i++) {
+      const a = boardEnd(i),
+        b = boardEnd(i + 1)
+      sheet(
+        k,
+        [-3.55, 0, a[2]],
+        a,
+        b,
+        [-3.55, 0, b[2]],
+        ['#d3ae85', '#d9b286', '#cdab83', '#d2a970', '#d2af7a'][i % 5]
+      )
+    }
+    sheet(k, [2.89, 0, -0.17], [0.89, 0, -7.13], [0.89, 2.88, -7.13], [2.89, 2.88, -0.17], plaster, 0.75, 1)
+    panel(k, -1.33, 1.44, -7.13, 4.44, 2.88, plaster, 0.78, 1)
+    panel(k, -1.33, 0.05, -7.12, 4.44, 0.1, edge)
+    k.box(-3.58, 1.44, -3.07, 0.06, 2.88, 8.12, plaster)
+    for (const z of [-1.35, -3.8, -6.25]) {
+      const right = 2.9 + z * 0.286
+      k.box((right - 3.55) / 2, 2.75, z, right + 3.55, 0.26, 0.27, plaster)
+      k.box(-1.1, 2.85, z + 0.62, 3.7, 0.045, 0.065, '#c6bfb2')
+      for (const x of [-2.65, -1.1, 0.45]) {
+        k.cyl(x, 2.76, z + 0.62, 0.05, 0.06, 0.145, '#d2cfca', 6)
+        k.cyl(x, 2.685, z + 0.62, 0.047, 0.047, 0.014, '#fff4d4', 6)
+      }
+    }
+    for (let i = 0; i < 6; i++) {
+      const x = -3.08 + 0.7 * i
+      k.box(x, 1.61, -7.1, 0.61, 0.89, 0.05, edge)
+      panel(k, x, 1.61, -7.07, 0.565, 0.845, '#fffaf2')
+      panel(k, x, 1.64, -7.06, 0.44, 0.64, ['#7c9290', '#705c51', '#b99869'][i % 3], 0.63, 1)
+    }
+    for (const x of [-2.01, 0.65]) {
+      const z = x < 0 ? -3.8 : -2.9
+      for (const s of both) k.box(x, 0.39, z + s * 1.01, 0.77, 0.78, 0.04, '#dbd6c9')
+      k.box(x, 0.79, z, 0.79, 0.06, 2.07, '#f6f0e2')
+      for (const s of both) {
+        k.box(x, 0.835, z + s * 0.45, 0.54, 0.03, 0.52, s < 0 ? '#c7ad90' : '#958473')
+        k.box(x, 1.16, z + s * 1.02, 0.79, 0.018, 0.018, iron)
+      }
+      const pane = 'plateGlass:#b3c0c4'
+      panel(k, x, 0.99, z + 1.02, 0.78, 0.34, pane)
+      sheet(
+        k,
+        [x - 0.39, 1.16, z + 1.02],
+        [x + 0.39, 1.16, z + 1.02],
+        [x + 0.39, 1.16, z - 1.02],
+        [x - 0.39, 1.16, z - 1.02],
+        pane
+      )
+    }
+  })
+}
+
 const model: BuildingDetail = {
   id: 'w329732239',
   name: 'West Court, terrace wing',
+  aliases: ['West Court Gallery'],
   partOf: 'w329732238',
   view: [252.5, -558.6, 251.5, -547.4, 3.4],
   mass(k, site) {
@@ -153,7 +223,8 @@ const model: BuildingDetail = {
     // Front beside the Webb Building, a four-light window on each floor.
     side(4, (w, base) => {
       brickwork(k, 0, w, base, front, [ground, first].map(lightHole), { mixed: front, foot: true })
-      for (const o of [ground, first]) mullioned(k, o)
+      mullioned(k, ground, dressing, 'plateGlass:#889fa4')
+      mullioned(k, first)
       parapet(k, w, front)
     })
     side(5, (w, base) => {
@@ -179,6 +250,7 @@ const model: BuildingDetail = {
         else sheet(k, quad[2], quad[1], quad[0], quad[3], wesleyBrick)
       }
       greatDoor(k, foot)
+      gallery(k, foot)
       mullioned(k, pair)
       parapet(k, w, front)
       downpipe(k, 2.8, base, 6)

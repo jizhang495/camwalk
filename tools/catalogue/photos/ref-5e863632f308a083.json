@@ -1,0 +1,94 @@
+{
+  "id": "ref-5e863632f308a083",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a1736b85-ac74-4d6b-9eb9-00e648f59386",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a5258554c/100726079/a5258554c8668fd374389dd20b05919d.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "462b1e0341c6760e236765b80c9638aa723416d116f1ee5532f45f2c6cb6bf86",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cc/hurst74": {
+      "name": "74 Hurst Park Avenue, corner gables facing Highfield Avenue",
+      "targets": [
+        "w170756185"
+      ],
+      "context": [
+        "w4075970",
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Undated 2021 sales archive. Oblique view across the Highfield Avenue bend, aligned to both gables, return hip and upper windows. A later permission for a rear extension does not establish construction. Source plants and eaves are partly obscured. Source credit Rightmove, 74 Hurst Park Avenue, 2021 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [575.47,-1998.87],
+        "view": [586.468936404789,-1999.0229639284498],
+        "heading": 89.20323,
+        "pitch": 0.056969,
+        "rollDeg": -0.761966,
+        "vfov": 41.184816,
+        "zoom": 2.04226199096873,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7756522913159394,
+        "eyeY": 9.0783
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3ec7a40f653ec53cd62aaaedad61294b9d1a883aa8e7165f76c466bcfddcd20",
+          "elevation": 7.302647708684061,
+          "absoluteEye": 9.0783
+        },
+        {
+          "version": "after",
+          "sha256": "b6afadda2aa782ec24dc75b9696b3f6061327b9ed237c7070a8e57f1c1749975",
+          "elevation": 7.302647708684061,
+          "absoluteEye": 9.0783
+        }
+      ]
+    },
+    "streets-cc/hurst74-4x": {
+      "name": "No. 74, stepped brickwork and stair window",
+      "targets": [
+        "w170756185"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970",
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same frame, showing the staggered light and lintel between the return and front gable. Source credit Rightmove, 74 Hurst Park Avenue, 2021 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [575.47,-1998.87],
+        "view": [586.468936404789,-1999.0229639284498],
+        "heading": 89.20323,
+        "pitch": 0.056969,
+        "rollDeg": -0.761966,
+        "vfov": 10.732212,
+        "zoom": 8.169048043043578,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7756522913159394,
+        "eyeY": 9.0783
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "353a8239ee400ce3bb4a645b54fc87579f984d2c8db7bdca34deb330f63bd3ee",
+          "elevation": 7.302647708684061,
+          "absoluteEye": 9.0783
+        },
+        {
+          "version": "after",
+          "sha256": "a31be259d4d8826da930a5bc41ed94a200c059d0c64285d0687ba4dc4435ef82",
+          "elevation": 7.302647708684061,
+          "absoluteEye": 9.0783
+        }
+      ]
+    }
+  }
+}

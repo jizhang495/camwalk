@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "OnTheMarket, property 17484141, photograph undated",
+      "source": "https://www.onthemarket.com/details/17484141/",
+      "windows": "The street photograph shows a white-fronted bungalow with a small brick porch. Behind the side window is a separate white gable and red garage door. A short timber fence divides the lawns."
+    },
+    {
+      "name": "Holyrood Close, west pair, side drive (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The survey shows a low front projection, side drive and separate gabled roof. The main crest stands about 4.6 m above ground."
+    },
+    {
+      "name": "10 Holyrood Close, public property index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ne",
+      "windows": "The address index records UPRN 200004192748."
+    },
+    {
+      "name": "OS Open UPRN 200004192748",
+      "source": "https://uprns.io/uprns/200004192748",
+      "windows": "The point places No. 10 within this footprint. It does not establish the location of the letting photograph. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The street photograph is unnumbered. Its exact location is unconfirmed. The porch, red shutter, fence and planting use this pair as a representative setting. A small blue hatchback stands on the separate drive in this view. Its size and parking position are estimates."
+  ]
+}

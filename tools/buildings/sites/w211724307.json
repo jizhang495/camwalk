@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "1 Green End",
+      "address": "1 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,63",
+      "windows": "Two windows and a small vent sit in the broad white gable over a red garage door. A recessed stair rises on its left and a lower white wing stands on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,63",
+      "description": "Figure and paragraph 7.71 in the district council appraisal identify the split-level home at the bend. A wide gable looks across the parking area and open lawn. The red garage lies below it, with a low white wing to the right."
+    },
+    {
+      "url": "https://kerbsight.co.uk/street/green-end-cb5/",
+      "description": "The transaction register lists a detached dwelling at No. 1 Green End in April 2022."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The oversized brick shell had a hipped roof and no lower garage. The approach preserves the open lawn in front of the gable.",
+    "The game ground falls more gently than the survey. The garage level, doors, unseen rear, drive curvature and present size and spread of the trees are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-9d1c3817f2de052e#streets-ce/fdlawn"
+  ]
+}

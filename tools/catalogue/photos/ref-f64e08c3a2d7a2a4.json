@@ -1,0 +1,54 @@
+{
+  "id": "ref-f64e08c3a2d7a2a4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fb71a91f-55f4-44e6-997c-e6081fee9fd2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d826e8f21/151994354/d826e8f21491ee74065c98b254348af4_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "35875334895530c56792791ba050ff77533e0d0a4406287ce35a4b75ee471575",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ce/norton-3": {
+      "name": "Norton Close · 3 and shared drive",
+      "targets": [
+        "w430080275",
+        "w3752185"
+      ],
+      "context": [
+        "w169584644",
+        "w169584630"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The September 2024 advert places a projecting brick porch between white render and a shared garage. The first north pair is inferred from the street numbering and the fixed end plots. Estimated lens height 1.33 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3001.49924,-752.60156],
+        "view": [3004.910723831294,-763.0591781833542],
+        "heading": 18.06736,
+        "pitch": -0.02102,
+        "rollDeg": 0.96163,
+        "vfov": 57.84398,
+        "zoom": 1.3887504153400922,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.340719298506973,
+        "eyeY": 6.11512
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e38e91cad2a96f27cd70b01086708cf1362fc11610e49dddf051490e5b4e68f",
+          "elevation": 4.774400701493027,
+          "absoluteEye": 6.11512
+        },
+        {
+          "version": "after",
+          "sha256": "6d650c93122461d4ab3e871d5d3c9ca695189adbefd8623e1fc9e11c486206ec",
+          "elevation": 4.774400701493027,
+          "absoluteEye": 6.11512
+        }
+      ]
+    }
+  }
+}

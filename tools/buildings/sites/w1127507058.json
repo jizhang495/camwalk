@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, third garage in the western run",
+      "windows": "The broad balcony window sits well behind the line of the two narrower lights on its right. A folded strip between the high Juliet windows continues across the joint towards the fourth house.",
+      "source": "https://www.onthemarket.com/details/17778159/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "This is the last garage before the darker parked car. The photograph shows an inset opening with a deep brick cheek above it. A flush double window with an applied rail had lost that depth. The two smaller panes over the entrance have different sill heights.",
+    "The end of the shutter and the paving meet behind low plants. The exact depth of this recess and the colours of the glass are estimates. The front door remains private."
+  ],
+  "photoViews": [
+    "ref-fa806eb39736bc6e#streets-bu/pgi-west"
+  ]
+}

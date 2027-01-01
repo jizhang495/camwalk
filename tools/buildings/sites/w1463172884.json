@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, paired house beside the western end gable",
+      "source": "https://www.presentmade.com/neighbourhoods/eddington",
+      "windows": "The linked entrance lies between this house and w1463172885. The principal gable has a single wide lower opening with two unequally sized windows above."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The last clearly visible panel of solar glazing belongs to the short pitch just before w1463172883. The low link remains legible as a separate volume. The former front door in the gable interrupted the four-light window.",
+    "The street tree and the angle hide much of the plinth. The paved threshold and the side of the private entrance are estimated from the other two pairs."
+  ],
+  "photoViews": [
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne",
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne-4x"
+  ]
+}

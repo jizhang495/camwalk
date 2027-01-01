@@ -1,0 +1,81 @@
+{
+  "id": "ref-7bff4404c695a4a5",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4726c7755e747bdaf215d357ec9a9a8c7359f11747b66830cfaeab82852b937f",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bv/wbp-west-h": {
+      "name": "Wolfson College, K and L at the north end of West Court",
+      "targets": [
+        "w137260110"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "The K and L doorways, recessed stair lights and roof seam are fitted against the east end of the north range. The section also describes the entrances on the Western Field side. The full guide image predates its publication by an unknown amount. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1139.912,606.214],
+        "view": [-1144.9795489493424,596.450806483224],
+        "heading": 332.5686,
+        "pitch": 0.1074,
+        "vfov": 40.3795,
+        "zoom": 2.0866855543499607,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6199997872290623,
+        "eyeY": 7.251131
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cdc0e9fc2f26f967b8285434e2805e6fdde3628d9a6157fafbe4017b7509f70e",
+          "elevation": 5.631131212770938,
+          "absoluteEye": 7.251131
+        },
+        {
+          "version": "after",
+          "sha256": "01dc98137eda8b1b95f6516283a623dce2115be46039757b8d053e50c60a152b",
+          "elevation": 5.631131212770938,
+          "absoluteEye": 7.251131
+        }
+      ]
+    },
+    "streets-bv/wbp-west-h-4x": {
+      "name": "Wolfson College, K and L at the north end of West Court at 4×",
+      "targets": [
+        "w137260110"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Same camera at 4×. The college image is 354 pixels wide and cannot resolve the smaller fittings. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1139.912,606.214],
+        "view": [-1144.9795489493424,596.450806483224],
+        "heading": 332.5686,
+        "pitch": 0.1074,
+        "vfov": 10.505,
+        "zoom": 8.34676232948657,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6199997872290623,
+        "eyeY": 7.251131
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0edace7af557635bf97a12f207b1ca0c30c55d32ecec215d01fd273c2a33ef82",
+          "elevation": 5.631131212770938,
+          "absoluteEye": 7.251131
+        },
+        {
+          "version": "after",
+          "sha256": "317ec9e90f50fb22f4ad389276383e87e5475f11a21d15f5a82bb29e34177529",
+          "elevation": 5.631131212770938,
+          "absoluteEye": 7.251131
+        }
+      ]
+    }
+  }
+}

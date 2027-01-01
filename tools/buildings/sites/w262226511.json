@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/438bb0bb-5c92-473d-94bf-cd5fdd0e8dab",
+      "description": "10 Iceni Way, Cambridge via Rightmove. Undated. Solar array, covered drives, vertical weatherboarding and a glimpse of a garage through the nearer opening."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226511",
+      "description": "Mapped footprint of w262226511. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 8 Iceni Way. The second covered drive and the pale blue front appear beyond the boarded bay of No. 10. The undercroft leads to the detached garage without opening the private house.",
+    "Only the first windows and the edge of the canopy show in the photograph. The remainder follows the adjoining type. The opening width uses the survey and the neighbouring room."
+  ],
+  "photoViews": [
+    "ref-885f319dbe736119#streets-ca/oie10"
+  ]
+}

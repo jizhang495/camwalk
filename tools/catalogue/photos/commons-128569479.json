@@ -1,0 +1,90 @@
+{
+  "id": "commons-128569479",
+  "url": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building_at_ARU_Cambridge.jpg",
+  "page": 128569479,
+  "photographer": "ARU",
+  "date": "2022-07-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "6b5233100a1b462fffdcdf5614ab5b5a59cb1f91d69d09834bdf9cd6cbc9614d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Lord_Ashcroft_Building_at_ARU_Cambridge.jpg",
+  "width": 1440,
+  "height": 1800,
+  "views": {
+    "streets-bc/anu-cafe": {
+      "name": "Lord Ashcroft Building, eastern café frontage",
+      "targets": [
+        "w1211304442",
+        "w135077616"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "The university photograph looks towards the red return, upper copper screens, glazed dining room and the timber pod on the right of the central entrance. Camera fitted to the 2022 roofline and survey outline, with the far corner and podium as controls. Table and planting positions can change.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1130.265,46.808],
+        "view": [1139.2414039471553,40.44999935691284],
+        "heading": 54.69,
+        "pitch": 0.3081,
+        "rollDeg": -0.612,
+        "vfov": 66.232,
+        "zoom": 1.176359024446387,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.5458061273694046,
+        "eyeY": 8.51
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e0c35fac06c8682d137d46072f0abc896ba7585052d57956583aa6b7e644218",
+          "elevation": 6.964193872630595,
+          "absoluteEye": 8.51
+        },
+        {
+          "version": "after",
+          "sha256": "a263a69df8d97cf16a00119213febc976df75ee04d9d75ddc31d13add03f510b",
+          "elevation": 6.964193872630595,
+          "absoluteEye": 8.51
+        }
+      ]
+    },
+    "streets-bc/anu-cafe-4x": {
+      "name": "Lord Ashcroft Building, eastern café frontage (4×)",
+      "targets": [
+        "w1211304442",
+        "w135077616"
+      ],
+      "role": "support",
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "The university photograph looks towards the red return, upper copper screens, glazed dining room and the timber pod on the right of the central entrance. Camera fitted to the 2022 roofline and survey outline, with the far corner and podium as controls. Table and planting positions can change. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1130.265,46.808],
+        "view": [1139.9410429867662,41.575964820621415],
+        "heading": 61.599,
+        "pitch": 0.08657,
+        "rollDeg": -0.612,
+        "vfov": 18.524,
+        "zoom": 4.705352572308669,
+        "viewSize": [960,1200],
+        "eyeHeight": 1.5458061273694046,
+        "eyeY": 8.51
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75af43d1cee00b7e5a56ae1695b2cdea660da2afbe652bc34d76cbbe48f20d99",
+          "elevation": 6.964193872630595,
+          "absoluteEye": 8.51
+        },
+        {
+          "version": "after",
+          "sha256": "5e312102f0970eef0fddf4c36ea5ad3ade815ad624982bdc806596c675869575",
+          "elevation": 6.964193872630595,
+          "absoluteEye": 8.51
+        }
+      ]
+    }
+  }
+}

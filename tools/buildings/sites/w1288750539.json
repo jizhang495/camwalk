@@ -1,17 +1,63 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "15 and 16 Bridge Street",
       "address": "15–16 Bridge Street, Cambridge",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331841",
-      "windows": "The frontal view of 28 December 2022 shows two jetties, close studding, three canted oriels, four small sashes under the eaves and the dark way to Jordan’s Yard in the middle of the shopfront. https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg"
+      "windows": "The June 2025 view shows both jetties, close studding, three canted oriels below four upper windows, the dark passage in the middle and the frosted panes at No. 16A. The September restaurant opening supersedes the empty right bay."
     }
   ],
   "issues": [
-    "Heights follow the lidar survey: eaves about 7 m and ridge about 10.2 m. Jetty depths of 0.3 m are estimates.",
+    "Heights follow the lidar survey with eaves about 7 m and ridge about 10.2 m. Jetty depths of 0.3 m are estimates.",
     "The yard side, the lower back parts and the small stack at the north end are estimates.",
-    "Shop names of December 2022 are left out because no later photograph confirms them.",
-    "The way to Jordan’s Yard is shown as a recess with doors. Walkers cannot pass through the mapped outline."
+    "The 2017 frontal photograph and June 2025 approach agree on the scale of the timbered front, its projecting floors, three oriels and uneven timbers. Preserve those, the gable and the measured ridge. Concentrate on the closed ground floor, school board and passage. The white vacant bay right of Jordan’s Yard is superseded by the current PizzaExpress photograph.",
+    "The Clothing Alteration Company occupies 16A. Stitch Express appears in the small window. The left return in the recess is the estimated door position. Garments, fan and lettering follow visible stock. The machine, desk and room beyond the frosted panes are estimates.",
+    "Retain the 1.85 m recess to the existing closed yard doors and the current access limit beyond them. The Arts Club is upstairs. Its show-day board is not permanent. Keep the alterations board clear of the public approach.",
+    "Use the operator’s view of both pizzeria bays for the deep blue frame, twin arches, gold trim, light strings and terrace. The opening announcement informs finishes. The room behind this window is an estimate within the mapped party walls."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:15_-_16,_Bridge_St_-_geograph.org.uk_-_5711998.jpg",
+      "date": "2017-11-12",
+      "description": "N Chadwick, Geograph 5711998. Frontal view of both jetties, the three oriels and the tiled roof. Restaurant and signboard arrangements have since changed."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The timbering, school sign, frosted tailor’s windows, empty adjoining premises, neighbouring Byron sign and pavement boards. The white shopfront was repainted for PizzaExpress later that year."
+    },
+    {
+      "url": "https://capturingcambridge.org/centre/bridge-street/15-16-bridge-street/",
+      "description": "Capturing Cambridge records Stitch Express under 15–16 Bridge Street."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/16361363",
+      "description": "The business registers at 16A Bridge Street. Arts Club Cambridge independently locates it beside the passage."
+    },
+    {
+      "url": "https://www.artsclubcambridge.com/about",
+      "description": "Arts Club Cambridge gives directions to its entrance in the passage between PizzaExpress and The Clothing Alteration Company. The pavement board is used on show days. The venue itself is upstairs."
+    },
+    {
+      "url": "https://a.mktgcdn.com/p/yUH77tgV5Ntq_SWd9u71qi3jaSfwoIDO7SY2uqTjiOk/1500x1000.jpg",
+      "description": "PizzaExpress, Cambridge Bridge Street. The operator’s undated view of the blue shopfront, passage, table settings, lights and screens."
+    },
+    {
+      "url": "https://legacy-media.pizzaexpress.com/-/media/files/pdfs/press-releases/company-news/september-2025/your-marble-table-awaits---pizzaexpress-officially-opens-its-doors-on-cambridge-bridge-street.ashx#page=1",
+      "description": "PizzaExpress announced opening on 4 September 2025. The release describes the marble tables, botanical walls, gold lamps, rattan pendants and neon Pizza Lovers sign."
+    }
+  ],
+  "photoViews": [
+    "commons-140589258#streets-bw-current/brg-tailor-4x",
+    "commons-140589258#streets-bw-current/brg-timber",
+    "commons-173042603#streets-bw-current/brg-jetties",
+    "ref-8d83a126759b77e0#streets-bw-current/brg-pizza"
+  ]
 }

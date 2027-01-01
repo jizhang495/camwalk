@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/35fbf25b-ec2a-4896-a591-fcf9d81c222e",
+      "description": "22 Cranesbill Close, Cambridge via Rightmove. Undated. The end projection and brick garden wall mark the turn. No. 22 has an open covered bay, No. 24 a white shutter. The foreground grass and brick apron are partly cropped."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/170fd467-c91b-445c-8840-a06b35b0e6ca",
+      "description": "26 Cranesbill Close, Cambridge via Rightmove. Undated. The centred view shows the blue door and covered drive. The parked car obscures the sill. No. 28 is at left and the cream return of No. 24 is at right."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696722",
+      "description": "Mapped footprint of w868696722. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 24 Cranesbill Close. The cream bay joins No. 26 at right in its photograph. The reverse oblique view from No. 22 supplies the vertical grooves of the white garage door and window above it. The solar roof is continuous with its neighbours.",
+    "Door paint, recessed entrance and garden face follow the paired design. The shutter and rear enclosure remain closed."
+  ],
+  "photoViews": [
+    "ref-7d98b6e24fee6013#streets-ce/occ22"
+  ]
+}

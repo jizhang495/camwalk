@@ -19,6 +19,7 @@ import {
   type Opening,
   type Site,
 } from '../gwydirParts'
+import { strip, ten, twinGables } from '../bridlePair'
 import { coat, face, type Coat, type Point } from '../homeFinish'
 import type { Place } from '../placePainters'
 import { along, gravelUV, hedge, pave, shrub } from '../placeParts'
@@ -35,7 +36,6 @@ const old = coat('plain:#78553b')
 const grey = coat('plain:#71675a')
 const pink = coat('render:#ead4d2')
 const white = coat('painted:#eeeade')
-const buff = coat('render:#e4cea8')
 const iron = 'metal:#302d2b'
 const wood = 'weatheredOak:#918266'
 const chalk = '#ecebe3'
@@ -43,41 +43,6 @@ const chalk = '#ecebe3'
 function pane(k: Kit, o: Opening, n: number, frame = chalk, transom?: number) {
   lights(k, o, { parts: n, frame, transom })
   sill(k, o, '#d4d1c4', 0.058, 0.045, 0.078)
-}
-
-// A strip of the clay roof from projecting gutter to common ridge.
-// The flush dormers meet the neighbouring pitches along the cheeks.
-function strip(
-  k: Kit,
-  l: number,
-  r: number,
-  y: number,
-  z: number,
-  h: number,
-  back: number,
-  tile: Coat,
-  trim: string | null = iron
-) {
-  const run = Math.hypot(h - y, back - z)
-  face(
-    k,
-    [
-      [l, y, z],
-      [r, y, z],
-      [r, h, back],
-      [l, h, back],
-    ],
-    tile,
-    [
-      [l, 0],
-      [r, 0],
-      [r, run],
-      [l, run],
-    ]
-  )
-  if (trim === null) return
-  k.box((l + r) / 2, y - 0.058, z - 0.126, r - l, 0.114, 0.252, trim)
-  k.rod(l, y - 0.018, z + 0.034, r, y - 0.018, z + 0.034, 0.058, iron, 7)
 }
 
 function flank(k: Kit, s: Site, p: Vec2, q: Vec2, tip: number, low: number, h: number, paint: Coat) {
@@ -92,6 +57,28 @@ function flank(k: Kit, s: Site, p: Vec2, q: Vec2, tip: number, low: number, h: n
   )
 }
 
+// The west end is seen from Bridle Way. The separate older gable
+// photograph shows stacked pairs of narrow lights and two vents.
+function westEnd(k: Kit, s: Site, w: number, d: number, y: number, h: number, back: number) {
+  const line: Vec2[] = [
+    [0, y],
+    [-back, h],
+    [d, y],
+  ]
+  const ops = [3.104, 5.923].flatMap((u) => [
+    opening(u, 0.692, 0.894, 2.171, 0.096),
+    opening(u, 0.693, 3.584, 4.913, 0.096),
+  ])
+  wall(k, s, [w, 0], [w, -d], { tops: line, bands: [[8, pink]], ops, base: -0.41 }, () => {
+    for (const o of ops) pane(k, o, 1, chalk, o.top - 0.586)
+    verge(k, line, 0.027, '#a19687', 0.117, 0.082)
+    for (const level of [5.861, 6.593]) {
+      k.box(-back, level, 0.012, 0.201, 0.174, 0.038, 'paintedStock:#c6988f')
+      for (let i = -1; i <= 1; i++) k.box(-back, level + i * 0.042, 0.035, 0.133, 0.014, 0.021, '#986c64')
+    }
+  })
+}
+
 function gableRoof(
   k: Kit,
   s: Site,
@@ -101,18 +88,16 @@ function gableRoof(
   h: number,
   back: number,
   paint: Coat,
-  tile: Coat,
-  party?: 'left' | 'right'
+  tile: Coat
 ) {
-  if (party !== 'left') flank(k, s, [0, -depth], [0, 0], depth + back, y, h, paint)
-  if (party !== 'right') flank(k, s, [w, 0], [w, -depth], -back, y, h, paint)
+  flank(k, s, [0, -depth], [0, 0], depth + back, y, h, paint)
+  westEnd(k, s, w, depth, y, h, back)
   k.at(w, 0, -depth, Math.PI, () => strip(k, 0, w, y - 0.139, 0.156, h, -depth - back, tile))
   ridge(k, [0, h, back], [w, h, back], '#705c4b')
-  const rear = party === 'left' ? [] : [opening(w - 1.672, 1.429, 0.858, 2.122)]
-  if (party === 'right') rear.push(opening(1.642, 1.374, 0.83, 2.14))
-  wall(k, s, [w, -depth], [0, -depth], { tops: y, bands: [[y + 1, paint]], ops: rear, base: -0.413 }, () => {
-    for (const o of rear) pane(k, o, 2)
-  })
+  const rear = opening(w - 1.672, 1.429, 0.858, 2.122)
+  wall(k, s, [w, -depth], [0, -depth], { tops: y, bands: [[y + 1, paint]], ops: [rear], base: -0.413 }, () =>
+    pane(k, rear, 2)
+  )
 }
 
 // A step above a window makes the whole frontage concave. Cut each
@@ -266,9 +251,12 @@ function rose(k: Kit, site: Feature) {
   )
 }
 
-// Nos 10 and 12. The lower porch is on the drive at No 12. On the
-// next house the footprint projects beyond the shared dormer.
-function porch(k: Kit, s: Site, x: number, w: number, d: number, p: Coat, tint: string, blooms: boolean) {
+// At No. 12 the shallow dormer meets the cream one at No. 10.
+// Keep the narrow light in the boards and the glazed garden door.
+function porch(k: Kit, s: Site) {
+  const x = 4.527,
+    w = 2.536,
+    d = 1.282
   const a = x - w / 2,
     b = x + w / 2
   const glass = opening(w / 2, 0.99, 0.148, 2.304, 0.117)
@@ -276,108 +264,82 @@ function porch(k: Kit, s: Site, x: number, w: number, d: number, p: Coat, tint: 
     [0, 3.29],
     [d, 2.491],
   ]
-  wall(k, s, [a, 0], [a, d], { tops: line, bands: [[4, p]], base: -0.35 })
+  wall(k, s, [a, 0], [a, d], { tops: line, bands: [[4, white]], base: -0.35 })
   wall(k, s, [b, d], [b, 0], {
     tops: [
       [0, 2.491],
       [d, 3.29],
     ],
-    bands: [[4, p]],
+    bands: [[4, white]],
     base: -0.35,
   })
-  wall(k, s, [a, d], [b, d], { tops: 2.487, bands: [[3, p]], base: -0.36, ops: [glass] }, () => {
-    door(k, glass, { kind: 'glazed', paint: tint, frame: tint })
-    if (blooms)
-      for (const u of [0.169, w - 0.169])
-        basket(k, u, 1.866, 0.284, ['#7563a2', '#594379', '#7c5998', '#9079b0'])
-    pipe(k, w - 0.069, -0.073, 2.402, 0.099, tint)
+  wall(k, s, [a, d], [b, d], { tops: 2.487, bands: [[3, white]], base: -0.36, ops: [glass] }, () => {
+    door(k, glass, { kind: 'glazed', paint: chalk, frame: chalk })
+    for (const u of [0.169, w - 0.169]) basket(k, u, 1.866, 0.284, ['#7563a2', '#594379', '#7c5998', '#9079b0'])
+    pipe(k, w - 0.069, -0.073, 2.402, 0.099, chalk)
   })
-  strip(k, a - 0.117, b + 0.117, 2.442, d + 0.121, 3.32, -0.026, coat('plain:#604e46'), tint)
+  strip(k, a - 0.117, b + 0.117, 2.442, d + 0.121, 3.32, -0.026, coat('plain:#604e46'), chalk)
   k.box(x, 3.315, 0.028, w + 0.263, 0.071, 0.129, 'metal:#797676')
 }
 
-function semi(k: Kit, site: Feature, twelve: boolean) {
-  onFront(k, site, twelve ? 3 : 1, (s) => {
-    const start = s.local([-2055.553, 2501.4])
-    const angle = twelve ? 0 : -Math.atan2(0.1, 7.9) - Math.atan2(0.1, 7.6)
-    k.at(twelve ? 0 : start[0], 0, twelve ? 0 : start[1], angle, () => {
-      const w = twelve ? 7.548 : 7.816
-      const h = 7.598,
-        back = -3.401,
-        y = 3.824
-      const paint = twelve ? white : buff
-      const tint = twelve ? chalk : '#603d31'
-      gableRoof(k, s, w, 6.803, y, h, back, paint, grey, twelve ? 'right' : 'left')
-      const split = twelve ? 4.029 : 3.721,
-        top = 5.164
-      const boarding = twelve ? coat('board:#b6b695') : paint
-      const windows = twelve
-        ? [opening(1.757, 1.532, 0.893, 2.168), opening(6.936, 1.024, 1.094, 2.176)]
-        : [opening(1.872, 2.036, 0.799, 2.158), opening(6.564, 1.441, 0.911, 2.17)]
-      const upper = twelve
-        ? [opening(4.418, 0.579, 3.614, 4.911), opening(6.573, 1.218, 3.614, 4.911)]
-        : [opening(1.893, 2.005, 3.639, 4.962)]
-      steppedFront(
-        k,
-        s,
-        0,
-        split,
-        w,
-        twelve ? [y, top] : [top, y],
-        [
-          [3.531, paint],
-          [6, boarding],
-        ],
-        [...windows, ...upper],
-        () => {
-          for (const o of windows) {
-            pane(k, o, o.w > 1.4 ? 3 : 2, tint, o.top - 0.292)
-            k.box(o.x, o.top + 0.063, 0.018, o.w + 0.099, 0.102, 0.066, twelve ? '#c4bea8' : '#c49e7a')
-          }
-          for (const o of upper)
-            pane(k, o, o.w < 0.8 ? 1 : o.w > 1.8 ? 3 : 2, tint, twelve ? undefined : o.top - 0.291)
-          if (twelve) {
-            // The lapped boards continue in the narrow strip at the
-            // party line. Leave the glass clear to the outer frame.
-            for (const [l, r] of [
-              [split, 4.129],
-              [4.707, 5.964],
-              [7.182, w],
-            ])
-              for (let i = 0; i < 9; i++)
-                k.box((l + r) / 2, 3.652 + i * 0.142, 0.01, r - l, 0.024, 0.026, '#847e64')
-            k.box((split + w) / 2, 3.55, 0.025, w - split, 0.066, 0.074, chalk)
-          }
-          pipe(k, twelve ? 0.393 : w - 0.288, -0.085, y - 0.129, 0.119, twelve ? '#dddac9' : iron)
+function twelve(k: Kit, site: Feature) {
+  onFront(k, site, 3, (s) => {
+    const w = 7.548,
+      h = 7.598,
+      back = -3.401,
+      y = 3.824
+    twinGables(k, s)
+    const split = 4.029,
+      top = 5.164
+    const windows = [opening(1.757, 1.532, 0.893, 2.168), opening(6.936, 1.024, 1.094, 2.176)]
+    const upper = [opening(4.418, 0.579, 3.614, 4.911), opening(6.573, 1.218, 3.614, 4.911)]
+    steppedFront(
+      k,
+      s,
+      0,
+      split,
+      w,
+      [y, top],
+      [
+        [3.531, white],
+        [6, coat('board:#b6b695')],
+      ],
+      [...windows, ...upper],
+      () => {
+        for (const o of windows) {
+          pane(k, o, o.w > 1.4 ? 3 : 2, chalk, o.top - 0.292)
+          k.box(o.x, o.top + 0.063, 0.018, o.w + 0.099, 0.102, 0.066, '#c4bea8')
         }
-      )
-      const l = twelve ? split : 0,
-        r = twelve ? w : split
-      strip(k, twelve ? 0 : split, twelve ? split : w, y - 0.19, 0.162, h, back, grey)
-      strip(k, l, r, 5.036, 0.182, 5.878, -1.851, coat('plain:#4f443b'))
-      strip(k, l, r, 5.878, -1.851, h, back, grey, null)
-      const cheek: Point[] = [
-        [split, y, 0],
-        [split, top, 0],
-        [split, 5.878, -1.851],
-      ]
-      face(
-        k,
-        twelve ? cheek : cheek.reverse(),
-        paint,
-        cheek.map(([, y, z]) => [z, y])
-      )
-      if (twelve) {
-        porch(k, s, 4.527, 2.536, 1.282, white, chalk, true)
-        stack(k, 0.312, back, 8.723, 1, 'brick:#905c46')
-        stack(k, w, back, 8.89, 2, 'brick:#95654b')
-        k.box(w, 7.488, back, 1.039, 0.412, 0.919, 'metal:#868985')
-      } else {
-        porch(k, s, 4.328, 2.167, 1.322, buff, tint, false)
-        k.box(w / 2, 1.248, -8.736, w, 2.961, 4.009, 'render:#dcc5a1')
-        k.box(w / 2, 2.821, -8.736, w + 0.233, 0.179, 4.281, '#655751')
+        for (const o of upper) pane(k, o, o.w < 0.8 ? 1 : 2)
+        for (const [l, r] of [
+          [split, 4.129],
+          [4.707, 5.964],
+          [7.182, w],
+        ])
+          for (let i = 0; i < 9; i++)
+            k.box((l + r) / 2, 3.652 + i * 0.142, 0.01, r - l, 0.024, 0.026, '#847e64')
+        k.box((split + w) / 2, 3.55, 0.025, w - split, 0.066, 0.074, chalk)
+        pipe(k, 0.393, -0.085, y - 0.129, 0.119, '#dddac9')
       }
-    })
+    )
+    strip(k, 0, split, y - 0.19, 0.162, h, back, grey)
+    strip(k, split, w, 5.036, 0.182, 5.878, -1.851, coat('plain:#4f443b'))
+    strip(k, split, w, 5.878, -1.851, h, back, grey, null)
+    const cheek: Point[] = [
+      [split, y, 0],
+      [split, top, 0],
+      [split, 5.878, -1.851],
+    ]
+    face(
+      k,
+      cheek,
+      white,
+      cheek.map(([, y, z]) => [z, y])
+    )
+    porch(k, s)
+    stack(k, 0.312, back, 8.723, 1, 'brick:#905c46')
+    stack(k, w, back, 8.89, 2, 'brick:#95654b')
+    k.box(w, 7.488, back, 1.039, 0.412, 0.919, 'metal:#868985')
   })
 }
 
@@ -391,6 +353,12 @@ function roseGarden(k: Kit) {
   const bush = (x: number, z: number, w: number, h: number, tint: string) => {
     rigid(k, k.ground(x, z), () => leafyShrub(k, [x, -0.021, z], w, h, foliage(tint), { seed: x + z }))
   }
+  // These spaced bushes leave the narrow path beside the gable.
+  bush(-1991.772, 2510.681, 2.865, 2.074, '#607735')
+  bush(-1991.38, 2513.893, 2.785, 1.991, '#597032')
+  bush(-1988.341, 2509.694, 1.56, 1.693, '#839341')
+  bush(-1986.796, 2509.318, 1.75, 1.984, '#688035')
+  bush(-1985.214, 2509.234, 1.693, 1.726, '#778a39')
   bush(-1965.407, 2506.024, 2.998, 2.808, '#556838')
   bush(-1967.375, 2506.728, 2.742, 2.627, '#889133')
   bush(-1969.53, 2507.731, 2.591, 2.497, '#627640')
@@ -400,6 +368,13 @@ function roseGarden(k: Kit) {
   bush(-1976.956, 2509.343, 1.352, 2.195, '#536c31')
   rigid(k, k.ground(-1973.7, 2508.9), () => {
     const bark = 'weatheredOak:#554031'
+    k.rod(-1973.7, 1.942, 2508.9, -1974.628, 4.125, 2507.773, 0.124, bark, 6)
+    k.rod(-1974.628, 4.125, 2507.773, -1974.316, 5.231, 2506.996, 0.087, bark, 6)
+    k.rod(-1973.7, 1.942, 2508.9, -1974.414, 4.837, 2508.459, 0.103, bark, 6)
+    k.rod(-1974.414, 4.837, 2508.459, -1975.327, 6.62, 2508.72, 0.067, bark, 6)
+    leafyShrub(k, [-1974.316, 4.011, 2506.996], 3.912, 3.463, foliage('#66373e'), { seed: 8.371, cards: 250 })
+    leafyShrub(k, [-1974.465, 2.081, 2508.326], 4.718, 4.733, foliage('#523133'), { seed: 3.41, cards: 315 })
+    leafyShrub(k, [-1975.352, 4.719, 2508.717], 5.814, 4.226, foliage('#67323a'), { seed: 4.87, cards: 358 })
     k.rod(-1973.7, 1.942, 2508.9, -1975.735, 4.287, 2509.953, 0.079, bark, 6)
     for (const [x, z, h, w, colour] of [
       [-1975.188, 2509.15, 4.522, 2.932, '#693d34'],
@@ -501,7 +476,7 @@ export default {
   paint,
   homes: {
     w179425597: rose,
-    w201629955: (k, s) => semi(k, s, true),
-    w201629952: (k, s) => semi(k, s, false),
+    w201629955: twelve,
+    w201629952: ten,
   },
 } satisfies Place

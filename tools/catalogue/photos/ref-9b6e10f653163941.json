@@ -1,0 +1,49 @@
+{
+  "id": "ref-9b6e10f653163941",
+  "url": "https://www.rightmove.co.uk/house-prices/details/07f10b96-4670-4dd0-a9e8-2a8dd9e1bb06",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/82d3c6465/127163894/82d3c64658e9949157b3a91f40ef5790.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "80779e9bfbaebb0945c21e33c22ead37f3648e98dc31fafd7f9ca38c065cf4ab",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bx/oic1": {
+      "name": "Iceni Way · first house at the Chariot Way corner",
+      "targets": [
+        "w262226507",
+        "w262226508"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Low oblique view of the entrance canopy, tall corbel and off-white top band. Partial view of no. 3 at right. The broad ground window and splayed lintels are clearer here than in the neighbouring view. Source credit 1 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-23.920777,-3219.386623],
+        "view": [-15.365167231017558,-3212.472757114629],
+        "heading": 128.941992,
+        "pitch": 0.300103,
+        "vfov": 73.450859,
+        "zoom": 1.028495159759922,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5999992636979208,
+        "eyeY": 8.625248
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87229377094987c36bdba540b291b8787fb309e833561e68747ba3d306caa0a0",
+          "elevation": 7.025248736302078,
+          "absoluteEye": 8.625248
+        },
+        {
+          "version": "after",
+          "sha256": "f5982e6849244ed308166aedeeaaa2401ef55fdedc34ed4cdf7164c21092259f",
+          "elevation": 7.025248736302078,
+          "absoluteEye": 8.625248
+        }
+      ]
+    }
+  }
+}

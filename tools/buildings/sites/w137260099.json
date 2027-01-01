@@ -1,14 +1,42 @@
 {
   "frontages": [
     {
-      "name": "Garden front",
-      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf"
-    },
-    {
       "name": "Garden front and roofs of the bays",
       "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+    },
+    {
+      "name": "R from the Western Field",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=16",
+      "windows": "Pairs of casements and recessed study windows below a low hipped roof. Three narrow lights stand above the dark entrance."
     }
   ],
-  "issues": ["The number of bays and the north side are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "December 2019 Environment Agency returns put the long ridge near 10.3 m above ground and the short transverse ridge near 11.6 m. The lane gable and spacing of projected bays are estimates.",
+    "The two security barriers close the openings between the field paths and the service drive. Their fittings, the position of doors within and the passage at the west corner are estimates. Staircases stay private.",
+    "A few study windows face the field. The furniture is representative. Upper floors and most rooms stay screened."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=16",
+      "description": "Wolfson College, 2026–27 guide, p. 16, left photograph. A field path meets a deep opening under the triple stone light. Dark bronze pairs of casements sit between the piers. Photograph undated."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "description": "Wolfson lists two step-free approaches each for R East and R West and a security barrier on the field side. S also has a gated entry next to R West."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/accommodation",
+      "description": "College room descriptions support typical desks, chairs and shelves. The view into each private room is illustrative."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "photoViews": [
+    "ref-1f084d02d313897c#streets-bz/wbp-field-r",
+    "ref-1f084d02d313897c#streets-bz/wbp-field-r-4x"
+  ]
 }

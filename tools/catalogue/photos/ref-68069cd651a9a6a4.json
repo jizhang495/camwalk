@@ -1,0 +1,57 @@
+{
+  "id": "ref-68069cd651a9a6a4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bf158bec-c6ac-4c9b-aa8f-03267f8730ef",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0aabd17df/163545092/0aabd17df36e8e8f2893bf3ce167365d_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7101e4c8e0169c2ba2cc34b30d6228e5b22db056aa4dd12f69789bbd7915a752",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-bp-current/whitehill-84": {
+      "name": "Whitehill Road · End of the set-back terrace at Thorleye Road",
+      "targets": [
+        "w168717318",
+        "w430080557"
+      ],
+      "context": [
+        "w168717315",
+        "w430080553",
+        "w430080560",
+        "w51946808",
+        "w51946809"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Camera fit to the end wall, exposed ridge, linked store, screen wall and slender tree. The paired image from No. 86 confirms the grass strip and the hard path separated from Whitehill Road. Tree lean and the far ends of this access path are estimates. Estimated camera height 1.69 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2689.235465,-547.239402],
+        "view": [2679.6755916427974,-541.7980031546437],
+        "heading": 240.351835,
+        "pitch": 0.044677,
+        "rollDeg": -0.168273,
+        "vfov": 32.665046,
+        "zoom": 2.6185351128204135,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.6854648521546727,
+        "eyeY": 4.715212
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26a1c6f4eec68548693e02e250213e9b550a743310048cdd7c2e961b676443ab",
+          "elevation": 3.0297471478453275,
+          "absoluteEye": 4.715212
+        },
+        {
+          "version": "after",
+          "sha256": "170102ff52139415091266f3fa2ae3f5e6b21aaf8afa114f3d578ebff9cc286f",
+          "elevation": 3.0297471478453275,
+          "absoluteEye": 4.715212
+        }
+      ]
+    }
+  }
+}

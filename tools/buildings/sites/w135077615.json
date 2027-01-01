@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Science Centre",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://www.saundersboston.co.uk/our-work/view%2Cscience-centre-at-anglia-ruskin-university_50.htm",
+      "windows": "The low offices on Broad Street carry deep paired windows and short basement lights round the brick folds. The higher teaching rooms step up in three bands behind the eaves."
+    },
+    {
+      "name": "Laboratory court",
+      "source": "https://otherfabrications.com/annie-cattrell-transformation/",
+      "windows": "Benches and overhead services are visible through the lower glass. Black horizontal louvres shade the upper lights. The suspended corner screen has warm and blue faces."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.richardmurphyarchitects.co.uk/viewItem.php?id=7494",
+      "description": "Richard Murphy Architects. Site plan, half-level Broad Street frontage and the section of the rising roof."
+    },
+    {
+      "url": "https://peterdann.com/portfolio/aru-science-centre/",
+      "description": "Peter Dann. Southern view of the wraparound screen and the different depths and spacing of the external brise soleil."
+    },
+    {
+      "url": "https://www.aru.ac.uk/student-life/support-and-facilities/world-class-facilities/science-centres",
+      "description": "Anglia Ruskin University. Current teaching use and laboratory furnishings."
+    },
+    {
+      "url": "https://www.cambridgenetwork.co.uk/index.php/news/artwork-allows-visitors-see-science-action",
+      "description": "Campus account of Transformation, the kinetic installation by Annie Cattrell."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "Students’ Union campus map, 2026. The Science Centre fronts the internal court opposite Mumford."
+    }
+  ],
+  "issues": [
+    "The previous uniform stone block concealed the stepped roof and raised the Broad Street office walls by more than four metres. Eaves, roof peaks and laboratory heights follow the architects’ section and the 2022 Environment Agency 1 m surface composite, TL4555.",
+    "The screen uses two fixed fields of small coloured metal panels. The real plates turn in the wind. Laboratory equipment, return windows, paving and low seats are estimated. The access-controlled rooms stay closed.",
+    "The service gate and temporary vehicles in the architect’s photograph are omitted. The lane between Ashcroft and Science stays clear."
+  ],
+  "photoViews": [
+    "ref-50215c035e4c7ef4#streets-bf/anu-lab",
+    "ref-50215c035e4c7ef4#streets-bf/anu-lab-4x",
+    "ref-76cb2b1b531caca8#streets-bd/anu-broad",
+    "ref-76cb2b1b531caca8#streets-bd/anu-broad-4x",
+    "ref-be86416f7036048c#streets-bf/anu-fins"
+  ]
+}

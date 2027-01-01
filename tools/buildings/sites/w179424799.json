@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The stepped row facing the green",
+      "address": "Tabrum Close, Grantchester",
+      "source": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+      "windows": "Nine homes share three lengths of pitched roof. Each has an inset sitting-room window, a half-glazed door, a small store with a high vent and a wider casement beside the pipe."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7 Tabrum Close, January 2023 sales brochure. The cover and measured plan show a narrow ventilated store, a recessed glazed entrance and a taller sitting-room window. The garden photograph shows the adjoining gable step. Exposure dates unknown."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nw",
+      "description": "The public address points fall in a run of nine stepped in groups of four, three and two, a run of eight beside the road and a further four at the north. The positions support the unit counts. They do not label each entrance."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property/",
+      "description": "The property records list roof airspace transactions at Nos. 3, 20 and 21 in 2014 and No. 6 in 2016. Panel coverage and subsequent changes remain uncertain."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. Three ridges run in parallel at about 4.7 m, stepping back almost 3.8 m twice. The front is roughly 4 m farther south than the earlier outline."
+    }
+  ],
+  "issues": [
+    "From the camera at No. 7, the earlier three-storey model filled the view with two windows. The lowered roofs and matching walls place the entrance beyond the lawn. The trellis and paving follow the brochure. Door colours, rear joinery and solar panels elsewhere along the row are approximate. The homes remain private."
+  ],
+  "photoViews": [
+    "ref-3d54aa159bed15c6#streets-bo/ctntabrum7"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 7 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4aababc2-2265-4c20-ba98-7e8ea741f5d5",
+      "windows": "Tall glazing above a low sill, red tiles across the first floor and a white gutter returning at the gable. A shared strip of gravel between straight concrete tracks leads to the entrance.",
+      "address": "7 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main roof reaches about 7.3 m. The lower rear projection runs for another three metres beyond the high wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The centre of the lawn is open and the beds are near its outer side. Planting is estimated. The side door stays closed."
+  ],
+  "photoViews": [
+    "ref-61c8c61358b40b2e#streets-cd/pbad8"
+  ]
+}

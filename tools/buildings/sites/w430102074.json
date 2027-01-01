@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "117 Green End Road",
+      "address": "117 Green End Road, Cambridge CB4 1RS",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The second half of the straight ridge sits over a pair of repeated window bays. The front door faces the road beside the entrance to No. 115."
+    }
+  ],
+  "issues": [
+    "The central roof section is supported by the survey. The paired doors, material colours, plot edge and rear are estimated from the adjacent row."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/58ea6de5-5762-4e62-b6e3-85db17f18e3c",
+      "description": "The neighbouring terrace shows the middle doors and hall lights. This house is outside its frame."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

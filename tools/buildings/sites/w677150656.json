@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "4 High Street",
+      "address": "4 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.openstreetmap.org/way/677150656",
+      "windows": "The eastern lean-to carries a small light below the main range of white-framed windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "Council appraisal, paragraphs 7.18–7.19. The upper walls alternate clunch and brick bands over gault brick. Pantiles cover the main house and both lower end additions."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6464176",
+      "photographer": "John Sutton",
+      "date": "2020-05-05",
+      "description": "A clear view before scaffold work shows the garage door, the small window beside it and the upper light between the lean-to roofs. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346129",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "Looking along High Street from the junction with Horningsea Road. The right edge shows banded masonry over pale lower brickwork, white frames and a red-brown plinth. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "Looking west across the junction in November 2025. The photographer reports a new roof being fitted at Walled Cottage. Scaffolding conceals some of the striped wall. The jettied front of Musgrave Farmhouse is visible beyond. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first view from the junction showed a tall rectangular brick corner with a hipped roof, repeated grid windows and two street doors across the pair. The council photograph instead shows a gable above the garage and a small light in a break in the lean-to roof.",
+    "The red plinth and narrow white replacement frames follow the 2022 photograph. A shallow projection follows the 2022 Environment Agency surface, keeping a clear path behind the kerb. The roof work seen in November 2025 may have changed the tiles.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "geograph-7346129#streets-bw-current/fdwalled",
+    "ref-4afbbc7aa7ccdfe1#streets-bw-current/fdclunch"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-59139d015a82d683",
+  "url": "https://files.tijorifinance.com/insight/india/87/Annual%20Report/AR-11.pdf#page=49",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6ceccdc56892b068cc073164aaa55d136364e8b8f2a7bd0acbe127a58976100a",
+  "width": 1030,
+  "height": 639,
+  "views": {
+    "streets-bx/cy-410": {
+      "name": "410 Cambridge Science Park, entrance approach",
+      "targets": [
+        "w32554576"
+      ],
+      "context": [
+        "w237378905",
+        "w237378907",
+        "w53012133"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Historical view from the 2010–11 report, rendered from the left photograph on PDF page 49. The door, roof screen and upper brick corner constrain the fit. The photo predates the current forecourt. The old lettering is archival only. Source credit Dr Reddy’s Laboratories, Annual Report 2010–11, p. 47 (PDF p. 49).",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1351.09,-3444.84],
+        "view": [1340.5299352418645,-3441.7602220365775],
+        "heading": 253.741,
+        "pitch": 0.0238,
+        "rollDeg": -1.268,
+        "vfov": 61.871,
+        "zoom": 1.2803090847241962,
+        "viewSize": [1030,639],
+        "eyeHeight": 1.7905582136511828,
+        "eyeY": 8.666
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1f54fd7cb7e0f4d7264631cf2467447ae4ccc4e49f62e12ad2ba4a8f95137c0",
+          "elevation": 6.8754417863488175,
+          "absoluteEye": 8.666
+        },
+        {
+          "version": "after",
+          "sha256": "f1117ecace38cb37dd03ea86181d9afbbda4de2a82e9b455ad55fe8aa5348092",
+          "elevation": 6.8754417863488175,
+          "absoluteEye": 8.666
+        }
+      ]
+    }
+  }
+}

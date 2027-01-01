@@ -1,0 +1,52 @@
+{
+  "id": "ref-ae1c9b697299b671",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=9",
+  "aliases": [
+    "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f2a078bdfa1128f27aa03663dd18ed977eef84f0a9013f50ff88e40c97b19ec1",
+  "width": 993,
+  "height": 738,
+  "views": {
+    "streets-bw-current/pai2": {
+      "name": "Winchmore Drive, five houses beyond the bend",
+      "targets": [
+        "w178831281"
+      ],
+      "context": [
+        "w4079891"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "October 2025 draft conservation area appraisal page 9, photograph date unknown. Oblique view towards the turning head. The five brick party walls and white strip over the garages locate the elevation. The northern hedge and vehicle positions are estimated. Source credit Greater Cambridge Shared Planning.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-341.143,3045.454],
+        "view": [-349.68447261527547,3052.3853235072747],
+        "heading": 230.941,
+        "pitch": 0.09072,
+        "rollDeg": -0.23,
+        "vfov": 38.29,
+        "zoom": 2.2102923194165247,
+        "viewSize": [993,738],
+        "eyeHeight": 1.7051417316198343,
+        "eyeY": 13.173
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89d9442bc29e7a98b82b870fe201bcc63890039e8a051d9ac30b394fb24e196d",
+          "elevation": 11.467858268380166,
+          "absoluteEye": 13.173
+        },
+        {
+          "version": "after",
+          "sha256": "88921ed7ec8b5af8c8c53f8ca66deb6327c0df7f1a16db9ce9d9c3d1cb4d70e8",
+          "elevation": 11.467858268380166,
+          "absoluteEye": 13.173
+        }
+      ]
+    }
+  }
+}

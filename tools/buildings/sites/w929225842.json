@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Property Lettings via Street, Garages on Carisbrooke Road, photograph undated",
+      "source": "https://street.co.uk/platform/properties/2bbb249f-b2e7-4939-8641-8eaedf6a91c3",
+      "windows": "The photograph shows the court on the other side of the flats. Use the pale masonry, weathered blue and white up-and-over doors and dark eaves as a local comparison."
+    },
+    {
+      "name": "EA TL4060 composite, 2022, garage roofs",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof section rises from about 2.2 m over the door to 2.5 m at the rear. The 9.4 m mapped run fits about 4 doors at the local spacing."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The survey and the service lane establish the slope and facing wall. The 4 doors, colours and forecourt limits are estimates from the neighbouring court. All garages remain closed."
+  ]
+}

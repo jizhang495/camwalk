@@ -7,6 +7,38 @@
     }
   ],
   "issues": [
-    "The sides away from the river, the back and the outer part towards the yard are estimates. Ridge and eaves agree with the 2022 lidar surface."
+    "The sides away from the river, the back and the outer part towards the yard are estimates. Ridge and eaves agree with the 2022 lidar surface.",
+    "The timber eaves, column-supported balcony, chimney and wide glazed corners already identify this office from across Magdalene Bridge. There is no evidenced shop here. The interior remains private."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg",
+      "photographer": "Cmglee",
+      "date": "2011-06-22",
+      "description": "BB&C Architects from across Magdalene Bridge. The chimney sits on the brick gable, with the curved balcony below."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/contact-us/",
+      "description": "BB&C Architects gives its address as 33A Bridge Street."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09493805",
+      "description": "The registered office is also at 33A."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20241105/179/SMH3ARDXJRK00/fo8t8itg5u40yhez.pdf",
+      "description": "The 2024 plans distinguish Nos 34–37, the Warehouse and the riverside office at 33A. The proposed changes include the gate at the carriage arch."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-15588236#streets-ce/granby-river",
+    "commons-15588236#streets-ce/granby-river-4x"
   ]
 }

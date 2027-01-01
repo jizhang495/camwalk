@@ -1,0 +1,57 @@
+{
+  "id": "commons-143119747",
+  "url": "https://www.geograph.org.uk/photo/6024715",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Cambridge_-_geograph.org.uk_-_6024715.jpg"
+  ],
+  "page": 143119747,
+  "photographer": "Peter Trimming",
+  "date": "2019-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d0b0cc257f963b9a70bc1834ce9ca7a5661d6ba8b34cd940ae245a9c6d52ce63",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Cambridge_-_geograph.org.uk_-_6024715.jpg",
+  "width": 3419,
+  "height": 2280,
+  "views": {
+    "streets-cc/quay-bank-walk": {
+      "name": "Quayside · from the riverbank",
+      "targets": [
+        "w500913818"
+      ],
+      "context": [
+        "w500913666",
+        "w698217901"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Fit across the river from the estimated position by the bank, clear of the iron railings. The white range, red bay and sandstone corner set the angle. Current tenant signs follow the later operator views. Seating and moorings vary. Source credit Peter Trimming · Geograph 6024715 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-68.132,-663.042],
+        "view": [-57.247854628449254,-664.634287515165],
+        "heading": 81.677,
+        "pitch": 0.0106,
+        "vfov": 38.723,
+        "zoom": 2.1836252897363138,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6945808155238566,
+        "eyeY": 3.422
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26db8143731eca2246a29eb7cc5d730d83c67f500abb3505d857aa8bb8fbeefa",
+          "elevation": 1.7274191844761435,
+          "absoluteEye": 3.422
+        },
+        {
+          "version": "after",
+          "sha256": "4b48cdcb583260600b86f7e986397f1966425cef753dfc4f6e5515669c227374",
+          "elevation": 1.7274191844761435,
+          "absoluteEye": 3.422
+        }
+      ]
+    }
+  }
+}

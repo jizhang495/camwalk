@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { oratorStair } from './oratorRooms'
 import { triangles } from './stEdmundsChapelStone'
 import type { Foot } from './unionGarden'
 import {
@@ -278,13 +279,16 @@ export function link(k: Kit, foot: Foot) {
   const a: Vec2 = [118.1, -538.3],
     b = street.at,
     base = foot(a, b),
+    stop: Vec2 = [116.49, -536.78],
+    sill = foot(stop, stop) + 0.216,
+    low = sill + 3.158,
     w = 5.5,
     top = 10.3
   on(k, a, b, () => {
     // The stone pier beside the brick front, with the arms cut into it.
     const l = 3.95
-    face(k, rect(l, w, base, 3.15), [], lime, 0.02)
-    quad(k, [l, base, 0.02], [l, base, -1.9], [l, 3.15, -1.9], [l, 3.15, 0.02], lime)
+    face(k, rect(l, w, base, low), [], lime, 0.02)
+    quad(k, [l, base, 0.02], [l, base, -0.419], [l, low, -0.419], [l, low, 0.02], lime)
     const arms: Vec2[] = [
       [4.46, 1.2],
       [4.47, 0.85],
@@ -297,28 +301,34 @@ export function link(k: Kit, foot: Foot) {
     face(k, arms, [], '#b9aa90', 0.03)
     k.box(4.72, 0.88, 0.035, 0.09, 0.6, 0.03, lime)
     k.box(4.72, 0.96, 0.035, 0.46, 0.09, 0.03, lime)
-    // Recessed doors in dark metal.
-    flat(k, 0.1, l, base, 3.15, -1.8, 'glass:#4b5a63')
-    for (const x of [0.12, 1.1, 2.05, 3.0, 3.88])
-      k.box(x, (base + 3.15) / 2, -1.75, 0.07, 3.15 - base, 0.12, frame)
-    for (const y of [base + 0.06, base + 2.35, 3.1]) k.box(l / 2, y, -1.75, l, 0.08, 0.12, frame)
-    k.box(2.55, base + 1.1, -1.68, 0.04, 0.9, 0.05, '#c4c7c8')
-    flat(k, 0, l, base + 0.03, base + 0.031, 0, lime)
-    quad(
-      k,
-      [0, base + 0.95, 0.02],
-      [w, base + 0.95, 0.02],
-      [w, base + 0.95, -1.8],
-      [0, base + 0.95, -1.8],
-      'flags:#b9b4a8'
-    )
-    // Ceiling of the porch, from the frame back over the doors.
-    quad(k, [0, 3.15, -1.9], [l, 3.15, -1.9], [l, 3.15, -0.38], [0, 3.15, -0.38], lime)
-    // Closes the porch below its floor, where the street falls away.
-    k.box(l / 2, base + 0.46, -0.9, l, 0.92, 1.84, lime)
+    // The closed doors and return glazing on Round Church Street. The former
+    // treatment put the step well above the street and obscured the stair.
+    // https://camra.org.uk/pubs/orator-cambridge-194381
+    oratorStair(k, sill)
+    const height = low - sill,
+      pane = 'plateGlass:#8aa4a6'
+    flat(k, 0.34, l, sill, low, -0.398, pane)
+    for (const x of [0.382, 1.374, 2.397, 3.354, 3.894])
+      k.box(x, sill + height / 2, -0.368, 0.073, height, 0.118, frame)
+    for (const y of [sill + 0.047, sill + 2.213, low - 0.052])
+      k.box(2.152, y, -0.359, 3.563, 0.102, 0.143, frame)
+    k.box(2.155, sill + 2.188, -0.312, 3.554, 0.168, 0.136, frame)
+    for (const x of [1.282, 1.462]) k.box(x, sill + 1.123, -0.276, 0.039, 0.703, 0.062, 'metal:#a89e89')
+    k.box(0.227, sill + height / 2, -0.229, 0.392, height, 0.389, lime)
+    k.box(2.035, sill - 0.098, -0.236, 3.952, 0.194, 0.509, 'flags:#b7ae99')
+    // The end glass runs back to Ramanujan's measured frontage.
+    k.at(0.148, 0, 0, -Math.PI / 2, () => {
+      flat(k, -2.389, -0.309, sill, low, 0.019, pane)
+      for (const x of [-2.371, -1.314, -0.382]) k.box(x, sill + height / 2, 0, 0.081, height, 0.14, frame)
+      for (const y of [sill + 0.05, sill + 2.215, low - 0.053]) k.box(-1.362, y, 0, 2.094, 0.121, 0.134, frame)
+      k.box(-1.382, sill - 0.143, 0, 2.119, 0.286, 0.136, lime)
+    })
+    k.box(2.596, low + 0.14, -0.319, 5.063, 0.28, 0.248, lime)
+    k.box(0.245, low + 0.155, -1.384, 0.406, 0.31, 2.187, lime)
     // Projecting frame of limestone with upright fins.
-    const [x0, x1, z0, z1, low, high] = [0.25, 4.65, -0.4, 1.05, 3.2, 11.2],
-      m = (x0 + x1) / 2
+    const [x0, x1, z0, z1, high] = [0.25, 4.65, -0.4, 1.05, 11.2],
+      m = (x0 + x1) / 2,
+      landing = sill + 5.571
     k.box(m, low + 0.2, (z0 + z1) / 2, x1 - x0, 0.4, z1 - z0, lime)
     k.box(m, high - 0.22, (z0 + z1) / 2, x1 - x0, 0.44, z1 - z0, lime)
     k.box(m, high + 0.04, (z0 + z1) / 2, x1 - x0 + 0.06, 0.1, z1 - z0 + 0.06, '#3b3e41')
@@ -333,28 +343,34 @@ export function link(k: Kit, foot: Foot) {
         0.46,
         lime
       )
-    flat(k, x0, x1, low, high, z1 - 0.5, 'glass:#7f9aa0')
-    for (const y of [6.6, 7.1]) k.box(m, y, z1 - 0.47, x1 - x0, 0.09, 0.06, frame)
+    flat(k, x0, x1, low, high, z1 - 0.5, pane)
+    k.box(m, landing, z1 - 0.464, x1 - x0, 0.511, 0.063, frame)
+    k.box(m, landing + 2.794, z1 - 0.46, x1 - x0, 0.065, 0.069, frame)
     // Glass sides of the frame.
     for (const x of [x0, x1]) {
+      const end = x === x0 ? -2.389 : z0
       const p: Point[] = [
         [x, low + 0.4, z1 - 0.4],
-        [x, low + 0.4, z0],
-        [x, high - 0.4, z0],
+        [x, low + 0.4, end],
+        [x, high - 0.4, end],
         [x, high - 0.4, z1 - 0.4],
       ]
       if (x === x0) p.reverse()
-      quad(k, p[0], p[1], p[2], p[3], 'glass:#7f9aa0')
-      for (const y of [6.6, 7.1]) k.box(x, y, 0.1, 0.05, 0.09, 1.2, frame)
+      quad(k, p[0], p[1], p[2], p[3], pane)
+      k.box(x, landing, (z1 - 0.4 + end) / 2, 0.052, 0.512, z1 - 0.4 - end, frame)
+      if (x === x0) {
+        for (const z of [-1.348, -2.266]) k.box(x, (low + high) / 2, z, 0.388, high - low, 0.176, lime)
+        k.box(x, high - 0.207, -1.386, 0.395, 0.416, 2.13, lime)
+      }
       k.box(x, (low + high) / 2, z0 + 0.1, 0.08, high - low - 0.8, 0.2, lime)
     }
     // Lower stone wall that steps back to the brick front, and the block behind.
-    face(k, rect(0, w, 3.15, top), [], lime, -0.38)
-    k.box(w - 0.4, 6.4, -0.2, 0.8, 6.5, 0.4, lime)
+    k.box(w - 0.4, (top + low) / 2, -0.2, 0.8, top - low, 0.4, lime)
   })
   // The upper storeys reach back to the yellow gable, the lower ones to the yard.
   const back = (x: number, d: number) => place(street, x, d)
-  plain(k, back(-5.5, 8.6), a, 2.5, top, [], lime)
+  const side: Vec2 = [119.789, -536.628]
+  plain(k, back(-5.5, 8.6), side, 2.5, top, [], lime)
   plain(k, back(0, 8.6), back(-5.5, 8.6), 3.5, top, [], frame)
   sheet(k, [back(-5.5, 0.35), back(0, 0.35), back(0, 8.6), back(-5.5, 8.6)], top, '#7c8083')
   // Low hall of the link behind, with the glass doors towards the yard.
@@ -371,7 +387,7 @@ export function link(k: Kit, foot: Foot) {
     flatTop = 3.75
   sheet(k, yard, flatTop, '#80858a')
   const party = foot(yard[0], a)
-  plain(k, yard[0], a, party, flatTop, [], red)
+  plain(k, yard[0], side, party, flatTop, [], red)
   plain(k, yard[7], yard[0], foot(yard[7], yard[0]), flatTop, [], red)
   for (const i of [5, 6]) {
     const [p, q] = [yard[i], yard[i + 1]],

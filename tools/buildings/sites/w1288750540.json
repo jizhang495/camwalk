@@ -1,15 +1,48 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "13 and 14 Bridge Street",
       "address": "13–14 Bridge Street, Cambridge",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
-      "windows": "The view of 28 December 2022 shows cream render with sunk panels, two sashes with small iron rails, a tile mansard with two white dormers and a pale blue shopfront with its door on the left. https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg"
+      "windows": "The cream upper front with recessed panels, two sashes with small iron guards and the tiled mansard with two white dormers stands above a door on the left and three arched lights. The operator’s view shows the current blue and gold finish."
     }
   ],
   "issues": [
-    "Heights follow the lidar survey: eaves about 5.6 m and ridge about 9.8 m. The height of the stack is scaled from photographs.",
-    "The back is an estimate. The shop name of December 2022 is left out because no later photograph confirms it."
+    "Heights follow the lidar survey with eaves about 5.6 m and ridge about 9.8 m. The height of the stack is scaled from photographs.",
+    "The back is an estimate.",
+    "The measured mansard, cream render, recessed panels, tiled dormers, sashes and shared stack agree well with the current operator photograph. Keep their scale and the step between this front and the timber jetty. Add loops to the wire window guards and focus on replacing the outdated shop treatment.",
+    "PizzaExpress opened at 14–16 Bridge Street on 4 September 2025. The white fittings in the June view predate its dark joinery, projecting sign, gilded letters and warm lighting. Entering the branch remains disabled even where the branch photograph shows the door open.",
+    "Marble tables, rattan pendants, botanical finish and wall lettering follow the opening description. Table positions, lighting drops and room depth behind the glass are estimates. Four outdoor tables across both fronts and two low screens leave the entrance, adjacent bollards and through footway clear."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The timbering, school sign, frosted tailor’s windows, empty adjoining premises, neighbouring Byron sign and pavement boards. The white shopfront was repainted for PizzaExpress later that year."
+    },
+    {
+      "url": "https://locations.pizzaexpress.com/cambridge-bridge-street",
+      "description": "PizzaExpress gives 14–16 Bridge Street as its address. The shopfront spans two historic façades."
+    },
+    {
+      "url": "https://a.mktgcdn.com/p/yUH77tgV5Ntq_SWd9u71qi3jaSfwoIDO7SY2uqTjiOk/1500x1000.jpg",
+      "description": "PizzaExpress, Cambridge Bridge Street. The operator’s undated view of the blue shopfront, passage, table settings, lights and screens."
+    },
+    {
+      "url": "https://legacy-media.pizzaexpress.com/-/media/files/pdfs/press-releases/company-news/september-2025/your-marble-table-awaits---pizzaexpress-officially-opens-its-doors-on-cambridge-bridge-street.ashx#page=1",
+      "description": "PizzaExpress announced opening on 4 September 2025. The release describes the marble tables, botanical walls, gold lamps, rattan pendants and neon Pizza Lovers sign."
+    }
+  ],
+  "photoViews": [
+    "commons-173042603#streets-bw-current/brg-jetties",
+    "ref-8d83a126759b77e0#streets-bw-current/brg-arch-4x",
+    "ref-8d83a126759b77e0#streets-bw-current/brg-pizza"
+  ]
 }

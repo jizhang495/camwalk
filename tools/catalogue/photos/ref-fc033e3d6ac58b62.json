@@ -1,0 +1,51 @@
+{
+  "id": "ref-fc033e3d6ac58b62",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c6f6a571-8c16-49a4-bb75-9d208281298e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/4d471d4c6/150082904/4d471d4c6d7a30ead9877618d8486813.jpeg"
+  ],
+  "date": "2020-10-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7137af3a7312ca82f928beb5d88c6e242cef5b8b38c4ebac67a99565537e41d0",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orf19": {
+      "name": "Ring Fort Road · two open entrances at the driveway",
+      "targets": [
+        "w721248102",
+        "w721248103",
+        "w721248104"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. EXIF 7 October 2020. The wide white shutter at No. 17 is part raised in this exposure. No. 19 has a drive below the upper storeys. Foreground cars hide the thresholds. Dormers and two corner bays determine the fit. Source credit 19 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-257.710371,-3170.41297],
+        "view": [-254.3593991635331,-3180.8901350627066],
+        "heading": 17.736134,
+        "pitch": 0.135022,
+        "vfov": 51.109992,
+        "zoom": 1.6047685345985738,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5270062896421557,
+        "eyeY": 8.965656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "14bc99ba57214ce2e7eb65a8de260fddd2c080326642f2c14a8933d72607025f",
+          "elevation": 7.4386497103578435,
+          "absoluteEye": 8.965656
+        },
+        {
+          "version": "after",
+          "sha256": "fa7a05f522c5a8ea12d08f1a3ddbb364458d659f12a099c58b487a4690d080ea",
+          "elevation": 7.4386497103578435,
+          "absoluteEye": 8.965656
+        }
+      ]
+    }
+  }
+}

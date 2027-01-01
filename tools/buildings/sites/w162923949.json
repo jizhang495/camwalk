@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Purplebricks via Rightmove, Lexington Close, listing published 10 November 2026, photograph undated",
+      "address": "7 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/95306433",
+      "windows": "The upper wall has two casements with light frames beneath a pale gutter. A recessed white entrance stands at the side of the low window. Three bins and a bicycle stand on the garden side of the walk."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The measured outer gable ends just before the break in the gardens. No low extension projects out over this lawn."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 7 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192562",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the listing date is certain. The assignment uses the end wall, the number visible on the bins and the address point. Bin, bicycle and tree positions are estimates."
+  ],
+  "photoViews": [
+    "ref-a51edefcec08be86#streets-cf/plex7"
+  ]
+}

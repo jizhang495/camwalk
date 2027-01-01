@@ -1,0 +1,52 @@
+{
+  "id": "ref-3d54aa159bed15c6",
+  "url": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+  "aliases": [
+    "https://www.onthemarket.com/details/12764287/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "64499993afe0ea25524791c4d4f6be10ba9d50941bab8f6f3ba0b7421152a45e",
+  "width": 2288,
+  "height": 1470,
+  "views": {
+    "streets-bo/ctntabrum7": {
+      "name": "No. 7 Tabrum Close on the stepped southern row",
+      "targets": [
+        "w179424799"
+      ],
+      "context": [
+        "w4159710"
+      ],
+      "cameraBlock": "B802",
+      "fit": "estimated",
+      "note": "Cover photograph of the January 2023 brochure. Exposure undated. The rear gable step, entrance plan, 7 on the letter plate and the sequence of address points locate the end of the middle three on this side of the green. The camera is estimated from the step in the roof, recess and windows. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1911.63425,2682.86607],
+        "view": [-1909.9449535086703,2693.735581367324],
+        "heading": 171.16599,
+        "pitch": 0.0162,
+        "rollDeg": 0.40477,
+        "vfov": 44.07168,
+        "zoom": 1.8957858420205147,
+        "viewSize": [1144,735],
+        "eyeHeight": 1.5365274989509565,
+        "eyeY": 15.20215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3c3c78a0cde3c9637f783019db7660e7871a037d6b0cdfded811d13162a3a00",
+          "elevation": 13.665622501049043,
+          "absoluteEye": 15.20215
+        },
+        {
+          "version": "after",
+          "sha256": "051d7b38eb8ea07898985d888860cb448d3f2be1706c3bbae7281c43550d7c21",
+          "elevation": 13.665622501049043,
+          "absoluteEye": 15.20215
+        }
+      ]
+    }
+  }
+}

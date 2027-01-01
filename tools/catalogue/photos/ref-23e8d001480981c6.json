@@ -1,0 +1,51 @@
+{
+  "id": "ref-23e8d001480981c6",
+  "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiTjGIIEcpE6uW_fxO8Ku4e3lRs8NUhrWbxQkofyiyUiuAjqRwP5MNGpJ68jR6W7N27gIKH4nHBQh2cAsttRDO3z6KRooTLMW2-6ZYSRD98lK9r7ElfOPGr7iej0_gvJHB3wsU6VpqxDVo/s320/DSCN2993.jpg",
+  "date": "2018-05-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c8bea17566419ce125a9dab7d76d89bdf7c9febb775a7eff390ef9985d4dee6c",
+  "width": 320,
+  "height": 240,
+  "views": {
+    "streets-ca/pat3": {
+      "name": "Wildlife Trust Office, ten swift chambers",
+      "targets": [
+        "w459594298"
+      ],
+      "role": "support",
+      "context": [
+        "w1535787636"
+      ],
+      "cameraBlock": "B822",
+      "status": "Detail control",
+      "note": "Telephoto detail in the 18 May 2018 installation account. Embedded date 2018-05-13. The small dark slots are staggered on four levels. The fine cable run and exact fit of the cabinet below the verge are estimates. Source credit Action for Swifts.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-804.946,3393.8822],
+        "view": [-807.6226554414608,3404.5515727860497],
+        "heading": 194.0833,
+        "pitch": 0.340723,
+        "rollDeg": 0.196,
+        "vfov": 7.3732,
+        "zoom": 11.909051462517507,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7159690888285617,
+        "eyeY": 12.985
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "25d17fa491d2edc0cdcbe20e2afd05cc6e1c9b28771904649c527c95ce592e34",
+          "elevation": 11.269030911171438,
+          "absoluteEye": 12.985
+        },
+        {
+          "version": "after",
+          "sha256": "994209fa6cb9597da6dc81dcd3f129115cfc7adddeceb6d02276efa5bc2c4d5e",
+          "elevation": 11.269030911171438,
+          "absoluteEye": 12.985
+        }
+      ]
+    }
+  }
+}

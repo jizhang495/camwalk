@@ -1,0 +1,61 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Anchor Road",
+      "address": "2 Anchor Road, Trumpington, Cambridge",
+      "source": "https://www.bricksandlogic.co.uk/place/street/anchor-road-trumpington-cambridge-cb2",
+      "windows": "A pale brick pair with No. 4. Tall casements over a hooded private entrance. Four smaller upper lights at the rear, facing the garden and the enclosed cycle store."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bricksandlogic.co.uk/place/street/anchor-road-trumpington-cambridge-cb2",
+      "description": "Bricks & Logic, Anchor Road, CB2 9GD. Twelve house addresses, Nos. 1–12. Numbering on each side follows the mapped addresses."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/#/photos/20",
+      "description": "haart Cambridge, Deacon Drive gallery, photograph 20. The garden view shows the upper storeys and rear casements of the first pairs on Anchor Road, downpipes on the returns, the lamp and the height of the buff wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "description": "Rightmove, 14 Maythorpe Road. Three-storey buff pair nearby, with narrow side light, wider casement over the door and small front beds. Used to estimate the unseen street faces."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove, 16 Maythorpe Road. Nearby precedent for the upstairs flank lights, paved side drive and board gate."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Cambridge Joint Development Control Committee, phases 10 and 11, sections 8.22–8.26. Repeated three-storey forms and several brick palettes. The plan predates completion."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=17",
+      "date": "2017-03-15",
+      "description": "The same committee report, sections 8.43 and 8.47. Three-storey houses on the side streets were planned with tandem parking and a timber cycle store in each garden."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    },
+    {
+      "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "description": "OS OpenMap Local, October 2026. Generalised street and building outlines, used for independent checks. Contains OS data © Crown copyright and database rights 2026."
+    }
+  ],
+  "issues": [
+    "The previous view across the lawn looked through an open boundary to two-storey sash windows and low ventilation grilles. The photograph shows dark casements on taller, flat-topped pairs behind a brick wall.",
+    "The taller-looking parapet at the right of the photograph belongs to the nearer pair. Two full window columns locate its rear wall.",
+    "The rear photograph, the 4.49 m gables across the lane and a separate check against OpenMap Local support about 9 m for the pair. The position of the shared front corner stays on the mapped party line.",
+    "The east-facing doors, upper casements, planting and drive paving are estimates by comparison with 14–16 Maythorpe Road. The rear gate, timber cycle store and parking positions are estimated. Keep the private doors and gate closed."
+  ],
+  "photoViews": [
+    "ref-c23ae190841dfd33#streets-cf/anchorwalls"
+  ]
+}

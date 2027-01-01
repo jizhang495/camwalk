@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "204 Green End Road",
+      "address": "204 Green End Road, Cambridge CB4 1RL",
+      "source": "https://www.onthemarket.com/details/17580813/",
+      "windows": "The edge of the Bidwells photograph shows a pale gable below grey roof tiles, a dark verge and a small section of the upper wall."
+    }
+  ],
+  "issues": [
+    "The mapped outline and roof survey place the detached house. Only the upper corner is clear. The projection of the gable, entrance, lower windows and drive are estimates. The house remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.zoopla.co.uk/house-prices/cambridgeshire/chesterton/green-end-road/cb4-1rl/",
+      "description": "The address list records No. 204 as detached and Nos. 206, 206A and 206B as end, middle and end houses respectively."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090319/Agenda/Item%203.3%20-%20208%20Green%20End%20Road.pdf",
+      "description": "The council’s March 2009 report on the adjoining scheme records the detached house and the terrace of three under construction at the former No. 204."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface model locates the ridge and the step in roof height along the frontage."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

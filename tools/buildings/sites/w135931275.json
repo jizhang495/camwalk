@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Novo Dental Care",
+      "address": "196 Green End Road, Cambridge CB4 1RL",
+      "source": "https://novodentalcare.co.uk/gallery/",
+      "windows": "Three glazed lights and a projecting sign face the service drive. The desk, pale counter, monitor and illuminated name sit against the timber slats behind the entrance. Four more bays turn towards Green End Road below a recessed balcony, tall paired windows and projecting brick headers."
+    }
+  ],
+  "issues": [
+    "The two mapped houses and their old pitched roofs predate the completed corner building. The elevated letting photograph shows the commercial shell before occupation. The practice gallery confirms the later doorway, sign and reception. Neither source dates its photographs.",
+    "The practice door stays shut in play. The desk depth, display lighting, partition positions and rear screens are estimates. Treatment rooms and private apartments remain inaccessible. The separate apartment door has a walkable recess."
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17580813/",
+      "description": "The completed building in the Bidwells letting photograph establishes the brick curve, upper glazing, zinc cladding, cycle stands and low roof silhouette."
+    },
+    {
+      "url": "https://www.cqc.org.uk/location/1-26119291395",
+      "description": "The Care Quality Commission registered Akeman Dental Ltd at 196–198 Green End Road on 20 January 2026."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b17374/29%20Mar%20Plans%20Pack%2029th-Mar-2023%2010.00%20Planning.pdf?T=9#page=6",
+      "description": "The council drawings for 22/05100/FUL set out the entrance recess, apartment windows and curved wall. The footprint depth is fitted between the present service lane and cycle path."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s62236/22%2005100%20FUL%20-%20196%20Green%20End%20Road%20Committee%20Report%20Final.pdf",
+      "description": "The March 2023 report gives approximate storey heights and the setback by the neighbouring pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-696945e437084d33#streets-ca/ger-novo",
+    "ref-a1a8bd37af6c8546#streets-ca/ger-novo-door"
+  ]
+}

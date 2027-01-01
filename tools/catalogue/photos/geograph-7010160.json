@@ -1,0 +1,56 @@
+{
+  "id": "geograph-7010160",
+  "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7010160.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7010160"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "217cfa9181cc428dd0522224eec138e0c52743ecce01af88d621fef2946fb281",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bu/pad1": {
+      "name": "Sole & Duck, south drive and tiled hip",
+      "targets": [
+        "w178831293"
+      ],
+      "context": [
+        "w45132758",
+        "w4079892"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "28 October 2021, Geograph 7010160. The southern approach aligns the tall twin pots, off-centre hip, pale sign field and arched recesses on the charcoal wing. The neighbouring boundary and foreground car park remain estimates. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-324.091,3049.446],
+        "view": [-324.0904240413471,3038.4460000150784],
+        "heading": 0.003,
+        "pitch": 0.05735,
+        "rollDeg": 0.564,
+        "vfov": 50.434,
+        "zoom": 1.6293977951812015,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.8620501042008364,
+        "eyeY": 13.697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a9a0c8c254301b5c70fdac5c9829a463279d2e40f5401cc0c616f2cd0679cd4",
+          "elevation": 11.834949895799163,
+          "absoluteEye": 13.697
+        },
+        {
+          "version": "after",
+          "sha256": "46a65e7b8a8789e6eab549d9fc1c459fbd86a696c5812e9491c6f8f104480077",
+          "elevation": 11.834949895799163,
+          "absoluteEye": 13.697
+        }
+      ]
+    }
+  }
+}

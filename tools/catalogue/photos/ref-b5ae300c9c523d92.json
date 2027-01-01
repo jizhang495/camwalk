@@ -1,0 +1,50 @@
+{
+  "id": "ref-b5ae300c9c523d92",
+  "url": "https://www.princebuild.co.uk/wp-content/uploads/2026/07/WhatsApp-Image-2026-01-23-at-12.34.28-768x1024.jpeg",
+  "aliases": [
+    "https://www.princebuild.co.uk/case-study/cambridge-science-park-full-refurbishment/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "58cd2714dc8b603500f39556acc29ba9e5809821f5c90a1e4a84fcc4288a4ba6",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-cg/cy-332-lift": {
+      "name": "332 Cambridge Science Park, the upper landing and lift",
+      "targets": [
+        "w32554638"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "Princebuild, refurbishment completed December 2025. The photograph was uploaded in July 2026. The upper treads, lift, glass rail and portholes locate this private comparison. Placement in the rear stair is inferred from the photographs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1672.756,-3350.489],
+        "view": [1668.5722111053492,-3340.3157060159947],
+        "heading": 202.35502,
+        "pitch": -0.621927,
+        "rollDeg": 1.9493,
+        "vfov": 98.655361,
+        "zoom": 0.6593606297204657,
+        "viewSize": [768,1024],
+        "eyeHeight": 5.812953665012121,
+        "eyeY": 11.9724
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c1c33272c96a79028e4f134db9c3ad45074842443f7b0ff38fbd3631d49e952",
+          "elevation": 6.159446334987879,
+          "absoluteEye": 11.9724
+        },
+        {
+          "version": "after",
+          "sha256": "b01f92eda9035fd7da09dde3a68c42e3fea9295bf2ea0058b31b64ec3e1f564f",
+          "elevation": 6.159446334987879,
+          "absoluteEye": 11.9724
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-c1f8f000cbf433e9",
+  "url": "https://www.rgcarter-construction.co.uk/project/perse-school-cambridge/",
+  "aliases": [
+    "https://www.rgcarter-construction.co.uk/wp-content/uploads/2019/01/Perse-School-Cambridge.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "66a5b54163717e689a7cc21e45f2aea914e2243aa4978ba06660d2a8a2e15d1f",
+  "width": 1300,
+  "height": 530,
+  "views": {
+    "streets-bc/phac-court": {
+      "name": "The Perse · Peter Hall and courtyard seating",
+      "targets": [
+        "w648181527"
+      ],
+      "context": [
+        "w648181531"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "Wider contractor photograph. Fitted independently at the west and east corners of both ventilators, the transom and entrance piers. The 2019 upload directory does not date the exposure. Source shows an evening performance setup. Use the school-day furnishings for the game. Source credit R G Carter Construction · Perse School, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452.744,2622.713],
+        "view": [1456.850784204792,2632.9176226532527],
+        "heading": 158.078,
+        "pitch": 0.13944,
+        "vfov": 35.2148,
+        "zoom": 2.417837633848182,
+        "viewSize": [1300,530],
+        "eyeHeight": 1.62,
+        "eyeY": 12.365977747261525
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "03132475ae03329c06236d4fe25e2a1025e139411130b14ea317d24b253b50af",
+          "elevation": 10.745977747261524
+        },
+        {
+          "version": "after",
+          "sha256": "ccce4f00041264c88e516d4efec6732fd936791736677fcc25c57232565c5c98",
+          "elevation": 10.745977747261524,
+          "absoluteEye": 12.365977747261525
+        }
+      ]
+    }
+  }
+}

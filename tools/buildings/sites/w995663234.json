@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "16 Maythorpe Road",
+      "address": "16 Maythorpe Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "windows": "Three floors, divided tall lights, thin metal coping and a hood over each door and narrow ground-floor casement."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove · 16 Maythorpe Road, Cambridge. Two narrow upper lights on the side of the corner house. The driveway ends at a wall and board gate. The shorter houses, kerb and lamp are also visible on the right."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+      "description": "Rightmove · 14 Maythorpe Road, Cambridge. A pair of pale three-storey houses, dark full-height lights over the doors, low planting and a lamp at the start of the lower brick run. The next roofs carry solar panels."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/166655960",
+      "description": "Bidwells particulars, 16 Maythorpe Road. Three storeys, entrance hall, study, garden and shed, with a drive next to the house."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The camera across the branch road showed two storeys, two shallow hipped roofs and doors opening straight onto the pavement. The photographs show three storeys, a common parapet, narrow beds and a paved drive along No. 16.",
+    "The left and right openings, light planting, dark drip cap and narrow pavement follow the views at both 14 and 16. The wall at the end of the drive, small upstairs flank windows and meter boxes are visible at 16. The shed is described by the agent. Its position and the rear openings are estimated.",
+    "The brick shade and depth of the stone trim are estimated from the reference photographs. Doors and board gates remain private."
+  ],
+  "photoViews": [
+    "ref-2162fb45de6b602a#streets-ca/may16",
+    "ref-c3bb12fb363fea5f#streets-ca/may14"
+  ]
+}

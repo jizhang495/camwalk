@@ -1,0 +1,95 @@
+{
+  "id": "ref-aef0c25791e245c0",
+  "url": "https://www.onthemarket.com/details/17149609/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17149609/1565985278/image-26-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aef0c25791e245c0d03398278790fd41bce5ee6e36d7e42f12a58757822ce597",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/highfielddormer": {
+      "name": "Highfield Avenue rear dormer and garden room",
+      "targets": [
+        "w170739142",
+        "w170739114",
+        "w170739093"
+      ],
+      "context": [
+        "w4075971",
+        "w4075970"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Aerial garden comparison of the 2025 loft conversion. Fitted to the broad dormer, stair window, pitched garden room and chimney positions. This exterior comparison leaves all private access restrictions in place. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [551.03,-2048.35],
+        "view": [558.4888427406747,-2040.2650964773916],
+        "heading": 137.306475,
+        "pitch": -0.395497,
+        "rollDeg": -0.038017,
+        "vfov": 53.044307,
+        "zoom": 1.5375307947498906,
+        "viewSize": [1024,768],
+        "eyeHeight": 11.550530712902546,
+        "eyeY": 18.8725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "893109994aa5826e9f039de4808bc84b5b057a80c375d79ae6ff5773efcb0ede",
+          "elevation": 7.321969287097453,
+          "absoluteEye": 18.8725
+        },
+        {
+          "version": "after",
+          "sha256": "89e97a78bf4affd59270112404578d22d6ae01c712e9536315adc095c3832fc8",
+          "elevation": 7.321969287097453,
+          "absoluteEye": 18.8725
+        }
+      ]
+    },
+    "streets-cd/highfielddormer-4x": {
+      "name": "No. 45 from the garden, lower return and stair light",
+      "targets": [
+        "w170739142"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same aerial view. Photograph date unknown. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [551.03,-2048.35],
+        "view": [558.4888427406747,-2040.2650964773916],
+        "heading": 137.306475,
+        "pitch": -0.395497,
+        "rollDeg": -0.038017,
+        "vfov": 14.223643,
+        "zoom": 6.15012328466623,
+        "viewSize": [1024,768],
+        "eyeHeight": 11.550530712902546,
+        "eyeY": 18.8725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a5af59ad96a3e903d95278a0563b1bf7d276bfa1467d26175d8a6fd0adcc1f6",
+          "elevation": 7.321969287097453,
+          "absoluteEye": 18.8725
+        },
+        {
+          "version": "after",
+          "sha256": "d63bd89dcaf0f61eb8c30b2f8d9a80ad1c63078309d1ab472b0678a65be98698",
+          "elevation": 7.321969287097453,
+          "absoluteEye": 18.8725
+        }
+      ]
+    }
+  }
+}

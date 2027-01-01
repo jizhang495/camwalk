@@ -1,0 +1,52 @@
+{
+  "id": "ref-c88bf00f6a5dd0e7",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,320,263",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7451ec507eeb13bd01bb080600304316785f89c30dc2769f2bd7370c700df3c9",
+  "width": 227,
+  "height": 150,
+  "views": {
+    "streets-by/fdpost": {
+      "name": "The former Post Office and the mansard next door",
+      "targets": [
+        "w211713413",
+        "w211713398",
+        "n8920619731"
+      ],
+      "context": [
+        "w3702267",
+        "w211713411",
+        "n383712916"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Image Im2 (37 0 R), PDF page 9 of the 2006 appraisal. Sight the line of the two eastern windows, ridge stacks and the roof of No. 17 beyond the former shop. The 2022 kiosk view shows a defibrillator. The retail fascia, parked cars and roadside fittings in the old image may have changed. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 7.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3717.3274,-1858.1196],
+        "view": [3707.1344586521686,-1853.9839081981768],
+        "heading": 247.9156,
+        "pitch": 0.11471,
+        "vfov": 41.35403,
+        "zoom": 2.033138255184649,
+        "viewSize": [1092,722],
+        "eyeHeight": 1.3442602746367438,
+        "eyeY": 8.9506
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d905de64b9e80e164609d02141c7fbfa9bdb630c3c7218a3c9494c4fc01790d",
+          "elevation": 7.606339725363256,
+          "absoluteEye": 8.9506
+        },
+        {
+          "version": "after",
+          "sha256": "a3d24fc00092893ae1c80a692c6cde6a525aded96ca6ed5764cf1ac58d4c8b3c",
+          "elevation": 7.606339725363256,
+          "absoluteEye": 8.9506
+        }
+      ]
+    }
+  }
+}

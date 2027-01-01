@@ -1,12 +1,57 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "The Mitre, 17–18 Bridge Street",
       "source": "https://www.geograph.org.uk/photo/7513190",
-      "windows": "The photograph of 3 April 2023 shows the white front with its bay rhythm, the pub front and the dark covered way with two lamps at the left end."
+      "windows": "The tall three-bay house stands beside the lower bar range. Their brick upper walls meet the same black pub front. A covered way lit by two lanterns starts at its left end."
     }
   ],
   "issues": [
-    "The covered way leads to Blackmoor Head Yard on the mapped path. Its bend, side walls and depth are estimates. The rear range follows the 2022 lidar surface."
+    "The covered way leads to Blackmoor Head Yard on the mapped path. Its bend, side walls and depth are estimates. The rear range follows the 2022 lidar surface.",
+    "Keep the stepped parapets, tall stacks, sash spacing, lamps and mapped public walk. The high wrought-iron guards and hanging mitre were missing. The upper stack facing the lower roof has a projecting breast and a capped head in the June 2025 view. Its shoulders, the new guard rails and the gold sign are scaled from that photograph.",
+    "The initial windows showed a shallow row of seats and pendants. Retain their warm palette and expand the scene to one room, with high tables, roller blinds, left seating and a bar on the right. Their dimensions and the fireplace position are estimates. The dark panelled entrance remains closed and the signs stay clear of the way to the yard.",
+    "The two tables and low screen are estimates from the Bridge Street photographs. The screen stands between the front tables and the walking line."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_Buildings_on_the_Eastern_side_of_Bridge_Street_-_geograph.org.uk_-_7513190.jpg",
+      "date": "2023-04-03",
+      "description": "Sandy Gerrard, Geograph 7513190. The three houses seen together from across Bridge Street, with the two pub fronts, covered passage and corner shop."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126261_II_THE_MITRE_PUBLIC_HOUSE,_17_AND_18,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The projecting sign and its brackets, iron guards, window blinds, fascia lettering, entrance panels, boards in the covered way and low pavement screen."
+    },
+    {
+      "url": "https://www.nicholsonspubs.co.uk/restaurants/eastofengland/themitrecambridge/",
+      "description": "Nicholson’s, The Mitre. The operator identifies the present pub and the two former inns."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/mitre-cambridge-131222",
+      "description": "CAMRA, Cambridge branch. Description of the pub, its layout and history."
+    },
+    {
+      "url": "https://www.pubsgalore.co.uk/pubreviews/2654/",
+      "date": "2024-04-10",
+      "description": "Strongers, Pubs Galore. High window tables, left seating and fireplace, and right-hand counter with four hand pumps."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8247188",
+      "date": "2026-02-04",
+      "description": "John Sutton, Bridge Street on a February afternoon. Beyond St Clement’s, the projecting signs and outdoor seating are still visible. The view is too distant to read small lettering."
+    }
+  ],
+  "photoViews": [
+    "commons-163164193#streets-by/bhc-bridge",
+    "commons-173042215#streets-by/bhc-nicholsons",
+    "commons-173042215#streets-by/bhc-nicholsons-4x"
   ]
 }

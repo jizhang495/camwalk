@@ -1,10 +1,11 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { deck } from '../regional/accordiaParts'
-import { band, envelope, graphite, louvres, panes, silver } from '../regional/babbageParts'
-import { threshold } from '../regional/placeParts'
+import { band, envelope, louvres, silver } from '../regional/babbageParts'
+import { foundationLevel } from '../foundations'
 import { panel, reveal, sheet } from '../regional/westCambridgeLabs'
 import { drumBands, drumWindows } from './cebDrum'
+import { cebEntry } from './cebEntry'
 import type { BuildingDetail } from './types'
 
 // The west drum opposite Materials Science wraps from edge 18 through 0
@@ -143,54 +144,42 @@ const detail: BuildingDetail = {
   eaves,
   roofRise: 0,
   mass(k, site) {
-    envelope(k, site, eaves, copper, (face, i) => {
-      const { w } = face
-      if (i >= 18 || i < 5) {
-        drumWindows(k, i, w)
-        if (i === 20) {
-          // The steps w603618789 meet W111-A at the join of two chords
-          // (OSM n4290628491, 26 Dec 2026). Bisect the 0.44 rad turn.
-          const u = -w / 2
-          k.at(u, threshold(k, site, face, u), 0, -0.22, () => {
-            k.box(0, 1.94, -0.081, 1.664, 3.958, 0.34, graphite)
-            panel(k, 0, 1.214, 0.106, 1.04, 2.329, 'glass:#30464e')
-            panel(k, 0, 3.182, 0.104, 1.536, 1.299, panes)
-            for (const s of [-1, 1]) {
-              k.box(s * 0.554, 1.217, 0.141, 0.068, 2.46, 0.124, silver)
-              panel(k, s * 0.69, 1.214, 0.114, 0.154, 2.334, panes)
-            }
-            k.box(0.381, 1.093, 0.176, 0.036, 0.56, 0.126, silver)
-            k.box(0, 2.429, 0.151, 1.67, 0.159, 0.164, silver)
-            k.box(0, 2.786, 0.47, 3.97, 0.233, 1.87, graphite)
-            k.sign(
-              0,
-              2.786,
-              1.418,
-              3.901,
-              0.215,
-              'Department of Chemical Engineering and Biotechnology',
-              '#303b41',
-              '#f1eee1'
-            )
-          })
+    envelope(
+      k,
+      site,
+      eaves,
+      copper,
+      (face, i) => {
+        const { w } = face
+        if (i >= 18 || i < 5) {
+          drumWindows(k, i, w)
+          return
         }
-        return
-      }
-      panel(k, 0, (roof + eaves) / 2, 0, w, roof - eaves, copper)
-      if (i <= 7) cladding(k, w, i)
-      else if (i === 8 || i === 14) laboratory(k, w, i === 8)
-      else if (w > 5) {
-        const n = Math.max(1, Math.round(w / 5))
-        for (let j = 0; j < n; j++) {
-          const u = w * ((j + 0.5) / n - 0.5)
-          if (i === 9 && j % 3 === 1) louvres(k, u, 2.11, w / n - 0.73, 3.22, 14)
-          else band(k, u, 2.14, w / n - 0.66, 2.81, 3)
-          for (const y of [6.52, 10.9]) band(k, u, y, w / n - 0.87, 2.74, 3)
-          for (const s of [-1, 1])
-            k.box(u + s * ((w / n) * 0.46), 7.14, 0.12, 0.156, 13.27, 0.313, 'metal:#b46e52')
+        panel(k, 0, (roof + eaves) / 2, 0, w, roof - eaves, copper)
+        if (i <= 7) cladding(k, w, i)
+        else if (i === 8 || i === 14) laboratory(k, w, i === 8)
+        else if (w > 5) {
+          const n = Math.max(1, Math.round(w / 5))
+          for (let j = 0; j < n; j++) {
+            const u = w * ((j + 0.5) / n - 0.5)
+            if (i === 9 && j % 3 === 1) louvres(k, u, 2.11, w / n - 0.73, 3.22, 14)
+            else band(k, u, 2.14, w / n - 0.66, 2.81, 3)
+            for (const y of [6.52, 10.9]) band(k, u, y, w / n - 0.87, 2.74, 3)
+            for (const s of [-1, 1])
+              k.box(u + s * ((w / n) * 0.46), 7.14, 0.12, 0.156, 13.27, 0.313, 'metal:#b46e52')
+          }
         }
+      },
+      undefined,
+      (face, i) => {
+        if (i !== 19 && i !== 20) return false
+        // Both chords beside n4290628491 are open below the soffit.
+        // Leave out the generic backing as well as the blind lower lights.
+        drumWindows(k, i, face.w)
+        return true
       }
-    })
+    )
+    cebEntry(k, foundationLevel(site))
     labRoof(k, site.points.slice(5, 18))
     drumBands(k, site.points)
     return true

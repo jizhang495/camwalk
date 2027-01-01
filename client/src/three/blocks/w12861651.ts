@@ -1,4 +1,5 @@
 import { pavilion } from '../regional/mathsCentreParts'
+import { outerEntrance } from './mathsPavilionDoors'
 import type { BuildingDetail } from './types'
 
 // Pavilion D, north of the common room.
@@ -12,7 +13,7 @@ const model: BuildingDetail = {
   eaves: 7.9,
   roofRise: 0,
   mass(k, site) {
-    pavilion(k, site)
+    pavilion(k, site, outerEntrance('D'))
     return true
   },
 }

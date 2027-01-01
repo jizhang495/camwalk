@@ -1,0 +1,52 @@
+{
+  "id": "ref-ee951775aa008a22",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e560b8fff/157921643/e560b8fff49c5a554e893ee4088c7dc4_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "626d268c005796c6d26a2c1e16eb796c3dc79cbb1155812f67aa51c84ad5c7a9",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-28": {
+      "name": "Green End Road at No. 28",
+      "targets": [
+        "w131219892",
+        "w876585939",
+        "w131219854"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Listed February to June 2025. The front bays differ, with render between the windows of No. 28 and red tiles next door. Estimate from the shared eaves, stack and low brick wall. The photo date is unknown. Source credit haart via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2023.1579,-2472.5123],
+        "view": [2032.5631852761755,-2478.2167376474595],
+        "heading": 58.7626,
+        "pitch": 0.00228,
+        "vfov": 48.0712,
+        "zoom": 1.7205667330074297,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.999328589930565
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cd05242c60938156e4460222e13247c2540efc445be12022cd36e9ec3fa4944",
+          "elevation": 4.379328589930565
+        },
+        {
+          "version": "after",
+          "sha256": "d3805cc4a069bd97f36ec1bf9eef5e67ebd45a264233b4dd88d166584d42458f",
+          "elevation": 4.379328589930565,
+          "absoluteEye": 5.999328589930565
+        }
+      ]
+    }
+  }
+}

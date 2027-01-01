@@ -1,0 +1,54 @@
+{
+  "id": "ref-ac5c025d98105336",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a3043af5-fe97-4c30-b3ad-d06a435680cb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/092ae5feb/145387613/092ae5feb1b7bdc596fe072f4d45d932_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c4b946e8f11fdd71e06c2ec1d4575e508368accefe0a8623de1385c6978b7520",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel7": {
+      "name": "Belmore Close, projecting garage and gable at the bend",
+      "targets": [
+        "w163129726"
+      ],
+      "context": [
+        "w4076109",
+        "w163129725",
+        "w932155229",
+        "w28621564"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The asymmetric dark panel ends over two wide windows. The larger front projection, tiled hip and upper side return match the 2022 roof profile. The sale archive associated with the 2024 transaction has no camera date. Source credit Rightmove, 7 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.8101,-2082.7898],
+        "view": [-414.0045820548529,-2093.7247537091216],
+        "heading": 353.766,
+        "pitch": 0.11621,
+        "vfov": 56.8024,
+        "zoom": 1.4190705379393984,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.4901483371019388,
+        "eyeY": 10.7939
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc3e5ce0f8be57c5c5b78ecbaf9c3913cbf2c0f07c4ed4a1c10f4ef25cf8bd09",
+          "elevation": 9.303751662898062,
+          "absoluteEye": 10.7939
+        },
+        {
+          "version": "after",
+          "sha256": "7c80a509caefb858a2231422e34e7fa30a762fd2ede53fbbc488674e9ea6e1e9",
+          "elevation": 9.303751662898062,
+          "absoluteEye": 10.7939
+        }
+      ]
+    }
+  }
+}

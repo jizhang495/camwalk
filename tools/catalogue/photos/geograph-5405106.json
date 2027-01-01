@@ -1,0 +1,61 @@
+{
+  "id": "geograph-5405106",
+  "url": "https://commons.wikimedia.org/wiki/File:Avalon_Way_-_Bead_Road_-_geograph.org.uk_-_5405106.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5405106"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2016-08-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "723f14ae24c324dd40e7003dcaa3c99a3d13338ebd27606aae2533caf8dbe269",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ca/pav2": {
+      "name": "Avalon Way at Bead Road",
+      "targets": [
+        "w389554566",
+        "w389554556",
+        "w389554544"
+      ],
+      "context": [
+        "w389554565",
+        "w389554552",
+        "w389554554",
+        "w375514455",
+        "w375514456"
+      ],
+      "cameraBlock": "B819",
+      "fit": "estimated",
+      "note": "August 2016 westward view from the junction. The narrow landing light and ridge on the end gable at No 8 set the reverse fit. The opposite pair, brick return, signposts and junction are secondary checks. Prefer 2023 planting and roof details. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-771.9821,3538.5804],
+        "view": [-780.851014932439,3532.0733001912404],
+        "heading": 306.2674,
+        "pitch": 0.031355,
+        "rollDeg": -1.0323,
+        "vfov": 62.3055,
+        "zoom": 1.2693687281377564,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.781340241295105,
+        "eyeY": 12.797
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "62a10248e83741d2b3dfcc7188f598b844ec333d379d0f9e1bcefef56c72d20b",
+          "elevation": 11.015659758704896,
+          "absoluteEye": 12.797
+        },
+        {
+          "version": "after",
+          "sha256": "847cd9e2eca6e41ed6c56fd48cec38d0b11d8117e65448802c19a83c9d565e48",
+          "elevation": 11.015659758704896,
+          "absoluteEye": 12.797
+        }
+      ]
+    }
+  }
+}

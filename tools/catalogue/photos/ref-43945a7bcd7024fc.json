@@ -1,0 +1,51 @@
+{
+  "id": "ref-43945a7bcd7024fc",
+  "url": "https://www.rightmove.co.uk/house-prices/details/867ce956-a266-4df6-ab0e-2abd9626eab0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f7ce645b5/88995872/f7ce645b5c863737117f0f58a3aa03ec_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "375ae145d014d2ec010c2e6458479fbeb43b80ee53b1b01303dadc5df849d200",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-36": {
+      "name": "Green End Road at No. 36",
+      "targets": [
+        "w876585937",
+        "w131219879"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Listing from 2020. Both front bays stand below a shared gable. The garage side, bay roofs and gravel strip guide the oblique fit. Temporary signs and movable bins are not reliable address evidence. Source credit Purplebricks via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2038.5454,-2446.0706],
+        "view": [2049.345978996717,-2448.15566434809],
+        "heading": 79.0734,
+        "pitch": 0.04927,
+        "vfov": 42.7357,
+        "zoom": 1.9612263822220888,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.6935175552070145
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8bdbeae5721b53b46cef4eeec4ab66b4701e52bac3cef35ce8bd00693910d7f7",
+          "elevation": 4.073517555207014
+        },
+        {
+          "version": "after",
+          "sha256": "01453b7d20a36130c70d46b503812eca4486305e8a51485dd21a27063b8f92b7",
+          "elevation": 4.073517555207014,
+          "absoluteEye": 5.6935175552070145
+        }
+      ]
+    }
+  }
+}

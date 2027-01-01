@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "14 Green End Road",
+      "address": "14 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2",
+      "windows": "A light half-glazed door under a flat hood, pale render and part of a broad low bay are visible beyond the low dividing wall. A red car sits on the gravel."
+    }
+  ],
+  "issues": [
+    "Right edge of the undated 2025 listing photograph at No. 12. The continuation of the bay and upper window, depth of paving and rear openings are inferred."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-111483b71259a09f#streets-bm-current/ger-12"
+  ]
+}

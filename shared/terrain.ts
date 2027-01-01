@@ -2,6 +2,10 @@ import survey from './terrainData.json'
 import { hauserTerrain } from './hauserTerrain'
 import { settleLanding } from './landingTerrain'
 import { settleTrinityBank } from './trinityTerrain'
+import { settleChestertonBank } from './chestertonTerrain'
+import { newmarketGrid, newmarketHeights } from './newmarketTerrain'
+
+export { chisholmCut } from './newmarketTerrain'
 
 // The river is the vertical origin for every world pose. Only the offline
 // survey needs the national grid or an absolute height above Ordnance Datum.
@@ -18,6 +22,8 @@ export const terrainGrids = survey.grids.map(({ x, z, step, width, height, paren
   east: x + (width - 1) * step,
   south: z + (height - 1) * step,
 }))
+// Newmarket Road was surveyed before the Chisholm Trail underpass opened.
+terrainGrids.push(newmarketGrid)
 
 type Grid = (typeof terrainGrids)[number]
 // Include one more parent cell north of the pond. The original inset
@@ -38,6 +44,8 @@ for (let i = 0; i < alphabet.length; i++) digit[alphabet.charCodeAt(i)] = i
 // only a few centimetres, so a single printable digit suffices.
 function decode(index: number) {
   const grid = terrainGrids[index]
+  if (grid === newmarketGrid)
+    return (decoded[index] = newmarketHeights((x, z) => sample(grid.parent, x, z)))
   const { width, height, step, z: north, data } = survey.grids[index]
   const levels = new Float32Array(width * height)
   let p = 0
@@ -65,6 +73,7 @@ function decode(index: number) {
   if (p !== data.length) throw Error('Terrain grid dimensions do not match survey')
   if (grid === forum) return (decoded[index] = hauserTerrain(grid, levels, (x, z) => sample(grid.parent, x, z)))
   settleTrinityBank(grid, levels)
+  settleChestertonBank(grid, levels)
   return (decoded[index] = levels)
 }
 

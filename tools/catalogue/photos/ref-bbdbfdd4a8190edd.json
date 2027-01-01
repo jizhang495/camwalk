@@ -1,0 +1,89 @@
+{
+  "id": "ref-bbdbfdd4a8190edd",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "afcfda9091c194a0686afedf7b6938264392661c22eeff8526fbb2b1f36c5544",
+  "width": 591,
+  "height": 442,
+  "views": {
+    "streets-bk/phr-pair": {
+      "name": "Huntingdon Road, 301 and 303 from the garden approach",
+      "targets": [
+        "w500946414",
+        "w500946415"
+      ],
+      "context": [
+        "w4195894",
+        "w822294667"
+      ],
+      "cameraBlock": "B227-U6",
+      "fit": "estimated",
+      "note": "Link only. Local PNG rendering of the left-hand photo on PDF page 112. The report dates the No.303 building inspection to 20 August 2024 but gives no separate exposure date. The camera fits two cross gables, a deep shared tiled slope and the high centre stack using the 1 m Environment Agency composite. Property boundaries and the camera position within the garden are estimates. Source credit MD Ecology, Eddington environmental statement, September 2025, volume 3 part 3, PDF p.112, left photograph on assessment sheet 21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2679.0715,-2869.3251],
+        "view": [-2668.075204624449,-2869.6105610544996],
+        "heading": 88.51295,
+        "pitch": 0.18686,
+        "vfov": 51.1656,
+        "zoom": 1.6027695468409509,
+        "viewSize": [1182,884],
+        "eyeHeight": 1.62,
+        "eyeY": 12.809167751681805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce5d2c85fbfbcba80f29c885ba8fb1bca87704cd7c823118fbd35ee265d60b3f",
+          "elevation": 11.189167751681804
+        },
+        {
+          "version": "after",
+          "sha256": "f3980f6d20fa416637bcdcede55b5be91f8566cb60ab055e42f787fd167580ae",
+          "elevation": 11.189167751681804,
+          "absoluteEye": 12.809167751681805
+        }
+      ]
+    },
+    "streets-bk/phr-pair-4x": {
+      "name": "Huntingdon Road, nearer gable and eaves at 4×",
+      "targets": [
+        "w500946414",
+        "w500946415"
+      ],
+      "role": "support",
+      "context": [
+        "w4195894",
+        "w822294667"
+      ],
+      "cameraBlock": "B227-U6",
+      "status": "Zoom control",
+      "note": "Link only. Local PNG rendering of the left-hand photo on PDF page 112. The report dates the No.303 building inspection to 20 August 2024 but gives no separate exposure date. The camera fits two cross gables, a deep shared tiled slope and the high centre stack using the 1 m Environment Agency composite. Property boundaries and the camera position within the garden are estimates. Source credit MD Ecology, Eddington environmental statement, September 2025, volume 3 part 3, PDF p.112, left photograph on assessment sheet 21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2679.0715,-2869.3251],
+        "view": [-2668.075204624449,-2869.6105610544996],
+        "heading": 88.51295,
+        "pitch": 0.18686,
+        "vfov": 13.65026,
+        "zoom": 6.411079520063804,
+        "viewSize": [1182,884],
+        "eyeHeight": 1.62,
+        "eyeY": 12.809167751681805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b8fc648115eed6dcd1bc3a87fae6540faebf93be19226a382788923f6deace5",
+          "elevation": 11.189167751681804
+        },
+        {
+          "version": "after",
+          "sha256": "3f82d1a75a489b4c28e6a0497c25a318c43517a1bc97e6d8e0615f8a0fe6cafe",
+          "elevation": 11.189167751681804,
+          "absoluteEye": 12.809167751681805
+        }
+      ]
+    }
+  }
+}

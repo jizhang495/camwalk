@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Pavilion H, all sides",
@@ -7,12 +13,30 @@
     {
       "name": "Bays, courses and roof lantern",
       "source": "https://www.cullinanstudio.com/project-cms"
+    },
+    {
+      "name": "Approach from the lawn and inner screen, 19 August 2024",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-h",
+      "windows": "Dark louvres, one upper tilt window and opening lights to either side of the central pair. Young tree on the lawn, low planting, a sign turned towards the path, lamp walls, a drain and a second pair of doors against blue walls. The lift has brushed metal doors, frosted sidelights, a strip light and a curved green landing."
+    },
+    {
+      "name": "Corfield Institute for Applied Mathematics",
+      "source": "https://www.maths.cam.ac.uk/friends/newsletters/news12",
+      "windows": "Use the University spelling on the bronze sign beside the path."
+    },
+    {
+      "name": "Ground-floor link from H to the Weston Room",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core",
+      "windows": "The 2 September 2024 survey shows two red armchairs and a mat, an exit sign and release on the left jamb of a black glazed door. Extinguishers and potted trees occupy the corner facing the sunken court. The roof and rails of a second link are visible across the court."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
-    "Ground-floor doors and the finishes of the plant screens are estimated."
+    "The guide gives 80 and 83 cm clear widths, a reader 1.05 m up and an 89 cm lift opening 6 m ahead. Model only what is visible through the controlled entrances. Both pairs stay closed.",
+    "The existing roofline, lantern and glazed corners are retained. The w135774013 walk approaches off centre. The lamp walls and paving widen to leave the full path clear. The ground is smoothed, so the glazed header is taller. Internal depth, tree and planting locations and shade positions are estimates.",
+    "The former glazed hall stopped short of the central core. The side lights now reach the curved wall. The single leaf and furniture follow the photograph. Position, rail spacing and the short view into the room behind are estimates. The link stays closed."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": ["ref-44ec500105a6bb99#streets-bx/pavhentry", "ref-a1363e6a6281b328#streets-bx/pavhlawn"]
 }

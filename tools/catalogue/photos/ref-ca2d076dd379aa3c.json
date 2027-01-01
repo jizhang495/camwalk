@@ -1,0 +1,54 @@
+{
+  "id": "ref-ca2d076dd379aa3c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c971627a-4cf5-42aa-8d98-4163550ccae5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/93822458a/90547034/93822458a2e8de786cbe5cd83bd1a5b2_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e521ea2b9b2117d07af2602141ab5e9a6c8998f571fa70c08f76fa204f4d91f9",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bp-current/tavp3": {
+      "name": "Tavistock Road, Histon Road end, paired gables",
+      "targets": [
+        "w190440683",
+        "w163129711"
+      ],
+      "context": [
+        "w4076114",
+        "w190440684"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "Front lawn, side entry and outer gable from across the road. Placement estimated from the first matched bungalow pair and Histon Road junction. Source credit Rightmove, No. 3 Tavistock Road property archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-459.519,-2343.035],
+        "view": [-460.4270203488283,-2353.9974586223216],
+        "heading": 355.265,
+        "pitch": 0.03912,
+        "rollDeg": 0.456,
+        "vfov": 35.6907,
+        "zoom": 2.3834605514703724,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6800148544907572,
+        "eyeY": 10.102
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db2cd9cef556af2430caf6eee2913a6852867922db0b49875c4d818d0c3727b1",
+          "elevation": 8.421985145509243,
+          "absoluteEye": 10.102
+        },
+        {
+          "version": "after",
+          "sha256": "e82632ff37c7b90786a9e6634e51831d2388b4361834251fb9f1025461804c8f",
+          "elevation": 8.421985145509243,
+          "absoluteEye": 10.102
+        }
+      ]
+    }
+  }
+}

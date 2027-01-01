@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/52a0fc91-db3e-4e61-bfdc-6f5f608a30f2",
+      "description": "24 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/47cae877-8534-4063-be9c-c4a8c2121185",
+      "description": "26 Topper Street via Rightmove. Independent view of the rendered return and the paired canopies. Image modified in August 2017, capture date unknown."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928241",
+      "description": "Mapped footprint of w869928241. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 24 Topper Street. The left-hand entrance at no. 24 pairs with the door next door under two separate hoods. A wide three-light window sits just below the eaves over a double casement and the shallow beech hedge.",
+    "Use the dark rail and pavement edge to place the hedge. The rear roof slope has a poor return. The visible northern slope and neighbouring crest set an estimated 8.6 m ridge."
+  ],
+  "photoViews": [
+    "ref-809bc45212ad7136#streets-bc/ot24"
+  ]
+}

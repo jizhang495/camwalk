@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 4 Lexington Close, photograph undated",
+      "address": "4 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/efe762d5-ee0f-4ba3-a8da-bf58a63acf8a",
+      "windows": "The deep red door is beside a white panel. Two upper windows sit over a long narrow casement. The gravel drive and the gate beside the exposed gable have distinct surfaces."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The measured front ends abruptly at the gap between pairs of gables. The section gives a ridge about 6.6 m above the lawn."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 4 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192559",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The opening width and height are fitted to the brick piers. The porch depth, planting and paint today are estimates. No entry."
+  ],
+  "photoViews": [
+    "ref-547b6712e11b9e7f#streets-cf/plex4"
+  ]
+}

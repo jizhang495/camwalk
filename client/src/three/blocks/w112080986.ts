@@ -41,6 +41,7 @@ import {
 import { slope } from '../regional/wesleyCourt'
 import { above, rangeEdge } from '../regional/wesleyRanges'
 import { yawOf } from '../streetPlan'
+import { forumHall, hallWall } from './jesusWestCourt'
 import type { BuildingDetail } from './types'
 
 // The garage behind Marshall’s showroom on Jesus Lane, since September 2020 the
@@ -172,6 +173,7 @@ function eastGable(k: Kit, base: number, step: (x: number) => number) {
     reveals(k, h, 0.18, mended)
     tallWindow(k, h)
   })
+  hallWall(k, long - 13.42, long - 0.15, gableWindows)
   for (const x of [18.93, 14.75]) wallLamp(k, x, 2.5)
   // Raised pier at the north corner, with its return.
   const deep = 0.6
@@ -309,6 +311,7 @@ function northWall(k: Kit, w: number, base: number) {
     reveals(k, h, 0.18, mended)
     tallWindow(k, h, i !== 2)
   })
+  hallWall(k, 0.16, 17.66, northWindows)
   for (const x of piers)
     if (x < w - 0.3) k.box(x, (base + 3.42) / 2, 0.045, 0.48, 3.42 - base, 0.13, forumBrick)
   // Two courses step out over a row of dentils under the gutter.
@@ -329,7 +332,7 @@ function northWall(k: Kit, w: number, base: number) {
   // Glazed double door with a side light.
   const { l, r, low, high } = door
   reveals(k, door, 0.16, forumBrick)
-  panel(k, (l + r) / 2, (low + high) / 2, -0.15, r - l, high - low, 'glass:#3f4744', 1, 0.8)
+  panel(k, (l + r) / 2, (low + high) / 2, -0.15, r - l, high - low, 'plateGlass:#a2b3bd')
   for (const x of [l + 0.04, (l + r) / 2 - 0.03, (l + r) / 2 + 0.05, r - 0.04])
     k.box(x, (low + high) / 2, -0.11, 0.075, high - low, 0.09, steel)
   for (const y of [low + 0.13, high - 0.05])
@@ -557,6 +560,7 @@ function plants(k: Kit) {
 const model: BuildingDetail = {
   id: 'w112080986',
   name: 'Jesus College Forum',
+  aliases: ['Elena Hall', 'Sibilla Room'],
   view: [257.4, -580.6, 246, -559, 2.6],
   mass(k, site) {
     const p = site.points
@@ -565,6 +569,7 @@ const model: BuildingDetail = {
     side(13, (_, base, step) => eastGable(k, base, step))
     side(14, (w, base) => {
       northWall(k, w, base)
+      forumHall(k, northWindows)
       ramp(k)
       roofs(k)
       flatRoof(k, site)

@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lammas Field, No. 18",
+      "address": "18 Lammas Field, Newnham, Cambridge CB3 9HX",
+      "source": "https://www.openstreetmap.org/way/193301854",
+      "windows": "The short gable faces west. Dark frames surround the sliding doors and the kitchen light. A trellis divides the two bedroom windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, particulars for 18 Lammas Field. The cover shows the corner bungalow. Page 2 records the west-facing courtyard, gated access, garden-facing rooms and sliding doors. The capture date is unknown."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=3",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, page 3. The floor plan places the entrance in the short gable, with a dining space behind the glazed return and two bedrooms overlooking the court."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=4",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, page 4. A view into the garden corner shows the bench, canopy, sliding leaves, kitchen and bedroom windows. The reverse view shows the red gate and slatted upper screen. The photography is undated."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68149/Appendix%201%20-%20South%20Newnham%20NP%20-%20Made%20Version%20-%20Feb%202025.pdf#page=44",
+      "description": "South Newnham Neighbourhood Plan, February 2025, page 44. A4 is the through route between the Driftway and Lammas Field."
+    }
+  ],
+  "issues": [
+    "The former two-storey house had sash windows facing open grass. The photograph and plan show a single storey, a private garden and glazed doors below a canopy.",
+    "Page 4 shows the sheltered corner and its timber bench. The room behind the closed glazing includes the dining group, serving hatch and part of the seating area. Its furniture positions and the depth of the canopy are estimates.",
+    "The 2022 Environment Agency 1 m composite, TL4055, supports a main ridge about 4.6 m high and a cross ridge near 3.6 m. The garden and house remain private."
+  ],
+  "photoViews": [
+    "ref-46b0756f16ca2e1b#streets-bb/lammas-roofs",
+    "ref-46b0756f16ca2e1b#streets-bb/lammas-roofs-4x"
+  ]
+}

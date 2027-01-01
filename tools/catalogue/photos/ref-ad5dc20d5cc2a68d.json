@@ -1,0 +1,55 @@
+{
+  "id": "ref-ad5dc20d5cc2a68d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/da052b37-346f-4392-80ed-125d99310e7b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/cd7db165f/135593732/cd7db165fd0a996c0e8ccca0ee8d805c_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a1d1980254579fcdf6a590c4f06bf32d8f3effb1257bf34056f5e809a71e0bcc",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-15": {
+      "name": "Thorleye Road · Painted wall and tiled apron",
+      "targets": [
+        "w430080123",
+        "w430080079"
+      ],
+      "context": [
+        "w430080147",
+        "w168711301",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The projecting opening, paired doors, two thin lights over a shared passage and the stacks establish the angle. Perspective correction in the marketing image leaves more uncertainty at the far end. The advert is dated June 2023. Estimated lens height 1.51 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2770.9503857703494,-562.7686397090307],
+        "view": [2764.7626699500584,-571.8632630067445],
+        "heading": 325.7697740235704,
+        "pitch": 0.2670125431871255,
+        "rollDeg": -1.55121924217795,
+        "vfov": 57.29011529695867,
+        "zoom": 1.4047476606910918,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5117925534583296,
+        "eyeY": 5.1802313454435085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "95dc518462d944b6842e61474372729d6fd6fbb7f4af2b597ddeb85467ac3b8a",
+          "elevation": 3.668438791985179,
+          "absoluteEye": 5.1802313454435085
+        },
+        {
+          "version": "after",
+          "sha256": "23fd72e5270c40e11e8946c90c35f6c3ccc0721be277acba2b4a4f2a30b2cd45",
+          "elevation": 3.668438791985179,
+          "absoluteEye": 5.1802313454435085
+        }
+      ]
+    }
+  }
+}

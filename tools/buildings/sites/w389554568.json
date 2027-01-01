@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Corner entrance",
+      "address": "2 Hereward Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-25-1024x1024.jpg",
+      "windows": "Two metal dormers and two solar panels sit above a timber screen, slatted bedroom light and projecting bay. The gable on Charger Road has a low kitchen window and a taller glazed opening behind a rail."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-25-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. Direct view of the Hereward entrance. The metal dormers flank a narrow pair of solar panels. The taller window has a slatted side panel."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. From the west the two silver dormers sit over a tall window and projecting bay. Dark horizontal bars and two street plates frame the planting."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-26-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The pale brick end wall, two unequal upper lights, tall ground-floor window and lower kitchen window sit behind the Charger Road plate."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-32-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The reverse view shows the fenced gardens, open backs to the covered drives and the dormer-free houses on the far side of Charger Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-27-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The raised garage shutter exposes the covered drive below a first-floor window. It is a private parking area."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-30-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. Overhead, the ridge turns above the garage. Panels on the south and west slopes stand out against the clay tiles."
+    }
+  ],
+  "issues": [
+    "The old hipped corner sat on the road edge. Its dark three-window walls missed the pale gables, dormers and garden strip in the Hereward Road views.",
+    "The frontage faces Hereward Road. There are two separate rooms above the covered drives between the gables. The one-metre survey sets the approximate roof change.",
+    "The garage door appears both open and shut. It stays shut on Charger Road. Its inner end faces a private fenced garden. The house and garden are closed."
+  ],
+  "photoViews": [
+    "ref-3dd2ed64b2f4c8e3#streets-ce/pae6",
+    "ref-70c9e3fdd52a1a27#streets-ce/pae4",
+    "ref-903c86c638ee8e33#streets-ce/pae2",
+    "ref-f7ef2dd275e59c95#streets-ce/pae1",
+    "ref-ff7ce12c6a30ffeb#streets-ce/pae3"
+  ]
+}

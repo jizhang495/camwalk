@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "177–203 Osprey Drive",
+      "address": "177–203 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/854c6860-6704-4915-842f-4974ade8d1ea",
+      "windows": "Open loggias with dark rails, pale brick piers, divided casements and shallow stone bands. The central entrance has a glazed outer screen and a lit hall behind it."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/854c6860-6704-4915-842f-4974ade8d1ea",
+      "date": "2024-08-01",
+      "description": "Rightmove, 203 Osprey Drive. Exposure date from EXIF. Four storeys of pale brick with three narrow balcony stacks, two wider recesses, a service cupboard and a recessed stair screen. A small tree, low black railing, hedge and dark play surface with a turquoise band stand in front."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+      "description": "Cheffins, Osprey Drive sales particulars, page 1. Undated. The eastern continuation beyond Shepherd’s Green is visible at the far right past the taller corner of the nearer block."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/76f8f1ba-e94c-4937-91b2-640301588fd5",
+      "date": "2024-06-24",
+      "description": "Rightmove, 217 Osprey Drive. Exposure date from EXIF. Three sections of balconies with alternating narrow and broad piers. The view across the slatted seat includes young trees, railings and two parallel paths."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dac1a933-4a8f-419f-8a7c-2c34ed7ec0e1",
+      "date": "2023-06-28",
+      "description": "Rightmove · 239 Osprey Drive, Cambridge. Exposure date from EXIF. From the play park, looking towards the door, dark railings and three narrow gallery bays. At the front are the red gate, swing frame and low play equipment."
+    }
+  ],
+  "issues": [
+    "The first view from the play surface showed a two-storey hip with repeated sash windows. The direct view and 11.8 m survey support a flat roof over four floors. Three bays next to Osprey Drive project beyond the rest. The 1.2 m projection is estimated from the nearer roof returns and perspective.",
+    "The gallery, cupboard, balcony spacing and stair positions use the view at 203. The long return, inner door, rear openings, patio glazing and hall lighting are estimates. Access remains private.",
+    "The planting, slatted seat, dark surface and one metal loop use the pair of 2024 photographs. Exact layout, rail breaks and the function of the loop are uncertain. Paths w1024568484, w1382155863 and w1024568480 stay open.",
+    "The 2023 reverse view from Osprey Drive reveals the splayed swing frame, small play fittings, red gate and curved safety surface beyond the 2024 view. The seat details, shapes of the two smaller fittings and gate position are estimates. The gate is shown open, with the three public paths and both side approaches unobstructed."
+  ],
+  "photoViews": [
+    "ref-f7c04fa90b113e9e#streets-bx/ploughsquare"
+  ]
+}

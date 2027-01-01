@@ -1,0 +1,49 @@
+{
+  "id": "ref-06c0c82da3e0d0bb",
+  "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "06c0c82da3e0d0bb4a494bdc2610f8f57a2fefae5e6a3bd21cdd0c373f5e17d9",
+  "width": 488,
+  "height": 394,
+  "views": {
+    "streets-cf/ger-franks-3": {
+      "name": "The first pair on Frank’s Lane",
+      "targets": [
+        "w130127368",
+        "w430102473"
+      ],
+      "context": [
+        "w4008206",
+        "w130127360"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Left photograph on page 2. The adjoining garage and the entrance to the lane place this pair at Nos. 3 and 5. The doors, bays and shared rainwater pipe constrain the view. The crop makes the roof and chimney alignment less certain. The photograph predates the proposed insulation. Source credit PPG, Frank’s Lane project specification of 12 December 2025, page 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2153.2659,-2033.1773],
+        "view": [2158.2591796677766,-2042.9786855224336],
+        "heading": 26.9964,
+        "pitch": 0.17776,
+        "vfov": 40.9343,
+        "zoom": 2.0559018573540935,
+        "viewSize": [1200,969],
+        "eyeHeight": 1.62,
+        "eyeY": 4.1654914507916745
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0531e26ae8f491998d8f604c96253ae2247e18c8a8896ba04102b7e8e57670ea",
+          "elevation": 2.5454914507916744
+        },
+        {
+          "version": "after",
+          "sha256": "d7a6176708450c4173e258c12ab1c81dd6730513de7960807dd86434aedad6c9",
+          "elevation": 2.5454914507916744,
+          "absoluteEye": 4.1654914507916745
+        }
+      ]
+    }
+  }
+}

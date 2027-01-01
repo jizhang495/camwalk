@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Building A, Porters Lodge",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "Six upper windows on each storey have pale perforated panels and coloured opening lights. The dark glazing below sets back beneath the overhang. A folded kitchen window turns the inner corner.",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819699.html"
+    },
+    {
+      "name": "Lobby and post room",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "The card-controlled doors shelter a desk and waiting area. An oval table sits between brown settees beside banks of grey, pink, orange and yellow letterboxes.",
+      "source": "https://www.cambridge2000.com/gallery2/html/2017/P90913050m.html"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819699.html",
+      "description": "Cambridge 2000, 18 April 2018. The approach shows a continuous dark ground floor and the end of the kitchen stack beside the two rows of six windows. The court is paved up to the lodge."
+    },
+    {
+      "url": "https://www.girton.cam.ac.uk/accommodation/swirles-court",
+      "description": "Girton College, Swirles Court accommodation. The 24-hour lodge controls non-resident access. The secure post boxes share this floor with the lodge, laundry and common room."
+    },
+    {
+      "url": "https://www.accessable.co.uk/girton-college/access-guides/porters-lodge",
+      "description": "AccessAble, Girton College Porters Lodge. The 88 cm and 90 cm openings use card controls. The desk is on the left about 8 m from the main door with a counter 90 cm high."
+    },
+    {
+      "url": "https://www.cambridge2000.com/gallery2/html/2017/P90913050m.html",
+      "description": "Cambridge 2000, 9 September 2017. Two upholstered seats, their pale table and the corner formed by the letterboxes."
+    },
+    {
+      "url": "https://www.cambridge2000.com/gallery2/html/2017/P90913026m.html",
+      "description": "Cambridge 2000, 9 September 2017. A six-by-six mailbox unit rests on a pair of dark supports. The model omits names and room numbers."
+    },
+    {
+      "url": "https://www.cambridge2000.com/gallery2/html/2017/P90913056m.html",
+      "description": "Cambridge 2000, 9 September 2017. The close view shows the perforated ventilation screens. The model uses a coarser dot pattern so the screen remains legible from the court."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last returns, 11 December 2019. The three residential storeys reach about 10 m above ground. The taller head above the western wing is retained."
+    }
+  ],
+  "issues": [
+    "The old stair bay and wide glass projection left the lodge unrecognisable. The new recess extends about 1.4 m behind the mapped wall. Only the outside shelter is open. The glazing, card doors and remaining rooms stay closed.",
+    "The furniture locations, visible room depth and position of the letterboxes are estimates from separate views. No complete current floor plan was available. The pale paving follows the service loop and stops at the grass bank."
+  ],
+  "photoViews": [
+    "ref-dfd2beb94c4c798b#streets-cg/psw-lodge",
+    "ref-dfd2beb94c4c798b#streets-cg/psw-lodge-4x"
+  ]
+}

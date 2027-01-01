@@ -1,0 +1,56 @@
+{
+  "id": "geograph-8074346",
+  "url": "https://www.geograph.org.uk/photo/8074346",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/08/07/43/8074346_3dd1db19_1024x1024.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-06-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cc9cd296aeb9e11ce6fe9c9cd4549d6a4b87511747090d4b03345e54ec0798fa",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bt/dittonriders": {
+      "name": "Ditton Meadows, Chisholm Trail towards Abbey–Chesterton Bridge",
+      "targets": [
+        "w1190510316"
+      ],
+      "context": [
+        "w1324475014",
+        "w508703890",
+        "w508703891",
+        "w508703888"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Estimated standing view north along the western verge. Match the two asphalt edges, fork and bridge beyond. Look for riders on the shared approach. The railway and train are context. The maintenance vans visible in Geograph 8098717 one month later were temporary. The Canon SX60 HS 3.8 mm focal length in the source metadata gives an estimated 63.5° vertical field at the original 4:3 aspect.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2628.11,-1657.02],
+        "view": [2628.5783047906725,-1668.0100268708968],
+        "heading": 2.44,
+        "pitch": 0.011,
+        "vfov": 63.47,
+        "zoom": 1.2407123805569156,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 2.4044100391492087
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d878cff17bfa9548adac0b150662795b0d67d75e448e7343b5b53c8bda090d69",
+          "elevation": 0.7844100391492086
+        },
+        {
+          "version": "after",
+          "sha256": "d4904b20fdf71e21eaa668858d25df6c512ce01ace200d4416d0c176d1ca17db",
+          "elevation": 0.7844100391492086,
+          "absoluteEye": 2.4044100391492087
+        }
+      ]
+    }
+  }
+}

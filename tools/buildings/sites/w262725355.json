@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42dc6ede-bdc9-4f0b-a831-c56952d9ec50",
+      "description": "19 Chieftain Way, Cambridge via Rightmove. 2024-12-12. Balcony and dormers along the curved terrace."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725355",
+      "description": "Mapped footprint of w262725355. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 15 Chieftain Way. The measured outer wall ends the short row with a gable. Pale boards and a window at the eaves follow the clearer view of the neighbouring pair.",
+    "The far end of the photograph is strongly foreshortened. Openings are inferred, particularly on the side wall."
+  ],
+  "photoViews": [
+    "ref-0206aadcf1f63852#streets-bp-current/oh19b"
+  ]
+}

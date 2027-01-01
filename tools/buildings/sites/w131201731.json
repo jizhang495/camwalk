@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "53 Green End Road",
+      "address": "53 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/131201731",
+      "windows": "This wider house has a long roof rising towards the centre of the plot. The continuous narrow high strip in the Environment Agency survey supports a lengthwise ridge."
+    }
+  ],
+  "issues": [
+    "The lower roof keeps the previous two-storey mass from obscuring the next two bungalows. The neighbouring bungalow photograph is historical context. The door, red brick, hip ends and entrance wall are estimates. https://www.rightmove.co.uk/house-prices/details/51bf8ac6-21b9-44d3-abab-73274cd78f23"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

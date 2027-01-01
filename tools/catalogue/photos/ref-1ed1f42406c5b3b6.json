@@ -1,0 +1,105 @@
+{
+  "id": "ref-1ed1f42406c5b3b6",
+  "url": "https://www.presentmade.com/neighbourhoods/eddington",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ddb190061f739af12db8329e3bddf36a9988f7ab649ec66362cf746dfb02896",
+  "width": 1438,
+  "height": 1080,
+  "views": {
+    "streets-bq-current/pay-milne": {
+      "name": "Milne Avenue, looking towards the Ridgeway",
+      "targets": [
+        "w1302322141",
+        "w1302322139",
+        "w1302322138",
+        "w1302322140",
+        "w1463172886",
+        "w1463172885",
+        "w1463172884",
+        "w1463172883"
+      ],
+      "context": [
+        "w501347149",
+        "w906215730",
+        "w906215734"
+      ],
+      "cameraBlock": "B205",
+      "fit": "estimated",
+      "note": "Link only. Current estate operator photograph of completed houses. No exposure date is given. Match the first six visible gables and intervening flat links, with the shorter terrace across the side road and the embankment in the distance. The low camera, just over the flowerbed, and the corrected verticals are estimates. Source credit Present Made Eddington, Welcome to Eddington, Houses in the Summer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2119.3779,-2163.679],
+        "view": [-2126.190095271286,-2172.3157815525155],
+        "heading": 321.73566,
+        "pitch": 0.09464,
+        "vfov": 27.949978,
+        "zoom": 3.083313686302267,
+        "viewSize": [1240,931],
+        "eyeHeight": 1.180455910980701,
+        "eyeY": 19.038
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dc3c9ec852427bc4efe2ec8c4ac0e83a933d9395283d576f613e46e8e5c91b92",
+          "elevation": 17.8575440890193,
+          "absoluteEye": 19.038
+        },
+        {
+          "version": "after",
+          "sha256": "28d9a35b7077054cfdc7ce10930b2479f1f0a244ae3b95db10eba3d78597a3fa",
+          "elevation": 17.8575440890193,
+          "absoluteEye": 19.038
+        }
+      ]
+    },
+    "streets-bq-current/pay-milne-4x": {
+      "name": "Milne Avenue, looking towards the Ridgeway at 4×",
+      "targets": [
+        "w1302322141",
+        "w1302322139",
+        "w1302322138",
+        "w1302322140",
+        "w1463172886",
+        "w1463172885",
+        "w1463172884",
+        "w1463172883"
+      ],
+      "role": "support",
+      "context": [
+        "w501347149",
+        "w906215730",
+        "w906215734"
+      ],
+      "cameraBlock": "B205",
+      "status": "Zoom control",
+      "note": "Link only. Current estate operator photograph of completed houses. No exposure date is given. Match the first six visible gables and intervening flat links, with the shorter terrace across the side road and the embankment in the distance. The low camera, just over the flowerbed, and the corrected verticals are estimates. Source credit Present Made Eddington, Welcome to Eddington, Houses in the Summer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2119.3779,-2163.679],
+        "view": [-2126.190095271286,-2172.3157815525155],
+        "heading": 321.73566,
+        "pitch": 0.09464,
+        "vfov": 7.120262,
+        "zoom": 12.333254764852656,
+        "viewSize": [1240,931],
+        "eyeHeight": 1.180455910980701,
+        "eyeY": 19.038
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "74c3a7a2f379334767e23be70b99e5c7fac05feb3938da34f9d07392289d31d3",
+          "elevation": 17.8575440890193,
+          "absoluteEye": 19.038
+        },
+        {
+          "version": "after",
+          "sha256": "ddd0b407f78715c7ea93cb8246b2b45001b234d2bb739e5c4c67a7f56ad8169a",
+          "elevation": 17.8575440890193,
+          "absoluteEye": 19.038
+        }
+      ]
+    }
+  }
+}

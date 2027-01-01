@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "106 Ditton Lane",
+      "address": "106 Ditton Lane, Fen Ditton, Cambridge CB5 8SS",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,294,112",
+      "windows": "White sash windows stand in gault brick under a high plain-tiled roof. A pair of low white fences frames the path towards a projecting light-coloured bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,294,112",
+      "description": "Page 20 of the council appraisal shows the approach to No. 106 lined with low white pickets, tall shrubs and trees around a white bay. Paragraph 7.74 records gault brick, plain roof tiles and surviving timber windows."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2025/04/Agenda-May-2025.pdf#page=2",
+      "description": "The May 2025 parish agenda records application 25/0382/TTCA for the removal of seven elms at No. 106 for highway works. The extent of the work is uncertain."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/finishing-work-on-ditton-lane-starting-6th-jan/",
+      "description": "The parish announced finishing work on Ditton Lane for January 2025. The older photographs predate the alterations at the road edge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The long front of the original brick villa had a shallow hip and five similar upper windows. The photograph shows a projecting bay, a gable and a picket fence on either side of the approach.",
+    "Two guards follow the front gable and bay up to about a metre beyond the map. The brick heads, upper windows, lower side range and roof behind the trees are estimates. The surviving extent of the trees is unclear after highway works.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-d6de10df1d57b71a#streets-cf/fdpickets"
+  ]
+}

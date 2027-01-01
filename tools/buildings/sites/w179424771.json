@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The three houses at the Stulpfield turning head",
+      "address": "1 Sladwell Close, Grantchester",
+      "source": "https://www.rightmove.co.uk/properties/87941415",
+      "windows": "A six-light door and slender white posts sit beneath a curved canopy. A straight joint separates the brick extension from the original house. French doors and a low conservatory face the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/87941415",
+      "description": "Redmayne Arnold & Harris, undated photographs of the north-facing frontage, aggregate drive, side gate and garden of No. 1."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/nI7n7mmyLkGkx551aEzI1w.pdf",
+      "description": "The Redmayne Arnold & Harris particulars identify the extended end home. Its plan locates the conservatory and widening beside the entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The 29.6 m roof carries three homes with a widened east end. Its ridge is about 6.65 m above ground."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39np",
+      "description": "Three property points fall under the ridge behind the turning head."
+    }
+  ],
+  "issues": [
+    "The forecourt, canopy, side gate and back glazing follow the main photographs. The dimensions of the gravel sweep, conservatory and next two houses are estimates.",
+    "These are private homes with closed entrances."
+  ],
+  "photoViews": [
+    "ref-6ea1c4d49c1eb105#streets-bt/ctnsladwell"
+  ]
+}

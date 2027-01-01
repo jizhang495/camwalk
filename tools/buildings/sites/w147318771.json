@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Bene’t House, east court",
+      "source": "https://commons.wikimedia.org/wiki/File:Bene%27t_House.jpg",
+      "windows": "Leaded upper lights in pale casements above roughcast and red brick. A dark multipane door sits under a flat hood with black brackets and a hanging lamp. The narrow ground-floor light and the larger return have painted glazing bars."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bene%27t_House.jpg",
+      "description": "DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0. The author gives 17 September 2019. The embedded camera clock reads 29 September 2019. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=28",
+      "description": "The 2026–27 accommodation handbook distinguishes Bene’t House staff cycle parking from the three student parking areas."
+    }
+  ],
+  "issues": [
+    "The earlier hips, wall heights and opening rhythm already fitted the court view. The original model lacked the gravel, rising scroll wall, ball finials, right-hand dormer and stepped chimney. The roof massing retains the December 2019 Environment Agency survey as a guide.",
+    "The visible court surfaces, wall profile and planting are estimates. The overhanging canopy follows the surveyed tree cover around the service entrance. The lawn follows the mapped edge and the gate leaves the service lane clear. A parked car obscures the threshold in the photograph.",
+    "The other elevations remain estimates. The house is closed and no private rooms are modelled."
+  ],
+  "photoViews": [
+    "commons-82682664#streets-bc/pmp-benet",
+    "commons-82682664#streets-bc/pmp-benet-4x"
+  ]
+}

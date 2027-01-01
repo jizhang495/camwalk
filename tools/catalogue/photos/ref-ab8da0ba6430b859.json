@@ -1,0 +1,50 @@
+{
+  "id": "ref-ab8da0ba6430b859",
+  "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjrTy2uEvomY0qgjS84hLisWtF5NZjoHGbidEXjnO5wP_59djLvqwJJoKWdIu8EA46KBSootQ-_G8FI4KuVC4lSm1msw2ccIIe76nlxl5FBVMMwdBuM7rjccTQddyn78iIhCmvXwfCz-3w/s320/DSCN2992.jpg",
+  "date": "2018-05-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "feb9c8612217346aa9b4ee652ed9ef113a69cd4cc4ee3014e910e818892ef61a",
+  "width": 320,
+  "height": 240,
+  "views": {
+    "streets-ca/pat1": {
+      "name": "Wildlife Trust Office, north gable",
+      "targets": [
+        "w459594298"
+      ],
+      "context": [
+        "w1535787636"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Action for Swifts, 2018-05-13 according to the embedded date. The post on 18 May records the installation. Match the verge, brick plinth, two outer boxes and the ten-chamber swift cabinet. The grass height is seasonal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-804.6174,3393.9354],
+        "view": [-807.361058403655,3404.5877395817092],
+        "heading": 194.4434,
+        "pitch": 0.098917,
+        "rollDeg": 0.4853,
+        "vfov": 46.8901,
+        "zoom": 1.7693698370533248,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7394696147680264,
+        "eyeY": 13.015
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df9bfb65568cf05574ead7df5946b4933f304cb22eea97bb16ed1c62727dd6b7",
+          "elevation": 11.275530385231974,
+          "absoluteEye": 13.015
+        },
+        {
+          "version": "after",
+          "sha256": "5640a21aa5653de2f6a9e650b0526eab41c24b7f64279bc034ccd659a593a3c9",
+          "elevation": 11.275530385231974,
+          "absoluteEye": 13.015
+        }
+      ]
+    }
+  }
+}

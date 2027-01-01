@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/61260df6-6ec3-478b-970b-a8f4086615b7",
+      "description": "4 Aster Way via Rightmove. Undated. Oblique view of the gable and the door facing the turn."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596836",
+      "description": "Mapped footprint of w262596836. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. L-shaped garage behind 2 Sweetpea Way. The L-shaped garage has two ridges. A shallow cross range continues beyond the 4.2 m roof of the wider part. The doors face east towards the space beside no. 2.",
+    "The garage is largely screened. The number of bays is inferred from the opening width. Finish and door colour are estimates from the local context. No public route enters the garage."
+  ]
+}

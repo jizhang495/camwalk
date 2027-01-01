@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "11 Horningsea Road",
+      "address": "11 Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://lid.zoocdn.com/u/2400/1800/304c573845855c115abdc80ebb7285edba6c8862.jpg",
+      "windows": "Pale brick under a clay roof, a pierced round arch by the outer corner and a small gable with five raised bricks. Both homes share a broad stack."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/u/2400/1800/304c573845855c115abdc80ebb7285edba6c8862.jpg",
+      "description": "Zoopla listing 62854307. The photograph shows the number at the recessed arch, broad four-light lower window, clipped ivy, raised bricks and sill on No. 11. The flank of No. 13 has a narrow side light, a slate roof and two gables with brick headers."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4360650/510125251/document-0.pdf#page=1",
+      "description": "The cover of Pocock & Shaw’s particulars for No. 9, reference KBG/17005, shows the low clay eaves cut by two matching gables, the pale arched porch at each outer end, dark rainwater pipes and ivy. The agent describes a quarry-tiled threshold and rear access for parking."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+      "description": "The view captioned Nos. 9–11 Horningsea Road shows the older pair with a tiled roof and large central stack, the buff brick houses alongside and the hedge by the road. Paragraph 7.77 confirms the lack of a chimney on No. 7A."
+    },
+    {
+      "url": "https://ukpropertylooker.com/uk/cb-5/cb5-8sz/11-horningsea-road-fen-ditton-cambridge-cb5-8sz",
+      "description": "The planning summary at No. 11 records a single-storey rear extension. Its precise outline is estimated from the map and survey."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The earlier hipped roof and two broad upper windows obscured the small gable and narrower lights. The porch returns to the outer corner of the pair.",
+    "The inner doorway, exact depth of the porch and the low rear range are estimates. The private entrance keeps its original collision outline.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "ref-0ea32b1ba4081538#streets-cd/fdhorngables",
+    "ref-813bf1d17b5c43fa#streets-ce/fdquarry",
+    "ref-9a04f365332143e3#streets-cd/fdarches"
+  ]
+}

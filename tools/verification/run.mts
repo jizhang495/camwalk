@@ -109,6 +109,12 @@ if (values.plan) process.exit(0)
 const frames: { id: string; sha256: string; camera: Omit<Capture, 'image'> }[] = []
 const images: string[] = []
 const unavailable: string[] = []
+const manifest = { ...plan, frames, unavailable }
+async function saveManifest(file: string) {
+  const round = hash(JSON.stringify(manifest))
+  await save(file, JSON.stringify({ round, ...manifest }, null, 2))
+  return round
+}
 const app = await createServer({
   root: path.resolve('client'),
   cacheDir: path.resolve('client/node_modules/.vite-verification'),
@@ -172,14 +178,17 @@ try {
   } finally {
     await browser.close()
   }
+} catch (error) {
+  // Preserve measured eyes and hashes for completed photo comparisons.
+  // Keep the full plan and never present an interrupted run as complete.
+  if (photos && frames.length) await saveManifest('partial.json')
+  throw error
 } finally {
   await app.close()
 }
 // A blocked photo still needs a record, even for a single-camera run.
 assert(photos || frames.length, 'No camera had walkable ground. Check the physics setup.')
-const manifest = { ...plan, frames, unavailable }
-const round = hash(JSON.stringify(manifest))
-await save('manifest.json', JSON.stringify({ round, ...manifest }, null, 2))
+const round = await saveManifest('manifest.json')
 if (development) {
   // Developer captures have no grades or independent-review denominator.
   const cards = sites.slice(0, limit).map((site) => {

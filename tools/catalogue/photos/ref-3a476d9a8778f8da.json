@@ -1,0 +1,55 @@
+{
+  "id": "ref-3a476d9a8778f8da",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9b37e6b65/104750117/9b37e6b65563319afb9289e369b4ceb9_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7e4db05620a7f9bbca44ff9a0ffe3b9e4fe06f4054a3f8687250a898a2d45589",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-37": {
+      "name": "Green End Road at No. 37",
+      "targets": [
+        "w876585774",
+        "w876585775",
+        "w876585776",
+        "w876585777",
+        "w876585778"
+      ],
+      "context": [
+        "w131201724",
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "Listed March to December 2021. Anchored by the blue door, ground-floor sash pairs, gravel path, clipped hedges and the right-hand hip. Door colours may have changed. The roof spans Nos. 33 to 43. The far left end falls outside the frame. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2035.5842,-2442.4874],
+        "view": [2026.9482935876827,-2435.6740953364983],
+        "heading": 231.7283,
+        "pitch": 0.02223,
+        "vfov": 42.8917,
+        "zoom": 1.9533849313901048,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.685546659559011
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df6bed05208041e93d1a7cc42fe24411abbb9c1ba075f7c8d8bca5f214a18ee6",
+          "elevation": 4.065546659559011
+        },
+        {
+          "version": "after",
+          "sha256": "a1560ecd8c20f91c3e1d922da258dc04e90052a5cbe3ec62b54cd6ccc06f278d",
+          "elevation": 4.065546659559011,
+          "absoluteEye": 5.685546659559011
+        }
+      ]
+    }
+  }
+}

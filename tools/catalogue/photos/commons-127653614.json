@@ -1,0 +1,86 @@
+{
+  "id": "commons-127653614",
+  "url": "https://commons.wikimedia.org/wiki/File:A_view_of_Cambridge,_UK_25.jpg",
+  "page": 127653614,
+  "photographer": "Reginald Bassey",
+  "date": "2022-05-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "90fad8d3fe434a964878320d05db288925ef5b13d12342b0b6f0aa865ea9831f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/A_view_of_Cambridge%2C_UK_25.jpg",
+  "width": 4624,
+  "height": 3472,
+  "views": {
+    "streets-cd/quay-landing": {
+      "name": "Las Iguanas · entrance from the landing",
+      "targets": [
+        "w698217901"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Fit the entry lettering, corner canopy, ashlar courses, two windows above and the gap by the river. The quay levels and camera height are estimates. Punts and movable kiosks are incidental. Source credit Reginald Bassey · A view of Cambridge, UK 25 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-34.187,-664.258],
+        "view": [-30.567291278263763,-674.6453821904167],
+        "heading": 19.212,
+        "pitch": -0.02854,
+        "vfov": 52.2,
+        "zoom": 1.5663092582916003,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.1535602546259724,
+        "eyeY": 3.273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5df075759dad175419029a308dce4f30e6c576228ea1061230107d890be9f3c",
+          "elevation": 1.1194397453740277,
+          "absoluteEye": 3.273
+        },
+        {
+          "version": "after",
+          "sha256": "43f427810e55e5f0ff3bda3f26abfb045b7bb22622080b0eef3c0106261ccc4a",
+          "elevation": 1.1194397453740277,
+          "absoluteEye": 3.273
+        }
+      ]
+    },
+    "streets-cd/quay-landing-4x": {
+      "name": "Las Iguanas · entrance from the landing · detail",
+      "targets": [
+        "w698217901"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold view from the same position. Check that the step-free approach stays clear and the entrance sign sits between the two lamps. Source credit Reginald Bassey · A view of Cambridge, UK 25 · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-34.187,-664.258],
+        "view": [-27.50296831394107,-672.9943447974402],
+        "heading": 37.419,
+        "pitch": 0.01328,
+        "vfov": 13.965,
+        "zoom": 6.265196163648285,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.1535602546259724,
+        "eyeY": 3.273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9383f4fc378c43e6221ff870dae34b68aa7a2164ae1470bebc18dbf5599e61fc",
+          "elevation": 1.1194397453740277,
+          "absoluteEye": 3.273
+        },
+        {
+          "version": "after",
+          "sha256": "96b405284d5ca3887e6378de9160c47c51a6cf6081c741145b045dce78378e5a",
+          "elevation": 1.1194397453740277,
+          "absoluteEye": 3.273
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-b77b614ef5ee0a05",
+  "url": "https://www.rightmove.co.uk/house-prices/details/37e612a8-ee48-45c8-b576-44803241ea7c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/53fb2918a/170382881/53fb2918aafccc093ca64d5ed5991fc9.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a0d2c4631c28199496e4bc97f025abc7a9dd7690478f963d23146eea25b8df19",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/ofr28": {
+      "name": "Ring Fort Road · winter view of the south row",
+      "targets": [
+        "w868757890",
+        "w868757891",
+        "w868757892",
+        "w868757893"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The continuous roof, four projecting brick bays and four entrance openings locate this view from the opposite pavement. Leafless trees and the central blue lamp obscure some low walls. The chimney spacing is estimated. Source credit 28 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.392133,-3290.696807],
+        "view": [-55.43375236797625,-3289.7408290066933],
+        "heading": 94.985699,
+        "pitch": 0.124514,
+        "vfov": 53.268066,
+        "zoom": 1.5300459148243037,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5899982481975226,
+        "eyeY": 8.925049
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "82c08adc76b01bd2f94a9c329e7d5b649fa9f956e7edb6f3ab368001092b7185",
+          "elevation": 7.335050751802477,
+          "absoluteEye": 8.925049
+        },
+        {
+          "version": "after",
+          "sha256": "d127fc9fc9eb54794722ee2aa62bf86632ee6dac4b6c746616c5de2127b6eb48",
+          "elevation": 7.335050751802477,
+          "absoluteEye": 8.925049
+        }
+      ]
+    }
+  }
+}

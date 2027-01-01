@@ -1,0 +1,40 @@
+{
+  "references": [
+    {
+      "url": "https://www.bournegroup.ltd/wp-content/uploads/2021/11/Units-121-Cambridge-Science-Park-MSCP.pdf",
+      "description": "Bourne Parking, Units 1–21. The construction note describes seven suspended split levels over the ground floor. The aerial shows white bay lines, central links and stair cores."
+    },
+    {
+      "url": "https://maplefacades.co.uk/case-studies/cambridge-science-park",
+      "description": "Maple Facades, Cambridge Science Park. The pale vertical fins narrow towards the dark stair enclosure."
+    },
+    {
+      "url": "https://maplefacades.co.uk/hubfs/New%20Website%202026/CAMBRIDGE%20SCIENCE%20PARK%201920%20x%201080%20px.jpg",
+      "description": "Maple Facades, photograph from the east. The panel over the door has nine staggered rows of hexagonal frames. Exposure date unknown."
+    },
+    {
+      "url": "https://www.sdc.co.uk/projects/unit-1-21-cambridge-science-park/",
+      "description": "SDC, Unit 1–21 Cambridge Science Park, completed in April 2021. The two buildings are linked by a colonnade about 18 m high."
+    },
+    {
+      "url": "https://maplefacades.co.uk/hubfs/Brochures/Case%20Studies/Short%20Case%20Studies/Maple%20Case%20Study%20Cambridge%20Science%20Park%20MSCP%20.pdf#page=1",
+      "description": "Maple, 1–21 car park. The façade alternates solid and perforated panels with frames intended for local artwork."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier two-tier brick garage lacked the split levels, contrasting fins and central glazed screen. Foreground planting, the barrier and the far stair are estimates.",
+    "The TL4560 surface puts the two halves of the upper deck near 9.6 m and 11.1 m above the foundation. The approximate ramps, parking pattern and guards follow the contractor aerial.",
+    "Estimate the visible split floors behind the screens and omit hidden parking equipment. Keep the garage closed and the end of the mapped service road w1356684825 clear. Preserve w1356684824 and the existing approaches w1254005624, w1254005625 and steps w1254005626 and w1254005628.",
+    "The recessed frames represent the daylight appearance of the art screen. The illuminated imagery is omitted."
+  ],
+  "photoViews": [
+    "ref-b78f22707bae5e44#streets-bn-next/cy-mscp",
+    "ref-b78f22707bae5e44#streets-bn-next/cy-mscp-4x"
+  ]
+}

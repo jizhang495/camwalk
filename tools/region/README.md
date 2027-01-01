@@ -23,7 +23,9 @@ Grantchester and Newnham Croft (D04) were the first area opened. Former
 edges such as Barton Road and the internal district joins are open to travel.
 
 The dashed map line and lighter surroundings mark the limit of travel.
-The 3D scene uses low railings, posts and planting along exposed stretches.
+Where the limit follows the centre line of a two-way main road, the 3D
+scene uses low road studs. Other exposed stretches use railings, posts
+and planting.
 These are visual cues for gameplay. Their individual positions are artistic
 choices and do not establish conditions or access on the real streets.
 

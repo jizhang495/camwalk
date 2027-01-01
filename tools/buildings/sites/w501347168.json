@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Swirles Court C, Turing Way",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "Three dark kitchen stacks break the long four-storey run. Each one folds out around a different side of the glass on alternate floors. A single narrow column of lights turns onto Pheasant Drive.",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819694.html"
+    },
+    {
+      "name": "North end of Building C",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "A five-storey corner wraps the communal windows onto the end wall. A lower link separates this stack from the first long row of bedrooms.",
+      "source": "https://rhpartnership.co.uk/projects/swirles-court-eddington"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819694.html",
+      "description": "Cambridge 2000, 18 April 2018. The junction view gives the spacing of the kitchen bays, the narrow slit in the short end and the lighter brick colour."
+    },
+    {
+      "url": "https://rhpartnership.co.uk/projects/swirles-court-eddington",
+      "description": "R H Partnership, Swirles Court. Richard Chivers looks back along Turing Way from the five-storey end. The project page gives three to five storeys and shows the full-width steps in the roof. Photograph undated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last returns, 11 December 2019. The west elevation drops from roughly 15.4 m to 9.5 m about 12 m from the north corner. It rises to 12.5 m after another 8 m."
+    },
+    {
+      "url": "https://www.cibsejournal.com/technical/motorway-services-controlling-external-noise-in-naturally-ventilated-homes/",
+      "description": "CIBSE Journal, May 2018. The perforated metal panels provide background ventilation protected from traffic noise. Additional movable screens shelter sun-facing glazing."
+    }
+  ],
+  "issues": [
+    "The previous long inset roof storey disagreed with the roof profile and the north corner photograph. Keep the original footprint and the five, three and four-storey sections. The fit allows for a small offset between mapped walls and the height grid.",
+    "The trees along Turing Way now hide some of the junction elevation. Retain the mature planting and the private entries. The inner elevation, room spacing and casing depths are estimates."
+  ],
+  "photoViews": [
+    "ref-937e8c734b3f6b7b#streets-cg/psw-corner",
+    "ref-be5a2b4a4f432b29#streets-cg/psw-turing"
+  ]
+}

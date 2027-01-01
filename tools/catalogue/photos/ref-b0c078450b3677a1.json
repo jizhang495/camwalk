@@ -1,0 +1,51 @@
+{
+  "id": "ref-b0c078450b3677a1",
+  "url": "https://www.camre.ac.uk/wp-content/uploads/2025/08/Adult_Student-Handbook-2025-26.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fc02ebdcfd1024f60f880efab2e4aeed0d0adb7895654814aa1c1be09ded265",
+  "width": 428,
+  "height": 420,
+  "views": {
+    "streets-ca/cy-crc-front": {
+      "name": "Cambridge Regional College, main entrance",
+      "targets": [
+        "r306624",
+        "w45867575"
+      ],
+      "context": [
+        "w45869117",
+        "w45869118"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Cambridge Campus entrance, Adult Learners Handbook 2025–26, PDF p. 4. Dated by publication only. This small crop shows the canopy and doors. Setback and location along the wall are estimated. The doorway at the junction with Block B preserves the public footway. Source credit Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1183.385,-3438.253],
+        "view": [1181.1806660036852,-3449.0298692871675],
+        "heading": 348.44,
+        "pitch": 0.13197,
+        "rollDeg": 0.433,
+        "vfov": 40.235,
+        "zoom": 2.094836754968772,
+        "viewSize": [428,420],
+        "eyeHeight": 1.5909314246773754,
+        "eyeY": 9.056
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d14487c6a4025a59fe76126881adff6f67af3185406c7fe84cc29b4605acdb5",
+          "elevation": 7.465068575322624,
+          "absoluteEye": 9.056
+        },
+        {
+          "version": "after",
+          "sha256": "39dfcd6674c86dc100b186e7cc14eb9b99b4651ff2dbde7d8923e819e39c4dc9",
+          "elevation": 7.465068575322624,
+          "absoluteEye": 9.056
+        }
+      ]
+    }
+  }
+}

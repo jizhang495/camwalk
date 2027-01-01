@@ -1,0 +1,56 @@
+{
+  "id": "commons-135643439",
+  "url": "https://www.geograph.org.uk/photo/5224718",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Quayside_Car_Parking_-_geograph.org.uk_-_5224718.jpg"
+  ],
+  "page": 135643439,
+  "photographer": "N Chadwick",
+  "date": "2016-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "808958dceb1cd6e6c643113ab183846d1b6dc9d64b0ef0ca7acd66c87da8545e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Quayside_Car_Parking_-_geograph.org.uk_-_5224718.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-cb/quay-passage": {
+      "name": "Quayside · service way",
+      "targets": [
+        "w191541524"
+      ],
+      "context": [
+        "w500913818"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Align the door jambs, lamp, fanlights and gable peak. The 2016 view records the opening between the shops. The current operator gallery supersedes the older dark Prezzo fascia. Source credit N Chadwick · Geograph 5224718 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-45.919,-623.912],
+        "view": [-38.77565543563789,-632.2769643415139],
+        "heading": 40.496,
+        "pitch": 0.23954,
+        "vfov": 51.789,
+        "zoom": 1.5806336953436795,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.4779045821428327,
+        "eyeY": 3.529
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "311eb0b23815f7b740f473eb9fd35e2fe33b14fef826b6f53e5baa4fb04f7613",
+          "elevation": 2.051095417857167,
+          "absoluteEye": 3.529
+        },
+        {
+          "version": "after",
+          "sha256": "c4b26556ac8afc7fea67a42fd73ed9465bb4601926aadd7b529a747f31e3a5ed",
+          "elevation": 2.051095417857167,
+          "absoluteEye": 3.529
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "3 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a45b9f6a-d0dd-4be0-b45b-44edac8dfd1a",
+      "windows": "The middle front stands in line with the adjoining recessed entrance at 1 and angles sharply into 5. The upper lights sit close below the eaves and the pale brickwork extends across both floors."
+    },
+    {
+      "name": "3 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/86d03c23-de0d-4c97-8b7e-c629785139b1",
+      "windows": "The October 2019 listing of 1 provides the view from the opposite side of the recess. The image itself is undated."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph of 1 shows only part of the shared porch. The 11 December 2019 Environment Agency survey confirms a ridge around 7.3 m. The rear, precise door locations and tree cover are estimated."
+  ],
+  "photoViews": [
+    "ref-27f15a52538be156#streets-bs-current/whitehill-end"
+  ]
+}

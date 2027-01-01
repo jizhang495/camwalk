@@ -32,28 +32,59 @@ const house = {
 } satisfies BlockOptions
 export default {
   blocks: [
-    // A long gable on the road with a short, set-back eastern return.
+    // Eddington VP33, 1 April 2025, PDF pp.21–22. The hip and chimney
+    // emerge above the hedge. The 1 m surface places a low link and
+    // pitched outbuilding at the north-west end of the mapped outline.
+    // https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=22
     [
       'w171764978',
       'councilFlats',
       {
         ...house,
         front: 5,
-        eaves: 5.7,
-        ridge: 8.0,
+        eaves: 5.39,
+        head: 2.36,
+        ridge: 8.24,
+        roof: 'hip',
+        wall: 'dash:#dfd9c9',
+        upper: 'render:#eee6d6',
+        trim: '#e9e2d4',
+        cover: 'plain:#58483e',
+        frame: '#ede9df',
+        glazing: 'top',
+        lintel: 'render:#d9cfbf',
         door: '#3b514b',
-        bars: [{ at: [0, 17.35, 0, 8.45] }, { at: [-5.4, 11.67, 1.35, 10.93], ridge: 7.84 }],
-        walls: { 5: ['wwnww', 'wwDww'], 6: ['.n.', 'w.w'], 3: ['nw', 'dw'], 1: ['wwsww', 'WwwWW'], 7: ['s.'] },
-        stacks: [
-          [1.7, 4.12, 3],
-          [15.95, 4.12, 2],
+        garageDoor: '#535b50',
+        bars: [
+          { at: [-5.4, 6.89, -0.04, 8.43], gableEnd: 'left' },
+          { at: [-5.4, 6.81, 6.86, 10.98], roof: 'lean', eaves: 4.16, ridge: 6.4 },
+          { at: [6.81, 12.4, -0.05, 10.98], roof: 'flat', eaves: 2.84, ridge: 2.84 },
+          { at: [12.32, 17.45, -0.05, 8.46], roof: 'gable', eaves: 3.03, ridge: 4.41 },
         ],
-        bands: [[2.8, 0.1, red]],
+        widths: { 5: [2.22, 3.58, 1.06, 3.59, 1.89, 4.99] },
+        sizes: { w: [1.19, 1.32, 2], W: [1.82, 1.27, 3] },
+        walls: {
+          0: ['.', 's'],
+          1: ['..wwW', 'sswWW'],
+          2: ['.n.', 'w.w'],
+          3: ['wW', 'dw'],
+          5: ['wW....', 'wW.DsG'],
+          6: ['...', 's.s'],
+          7: ['..', '.s'],
+        },
+        stacks: [[2.48, 4.25, 2]],
         paths: [
           [
-            [8.67, 0],
-            [8.67, -34.34],
+            [8.65, 0],
+            [8.65, -23.7],
+            [4.94, -31.21],
+            [4.94, -34.04],
           ],
+        ],
+        mitrePaths: true,
+        fences: [
+          ['hedge', [-5.01, -31.55], [3.29, -32.02], 2.49],
+          ['hedge', [6.71, -32.24], [16.79, -32.86], 2.49],
         ],
       },
     ],

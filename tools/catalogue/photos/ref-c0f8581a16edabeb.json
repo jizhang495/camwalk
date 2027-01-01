@@ -1,0 +1,91 @@
+{
+  "id": "ref-c0f8581a16edabeb",
+  "url": "https://media2.jupix.co.uk/v3/clients/3035/properties/4948/IMG_4948_10_large.jpg",
+  "aliases": [
+    "https://www.sab.co.uk/en/property/detail/whitlocks-high-street-trumpington/103035004948/"
+  ],
+  "date": "2025-12-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "512d838933703b5eb96c6cc776eb76ccec5629f7c38c9a8e2c8de9e58ca8b10f",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bd/paw1": {
+      "name": "Whitlocks from High Street",
+      "targets": [
+        "w150899274"
+      ],
+      "context": [
+        "w45132758"
+      ],
+      "fit": "estimated",
+      "note": "Exterior from the current letting agent, date from original EXIF. Eye estimated from dormers, front bays, hedge and both entrance canopies, on the far side of High Street beyond the gameplay perimeter. Link only. Source credit © SAB / Jupix.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-322.169,3307.355],
+        "view": [-331.2875543505703,3313.507395188518],
+        "heading": 235.992,
+        "pitch": 0.12739,
+        "rollDeg": -1.127,
+        "vfov": 47.106,
+        "zoom": 1.7602766257129578,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.2954755446701096,
+        "eyeY": 13.911
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "460cb578ff778f96a0426bf909dff533d233da23f891cacac075011d92d18d40",
+          "elevation": 12.61552445532989,
+          "absoluteEye": 13.911
+        },
+        {
+          "version": "after",
+          "sha256": "f6859d5df813842db84f1a2622718597ff6581b4e2de8662596ec23c56ce9fd9",
+          "elevation": 12.61552445532989,
+          "absoluteEye": 13.911
+        }
+      ]
+    },
+    "streets-bd/paw1-4x": {
+      "name": "Whitlocks from High Street · 4×",
+      "targets": [
+        "w150899274"
+      ],
+      "role": "support",
+      "context": [
+        "w45132758"
+      ],
+      "status": "Zoom control",
+      "note": "Exterior from the current letting agent, date from original EXIF. Eye estimated from dormers, front bays, hedge and both entrance canopies, on the far side of High Street beyond the gameplay perimeter. Link only. Same position, 4× diagnostic. Source credit © SAB / Jupix.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-322.169,3307.355],
+        "view": [-331.2875543505703,3313.507395188518],
+        "heading": 235.992,
+        "pitch": 0.12739,
+        "rollDeg": -1.127,
+        "vfov": 12.4389,
+        "zoom": 7.0411021412438375,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.2954755446701096,
+        "eyeY": 13.911
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c6253caa0bb989ebb74ad1707b86766902b6c1f37d6833b7f8658835e087eea",
+          "elevation": 12.61552445532989,
+          "absoluteEye": 13.911
+        },
+        {
+          "version": "after",
+          "sha256": "18982ce1d51fcc8308ceeb77d8ffba1871a1d3b39c60140b7beb14d8fb4aa081",
+          "elevation": 12.61552445532989,
+          "absoluteEye": 13.911
+        }
+      ]
+    }
+  }
+}

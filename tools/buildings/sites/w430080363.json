@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "4 Galfrid Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/053d6015-59bb-43cd-bd7d-8de5d6795e43",
+      "windows": "White casements, pale blue fanlight door and white garage below a short tiled canopy. A climber frames the lower window. Flower beds and grass separate the window from the drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2025 advert and a second rental gallery use different crops of the same view. The original exposure and XMP dates are 15 June 2023. The later August timestamp records a modification. The width of the garage is estimated at the mapped corner."
+  ],
+  "photoViews": [
+    "ref-86de8e44434d3f96#streets-cb/galfrid-4"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "North end of the terrace",
+      "address": "34 High Street, Grantchester",
+      "source": "https://ukpropertylooker.com/uk/cb-3/cb3-9nf/34-high-street-grantchester-cambridge-cb3-9nf",
+      "windows": "The end terrace is documented. Window divisions, pale render and placement of the doorway are estimates from the adjoining houses."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grantchester",
+      "date": "2022-08-24",
+      "description": "Section 6, High Street to Mill Way, walking south. The photographs show the tall pale pickets, uneven planting and recessed wickets behind the parking bays. The date comes from the image metadata."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6472385",
+      "date": "2020-05-13",
+      "photographer": "John Sutton",
+      "description": "Looking north past the White Cottage. Tree crowns project over the parked cars on the west side. Foliage hides the houses. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+      "description": "The undated photograph of No. 38 shows the two gables farther south. No. 34 lies beyond its right edge."
+    }
+  ],
+  "issues": [
+    "The northward view previously showed bare grass and an exposed brick corner. The August 2022 walk shows the timber frontage and plants. The 2022 Environment Agency TL4055 surface supports an upper floor under a shared roof, with a lower rear return at this end.",
+    "The cross gable is inferred from the roof profile and the other houses. A current unobstructed view of No. 34 is still needed for the window pattern, colours and front door. The garden and house are private. The wicket remains closed."
+  ],
+  "photoViews": [
+    "geograph-6472385#streets-cc/gc-high-north"
+  ]
+}

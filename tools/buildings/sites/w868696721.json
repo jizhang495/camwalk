@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/170fd467-c91b-445c-8840-a06b35b0e6ca",
+      "description": "26 Cranesbill Close, Cambridge via Rightmove. Undated. The centred view shows the blue door and covered drive. The parked car obscures the sill. No. 28 is at left and the cream return of No. 24 is at right."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86359942-b417-4250-b268-f23228dc9765",
+      "description": "28 Cranesbill Close, Cambridge via Rightmove. Undated. The white shutter, transoms and blue door locate this frontal view. No. 26's drive appears at right and the narrow path to No. 30 is visible at left. Camera kept on the road edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696721",
+      "description": "Mapped footprint of w868696721. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 26 Cranesbill Close. The unoccupied opening at the right of No. 28 confirms the brick drive and wall meter behind the car in the No. 26 view. A blue door stands beneath the white hood beside a cream projection. The lower boards are grey.",
+    "Gate depth, solar panel count and garden glazing are estimates. Leave the covered drive clear to the closed private gate."
+  ],
+  "photoViews": [
+    "ref-140f62d9c92cbcae#streets-ce/occ28"
+  ]
+}

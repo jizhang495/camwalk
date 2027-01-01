@@ -1,0 +1,49 @@
+{
+  "id": "ref-e3f2b5dfbc46bfbf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b3f8def1-1533-4265-acab-7c240bc27316",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9d28b4947/150327791/9d28b49470de32f4c811fa8466ebb3dd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a5f34352e08951d1114aadb6caaa3fe143966393b73e7b53b08b0f4168856d19",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/ofn155": {
+      "name": "Chieftain Way · double gable at Ring Fort Road",
+      "targets": [
+        "w262206619",
+        "w262206621"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The corner downpipe, paired stair lights, two projecting balcony bays and deep eaves locate the west end. The east wing and detached row on Ring Fort Road are distant. The wide angle stretches the outer roof corners. Source credit 155 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-68.561887,-3375.479816],
+        "view": [-60.141235770323135,-3368.402201086193],
+        "heading": 130.047281,
+        "pitch": 0.128011,
+        "vfov": 57.766641,
+        "zoom": 1.3909673440792272,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5799978749058834,
+        "eyeY": 9.045881
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc1e3a4d7bf0179d8a2e9d81acf8e60c3c42a044c4dfcc3826bac80a04cf7743",
+          "elevation": 7.465883125094116,
+          "absoluteEye": 9.045881
+        },
+        {
+          "version": "after",
+          "sha256": "a9fa87241977351dd92e69b9f6157656a36883184c13e8fe5b268fc94bb2b74b",
+          "elevation": 7.465883125094116,
+          "absoluteEye": 9.045881
+        }
+      ]
+    }
+  }
+}

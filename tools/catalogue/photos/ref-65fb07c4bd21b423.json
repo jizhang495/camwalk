@@ -1,0 +1,94 @@
+{
+  "id": "ref-65fb07c4bd21b423",
+  "url": "https://www.rightmove.co.uk/properties/93785538",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9b1963199/93785538/9b19631991d292ffb382c58b4b896a99.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "65fb07c4bd21b4233621cca53c89c91a118d88e1c6c920db9048daf7de13c26e",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ce/highfieldten": {
+      "name": "10 and 12 Highfield Avenue, hipped roof and white roughcast",
+      "targets": [
+        "w170756175",
+        "w430531393",
+        "w170756137"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "No. 10 is identified by the porch plaque, the mapped pair, the neighbouring side door and the floor plan. The advert pin lies along the street. Camera fitted to the red arch, bay and eaves from the opposite pavement. Photograph date unknown. Source credit Strutt & Parker via Rightmove, Highfield Avenue, December 2026 letting advert, street view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [716.72,-2125.34],
+        "view": [722.97964379057,-2116.2947327504835],
+        "heading": 145.3154,
+        "pitch": 0.038845,
+        "rollDeg": -0.437415,
+        "vfov": 35.515711,
+        "zoom": 2.3959973868661337,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9291260578878724,
+        "eyeY": 9.5179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "882ef379e52e1bacb4e8e0326ed00a923869882c2e6782256e1c3fff6ebea6ec",
+          "elevation": 7.588773942112127,
+          "absoluteEye": 9.5179
+        },
+        {
+          "version": "after",
+          "sha256": "358478e82286f14348fbdfc29b72c14951d20876b4406fdae72760ce9a2a71ff",
+          "elevation": 7.588773942112127,
+          "absoluteEye": 9.5179
+        }
+      ]
+    },
+    "streets-ce/highfieldten-4x": {
+      "name": "No. 10 round brick arch and white door",
+      "targets": [
+        "w170756175"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Strutt & Parker via Rightmove, Highfield Avenue, December 2026 letting advert, street view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [716.72,-2125.34],
+        "view": [722.97964379057,-2116.2947327504835],
+        "heading": 145.3154,
+        "pitch": 0.038845,
+        "rollDeg": -0.437415,
+        "vfov": 9.155064,
+        "zoom": 9.58398928923316,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9291260578878724,
+        "eyeY": 9.5179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee1d83dd8c31d91a660e5121d8c61c36f0b8ea3f43ff72e46eaeb2a9ed1cdb74",
+          "elevation": 7.588773942112127,
+          "absoluteEye": 9.5179
+        },
+        {
+          "version": "after",
+          "sha256": "b538bb8bf481a1b5e2e9bb3ee0bc47a263d2456c13a67742d082c493aef5ff6c",
+          "elevation": 7.588773942112127,
+          "absoluteEye": 9.5179
+        }
+      ]
+    }
+  }
+}

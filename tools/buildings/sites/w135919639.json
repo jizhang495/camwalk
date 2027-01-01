@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Grumpy’s Pet Shop",
+      "address": "150A Scotland Road, Cambridge CB4 1QQ",
+      "source": "https://www.geograph.org.uk/photo/7815959",
+      "windows": "A black plinth and green fascia with yellow lettering follow the splayed window. Tall packs and rows of smaller bags reach halfway up the glass. The doorway is set back on the return."
+    }
+  ],
+  "issues": [
+    "The June 2024 view shows the café’s orange door on this plot just to the left of the sign. It has been kept separate from the pet shop. Neither doorway admits the player.",
+    "The shelves and bags behind the glass indicate the density of stock. The product labels, arrangement further inside and side door are approximate. The three folding boards and trade bins stay within the forecourt."
+  ],
+  "references": [
+    {
+      "url": "https://www.grumpypets.co.uk/our-story",
+      "description": "The shop’s own account identifies its corner premises on Scotland Road and its range of supplies."
+    },
+    {
+      "url": "https://www.petbusinessworld.co.uk/features/retailer-profiles/shop-talk-grumpys-pet-shop-independent-pet-store-with-grumpy-at-its-heart.html",
+      "description": "Pet Business World’s October 2021 profile describes the food, treats and accessories sold here."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-168327311#streets-bp-current/ger-cb4",
+    "commons-168327311#streets-bp-current/ger-cb4-window",
+    "commons-168327311#streets-bp-current/ger-grumpy"
+  ]
+}

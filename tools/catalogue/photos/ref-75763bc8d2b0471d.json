@@ -1,0 +1,84 @@
+{
+  "id": "ref-75763bc8d2b0471d",
+  "url": "https://static.wixstatic.com/media/aab292_4c9125cdec994fa2868affe9afe1cb63~mv2.jpg/v1/fill/w_1490,h_1814,fp_0.5_0.64,q_90,enc_avif,quality_auto/aab292_4c9125cdec994fa2868affe9afe1cb63~mv2.jpg",
+  "aliases": [
+    "https://www.bridgescambridge.com/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc6198ffbcc58d137562802ac83c645da34dc02423398af2b71508661ab58c6b",
+  "width": 1490,
+  "height": 1814,
+  "views": {
+    "streets-by/bhc-bridges": {
+      "name": "Bridges Café · Portugal Place",
+      "targets": [
+        "w191541099"
+      ],
+      "cameraBlock": "B504-09",
+      "fit": "estimated",
+      "note": "The operator’s corner view shows the blue canopy, the hanging fruit sign, coloured panes and the cabinet behind the splayed doorway. Fit centres on the door and upper cornice. The photograph has straighter verticals and a slightly narrower splay. The game keeps the entrance closed. Source credit Bridges Cambridge · operator gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [23.695,-553.372],
+        "view": [34.59094685212475,-551.8625821666375],
+        "heading": 97.887,
+        "pitch": 0.07876,
+        "vfov": 32.653,
+        "zoom": 2.619555489283336,
+        "viewSize": [908,1106],
+        "eyeHeight": 1.6773911453038428,
+        "eyeY": 4.615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99f6e1075396071a9a234dadd8a302e28eec60eaf31aa4e74bb90d78edb93bbd",
+          "elevation": 2.9376088546961574,
+          "absoluteEye": 4.615
+        },
+        {
+          "version": "after",
+          "sha256": "2c354a44a9f009d4fc499c3e8badeb6afda87fc80002b2b00232f75d311572f9",
+          "elevation": 2.9376088546961574,
+          "absoluteEye": 4.615
+        }
+      ]
+    },
+    "streets-by/bhc-bridges-4x": {
+      "name": "Bridges Café · counter",
+      "targets": [
+        "w191541099"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-09",
+      "status": "Zoom control",
+      "note": "Door-height crop of the same operator photograph. Checks the menus and cake case on the sightline through the closed leaf. Room depth and the splay are estimates. Source credit Bridges Cambridge · operator gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [23.695,-553.372],
+        "view": [34.592991611060434,-551.8774168322717],
+        "heading": 97.809,
+        "pitch": -0.00434,
+        "vfov": 8.377,
+        "zoom": 10.477797167837574,
+        "viewSize": [908,1106],
+        "eyeHeight": 1.6773911453038428,
+        "eyeY": 4.615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a41a980429015d72f14c39010dcc776e5a32218baee713d53feb3f35e5376df3",
+          "elevation": 2.9376088546961574,
+          "absoluteEye": 4.615
+        },
+        {
+          "version": "after",
+          "sha256": "e6e08ebc1ba001b2de788711ab8bd8b4fdac9b74c714147238a758a5582dcf8b",
+          "elevation": 2.9376088546961574,
+          "absoluteEye": 4.615
+        }
+      ]
+    }
+  }
+}

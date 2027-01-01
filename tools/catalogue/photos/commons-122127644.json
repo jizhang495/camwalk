@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127644",
+  "url": "https://commons.wikimedia.org/wiki/File:30_Bridge_Street,_Cambridge.jpg",
+  "page": 122127644,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "fdcfe9808b75300d4f2f6c271d78cbacf9e5eb46b1f0c7f90d7675076c7b377e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/30_Bridge_Street%2C_Cambridge.jpg/1920px-30_Bridge_Street%2C_Cambridge.jpg",
+  "width": 1920,
+  "height": 2560,
+  "views": {
+    "streets-ca/steak-canteen": {
+      "name": "No. 30 · Chinese Canteen",
+      "targets": [
+        "w191541523"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "August 2022. Use the two sash pairs, parapet, doors, posts and upper label for comparison. The adjacent June 2025 photograph supersedes the maroon sign and incomplete lettering. Scaffolding is temporary. Source credit Smb1001 · 30 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.478,-611.973],
+        "view": [-29.474079853398855,-619.5186783847996],
+        "heading": 46.688,
+        "pitch": 0.26055,
+        "vfov": 57.208,
+        "zoom": 1.407143503730906,
+        "viewSize": [864,1152],
+        "eyeHeight": 1.6716694307476274,
+        "eyeY": 3.872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b129e945ec05e49befc958d0c1a5bf35da4b19d2cd44fef0e5ef5e5f821e966",
+          "elevation": 2.2003305692523725,
+          "absoluteEye": 3.872
+        },
+        {
+          "version": "after",
+          "sha256": "57d3f2684cb7960d6d2bcf4a555b0997287e337f03a946fda634217d4250c032",
+          "elevation": 2.2003305692523725,
+          "absoluteEye": 3.872
+        }
+      ]
+    },
+    "streets-ca/steak-canteen-4x": {
+      "name": "Chinese Canteen · covered recess",
+      "targets": [
+        "w191541523"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Frame the posts, menu and open folding leaves under the existing overhang. The temporary terrace furniture changes between years. Source credit Smb1001 · 30 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.478,-611.973],
+        "view": [-29.93763167522644,-619.9819228693221],
+        "heading": 43.274,
+        "pitch": -0.02116,
+        "vfov": 15.526,
+        "zoom": 5.628654020984747,
+        "viewSize": [864,1152],
+        "eyeHeight": 1.6716694307476274,
+        "eyeY": 3.872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99325b8b4e6dd23b5f1200f8e4a4f7bb9d2e7e87710643bf955605a96d6e5bcd",
+          "elevation": 2.2003305692523725,
+          "absoluteEye": 3.872
+        },
+        {
+          "version": "after",
+          "sha256": "b0a24490527bf4b40ec9aa9499143d59f792c4fa16451d86fb2c78761219b9b5",
+          "elevation": 2.2003305692523725,
+          "absoluteEye": 3.872
+        }
+      ]
+    }
+  }
+}

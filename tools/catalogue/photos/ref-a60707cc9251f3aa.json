@@ -1,0 +1,90 @@
+{
+  "id": "ref-a60707cc9251f3aa",
+  "url": "https://cdcstudio.co.uk/projects/y-house/",
+  "photographer": "Richard Chivers",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a380648419a4b6f2b4a25e150a4b85036f3e8dd545d7aff7fddb368b11afeb20",
+  "width": 2223,
+  "height": 1667,
+  "views": {
+    "streets-cc/pyh-terrace": {
+      "name": "Y House, raised deck and garden wing",
+      "targets": [
+        "w1050828643"
+      ],
+      "context": [
+        "w176195841",
+        "w176195874"
+      ],
+      "cameraBlock": "B588",
+      "fit": "estimated",
+      "note": "Architect’s garden photograph taken before the planting matured. Approximate eye 1.95 m above the mapped ground, accounting for vertical correction. Fit to brick pier, cedar, offset white upper box and stepped patio. This is a private garden. Source credit Richard Chivers, Y House, Chadwick Dryer Clarke Studio.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1590.627,175.301],
+        "view": [-1579.7416118285066,176.88476903490184],
+        "heading": 98.27816,
+        "pitch": 0.003297,
+        "vfov": 45.04465,
+        "zoom": 1.8504515428954105,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.9500120232784628,
+        "eyeY": 7.864665
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4236b187e2627ce6d3ff525fc45bdc3b324bc57cf97583f129b9121fcdeacebc",
+          "elevation": 5.914652976721537,
+          "absoluteEye": 7.864665
+        },
+        {
+          "version": "after",
+          "sha256": "a9418a2000cedf9cb5efa0c6321420c355dbced71004327bdf3bef6b2fda6faf",
+          "elevation": 5.914652976721537,
+          "absoluteEye": 7.864665
+        }
+      ]
+    },
+    "streets-cc/pyh-terrace-4x": {
+      "name": "Y House, raised deck and garden wing at 4×",
+      "targets": [
+        "w1050828643"
+      ],
+      "role": "support",
+      "context": [
+        "w176195841",
+        "w176195874"
+      ],
+      "cameraBlock": "B588",
+      "status": "Zoom control",
+      "note": "Same viewpoint magnified 4×. Check the depth of the projecting upper volume, finish and glazing. Source credit Richard Chivers, Y House, Chadwick Dryer Clarke Studio.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1590.627,175.301],
+        "view": [-1579.7416118285066,176.88476903490184],
+        "heading": 98.27816,
+        "pitch": 0.003297,
+        "vfov": 11.83714,
+        "zoom": 7.401806608726325,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.9500120232784628,
+        "eyeY": 7.864665
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b01d3bd4d25d4b02f483f3b74f30479370a9071f120be4f46dd67ff02859fd9",
+          "elevation": 5.914652976721537,
+          "absoluteEye": 7.864665
+        },
+        {
+          "version": "after",
+          "sha256": "fac09c3453d2b0dbbb54ab02d953ba067990690ca35f5adccc62c1bc014981b5",
+          "elevation": 5.914652976721537,
+          "absoluteEye": 7.864665
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-904204a9e7e49bf9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cd6c840f-ad63-47b9-84ef-3b8692781f4d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7416ecf4f/101684045/7416ecf4ff8e9b53cabdc047c2fa1a18.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ac1a6b70c1c4f9c54b7e565395892ab3009e09b73d0152b09ff6b39f5e550902",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/orc51": {
+      "name": "Cranesbill Close · cream projections and high decks",
+      "targets": [
+        "w868696705",
+        "w868696706",
+        "w868696707",
+        "w868696708",
+        "w868696709",
+        "w552133307"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Oblique pavement fit on the green door, tall gable return, open carport and shared cream bays. The lower return at No. 59 is foreshortened and the first dormer is clipped. The apron colour is estimated. Source credit 51 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-248.74971,-3210.457466],
+        "view": [-250.82279391009868,-3221.2603509434625],
+        "heading": 349.136948,
+        "pitch": -0.016962,
+        "vfov": 44.115944,
+        "zoom": 1.8936822096142627,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.678001344174028,
+        "eyeY": 9.055343
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d04f7e9ca430d795387724d71c62097be8805ca4c29a68393421c594d38f9b2",
+          "elevation": 7.377341655825973,
+          "absoluteEye": 9.055343
+        },
+        {
+          "version": "after",
+          "sha256": "11e56459ed98b097ddfc2ccacdcea689c16afb5735161c981545ae87df66188b",
+          "elevation": 7.377341655825973,
+          "absoluteEye": 9.055343
+        }
+      ]
+    }
+  }
+}

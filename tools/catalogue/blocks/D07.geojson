@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B415",
     "properties": {
+      "photoViews": ["ref-010f1848aaf436b7#streets-cg/rawlyn-close-10","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x","ref-5c6033040e2e9a25#streets-cg/rawlyn-close-5","ref-67c0614854fb0ea9#streets-cg/rawlyn-close-15","ref-a70bb02b4ea678a6#streets-cg/malden-2","ref-c49487918a29472e#streets-cb/rawlyn-43"],
       "name": "Rawlyn Close · Newmarket Road",
       "category": "residential",
       "buildings": {
@@ -50,6 +51,7 @@
     "type": "Feature",
     "id": "B423",
     "properties": {
+      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-163870854#streets-bq-current/whitehill-junction","ref-010f1848aaf436b7#streets-cg/rawlyn-close-10","ref-037a1722bc6c3d11#streets-cg/quainton-3","ref-102a29cb7a4efe7a#streets-cg/quainton-14","ref-1403d701bf27996b#streets-cb/rawlyn-32","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a","ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11","ref-27f15a52538be156#streets-bs-current/whitehill-end","ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33","ref-2da76a98aca3acc0#streets-bu/stanesfield-47","ref-2eccccc6db2615b5#streets-bl/rawlyn","ref-2eccccc6db2615b5#streets-bl/rawlyn-4x","ref-45fb4ee500a60e9c#streets-cg/quainton-12","ref-46c6d883c00f7922#streets-bu/elfleda-35","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-56342c090344e9b3#streets-bu/elfleda-44","ref-6bc8d9c9e2f32930#streets-ce/norton-21","ref-8f267f0cf6f6da20#streets-bp-current/whitehill-5","ref-93aafb7e40e86d2e#streets-cb/rawlyn-35","ref-a704ee672cd7d9de#streets-cg/quainton-row","ref-b1f7400c8072ebbf#streets-cb/rawlyn-41","ref-ba3d1b18bc771155#streets-bu/stanesfield-29","ref-c3dc6a567b2a54c4#streets-cg/rawlyn-close-4","ref-c49487918a29472e#streets-cb/rawlyn-43","ref-c688fd2575e7c715#streets-bu/elfleda-54","ref-c80c7dd8ba335d98#streets-bu/stanesfield-21","ref-cd2e2ce079bd20a0#streets-bu/elfleda-57","ref-d11d40e60c6ef928#streets-bl/kensington","ref-d11d40e60c6ef928#streets-bl/kensington-4x","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-ddf97305613186b7#streets-bu/elfleda-61","ref-e63c2c05f1c0e928#streets-bu/stanesfield-39","ref-eb4e002a5d934270#streets-cb/rawlyn-27","ref-efb0472ac3109212#streets-cg/rawlyn-close-14","ref-f64e08c3a2d7a2a4#streets-ce/norton-3"],
       "name": "Rawlyn Road",
       "category": "residential",
       "description": "Pairs of houses are common around Rawlyn Road. Median house footprints range from 53 to 55 m² across the original blocks.",
@@ -295,7 +297,7 @@
     "type": "Feature",
     "id": "B429",
     "properties": {
-      "photoViews": ["commons-149951966#streets-t/abbey-lounge","commons-149951966#streets-t/abbey-lounge-4x","commons-159145724#streets-t/abbey-entry","commons-159145724#streets-t/abbey-entry-4x","commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x"],
+      "photoViews": ["commons-132347664#streets-bf/poolway-clinic","commons-132347664#streets-bf/poolway-clinic-4x","commons-149951966#streets-t/abbey-lounge","commons-149951966#streets-t/abbey-lounge-4x","commons-159145724#streets-t/abbey-entry","commons-159145724#streets-t/abbey-entry-4x","commons-163870854#streets-bq-current/whitehill-junction","commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x","ref-0b0d617c52edfaa3#streets-bp-current/whitehill-10","ref-17ab5f75c663cd36#streets-bu/elfleda-8","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-224e34241f781eb2#streets-bp-current/whitehill-45","ref-399a6b116a14fa83#streets-bp-current/whitehill-110","ref-4b9b2d24e40b45ce#streets-bp-current/whitehill-140a","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-68069cd651a9a6a4#streets-bp-current/whitehill-84","ref-7c82e83232614ba7#streets-bp-current/whitehill-38","ref-8409e5b6b7242bff#streets-bu/elfleda-14","ref-b5ea83316488ccc8#streets-bp-current/whitehill-86","ref-b8affd976882aeab#streets-bp-current/whitehill-124","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54","ref-fbe666da71b24196#streets-bu/elfleda-31a"],
       "name": "Whitehill Road · Coldham's Brook",
       "category": "residential",
       "buildings": {
@@ -569,6 +571,7 @@
     "type": "Feature",
     "id": "B437",
     "properties": {
+      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-143455457#streets-ce/rayson-island","commons-150718493#streets-ce/rayson-pipe","ref-2cbb4a5c4706fc0d#streets-ce/norton-4","ref-3795b6c9a67b3c65#streets-cb/rawlyn-26","ref-978cc7b5be5e3555#streets-ce/rayson-8a","ref-bccf62521c85ed88#streets-ce/rayson-16a","ref-bd37756888c405d8#streets-cb/rawlyn-24a"],
       "name": "Rayson Way · Norton Close",
       "category": "residential",
       "buildings": {
@@ -688,6 +691,7 @@
     "type": "Feature",
     "id": "B445",
     "properties": {
+      "photoViews": ["commons-143455457#streets-ce/rayson-island","commons-150717539#streets-cd/galfrid-school","ref-0976979d5d1dcbf0#streets-cb/rawlyn-11a","ref-132acbdbe2ef0253#streets-bz/thorleye-39","ref-13f8ece2d8e5778d#streets-bz/whitehill-close-12a","ref-1d936e6368a886c0#streets-bz/thorleye-12","ref-224e34241f781eb2#streets-bp-current/whitehill-45","ref-23306ba75ac5114e#streets-bz/thorleye-25","ref-2b675cc4490f84d1#streets-bz/thorleye-24","ref-3a38f473546d266f#streets-bu/stanesfield-44","ref-3f2845c6180361c7#streets-bv/barnwell-scout","ref-415d15f6ef461086#streets-bz/gerard-close-7","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-4ca5c3e4462dc9ac#streets-bz/thorleye-40","ref-5ca0b840907beb35#streets-bz/thorleye-30","ref-5f66ca5781c261dd#streets-bz/gerard-road-14","ref-6588f4f79c5b0f55#streets-bu/stanesfield-8","ref-6c33661d65f6568c#streets-bz/gerard-close-3","ref-6d518a1ed36d9fad#streets-bz/whitehill-close-10a","ref-73020cb217220814#streets-bz/thorleye-35","ref-73de0b544c03e16a#streets-bz/whitehill-close-6a","ref-80a71de2c26bfbc6#streets-bz/thorleye-36","ref-86de8e44434d3f96#streets-cb/galfrid-4","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-8a56b0df90f7b5d3#streets-bz/whitehill-close-12","ref-8ab32a4be6e4863b#streets-bz/gerard-road-1","ref-9b28ed8ece21bf7b#streets-bz/thorleye-3","ref-aab8f61fd5b3d972#streets-cb/galfrid-16","ref-ad5dc20d5cc2a68d#streets-bz/thorleye-15","ref-b1dc91fb3e86d022#streets-bz/thorleye-6","ref-b74b64a2c62431f9#streets-bz/whitehill-close-4","ref-b8c93e842feaa6ee#streets-bu/stanesfield-34","ref-bd37756888c405d8#streets-cb/rawlyn-24a","ref-d1690d4dcb778f0a#streets-bu/stanesfield-28","ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54","ref-ea449557c878889a#streets-bz/gerard-road-8","ref-ec512012a495ae40#streets-bv/barnwell-veranda","ref-f9b830d21e87caec#streets-bu/stanesfield-18"],
       "name": "Thorleye Road & Gerard Road",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Thorleye Road. Median house footprints range from 54 to 56 m² across the original blocks.",
@@ -969,6 +973,7 @@
     "type": "Feature",
     "id": "B451",
     "properties": {
+      "photoViews": ["commons-150718493#streets-ce/rayson-pipe","ref-24c62a95bca31265#streets-cg/thorleye-50","ref-54feeab92bacb7ec#streets-cg/thorleye-48","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-b4b2117b47758bfe#streets-ce/rayson-garden"],
       "name": "Rayson Way · Rawlyn Road",
       "category": "residential",
       "buildings": {
@@ -985,6 +990,7 @@
     "type": "Feature",
     "id": "B452",
     "properties": {
+      "photoViews": ["commons-186430702#streets-bc/abbeypool-winter","commons-186430702#streets-bc/abbeypool-winter-4x","commons-200104689#streets-bc/abbeypool-summer","commons-200104689#streets-bc/abbeypool-summer-4x"],
       "name": "East Cambridge Main Drain · Coldham's Brook",
       "category": "leisure",
       "group": "Abbey Leisure Centre",
@@ -1040,6 +1046,7 @@
     "type": "Feature",
     "id": "B467",
     "properties": {
+      "photoViews": ["commons-150717539#streets-cd/galfrid-school","ref-24c62a95bca31265#streets-cg/thorleye-50","ref-54feeab92bacb7ec#streets-cg/thorleye-48"],
       "name": "Galfrid Road and Galfrid Close",
       "category": "residential",
       "description": "Houses on Galfrid Road and Galfrid Close occupy the frontage next to the school site.",
@@ -2360,7 +2367,7 @@
     "type": "Feature",
     "id": "B543",
     "properties": {
-      "photoViews": ["geograph-7783909#streets-z/ou04-royal-may","geograph-7783909#streets-z/ou04-royal-may-4x","ref-0ad93ff553a0900a#streets-ad-details/ou04-blossom-west","ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178","ref-33dde6692766ae85#streets-ad-details/ou04-norfolk-yard","ref-33dde6692766ae85#streets-an/ou04-norfolk-yard-4x","ref-4a421fe9133ec8e1#streets-u/ou04-solea","ref-4a421fe9133ec8e1#streets-u/ou04-solea-4x","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom-4x","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house-4x","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box-4x","ref-a3315f92c2be668d#streets-ad/ou04-blossom-east","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-ac449c0088dd589a#streets-ai/ou04-allia","ref-ac449c0088dd589a#streets-ai/ou04-allia-4x","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal-4x","ref-e8504ceea4db1fe9#streets-u/ou04-zhong","ref-e8504ceea4db1fe9#streets-u/ou04-zhong-4x","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
+      "photoViews": ["geograph-7783909#streets-z/ou04-royal-may","geograph-7783909#streets-z/ou04-royal-may-4x","ref-0ad93ff553a0900a#streets-ad-details/ou04-blossom-west","ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178","ref-33dde6692766ae85#streets-ad-details/ou04-norfolk-yard","ref-33dde6692766ae85#streets-an/ou04-norfolk-yard-4x","ref-4a421fe9133ec8e1#streets-u/ou04-solea","ref-4a421fe9133ec8e1#streets-u/ou04-solea-4x","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom-4x","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-76cb2b1b531caca8#streets-bd/anu-broad","ref-76cb2b1b531caca8#streets-bd/anu-broad-4x","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house-4x","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box-4x","ref-a3315f92c2be668d#streets-ad/ou04-blossom-east","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-ac449c0088dd589a#streets-ai/ou04-allia","ref-ac449c0088dd589a#streets-ai/ou04-allia-4x","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal-4x","ref-e8504ceea4db1fe9#streets-u/ou04-zhong","ref-e8504ceea4db1fe9#streets-u/ou04-zhong-4x","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
       "name": "St Matthew's Primary School",
       "category": "school",
       "description": "The main school, hall and east schoolroom form a school complex with some adjoining terraces.",
@@ -2633,18 +2640,18 @@
     "type": "Feature",
     "id": "B558",
     "properties": {
-      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x"],
+      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x","geograph-1162685#streets-bq-current/anu-peters","geograph-1162685#streets-bq-current/anu-peters-4x","geograph-8389178#streets-bn-next/anu-brad","geograph-8389178#streets-bn-next/anu-brad-4x","geograph-8389178#streets-bo/anu-eye-4x","geograph-8389316#streets-bt/anu-palm","geograph-8389316#streets-bt/anu-palm-4x","ref-71d3295839a32eea#streets-bq-current/anu-kite","ref-71d3295839a32eea#streets-bq-current/anu-kite-4x"],
       "name": "Bradmore Lane · East Road",
       "category": "residential",
       "buildings": {
         "w134555062": ["residential"],
         "w134555063": ["faith"],
-        "w548862198": ["utilities"],
+        "w548862198": ["health","university","utilities"],
         "w936814442": ["utilities"]
       },
       "evidence": {
         "w134555063": "amenity=place_of_worship",
-        "w548862198": "n8680402294 power=substation",
+        "w548862198": "ARU University Eye Clinic and teaching rooms, planning report 10/1272/FUL. https://www.aru.ac.uk/community-engagement/university-eye-clinic Indoor power node n8680402294 is mapped at the east end beside substation w936814442.",
         "w936814442": "power=substation"
       }
     },
@@ -3001,7 +3008,7 @@
     "type": "Feature",
     "id": "B567",
     "properties": {
-      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x","ref-094ed8a6ba57cc76#shop-windows-06/rotana-big-grill-311","ref-3bac6446a02440e0#shop-windows-06/marvins-sandwiches-mill-road-303","ref-5ce179979c18d08d#shop-windows-06/the-grill-peri-peri-312","ref-fc8a445d5d98e7a6#shop-windows-06/woodgreen-charity-shop-355"],
+      "photoViews": ["commons-128569479#streets-bc/anu-cafe","commons-128569479#streets-bc/anu-cafe-4x","commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x","commons-21696287#streets-bc/anu-court","commons-21696287#streets-bc/anu-court-4x","geograph-4040435#streets-bv/anu-mill-arch","geograph-4040435#streets-bv/anu-mill-arch-4x","geograph-8389178#streets-bn-next/anu-brad","geograph-8389178#streets-bn-next/anu-brad-4x","geograph-8389316#streets-bt/anu-palm","geograph-8389316#streets-bt/anu-palm-4x","ref-056606cf8fab7a76#streets-bv/anu-mansion-park","ref-056606cf8fab7a76#streets-bv/anu-mansion-park-4x","ref-094ed8a6ba57cc76#shop-windows-06/rotana-big-grill-311","ref-1b319888c9d8a2c4#streets-bf/anu-willis","ref-1b319888c9d8a2c4#streets-bf/anu-willis-4x","ref-3bac6446a02440e0#shop-windows-06/marvins-sandwiches-mill-road-303","ref-41d8bf178432688e#streets-bl/anu-arch","ref-41d8bf178432688e#streets-bl/anu-arch-4x","ref-50215c035e4c7ef4#streets-bf/anu-lab","ref-50215c035e4c7ef4#streets-bf/anu-lab-4x","ref-5ce179979c18d08d#shop-windows-06/the-grill-peri-peri-312","ref-76cb2b1b531caca8#streets-bd/anu-broad","ref-76cb2b1b531caca8#streets-bd/anu-broad-4x","ref-9873489584b0798d#streets-bj/anu-ruskin-4x","ref-9873489584b0798d#streets-bj/anu-swin","ref-9873489584b0798d#streets-bj/anu-swin-4x","ref-be86416f7036048c#streets-bf/anu-fins","ref-fc8a445d5d98e7a6#shop-windows-06/woodgreen-charity-shop-355"],
       "name": "Anglia Ruskin University (Cambridge Campus)",
       "category": "university",
       "group": "Anglia Ruskin University",
@@ -5755,7 +5762,7 @@
     "type": "Feature",
     "id": "G028",
     "properties": {
-      "photoViews": ["commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x"],
+      "photoViews": ["commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x","geograph-7072165#streets-cf/trailover","geograph-7359529#streets-cf/trailcut","geograph-7359529#streets-cf/trailcut-4x"],
       "name": "Coldham’s Common by the main drain",
       "category": "green",
       "description": "Mapped here as parkland and woodland. The area includes part of Coldham's Common. Nearby reference point is East Cambridge Main Drain.",
@@ -5778,6 +5785,7 @@
     "type": "Feature",
     "id": "G058",
     "properties": {
+      "photoViews": ["ref-056606cf8fab7a76#streets-bv/anu-mansion-park","ref-056606cf8fab7a76#streets-bv/anu-mansion-park-4x","ref-71d3295839a32eea#streets-bq-current/anu-kite","ref-71d3295839a32eea#streets-bq-current/anu-kite-4x"],
       "name": "Petersfield",
       "category": "green",
       "description": "Mapped here as parkland and playground. Nearby reference point is East Road.",

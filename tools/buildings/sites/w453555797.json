@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Short gable",
+      "address": "6 Carmine Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "windows": "A paired first-floor light, a low metal canopy and the side of a timber screen stand behind a short planted brick bed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+      "description": "Strutt & Parker via OnTheMarket. No 4 has three first-floor lights, a kitchen bay, timber screen, closed garage shutter and low brick beds. The edges show part of Nos 6 and 2. The sales particulars appeared in September 2026. The photograph is undated."
+    }
+  ],
+  "issues": [
+    "The edge of the former elevation showed a wide grass gap and a full hip. The photograph shows a narrower passage beneath the short stepped gables.",
+    "The one-metre surface survey records a shorter roof, leaving a narrow side passage between Nos 6 and 4. The right part of this elevation is visible at the left of the No 4 photograph. Other openings and the rear wall are estimates.",
+    "This is a private home. The side gate and front door remain closed."
+  ]
+}

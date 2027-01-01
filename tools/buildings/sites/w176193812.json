@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Projected entrance from the path",
+      "source": "https://www.onthemarket.com/details/12823203/",
+      "windows": "A dark door in a pale entrance wing is visible behind a clipped hedge. The white roof trim stands out against the brick and dark tiles."
+    },
+    {
+      "name": "Eastern gable",
+      "source": "https://media.onthemarket.com/properties/12823203/1663141431/image-9-1024x1024.jpg",
+      "windows": "The tall gable adjoins the patio of the house to the east. The rear eaves continue towards the dark flats."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/12823203/",
+      "description": "Bidwells, Spens Avenue. The four-bedroom house has a dark door beside a white sidelight beneath a low tiled roof. The next house has a pale projecting entrance. Photograph undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-9-1024x1024.jpg",
+      "description": "Bidwells, view towards Larchfield. The gable end of the neighbouring house and the central buff bay of the flats line up over a timber fence. A low trampoline stands between paving and lawn."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/12823203/1663141431/image-10-1024x1024.jpg",
+      "description": "Bidwells, garden elevation. A gable with a broad four-light window faces the lawn. The utility door and the smaller kitchen window sit in the return beside it."
+    }
+  ],
+  "issues": [
+    "Roof heights and the position of the ridges follow the Environment Agency 1 m survey of 11 December 2019. Window sizes, frame colours and garden boundaries are estimates.",
+    "Only part of the porch and the east side are visible from the neighbouring plot. Openings on the far side, the depth of the porch and the planting are estimates.",
+    "Private dwelling. The doors and windows stay closed."
+  ],
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "ref-2406765ee2f5ecc6#streets-cf/psr-garden",
+    "ref-2406765ee2f5ecc6#streets-cf/psr-garden-4x",
+    "ref-fa62c25dbb67a772#streets-cf/psr-path",
+    "ref-fa62c25dbb67a772#streets-cf/psr-path-4x"
+  ]
+}

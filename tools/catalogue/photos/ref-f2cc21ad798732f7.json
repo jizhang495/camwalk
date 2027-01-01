@@ -1,0 +1,54 @@
+{
+  "id": "ref-f2cc21ad798732f7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/62aeaa0f-9cdf-4270-9c65-f726ce874302",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8a5c3bd89/119887199/8a5c3bd8924ba021825ff72700df1600_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "70087b757713d4b31e10423262666e7d0c1b9b5b7a51a8d35b4029d5e8966e0e",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cf/plex20": {
+      "name": "Lexington Close, tile courses beside the path",
+      "targets": [
+        "w430114045",
+        "w430114052"
+      ],
+      "context": [
+        "w4076112",
+        "w430114043",
+        "w89902880"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The concrete path meets the doorstep at an angle. The clipped hedge lies on the right side. The terrace beyond has a further low room. The archive has no capture date. Source credit Rightmove, 20 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-466.4821,-2131.201],
+        "view": [-470.69385254313676,-2141.3627488905886],
+        "heading": 337.4874,
+        "pitch": -0.01957,
+        "vfov": 54.8759,
+        "zoom": 1.4779270768738584,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.6153194328597476,
+        "eyeY": 10.3377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f310d52c98ac7785a368c2580a6c6963414fc61329dbafb9312bce8d00d3202e",
+          "elevation": 8.722380567140252,
+          "absoluteEye": 10.3377
+        },
+        {
+          "version": "after",
+          "sha256": "ac1528d34fe49fdd22bce175361995fbc5effd6c761779815c1a1de3e3abc1f8",
+          "elevation": 8.722380567140252,
+          "absoluteEye": 10.3377
+        }
+      ]
+    }
+  }
+}

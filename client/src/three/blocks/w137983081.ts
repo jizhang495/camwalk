@@ -28,6 +28,8 @@ import { bollards } from '../regional/magdaleneKerb'
 import { shopKerb, upperRow } from '../regional/magdalenePlan'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
+import { bowns } from '../regional/bownsDisplays'
+import { florist, magdaleneShops } from '../regional/bensonCourtShops'
 import { masonry, opening } from './botolphMasonry'
 import { sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
@@ -244,7 +246,15 @@ function no25(k: Kit, grade: Grade) {
   for (const x of [0.13, 3.42, w - 0.1]) bracket(k, x, first - 0.08, 0, z1 + 0.02, 0.62, 0.2, timber)
   for (const x of [0.13, 5.55, w - 0.1]) bracket(k, x, second - 0.06, z1 + 0.05, z2 + 0.02, 0.5, 0.2, timber)
   // Carriageway, closed by its old boarded doors.
-  k.box(4.8, 1.35, -0.42, w - 0.06, 3.2, 0.05, '#2f2924')
+  k.box(1.81, 1.35, -0.42, 3.5, 3.2, 0.05, '#2f2924')
+  k.box(6.54, 2.749, -0.163, 6.061, 0.539, 0.312, tan)
+  for (const [l, r] of [
+    [3.37, 3.8],
+    [5.926, 6.211],
+    [7.327, 7.56],
+    [9.28, 9.6],
+  ])
+    k.box((l + r) / 2, 1.142, -0.081, r - l, 2.823, 0.121, tan)
   for (const x of [0.14, 3.2, w - 0.1])
     k.box(x, (first + base) / 2, 0.01, x > 3 && x < 4 ? 0.34 : 0.24, first - base, 0.26, timber)
   k.box(1.65, 2.82, 0, 2.9, 0.28, 0.2, timber)
@@ -269,7 +279,7 @@ function no25(k: Kit, grade: Grade) {
     foot: grade(4.8),
     riser: '#dccfa9',
     ledge: tan,
-    stock: 'home',
+    stock: 'clear',
     seed: 25,
   })
   shopWindow(k, {
@@ -282,10 +292,11 @@ function no25(k: Kit, grade: Grade) {
     foot: grade(8.4),
     riser: '#dccfa9',
     ledge: tan,
-    stock: 'folds',
+    stock: 'clear',
     seed: 5,
   })
-  streetDoor(k, { x: 6.77, w: 1.14, foot: step, top: head, paint: tan, leaves: 2, glass: 0.95 })
+  streetDoor(k, { x: 6.77, w: 1.14, foot: step, top: head, paint: tan, leaves: 2, glass: 0.95, clear: true })
+  bowns(k, step, false)
   for (const x of [3.62, 6.08, 7.44, 9.38])
     k.box(x, (head + base) / 2, 0.03, x === 3.62 ? 0.3 : 0.2, head - base, 0.17, tan)
   fascia(k, 3.45, w - 0.2, head, 2.9, 'matte:#c4aa7c', [
@@ -386,10 +397,18 @@ function no24(k: Kit, grade: Grade) {
   const step = grade(mid) + 0.13,
     head = 2.86
   const light = { sill: 0.78, top: head, cols: 3, bars: [2.36], riser: yellow, ledge: sill }
-  k.box(mid, 1.4, -0.4, w - 0.04, 3.4, 0.05, '#2f2924')
-  shopWindow(k, { ...light, x: l + 1.06, w: 1.52, foot: grade(l + 1), stock: 'fashion', seed: 24 })
-  shopWindow(k, { ...light, x: r - 1.06, w: 1.52, foot: grade(r - 1), stock: 'fashion', seed: 7 })
-  streetDoor(k, { x: mid, w: 0.96, foot: step, top: head, paint: '#a87c50', glass: 0.72 })
+  k.box(mid, 3.126, -0.143, w, 0.543, 0.29, tan)
+  for (const [a, b] of [
+    [0, 0.317],
+    [1.807, 2.039],
+    [2.974, 3.194],
+    [4.682, 5],
+  ])
+    k.box(l + (a + b) / 2, 1.283, -0.092, b - a, 3.227, 0.14, tan)
+  shopWindow(k, { ...light, x: l + 1.06, w: 1.52, foot: grade(l + 1), stock: 'clear', seed: 24 })
+  shopWindow(k, { ...light, x: r - 1.06, w: 1.52, foot: grade(r - 1), stock: 'clear', seed: 7 })
+  streetDoor(k, { x: mid, w: 0.96, foot: step, top: head, paint: '#a87c50', glass: 0.72, clear: true })
+  bowns(k, step, true)
   for (const x of [l + 0.17, mid - 0.58, mid + 0.58, r - 0.17])
     k.box(x, (head - 0.35) / 2, 0.035, 0.18, head + 0.35, 0.17, '#b58d64')
   for (const x of [l + 0.04, r - 0.04]) k.box(x, 1.4, -0.02, 0.1, 3.5, 0.16, yellow)
@@ -494,23 +513,24 @@ function no23(k: Kit, grade: Grade) {
   // Red posts, white glazing and a painted brick stall riser.
   const step = grade(l + 0.95) + 0.14,
     head = 2.68
-  k.box((l + r) / 2, 1.3, -0.4, w - 0.04, 3.2, 0.05, '#332b27')
+  k.box(l + 3.927, 2.886, -0.066, 5.271, 0.424, 0.127, red)
   const light = { sill: 1.12, top: head, riser: 'paintedStock:#eeebe6', ledge: red }
   shopWindow(k, {
     ...light,
     x: l + 2.72,
     w: 2.3,
-    cols: 3,
+    cols: 4,
     bars: [1.92],
     foot: grade(l + 2.7),
-    stock: 'home',
+    stock: 'clear',
     seed: 23,
   })
-  shopWindow(k, { ...light, x: l + 5.24, w: 2.36, cols: 1, foot: grade(l + 5.2), stock: 'home', seed: 9 })
-  streetDoor(k, { x: l + 0.95, w: 0.98, foot: step, top: 3, paint: red, glass: 1.08 })
+  shopWindow(k, { ...light, x: l + 5.24, w: 2.36, cols: 1, foot: grade(l + 5.2), stock: 'clear', seed: 9 })
+  streetDoor(k, { x: l + 0.95, w: 0.98, foot: step, top: 3, paint: red, glass: 1.08, clear: true })
+  florist(k, step)
   for (const [x, pw] of [
-    [l + 0.24, 0.42],
-    [l + 1.5, 0.12],
+    [l + 0.234, 0.47],
+    [l + 1.5, 0.154],
     [l + 3.97, 0.2],
     [r - 0.09, 0.2],
   ])
@@ -589,71 +609,16 @@ function nos21and22(k: Kit, grade: Grade, end: number) {
     k.box(at(4.45), 4.2 + s * 0.78, 0.02, 1.02, 0.07, 0.05, '#d3d8bf')
   }
   // Three small shops share a leaded blue cornice.
-  k.box((l + r) / 2, 1.4, -0.4, r - l - 0.04, 3.4, 0.05, '#2c2a28')
+  k.box((l + r) / 2, 2.779, -0.084, r - l, 0.573, 0.147, blue)
   k.box((l + r) / 2, low - 0.05, 0.1, r - l, 0.12, 0.28, blue)
   k.box((l + r) / 2, low + 0.03, 0.13, r - l, 0.04, 0.36, 'metal:#4d5052')
   const g = (x: number) => grade(at(x))
-  const shop = { ledge: blue }
-  shopWindow(k, {
-    ...shop,
-    x: at(1.5),
-    w: 2.3,
-    sill: 0.78,
-    top: 2.52,
-    cols: 4,
-    foot: g(1.5),
-    riser: '#d5d9c3',
-    stock: 'home',
-    seed: 22,
-  })
-  shopWindow(k, {
-    ...shop,
-    x: at(4.62),
-    w: 1.68,
-    sill: 0.8,
-    top: 2.52,
-    cols: 3,
-    foot: g(4.6),
-    riser: '#d5d9c3',
-    stock: 'shelves',
-    seed: 4,
-  })
-  shopWindow(k, {
-    ...shop,
-    x: at(6.4),
-    w: 1.2,
-    sill: 0.8,
-    top: 2.52,
-    cols: 2,
-    foot: g(6.4),
-    riser: '#d5d9c3',
-    stock: 'prints',
-    seed: 2,
-  })
-  shopWindow(k, {
-    ...shop,
-    x: at(10.24),
-    w: 1.94,
-    sill: 1.2,
-    top: 2.48,
-    cols: 1,
-    foot: g(10),
-    riser: '#d5d9c3',
-    stock: 'shelves',
-    seed: 21,
-  })
-  for (const [x, w, glass] of [
-    [3.23, 0.94, 0.62],
-    [7.58, 0.86, 0.5],
-    [8.74, 0.86, 1.05],
-  ])
-    streetDoor(k, { x: at(x), w, foot: g(x) + 0.1, top: 2.52, paint: blue, glass })
+  k.at(l, 0, 0, 0, () => magdaleneShops(k, g, blue))
   for (const [x, w] of [
-    [0.14, 0.28],
-    [2.71, 0.12],
-    [5.64, 0.26],
-    [7.07, 0.12],
-    [8.16, 0.28],
+    [0.165, 0.382],
+    [5.625, 0.363],
+    [7.07, 0.169],
+    [8.16, 0.314],
     [9.22, 0.1],
     [r - l - 0.09, 0.18],
   ])
@@ -896,6 +861,13 @@ const model: BuildingDetail = {
     '23 Magdalene Street',
     '24 Magdalene Street',
     '25 Magdalene Street',
+    'Tea Apothecary',
+    'Save the Children',
+    'Il Barbiere',
+    'What the Fleur',
+    'Bowns',
+    'Bowns Bis',
+    '22A Magdalene Street',
   ],
   // The college-side pavement, looking down the row towards the bridge.
   view: [-124.6, -711.7, -120.7, -693.7, 4.5],

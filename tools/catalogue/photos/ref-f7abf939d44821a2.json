@@ -1,0 +1,92 @@
+{
+  "id": "ref-f7abf939d44821a2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1ef630c3-9fb3-4126-9fa7-0951385fdcb9",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1b0c444d3/158371484/1b0c444d3d034aa5f65f38ddc42ab0a7.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f82def4cfeea3b3f03127aab544ca2879cfeaca5e42b025d0e2a1e38bf3caa4d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/hurst83": {
+      "name": "83 Hurst Park Avenue, garden and hipped extension",
+      "targets": [
+        "w170739032"
+      ],
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B245-S1",
+      "fit": "estimated",
+      "note": "The 2025 lettings gallery has an undated exterior photograph. Private garden position fitted to the mapped rear return, white glazing, eaves and chimney. This camera documents the exterior only. The garden remains private. Source credit Rightmove, No. 83 Hurst Park Avenue, February to April 2025 lettings listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [557.62,-1932.54],
+        "view": [565.6051737573528,-1940.105513866545],
+        "heading": 46.545842,
+        "pitch": 0.017754,
+        "rollDeg": 0.088338,
+        "vfov": 27.991625,
+        "zoom": 3.078538947687955,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7224319270849247,
+        "eyeY": 8.9785
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e1f8bb5f3c0367cdefed38f3fc3d66f3d938944e123cf70dd05cf2a69118b68",
+          "elevation": 7.256068072915076,
+          "absoluteEye": 8.9785
+        },
+        {
+          "version": "after",
+          "sha256": "5dd547dedcb0ce84c8d85c05365ebddcc2f82ee4547a7a0466e8aa85e7d58c89",
+          "elevation": 7.256068072915076,
+          "absoluteEye": 8.9785
+        }
+      ]
+    },
+    "streets-cd/hurst83-4x": {
+      "name": "No. 83, corner pier and rear folding doors",
+      "targets": [
+        "w170739032"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B245-S1",
+      "status": "Zoom control",
+      "note": "Same garden camera with a fourfold centre crop of the white door frames and the brick corner. Source credit Rightmove, No. 83 Hurst Park Avenue, February to April 2025 lettings listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [557.62,-1932.54],
+        "view": [565.6051737573528,-1940.105513866545],
+        "heading": 46.545842,
+        "pitch": 0.017754,
+        "rollDeg": 0.088338,
+        "vfov": 7.131277,
+        "zoom": 12.314155608709768,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7224319270849247,
+        "eyeY": 8.9785
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cf053cb2ddc8bbd20a0db17eebcf5b18a24d5cb4ed6e10514bb4ec4ca43bccd7",
+          "elevation": 7.256068072915076,
+          "absoluteEye": 8.9785
+        },
+        {
+          "version": "after",
+          "sha256": "9480a88dfd2169e95a3765aa461bd6fde619a19c271411832fb091b3e5f5855d",
+          "elevation": 7.256068072915076,
+          "absoluteEye": 8.9785
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import R from '@dimforge/rapier3d-compat'
 import * as T from 'three'
-import { cityBounds, terrainHeight, withinCity } from '@camwalk/shared'
+import { chisholmCut, cityBounds, terrainHeight, withinCity } from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import shore from '../../client/src/geo/terrainShore.json'
@@ -162,9 +162,10 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
   try {
     const fields: TerrainField[] = []
     const { vertices, indices } = terrainMesh(true, fields)
-    // The Churchill bank straddles the outer split at Castle Mound's south
-    // edge (z = -864). Two rectangles become six strips and a 2 m field.
-    assert.ok(fields.length && fields.length <= 29)
+    // The Newmarket Road cut replaces one of the 29 fields with four
+    // surrounding strips and a 2 m inset. Keep the extra samples local.
+    assert.ok(fields.length && fields.length <= 33)
+    assert.ok(fields.reduce((bytes, f) => bytes + f.heights.byteLength, 0) <= 1_250_000)
     assert.ok(
       fields.some((f) => f.x === -192 && f.z === -896 && f.step === 2 && f.nx === 32 && f.nz === 32),
       'Castle Mound must use its surveyed 2 m collision field'
@@ -172,6 +173,10 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
     assert.ok(
       fields.some((f) => f.x === -1048 && f.z === -864 && f.step === 2 && f.nx === 72 && f.nz === 32),
       'Churchill College bank must use its surveyed 2 m collision field'
+    )
+    assert.ok(
+      fields.some((f) => f.x === 2424 && f.z === -1056 && f.step === 2 && f.nx === 40 && f.nz === 48),
+      'The Chisholm Trail cut must use its own 2 m collision field'
     )
     assert.ok(indices.length / 3 < 50000, 'only local cutouts require explicit collision triangles')
     const body = world.createRigidBody(R.RigidBodyDesc.fixed())
@@ -211,6 +216,9 @@ test('Rapier fields follow both halves of each cell and join the cutouts without
     // Climb the mound through the summit and both joins with the city.
     for (let z = -930; z <= -862; z += 0.25) check(-192.25, z)
     for (let z = -868; z <= -830; z += 0.5) check(-1007.4, z)
+    // Follow both margins of the passage and its centre into each approach.
+    for (const offset of [-2.4, 0, 2.4])
+      for (let s = -6; s <= chisholmCut.length + 6; s += 0.5) check(...chisholmCut.point(s, offset))
     // Mill Lane has a one-metre inset between the water and the street.
     // Cross the old field seam and the steepest part of the retaining wall.
     for (let x = -106; x <= -96; x += 0.25) {

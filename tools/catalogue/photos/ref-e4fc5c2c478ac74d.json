@@ -1,0 +1,54 @@
+{
+  "id": "ref-e4fc5c2c478ac74d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/608bba2b-63b1-41c6-bfcd-f55a61d51979",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/7fc1dd1d6/54857530/7fc1dd1d64a63b1aa4ddaf80ae960b98_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "92b046552c98bf405ad806b96f29e96986866b47cadc82f3984f1f704df57def",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-bp-current/whitehill-54": {
+      "name": "Whitehill Road · Added side entrance and set-back frontage",
+      "targets": [
+        "w430080429",
+        "w168717305"
+      ],
+      "context": [
+        "w168717306",
+        "w54202526"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "Undated listing image of the matching extended block. The three entrances, tiled canopy, tree screen, grass verge and dropped crossings are visible. The geometry is fitted to the main eaves, chimney and door positions. Current planting is uncertain. Estimated camera height 1.58 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2675.1633,-675.440808],
+        "view": [2664.307167191754,-677.2140480992879],
+        "heading": 279.276767,
+        "pitch": 0.02752,
+        "rollDeg": 0.105139,
+        "vfov": 42.669798,
+        "zoom": 1.9645554110869372,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.5844467901916506,
+        "eyeY": 4.484447
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88f8d7d49ce0b45316ac220e17e5255a2cf1e1be503f0c84fed9632bd121a5be",
+          "elevation": 2.9000002098083497,
+          "absoluteEye": 4.484447
+        },
+        {
+          "version": "after",
+          "sha256": "3a1b0e7c1b93b36b40f7314358eb54ec4809ccabf44368fffd2952038a460bb4",
+          "elevation": 2.9000002098083497,
+          "absoluteEye": 4.484447
+        }
+      ]
+    }
+  }
+}

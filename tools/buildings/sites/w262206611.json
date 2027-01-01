@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c78e06c8-e1d8-45a9-af40-99acf5e73e85",
+      "description": "Visum, 21 Foxglove Way, Cambridge via Rightmove. EXIF 3 July 2019. The gated drive, dark paired bay panels and the garage connection fix the location. The hedge largely hides the front door and the upper gable is cropped. The bars remain closed. The rear annex is independently described in the letting particulars."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b6f26295-f6c6-4995-b79b-899c24eacca6",
+      "description": "141 Chieftain Way, Cambridge via Rightmove. Undated. The corner light, twin roof tips, louvred service door and street blade identify the east end from the road junction. Foxglove Way’s two-storey houses recede at left. Some vertical correction affects the upper roof edges."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206611",
+      "description": "Mapped footprint of w262206611. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 19 Foxglove Way. The paired timber bay to the left of No. 21 shares the break in the eaves and a front hedge. The brick base and second projecting window are visible obliquely from the bend.",
+    "The doorway, ironwork at the outer edge and rear windows use the opposite half of the pair as a guide. The private drive stays gated."
+  ],
+  "photoViews": [
+    "ref-95ce9b37d958da81#streets-cf/off21"
+  ]
+}

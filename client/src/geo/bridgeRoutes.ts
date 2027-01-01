@@ -1,9 +1,9 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Vec2 } from './index'
-import { axisHeight } from '../three/motor'
+import { axisHeight, radius } from '../three/motor'
 import { forEachRegionalDeck, placedFloors, regionalDeckHeight } from '../three/regional/bridgeDecks'
 import { onRailwayBelowDeck } from '../three/regional/railBoundary'
-import { nearest, onWater } from '../three/streetPlan'
+import { nearest, onWater, regionalCrossing } from '../three/streetPlan'
 
 // The ordinary grid follows the top surface. A second node at the same
 // map position represents an accessible towpath, road or yard underneath.
@@ -15,6 +15,9 @@ export const deck = 256,
   tracks = 4096,
   slender = 8192
 const guardDistance2 = 0.41 ** 2
+// The Chisholm Trail jetty runs out over the Cam below the higher
+// Abbey–Chesterton span. Only the lower walkway can carry this route.
+const onJetty = (x: number, z: number) => regionalCrossing(x, z, -radius, (way) => way.id === 'w1003740771')
 type Point = [number, number, number]
 type Section = {
   x0: number
@@ -102,7 +105,7 @@ export function bridgeRoutes(
             if (
               !(flags[j] & tracks) &&
               regionalDeckHeight(x, z, floor + 2 * axisHeight + 0.08) === undefined &&
-              !onWater(x, z, 0.6)
+              (!onWater(x, z, 0.6) || onJetty(x, z))
             )
               flags[j] |= underneath
           }

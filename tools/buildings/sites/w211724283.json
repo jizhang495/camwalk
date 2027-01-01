@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "April Cottage",
+      "address": "4 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127393",
+      "windows": "Two upper and two lower casements face north over the bend. The blocked lobby entrance remains under the middle chimney, and the boarded door stands in a small porch to the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "Fen Ditton conservation area appraisal, 2006. The undated photograph at paragraph 7.57 shows the approach to April Cottage, with a tall stack near the centre and a small high window on the gable. The hipped pair stands across the bend."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127393",
+      "description": "Historic England 1127393. Grade II seventeenth-century cottage with two pairs of casement windows. The left porch supersedes the sealed lobby entrance under the central stack."
+    }
+  ],
+  "issues": [
+    "A two-storey brown hipped block had been facing the bend with a green door in the end wall. The council view shows the high gable with a tiny light, while the street view shows the two paired windows across the bend.",
+    "The 2026 photograph shows the north elevation at a distance. The council view shows the end gable and part of the approach. The porch construction, rear additions, pane count, roof colour and screening hedge are estimates.",
+    "The house remains private."
+  ],
+  "photoViews": [
+    "geograph-8381249#streets-bq-current/fdsunday",
+    "ref-0f1524985453c6da#streets-bq-current/fdapril"
+  ]
+}

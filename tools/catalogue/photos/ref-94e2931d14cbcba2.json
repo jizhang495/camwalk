@@ -1,0 +1,48 @@
+{
+  "id": "ref-94e2931d14cbcba2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/11fe4d1f-aea4-4f93-bfc5-d6e40eaaab80",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/690bf28d7/65498925/690bf28d770e9a1ac199a63a4ce2f596.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "49f9fce72de1a2a94b6b3d530a6cabfefbac55a978f28602026360ded10b6ad4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bp-current/oa25": {
+      "name": "Aster Way · hedge and low balcony beside the green",
+      "targets": [
+        "w262427084"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Viewed from the public path across the lawn. Match to the balcony plates, top of the light render and brick at the outer edges. The hedge has grown in the May 2025 corner view. The exact crop and perspective correction are unknown. Source credit 25 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [259.714418,-3259.730713],
+        "view": [269.59672483631886,-3254.8995628685257],
+        "heading": 116.05256,
+        "pitch": 0.038235,
+        "vfov": 42.308943,
+        "zoom": 1.9829592204988473,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650010498915329,
+        "eyeY": 8.663266
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e45e41fc87d45067522b729256897bbf862df30aa4a3a5b8fd2d9b592e00ef42",
+          "elevation": 6.998264950108467,
+          "absoluteEye": 8.663266
+        },
+        {
+          "version": "after",
+          "sha256": "bb58f9a634bb21f2e3a301e3e1041cec792ac6080747aea45a6aaef9c5e90ebe",
+          "elevation": 6.998264950108467,
+          "absoluteEye": 8.663266
+        }
+      ]
+    }
+  }
+}

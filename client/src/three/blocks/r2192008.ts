@@ -1,9 +1,10 @@
 import { ShapeUtils, Vector2 } from 'three'
-import { band, graphite, lobby, panes, silver } from '../regional/babbageParts'
+import { band, graphite, lobby } from '../regional/babbageParts'
 import { pondElevation } from '../regional/ifmTerrace'
-import { threshold, walls, type P3 } from '../regional/placeParts'
+import { walls, type P3, threshold } from '../regional/placeParts'
 import { panel } from '../regional/westCambridgeLabs'
 import { labServiceDoor } from '../regional/westLabEntries'
+import { ifmReception, frontTrim, returnTrim } from './ifmReception'
 import type { BuildingDetail, Elevation } from './types'
 
 // Arup, 2009. On the south side of Charles Babbage Road the 52.8 m face
@@ -22,7 +23,15 @@ const detail: BuildingDetail = {
   roofRise: 0,
   mass(k, site) {
     // Keep the hole through the roof, but leave edge 3 open for the terrace.
-    const rings = [site.points, ...(site.holes ?? [])]
+    // The survey roof stops short of the wall on the north pavement.
+    // Inset its two visible corners only. The footprint stays closed.
+    const rim = site.points.map(([x, z], i) => {
+      if (i !== 1 && i !== 2) return [x, z] as [number, number]
+      const [u, v] = site.points[i === 1 ? 0 : 3],
+        t = frontTrim / Math.hypot(u - x, v - z)
+      return [x + t * (u - x), z + t * (v - z)] as [number, number]
+    })
+    const rings = [rim, ...(site.holes ?? [])]
     const [outside, ...inside] = rings.map((ring) => ring.map((p) => new Vector2(...p)))
     const roof = rings.flat().map(([x, z]): P3 => [x, eaves, z])
     for (const [a, b, c] of ShapeUtils.triangulateShape(outside, inside))
@@ -30,24 +39,22 @@ const detail: BuildingDetail = {
 
     const elevation = (face: Elevation, base: number, i: number, court: boolean) => {
       const { w } = face
-      k.box(0, eaves, 0, w + 0.022, 0.13, 0.22, graphite)
+      if (!court && i === 1) return ifmReception(k, site, face, base)
+      const left = !court && i === 2 ? frontTrim : 0,
+        right = !court && i === 0 ? returnTrim : 0
+      const center = (left - right) / 2,
+        width = w - left - right
+      k.box(center, eaves, 0, width + 0.022, 0.13, 0.22, graphite)
       if (!court && i === 3) return pondElevation(k, site, face, base)
-      k.box(0, (eaves + base) / 2, -0.07, w + 0.012, eaves - base, 0.14, 'plaster:#dcd6c7')
-      k.box(0, (0.22 + base) / 2, 0.012, w, 0.22 - base, 0.045, 'stone:#868788')
-      const frontage = !court && i === 1
-      const count = frontage ? 11 : Math.round(w / 4.2)
-      panel(k, 0, 5.79, 0.021, w, 3.66, court ? '#b99069' : '#644535')
+      k.box(center, (eaves + base) / 2, -0.07, width + 0.012, eaves - base, 0.14, 'plaster:#dcd6c7')
+      k.box(center, (0.22 + base) / 2, 0.012, width, 0.22 - base, 0.045, 'stone:#868788')
+      const count = Math.round(w / 4.2)
+      panel(k, center, 5.79, 0.021, width, 3.66, court ? '#b99069' : '#644535')
       for (let j = 0; j < count; j++) {
         const x = w * ((j + 0.5) / count - 0.5),
           span = w / count
-        // The private step heads and footway w164365675 meet the two
-        // faces of the reception range. Centre the closed glazing between
-        // the lines on each side. There is no open passage through IfM.
-        if (frontage && j === 5) {
-          lobby(k, site, face, 0.35)
-          const floor = threshold(k, site, face, 0.35)
-          for (const s of [-1, 1]) panel(k, 0.35 + s * 1.928, floor + 1.42, 0.094, 0.389, 2.782, panes)
-        } else if (court && i === 0 && (j === 1 || j === 2)) {
+        if (x < -w / 2 + left || x > w / 2 - right) continue
+        if (court && i === 0 && (j === 1 || j === 2)) {
           const entry = -1.61,
             s = j === 1 ? -1 : 1
           const edge = x + s * (span / 2 - 0.235)
@@ -64,13 +71,9 @@ const detail: BuildingDetail = {
         for (const s of [-1, 1]) panel(k, x + s * span * 0.42, 5.79, 0.035, 0.09, 3.65, '#805331')
         if (!court) panel(k, x + span * 0.41, 5.73, 0.051, span * 0.13, 2.11, 'glass:#d2853d')
       }
-      k.box(0, 3.89, 0.1, w, 0.19, 0.42, graphite)
-      if (frontage) {
-        k.box(0, 3.47, 0.88, 13.9, 0.173, 1.96, silver)
-        for (const s of [-1, 1]) k.box(s * 6.9, 1.79, 0.125, 0.14, 3.54, 0.27, graphite)
-      }
+      k.box(center, 3.89, 0.1, width, 0.19, 0.42, graphite)
     }
-    for (const ring of rings)
+    for (const ring of [site.points, ...(site.holes ?? [])])
       walls(k, site, eaves, (face, base, i) => elevation(face, base, i, ring !== site.points), ring)
     return true
   },

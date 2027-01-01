@@ -1,0 +1,103 @@
+{
+  "id": "commons-143538772",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Nanoscience_Centre,_Cambridge_-_geograph.org.uk_-_6068476.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6068476"
+  ],
+  "page": 143538772,
+  "photographer": "Jim Barton",
+  "date": "2019-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ec978a7d2d59ab7bc1312fa73e75562d6eed57ce26ba5a582b340de14d059560",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/12/The_Nanoscience_Centre%2C_Cambridge_-_geograph.org.uk_-_6068476.jpg",
+  "width": 1600,
+  "height": 1066,
+  "views": {
+    "streets-bp-current/nanogreen": {
+      "name": "Nanoscience Centre from The Green",
+      "targets": [
+        "w14473066"
+      ],
+      "context": [
+        "w164365707",
+        "w164365708",
+        "w164348408",
+        "w624053065",
+        "w23401841"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Looking west from the edge of The Green. Match the low roof tip, the high sweep over the pale east wall, low glazing, the northern path at right and the entrance path crossing the foreground. The estimate is within 4 m of the recorded camera location. Trees are bare in the February 2019 photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1579.15747502,-660.05754159],
+        "view": [-1589.7195631393715,-656.9847099059291],
+        "heading": 253.77868484,
+        "pitch": -0.04123,
+        "rollDeg": -1.06436,
+        "vfov": 37.03990472,
+        "zoom": 2.29064740004046,
+        "viewSize": [1600,1066],
+        "eyeHeight": 1.62,
+        "eyeY": 12.057320177076932
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b0d0aa73800db1389b9686d74bbb362ea89c59148bdfa94db64d51b8467baf7",
+          "elevation": 10.43732017707693
+        },
+        {
+          "version": "after",
+          "sha256": "2d982be175402b28905c724190ce6db9474c5f2a8ea6f93338b13dfa208d59a1",
+          "elevation": 10.43732017707693,
+          "absoluteEye": 12.057320177076932
+        }
+      ]
+    },
+    "streets-bp-current/nanogreen-4x": {
+      "name": "Laboratory roof and sloping service panels · 4×",
+      "targets": [
+        "w14473066"
+      ],
+      "role": "support",
+      "context": [
+        "w164365707",
+        "w164365708",
+        "w164348408",
+        "w624053065",
+        "w23401841"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "Zoom from the same point. Compare the sloping service wall, curved eave and white end panel against the photograph and the section in Cambridge Architecture 52.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1579.15747502,-660.05754159],
+        "view": [-1590.1400366365012,-659.4383967444622],
+        "heading": 266.77335051,
+        "pitch": 0.078,
+        "rollDeg": -1.06436,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [800,533],
+        "eyeHeight": 1.62,
+        "eyeY": 12.057320177076932
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a786ca1a3d45fac795fd096fbd7a7bc376455310ea4f683e61a715cdb0899854",
+          "elevation": 10.43732017707693
+        },
+        {
+          "version": "after",
+          "sha256": "7360f4bd11f30d2e6a4ed252c5f6b4a8e7190d2b1bde5b959681e3d2b514003e",
+          "elevation": 10.43732017707693,
+          "absoluteEye": 12.057320177076932
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "25 High Street",
+      "address": "25 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.openstreetmap.org/way/677150653",
+      "windows": "Pale brick and white windows share a two-storey frontage with No. 27, past the former National School."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.12 identifies the adjoining houses as the former School House, built in gault brick with a slate roof and two full storeys."
+    },
+    {
+      "url": "https://www.fendittongallery.com/ancient-shepherds",
+      "description": "The photograph on the gallery’s restaurant partnership page looks along the former school frontage. It shows pale painted brick, white frames and dark rainwater goods beyond the side gate."
+    }
+  ],
+  "issues": [
+    "The earlier view from the gallery gate showed a dark brick end with repeated white grids. The operator’s photo shows painted masonry, a small window low in the side wall, a dark gutter and replacement windows above the hedge.",
+    "The view is oblique and the hedge masks the lower floor. Door positions, glazing at street level and garden treatment are estimates. The 2022 Environment Agency surface constrains the long lower return.",
+    "The house remains private."
+  ]
+}

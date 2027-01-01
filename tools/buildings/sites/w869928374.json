@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/669ffd2c-3d72-44fb-ac14-90472e70bd4c",
+      "description": "43 Central Avenue, Cambridge via Rightmove. Photograph undated. Pale projecting bay and twin dormers."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a155846a-92ce-46a2-8c5d-b73498ec99eb",
+      "description": "41 Central Avenue via Rightmove. 31 July 2026 from EXIF. Used only to check the rooflight. The exterior is visible from no. 43."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928374",
+      "description": "Mapped footprint of w869928374. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 41 Central Avenue. A tall pale bay projects over the small garden behind the rails. Two vertically aligned dark casements, a zinc cap and the dormer immediately above it distinguish this house from the plainer brick frontage on the right. The light in the roof slope is retained.",
+    "The 2026 evidence is limited to the sloping roof and its light. The upper bay and public side follow the exterior photograph at no. 43. Rear details and the left-hand return are estimates. The rooms remain private."
+  ],
+  "photoViews": [
+    "ref-38685bc2c7b37b27#streets-bs-next/oca43"
+  ]
+}

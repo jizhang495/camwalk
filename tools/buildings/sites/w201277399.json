@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Honeysuckle Cottage",
+      "address": "38 High Street, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+      "windows": "Three divided casements below a square red panel in the larger gable. A shallow segmental head spans the lower lights. A second group of small panes sits just under the eaves of the yellow wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+      "description": "Undated lead photograph attached to the April 2014 sale. It shows the offset roof of the south wing, dark gutters, clay tiles, two brick stacks, overgrown gateway and the smaller gable next door."
+    },
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grantchester",
+      "date": "2022-08-24",
+      "description": "High Street to Mill Way, pictures 8 to 10. A low dark gate and leafy hedge face the parking bay. The drive beyond them is clear. The date comes from the image metadata."
+    }
+  ],
+  "issues": [
+    "The previous model ended in a blank lawn with one floor of brown brick and a shallow slate roof. The close view gives the relative heights of the gable, upper lights and red panel. The 2022 Environment Agency TL4055 profile supports a continuous ridge about 8 m high and an extra wing outside the south end of the mapped row.",
+    "Tree application 26/0842/TTCA at No. 38 records permission to fell one tree in August 2026. The position and whether the work went ahead remain unconfirmed. The planting follows the photographs and 2022 canopy survey. https://planning-records.uk/cambridge/",
+    "The roof and wing follow the photograph with the main walls tied to the map. The hedge obscures the lower door. Rear openings, the small tree, the depth of the wing and the current paint colours are estimates. The dip in the hedge exposes the lower casement in the lead photograph. The parked cars represent the row in the sale listing and the 2022 walk. Their colours and spacing are estimates. The private wicket and doors remain closed. The service drive and public footway stay clear."
+  ],
+  "photoViews": [
+    "ref-91031022821c875b#streets-cc/gc-high-honeysuckle",
+    "ref-91031022821c875b#streets-cc/gc-high-honeysuckle-4x"
+  ]
+}

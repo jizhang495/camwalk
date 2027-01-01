@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, Cambridge, October 2020 sale particulars. The undated cover photograph shows Meadow Cottage, the gate and the doorway, lower sash and upper light at No. 53."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=2",
+      "description": "The same particulars date the house to 1981. Pages 2 and 3 illustrate the layout, sitting room and enclosed garden room."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=4",
+      "description": "The garden photograph in the October 2020 particulars shows the red brick rear gable, the conservatory, paving and painted garden furniture. Exposure undated."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Blue_Ball_Inn_-_geograph.org.uk_-_6735171.jpg",
+      "photographer": "John Sutton",
+      "description": "John Sutton, 21 January 2021, Geograph 6735171. Meadow Cottage, Nos. 53 and 55, their shared chimney and the pickets beside the Blue Ball appear on the left."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=9",
+      "description": "Greater Cambridge Planning, Grantchester Conservation Area Appraisal 1999, printed page 8. The study describes the rhythm of closely spaced doors and windows along Nos. 39 to 81 and the views to the meadow."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite survey, TL4055. A long ridge on the detached cottage runs back from a hipped end. The lower buff pair terminates in a hip and meets the higher pub. All three roofs sit several metres south of their mapped locations in the survey. The model follows their relative heights and the existing party wall on the street."
+    }
+  ],
+  "frontages": [
+    {
+      "name": "Meadow Cottage",
+      "address": "45 Broadway, Grantchester",
+      "source": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=1",
+      "windows": "Painted brick under a slate hip. The iron railing and two flower boxes stand in front of a tall upper window. The smaller stair light sits behind the covered doorway."
+    },
+    {
+      "name": "Garden room",
+      "address": "45 Broadway, Grantchester",
+      "source": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=4",
+      "windows": "Two divided windows and a red brick gable rise above the dark-framed glazed room. Cane chairs, a small table and the kitchen arch are visible through the glazed doors."
+    }
+  ],
+  "issues": [
+    "The stepped front and window bars follow the photographed elevations. The garden, furniture, short view into the kitchen, far side and porch depth are approximate.",
+    "Private property. The door and glazed garden room remain closed. The gravel access beside the house stays open."
+  ],
+  "photoViews": [
+    "ref-6f9e468f51891660#streets-cb/ctnmeadow",
+    "ref-74feb25b7ce879d6#streets-cb/ctnmeadowrear"
+  ]
+}

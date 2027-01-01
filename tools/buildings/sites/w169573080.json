@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "48 and 50 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/be083264-e78c-4b42-9fe9-c602691ae59b",
+      "windows": "The western half has three upper pairs of white lights, a broad front window and a white side door under a shallow slab. Narrow tracks cross the drive."
+    },
+    {
+      "name": "48 and 50 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/44d1906d-c28a-402d-a6e4-b0fd088dd87e",
+      "windows": "The eastern half has a similar slab, a rounded glazed panel and a short lower store set back beside the hedge. The upper casements run up to the party wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The advert at 48 dates to July 2012 but the original camera timestamp is 23 May 2006. The adjacent advert at 50 ran from August 2010. The ridge and small side wings are consistent with the December 2019 survey. The present doors, drives and planting may differ. Keep both entries private."
+  ],
+  "photoViews": [
+    "ref-24c62a95bca31265#streets-cg/thorleye-50",
+    "ref-54feeab92bacb7ec#streets-cg/thorleye-48"
+  ]
+}

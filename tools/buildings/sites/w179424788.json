@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "North terrace of Nutters Close",
+      "address": "Nutters Close, Grantchester",
+      "source": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008380331-7GTNHSJUW50PJ415EIID/IMG_9938.jpeg",
+      "windows": "A shallow brown roof over six pale brick homes. The white porch caps, thin uprights and narrow utility doors alternate with pairs of short white casements."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008380331-7GTNHSJUW50PJ415EIID/IMG_9938.jpeg",
+      "photographer": "Colin Bass",
+      "description": "Michelle Bullivant Archives, Colin Bass collection, IMG_9938. Looking into Nutters Close past the street name. The narrow central porches, alternating store doors, short casements, small planted verge and mature tree farther along the road identify the northern frontage. Exposure undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1eb9c049-57cb-4b61-8765-098d93ad308f",
+      "description": "Rightmove sale history, 5 Nutters Close. The undated exterior shows an upright white porch, short casements, a pale store door and a single pot. The repeated units make the exact bay uncertain."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "The Michelle Bullivant Archives hold several periods of the Colin Bass collection together. The archive date does not determine the dates of the separate Stulpfield Road views."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. The terrace and its end garage emerge as two distinct heights. The shallow ridge reaches about 6.7 m."
+    }
+  ],
+  "issues": [
+    "The previous three-storey block showed nearly identical gridded windows and one hipped roof. The measured front stands about 2.2 m closer to the road. The first wall begins about 3.6 m farther along the street.",
+    "The garden paths and short porch roofs follow the two photographs. Door and party positions farther east, the older trees and small back windows are estimates. Keep the interiors private."
+  ],
+  "photoViews": [
+    "ref-96d96faf98637686#streets-bk/ctnnutters"
+  ]
+}

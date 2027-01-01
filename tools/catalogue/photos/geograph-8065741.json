@@ -1,0 +1,63 @@
+{
+  "id": "geograph-8065741",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8065741"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-06-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2567f0bc73c8ba9ca61958e08bf88184c3c8ef623f895a9a0e05aa19a1eef281",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/06/Trumpington_Meadows%2C_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-cd/meadowavenue": {
+      "name": "Osprey Drive towards the green",
+      "targets": [
+        "w1087794829",
+        "w1087794828",
+        "w995663245"
+      ],
+      "context": [
+        "w650349227",
+        "w1165312472",
+        "w1165312471",
+        "w1165312470",
+        "w1165312469",
+        "w1201814949"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "From the left edge near Deacon Drive. Identifying the stair recess and two foreground windows fixes the near wing to the left half of the first block. The trunk and parked-side kerb confirm the sightline. The turn beyond the flats and the foreground pair opposite differ slightly from the mapped footprint.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-814.418,4327.109],
+        "view": [-823.0661413670449,4320.311231918077],
+        "heading": 308.168694,
+        "pitch": 0.092622,
+        "rollDeg": -0.614087,
+        "vfov": 40.473741,
+        "zoom": 2.0813995021731753,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.2210499690608927,
+        "eyeY": 14.092633
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "909a02294713bcba8bce16abeb026f4233d825a304c0a344b81ace011c6cb026",
+          "elevation": 12.871583030939107,
+          "absoluteEye": 14.092633
+        },
+        {
+          "version": "after",
+          "sha256": "3c3ab22d5555ed9f75fda66f34636c0e240a6aefda1a71c06da33d91b3025f3b",
+          "elevation": 12.871583030939107,
+          "absoluteEye": 14.092633
+        }
+      ]
+    }
+  }
+}

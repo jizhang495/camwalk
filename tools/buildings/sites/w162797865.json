@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, left half at the change of roof height",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The roof remains around 4.6 m over this 6.7 m half. It ends at an exposed return before the next pair rises over 7 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The brick tones and side door are inferred from the earlier bungalow views. The small planting bed is illustrative."
+  ]
+}

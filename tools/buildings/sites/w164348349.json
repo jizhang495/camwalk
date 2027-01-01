@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Innes Building",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/biomedical-services-innes-building",
+      "windows": "The Biomedical Services guide identifies two floors and an unsigned entrance sheltered at the front. The approach has a ramp. Two successive pairs of manual doors each provide 78 cm clear opening."
+    }
+  ],
+  "issues": [
+    "The street model on w129857459 retains its two storeys and closed entrance. The Environment Agency height estimate is 6.8–11.1 m. The gable, windows, door location, precise approach and ramp still need a reliable photograph.",
+    "The title of https://www.geograph.org.uk/photo/6438071 is misleading. The three projecting bands of vertical fins beside a tall slit window match the Materials Science façade on w269589749. See the department’s June 2026 report at https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/msm-annual-report-jun26.pdf#page=32."
+  ]
+}

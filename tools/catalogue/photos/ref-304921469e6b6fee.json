@@ -1,0 +1,54 @@
+{
+  "id": "ref-304921469e6b6fee",
+  "url": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+  "aliases": [
+    "https://housingcare.org/housing-care/facility-info-7790-crome-ditch-close-tabrum-closestulpfield-rd-grantchester-england"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1bdd40dd91676c0cb914fac2b68a753b76686d0fe06e0e05b67950d025ddd649",
+  "width": 900,
+  "height": 470,
+  "views": {
+    "streets-bo/ctntabrum": {
+      "name": "Tabrum Close towards the communal hall",
+      "targets": [
+        "w179424814",
+        "w4159710",
+        "w179424777"
+      ],
+      "context": [
+        "w179424778"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "The long western bungalow row, its two lamps and the turn in front of the hall locate this view at the bend. The camera is about 2.6 m above the carriageway. The distant northern bungalows are partly hidden. The photographer and exposure date are unknown. Source credit HousingCare / Elderly Accommodation Counsel.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1920.26428,2664.13444],
+        "view": [-1918.9013488740363,2653.2192020847788],
+        "heading": 7.1174,
+        "pitch": 0.02157,
+        "rollDeg": -0.23705,
+        "vfov": 46.58761,
+        "zoom": 1.7822437466113359,
+        "viewSize": [900,470],
+        "eyeHeight": 2.5980139818501478,
+        "eyeY": 16.19721
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83bdbfd4c25b30083238b07279fd593acb147017ceeb78b95b0dbfde116c121e",
+          "elevation": 13.59919601814985,
+          "absoluteEye": 16.19721
+        },
+        {
+          "version": "after",
+          "sha256": "2c6523af7fdbaf92afa09e1d27d4392d28bd076f0ff57fd8037f5ab365c9eff7",
+          "elevation": 13.59919601814985,
+          "absoluteEye": 16.19721
+        }
+      ]
+    }
+  }
+}

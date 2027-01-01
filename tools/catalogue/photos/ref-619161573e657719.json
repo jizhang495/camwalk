@@ -1,0 +1,98 @@
+{
+  "id": "ref-619161573e657719",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf#page=1",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "619e3b3b4e24437c85aada38c67635436c52839e8586605f3660fa0d1529d407",
+  "width": 1520,
+  "height": 946,
+  "views": {
+    "streets-bh/piperbench": {
+      "name": "Piper Green, paired townhouses and picnic bench",
+      "targets": [
+        "w453557414",
+        "w453557408"
+      ],
+      "context": [
+        "w453552380",
+        "w500991132",
+        "w500991133"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Cheffins brochure p.1 photograph above the footer, exposure date unknown. Identification as the third pair from the north by the same distinctive bench, planting, blinds and curtains in the wider image. Mapped widths differ slightly. Camera fitted to parapets and entrance steps. Perspective correction limits pitch accuracy. Source credit Cheffins · Renard Way, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-931.72,3813.621],
+        "view": [-924.5889267863702,3805.245571961873],
+        "heading": 40.412,
+        "pitch": 0.03316,
+        "rollDeg": 0,
+        "vfov": 42.566,
+        "zoom": 1.96981867754415,
+        "viewSize": [1170,729],
+        "eyeHeight": 1.341849391937254,
+        "eyeY": 11.821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdc51ed50866d0e112ddc2aa077678d1f66c8a12be9f8cade07b9ed801bcd43f",
+          "elevation": 10.479150608062746,
+          "absoluteEye": 11.821
+        },
+        {
+          "version": "after",
+          "sha256": "3592802dff92b99922fb45feac2a5415e91c8aa718d20aec0e7f736835f013f0",
+          "elevation": 10.479150608062746,
+          "absoluteEye": 11.821
+        }
+      ]
+    },
+    "streets-bh/piperbench-4x": {
+      "name": "Piper Green, the two entrances and bench (4×)",
+      "targets": [
+        "w453557414",
+        "w453557408"
+      ],
+      "role": "support",
+      "context": [
+        "w453552380",
+        "w500991132",
+        "w500991133"
+      ],
+      "cameraBlock": "B834",
+      "status": "Zoom control",
+      "note": "Recentered 4× control from the same station. Pale wood, side lights, screens, porch lamps, bench and shrubs. Source credit Cheffins · Renard Way, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-931.72,3813.621],
+        "view": [-924.7058216467411,3805.147435105065],
+        "heading": 39.617,
+        "pitch": -0.01862,
+        "rollDeg": 0,
+        "vfov": 11.1245,
+        "zoom": 7.879256972900568,
+        "viewSize": [1170,729],
+        "eyeHeight": 1.341849391937254,
+        "eyeY": 11.821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e12666cd6e2deb1b8e57b55078e5ed4fe96b5ed3c55cc5de0a2143f6063884e",
+          "elevation": 10.479150608062746,
+          "absoluteEye": 11.821
+        },
+        {
+          "version": "after",
+          "sha256": "51d8efe65c867000238deecb3afbe916c2baa50093dfb302607aefff55baec87",
+          "elevation": 10.479150608062746,
+          "absoluteEye": 11.821
+        }
+      ]
+    }
+  }
+}

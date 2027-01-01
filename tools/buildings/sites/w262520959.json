@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ee63d02-73e6-478c-96c4-5aaae2611603",
+      "description": "45 Central Avenue, Cambridge via Rightmove. 2013-03-05 from EXIF. Render band beside the corner lamp."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262520959",
+      "description": "Mapped footprint of w262520959. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596850",
+      "description": "Paved access lane to the west."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 47 Central Avenue. The gable turns towards the avenue while a second lower point rises above the side window. A shallow boarded bay and the capped brick wall sit behind the rail. The through route towards Circus Drive stays open outside the front garden.",
+    "The house is partly visible behind no. 45. The height grid supports the long ridge, while the second peak, doors and rear openings are estimates. The interior remains private."
+  ],
+  "photoViews": [
+    "ref-b7ca721918265c37#streets-bs-next/oca45"
+  ]
+}

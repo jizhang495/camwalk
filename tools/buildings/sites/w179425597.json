@@ -9,6 +9,11 @@
       "name": "3 Bridle Way, Grantchester",
       "source": "https://media.onthemarket.com/properties/7337777/1062891830/document-0.pdf",
       "windows": "Pink render and plain tiles. Two flush dormers rise through the front wall either side of a low pitch over the recessed dark door. The right casement has an open top light. A trellis, timber post and clipped hedge mark the entrance."
+    },
+    {
+      "name": "West gable on Bridle Way",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7969b7ae-d2ed-4a27-9f75-4311426fe115",
+      "windows": "Two narrow white lights above the two partly screened lower openings. A pair of square vents sits below the ridge. Rounded shrubs stand off the wall beside the verge."
     }
   ],
   "issues": [
@@ -33,9 +38,19 @@
     {
       "url": "https://planindex.co.uk/planning-applications/cambridge/ward/harston-comberton",
       "description": "Application 20/05017/HFUL, December 2020, concerned changes to the rear outbuilding and conservatory. Permission alone does not establish whether either was built."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7969b7ae-d2ed-4a27-9f75-4311426fe115",
+      "description": "The sales photographs of the west side show the paired windows above the planted shoulder, including the two narrow vents. The sale was recorded in May 2020. The capture date is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/aedf8acf9/87131152/aedf8acf976804b5c0fe8340a38c85d2_max_656x437.jpg",
+      "description": "The oblique photograph along the lane separates the two white upper lights from the copper tree and shows two clipped bushes below them. The lower windows are partly screened."
     }
   ],
   "photoViews": [
-    "ref-8b2fad5a51a40871#streets-av/bridle-rose"
+    "ref-8b2fad5a51a40871#streets-av/bridle-rose",
+    "ref-f9ac22888ca3b792#streets-bw-current/gc03-west",
+    "ref-f9ac22888ca3b792#streets-bw-current/gc03-west-4x"
   ]
 }

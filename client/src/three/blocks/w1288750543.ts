@@ -1,16 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import {
-  boxDormer,
-  footOf,
-  forecourt,
-  gault,
-  joinery,
-  lead,
-  paving,
-  shopRow,
-  tile,
-} from '../regional/bridgeRow'
+import { bridgeDiner, dinerPaint } from '../regional/bridgeDiner'
+import { boxDormer, footOf, forecourt, gault, joinery, lead, paving, shopRow } from '../regional/bridgeRow'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { bracket } from '../regional/magdaleneStreet'
 import { axes } from '../regional/quaysidePlan'
@@ -22,13 +13,15 @@ import type { BuildingDetail } from './types'
 // wide sashes under cornices, and a tile mansard behind a parapet. The back
 // slope of the roof stands on the outline of Bridge House.
 // https://historicengland.org.uk/listing/the-list/list-entry/1121992
-// https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg (28 December 2022)
+// https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg
 const grey = 'matte:#5d6a72'
+const tile = 'agedClay:#785e49'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 
 const model: BuildingDetail = {
   id: 'w1288750543',
   name: '11 and 12 Bridge Street',
+  aliases: ['Byron Cambridge', 'Byron', '12 Bridge Street'],
   view: [54.4, -509.9, 60.55, -516.2, 4],
   wall: grey,
   roof: tile,
@@ -55,24 +48,20 @@ const model: BuildingDetail = {
       shopRow(
         k,
         [
-          { l: 0, r: 0.3, kind: 'post' },
-          { l: 0.3, r: 2.6, kind: 'glass', lights: 1 },
-          { l: 2.6, r: 2.95, kind: 'post' },
-          { l: 2.95, r: 5.1, kind: 'glass', lights: 1 },
-          { l: 5.1, r: 5.4, kind: 'post' },
-          { l: 5.4, r: 6.6, kind: 'door' },
-          { l: 6.6, r: 6.9, kind: 'post' },
-          { l: 6.9, r: 9.5, kind: 'glass', lights: 2 },
-          { l: 9.5, r: w, kind: 'brick' },
+          { l: 0, r: 0.476, kind: 'post' },
+          { l: 0.476, r: 2.982, kind: 'glass', lights: 2 },
+          { l: 2.982, r: 3.322, kind: 'post' },
+          { l: 3.322, r: 4.818, kind: 'door' },
+          { l: 4.818, r: 4.98, kind: 'post' },
+          { l: 4.98, r: 5.925, kind: 'glass', lights: 1 },
+          { l: 5.925, r: 6.37, kind: 'post' },
+          { l: 6.37, r: 9.189, kind: 'glass', lights: 2 },
+          { l: 9.189, r: 9.36, kind: 'post' },
+          { l: 9.36, r: w, kind: 'brick' },
         ],
-        { base, foot, head: 2.3, top: 2.7, paint: 'enamel:#2f3739', set }
+        { base, foot, head: 2.3, top: 2.7, paint: dinerPaint, set, clear: true }
       )
-      k.sign(0.42, 2.5, set + 0.106, 0.34, 0.24, '12', 'transparent', '#d8cfae', 0, {
-        border: false,
-        weight: 500,
-        height: 0.8,
-        pixelsPerMetre: 300,
-      })
+      k.at(0, 0, set, 0, () => bridgeDiner(k, foot(4.07) + 0.021))
       // Joists of the jetty, with small brackets.
       k.box(w / 2, 2.86, -0.1, w, 0.1, 0.36, '#2f2b28')
       for (let i = 0; i < 24; i++) k.box(0.2 + (i * (w - 0.4)) / 23, 2.77, -0.06, 0.12, 0.12, 0.22, '#2f2b28')

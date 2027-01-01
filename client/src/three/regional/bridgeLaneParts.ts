@@ -367,12 +367,14 @@ export function stripedAwning(
   top: number,
   out: number,
   drop: number,
-  stripe = 'matte:#8b9094'
+  stripe = 'matte:#8b9094',
+  pinstripe = false
 ) {
-  const n = Math.round((r - l) / 0.2),
+  const n = pinstripe ? 2 * Math.round((r - l) / 0.166) : Math.round((r - l) / 0.2),
     step = (r - l) / n
+  const edge = (i: number) => l + (i + (pinstripe && i % 2 ? 0.835 : 0)) * step
   for (let i = 0; i < n; i++) {
-    const [a, b] = [l + i * step, l + (i + 1) * step],
+    const [a, b] = [edge(i), edge(i + 1)],
       tint = i % 2 ? 'matte:#f0eee8' : stripe
     const q: Point[] = [
       [a, top - drop, out],
@@ -384,8 +386,9 @@ export function stripedAwning(
     k.tri(q[0], q[2], q[3], tint)
     k.tri(q[0], q[2], q[1], tint)
     k.tri(q[0], q[3], q[2], tint)
-    k.box((a + b) / 2, top - drop - 0.09, out, step, 0.18, 0.012, tint)
+    if (!pinstripe) k.box((a + b) / 2, top - drop - 0.09, out, step, 0.18, 0.012, tint)
   }
+  if (pinstripe) k.box((l + r) / 2, top - drop - 0.017, out, r - l + 0.03, 0.044, 0.046, stripe)
   k.box((l + r) / 2, top + 0.02, 0.08, r - l + 0.06, 0.14, 0.16, 'enamel:#2b3138')
   for (const x of [l + 0.08, r - 0.08]) k.rod(x, top - 0.55, 0.04, x, top - drop, out - 0.03, 0.016, black, 5)
 }
@@ -426,7 +429,17 @@ export function shopfront(
   base: number,
   paint: string,
   parts: Pane[],
-  { foot = 0, head = 2.95, low = 3.1, high = 3.7, panel = paint, cornice = 0.22, bar = 0, dining = false } = {}
+  {
+    foot = 0,
+    head = 2.95,
+    low = 3.1,
+    high = 3.7,
+    panel = paint,
+    cornice = 0.22,
+    bar = 0,
+    dining = false,
+    clear = false,
+  } = {}
 ) {
   const holes = parts.map((p): Hole => {
     const sill = p.door ? foot + 0.02 : foot + (p.sill ?? 0.6)
@@ -437,7 +450,9 @@ export function shopfront(
     const { x, sill, w, h } = holes[i],
       y = sill + h / 2,
       z = p.door ? -0.36 : -0.1
-    if (!dining) k.box(x, y, -0.4, w, h, 0.02, dim)
+    // A continuous room behind the whole row can supply its own fittings.
+    if (clear) plate(k, rect(p.l, sill, p.r, head), [], 'plateGlass:#849ca3', z - 0.033)
+    else if (!dining) k.box(x, y, -0.4, w, h, 0.02, dim)
     else if (p.door) k.box(x, y, -0.4, w, h, 0.02, 'matte:#2b2622')
     else {
       diningRoom(k, p.l, p.r, sill, head)
@@ -453,7 +468,7 @@ export function shopfront(
         k.box(c, sill + 0.35, z + 0.03, each - 0.32, 0.46, 0.02, panel)
         k.box(c, sill + 2.1, z, each - 0.2, 0.1, 0.06, paint)
         k.box(c, head - 0.05, z, each - 0.2, 0.1, 0.06, paint)
-        k.box(c, sill + 1.36, z - 0.015, each - 0.2, 1.4, 0.02, 'glass:#39434d')
+        if (!clear) k.box(c, sill + 1.36, z - 0.015, each - 0.2, 1.4, 0.02, 'glass:#39434d')
         k.box(c + each / 2 - 0.16, sill + 1.05, z + 0.06, 0.03, 0.3, 0.04, 'metal:#b89a5e')
       }
       k.box(x, sill - 0.03, -0.18, w, 0.1, 0.44, 'stone:#bfb6a6')

@@ -1,0 +1,54 @@
+{
+  "id": "ref-547b6712e11b9e7f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/efe762d5-ee0f-4ba3-a8da-bf58a63acf8a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1501b20be/169418591/1501b20be6af308684c73e97339167a5_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0edba736a6ed43535f0d5a908852aaffef69c9cc0a6525c3231d3fa4a8e908cf",
+  "width": 582,
+  "height": 437,
+  "views": {
+    "streets-cf/plex4": {
+      "name": "Lexington Close, side passage and red door",
+      "targets": [
+        "w430114136",
+        "w430114127"
+      ],
+      "context": [
+        "w4076112",
+        "w430114081",
+        "w430114114"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The gap and gate separate the two groups. The newer frame of No. 7 helps confirm the handing. The pale casing above the doorway and lean-to next door are visible. Source credit Rightmove, 4 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-493.5022,-2085.7072],
+        "view": [-482.82898881338355,-2083.0458914936657],
+        "heading": 104.0009,
+        "pitch": 0.12901,
+        "vfov": 59.7463,
+        "zoom": 1.3358707932550176,
+        "viewSize": [1152,865],
+        "eyeHeight": 1.226636783027649,
+        "eyeY": 10.1088
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e85fdeb0397f8601242d57ef90d6a570d1b47d44a2b6fcd8dfe43b5d360d5aa",
+          "elevation": 8.882163216972351,
+          "absoluteEye": 10.1088
+        },
+        {
+          "version": "after",
+          "sha256": "4a688cced5781259fe2a8e16eb8e7a8a25b8d53cb2d4dbc46e1968b9e604e06b",
+          "elevation": 8.882163216972351,
+          "absoluteEye": 10.1088
+        }
+      ]
+    }
+  }
+}

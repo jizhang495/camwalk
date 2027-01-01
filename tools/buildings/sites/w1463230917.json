@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, eastern end of the three-storey range",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "The tall stack sits on the side of the low link. Shorter panes look over the patio beside the descending roofline of w1463230891."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The last tall house has a single narrow roof deck. The aerial view shows two rows of panels within its parapet and a short step back into the link. The brick return towards the gables was retained.",
+    "The photographed equipment is more varied than the simplified array. The street door follows the opposite end of the link. Its finish and the rooms behind the glazing are unverified."
+  ],
+  "photoViews": [
+    "ref-905e5ed903c76146#streets-br-current/pay-terraces"
+  ]
+}

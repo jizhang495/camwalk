@@ -1,0 +1,53 @@
+{
+  "id": "geograph-5525575",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Terrace_-_geograph.org.uk_-_5525575.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5525575"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2017-05-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bcc1eb9315170910f03cf7270b63199e51364c814d9b3d1e359de0546cf65204",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Newnham_Terrace_-_geograph.org.uk_-_5525575.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ce/newnham-terrace-garden": {
+      "name": "Newnham Terrace · north doors",
+      "targets": [
+        "w138164882"
+      ],
+      "cameraBlock": "B615",
+      "fit": "estimated",
+      "note": "Look past the low walls to the first three doorways, the nameboard and the rank of twelve-pane windows. The clipped box has grown in later views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-300.4,413.608126],
+        "view": [-289.42867443897154,412.814390884282],
+        "heading": 85.86207,
+        "pitch": 0.220431,
+        "rollDeg": -0.286689,
+        "vfov": 41.792236,
+        "zoom": 2.0098393434739013,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5095370627710332,
+        "eyeY": 3.38372
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "732e1507aeaa68952d8ae7d9fa865b73ed9231b9f1fbf395e12e30cf2674e940",
+          "elevation": 1.8741829372289667,
+          "absoluteEye": 3.38372
+        },
+        {
+          "version": "after",
+          "sha256": "df716cf0a2dcf439cc860dfec86cd367a29ca2c19b17f19627a6f38e8881bebf",
+          "elevation": 1.8741829372289667,
+          "absoluteEye": 3.38372
+        }
+      ]
+    }
+  }
+}

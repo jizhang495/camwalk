@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 6 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1ff442a6-4d34-4841-a17f-c4897567a5fa",
+      "windows": "The broad lower casement has a high sill beside the paved passage. The upper pair sits in a continuous band of hanging tiles.",
+      "address": "6 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof crest aligns with No. 5 and the next pair sits forward across a narrow break in the building line."
+    },
+    {
+      "name": "Rightmove, 5 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5a5c3c76-74e8-4942-b3b0-af98da82212d",
+      "windows": "The close view from the other direction confirms the narrow shared footway and the white lower wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The view from the green shows both pairs. The domestic entrance and rear openings away from the view are estimates."
+  ],
+  "photoViews": [
+    "ref-62b0a703e3ff7814#streets-cd/pbad5"
+  ]
+}

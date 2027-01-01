@@ -1,0 +1,95 @@
+{
+  "id": "geograph-7344497",
+  "url": "https://www.geograph.org.uk/photo/7344497",
+  "photographer": "John Sutton",
+  "date": "2022-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a55509fcd333ab8fb84beee9ad6ddd908e0401e8765b52b183e7711eaf27bf80",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/44/7344497_d5bb9493.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-bd/fdplough": {
+      "name": "The Plough, bar and garden from the Cam Towpath",
+      "targets": [
+        "w211724267",
+        "w305516915"
+      ],
+      "context": [
+        "w304067417",
+        "w586715860"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Towpath opposite the garden. Fit the corner bay, west porch, Scots pine, timber shelter, end of the willow and riverside lawn. The public bar and restaurant reopened after a 2026 refurbishment. The photograph records earlier movable seating and late autumn colour.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3385.46,-2220.6],
+        "view": [3396.423168398665,-2221.499410174789],
+        "heading": 85.31,
+        "pitch": 0.002,
+        "vfov": 45.49,
+        "zoom": 1.8303150354792301,
+        "viewSize": [1200,857],
+        "eyeHeight": 1.731936531767249,
+        "eyeY": 2.313
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2397a1031c655ac581d72ded3e71583e0e6ec913cdb988d8dc4804edad52fa6e",
+          "elevation": 0.5810634682327511,
+          "absoluteEye": 2.313
+        },
+        {
+          "version": "after",
+          "sha256": "bb8f95ae0fc71a78fb363ce9d90deb6bb13b9869a870b1b0f524f74fead70699",
+          "elevation": 0.5810634682327511,
+          "absoluteEye": 2.313
+        }
+      ]
+    },
+    "streets-bd/fdplough-4x": {
+      "name": "The Plough, west bay and garden entrance · 4×",
+      "targets": [
+        "w211724267",
+        "w305516915"
+      ],
+      "role": "support",
+      "context": [
+        "w304067417",
+        "w586715860"
+      ],
+      "cameraBlock": "B216",
+      "status": "Zoom control",
+      "note": "Check roof profile, old brick bay, glazing, garden approach and tree positions from the same spot.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3385.46,-2220.6],
+        "view": [3396.4341338228933,-2221.3539143434327],
+        "heading": 86.07,
+        "pitch": 0.051,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1200,857],
+        "eyeHeight": 1.731936531767249,
+        "eyeY": 2.313
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "476fbc89dfd1ae5d908d25da84cf29f888ce4dc9330ef1b05940d87c48d2f558",
+          "elevation": 0.5810634682327511,
+          "absoluteEye": 2.313
+        },
+        {
+          "version": "after",
+          "sha256": "88079185f11b4a8a034848c1a3f288d391d9c6e4d2818ef7e786246c0b99c3c1",
+          "elevation": 0.5810634682327511,
+          "absoluteEye": 2.313
+        }
+      ]
+    }
+  }
+}

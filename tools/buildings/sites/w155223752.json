@@ -1,13 +1,34 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Girton College Chapel",
       "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
-      "source": "https://www.girton.cam.ac.uk/events/inauguration-new-chaplain-and-celebration-chapel",
-      "windows": "The college history places the chapel at the east end of Tower Wing and records plans for the square chancel in 1900. The chapel was built by 1902. Tall, subdivided glazing under brick arches follows the character of the listed group. https://historicengland.org.uk/listing/the-list/list-entry/1331334"
+      "source": "https://www.girton.cam.ac.uk/life-girton/chapel-faith/about-chapel",
+      "windows": "The college records the addition of the chapel in 1902. It stands at the end of Tower Wing. The lower square chancel has a shorter ridge and an apex cross. See also the listed building description. https://historicengland.org.uk/listing/the-list/list-entry/1331334"
+    },
+    {
+      "name": "Chancel and nave from the lawn",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281926.html",
+      "windows": "Cambridge 2000, 28 July 2000. One large pointed arch above ivy faces the garden. A round opening lies below the gable cross. The flank of the chancel is solid. Three groups of lights on the nave side are separated by buttresses with sloping caps."
+    },
+    {
+      "name": "Sanctuary from the nave",
+      "source": "https://commons.wikimedia.org/wiki/File:Girton_College_Chapel_Window.jpg",
+      "windows": "Quintus Lollius Urbicus, 26 June 2018, CC BY-SA 4.0. The interior confirms three tall stained lights under a single hood, with a central rose above. The lower wall carries a warm diamond-patterned panel behind the altar. Timber lining, exposed ribs and a brick arch frame the chancel."
     }
   ],
   "issues": [
-    "The 8.9–12.4 m main pitch follows the 2022 EA composite. The chancel ridge, finial, mullions, buttress rhythm and colours are estimates. The camera looks from the lawn, with entry via the college."
+    "The older model repeated independent windows around the chancel. The 2022 EA survey supports a nave ridge near 12.5 m and the lower chancel near 11.5 m. The amount of ivy, roof trim and tracery are estimates. The 2000 lawn viewpoint predates the Duke Building, which now obstructs part of the view. The second lawn control is shifted west.",
+    "The side lights give a limited view of the chancel. The coloured glass represents the pattern and colours at this scale. The original artwork is not reproduced. Interior dimensions, altar placement and details hidden by the interior photograph are estimates. The remainder of the nave is unfurnished.",
+    "The interior camera is diagnostic. The walk keeps the chapel footprint closed and adds no garden entrance. The college’s current chapel information describes attendance at services."
+  ],
+  "photoViews": [
+    "ref-7a8f507d1c733933#streets-bd/girtonchapel"
   ]
 }

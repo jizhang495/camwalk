@@ -1,0 +1,50 @@
+{
+  "id": "ref-aba4dc9a86ce258f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5a4c2a9d-fc84-45c2-a51e-b4227c105e06",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/efd6975ae/7817943/efd6975ae20772766134c066c4a1c368_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "806392a58155862d765787a07b1e49deb0fc46333a0f53c728c17221e7a9722b",
+  "width": 310,
+  "height": 207,
+  "views": {
+    "streets-bk/ger-54": {
+      "name": "Green End Road at No. 54",
+      "targets": [
+        "w131219839"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "The detached white gable and side drive identify this small image. The 2007–08 listing predates the other views here. Use it for form alongside the later height survey. The present finish remains uncertain. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2092.5686,-2364.0256],
+        "view": [2095.8720789668673,-2374.517836497309],
+        "heading": 17.4766,
+        "pitch": 0.06585,
+        "vfov": 46.2985,
+        "zoom": 1.7946966188490556,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 5.168304623886941
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de0ccbba5f944021dba54e13890eb0470d366b1ae3a6c52f763038272f470fae",
+          "elevation": 3.548304623886941
+        },
+        {
+          "version": "after",
+          "sha256": "fc4634e5cdcb8edb5b6f4abfeb0810f747bfee39a24634c6cd425f336fd2f9ed",
+          "elevation": 3.548304623886941,
+          "absoluteEye": 5.168304623886941
+        }
+      ]
+    }
+  }
+}

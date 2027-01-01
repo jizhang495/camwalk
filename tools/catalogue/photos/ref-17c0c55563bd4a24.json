@@ -1,0 +1,52 @@
+{
+  "id": "ref-17c0c55563bd4a24",
+  "url": "https://www.rightmove.co.uk/house-prices/details/193e42f9-1357-4fba-a4a5-5d6480ed4871",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/039b63ece/26508649/039b63ecebe7cccb31e4b76dd0906361_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9c442bcfbcdea66ddf6e1d7b1fdfb0446841bba7bf0e3e71ccee2fa011337198",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bu/ger-151": {
+      "name": "The tiled bungalow pair at 151 and 153 Green End Road",
+      "targets": [
+        "w135922251",
+        "w430102124"
+      ],
+      "context": [
+        "w49061987",
+        "w4008219"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The June 2010 sales listing shows the low buff-brick front at 151 and part of 153. The gate, wide front window and two stacks locate the view along the pantiles. The tree obscures most of No. 153’s openings. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2025.8848,-1945.6774],
+        "view": [2014.979732771459,-1944.235349813286],
+        "heading": 262.4671,
+        "pitch": 0.01944,
+        "vfov": 56.0519,
+        "zoom": 1.4415567157068812,
+        "viewSize": [1200,796],
+        "eyeHeight": 1.62,
+        "eyeY": 4.000244155204297
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6fe2ac86f288c817299cf5dcd25b08471fef3b2cde52047855573faa4b2025dc",
+          "elevation": 2.3802441552042968
+        },
+        {
+          "version": "after",
+          "sha256": "26060847c6b76288660b13f90a3799946ab2acc420f3b598f6c442ac7d6d58b3",
+          "elevation": 2.3802441552042968,
+          "absoluteEye": 4.000244155204297
+        }
+      ]
+    }
+  }
+}

@@ -1,11 +1,10 @@
 import { terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
-import { bench } from '../girtonGarden'
 import { bars } from '../girtonGreen'
 import type { Place } from '../placePainters'
 import { along, hedge, shrub } from '../placeParts'
 import { brick, lion, stone } from '../wolfsonParts'
-import { flag, piers, railings, seats, yews } from './plans/wolfson'
+import { flag, piers, railings, yews } from './plans/wolfson'
 
 // Way in to Wolfson College: railings of the front court between two brick piers with
 // stone lions, the flagpole in the turning circle and the yew hedges along the drive.
@@ -13,7 +12,7 @@ import { flag, piers, railings, seats, yews } from './plans/wolfson'
 // https://www.cambridge-colleges.co.uk/wolfson-college/
 // Hedges and railings are also in the entry of the Parks and Gardens record.
 // https://www.parksandgardens.org/places/wolfson-college-cambridge
-// Estimated: all sizes, where the railings end, the height and gaps of the yews, the seats.
+// Estimated: all sizes, where the railings end, the height and gaps of the yews.
 const black = 'metal:#25282a',
   pale = '#8f897c'
 
@@ -45,7 +44,6 @@ function* paint(k: Kit) {
       k.cyl(0, 5.6, 0, 0.045, 0.085, 10, '#eceae4', 10)
       k.ball(0, 10.68, 0, 0.11, 0.09, 0.11, '#eceae4')
     })
-    for (const [[x, z], turn] of seats) k.at(x, 0, z, (turn * Math.PI) / -180, () => bench(k, 'matte:#8b7a62'))
   })
   yield
   for (const line of yews) {

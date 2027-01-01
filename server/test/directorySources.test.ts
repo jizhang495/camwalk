@@ -12,7 +12,21 @@ import {
   searchWaypoints,
 } from '../../client/src/geo/walkingRoute'
 import { placeHomes } from '../../client/src/three/regional/places'
-import { occupies } from '../../client/src/three/streetPlan'
+import { nearest, occupies } from '../../client/src/three/streetPlan'
+
+test('The Perse School drive name leads to the Prep frontage on Trumpington Road', () => {
+  const prep = resolveWaypoint('The Perse School')
+  const path = region.roads.find((way) => way.id === 'w1113730543')
+  const school = region.buildings.find((b) => b.id === 'w172275062')
+  assert.ok(prep && path && school)
+  assert.equal(prep.name, 'The Perse Prep School')
+  assert.ok(!mapDirectory.some(({ name }) => name === 'The Perse School'))
+  for (const query of ['Perse Prep', 'Perse Preparatory School', 'Perse Prep, Trumpington Road'])
+    assert.deepEqual(resolveWaypoint(query), prep, query)
+  assert.ok(path.points.some((b, i) => i > 0 && nearest(...prep.pos, path.points[i - 1], b) < 1))
+  assert.ok(occupies(...physicalPosition(prep), school))
+  assert.equal(resolveWaypoint('Perse swimming pool')?.name, 'The Perse Sports Centre')
+})
 
 test('Only the three drives named after the Petersfield flats are omitted from named streets', () => {
   const omitted = [...city.roads, ...region.roads].filter((way) => way.tags.name && !isDirectoryStreet(way))

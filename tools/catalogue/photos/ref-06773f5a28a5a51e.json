@@ -1,0 +1,87 @@
+{
+  "id": "ref-06773f5a28a5a51e",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/I1CYSec3FUqffs7_i6ilHQ.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "06773f5a28a5a51e53b8bcaddd38d56835f2f932cf25ba59200a6b63064f4215",
+  "width": 1200,
+  "height": 848,
+  "views": {
+    "streets-ca/ppc-one": {
+      "name": "1 Pearce Close and the entrance next door",
+      "targets": [
+        "w192968146"
+      ],
+      "context": [
+        "w176178453"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The blue door and black boards are on No. 1. The white door and porch of the adjoining house enter at right. The brochure date does not date the photograph. The full first page is retained, including the agency strip. Fit to the corner, porch, eaves and upper openings. Vertical correction and distances are estimated. Source credit Redmayne Arnold & Harris, 1 Pearce Close, brochure cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1274.61,554.927],
+        "view": [-1267.0446057116812,546.9417129505399],
+        "heading": 43.4533,
+        "pitch": 0.11196,
+        "vfov": 61.38281,
+        "zoom": 1.2927676567690047,
+        "viewSize": [1200,848],
+        "eyeHeight": 1.6200072053549235,
+        "eyeY": 7.300256
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "672d560c9ffe75c66964a1a09f0d9219fe4082a2a629b6ef7081ec5c1d4d0af9",
+          "elevation": 5.680248794645077,
+          "absoluteEye": 7.300256
+        },
+        {
+          "version": "after",
+          "sha256": "cff09d17eaff4623548e73f5665401b6c815e6bb347b02611a83858e3d2b16d2",
+          "elevation": 5.680248794645077,
+          "absoluteEye": 7.300256
+        }
+      ]
+    },
+    "streets-ca/ppc-one-4x": {
+      "name": "1 Pearce Close and the entrance next door at 4×",
+      "targets": [
+        "w192968146"
+      ],
+      "role": "support",
+      "context": [
+        "w176178453"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same camera with 4× magnification, checking the depth and materials of the frontage. Small fixtures are estimates. Source credit Redmayne Arnold & Harris, 1 Pearce Close, brochure cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1274.61,554.927],
+        "view": [-1267.0446057116812,546.9417129505399],
+        "heading": 43.4533,
+        "pitch": 0.11196,
+        "vfov": 16.88088,
+        "zoom": 5.1710702083475235,
+        "viewSize": [1200,848],
+        "eyeHeight": 1.6200072053549235,
+        "eyeY": 7.300256
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10ad2a93547e73231a8be128ae11e9ab654247667ce555d93c976a666ecc8449",
+          "elevation": 5.680248794645077,
+          "absoluteEye": 7.300256
+        },
+        {
+          "version": "after",
+          "sha256": "4eb6bc74170782bcd73c1dc8e7d44352bc787509b317ecc2bf321e54c3fd46ab",
+          "elevation": 5.680248794645077,
+          "absoluteEye": 7.300256
+        }
+      ]
+    }
+  }
+}

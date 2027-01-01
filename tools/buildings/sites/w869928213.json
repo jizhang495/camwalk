@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928213",
+      "description": "Mapped footprint of w869928213. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 58 Topper Street. The end gable and two dormers rise above no. 60. The first light and the green front door sit behind the lower hedge. The roof span and the roughly 9.5 m ridge are close to those of the double-fronted Graham Road house.",
+    "Only part of the frontage is visible. Use the related Graham Road elevation to estimate the far bay and roof window. Preserve the footpath along the shallow verge."
+  ],
+  "photoViews": [
+    "ref-ffb74d0a3b412797#streets-be/ot60"
+  ]
+}

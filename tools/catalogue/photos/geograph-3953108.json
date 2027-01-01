@@ -1,0 +1,56 @@
+{
+  "id": "geograph-3953108",
+  "url": "https://commons.wikimedia.org/wiki/File:Garden_of_Darwin_College,_Cambridge_-_geograph.org.uk_-_3953108.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3953108"
+  ],
+  "photographer": "Julian Paren",
+  "date": "2014-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5648e7c4aad501a24f2f5f5d0a7d7f09b5ae8ea591a3c1c1c9a04c93eda7720a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/87/Garden_of_Darwin_College%2C_Cambridge_-_geograph.org.uk_-_3953108.jpg",
+  "width": 1400,
+  "height": 1049,
+  "views": {
+    "streets-cf/newnham-hermitage-garden": {
+      "name": "The Hermitage · across the College garden",
+      "targets": [
+        "w27090727"
+      ],
+      "context": [
+        "w138164880"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Julian Paren, 23 April 2014. The garden bow and flowers are at the left of the tall Rayne stair tower. Private viewpoint.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-257.400022,433.978777],
+        "view": [-256.94448185390536,422.98821363066827],
+        "heading": 2.373454,
+        "pitch": 0.142591,
+        "rollDeg": -0.300616,
+        "vfov": 33.966224,
+        "zoom": 2.512461892221599,
+        "viewSize": [1152,863],
+        "eyeHeight": 1.5974121501989678,
+        "eyeY": 3.294088
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4c411d57a299492c9d651cecff494adee1761e080ae34b5b161a80412ebba4ad",
+          "elevation": 1.6966758498010321,
+          "absoluteEye": 3.294088
+        },
+        {
+          "version": "after",
+          "sha256": "98216147c4c3dd3281da0154048b4e2ae404b838e49cda3f203ef21d154a1a11",
+          "elevation": 1.6966758498010321,
+          "absoluteEye": 3.294088
+        }
+      ]
+    }
+  }
+}

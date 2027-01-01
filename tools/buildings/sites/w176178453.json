@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "3 Pearce Close beside No. 1",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/I1CYSec3FUqffs7_i6ilHQ.pdf#page=1",
+      "windows": "A white door and narrow sidelight face across the planting from the projecting flank. White boarding and a tiled canopy contrast with the dark boards on No. 1."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/I1CYSec3FUqffs7_i6ilHQ.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, cover of 1 Pearce Close. The adjoining entrance is partly visible behind planting at the right of the photograph. Date not supplied."
+    },
+    {
+      "url": "https://streetscan.co.uk/property/3-pearce-close-cambridge-cb3-9ly",
+      "description": "StreetScan records 3 Pearce Close as a semi-detached house built between 1983 and 1990. This corroborates the address and building type."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15174924/",
+      "description": "The adjoining No. 1 is described as a semi-detached house built in 1983."
+    }
+  ],
+  "issues": [
+    "The two mapped outlines share the party wall. The exact build year of No. 3 is inferred from its neighbour. The porch depth, sidelight width, upper openings and rear elevation are estimated. The private entrance remains shut."
+  ],
+  "lastVerified": "2027-01-01"
+}

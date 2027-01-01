@@ -1,0 +1,51 @@
+{
+  "id": "ref-02c2373e4c690e7e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d34354e8-b38e-49c2-844b-3f02abe9c22c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/84fa764b4/87479250/84fa764b4d6ee7492d8a80711d0a0580_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0b340797a28b5d5bf2e3c389c6649e52c5ab32bc67bdbea99b3eafb08f6785b5",
+  "width": 656,
+  "height": 307,
+  "views": {
+    "streets-bk/ger-63": {
+      "name": "Green End Road at No. 63",
+      "targets": [
+        "w131201745",
+        "w876585935"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The party downpipe and two red brick courses, open side entry and gravel court align this oblique view. The listing ran from January to March 2026. Photo date unknown. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2084.8183,-2346.0157],
+        "view": [2078.3880795791197,-2337.090888218293],
+        "heading": 215.7723,
+        "pitch": 0.11354,
+        "vfov": 48.8763,
+        "zoom": 1.6885734754285024,
+        "viewSize": [1200,562],
+        "eyeHeight": 1.62,
+        "eyeY": 5.117544034518302
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94fa14abbb75ac6cff8b0a51c34345b6451057f451ea87398437ec9858b9a449",
+          "elevation": 3.4975440345183015
+        },
+        {
+          "version": "after",
+          "sha256": "7a8c07ad0158dbaba074635a92457e7dca29b826699bfa9578134facbec71091",
+          "elevation": 3.4975440345183015,
+          "absoluteEye": 5.117544034518302
+        }
+      ]
+    }
+  }
+}

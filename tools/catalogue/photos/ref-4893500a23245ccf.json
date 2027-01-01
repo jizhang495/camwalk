@@ -1,0 +1,54 @@
+{
+  "id": "ref-4893500a23245ccf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7beb403f-61cb-47e9-a5fc-ef09dd242849",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ab16385da/140014355/ab16385da1d65fd61a69424e0d98e7dc_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d904a19a1b73c9d666c4df73ba8e8590fa9a05a333cb996a4867479a9cd26673",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad27": {
+      "name": "Badminton Close, converted garage and timber hood",
+      "targets": [
+        "w190432067",
+        "w163129719"
+      ],
+      "context": [
+        "w4076120",
+        "w163129688",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The garage has become a habitable room. Match its three-light window and the little red hood beside the white boarding. Compare the earlier tiled faces on adjacent pairs. The photograph date is unknown. Source credit Rightmove, 27 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-406.2177,-2213.9836],
+        "view": [-396.98214220393373,-2219.958921932375],
+        "heading": 57.0975,
+        "pitch": 0.0814,
+        "vfov": 53.1122,
+        "zoom": 1.5352535512339878,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.68792881782651,
+        "eyeY": 10.5185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "42c24f590423f3e9a8d8486a8ca7052c795824db408c495ab92ba2d8476e76a4",
+          "elevation": 8.83057118217349,
+          "absoluteEye": 10.5185
+        },
+        {
+          "version": "after",
+          "sha256": "9de75632a3233ccb4f3526614a30c9d7e8ccb2ea3d56da2f398999b0e00b963a",
+          "elevation": 8.83057118217349,
+          "absoluteEye": 10.5185
+        }
+      ]
+    }
+  }
+}

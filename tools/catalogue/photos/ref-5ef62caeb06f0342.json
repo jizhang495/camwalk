@@ -1,0 +1,48 @@
+{
+  "id": "ref-5ef62caeb06f0342",
+  "url": "https://images.squarespace-cdn.com/content/v1/5b125ce189c1724aa3eaf1a7/7b7d450d-5e82-46a7-9dad-3f61cfff9ae7/Fen%2BDitton%2BGallery%2B%2B%2BIan%2BOlsson.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2cf3529367da41d612860b74467346e7a940f53950e3fff178c2260308114a26",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-bu/fdgdoor": {
+      "name": "Gallery entrance to the arched window",
+      "targets": [
+        "w211713393"
+      ],
+      "context": [
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Open doorway on the operator’s contact page. Fit the arch in the exhibition room and the edge of the street sash. The camera and deep sides of the doorway are estimates. Source credit Fen Ditton Gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3659.7733,-1869.5623],
+        "view": [3650.3791336020054,-1863.8395700844098],
+        "heading": 238.6511,
+        "pitch": -0.01868,
+        "vfov": 47.90939,
+        "zoom": 1.7271187197668931,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.5405417603403322,
+        "eyeY": 8.5766
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf8d1d7886bf9b7d3b20a76561e3190165438d8854103ee1409ca1399302e34a",
+          "elevation": 7.036058239659667,
+          "absoluteEye": 8.5766
+        },
+        {
+          "version": "after",
+          "sha256": "77f4be10b54162bc34f9730739079a6f5aae86187b52b5c63987fe8dfda909d6",
+          "elevation": 7.036058239659667,
+          "absoluteEye": 8.5766
+        }
+      ]
+    }
+  }
+}

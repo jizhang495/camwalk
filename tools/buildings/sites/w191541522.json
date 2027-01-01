@@ -19,7 +19,28 @@
   ],
   "issues": [
     "The front is 5.1 m wide by the photograph and the 2022 lidar surface, against 3.6 m in the map, so it takes 0.9 m of the plot of No. 30 and 0.6 m of 27–28. The back is an estimate.",
-    "The board keeps its 2022 blue. The lettering style and size are estimates. The later directions confirm the name only."
+    "Keep the sash axis, iron baskets, mansard and incised panels. The 2025 frontage has stronger blue paint, smaller lettering and a flag beside the name. The earlier opaque windows omitted the scarves, bears, gift shelves and flag display. Positions, counter and rear shelving are estimates. The entrance stays closed."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1126263_II_29,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. Typically British, the dark sign and pale column bases of the Chinese Canteen and the western steps and handrail of 27–28."
+    },
+    {
+      "url": "https://www.u3ac.org.uk/programme-final-for-website/#page=2",
+      "description": "University of the Third Age in Cambridge, 2026–27 programme, page 2. Printed in June 2026. Names the gift shop and the closed restaurant and describes the steps, bell and portable ramp."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "photoViews": [
+    "commons-173042445#streets-ca/steak-gift",
+    "commons-173042445#streets-ca/steak-gift-4x"
+  ]
 }

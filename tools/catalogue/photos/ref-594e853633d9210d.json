@@ -1,0 +1,52 @@
+{
+  "id": "ref-594e853633d9210d",
+  "url": "https://www.realestate.bnpparibas.co.uk/sites/default/files/styles/max_1300x1300/public/externals/d9449d12f34418b4db5c566849203025.jpg.webp?itok=dOaX6tsQ",
+  "aliases": [
+    "https://www.realestate.bnpparibas.co.uk/property/listing/flex-1692-cambridge-kings-hedges-road"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "19858299dce66fb782fde5d0d3dc19d883bb19524ba8346b5da453e212c42310",
+  "width": 900,
+  "height": 678,
+  "views": {
+    "streets-cc/cy-allia-rear": {
+      "name": "Allia, Building 1 court entrance and workshop bays",
+      "targets": [
+        "w262729747"
+      ],
+      "context": [
+        "w762950333"
+      ],
+      "cameraBlock": "B011",
+      "fit": "estimated",
+      "note": "Earlier photograph, BNP Paribas Real Estate listing for Kings Hedges Road. The return angle, coloured folding doors and top lights inform the estimate. The precise doorway position and camera height are inferred. The historic 2007–13 funding sign and contact details are omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [826.618,-3447.666],
+        "view": [830.7679197967863,-3437.478843101226],
+        "heading": 157.8356,
+        "pitch": 0.002518,
+        "rollDeg": -0.2528,
+        "vfov": 91.840673,
+        "zoom": 0.7430636442241312,
+        "viewSize": [900,678],
+        "eyeHeight": 1.6495810237169284,
+        "eyeY": 8.8664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8ca43b7319b7ada041db4d4e68a0d4ed72074183b18255ad78ae6585c742a27",
+          "elevation": 7.216818976283072,
+          "absoluteEye": 8.8664
+        },
+        {
+          "version": "after",
+          "sha256": "7475713b3d66e97ea3c61ca1cddff996ba4f706678e4c36efb77db0d68bb7201",
+          "elevation": 7.216818976283072,
+          "absoluteEye": 8.8664
+        }
+      ]
+    }
+  }
+}

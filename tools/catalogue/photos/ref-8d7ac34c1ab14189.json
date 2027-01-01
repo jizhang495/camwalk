@@ -1,0 +1,52 @@
+{
+  "id": "ref-8d7ac34c1ab14189",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4ae314bb-76e1-411d-970a-272144b488fe",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/aae9c174b/157737749/aae9c174bc9ed20608dd66e85e88d2b0.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f4e6b02fe14e55d216a799e352ee07ed1c4d779ffa258eabfc9b2385ade8f0c4",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bx/obu16": {
+      "name": "Buttercup Road · stepped eaves and corner tower",
+      "targets": [
+        "w868477871",
+        "w868477872",
+        "w262226519",
+        "w262226520",
+        "w868757903"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Elevated view looking back along the guided busway from the east, fitted to the roof breaks, blue and white projecting bays and corner railing. The first Iceni gable and poplars are visible beyond. Camera elevation and street alignment are estimates. Source credit 16 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [82.827217,-3082.809257],
+        "view": [73.45384801175078,-3088.5659881740366],
+        "heading": 301.556506,
+        "pitch": -0.158062,
+        "vfov": 36.383244,
+        "zoom": 2.3349889613963892,
+        "viewSize": [1024,684],
+        "eyeHeight": 16.57499528266209,
+        "eyeY": 23.348719
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c011c0a51c6590f897db71fb7038b5e4dab7eb9150791c3f46d5e807ffe8a72c",
+          "elevation": 6.773723717337909,
+          "absoluteEye": 23.348719
+        },
+        {
+          "version": "after",
+          "sha256": "fbf8ba0124de965d5142498893896ca42516c6f801bfef26a2936fe4f651d785",
+          "elevation": 6.773723717337909,
+          "absoluteEye": 23.348719
+        }
+      ]
+    }
+  }
+}

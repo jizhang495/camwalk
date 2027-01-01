@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "39 Green End Road",
+      "address": "39 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c",
+      "windows": "The white entrance and tall upper sash just left of the infill belong to the middle section of this long pale brick row."
+    }
+  ],
+  "issues": [
+    "The hedge conceals part of the ground floor. Positions are estimated from the undated No. 37 image, the foot of its pipe and the repeated brick piers. The shared chimney follows the Environment Agency surface. Access stays private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3a476d9a8778f8da#streets-bh/ger-37"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "9 Hornet Road",
+      "address": "9 Hornet Road, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675772.jpg",
+      "windows": "The corner is darker than the paired house to its right. The opening light is on the left on both upper floors. The narrow fixed pane and brick panel below face the country park."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675772.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675772, CC BY-SA 2.0. Looking towards Hornet Road from the Forester Road bend. The projecting canopies shade dark doors. A tall light and a narrower fixed pane have pale stone heads. Charcoal coping caps the alternating bricks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675921.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675921, CC BY-SA 2.0. From the compacted path past the long grass. The stepped garage terraces between the Forester Road houses sit well behind the three-storey fronts. Above them, the rails align with the side doors. Both apartment blocks rise behind the houses."
+    }
+  ],
+  "issues": [
+    "The earlier frontage lacked the three-storey corner geometry, dark casements and setback above the garage.",
+    "The height survey lacks a useful return here. The approximately 9 m parapet, rear openings and lower links follow the proportions in the 2023 views. The lower link to the next house is an estimate between the mapped footprints.",
+    "The private houses and garages remain closed. Keep the shared drives and the corner from w952762336 onto w650349226 clear. The positions of the lights, bins and parked car are estimates."
+  ],
+  "photoViews": [
+    "geograph-7675772#streets-br-current/foresterwest",
+    "geograph-7675921#streets-br-current/forestermeadow"
+  ]
+}

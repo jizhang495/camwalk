@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "The red entrance at 41 Fallowfield",
+      "address": "41 Fallowfield, Cambridge CB4 1PD",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ccd9d47a-6e72-4f38-a5a0-353439e5bc8a",
+      "windows": "The red double door and the smaller upper window sit in buff brick beside the taller red return. A pitched canopy and a small gable shelter the door and upper balcony respectively. Two storeys bridge the drive."
+    }
+  ],
+  "issues": [
+    "The 19 May 2017 image shows ironwork in the opening. The current gate position is uncertain. Open leaves keep the mapped drive clear to the rear parking, while the front door remains private.",
+    "The view from across the road guides the number and height of the windows. Foliage hides some lower openings, and the rear lights, paving, trees and roof junctions are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/876585837",
+      "description": "The building passage connects two service roads. Its mapped vehicle height limit is 2.4 metres."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface survey distinguishes the stepped ridge heights and confirms the lower roofs at the ends of the group."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20061108/Agenda/Item%203.4%20-%20060821FUL%2039%20%E2%80%93%2042%20Fallowfield.pdf",
+      "description": "The council report on 06/0821/FUL describes the taller central wings between two-storey ends and the access to parking at the back."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-219deedf3d502d7e#streets-cg/ger-fallow-41"
+  ]
+}

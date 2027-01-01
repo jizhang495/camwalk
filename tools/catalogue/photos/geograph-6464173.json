@@ -1,0 +1,54 @@
+{
+  "id": "geograph-6464173",
+  "url": "https://www.geograph.org.uk/photo/6464173",
+  "photographer": "John Sutton",
+  "date": "2020-05-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "257f2162ad42dca27fb6db844007cbfded737f2866cc5cbd357544e50bdf5738",
+  "download": "https://s0.geograph.org.uk/geophotos/06/46/41/6464173_8c7bf2ab.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-bz/fdflendyshe": {
+      "name": "Flendyshe House along the north pavement",
+      "targets": [
+        "w211724278"
+      ],
+      "context": [
+        "w3702267",
+        "w211724261",
+        "w211724198"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "John Sutton’s east-northeast view aligns the west ridge and dormer with the gable stack at the gate. The low railing, rising gault over red brick and a large tree beyond distinguish the front. Growth, wall repairs and the gate position are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3672.5761,-1869.8119],
+        "view": [3682.9254827685186,-1873.5388661000195],
+        "heading": 70.1953,
+        "pitch": 0.09884,
+        "vfov": 49.35893,
+        "zoom": 1.6698647357759315,
+        "viewSize": [1200,960],
+        "eyeHeight": 1.6605993958059369,
+        "eyeY": 8.8031
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f20ba0dd9d57c4727dd29150a5bd765146a263c3892ec42817c53de6ce98a1a",
+          "elevation": 7.142500604194064,
+          "absoluteEye": 8.8031
+        },
+        {
+          "version": "after",
+          "sha256": "c76c6bbe266d09d066555c0285d2fdf644fae9407c34096224935655979f379d",
+          "elevation": 7.142500604194064,
+          "absoluteEye": 8.8031
+        }
+      ]
+    }
+  }
+}

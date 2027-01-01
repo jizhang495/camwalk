@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · white gable and tall stack",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A small hood projects above the central door. Narrow paired lights flank the hood, and a larger window group sits under the hip to the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, Hills Road CB2 8QE. The index associates this exterior with No. 280 and records the sale on 15 Jul 2008. The exposure date is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/60a489ceb/19357400/60a489cebc23e916bd6a1b1e7394eaba_max_296x197.jpg",
+      "description": "Rightmove public lead image at No. 280. White gabled front standing forward of the main roof, tall northern stack, dark garage door and evergreen at the drive."
+    },
+    {
+      "url": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=23",
+      "description": "Cambridge City Council, Hills Road, Character Area 4. The local study describes roofs, brick, render and exposed timber near the Long Road junction. The house-specific details follow the indexed photograph."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models. Regional survey estimates yield 6.6 m eaves and an 8.7 m ridge on the principal volume."
+    }
+  ],
+  "issues": [
+    "Retain the shallow hip over the main volume. Its earlier six sash bays and end entrance missed the steep gable, projecting door and tall northern stack.",
+    "This is an older photograph. The projection and height of the white gable, exact positions of the garage and hedges, and appearance of the rear are estimates. The original street and cycle route remain clear.",
+    "This is a private home. Keep the entrances closed and avoid a visitor destination."
+  ]
+}

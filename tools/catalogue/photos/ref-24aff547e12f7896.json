@@ -1,0 +1,49 @@
+{
+  "id": "ref-24aff547e12f7896",
+  "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2017/08/Wildlife-Trust_03.jpg?fit=768%2C512&ssl=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "38fa92a1831bc00678f504831e00779686e81d39507baf314bec45b61cceeac5",
+  "width": 768,
+  "height": 512,
+  "views": {
+    "streets-ca/pat2": {
+      "name": "Wildlife Trust Office, maintenance court",
+      "targets": [
+        "w459594298"
+      ],
+      "context": [
+        "w1535787636"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "David Miller Architects published this view by 2 August 2017. The actual exposure date is unknown. Use the long eave, offset office porch, drainage pipes, gates and two roller shutters. The nesting boxes came later.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-790.1452,3407.9107],
+        "view": [-800.4136555833705,3411.8551670023144],
+        "heading": 248.9865,
+        "pitch": 0.124786,
+        "rollDeg": 0.3028,
+        "vfov": 48.499,
+        "zoom": 1.7034424451277435,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.4379783718883932,
+        "eyeY": 13.103
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5731af863fdb87d5f39927cfcab685ab3e5b04e30872984019b2b37177228730",
+          "elevation": 11.665021628111607,
+          "absoluteEye": 13.103
+        },
+        {
+          "version": "after",
+          "sha256": "80b7df6a3bd605ba82218b68fffa10a10f94518c081f0872b80eb53a3ba65164",
+          "elevation": 11.665021628111607,
+          "absoluteEye": 13.103
+        }
+      ]
+    }
+  }
+}

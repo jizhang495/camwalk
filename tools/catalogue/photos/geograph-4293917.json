@@ -1,0 +1,52 @@
+{
+  "id": "geograph-4293917",
+  "url": "https://www.geograph.org.uk/photo/4293917",
+  "photographer": "Alan Murray-Rust",
+  "date": "2014-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5a997cc32aa1d6d9b70c6f1de37b08b38dbe0613d5dbec904a54d34d31831630",
+  "download": "https://s0.geograph.org.uk/geophotos/04/29/39/4293917_8f12f599.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-be/fdgate": {
+      "name": "The Old Rectory entrance from Church Street",
+      "targets": [
+        "w211713404"
+      ],
+      "context": [
+        "w3702285"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Winter view from just outside the forecourt, looking through two stone-capped brick piers towards the central door. Match the urns, opening and silhouette. No residential access implied.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3544.1687,-1979.5876],
+        "view": [3535.092711845009,-1985.8026172172295],
+        "heading": 304.4024,
+        "pitch": 0.06916,
+        "vfov": 27.21639,
+        "zoom": 3.169765855586441,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.642085731828212,
+        "eyeY": 8.62835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3b06b992d84436f0928bd14b4cec596889edc405e62de76d670bb211975ce94",
+          "elevation": 6.986264268171787,
+          "absoluteEye": 8.62835
+        },
+        {
+          "version": "after",
+          "sha256": "eceaed16436b084de8bfa047ecfcad9cf518910b2de342f0a42df46e9c5aca0f",
+          "elevation": 6.986264268171787,
+          "absoluteEye": 8.62835
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-cfd5d378726ebd2c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ded63cad-b432-4d1d-af3f-acffa9f5b17c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b98bfbdca/60816178/b98bfbdca855a01c61ad264ee8d6ed15_max_656x437.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7f02d569ec72a2f84769de060f7432a78a19aa7005079b3ee50c84689b21c804",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bo/ger-77": {
+      "name": "Green End Road at No. 77",
+      "targets": [
+        "w130125955",
+        "w430102631",
+        "w1546992511"
+      ],
+      "context": [
+        "w49061987",
+        "w430102625"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "In the 2017 listing, the bungalow has red corner bricks, a slate hip, dark windows and a narrow driveway leading to a white garage door. The photograph is undated. Only the shared roof and part of the front of No. 79 are visible. The listing at No. 75 shows a newer fence. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2122.8384,-2267.7953],
+        "view": [2113.891442644914,-2261.395928617882],
+        "heading": 234.4255,
+        "pitch": -0.10674,
+        "vfov": 47.728,
+        "zoom": 1.7345132281355196,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.620396884351476
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1fc6bf873f278293afd2fa5d2689860c6bafb4e2ed03ce312252eca5f2bd9bdf",
+          "elevation": 3.000396884351476
+        },
+        {
+          "version": "after",
+          "sha256": "87819caab1aa72eac8be0ca2b5edbc61271df53ea5f546e5af56cd503185bb6b",
+          "elevation": 3.000396884351476,
+          "absoluteEye": 4.620396884351476
+        }
+      ]
+    }
+  }
+}

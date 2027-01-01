@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, second garden gable from the gate",
+      "source": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "windows": "The taller two-light opening is on the left when viewed from the lawn. A single short casement stands over the right edge of the bronze surround to the garden doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "description": "Billy Bolton, garden photograph 186, published in Apache Capital’s July 2026 announcement. The exposure date is unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The second gable in Billy Bolton’s view projects beyond the one to its right. Its pitch and stagger already matched. The previous upper windows had the same sill height. A slatted screen and young tree now separate the patio from w1302322160.",
+    "The rail gate belongs to the lawn edge. The private garden doors sit behind the screen. Slat spacing and the height of the saplings are estimated from the low viewpoint."
+  ],
+  "photoViews": [
+    "ref-af9e1f33577a8855#streets-bq-current/pay-court",
+    "ref-af9e1f33577a8855#streets-bq-current/pay-court-4x"
+  ]
+}

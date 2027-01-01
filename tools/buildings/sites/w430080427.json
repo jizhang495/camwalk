@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "54 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b372bd3c-f7a0-4c0f-ba2a-5c17b1905aa5",
+      "windows": "A dark red timber gate closes the side passage. A pale apron and broad white frames fill the box bay, with a recessed arch on the left."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The paved forecourt is visible at a low angle. The height of the piers and full slope of the roof are estimates."
+  ],
+  "photoViews": [
+    "ref-c688fd2575e7c715#streets-bu/elfleda-54"
+  ]
+}

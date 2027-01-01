@@ -1,0 +1,17 @@
+{
+  "frontages": [
+    {
+      "name": "13 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/59b7952a-6a35-48da-8cfe-426b03a8b67d",
+      "windows": "The adjoining dark door has a long glazed panel and a red board beside it. A shorter casement sits over the hood."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The right half is cropped. The garden division and side wall are inferred."],
+  "photoViews": [
+    "ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-28906c63f2a96889",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f9bfc414-4ab5-46f6-bc58-eeca242c01e1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/564790711/165557309/564790711c64867d2555f5a0f737b3ec_max_656x437.jpeg"
+  ],
+  "date": "2025-08-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3a135b9e324867c250c6233eb4c44e2ab3b238e9696e725d8ff8d9569bba5558",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel1": {
+      "name": "Belmore Close, first pair and service pole",
+      "targets": [
+        "w162923894",
+        "w430114047"
+      ],
+      "context": [
+        "w4076109",
+        "w162923907",
+        "w430114102",
+        "w932155229"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "8 August 2025 EXIF. The detached garage on the left, hanging boards, altered lower room and apron across both plots give stable controls. The pole is at the back of the pavement. Source credit Rightmove, 1 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-452.4923,-2025.2433],
+        "view": [-457.57757920210474,-2034.997270239684],
+        "heading": 332.4645,
+        "pitch": -0.06467,
+        "vfov": 69.1663,
+        "zoom": 1.113003931655345,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.3877467091023927,
+        "eyeY": 11.2019
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2639369f28ebf215f47ec15a38b169111c7c02e792ff39e4d3740ae18ee7441c",
+          "elevation": 9.814153290897607,
+          "absoluteEye": 11.2019
+        },
+        {
+          "version": "after",
+          "sha256": "e499669dabe512aa292a485afce1ce2dbf5d7cebcaf76bb59644180702485815",
+          "elevation": 9.814153290897607,
+          "absoluteEye": 11.2019
+        }
+      ]
+    }
+  }
+}

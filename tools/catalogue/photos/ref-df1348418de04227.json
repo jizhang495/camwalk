@@ -1,0 +1,48 @@
+{
+  "id": "ref-df1348418de04227",
+  "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/08/Messenger_creation_6bb31972-a039-48e5-8a6d-8cc2e46c8d96.jpg",
+  "aliases": [
+    "https://cambridgefoodies.me.uk/2024/08/24/chinese-canteen-bridge-street/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e2e24066efc7375ff94932c2c7c0e83194bb8d372c2cdc2474022ceda590088d",
+  "width": 1008,
+  "height": 1766,
+  "views": {
+    "streets-ca/steak-foodies": {
+      "name": "No. 30 · new board and window steps",
+      "targets": [
+        "w191541523"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "The evening review photograph was published on 24 August 2024. Compare in daylight for continuity. The new sign and grey posts are retained in June 2025. Keep the covered recess walkable under existing game access, so the loose table and rope are absent. Source credit Simon Tompkins · The Cambridge Foodies, review published 24 August 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-33.856,-615.652],
+        "view": [-27.27919907718269,-624.469351621753],
+        "heading": 36.719,
+        "pitch": -0.00295,
+        "vfov": 67.922,
+        "zoom": 1.13928104796047,
+        "viewSize": [720,1260],
+        "eyeHeight": 1.6816559880375865,
+        "eyeY": 3.836
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ece7e6a629de31abfca4e48445b7ed07eb08a86c5c66b2d30289f63084a8a95",
+          "elevation": 2.1543440119624133,
+          "absoluteEye": 3.836
+        },
+        {
+          "version": "after",
+          "sha256": "7b3c1a3c43621ebf525f527efb00022ac2d34a3c791e22f5ea1e46e0b4034250",
+          "elevation": 2.1543440119624133,
+          "absoluteEye": 3.836
+        }
+      ]
+    }
+  }
+}

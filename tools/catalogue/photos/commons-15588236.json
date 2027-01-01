@@ -1,0 +1,88 @@
+{
+  "id": "commons-15588236",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg",
+  "page": 15588236,
+  "photographer": "Cmglee",
+  "date": "2011-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "27d63bcb22adc7def55268f3ecacb18e1fc9be3b9a99f45c8e89cecf7ccd24de",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/27/Cambridge_Quayside_Magdalene_Bridge.jpg",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ce/granby-river": {
+      "name": "33 and 33A · from the river",
+      "targets": [
+        "w165370806",
+        "w165370805"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "From the river north of Magdalene Bridge. Compare the glazed gable, column and balcony over the water, then the low gault restaurant. Non-playable approximate river viewpoint. Later sources inform the restaurant frontage. Source credit Cmglee · Wikimedia Commons · CC BY-SA 3.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-18.789,-699.894],
+        "view": [-26.09462865543204,-691.6703882661612],
+        "heading": 221.617,
+        "pitch": 0.01118,
+        "vfov": 25.562,
+        "zoom": 3.382594035036157,
+        "viewSize": [1080,810],
+        "eyeHeight": 2.465698102921249,
+        "eyeY": 3.606
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7c9484de6258f76f260dd156c0ab5cdabe26becbb0530990ddc0d95d228564e7",
+          "elevation": 1.1403018970787508,
+          "absoluteEye": 3.606
+        },
+        {
+          "version": "after",
+          "sha256": "7c5d921b6be5f377ec1161bacf20235478a61765a6bc3a21565dd286c676669b",
+          "elevation": 1.1403018970787508,
+          "absoluteEye": 3.606
+        }
+      ]
+    },
+    "streets-ce/granby-river-4x": {
+      "name": "33A Bridge Street · riverside gable",
+      "targets": [
+        "w165370806",
+        "w165370805"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold view of the brick gable and the edge of the adjoining restaurant, from the same estimated position in the river. Ignore the older tenant lettering. Source credit Cmglee · Wikimedia Commons · CC BY-SA 3.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-18.789,-699.894],
+        "view": [-25.544319133674144,-691.2126600456947],
+        "heading": 217.888,
+        "pitch": 0.04314,
+        "vfov": 6.492,
+        "zoom": 13.529744762677458,
+        "viewSize": [1080,810],
+        "eyeHeight": 2.465698102921249,
+        "eyeY": 3.606
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f47425e2e0f63a9c0b92eb4c14e896f3e06d1157998d1e3a3ad027987359f09a",
+          "elevation": 1.1403018970787508,
+          "absoluteEye": 3.606
+        },
+        {
+          "version": "after",
+          "sha256": "b779a112270ea14804083b3be7444c28eee0d99c1f30edc8147a956b4b768ce3",
+          "elevation": 1.1403018970787508,
+          "absoluteEye": 3.606
+        }
+      ]
+    }
+  }
+}

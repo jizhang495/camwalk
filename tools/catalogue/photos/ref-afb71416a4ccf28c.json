@@ -1,0 +1,52 @@
+{
+  "id": "ref-afb71416a4ccf28c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/29643c7d-a11c-422f-b839-6a53d5d46cea",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/167c40049/82035578/167c40049099bdcafe9f439e9ee52894_max_656x437.jpg"
+  ],
+  "date": "2019-05-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "480e772ac8b3678c5a4c36226022b73cbda43b0f51ab190537a2a5751ef193b5",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bm-current/ger-17": {
+      "name": "Green End Road at No. 17",
+      "targets": [
+        "w131201727",
+        "w875921337"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The 2019 image gives the green door, gravel drive, party hedge, both chimneys and the light canopy at No. 19. The terrace is one mapped outline. This also shows the white door of No. 21. Date from original EXIF. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1995.7924,-2490.8416],
+        "view": [1987.925682038874,-2483.1529883880057],
+        "heading": 225.656,
+        "pitch": 0.03773,
+        "vfov": 53.7941,
+        "zoom": 1.5126771423812657,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 6.074611702656748
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbc08c925f424cfff90f59fffb4e302c0f9329c8c4f10ab06f7d22b098b9c4de",
+          "elevation": 4.454611702656748
+        },
+        {
+          "version": "after",
+          "sha256": "74ff557426a1c3193b6eddfd14c45ba073e36538dc84cc53487eeb87e5881540",
+          "elevation": 4.454611702656748,
+          "absoluteEye": 6.074611702656748
+        }
+      ]
+    }
+  }
+}

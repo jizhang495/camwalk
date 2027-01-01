@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Ruby Cottage",
+      "address": "24 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724248",
+      "windows": "A pair of narrow dormers rises through the dark lower face of the mansard. Two pale casements flank the street door. A smaller window sits in the low return at the south end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "The undated street photograph at paragraph 7.58 shows a mansard with two dormers, pale walls, two gable stacks and a hedge alongside the lower return. The council records replacement windows."
+    },
+    {
+      "url": "https://nsip-documents.planninginspectorate.gov.uk/published-documents/WW010003-000649-5.4.13.1%20ES%20Volume%204%20Chapter%2012%20Appendix%2013.1%20Historic%20Environment%20Baseline%20Assessment.pdf#page=56",
+      "description": "The Cambridge Waste Water Treatment Plant Relocation Project historic environment assessment identifies No. 24 as a nineteenth-century dwelling at paragraph 6.3.15."
+    }
+  ],
+  "issues": [
+    "The original model showed a full second storey in brown brick, large side windows and grass against the front. The appraisal view places the dormers in a steep dark roof over a pale ground floor, with a narrow paved strip in front.",
+    "The 2022 Environment Agency 1 m survey places the roof break nearer the road than the mapped wall. The street face follows that wall to keep the pavement clear. The historic photograph is small and undated, so the casement details, colours, side return and rear windows are estimates.",
+    "The dwelling remains private."
+  ],
+  "photoViews": [
+    "ref-d37106a1903fda15#streets-bu/fdruby"
+  ]
+}

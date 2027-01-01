@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "38 Green End Road",
+      "address": "38 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/867ce956-a266-4df6-ab0e-2abd9626eab0",
+      "windows": "The lighter half of the shared gable has a white-framed box bay under its own tiled hip. Pale render contrasts with the buff and red brick of No. 36."
+    }
+  ],
+  "issues": [
+    "The tree obscures part of this return in the undated 2020 sales view. Entrance and rear openings are estimated. The previous two full storeys conflict with both this low roof and the Environment Agency 1 m heights."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-43945a7bcd7024fc#streets-bh/ger-36"
+  ]
+}

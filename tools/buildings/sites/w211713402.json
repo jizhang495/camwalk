@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "3 High Street",
+      "address": "3 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "windows": "The taller gault gable beyond the hedge carries two brick stacks. A low extension steps down beside the drive to Ancient Shepherds."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "The appraisal records a later twentieth-century brick and slate house on the corner, beside an altered nineteenth-century house with modern casements. The two photographs on the left show the roof outlines and hedge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346691",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "The view towards Ancient Shepherds shows an old brick boundary descending towards the road along the east side of its drive. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "The more recent view from the east shows the hedge at the entrance to High Street and the brick wall beside the approach to Ancient Shepherds. Only a small part of the houses is visible. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The initial view across the road showed a large hip, four matching upper windows and open grass up to the restaurant car park. The older view shows a pale gable with stacks above the roof to its east. The newer images show the boundary beside the drive.",
+    "The photographs mainly resolve the gable and stacks over the neighbouring roof. The positions of the later casements and the garden openings are estimates.",
+    "The 2022 Environment Agency surface shows two rear ridges and a lower return by the restaurant. The shared approach to the car park stays open. There is no public access to the house."
+  ],
+  "photoViews": [
+    "ref-1f3110b3d938687c#streets-by/fdcorner",
+    "ref-649b8d4a28309dac#streets-by/fdjunction"
+  ]
+}

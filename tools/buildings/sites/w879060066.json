@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "133 Green End Road",
+      "address": "133 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ebcd5370-b35f-4624-a0ff-dd7b5a42fa33",
+      "windows": "Two rooflights sit above a cream front with short upper casements. A tiled bay faces the gravel, and a white door and narrow hall light stand against the hedge."
+    }
+  ],
+  "issues": [
+    "The August 2019 listing shows the front, a timber divider and the hedge. The drive depth follows the mapped path. The rear and the present hedge height are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8335d94e-1644-43d8-ac8e-303b49b34a2c",
+      "description": "The earlier lawn view shows the edge of the neighbouring house and the same bay profile."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports a shared ridge and lower hips at both ends of the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-153cb4d360a91053#streets-bu/ger-133"
+  ]
+}

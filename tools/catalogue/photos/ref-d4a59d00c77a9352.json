@@ -1,0 +1,85 @@
+{
+  "id": "ref-d4a59d00c77a9352",
+  "url": "https://commons.wikimedia.org/wiki/File:Castle_School,_Cambridge.jpg",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a0/Castle_School,_Cambridge.jpg"
+  ],
+  "photographer": "Smb1001",
+  "date": "2021-10-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "994f02814855e7400b333e10cf4cd77d046f3e0ae278ce9f0e828f1abb981c62",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bh/castlecourt": {
+      "name": "Castle School, Courtney Way approach",
+      "targets": [
+        "w166075644"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "2021 approach at Courtney Way. The phone position sits west of the signs. Shift along the mapped drive to align the two buff classroom corners and apex of the green hall. The forecourt sign and low railings pin the foreground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [449,-1773.37],
+        "view": [459.42054348590875,-1776.8931056552826],
+        "heading": 71.32,
+        "pitch": -0.05787,
+        "vfov": 53.62,
+        "zoom": 1.5183906917727923,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.060978153944017
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8e1f1117cfd91ff93d36cb2a8a70afc2d384916e26bd4fd550493706159494cb",
+          "elevation": 6.440978153944017
+        },
+        {
+          "version": "after",
+          "sha256": "df88e2f678a979a0fefbbd0788bb0f381bdd61b4bf40d186e27bcd0d0084d28e",
+          "elevation": 6.440978153944016,
+          "absoluteEye": 8.060978153944017
+        }
+      ]
+    },
+    "streets-bh/castlecourt-4x": {
+      "name": "Castle School, Courtney Way approach detail",
+      "targets": [
+        "w166075644"
+      ],
+      "role": "support",
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold inspection of the school board, hedge and green gable beyond.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [449,-1773.37],
+        "view": [458.63530107563025,-1778.6766913592141],
+        "heading": 61.156,
+        "pitch": 0.10162,
+        "vfov": 14.4011,
+        "zoom": 6.073549676305192,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.060978153944017
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20b785a769c8b804c9acb796a69611f1867fa16c3a3f6cd992664497ebbffa75",
+          "elevation": 6.440978153944017
+        },
+        {
+          "version": "after",
+          "sha256": "95bb84e39a3820a91ec1765dfb94a04a3ac51311a7fc710dc92fedf921537167",
+          "elevation": 6.440978153944016,
+          "absoluteEye": 8.060978153944017
+        }
+      ]
+    }
+  }
+}

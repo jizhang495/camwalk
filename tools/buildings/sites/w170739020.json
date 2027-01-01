@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "5 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2297c954-9b8f-40e7-bbc9-9158ba619f09",
+      "windows": "A pale plain gable and white-framed bay beside the darker timber gable at No. 7. A small roof light sits high on the front slope. The arched entrance is set back from the face of the bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m terrain and last returns, TL4560. The 2022 roof falls to a hip on the right. Its main ridge stands just over 8 m high."
+    }
+  ],
+  "issues": [
+    "The principal photograph comes from the adjoining May to November 2015 archive. Recent evidence does not resolve the rear wall or garden layout. Those are estimates and private entry stays closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4d4200544aa2e252#streets-ce/highfieldseven"
+  ]
+}

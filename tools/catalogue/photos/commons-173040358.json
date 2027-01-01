@@ -1,0 +1,86 @@
+{
+  "id": "commons-173040358",
+  "url": "https://commons.wikimedia.org/wiki/File:1121967_II_21,_22,_23,_24,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173040358,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "e9e3d46498eec224e40a4bb7e4de7316684f6cc6523c6d0f6c1dd4c5bdc0e62d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/1121967_II_21%2C_22%2C_23%2C_24%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg/1920px-1121967_II_21%2C_22%2C_23%2C_24%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "width": 1920,
+  "height": 1262,
+  "views": {
+    "streets-bz/cbr-corner": {
+      "name": "Côte · Bridge Street and Thompson’s Lane",
+      "targets": [
+        "w191541526"
+      ],
+      "cameraBlock": "B504-09",
+      "fit": "estimated",
+      "note": "June 2025, after the refit. Fit to both parapets, upper sash bays and the rounded corner. The original has straighter verticals and shows more foot traffic and temporary cycle parking. Source credit Tilman2007 · 21–24 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-0.748,-573.954],
+        "view": [0.7068202928283467,-584.8573709427669],
+        "heading": 7.6,
+        "pitch": 0.23731,
+        "vfov": 51.974,
+        "zoom": 1.5741598700760364,
+        "viewSize": [1216,800],
+        "eyeHeight": 1.7301197451353092,
+        "eyeY": 4.465
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e40978adc29d7ba159ed3ba28dd10a81ffbe847235d0674d53dc32a2856dee5c",
+          "elevation": 2.7348802548646907,
+          "absoluteEye": 4.465
+        },
+        {
+          "version": "after",
+          "sha256": "0643b39dca4ec49a3af4792b52091e8b4926e4e9231894ae66e203fa54a3c8c7",
+          "elevation": 2.7348802548646907,
+          "absoluteEye": 4.465
+        }
+      ]
+    },
+    "streets-bz/cbr-corner-4x": {
+      "name": "Côte · corner glazing",
+      "targets": [
+        "w191541526"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-09",
+      "status": "Zoom control",
+      "note": "Fourfold crop centred on the curved bay and rightmost blind. The photograph shows the pinstripes, lettering, globe lamps and outdoor seating. Source credit Tilman2007 · 21–24 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-0.748,-573.954],
+        "view": [1.5196824555367583,-584.7177175864498],
+        "heading": 11.897,
+        "pitch": 0.07951,
+        "vfov": 13.896,
+        "zoom": 6.296615129375318,
+        "viewSize": [1216,800],
+        "eyeHeight": 1.7301197451353092,
+        "eyeY": 4.465
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bdcc3876d8b2bca42e468a9dde70f779cf1abe0a795951a1f0106f7b762099e",
+          "elevation": 2.7348802548646907,
+          "absoluteEye": 4.465
+        },
+        {
+          "version": "after",
+          "sha256": "1bb4dbc3a9afb57e7c4aea83d38621e9093c09e849398816e1b07b04e615678c",
+          "elevation": 2.7348802548646907,
+          "absoluteEye": 4.465
+        }
+      ]
+    }
+  }
+}

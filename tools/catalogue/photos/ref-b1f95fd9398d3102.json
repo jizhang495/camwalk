@@ -1,0 +1,51 @@
+{
+  "id": "ref-b1f95fd9398d3102",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0e0ec30e-38f0-4b3a-b81a-3e5e48d0c046",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/85f865931/160400609/85f8659314aa42f5c909e9ef0015eb91.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04278eed576564449a1b26b9e5cc3f710bf2699a881412c0acfd9a4e4c8d6adc",
+  "width": 1024,
+  "height": 576,
+  "views": {
+    "streets-bx/obu20": {
+      "name": "Buttercup Road · rendered bays beside the busway",
+      "targets": [
+        "w262226519",
+        "w262226520",
+        "w868477872",
+        "w868477871"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Raised view fitted to the rake of the copings, change of roofline and two balcony stacks. The lens correction and elevation over the busway are estimated. Hedge and pedestrian approach remain visible. Source credit 20 Buttercup Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [14.021662,-3095.673489],
+        "view": [20.34517894612731,-3104.6742186055394],
+        "heading": 35.090191,
+        "pitch": -0.030243,
+        "vfov": 44.390672,
+        "zoom": 1.8807149944583823,
+        "viewSize": [1024,576],
+        "eyeHeight": 6.194003456725213,
+        "eyeY": 13.015939
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19a8af4f4429383cf073f661f40213de1f783c66042c7b574f0ab526f81e5bcf",
+          "elevation": 6.821935543274787,
+          "absoluteEye": 13.015939
+        },
+        {
+          "version": "after",
+          "sha256": "0aa6699a157aa0823066b3714afbaa45ea23e9275ad52e3862b42951159d805a",
+          "elevation": 6.821935543274787,
+          "absoluteEye": 13.015939
+        }
+      ]
+    }
+  }
+}

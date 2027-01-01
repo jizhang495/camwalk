@@ -16,22 +16,22 @@ import {
 } from '../regional/bridgeLaneParts'
 import { canteenId, joints, loggia, posts } from '../regional/bridgeLanePlan'
 import { plate } from '../regional/magdaleneRiver'
+import { canteenBoard, canteenWindow } from '../regional/chineseCanteen'
 import { stack } from '../regional/magdaleneStreet'
 import { downpipe, leaf } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
 // 30 Bridge Street, Grade II, list entry 1126225: a timber frame behind a
-// rendered brick front of the early eighteenth century, standing on square red
-// posts over an open shop floor.
+// rendered brick front of the early eighteenth century, standing on square
+// posts over an open shop floor. These had been repainted by August 2024.
 // https://commons.wikimedia.org/wiki/File:30_Bridge_Street,_Cambridge.jpg (14 August 2022)
 // Roofs follow the 2022 lidar surface, which also ends this front 0.9 m before
 // the map plot does. Heights are scaled from the photograph. The back is an
 // estimate, and so is the depth of the open floor.
 const grey = 'matte:#c9d3d0',
   moulding = 'stone:#dfe4e0',
-  maroon = 'enamel:#532c38',
-  post = 'enamel:#8a4840',
+  post = 'enamel:#313945',
   brick = 'stock:#dcd2c2',
   top = 9.3,
   floor = 3.4,
@@ -40,6 +40,7 @@ const grey = 'matte:#c9d3d0',
 const model: BuildingDetail = {
   id: canteenId,
   name: '30 Bridge Street',
+  aliases: ['Chinese Canteen'],
   view: [-36.6, -612.4, -30.9, -618.7, 4.8],
   wall: grey,
   roof: tileOld,
@@ -74,20 +75,8 @@ const model: BuildingDetail = {
         k.box(w / 2, y, d / 2, w, h, d, moulding)
       k.box(w / 2, top + 0.05, -0.1, w + 0.1, 0.1, 0.42, 'stone:#a7a498')
 
-      // Fascia with a pierced crest over the open floor.
-      k.box(w / 2 - 0.02, 3.02, 0.16, w + 0.2, 0.62, 0.34, maroon)
-      k.box(w / 2 - 0.02, 3.36, 0.18, w + 0.3, 0.08, 0.4, 'matte:#8b7a66')
-      for (const s of sides) k.box(w / 2 - 0.02, 3.02 + s * 0.27, 0.335, w + 0.06, 0.02, 0.012, '#cdb98a')
-      // As lettered on 14 August 2022, when two letters had fallen off.
-      k.sign(2.62, 3.02, 0.337, 4.5, 0.46, '食堂  CHINESE CANTEEN', 'transparent', '#e9dcb4', 0, {
-        border: false,
-        weight: 600,
-        height: 0.72,
-        tracking: 0.03,
-        pixelsPerMetre: 260,
-      })
-      k.rod(-0.05, 4.55, 0, -0.05, 4.55, 0.85, 0.018, black, 5)
-      k.box(-0.05, 4.05, 0.5, 0.06, 0.92, 0.62, maroon)
+      canteenBoard(k, w)
+      for (const x of [1.164, 3.363, 4.519]) k.cyl(x, 2.694, -0.711, 0.093, 0.093, 0.019, 'light:#ffe4ae', 8)
       k.tri(at(0, 2.71, 0), at(0, 2.71, back), at(w, 2.71, back), '#d9d6cc')
       k.tri(at(0, 2.71, 0), at(w, 2.71, back), at(w, 2.71, 0), '#d9d6cc')
       for (const [x, d] of posts) {
@@ -95,22 +84,18 @@ const model: BuildingDetail = {
         k.box(x, 0.3, -d, 0.4, 0.5, 0.4, post)
         k.box(x, 2.62, -d, 0.36, 0.14, 0.36, post)
       }
-      k.box(2.42, 1.62, 0.145, 0.24, 0.36, 0.02, '#e9e6dc')
 
       // Shop wall behind the posts: folding doors, a menu panel and the door
       // to the rooms above.
       const foot = 0.14
       k.at(0, 0, -back, 0, () => {
-        plate(k, rect(0, base, w, 2.72), [rect(1.25, foot, 3.8, 2.3), rect(4.12, foot, 4.92, 2.36)], '#efece3')
-        k.box(2.52, 1.22, -0.5, 2.55, 2.16, 0.02, 'shopWindow:#7d7466')
-        for (const x of [1.55, 3.5]) {
-          k.box(x, 1.2, 0.02, 0.56, 2.12, 0.05, '#e9e6dc')
-          k.box(x, 1.5, 0.05, 0.38, 1.2, 0.02, 'glass:#3d4a5a')
-        }
-        k.box(2.45, 1.2, 0.0, 0.62, 2.1, 0.05, '#e9e6dc')
-        k.box(2.45, 1.75, 0.03, 0.5, 0.62, 0.02, '#a9774d')
-        k.box(2.45, 0.75, 0.03, 0.5, 0.8, 0.02, '#cfc7b2')
-        k.box(2.52, 2.34, 0.02, 2.6, 0.08, 0.08, '#e9e6dc')
+        plate(
+          k,
+          rect(0, base, w, 2.72),
+          [rect(1.25, foot, 3.8, 2.603), rect(4.12, foot, 4.92, 2.36)],
+          '#efece3'
+        )
+        canteenWindow(k)
         const x = 4.52
         k.box(x, foot + 1.05, -0.04, 0.8, 2.1, 0.05, '#bcc8dc')
         for (const s of sides)

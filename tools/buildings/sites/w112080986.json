@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Jesus College Forum",
@@ -7,11 +13,36 @@
       "windows": "The college’s article of 5 October 2020 shows the finished east gable, the north wall and the terrace in photographs of 16 September 2020 and later. They give the round brick opening, three tall windows in the gable and four in the north wall, the brick piers, the ramp to the glazed door, the red brick walls and the railings. Inside views of the same article show the windows from the halls. Marshall’s former garage was converted by Paul Vonberg Architects."
     }
   ],
+  "references": [
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/4x3a1619.jpg",
+      "photographer": "Chris Loades",
+      "date": "2020-09-16",
+      "description": "Gable and north wall from the orchard, showing tall windows and the raised terrace. The original photograph carries the date."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/4x3a1684.jpg",
+      "photographer": "Chris Loades",
+      "description": "Main Hall dining room in the college’s October 2020 gallery. Three runs of oak tables, chairs in pale wood, a boarded floor, painted trusses and double doors."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/conferences-and-events/events/elena-hall",
+      "description": "The college’s current listing shows Elena Hall set for a conference with round tables, pale chairs, roller blinds, planted window troughs and a projector screen. The photograph is undated."
+    }
+  ],
   "issues": [
     "Eaves, ridges and valley follow the public laser survey of 2022. It was flown before part of the north roof was closed, so that part follows the photographs. Bay widths were measured on two photographs and may be 0.2 m out.",
     "The ground of the walk is up to 0.7 m higher than the lawn in the survey. The brick walls before the gable are therefore 0.8 m high beside the path in place of 1 m, the way between them is almost level, and the foot of the windows stands higher over the terrace than it does.",
     "The service side towards Park Street, the walls towards Marshall Court with both service doors, and the white louvre in the north wall are estimates. The west pipes follow one distant view.",
-    "The green site cabin and the temporary signs of 2020 are left out. The plants follow the photographs of September 2020 and may have changed."
+    "The green site cabin and the temporary signs of 2020 are left out. The plants follow the photographs of September 2020 and may have changed.",
+    "The original gable, roof, pilasters, seven windows and ramp match the orchard views. At 4× the dark panes and painted bands hid the room. The windows now look into Elena Hall and the glazed north door shows a short lobby. The ramp, terrace and closed entrances keep their previous access.",
+    "The college’s main catering operation moved back from the Forum in December 2022. The conference layout replaces the three rows of dining tables in the 2020 photographs. https://www.jesus.cam.ac.uk/sites/default/files/downloads/annual_report_and_accounts_2023.pdf#page=10",
+    "The college confirms the orchard ramp, a wooden floor and movable tables 71 cm high. The seating, truss spacing, blind positions, partition and lobby are estimates. The Sibilla Room, kitchen and spaces beyond the inner doors are omitted. https://www.jesus.cam.ac.uk/college/life-jesus/accessibility/elena-sibilla"
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "ref-1879218a9bd06243#streets-bb/jwc-forum",
+    "ref-1879218a9bd06243#streets-bb/jwc-forum-4x",
+    "ref-a63388458c368a28#streets-bb/jwc-forum-ramp"
+  ]
 }

@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Purplebricks via Rightmove, Lexington Close, listing published 10 November 2026, photograph undated",
+      "source": "https://www.rightmove.co.uk/properties/95306433",
+      "windows": "The tile hanging continues over the next house to the right. A further opening is visible behind the tree branches beside the front path."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A narrow peak above 7 m sits near the centre of the ridge. The rest of the front slope matches the next bay."
+    },
+    {
+      "name": "Rightmove, 4 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/efe762d5-ee0f-4ba3-a8da-bf58a63acf8a",
+      "windows": "The opposite view shows the small upper light and narrow window over the painted wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": ["The tree screens most of this bay. Other casements and the doorway follow its neighbour."],
+  "photoViews": [
+    "ref-a51edefcec08be86#streets-cf/plex7"
+  ]
+}

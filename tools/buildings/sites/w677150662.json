@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "36 High Street",
+      "address": "36 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "windows": "The pale brick end of the pantiled pair faces the houses near Church Street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "The walling, roofs and small panes on the pair next to Jubilee Cottages are described in paragraph 7.25, continued on the next page. The street view from the junction shows the stepped roofs behind the longer terrace."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7349960",
+      "date": "2022-08-25",
+      "photographer": "Geographer",
+      "description": "The roofline of the neighbouring houses at Nos. 38 to 48 in August 2022. Their eastern end gives context for the adjoining pair. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first view showed one storey with an individual grey hip and an oversized opening. The lower roofline of the western pair belongs below Jubilee Cottages, though the upper windows and shared ridge were missing.",
+    "The appraisal records the materials of this pair. Positions and colours of the windows and door are estimates.",
+    "The home remains private."
+  ]
+}

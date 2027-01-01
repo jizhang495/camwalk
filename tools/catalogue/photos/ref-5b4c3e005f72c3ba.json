@@ -1,0 +1,50 @@
+{
+  "id": "ref-5b4c3e005f72c3ba",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/45d7831ba/116728052/45d7831ba9c4928ddc79a0389f9a2c9d_max_656x437.jpg",
+  "date": "2021-11-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e85dfd3b954a9025481c0279f838f21e6d6f1d83e3f06f53a1e79410affd8ec6",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/gc10-threshold": {
+      "name": "10 Bridle Way · front door",
+      "targets": [
+        "w201629952"
+      ],
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal, 18 November 2021. The property was sold in April 2022. Close photograph just beyond the threshold, aligned to the side light, door frame, eaves and step. The garden is private. The entrance stays closed. Source credit No. 10 Bridle Way sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2052.88895,2508.37468],
+        "view": [-2053.1553010033554,2497.3779051481165],
+        "heading": 358.61252,
+        "pitch": -0.07331,
+        "rollDeg": -0.03404,
+        "vfov": 36.45517,
+        "zoom": 2.3300568780874906,
+        "viewSize": [655,437],
+        "eyeHeight": 1.554324292854071,
+        "eyeY": 13.46713
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd16117a994f6c0608a020c41bfd4b83ec081fdfe313226ff61085f074e84f18",
+          "elevation": 11.912805707145928,
+          "absoluteEye": 13.46713
+        },
+        {
+          "version": "after",
+          "sha256": "dc1d63847dda4d0b805e802e7356bbf13211c7b64b5dd00a1d42f7240b35c37c",
+          "elevation": 11.912805707145928,
+          "absoluteEye": 13.46713
+        }
+      ]
+    }
+  }
+}

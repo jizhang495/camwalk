@@ -1,0 +1,51 @@
+{
+  "id": "ref-8f88bd07224099b8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4a4673f1-7a49-42d3-bf6d-27c68bdb1405",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/624a6d99e/163196795/624a6d99e0bab82b18f0708249dbfe1e.jpeg"
+  ],
+  "date": "2025-06-06",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "355e95496818b5af822f93742f0ae02af6791041937ec5fcdaa43f2b2b3acaf3",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bm-next/oh19c": {
+      "name": "Chieftain Way · paired top lights at the Stanley Avenue turn",
+      "targets": [
+        "w262725345",
+        "w262725346",
+        "w262725344"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. Fit to the canted corner, edge of the central render panels, paired dormers, balcony and door hood. The verticals are corrected in the archive. View across the pedestrian approach, with a partial view of the return. Source credit 19c Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [360.999161,-3414.04677],
+        "view": [356.57532666988084,-3403.975539200358],
+        "heading": 203.713703,
+        "pitch": -0.02739,
+        "vfov": 62.644946,
+        "zoom": 1.2609167988094843,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.624440679846721,
+        "eyeY": 8.621689
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bfabcbe1eb2b01db050aa0dd5ee6dac21b392f7181b6ce80aea0bf59901d9b9a",
+          "elevation": 6.997248320153279,
+          "absoluteEye": 8.621689
+        },
+        {
+          "version": "after",
+          "sha256": "353128a8ab9eabf660de77f13c48c560b09b20dad759f32a0019ab3e7a265613",
+          "elevation": 6.997248320153279,
+          "absoluteEye": 8.621689
+        }
+      ]
+    }
+  }
+}

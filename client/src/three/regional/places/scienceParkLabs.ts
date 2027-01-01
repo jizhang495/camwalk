@@ -3,8 +3,8 @@ import { rigid, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { yawOf } from '../../roadPlan'
 import type { Place } from '../placePainters'
-import { cycleStand, hedge, pave, sheet } from '../placeParts'
-import { picnic } from '../scienceParkParts'
+import { hedge, pave } from '../placeParts'
+import { curvedStore, picnic } from '../scienceParkParts'
 import {
   apex,
   arm,
@@ -160,36 +160,7 @@ function visitors(k: Kit) {
 // Small curved shelter at left in Fig. 9.3. Its use as a cycle
 // store, the number of hoops and exact dimensions are estimates.
 function rear(k: Kit) {
-  const l = storeLeft,
-    r = storeRight
-  rigid(k, k.ground((l + r) / 2, 9.53), () => {
-    k.box((l + r) / 2, -0.081, 9.55, r - l, 0.26, 2.334, 'castConcrete:#ada99b')
-    const arc = (i: number): Vec2 => [
-      0.277 + 1.812 * Math.sin((i * Math.PI) / 12),
-      10.674 - 2.231 * Math.cos((i * Math.PI) / 12),
-    ]
-    for (let i = 0; i < 6; i++) {
-      const [y, z] = arc(i),
-        [h, v] = arc(i + 1)
-      sheet(
-        k,
-        [
-          [l, y, z],
-          [r, y, z],
-          [r, h, v],
-          [l, h, v],
-        ],
-        'plateGlass:#91b0b2'
-      )
-      for (const x of [l, (l + r) / 2, r]) k.rod(x, y, z, x, h, v, 0.033, zinc, 6)
-    }
-    for (const x of [l, (l + r) / 2, r]) {
-      k.rod(x, 0.044, 10.674, x, 2.113, 10.674, 0.031, zinc, 6)
-      k.rod(x, 0.044, 8.443, x, 0.29, 8.443, 0.031, zinc, 6)
-    }
-    k.box((l + r) / 2, 2.089, 10.674, r - l, 0.069, 0.073, zinc)
-    for (let i = 0; i < 4; i++) cycleStand(k, l + 0.494 + i * 0.947, 9.565)
-  })
+  curvedStore(k, storeLeft, storeRight, 9.55)
   picnicPoints.forEach(([x, z]) => picnic(k, x, z))
 }
 

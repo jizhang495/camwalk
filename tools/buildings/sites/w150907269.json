@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "S&W",
+      "address": "Stonecross, High Street, Trumpington",
+      "source": "https://www.swgroup.com/offices/cambridge/",
+      "windows": "Broad plate glass at pavement level and groups of recessed upper windows under the tiled roof. The Church Lane return shows dark red panels, suspended frames and long rows of white lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.swgroup.com/offices/cambridge/",
+      "description": "The operator lists the Cambridge office at Stonecross on Trumpington High Street."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_Lane_at_the_junction_of_High_Street,_Trumpington_-_geograph.org.uk_-_6791436.jpg",
+      "description": "David Howard, 30 March 2021, Geograph 6791436. The building is on the right. The photograph shows the north return, roof hip, lower panes and parts of two recessed windows above. The flint wall, bench and name plate stand at the corner."
+    },
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/64041c9a-1e2b-4fea-9a94-8ac5e90e80c9/1792752976937-372a13054723ac5a961875a5d6504cb5.jpeg",
+      "description": "Trumpington Group letting photograph of Sloane Court, dated 20 October 2026 in the camera metadata. The edge of the adjoining office roof and a narrow flue appear at the top right."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=19",
+      "description": "October 2025 draft conservation area appraisal, section 4.3.17. The text describes the large ground-floor windows at the back of the pavement and the first floor set back above."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7201718.html",
+      "description": "Cambridge 2000, 20 July 2000, records the 1987 Cambridge Design building and explains the abrupt rear wall. Its later note records the departure of Bidwells in 2021."
+    }
+  ],
+  "issues": [
+    "The earlier model had three floors of repeated small windows and a shallow hipped roof. The revised office has a tall tiled roof and a glass corner. The two ridges, their change of alignment and the lower roof recesses follow the Environment Agency surface grid registered to the mapped mews and adjoining Sloane Court.",
+    "The Geograph view shows the Church Lane side. Most of the High Street frontage is outside that view. The front entrance, spacing of the lower panes, exact step in the tiled roof and rear glazing remain estimates. The walls, bench and street furniture use the junction view. Their positions, heights and the tree canopy are approximate.",
+    "The photograph shows lighting and hanging frames through the glass. The furnishings and interior partitions are estimates. The office stays shut. No former tenant lettering or unconfirmed current fascia is shown."
+  ],
+  "photoViews": [
+    "geograph-6791436#streets-bm-next/pat1"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "geograph-6835262",
+  "url": "https://www.geograph.org.uk/photo/6835262",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Overgrown_house_on_Coton_Road,_Grantchester_-_geograph.org.uk_-_6835262.jpg"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "945439ffc6dfd3e4e59ba916447590f678c8813b6945c299858d78e7487290a5",
+  "download": "https://s0.geograph.org.uk/geophotos/06/83/52/6835262_b6beaae3.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-bc/ctnpair": {
+      "name": "Coton Road, the rendered houses by the timber posts",
+      "targets": [
+        "w201415384",
+        "w179316472",
+        "w4159701"
+      ],
+      "context": [
+        "w179316427"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Facing the gabled projection and the three stacks. The camera follows the opposite kerb, the porch canopy and both tall windows. The Geograph position is approximate. Overgrowth is recorded in May 2021.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1747.846,2547.588],
+        "view": [-1751.6885687642234,2557.895020194616],
+        "heading": 200.446,
+        "pitch": 0.018063,
+        "rollDeg": 0.7758,
+        "vfov": 39.1341,
+        "zoom": 2.1588323880174483,
+        "viewSize": [640,427],
+        "eyeHeight": 1.5098520869551173,
+        "eyeY": 13.66
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e61b00af157c9bb2767c473d064e25f2d5f9f0e8a42139ea385401f33a6b39d2",
+          "elevation": 12.150147913044883,
+          "absoluteEye": 13.66
+        },
+        {
+          "version": "after",
+          "sha256": "b51586145d8bb6e433c959b57fb845f9445728f13650c428a3e50bd99747b2ad",
+          "elevation": 12.150147913044883,
+          "absoluteEye": 13.66
+        }
+      ]
+    },
+    "streets-bc/ctnpair-4x": {
+      "name": "Coton Road, the rendered houses by the timber posts · 4×",
+      "targets": [
+        "w201415384",
+        "w179316472",
+        "w4159701"
+      ],
+      "role": "support",
+      "context": [
+        "w179316427"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Closer inspection from the same camera position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1747.846,2547.588],
+        "view": [-1753.5716972903165,2556.980358092602],
+        "heading": 211.367,
+        "pitch": 0.035087,
+        "rollDeg": 0.7758,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.5098520869551173,
+        "eyeY": 13.66
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e0152df34105417ee721f2cdd5a4ff9fce3786b68040bf5f7b6a9047d4e6307",
+          "elevation": 12.150147913044883,
+          "absoluteEye": 13.66
+        },
+        {
+          "version": "after",
+          "sha256": "b3ddc35d384d41e1678b4f467aca3b4922286dab3d1efd438e195e840ad6e1fe",
+          "elevation": 12.150147913044883,
+          "absoluteEye": 13.66
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "ref-d4c6519e941eb3a1",
+  "url": "https://hpehistory.uk/the-mill/",
+  "aliases": [
+    "https://hpehistory.uk/wp-content/uploads/2020/05/b-and-w-copy-7793.jpg"
+  ],
+  "date": "2020-05-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bd8997a399bcc5c8f2891581fbbd5372a9ba5cca4fb65ee4f2766b0e05531994",
+  "width": 4272,
+  "height": 2848,
+  "views": {
+    "streets-bw-current/hurstmills": {
+      "name": "Hurst Park Avenue at the former mill, from No. 36 towards No. 26",
+      "targets": [
+        "w170739152",
+        "w170739125",
+        "w170739026"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Link only. Dated black-and-white repeat from the estate history, not the 1930 mill view above it on the page. Fitted to the bay and brick arch at 36, the side gable and diamond at 32 and the distant eaves near 26. Tints and foreground cropping are estimates. Source credit Hurst Park estate history, The mill and surrounding land, May 2020 repeat photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [728.08,-1806.23],
+        "view": [738.8891138603997,-1804.1896427879128],
+        "heading": 100.689528,
+        "pitch": 0.075521,
+        "rollDeg": -0.101279,
+        "vfov": 37.321153,
+        "zoom": 2.2721166998598266,
+        "viewSize": [1440,960],
+        "eyeHeight": 1.619670907866956,
+        "eyeY": 9.4747
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa9e286fb44d3028d6d7a733de62792cd6256fd58912fe52616b4945c5460bbb",
+          "elevation": 7.855029092133044,
+          "absoluteEye": 9.4747
+        },
+        {
+          "version": "after",
+          "sha256": "ec6bc6bd32102f03b523f68477ecb504dc21f8d3432ba66edb39260bb9c844f8",
+          "elevation": 7.855029092133044,
+          "absoluteEye": 9.4747
+        }
+      ]
+    },
+    "streets-bw-current/hurstmills-4x": {
+      "name": "Hurst Park Avenue, the descending roof and side lights at No. 32",
+      "targets": [
+        "w170739125"
+      ],
+      "role": "support",
+      "context": [
+        "w170739152"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold detail at the same surveyed eye and aspect. Compare the dark lintel, horizontal casements and slope at the front of the white gable above the brick plinth. Source credit Hurst Park estate history, The mill and surrounding land, May 2020 repeat photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [728.08,-1806.23],
+        "view": [738.8891138603997,-1804.1896427879128],
+        "heading": 100.689528,
+        "pitch": 0.075521,
+        "rollDeg": -0.101279,
+        "vfov": 9.651921,
+        "zoom": 9.08846635852051,
+        "viewSize": [1440,960],
+        "eyeHeight": 1.619670907866956,
+        "eyeY": 9.4747
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9fac2c6b9e43e206c27446b513eac0381e647244b243f2b90531851278f0550e",
+          "elevation": 7.855029092133044,
+          "absoluteEye": 9.4747
+        },
+        {
+          "version": "after",
+          "sha256": "4c37a340a10fda4ae22cd2c2f768ad2e161cc5e2f7936217247b4d4282fdf1a2",
+          "elevation": 7.855029092133044,
+          "absoluteEye": 9.4747
+        }
+      ]
+    }
+  }
+}

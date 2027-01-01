@@ -1,0 +1,52 @@
+{
+  "id": "ref-960125804d8962c3",
+  "url": "https://homes.bidwells.co.uk/properties/eddington-cambridge-cb3-0qz/341190/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b8fa147def62c09b3d0b4a5d9ef3ad37bfa40aa3dac06134ddb5279c8afda906",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-cb/peds-east": {
+      "name": "Eddington Square retail plinth from the east",
+      "targets": [
+        "w1265651365"
+      ],
+      "context": [
+        "w501347103",
+        "w501347108",
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. The photograph predates the current tenants. Use the steel bay divisions, entrance reveals, wall and terrace above, preserving the later shops. Six piers fit within about 5 px RMS at 1600 px width. The closer end frames Outspoken today. The bakery moved from No. 4 to Nos. 1–2 and La Pizzica added a dining canopy. Source credit Bidwells, Eddington Square units 6–7, listing 341190, Image 5.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2055.76016,-1600.72415],
+        "view": [-2063.943819499143,-1608.074504903138],
+        "heading": 311.929376,
+        "pitch": 0.0312332,
+        "rollDeg": 0.04258,
+        "vfov": 41.051941,
+        "zoom": 2.0494768104607437,
+        "viewSize": [1280,720],
+        "eyeHeight": 2.1056435340726374,
+        "eyeY": 17.91244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "04b4599ac8887b3d00f57b8dceb9da3d98081f3a08f270670b6acaa3bc48d560",
+          "elevation": 15.806796465927363,
+          "absoluteEye": 17.91244
+        },
+        {
+          "version": "after",
+          "sha256": "2e1f257739b1439ec8a0619b3490f08db72ace79e32611168212b8c97275023d",
+          "elevation": 15.806796465927363,
+          "absoluteEye": 17.91244
+        }
+      ]
+    }
+  }
+}

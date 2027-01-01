@@ -1,0 +1,51 @@
+{
+  "id": "ref-7bfb5327432b5094",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1aa39b69-1521-4b8a-a274-83d86847b4e5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/df7febe4b/164286203/df7febe4b0002bf1440853ef83305edc.jpeg"
+  ],
+  "date": "2025-07-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "58ce607a4207a052db1f1cdf9475aa3c311c3c5172b8466a227ecf379f0583d3",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/ofr26": {
+      "name": "Ring Fort Road · summer canopy and end garage",
+      "targets": [
+        "w868757893",
+        "w868757892",
+        "w868757891"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The right end of No. 26, the low grey garage door and three shadowed entrance openings align the oblique view across Ring Fort Road. Tree cover hides most of the upper windows and a parked car partly covers the left end. Photograph dated by EXIF. Source credit 26 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-63.423357,-3279.857356],
+        "view": [-52.74885287825563,-3282.5134737976255],
+        "heading": 76.026963,
+        "pitch": 0.088471,
+        "vfov": 84.667,
+        "zoom": 0.842291480686567,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7000003249242912,
+        "eyeY": 9.051356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79e31be3f7b422c199e2d35024cf624f89fd596c7932fdc9b980cd898ca439ef",
+          "elevation": 7.351355675075709,
+          "absoluteEye": 9.051356
+        },
+        {
+          "version": "after",
+          "sha256": "c846d273b04abe957ae4169fac6a9a312e34628a67bf977e200129a7b3e219d5",
+          "elevation": 7.351355675075709,
+          "absoluteEye": 9.051356
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "168 Green End Road",
+      "address": "168 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f3a62838-e5f8-4f99-9ad4-4083112a541a",
+      "windows": "A deep red tiled bay cover, white door and exposed red corner break up the rendered front. A low store stands in the narrow return beside the drive."
+    }
+  ],
+  "issues": [
+    "The March 2021 listing shows the side store behind the hedge and the gravel planting strip. Its depth, the boundary spacing and the rear details are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5609d75e-8f6d-47a6-a746-72d01313d9cd",
+      "description": "The view from the preceding pair shows the step in the building line."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey places the shared ridge and the outward hip."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-7a03fb92a98ec466#streets-bz/ger-168"
+  ]
+}

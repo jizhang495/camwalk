@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge North",
+      "address": "Milton Avenue, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/8438772",
+      "windows": "The October 2026 square view fixes two densities of diamond perforations, the station name, the dark glazed entrance and the pale display cases. The March 2024 oblique view resolves the glass return and the bike shelter. https://www.geograph.org.uk/photo/7759475"
+    },
+    {
+      "name": "Costa",
+      "address": "Cambridge North Station, Cambridge",
+      "source": "https://www.costa.co.uk/stores/cambridge-north-stn",
+      "windows": "The station image shows the small white letters left of the doors and the dark red lower panels."
+    },
+    {
+      "name": "BCA Fitness",
+      "address": "Unit 3, Cambridge North Station, Milton Avenue, Cambridge",
+      "source": "https://www.bcafitness.co.uk/contact/",
+      "windows": "The mapped gym occupies the right hand unit behind dark glazing."
+    }
+  ],
+  "issues": [
+    "The canopy follows w1435215304. Its underside and top edge are estimates from the two photographs. The glazed door at n4592511848 is 3.61 m behind the edge. Access to the hall and platforms remains closed.",
+    "The three door pairs, desk and ticket barriers follow the access guide. The seats, café fittings and gym equipment are inferred. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/cambridge-north-railway-station",
+    "The overhead bridge and two stair towers follow the surveyed building parts and surface heights. Panel pitch, stair enclosure profiles and the rotated Rule 30 pattern are estimates. https://thebeautyoftransport.com/2022/01/19/a-fearsome-beauty-cambridge-north-station/"
+  ],
+  "photoViews": [
+    "geograph-7759475#streets-cg/northentry",
+    "geograph-8438772#streets-cg/northscreen",
+    "geograph-8438772#streets-cg/northscreen-4x"
+  ]
+}

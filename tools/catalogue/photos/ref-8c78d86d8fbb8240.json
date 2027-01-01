@@ -1,0 +1,55 @@
+{
+  "id": "ref-8c78d86d8fbb8240",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/132c3519-5698-fa4f-aaf5-28f2be5d357e",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/centre-for-mathematical-sciences-faulkes-gatehouse"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5dbd480a88bc22e8671b58decd9cf2efb200987d4eccf99f58477a373c21c0c4",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bu/faulkreturn": {
+      "name": "Faulkes Gatehouse from the CMS court",
+      "targets": [
+        "w31775561"
+      ],
+      "context": [
+        "w135774065",
+        "w135774064"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 15 August 2024 at 10:50, iPhone 7, 28 mm equivalent. Fit the soffit, west column, office wall and pair of dark panels left of the pillar. The university door survey shows daylight through both open gates. The game keeps them shut. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-986.31967352,-657.39290545],
+        "view": [-975.5745152787944,-655.0388505714022],
+        "heading": 102.35715875,
+        "pitch": -0.13784,
+        "rollDeg": -0.19902,
+        "vfov": 49.96957072,
+        "zoom": 1.6466795215134005,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5808758197248851,
+        "eyeY": 7.05624
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "512f39a7cdcb0ff1c8c89958f33355d7d377a41e1f1e75cb9f923785861611db",
+          "elevation": 5.475364180275115,
+          "absoluteEye": 7.05624
+        },
+        {
+          "version": "after",
+          "sha256": "7ca6adb5e08e01388e4c2e5b0bebbb2afb07c222c4dd1a2b216df0fb1a963865",
+          "elevation": 5.475364180275115,
+          "absoluteEye": 7.05624
+        }
+      ]
+    }
+  }
+}

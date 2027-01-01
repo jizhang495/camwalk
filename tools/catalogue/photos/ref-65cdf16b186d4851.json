@@ -1,0 +1,50 @@
+{
+  "id": "ref-65cdf16b186d4851",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5fbf801c-dd91-4339-92d4-2ee15c0d45a9",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9be94169f/59746426/9be94169f1817e28d4ff29a02bc03997.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0efcbb38cb4036b793b9e1740da5e7c28f7e5521fc925b7e0279c6a3bfb11cc3",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orf23": {
+      "name": "Ring Fort Road · shutter and low dormers",
+      "targets": [
+        "w721248105",
+        "w721248104",
+        "w721248106"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. The roller shutter, zinc-faced dormers and front bay frame No. 23. To the left the earlier drive is open to a dark rear gate. The next cream projection is clipped at right. Source credit 23 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-244.41773,-3166.111481],
+        "view": [-239.74004961294662,-3176.0673489278392],
+        "heading": 25.166088,
+        "pitch": 0.153249,
+        "vfov": 40.287614,
+        "zoom": 2.0918623277557495,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.526001577585994,
+        "eyeY": 8.853611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "287a1b5f076398e104442fd2c5e908b697fbfdf9623504005ec5b54cbf6a53c1",
+          "elevation": 7.327609422414007,
+          "absoluteEye": 8.853611
+        },
+        {
+          "version": "after",
+          "sha256": "5eed6718f61ef83a3b521b634ab0a1fb5341b9e5c04ac3017238f9f0ade9511e",
+          "elevation": 7.327609422414007,
+          "absoluteEye": 8.853611
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "geograph-3837622",
+  "url": "https://commons.wikimedia.org/wiki/File:Fen_Causeway,_A1134_-_geograph.org.uk_-_3837622.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3837622"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "70f67d8e4e874b71cf70158df33d8dd5bd21007388166e795c81b1aba9040559",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Fen_Causeway%2C_A1134_-_geograph.org.uk_-_3837622.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-bu/fen-stops": {
+      "name": "The Fen Causeway at the two Causewayside stops",
+      "targets": [
+        "w53456163",
+        "w87285855",
+        "n533791441",
+        "n533791445"
+      ],
+      "context": [
+        "w3993089",
+        "w210219935",
+        "w210219928"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Align both flag poles, kerbs, carriageway perspective and tree line from the north pavement. N Chadwick photographed the leafless avenue in January 2014. The 2025 north stop survey records no shelter or bench. Vegetation extents and vehicle positions differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.636829,658.905001],
+        "view": [-241.95350769995792,662.7215623583216],
+        "heading": 249.698505,
+        "pitch": -0.025159,
+        "vfov": 52.992005,
+        "zoom": 1.5392887806872675,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.4551214512014647,
+        "eyeY": 4.313173
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97f533edd91b88e93ded9fc1e115bad15567824a281619b241ff21ba500ef447",
+          "elevation": 2.858051548798535,
+          "absoluteEye": 4.313173
+        },
+        {
+          "version": "after",
+          "sha256": "304fd7421ba0eac5c6ee9e8780201d08a18c5a3e8610770110758dda606a7234",
+          "elevation": 2.858051548798535,
+          "absoluteEye": 4.313173
+        }
+      ]
+    },
+    "streets-bu/fen-stops-4x": {
+      "name": "The Fen Causeway at the two Causewayside stops · 4×",
+      "targets": [
+        "w53456163",
+        "w87285855",
+        "n533791441",
+        "n533791445"
+      ],
+      "role": "support",
+      "context": [
+        "w3993089",
+        "w210219935",
+        "w210219928"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Align both flag poles, kerbs, carriageway perspective and tree line from the north pavement. N Chadwick photographed the leafless avenue in January 2014. The 2025 north stop survey records no shelter or bench. Vegetation extents and vehicle positions differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.636829,658.905001],
+        "view": [-242.43214442779896,661.017147967975],
+        "heading": 258.929695,
+        "pitch": 0.01036,
+        "vfov": 14.207565,
+        "zoom": 6.157155038143791,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.4551214512014647,
+        "eyeY": 4.313173
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63f067cd01c18a4e2d873a24d90690ae21bcca7f513ead3cdd945e9595462bd8",
+          "elevation": 2.858051548798535,
+          "absoluteEye": 4.313173
+        },
+        {
+          "version": "after",
+          "sha256": "4bb5120fcfe619bc27ecf472d831db836947cab3b8777fbd6ec3a885deb7c92f",
+          "elevation": 2.858051548798535,
+          "absoluteEye": 4.313173
+        }
+      ]
+    }
+  }
+}

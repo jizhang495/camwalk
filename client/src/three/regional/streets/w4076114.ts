@@ -1,4 +1,5 @@
 import type { StreetStudy } from '../streetStudies'
+import { tavistock } from '../tavistockRoad'
 
 // McManus estate, Tavistock Road. The estate turns through a right angle
 // between these pairs. TL4060 last returns put the long crests 7.0–7.2 m
@@ -13,6 +14,7 @@ const white = 'board:#e5e5da'
 export default {
   tarmac: true,
   homes: [
+    ...tavistock,
     // Nos. 54 and 56 turn gable-end to the road. TL4060 places their
     // transverse crests near 4.6 m. A separate low brick wing contains
     // each entrance, facing the road at No. 54 and the drive at No. 56.
@@ -97,16 +99,22 @@ export default {
         ],
       ],
     },
-    // The pair at No. 44 faces the other arm and has the blue integral
-    // garage on the right, inside the surveyed footprint.
+    // The floor plan and garden of No. 42 show the single-storey utility
+    // extension and detached brick garage, with their doors on the returns.
+    // The pair at No. 44 faces the other arm. The 2026 listing for
+    // No. 42 shows its stepped frontage and a pale shutter on No. 44.
     // https://www.rightmove.co.uk/house-prices/details/decc614f-0d23-4f00-9d20-e419b851c57e
+    // https://homes.bidwells.co.uk/properties/tavistock-road-cambridge/rps_bid-CAM250243/
     {
       type: 'lowBungalow',
       edge: 2,
-      depth: 7.83,
-      eaves: 2.91,
+      setBack: 1.09,
+      depth: 6.74,
+      eaves: 3.86,
       rearEaves: 4.76,
-      ridgeAt: 4.96,
+      floors: 2,
+      upperWindows: [],
+      ridgeAt: 3.87,
       ridge: 7.17,
       overhang: 0.19,
       wall: 'render:#e1e0d4',
@@ -123,24 +131,89 @@ export default {
       garden: 'open',
       crossing: 4.43,
       plot: 7.1,
+      bins: false,
       doorStyle: 'half',
       paint: '#403938',
-      lower: [
-        [0.305, 1.11, 1, 2.14, 0.34],
-        [0.716, 2.35, 3, 2.22, 1.34],
-      ],
-      patches: [[0.287, 1.78, 0.1, 2.81, 'board:#694d41']],
+      lower: [[0.358, 0.73, 1, 3.62, 0.93]],
+      patches: [[0.247, 3.43, 0.08, 3.81, 'plank:#66463d']],
       dormers: [[0.718, 3.28, 3, 5.02, 1.26]],
       dormerWall: white,
       homes: [
-        ['w190443590', 'L', { paint: '#3d443e', glazing: 'plain' }],
+        [
+          'w190443590',
+          'L',
+          {
+            // Leave space for the shared vehicle drive beside the gable.
+            stretch: [-0.7, 0.24],
+            paint: '#ebeae2',
+            glazing: 'plain',
+            porch: 'none',
+            drive: 'none',
+            paving: 'concrete',
+            walls: {
+              left: { lower: [[0.44, 1.06, 2, 2.12, 1.02]], gable: [[0.402, 1.13, 2, 5.22, 1.05]] },
+              rear: {
+                lower: [[0.751, 1.27, 2, 2.18, 1.22]],
+                upper: [
+                  [0.314, 2.16, 3, 4.59, 1.02],
+                  [0.764, 1.25, 2, 4.59, 1.02],
+                ],
+              },
+            },
+            add: [
+              {
+                at: [3.18, 6.7, -1.09, 0],
+                wing: {
+                  eaves: 2.79,
+                  ridge: 3.85,
+                  roof: 'lean',
+                  wall: 'render:#e3dfd6',
+                  walls: { front: { lower: [[0.51, 2.27, 3, 2.2, 1.29]] } },
+                },
+              },
+              {
+                at: [3.02, 6.65, 6.74, 10.12],
+                wing: {
+                  eaves: 2.58,
+                  ridge: 3.42,
+                  roof: 'lean',
+                  wall: brick,
+                  cover: tiles,
+                  trim: '#eeeade',
+                  walls: {
+                    rear: { lower: [[0.529, 1.56, 2, 2.15, 1.19]] },
+                    left: { door: 0.386 },
+                    right: {},
+                  },
+                },
+              },
+              {
+                at: [-2.89, 0, 13.38, 18.93],
+                wing: {
+                  eaves: 2.39,
+                  roof: 'flat',
+                  wall: brick,
+                  trim: '#d9d9d4',
+                  garage: true,
+                  paint: '#d6cdc1',
+                  walls: {
+                    right: { door: 0.8, lower: [[0.535, 1.13, 2, 2.08, 0.61]] },
+                    rear: { lower: [[0.505, 1.32, 2, 2.1, 0.71]] },
+                    left: {},
+                  },
+                },
+              },
+            ],
+          },
+        ],
         [
           'w163036855',
           'R',
           {
             edge: 4,
-            main: [0, 7.39],
-            side: { garage: true, eaves: 2.64, roof: 'flat', wall: brick, paint: '#4175a4', trim: '#e8e8dc' },
+            stretch: [-0.24, 0],
+            main: [0, 7.15],
+            side: { garage: true, eaves: 2.64, roof: 'flat', wall: brick, paint: '#dedbd4', trim: '#e8e8dc' },
             stack: 'left',
             stackIn: 0.38,
             stackHigh: 0.59,
@@ -151,16 +224,38 @@ export default {
             door: 3.81,
             porchSize: [2.61, 0.51],
             lower: [
-              [0.576, 1.26, 1, 2.09, 0.34],
-              [0.796, 2.22, 3, 2.18, 1.36],
+              [0.552, 1.17, 1, 2.09, 0.34],
+              [0.423, 0.66, 1, 3.71, 0.72],
+            ],
+            add: [
+              {
+                at: [0, 3.51, -1.09, 0],
+                wing: {
+                  eaves: 2.79,
+                  ridge: 3.85,
+                  roof: 'lean',
+                  wall: 'render:#e3dfd6',
+                  walls: { front: { lower: [[0.49, 2.22, 3, 2.18, 1.36]] } },
+                },
+              },
             ],
             patches: [[0.576, 2.04, 0.07, 2.79, 'plank:#70534a']],
-            dormers: [
-              [0.423, 0.66, 1, 3.75, 0.72],
-              [0.82, 3.33, 3, 5.02, 1.26],
-            ],
+            dormers: [[0.82, 3.33, 3, 5.02, 1.26]],
             dormerWall: 'plank:#786053',
-            walls: { right: { gable: [[0.64, 1.17, 2, 5.21, 1.02]] } },
+            walls: {
+              right: { gable: [[0.64, 1.17, 2, 5.21, 1.02]] },
+              // Mirror the two upper rooms of No. 42. The window widths here are estimates.
+              rear: {
+                lower: [
+                  [0.282, 1.64, 2, 2.12, 2],
+                  [0.715, 1.18, 2, 2.12, 1.17],
+                ],
+                upper: [
+                  [0.234, 1.25, 2, 4.59, 1.02],
+                  [0.685, 2.16, 3, 4.59, 1.02],
+                ],
+              },
+            },
           },
         ],
       ],

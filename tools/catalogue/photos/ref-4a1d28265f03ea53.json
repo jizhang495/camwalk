@@ -1,0 +1,49 @@
+{
+  "id": "ref-4a1d28265f03ea53",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4a66ef88-113a-403c-a8b4-244bae0a87c4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/de960f546/40214164/de960f5463f9866703026bda6827a41e.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "694b6b388d13a665ec22ac4124364fd0131cd0545ccdf512850a8614d629767e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/off13": {
+      "name": "Foxglove Way · end of the outside bend",
+      "targets": [
+        "w262206608",
+        "w262206607"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The corner downpipe, entrance canopy, projecting bay and barred opening identify No. 13. Only a partial bay of No. 11 appears at left. The earlier sliver of the next gate at right is superseded by the direct evidence for No. 15. This archive image carries a translucent agency watermark. Source credit haart, 13 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-0.991097,-3293.787841],
+        "view": [-11.799410350704381,-3291.7432475164474],
+        "heading": 259.288016,
+        "pitch": 0.18659,
+        "vfov": 43.08358,
+        "zoom": 1.9438141668745355,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6400006796585593,
+        "eyeY": 8.656205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1fa614a3353eb2794ba5d6837b46480542909b649fcec23f8a27ffb91c75b40",
+          "elevation": 7.016204320341441,
+          "absoluteEye": 8.656205
+        },
+        {
+          "version": "after",
+          "sha256": "4f1166cc9aadb02abc96e3592cf495030394e3ed19c0247e50ea9a4f0ccaf0b0",
+          "elevation": 7.016204320341441,
+          "absoluteEye": 8.656205
+        }
+      ]
+    }
+  }
+}

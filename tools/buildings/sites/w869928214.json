@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928214",
+      "description": "Mapped footprint of w869928214. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 56 Topper Street. The LiDAR section and near-ten-metre width match no. 58 across the junction, with a ridge above the adjacent coach house. Continue the stock wall and slate dormer form.",
+    "The camera faces no. 58 and no. 60. This companion house is inferred from the repeated footprint and measured roof. Door colour and smaller details remain uncertain."
+  ]
+}

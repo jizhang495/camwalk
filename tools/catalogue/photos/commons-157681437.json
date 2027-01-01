@@ -1,0 +1,59 @@
+{
+  "id": "commons-157681437",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey-Chesterton_Bridge,_pillbox_and_southbound_train_-_geograph.org.uk_-_7189888.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7189888"
+  ],
+  "page": 157681437,
+  "photographer": "John Sutton",
+  "date": "2022-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "601f19d3268aef1d99f88e391b9e902d438e1520b728e1192cabcfda4ad262b2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/47/Abbey-Chesterton_Bridge%2C_pillbox_and_southbound_train_-_geograph.org.uk_-_7189888.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-cb/chestertonpillboxsouth": {
+      "name": "Chesterton pillbox from the Abbey–Chesterton Bridge",
+      "targets": [
+        "n5071069021"
+      ],
+      "context": [
+        "w1024638285",
+        "w508703888",
+        "w4276086",
+        "w208455524"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Look north over the western rail of the public bridge, holding the camera high. Match the roof lip, south slit and Fen Road floodlight. The train and worksite were temporary. The March 2025 photograph, Geograph 7989823, informs the newer wall markings. Match the 5.962 mm lens and the EA roof return between the two bridge alignments. The camera geotag is on the river.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2687.955,-1822.029],
+        "view": [2687.2351824285856,-1833.0054230359385],
+        "heading": 356.248,
+        "pitch": 0.01389,
+        "vfov": 40.3175,
+        "zoom": 2.09017609634053,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.968683426393003,
+        "eyeY": 5.878
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8054ddff147a4f739d31b53214005ed1b09a787a8b2e901175476324c1fb73cf",
+          "elevation": 3.909316573606997,
+          "absoluteEye": 5.878
+        },
+        {
+          "version": "after",
+          "sha256": "14c6643143e8200b2f5a7122320cdd422566b32c1a39899277209509d8cd9ac2",
+          "elevation": 3.909316573606997,
+          "absoluteEye": 5.878
+        }
+      ]
+    }
+  }
+}

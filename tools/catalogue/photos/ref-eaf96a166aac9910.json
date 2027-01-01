@@ -1,0 +1,48 @@
+{
+  "id": "ref-eaf96a166aac9910",
+  "url": "https://premier-inn-cambridge-north.thecambridgeshire.com/data/Pics/OriginalPhoto/10319/1031925/1031925937/premier-inn-cambridge-north-girton-cambridgeshire-pic-1.JPEG",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4123693c39234e0eee17fc42be3e36bd03590b406fbe5156a710ff01607a6d0a",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-bh/pgr-hotel": {
+      "name": "Premier Inn Cambridge North Girton along the hotel drive",
+      "targets": [
+        "w151609812",
+        "w151609776"
+      ],
+      "context": [
+        "w119245523"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Link only. The Visit South Cambridgeshire page corroborates the two-tone range and restaurant glazing. This undated photo is used for the six upper bays, gable, ramp and conservatory. Exposure and last refurbishment unknown. Perspective-corrected photography makes the end heights approximate. Source credit Premier Inn Cambridge North Girton listing at thecambridgeshire.com, photograph 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1605.6485,-2028.56],
+        "view": [-1614.53574164603,-2022.0779527982997],
+        "heading": 233.89428,
+        "pitch": 0.013524,
+        "vfov": 53.5269,
+        "zoom": 1.5214601317074858,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 20.648397071242336
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f09312594ba820df1633021f94afd127b663042a649b9365016cb89008774cd5",
+          "elevation": 19.028397071242335
+        },
+        {
+          "version": "after",
+          "sha256": "2a3963bbcc48c5332727a3e6a08e5b6659702bd8aa3d6635c862c09865983b5b",
+          "elevation": 19.028397071242335,
+          "absoluteEye": 20.648397071242336
+        }
+      ]
+    }
+  }
+}

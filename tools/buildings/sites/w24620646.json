@@ -1,8 +1,14 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Entrance",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "Red square lights and a central pair of glazed doors between the marble lions. The outer doors and the second pair across the foyer remain closed."
     },
     {
       "name": "Long side",
@@ -13,6 +19,27 @@
       "source": "https://www.wolfson.cam.ac.uk/about/our-history"
     }
   ],
-  "issues": ["The east end and the south side are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The existing roof proportions, tile surface, lion bases and walk around the colonnade are retained. The east end, south room and planting are estimates.",
+    "Only the lobby seen behind the controlled entrance is furnished. The seating, notice boards and interior finishes are approximate. The small shield is simplified."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3833-1024x683.jpg",
+      "description": "Cambridge Colleges. The entrance photograph shows tile hips, a small shield, two round lamps and arching leaves on either side of the handles. Exposure undated in the December 2020 directory."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2023-04/wolfson_review_2021-22_online-1.pdf#page=67",
+      "description": "The 2021–22 Wolfson Review identifies the marble lions outside Lee Hall and shows the red entrance beneath the tiled roof."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-main-buildings",
+      "description": "Wolfson’s access guide records the entrance slope, 80 cm outer leaves and 75 cm inner leaves, with space and seating in the foyer."
+    }
+  ],
+  "photoViews": [
+    "ref-79b130ff06ff7d29#streets-bq-current/wbp-lee-hall",
+    "ref-79b130ff06ff7d29#streets-bq-current/wbp-lee-hall-4x"
+  ]
 }

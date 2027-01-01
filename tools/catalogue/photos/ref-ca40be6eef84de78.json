@@ -1,0 +1,50 @@
+{
+  "id": "ref-ca40be6eef84de78",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11&zoom=215,70,296",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "80bcc2e26c9bf1948b48d94e7df14bdbc715bf467073b92ec71a8316b6452cd6",
+  "width": 230,
+  "height": 172,
+  "views": {
+    "streets-bz/fdrectory": {
+      "name": "The angle between the wings of the former rectory",
+      "targets": [
+        "w211724278"
+      ],
+      "context": [
+        "w3702267",
+        "w211724261",
+        "w211724198"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Image Im0 (55 0 R), PDF page 11 of the 2006 appraisal. Compare the dormer and two upper sashes with the wing on the right. The 2020 photograph gives a clearer view of the lower railing and planting. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 9.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3677.5669,-1866.0583],
+        "view": [3685.7577878947923,-1873.4005990605767],
+        "heading": 48.127,
+        "pitch": 0.1854,
+        "vfov": 42.61801,
+        "zoom": 1.967178360282216,
+        "viewSize": [1074,803],
+        "eyeHeight": 1.6957882366776467,
+        "eyeY": 8.8601
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef89e520f3793f82622041486efe49ab47e34c96b8e0e40ce33e8f7e1bf21d4a",
+          "elevation": 7.1643117633223525,
+          "absoluteEye": 8.8601
+        },
+        {
+          "version": "after",
+          "sha256": "5f7e83448c244b3adc6b0d4f2c48627f27d6a66d05dfe1fad92746ccbd5ecf6d",
+          "elevation": 7.1643117633223525,
+          "absoluteEye": 8.8601
+        }
+      ]
+    }
+  }
+}

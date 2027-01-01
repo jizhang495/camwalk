@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "21 Frank’s Lane",
+      "address": "21 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The surface model indicates a stack above the party wall and a narrower rear ridge beside the outside wall. The hip follows the changing street angle."
+    }
+  ],
+  "issues": [
+    "The bay, trim and entrance colours follow nearby examples. No independent photograph confirms the present finish or the application of the specified insulation."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

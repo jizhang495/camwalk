@@ -1,0 +1,56 @@
+{
+  "id": "ref-2b28108781deb57b",
+  "url": "https://www.onthemarket.com/details/18909498/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/18909498/1597882693/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "127816deb3e34b9ec4c6a3b301d22056a62beb9eb81699f96d7a8eaf147a35f8",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-cg/malden-corner": {
+      "name": "Malden Close · Dormers at Newmarket Road",
+      "targets": [
+        "w1304923074",
+        "w3752189"
+      ],
+      "context": [
+        "w169994352",
+        "w31278731",
+        "w30162519",
+        "w169994348"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "The agent also uses this north-gable view in the letting of flat 17. The adjacent Malden Close nameplate, road bend and survey identify the northern block. The tall dormers, gable, division of the side wall, narrow apron and lamp are the main anchors. The kerb line is estimated from the photograph and height returns. Estimated lens height 2.03 m above game terrain. No private access implied. Source credit Radcliffe & Rust via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2965.34715,-932.89085],
+        "view": [2959.0054093503154,-923.9029511614427],
+        "heading": 215.20628,
+        "pitch": 0.12143,
+        "rollDeg": -0.41508,
+        "vfov": 64.82245,
+        "zoom": 1.208590425973372,
+        "viewSize": [1200,798],
+        "eyeHeight": 2.0346121882298593,
+        "eyeY": 9.88319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17c0052d278e10e05446f80023ac8eb26b57990b1dcf41f973719e403b83718b",
+          "elevation": 7.8485778117701415,
+          "absoluteEye": 9.88319
+        },
+        {
+          "version": "after",
+          "sha256": "39fd39d86eefeeb0cad4f2ae0d590d25ecd096344a525561612dcb43166a4ba3",
+          "elevation": 7.848577573351562,
+          "absoluteEye": 9.88319
+        }
+      ]
+    }
+  }
+}

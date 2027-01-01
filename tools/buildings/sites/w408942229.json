@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Gutteridge Building",
@@ -8,7 +14,58 @@
     }
   ],
   "issues": [
-    "The gate lettering follows photographs from 2017 to 2022. The college announced a move from this site for August 2025. https://www.wesley.cam.ac.uk/faq/ Present signs and occupants are not verified, so the painted stone panel is blank.",
-    "The gates stay shut until a shared route opens through the passage. The garden sides and the north wing roof heights are estimates."
+    "Wesley House moved in 2025 and Jesus College acquired the site. The letterwork follows the 2017–2022 views. Present signage on the stone panel is unconfirmed, so the panel stays blank.",
+    "The distinctive gate, brickwork and bronze oriels already matched the views. Both window seats, drawer fronts, empty fitted shelves, ceiling strips and the timber recesses just behind the entrance are now visible. The room depth and remaining fittings are estimates. A retained library collection is unconfirmed.",
+    "The gate remains shut. The interior views from inside the passage and above it are checks of the model, with no new public access. The garden sides and the north wing roof heights remain estimates.",
+    "The clipped hedge between the lawns follows the site plan and the line of low returns in the Environment Agency 1 m surface. Its extent, the paved apron and the colour of the slabs are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.wesley.cam.ac.uk/about/about-3/history/",
+      "description": "Wesley House records the 2025 transfer of the site to Jesus College and the move to St Giles Court."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2017/P62019564.html",
+      "date": "2017-06-20",
+      "description": "The newly completed Jesus Lane frontage from the east, showing the bronze reading bay, gate and former sign. The photograph predates the move."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692671133-MF2NFFKU9F20C660LWYR/CGA-WH-0001.jpg",
+      "photographer": "Peter Cook",
+      "description": "Peter Cook’s photograph for Cowper Griffith shows the paired lights in the bronze frame, two long ceiling strips and the aluminium lantern on the green slate roof."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692789277-Z0HOWELKGLDZWTC736GZ/CGA-WH-0054.jpg",
+      "photographer": "Peter Cook",
+      "description": "Both levels from inside the court. The red entrance and the oak landing, brick courses, projecting oriel and lamp slots are retained."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692832210-QG40C9SSCB02PWGNMTMV/CGA-WH-0044.jpg",
+      "photographer": "Peter Cook",
+      "description": "The window seat over the street gate, with a pair of drawers, stepped oak reveals and fitted shelving."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692850047-8CNLO6H9E6BOI57900MX/CGA-WH-0025.jpg",
+      "photographer": "Peter Cook",
+      "description": "Recessed cupboards with a low stool board line the wall inside the gate. The narrow metal post at the corner reads the entry card."
+    },
+    {
+      "url": "https://www.wesley.cam.ac.uk/faq/",
+      "description": "Wesley describes a smaller library at its new premises. The 2017 books are excluded."
+    },
+    {
+      "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes37.jpg",
+      "photographer": "Nick Kane",
+      "description": "The six bays of the Rank Building from the lawn. The clipped end of the hedge meets the brick stair on the east."
+    },
+    {
+      "url": "https://www.archdaily.com/888128/jesus-college-niall-mclaughlin-architects/5a722060f197cc7f6e00012f-jesus-college-niall-mclaughlin-architects-site-plan",
+      "description": "The West Court plan distinguishes the two lawns, the route to the former lodge and the small crown in the eastern lawn."
+    }
+  ],
+  "photoViews": [
+    "ref-56a9dc6e400df378#streets-bl/jwc-gutteridge",
+    "ref-66d8218d51e4fe52#streets-bl/jwc-gutteridge-court",
+    "ref-fbb863463e5182c1#streets-bl/jwc-gutteridge-4x"
   ]
 }

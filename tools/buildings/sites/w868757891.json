@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/37e612a8-ee48-45c8-b576-44803241ea7c",
+      "description": "28 Ring Fort Road, Cambridge via Rightmove. Undated. The continuous roof, four projecting brick bays and four entrance openings locate this view from the opposite pavement. Leafless trees and the central blue lamp obscure some low walls. The chimney spacing is estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1aa39b69-1521-4b8a-a274-83d86847b4e5",
+      "description": "26 Ring Fort Road, Cambridge via Rightmove. EXIF 5 July 2025. The right end of No. 26, the low grey garage door and three shadowed entrance openings align the oblique view across Ring Fort Road. Tree cover hides most of the upper windows and a parked car partly covers the left end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757891",
+      "description": "Mapped footprint of w868757891. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066473",
+      "description": "Ring Fort Road runs along the western frontage of the two rows."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 30 Ring Fort Road. No. 30 is the second of the four complete bays from the left in the winter view. The dark upper balcony rail, pale brick pier and short garden wall run down towards a recessed green door.",
+    "The blue lamp partly hides the lower wall. The bins, vertical pipe and rear garden boundary are approximate. The recess remains accessible up to the private door."
+  ],
+  "photoViews": [
+    "ref-7bfb5327432b5094#streets-cf/ofr26",
+    "ref-b77b614ef5ee0a05#streets-cf/ofr28"
+  ]
+}

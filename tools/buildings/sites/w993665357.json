@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stickfast Place, last corner at Gildenhowe",
+      "windows": "Small upright lights continue towards the far crossing. The photograph only resolves the end of the wall nearest the villa.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, principal plan, June 2023, printed pages 10–11. The rendering places the lane and rear access between Huxley Row and Florey Terrace."
+    }
+  ],
+  "issues": [
+    "The existing corner turns onto Gildenhowe. Its longer opening pattern and rear access belong to the adjoining group. There is little evidence for changing the entrance from this view.",
+    "The central villa is seen across the road beyond this block. The extreme angle obscures the doors and upper terraces at the turn towards Huxley Row."
+  ],
+  "photoViews": [
+    "geograph-8247206#streets-by/psf-lane-4x"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · Luard Road corner",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A small attic window in a steep timber gable sits above the wide mullioned bay. A narrow upper light is visible to its left. The light rendered end wall faces Luard Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove sales index for CB2 8QE. The sale at No. 224 is dated 12 August 2022. The photograph is undated."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/9c6bbabea/118962356/9c6bbabea046dff37886b66c0a5fb1a9_max_296x197.jpg",
+      "description": "Elevated view towards the two gables at the Luard Road junction. The dark verges, pale attic panel, chimneys and planting are clearer than the ground floor."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m last-return surface and terrain models, TL4555. The roof profile supports an approximately 10 m main ridge and a lower common ridge over the paired garden wings."
+    }
+  ],
+  "issues": [
+    "The previous pale return and dark blue door were retained. The upper bay and drive face Hills Road, while the secondary elevation follows Luard Road.",
+    "The entrance position, hedge depth and return windows are estimates. The upper gable and the line of approach provide the strongest evidence for the Hills Road frontage.",
+    "Private house. Keep the entrance closed. The adjoining footways and the Luard Road filter remain unchanged."
+  ]
+}

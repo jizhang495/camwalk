@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "31 Deacon Drive",
+      "address": "31 Deacon Drive, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/details/16180651/",
+      "windows": "Mirrored red brick pair under a long ridge, with a wide light above the front room and a narrow window over the hooded entrance. Paved drive and low planting."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16180651/",
+      "description": "Carter Jonas, Deacon Drive. The numbers on 27 and 29 identify the mirrored red brick pair, pale side wall of 25, dark doors, central shrubs, narrow strip between the paved drives and a grated drain. The text describes patio doors and a kitchen."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19017133/",
+      "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    }
+  ],
+  "issues": [
+    "The initial model had the right two-storey height and paired width. It put grass over the drives, mixed the colours within each pair and missed the broad canopies, long upper lights and strip of planting.",
+    "The houses have the same plan width and paired frontage as Nos. 27 and 29. Their dark casements, door positions and planting follow that view. The paving and rear doors are estimated.",
+    "The party line follows the mapped building footprint. Each drive has a clear entrance from w864011507. The front and rear doors remain private."
+  ],
+  "photoViews": [
+    "ref-059fb370859ce217#streets-bz/deacon27"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, fourth detached house at the bend",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The main roof covers about 7.9 by 7.8 m with a crest near 7.2 m. A side structure starts about 4 m behind the front."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The double-height window frame follows the No. 23 photograph further along the run. A contrasting pale panel and the side garage roof are estimates."
+  ]
+}

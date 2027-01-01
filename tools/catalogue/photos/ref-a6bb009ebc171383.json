@@ -1,0 +1,50 @@
+{
+  "id": "ref-a6bb009ebc171383",
+  "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit_MRI_Building_and_garden.jpg",
+  "photographer": "BSEKevin",
+  "date": "2026-09-10",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "0f68719be9b8e2bc046bfaaf83b56f8c0347e264df9039075cdb24ccacc781f2",
+  "width": 1536,
+  "height": 2048,
+  "views": {
+    "streets-cf/pauc5": {
+      "name": "Shingled pavilion in the garden",
+      "targets": [
+        "w33173057"
+      ],
+      "role": "support",
+      "cameraBlock": "B750-U13",
+      "status": "Detail control",
+      "note": "September 2026 exterior study. The pitched roof is separate from the low shingle wall in front. Fit the roof ends, door, sill and outer corner. The phone bearing differs by about 42 degrees from the apparent direction of the surveyed roof. Source credit BSEKevin / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [67.076,1326.854],
+        "view": [77.82996285183792,1329.1675001580484],
+        "heading": 102.141,
+        "pitch": 0.065415,
+        "rollDeg": 0.111,
+        "vfov": 71.589,
+        "zoom": 1.0641404003417192,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.6157721534371365,
+        "eyeY": 6.549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b0e57a6b18f8663056f00b852ce1a9b01744330a179aade08c971652491b566",
+          "elevation": 4.933227846562864,
+          "absoluteEye": 6.549
+        },
+        {
+          "version": "after",
+          "sha256": "f7e368cb8efe1c5199468c0fa03807ab09b7fa59ae156524dd7c6ec965b67d6c",
+          "elevation": 4.933227846562864,
+          "absoluteEye": 6.549
+        }
+      ]
+    }
+  }
+}

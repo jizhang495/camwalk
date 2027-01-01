@@ -1,0 +1,54 @@
+{
+  "id": "ref-13f8ece2d8e5778d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2ff73637-ce4d-44f5-800a-f82518f9ac45",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/aa7ca5581/174301694/aa7ca5581fbdfb2f709da99204889c71_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "29b89d8e247f8b8cc5482f220c6486600b06f40d1530edf8e4c4c6ce6f37a521",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/whitehill-close-12a": {
+      "name": "Whitehill Close · Paired end and white entrance surround",
+      "targets": [
+        "w430080064"
+      ],
+      "context": [
+        "w168714061",
+        "w3752192",
+        "w718122887"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The sloping eaves, angle of the low wing, chimney and narrow white-framed door identify the right end. The 12 and 12a adverts show this elevation from different distances and do not reliably assign either exterior entrance to a flat. The advert is dated April 2026. Estimated lens height 1.88 m above game terrain. No private access implied. Source credit Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2864.170206594162,-461.1376185601223],
+        "view": [2874.8718064480604,-463.6823701328782],
+        "heading": 76.62396205493673,
+        "pitch": 0.07883870708444142,
+        "rollDeg": 0.27060198215263703,
+        "vfov": 44.61828800816949,
+        "zoom": 1.8700863568580122,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.8758137057126811,
+        "eyeY": 5.554763634175582
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c84b06bc52496e77b7d408950e666fc4798125d415f0ee978524b96ebddc4ca3",
+          "elevation": 3.6789499284629006,
+          "absoluteEye": 5.554763634175582
+        },
+        {
+          "version": "after",
+          "sha256": "384ed84237b8aa687b563dec3513d7266e602d3f8574645e927903d1772c0930",
+          "elevation": 3.6789499284629006,
+          "absoluteEye": 5.554763634175582
+        }
+      ]
+    }
+  }
+}

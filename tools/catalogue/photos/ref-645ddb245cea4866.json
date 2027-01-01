@@ -1,0 +1,58 @@
+{
+  "id": "ref-645ddb245cea4866",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b81614c2-ef71-47f8-9705-d53b37293ef8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f5a3d766a/159609614/f5a3d766af4597df19ad19c2a14bc404_max_296x197.jpeg"
+  ],
+  "date": "2024-10-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07ca36075434192850f7a91aa80b87f7113cbcec6c793a21717fdd4b36d5942b",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bu/osprey140": {
+      "name": "140 Osprey Drive",
+      "targets": [
+        "w860629757",
+        "w860629758",
+        "w860629755",
+        "w860629756",
+        "w860629760"
+      ],
+      "context": [
+        "w833358848",
+        "w860629759"
+      ],
+      "cameraBlock": "B848",
+      "fit": "estimated",
+      "note": "Across the avenue towards the narrower pair. Four sets of lights, recessed entrance screens, hedge lines, railings, the strip of grass and a tree in the verge. Small sales photograph. Vertical perspective and camera height are approximate. Exposure date from the photograph’s EXIF data. Source credit Rightmove · 140 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-975.014,4041.957],
+        "view": [-984.4286710854082,4047.6459338503428],
+        "heading": 238.857,
+        "pitch": 0.15509,
+        "rollDeg": 0,
+        "vfov": 42.978,
+        "zoom": 1.9490703079653842,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.6340412663817379,
+        "eyeY": 11.627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8524c694b5908d8de064b385146e1cb664663eb024f5401034603e6a1f83252a",
+          "elevation": 9.992958733618263,
+          "absoluteEye": 11.627
+        },
+        {
+          "version": "after",
+          "sha256": "068e153be189af96341835d5423932365e17f0431891a0a1bb65034889c644b2",
+          "elevation": 9.992958733618263,
+          "absoluteEye": 11.627
+        }
+      ]
+    }
+  }
+}

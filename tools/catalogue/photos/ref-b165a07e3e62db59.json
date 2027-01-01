@@ -1,0 +1,54 @@
+{
+  "id": "ref-b165a07e3e62db59",
+  "url": "https://www.rightmove.co.uk/house-prices/details/87dace31-6de6-4a75-9dfb-1e37e19dcdae",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/20a4cafcd/175049516/20a4cafcd3030c6913212ed476de4c55_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "92cf61f8e2c02b217fa80d332cf383815ef2807b3bf96847cc9f9b4724b894a4",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bu/porter2": {
+      "name": "2 Porter Road",
+      "targets": [
+        "w694358299"
+      ],
+      "context": [
+        "w650349222",
+        "w860629811",
+        "w650349228"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Looking along the bend towards the red brick corner house. Tall return lights, narrow mid-flight windows and a dark hood under the paired solar strips. The 263-pixel sales photo has corrected verticals. Pitch, camera height and perspective were estimated from eaves, ridge and ground. Source credit Rightmove · 2 Porter Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-953.733,4112.741],
+        "view": [-943.0483741439468,4115.356104264874],
+        "heading": 103.753,
+        "pitch": 0.2118,
+        "rollDeg": 0,
+        "vfov": 61.578,
+        "zoom": 1.287765051159756,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.8046723991362104,
+        "eyeY": 12.804
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c23ade443ee1a0d800de3983c8bff5e2e776a6c57275074d79f7082d4df4b99d",
+          "elevation": 10.99932760086379,
+          "absoluteEye": 12.804
+        },
+        {
+          "version": "after",
+          "sha256": "4c35d9e89239d63664dbaf9fe7ac268dec3c0ddaaad628cadf812eaa19853546",
+          "elevation": 10.99932760086379,
+          "absoluteEye": 12.804
+        }
+      ]
+    }
+  }
+}

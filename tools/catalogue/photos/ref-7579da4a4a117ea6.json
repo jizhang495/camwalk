@@ -1,0 +1,53 @@
+{
+  "id": "ref-7579da4a4a117ea6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e36791ed-60ec-4b71-9302-903d30d8a714",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0a4c3b992/124677029/0a4c3b992d97a95e809b021c1d1df4db_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "088bed11875cf3ea1f208c492a5b43bf9df462f35148923bbcd9e90700d06a10",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-136": {
+      "name": "The different tiled hoods at 134 and 136 Green End Road",
+      "targets": [
+        "w135922244",
+        "w430102107"
+      ],
+      "context": [
+        "w49061987",
+        "w135922253",
+        "w135922246"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The July 2022 sale archive is clearer and more recent than the smaller July 2006 view of 134. The dark doors, left gabled porch and low divider follow the later view. The perspective is estimated from the downpipe and first-floor casements. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2071.7707,-2022.996],
+        "view": [2082.018012793476,-2018.9969275434596],
+        "heading": 111.3185,
+        "pitch": 0.12187,
+        "vfov": 36.1975,
+        "zoom": 2.3478133239969368,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.045717343829573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a2dd7c777738764038f78f0512ae80e71fa9873619459677b54428f45c48d76",
+          "elevation": 2.4257173438295725
+        },
+        {
+          "version": "after",
+          "sha256": "2a4eff86094ec089a580e5740745274058ad39d158b1f9220646d4746dc610d4",
+          "elevation": 2.4257173438295725,
+          "absoluteEye": 4.045717343829573
+        }
+      ]
+    }
+  }
+}

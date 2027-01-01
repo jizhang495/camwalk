@@ -1,0 +1,49 @@
+{
+  "id": "ref-859c75894818160b",
+  "url": "https://cdn.staycity.com/media/robdb4jw/lobby-chains-retouched-2.jpeg?format=webp&height=400&quality=70&width=400",
+  "aliases": [
+    "https://www.wilde.com/oscars-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6c1aad5d61b2146088538f4cf2fb59fac9227e0f06251314486d496174f0f4f4",
+  "width": 400,
+  "height": 400,
+  "views": {
+    "streets-bo/wde-oscars-bar": {
+      "name": "Oscar’s at Wilde Cambridge · the long side of the bar",
+      "targets": [
+        "r18226032"
+      ],
+      "role": "support",
+      "cameraBlock": "B454",
+      "status": "Detail control",
+      "note": "Non-playable interior comparison. The operator’s image shows tall windows to the right of the bar, with the long upholstered seat below framed pictures at the far end. The angle, bar placement and distance to the Park Street windows are estimates. Source credit Wilde Cambridge · Oscar’s bar and lounge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [131.04,-579.889],
+        "view": [137.11930925488394,-589.0564423359781],
+        "heading": 33.55,
+        "pitch": -0.061,
+        "vfov": 75.895,
+        "zoom": 0.9839908901808482,
+        "viewSize": [960,960],
+        "eyeHeight": 1.537154974505306,
+        "eyeY": 3.644
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "404a86826ea2e35802fd7e6317eb3697dfc418fc86c4d5452501316a79de7265",
+          "elevation": 2.106845025494694,
+          "absoluteEye": 3.644
+        },
+        {
+          "version": "after",
+          "sha256": "590405bdd6fb41fed8a232b54f8a18d5fe1df2aaa05f8af1015fb452cd7726e6",
+          "elevation": 2.106845025494694,
+          "absoluteEye": 3.644
+        }
+      ]
+    }
+  }
+}

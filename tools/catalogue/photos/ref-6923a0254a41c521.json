@@ -1,0 +1,52 @@
+{
+  "id": "ref-6923a0254a41c521",
+  "url": "https://www.onthemarket.com/details/19215839/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be3cb4d0305e403faa4a6e1a7ffac08242d4016e60a179c16e9ab82da1d4a61e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/fdbirchroad": {
+      "name": "Three small houses at the entrance to Stanbury Close",
+      "targets": [
+        "w800526296",
+        "w800526297",
+        "w800526298"
+      ],
+      "context": [
+        "w3702285",
+        "w3702257",
+        "w211724264"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "First exterior photo of the terrace with a lower, recessed left end. The camera is on the road side of the wall opposite. Fit the eaves, recessed porch, brick piers and dark canopies. The original viewpoint was occluded. Source credit Cooke Curtis & Co · Fen Ditton, sales particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3558.2984,-2119.0472],
+        "view": [3568.4771632892343,-2114.8767350496933],
+        "heading": 112.28,
+        "pitch": 0.12621,
+        "vfov": 48.2683,
+        "zoom": 1.7126416212459818,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7891503430604985,
+        "eyeY": 9.2316
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d57f08aa59e640415a4ca0136dbfb3208408c9946a21ae72253960d02a5fcacc",
+          "elevation": 7.442449656939502,
+          "absoluteEye": 9.2316
+        },
+        {
+          "version": "after",
+          "sha256": "4de9fb6ede2e57d35075b1d4f1f8a3aa8ca393e0a07a9e980ed38c74a9b62140",
+          "elevation": 7.442449656939502,
+          "absoluteEye": 9.2316
+        }
+      ]
+    }
+  }
+}

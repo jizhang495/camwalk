@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · Northern red gables",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A brick gable and pale upper sashes continue north of the shared roof. Planting screens much of the lower wall in the reference."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove sales index for Hills Road CB2 8QE. The No. 234 transaction is dated 1 Mar 2018. The photograph is undated."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/630cb0cd3/51174945/630cb0cd39c9b43a5e061cf930e69f38_max_296x197.jpg",
+      "description": "View towards the red brick pair from the south. The near house has two projecting gables, a segmental stone hood and a detached timber garage. An adjoining gable is visible above the hedge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m last-return surface and terrain models, TL4555. The main ridge is about 9.5 m high. Separate rear wings descend in both height and width."
+    }
+  ],
+  "issues": [
+    "The original brick colour and green door remain. The earlier separate hip interrupted the common ridge that continues to the next house.",
+    "The entrance position, outer gable, drive and most of the openings are inferred from the neighbouring half and independent roof survey.",
+    "Private residence. Preserve the closed entrance and omit a public destination."
+  ]
+}

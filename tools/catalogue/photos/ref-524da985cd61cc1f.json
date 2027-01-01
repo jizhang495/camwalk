@@ -1,0 +1,94 @@
+{
+  "id": "ref-524da985cd61cc1f",
+  "url": "https://www.biomedrealty.com/wp-content/uploads/2025/08/20211020_155549-03-1024x768.jpg",
+  "aliases": [
+    "https://www.biomedrealty.com/properties/cambridge-science-park"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c2add9dc7b278794c888544f3f9a817b6990cd4efbe8e7614455d02dd70329d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bu/cy-430": {
+      "name": "430 Cambridge Science Park, parking entrance",
+      "targets": [
+        "w552220639"
+      ],
+      "context": [
+        "w698050487",
+        "w4013864"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Official property photograph uploaded in August 2025. The file name suggests October 2021. Alignment estimated from the long wall, parapet and yellow brick return. Keep the mapped one-way drive clear. Source credit BioMed Realty, 430 Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1445.26,-3561.42],
+        "view": [1442.0306947828685,-3571.935302554592],
+        "heading": 342.928,
+        "pitch": 0.0374,
+        "rollDeg": 0.583,
+        "vfov": 50.413,
+        "zoom": 1.630172791517163,
+        "viewSize": [1152,864],
+        "eyeHeight": 2.476999694824217,
+        "eyeY": 9.277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e7534b1a922d7bc8ac4fbe0212473355d2585096a6692655a76dbd4f059459d",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 9.277
+        },
+        {
+          "version": "after",
+          "sha256": "1c7ed77b5ae83fa66e6ff50f1d11327a15868617031b71da4b7da33ad93bb8f2",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 9.277
+        }
+      ]
+    },
+    "streets-bu/cy-430-4x": {
+      "name": "430 Cambridge Science Park, parking entrance (4×)",
+      "targets": [
+        "w552220639"
+      ],
+      "role": "support",
+      "context": [
+        "w698050487",
+        "w4013864"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold view of the upper ribbon windows, entrance wall and metal louvres. Source credit BioMed Realty, 430 Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1445.26,-3561.42],
+        "view": [1442.0306947828685,-3571.935302554592],
+        "heading": 342.928,
+        "pitch": 0.0374,
+        "rollDeg": 0.583,
+        "vfov": 13.422912,
+        "zoom": 6.520691364633394,
+        "viewSize": [1152,864],
+        "eyeHeight": 2.476999694824217,
+        "eyeY": 9.277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee4e72a567943a5632ebe723fd53846e13fbc1609856ad6abb8263d010bc27dd",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 9.277
+        },
+        {
+          "version": "after",
+          "sha256": "184f66ff9b42f679e2f21e4bda21ea14f68f85eaa56c47090c055ea7c3f3e2f1",
+          "elevation": 6.800000305175782,
+          "absoluteEye": 9.277
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "24 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/433b8840-bfd3-4888-82b3-6f88d50c0900",
+      "windows": "The end of a long red brick pair has a row of white upper lights, a low side roof and a taller return behind the timber fence. Its pale front door sits under a thin canopy."
+    },
+    {
+      "name": "24 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8b1e0fa9-8682-491b-9a90-3d70dd1adfb1",
+      "windows": "The October 2021 listing at 26 shows the point where the two front fences meet, a section of hedge and the common eaves."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The November 2012 photograph at 24a shows the broad frontage and the lamp beside the footpath. Use the October 2021 view at 26 for the visible section of hedge and rail. The allocation of side and rear entrances between flats is uncertain. East of the green the photo and the 2019 terrain agree on a wider carriageway and grass strip than the default street section."
+  ],
+  "photoViews": [
+    "ref-3795b6c9a67b3c65#streets-cb/rawlyn-26",
+    "ref-bd37756888c405d8#streets-cb/rawlyn-24a"
+  ]
+}

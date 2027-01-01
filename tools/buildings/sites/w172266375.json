@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · east return",
+      "source": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "windows": "The single stack and two roof lights stand above the partly visible end wall. The camera sees little of the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "description": "Bidwells, CAM230514, Long Road, Cambridge. Photograph 23 shows the main roof of the 1929 house at No. 17 and the roofs on either side. Colour is preserved in the central plot only. Photograph 2 identifies the house plots and their relation to the school."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "description": "Rightmove, Long Road CB2 8PP. The lead photograph for the 27 February 2026 transaction at No. 17 matches the agent’s aerial. The exposure date is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4655. The regional roof estimates give eaves near 6.4 m and ridge near 8.9 m."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/22-02744-hful",
+      "description": "Cambridge 22/02744/HFUL concerns a rear dormer and a side and rear extension. Permission alone does not establish construction. The two lights seen in the aerial are on the front slope."
+    }
+  ],
+  "issues": [
+    "Keep the pale brick, hipped roof, four upper openings and service drive. The previous roof lacked the chimney and paired roof lights visible from the adjacent plot.",
+    "The neighbour’s photograph shows this roof in monochrome. The exact door and window dimensions, tint and rear extension are estimates. Keep driveway w1562947905 clear.",
+    "This is a private residence. Keep the street frontage closed and the adjacent paths accessible."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-b9e64f1ca2a4b5f9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6472f28b-2670-40b2-a750-5d7528b5d610",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c579842c8/90289363/c579842c8feb79c277253deb95ea1f2e.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "82ae2c0796a6d695cdc028f5e997eea6a6427047a7456d5ff9044d0ce17914f9",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bq-current/osp49": {
+      "name": "Sweetpea Way · Light bay and top-floor render at the eastern end",
+      "targets": [
+        "w262596741",
+        "w262596742",
+        "w262596739"
+      ],
+      "context": [
+        "w262596744"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Camera on the outer margin of the cycle path. Match to the gate, stepped party wall, raised gable cap and the pale render across both upper storeys. The far end at no. 51 falls outside the original. Source credit 49 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [240.720927,-3177.974144],
+        "view": [238.45871858162357,-3188.7390133940903],
+        "heading": 348.132137,
+        "pitch": 0.161759,
+        "vfov": 49.971176,
+        "zoom": 1.6466192705677871,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649981170066575,
+        "eyeY": 8.648156
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34c7687d823c9ca0c81fac6b9df1c7f076e512decab57e6ad1d46cd5678c2189",
+          "elevation": 6.983157882993343,
+          "absoluteEye": 8.648156
+        },
+        {
+          "version": "after",
+          "sha256": "425fd4bef5298a2e9810f9a077e73d74b5a29e377b71f4b4adca26c94c4550e0",
+          "elevation": 6.983157882993343,
+          "absoluteEye": 8.648156
+        }
+      ]
+    }
+  }
+}

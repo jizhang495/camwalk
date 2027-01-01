@@ -1,0 +1,91 @@
+{
+  "id": "ref-233e7a8e8b5a7b9b",
+  "url": "https://www.onthemarket.com/details/17123497/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "233e7a8e8b5a7b9b4d0599d90ad527f9f9e0cdbd803b4f79d76196e22cb09dbf",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ca/ppc-paired": {
+      "name": "Pearce Close, No. 5 and its red brick neighbour",
+      "targets": [
+        "w1343551593",
+        "w176178445"
+      ],
+      "context": [
+        "w176178453",
+        "w24620470"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The completed frontage of No. 5 beside the low red brick wing of its neighbour. Both houses visible from the bend of Pearce Close. The photograph is undated, looking from the opposite side to the June view. Fit to the opening, walls and eaves. The mapped carport is slightly narrower than in the agency photograph. Source credit Bidwells, Cambridge Residential New Homes, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1284.807,557.293],
+        "view": [-1275.1872724202028,562.6278703161828],
+        "heading": 119.0117,
+        "pitch": 0.06118,
+        "vfov": 36.92422,
+        "zoom": 2.298348600758438,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6200127546281795,
+        "eyeY": 7.275422
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e83600570803185d565e02a07a33e9fe3f3a57e7565cd4a620fb8bd07354c9d4",
+          "elevation": 5.65540924537182,
+          "absoluteEye": 7.275422
+        },
+        {
+          "version": "after",
+          "sha256": "3cf07bd3a7140488632abe627cb27b53310474224e9959fd6249813542926a6e",
+          "elevation": 5.65540924537182,
+          "absoluteEye": 7.275422
+        }
+      ]
+    },
+    "streets-ca/ppc-paired-4x": {
+      "name": "Pearce Close, No. 5 and its red brick neighbour at 4×",
+      "targets": [
+        "w1343551593",
+        "w176178445"
+      ],
+      "role": "support",
+      "context": [
+        "w176178453",
+        "w24620470"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same camera with 4× magnification, checking the depth and materials of the frontage. Small fixtures are estimates. Source credit Bidwells, Cambridge Residential New Homes, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1284.807,557.293],
+        "view": [-1275.1872724202028,562.6278703161828],
+        "heading": 119.0117,
+        "pitch": 0.06118,
+        "vfov": 9.54227,
+        "zoom": 9.193395433351338,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6200127546281795,
+        "eyeY": 7.275422
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b041737d0b440e752a0315c5daae9fee42a2d4dc68164245927cbdbbaca58806",
+          "elevation": 5.65540924537182,
+          "absoluteEye": 7.275422
+        },
+        {
+          "version": "after",
+          "sha256": "fdd3261f30cf6017223d680ec1336cd7f5d58b8a58c8763ab3a71a500ecf3c59",
+          "elevation": 5.65540924537182,
+          "absoluteEye": 7.275422
+        }
+      ]
+    }
+  }
+}

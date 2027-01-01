@@ -1,0 +1,55 @@
+{
+  "id": "ref-e63c2c05f1c0e928",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e5ce5094-c1b7-4d48-8e79-7c4a167c1ad8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/979f1d375/138198452/979f1d375a1c6fd47119ea2804c975f7_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a8d94f07a1a459acb788067f62144a54f22e5ea48a340bd688de23b224506668",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-39": {
+      "name": "Stanesfield Road · Solar terrace and white side door",
+      "targets": [
+        "w168706434",
+        "w430080343"
+      ],
+      "context": [
+        "w168706439",
+        "w430080349",
+        "w3752198"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The end gable, paired entrances, plane of the roof and solar bank give the fit. The 26.5 m footprint has no number in the map. The side stores in the view from 37 confirm the corner. The internal arrangement is unknown. The listing shows January 2024. The photograph is undated. Estimated lens height 2.09 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2891.3193775726368,-707.6807694825873],
+        "view": [2895.745944621142,-717.7507994808092],
+        "heading": 23.729250510229804,
+        "pitch": 0.1270564574893876,
+        "rollDeg": -0.2246556624668909,
+        "vfov": 49.205788839701405,
+        "zoom": 1.6757638360879505,
+        "viewSize": [1200,801],
+        "eyeHeight": 2.086827612431737,
+        "eyeY": 5.873453000221627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9be43a8825264de294eb250b05de29fe6b2343ad9c77ab76a5f509af602c6432",
+          "elevation": 3.78662538778989,
+          "absoluteEye": 5.873453000221627
+        },
+        {
+          "version": "after",
+          "sha256": "77e837ba410900751451c4b8e9f8912de101b5e9b2910ea844ade2c9e720e250",
+          "elevation": 3.78662538778989,
+          "absoluteEye": 5.873453000221627
+        }
+      ]
+    }
+  }
+}

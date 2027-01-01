@@ -1,0 +1,61 @@
+{
+  "id": "ref-f9cddd0e0c09c92c",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf#page=7",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pfNeau0KX0Sr9IFEcnV38w.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "36fbdec8c81491537a97e04334aacd9791ce07c6112b26107bf477a581477744",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-bh/piperrow": {
+      "name": "Piper Green, Renard Way from the south path",
+      "targets": [
+        "w453557411",
+        "w453557415",
+        "w453557410",
+        "w453557413",
+        "w453557414",
+        "w453557408",
+        "w453557407",
+        "w453557412"
+      ],
+      "context": [
+        "w453552380",
+        "w500991132",
+        "w500991133"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Looking north along the Piper Green lawn to the four paired houses. Cheffins brochure p.7, exposure date unknown. Fitted to corners, roof edges and EA TL4050 heights. The outer pair on the right is cut off. Small mismatches in mapped gaps and terrain are expected. Source credit Cheffins · Renard Way, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-921.873,3825.108],
+        "view": [-923.2670924466445,3814.196698233015],
+        "heading": 352.719,
+        "pitch": 0.01727,
+        "rollDeg": 0,
+        "vfov": 66.561,
+        "zoom": 1.1690105340415338,
+        "viewSize": [1146,708],
+        "eyeHeight": 1.4275695662498435,
+        "eyeY": 12.401
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "992b6f740c5ffa7c5c7a366e8af5b88568a97490a79d2847c1514dfe22c652dd",
+          "elevation": 10.973430433750156,
+          "absoluteEye": 12.401
+        },
+        {
+          "version": "after",
+          "sha256": "bd91cb76a2b843e53c7d6af19eda6484c01e554037b28c6a9a9f37ec6b1d240f",
+          "elevation": 10.973430433750156,
+          "absoluteEye": 12.401
+        }
+      ]
+    }
+  }
+}

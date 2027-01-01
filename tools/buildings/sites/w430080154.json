@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "18 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd0c865f-64ad-474b-b9bc-531567742e8d",
+      "windows": "A white-panelled door sits under a tiled canopy beside the garage. The shallow roof carries a small light. Twin vertical windows repeat above the lawn."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph from the November 2014 advert is undated. The rear projection, roof junction and extent of the garage are inferred."
+  ],
+  "photoViews": [
+    "ref-f9b830d21e87caec#streets-bu/stanesfield-18"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2d73208c-b022-4fe8-872d-e7cbf794c782",
+      "description": "7 Cranesbill Close, Cambridge via Rightmove. Undated. The right end wall and narrow path fix the terrace. The daylight and vegetation are incompatible with its January 2015 03:08 EXIF time, so date unknown. No. 7 had a green door in this exposure. The No. 5 view takes precedence on colour."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/25430b3b-51f0-4e87-a2ac-f759e46b70de",
+      "description": "4 Cranesbill Close, Cambridge via Rightmove. Undated. Fitted to the undercroft, green door and two projecting bays. No. 29 Ring Fort Road is visible beyond the boundary wall. The footway and rear gate depth are estimated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133314",
+      "description": "Mapped footprint of w552133314. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 6 Cranesbill Close. At the far left in the No. 7 view, the opposite frontage has two open parking bays under the brick storey. The near left jamb appears in the No. 4 view. The height survey continues the same roof across this end house.",
+    "Only the side of the drive is clear. The end projection, casements and entrance colour are inferred from the adjoining frontage. The carport does not give access to the rear garden."
+  ]
+}

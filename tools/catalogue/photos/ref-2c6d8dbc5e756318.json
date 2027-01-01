@@ -1,0 +1,49 @@
+{
+  "id": "ref-2c6d8dbc5e756318",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8db4de2a-ea2e-4964-bf1a-529ddceee8d1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f33e9f99a/169570814/f33e9f99a99aadf885f21742ef66dcd0.jpeg"
+  ],
+  "date": "2022-11-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f90cf3f0b24866560675d531ec56d989ff38adb7a1944d4ebcf61b48bde7a300",
+  "width": 1024,
+  "height": 694,
+  "views": {
+    "streets-cf/off11": {
+      "name": "Foxglove Way · gable at the south bend",
+      "targets": [
+        "w262206607"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The left metal gate, wide brick flank, bay window and change of direction at the corner locate the approach from the east side of Foxglove Way. Vertical correction and the steeply receding eaves make the pitch approximate. Photograph dated by EXIF. Source credit 11 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-12.727158,-3269.724142],
+        "view": [-16.421838873695112,-3280.085094332752],
+        "heading": 340.373936,
+        "pitch": 0.22812,
+        "vfov": 59.792636,
+        "zoom": 1.3346209945423906,
+        "viewSize": [1024,694],
+        "eyeHeight": 1.7000020597419123,
+        "eyeY": 8.829545
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b618885dfbdc72bcce5c73e1f31b05fd312a5b33ead5ecbb19b95adf616091d",
+          "elevation": 7.129542940258087,
+          "absoluteEye": 8.829545
+        },
+        {
+          "version": "after",
+          "sha256": "4a7ae78692ce45ca305dbbaf1891ce788ea46013473429cb017011956227d823",
+          "elevation": 7.129542940258087,
+          "absoluteEye": 8.829545
+        }
+      ]
+    }
+  }
+}

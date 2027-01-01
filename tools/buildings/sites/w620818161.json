@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Berwick Place flats facing the local centre",
+      "source": "https://www.radcliffeandrust.co.uk/property/flat-purpose-built-25-berwick-place-trumpington-cambridge/",
+      "windows": "Radcliffe & Rust, 25 Berwick Place, undated. Three storeys, pale vertical rails and the deep first balcony cap the corner. Slim charcoal frames, buff brick, a freestanding pergola and Juliets break up the two wings. Timber posts separate the asphalt path and grass strip."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37385/Local%20Centre%20JDCC%20Report.pdf#page=36",
+      "description": "Cambridge City Council, Local Centre JDCC report, pages 36–38. The indicative elevation has a repeated rhythm of recessed balconies and window piers. The north block plan locates a protected public route between the front walk and rear court. The photograph takes precedence over the earlier drawings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. The main flat roof is approximately 9.8 m high. The ground falls away along both wings."
+    }
+  ],
+  "issues": [
+    "The original two-storey model had a pitched roof, opaque gridded windows and a wall across the footway. Retain the buff brick and mapped corner. The third storey, recessed balconies, pergola and return canopy follow the street photograph.",
+    "Keep w923301056 open between w923301055 and w923301057. The clear width and soffit are estimates. All ground-floor flats stay closed. The rear private entrance positions, exact return bay spacing, parking occupation, tree sizes and verge offsets on w833358848 are estimated.",
+    "The parked cars, low planting, slatted chest and bench inside the pergola follow the published view. The side path is narrower than in the photograph to retain the street alignment and pedestrian clearance. The date of the listing photograph is unknown."
+  ],
+  "photoViews": [
+    "ref-91ddb8d30a127d74#streets-bd/kestrelberwick"
+  ]
+}

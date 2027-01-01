@@ -1,0 +1,83 @@
+{
+  "id": "ref-f30a8c0f1b6c58a8",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P62419373m.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2020/P62419373m.jpg"
+  ],
+  "date": "2020-06-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5bb46e10febc053fcfef303592d899a31065796a17ec196f55e283b11ca66d44",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bc/cccreception": {
+      "name": "Chesterton Community College reception",
+      "targets": [
+        "w1210943698"
+      ],
+      "cameraBlock": "B322-S1",
+      "fit": "estimated",
+      "note": "Restricted link only. Fitted from the forecourt to the outer corners of the low reception. The school emblem and bench sit on the left of the entrance, with a narrow light below a broad cap. Upper classroom and gate positions are approximate. Source credit © cambridge2000.com, Cambridge 2000 project, P62419373m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [282.31,-1594.1],
+        "view": [276.1748038012234,-1584.9698648639508],
+        "heading": 213.9,
+        "pitch": 0.01256,
+        "vfov": 45.04,
+        "zoom": 1.850663782955181,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.528648172616961
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbee88279539aedc83a84d754b18e3f3e93c7fc1ad8a968a905e32d771609994",
+          "elevation": 6.908648172616961
+        },
+        {
+          "version": "after",
+          "sha256": "685ba289097fd6ce87c8044daeb48205c98dc6c06431350f18654e4706273885",
+          "elevation": 6.90864817261696,
+          "absoluteEye": 8.528648172616961
+        }
+      ]
+    },
+    "streets-bc/cccreception-4x": {
+      "name": "Chesterton Community College reception detail",
+      "targets": [
+        "w1210943698"
+      ],
+      "role": "support",
+      "cameraBlock": "B322-S1",
+      "status": "Zoom control",
+      "note": "Restricted link only. Inspect the glazed entrance and depth of the closed lobby at four times the original magnification. Source credit © cambridge2000.com, Cambridge 2000 project, P62419373m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [282.31,-1594.1],
+        "view": [274.3376249631051,-1586.5210003119741],
+        "heading": 226.449,
+        "pitch": -0.00535,
+        "vfov": 11.836,
+        "zoom": 7.402524620124629,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.528648172616961
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02382302f2814b8c86944f27c5c1eb7374016e7eff7e1e9b506bcc0f702980a8",
+          "elevation": 6.908648172616961
+        },
+        {
+          "version": "after",
+          "sha256": "8e1ac5994658a703d4a40f5b7d91e20652df97b99c2779116e5f67bb17eceef2",
+          "elevation": 6.90864817261696,
+          "absoluteEye": 8.528648172616961
+        }
+      ]
+    }
+  }
+}

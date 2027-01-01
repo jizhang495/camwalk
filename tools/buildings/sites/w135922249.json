@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "147 Green End Road",
+      "address": "147 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6d41dfb2-08fb-460e-bae5-d5dad0a3b098",
+      "windows": "The outer hip, a small tiled bay and the end pair of upper windows appear at the left of the elevated view from No. 143."
+    }
+  ],
+  "issues": [
+    "The survey establishes the hip. Trees and the edge of the image hide much of the ground floor, so the entrance, driveway and rear detailing follow the neighbouring pair."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and ground models show a shared roof over all six homes."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-c7630f53c54fdab8#streets-bu/ger-143"
+  ]
+}

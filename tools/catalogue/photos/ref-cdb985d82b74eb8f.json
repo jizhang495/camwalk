@@ -1,0 +1,49 @@
+{
+  "id": "ref-cdb985d82b74eb8f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/40682f92-0872-4b2c-be84-f936897564ab",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/23a3ca33a/135498674/23a3ca33a080c3fa093e489baecccc9a.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d5462209fe3d4359e97efc64b37813a4dac28fbdb30ce42c5220e35d80b43ad",
+  "width": 1023,
+  "height": 768,
+  "views": {
+    "streets-ce/occ38": {
+      "name": "Cranesbill Close · white garage and timber panel",
+      "targets": [
+        "w868696715",
+        "w868696714"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The house number, right-hand projection and drainpipe place No. 38 relative to its neighbour. Perspective correction is likely and bins hide some of the lower wall. Source credit 38 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-214.151064,-3231.820142],
+        "view": [-207.35179086191067,-3240.4671001237366],
+        "heading": 38.178666,
+        "pitch": 0.165947,
+        "vfov": 56.97871,
+        "zoom": 1.4138668698831607,
+        "viewSize": [1023,768],
+        "eyeHeight": 1.725200288289665,
+        "eyeY": 9.236194
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d59ce7908e2d6f830f0f6ad9e4255899bcbd947ed814e7823107a4b3740a3ec",
+          "elevation": 7.510993711710334,
+          "absoluteEye": 9.236194
+        },
+        {
+          "version": "after",
+          "sha256": "9acc9aa2143c9bbf19ee5ac4407982c35de0b14780354038cdde2b9b9e43594a",
+          "elevation": 7.510993711710334,
+          "absoluteEye": 9.236194
+        }
+      ]
+    }
+  }
+}

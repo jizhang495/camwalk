@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "190A Green End Road",
+      "address": "190A Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.geograph.org.uk/photo/4270377",
+      "windows": "The smaller gable is set behind the shop and faces the side drive. Some pale upper brickwork and a lower opening are visible beyond the downpipe."
+    }
+  ],
+  "issues": [
+    "The entrance, number of openings and position of the rear wall are estimates. The drive is kept clear beside the private flats. No proposed bungalow behind the property has been added."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s26858/131706FUL%20-%20Report.pdf#page=1",
+      "description": "The council describes the rear and first-floor flats, access drive and yard at No. 190."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260107/179/T7IQB4DXHXZ00/pecxc5vk4w4m9j7j.pdf#page=11",
+      "description": "The October 2025 ecological appraisal confirms a mixture of paved and loose surfaces beside the property."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "A lower ridge is visible behind the main shop roof in the height survey."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

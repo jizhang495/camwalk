@@ -1,0 +1,33 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/65acdff5-9928-4800-a168-0e96cb02dad1",
+      "description": "8 Chariot Way, Cambridge via Rightmove. Undated. The upper glass rail, party-wall coping and dark door at No. 8 line up from the inside of the bend. No. 6 is cut off by the right edge. Leaves hide part of the neighbouring bay at left. Wide-angle perspective leaves the nearest porch approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206628",
+      "description": "OpenStreetMap footprint of w262206628."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26115693",
+      "description": "The pedestrian route follows the curve of the eight house fronts between the two apartment buildings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 8 Chariot Way. The buff portal carries a dark pair of glazed doors with a glass guard. A high brick fin protects the right of the setback terrace. A low curb and ironwork turn in around the open path to the porch.",
+    "Perspective and the projecting cheek compress the paired small lights. The ridge, chimney and fenced rear garden follow the shared curve. The private front door stays closed."
+  ],
+  "photoViews": [
+    "ref-9f7be60909803df2#streets-cg/och8"
+  ]
+}

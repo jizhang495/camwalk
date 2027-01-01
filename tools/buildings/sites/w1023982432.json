@@ -5,12 +5,24 @@
       "address": "28 Newnham Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5296559",
       "windows": "John Sutton's view of 28 February 2017 shows the white front with one arched window on each floor, the narrow doorway, the slate mansard with its raised brick end and the white dormer with dark cheeks. https://www.geograph.org.uk/photo/7097621 (16 February 2022) shows the front from the south."
+    },
+    {
+      "name": "Street door and single-pane window",
+      "address": "28 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://rah.co.uk/property/newnham-road-cambridge/",
+      "windows": "The neighbouring sale listing for No. 30 shows a recessed dark glazed door with a light tiled threshold, a blue-grey blind in the lower window and a single upper pane. The dormer and eaves continue across the two houses. Undated."
     }
   ],
   "issues": [
     "The conservation appraisal of West Cambridge calls the front stucco. The view of 2017 shows painted brick, and the model follows it.",
-    "The panes of the sashes and the door leaf are estimates, because every view is oblique.",
-    "No view shows the rear and its addition. They are estimates."
+    "Depth of the recess, proportions of the glazed panels and blind spacing are estimated from the front views. The threshold remains private.",
+    "No view shows the rear and its addition. They are estimates.",
+    "Redmayne Arnold & Harris show two chimney pots behind this part of the mansard. The exact rear position and stack height are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  }
 }

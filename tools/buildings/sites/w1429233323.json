@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Rugby Club fitness extension",
+      "address": "Grantchester Road, Newnham",
+      "source": "https://democracy.cambridge.gov.uk/documents/s72987/25_04442_S73_Rugby_Club%20final.pdf#page=4",
+      "windows": "High lights, framed wall bays and a connecting lobby are estimates. No current direct photograph of the extension has been confirmed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s72987/25_04442_S73_Rugby_Club%20final.pdf#page=4",
+      "description": "Cambridge City Council, committee report 25/04442/S73, section 3. Permission 25/00607/FUL, 17 July 2025, covers an aluminium-framed gym. Condition 4 limits use to rugby club players."
+    },
+    {
+      "url": "https://cambridge.gov.uk/news/2026/07/01/planning-committee-1-july",
+      "description": "Cambridge City Council, 1 July 2026. The planning committee refused the application to extend gym use to the public."
+    },
+    {
+      "url": "https://appeal-planning-decision.service.gov.uk/comment-planning-appeal/appeals/6007602",
+      "description": "Planning Inspectorate, appeals 6007602 and 6007605, 10 November 2026, paragraphs 12 and 25. The inspector confirmed the new gym, grandstand, hoardings, floodlights and goalposts. No evidence of the proposed padel courts being built yet."
+    },
+    {
+      "url": "https://www.outtrain.co.uk/gym",
+      "description": "Training provider’s class and booking information. These arrangements do not establish public access."
+    }
+  ],
+  "issues": [
+    "The mapped fitness centre w1429233323 adjoins the clubhouse at its southern end. The 2022 Environment Agency TL4055 surface and the contractor’s earlier changing wing image predate it. Retain the mapped footprint. Height, cladding colour and openings have low confidence. No public entry."
+  ]
+}

@@ -3,10 +3,36 @@
     {
       "name": "29 Magdalene Street",
       "source": "https://commons.wikimedia.org/wiki/File:29_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Smb1001’s photograph of 14 August 2022 shows three sashes in red frames over a white board with the number 29, a small-paned shop window, a pair of red doors, a second window and a second red door. Jo and Steve Turner’s view of 9 July 2016 shows the same openings. https://www.geograph.org.uk/photo/6822109"
+      "windows": "Smb1001’s photograph of 14 August 2022 shows three sashes in red frames over a white board with the number 29, a small-paned shop window, a pair of red doors, a second window and a second red door. Jo and Steve Turner’s view of 9 July 2016 shows the same openings. https://www.geograph.org.uk/photo/6822109 The 2022 photograph and the current operator’s view show AUDIO VISUAL CONSULTANCY. https://avc.digital/pages/cambridge-store"
     }
   ],
   "issues": [
-    "Grade II, list entry 1126160. The board keeps its number and no trading name. The rear wall, the end towards Cross Keys Yard and both chimney stacks are estimates. Eaves and ridge follow the 2022 lidar surface."
+    "Grade II, list entry 1126160. The existing jetty, sashes and roof follow the photographs and 2022 lidar. The rear, Cross Keys Yard end and stacks remain estimates.",
+    "The older Bang & Olufsen fascia is visible in the July 2016 photograph. The operator’s undated view shows a dark projecting sign, narrow vertical panels and the display of screens and speakers. The bay contents and room depth beyond the display are estimated. Retail details at https://www.devialet.com/en-us/store/audio-visual-consultancy-cambridge-1219/",
+    "The two doors stay closed. The yard opening and footway are unchanged."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:29_Magdalene_Street,_Cambridge.jpg",
+      "photographer": "Smb1001",
+      "date": "2022-08-14",
+      "description": "No. 29 with its timberwork, red bars and white lettered board."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0799/5601/7477/files/Cambridge_Store_480x480_6a4c9145-00f2-44dd-8660-73bce70153e0.jpg?v=1738422018",
+      "description": "Audio Visual Consultancy. Narrow timber uprights, white lettering on the blade and fitted shop."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-153709257#streets-cf/ms-pickerel",
+    "ref-b78c54a5b0466581#streets-cf/ms-audio",
+    "ref-b78c54a5b0466581#streets-cf/ms-audio-4x"
   ]
 }

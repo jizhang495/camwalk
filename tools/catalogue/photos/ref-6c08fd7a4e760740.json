@@ -1,0 +1,81 @@
+{
+  "id": "ref-6c08fd7a4e760740",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Chadwick",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b1c052d505347a9b157b9b75d39581ea3f3f4925ada4f3930a9966f6b8f92d2",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bc/wbp-chadwick": {
+      "name": "Chadwick House, Barton Road side",
+      "targets": [
+        "w117302165"
+      ],
+      "cameraBlock": "B617-06",
+      "fit": "estimated",
+      "note": "The middle photograph in the first row on page 8 of the college guide issued in November 2026. No exposure date. The dark garage opening at the right, red end gable and two stacks identify this front. Use the eaves, side wall, door and garage opening to estimate the lens. Paving levels and the exact camera height are uncertain. Refit on the lawn side of the hedge. The game terrain here is 6 cm below the public path. The eye is 1.62 m above the grass. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1077.482,741.533],
+        "view": [-1081.5106552992152,731.2972813403208],
+        "heading": 338.516,
+        "pitch": 0.13167,
+        "vfov": 42.7999,
+        "zoom": 1.9579927271052817,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.6199880240559512,
+        "eyeY": 6.940875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb73deb1b63d72c95397a7a525b9ce30394c9cc5cba27b26c1271df1e9724d0f",
+          "elevation": 5.320886975944049,
+          "absoluteEye": 6.940875
+        },
+        {
+          "version": "after",
+          "sha256": "255b6beb6c0a5d0dcd8ad5c6091012ad43521a5ff8790d504a921cbe46aec8f3",
+          "elevation": 5.320886975944049,
+          "absoluteEye": 6.940875
+        }
+      ]
+    },
+    "streets-bc/wbp-chadwick-4x": {
+      "name": "Chadwick House, Barton Road side at 4×",
+      "targets": [
+        "w117302165"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "The middle photograph in the first row on page 8 of the college guide issued in November 2026. No exposure date. The dark garage opening at the right, red end gable and two stacks identify this front. Use the eaves, side wall, door and garage opening to estimate the lens. Paving levels and the exact camera height are uncertain. Same eye and heading, central 4× crop. Refit on the lawn side of the hedge. The game terrain here is 6 cm below the public path. The eye is 1.62 m above the grass. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1077.482,741.533],
+        "view": [-1081.5106552992152,731.2972813403208],
+        "heading": 338.516,
+        "pitch": 0.13167,
+        "vfov": 11.1912,
+        "zoom": 7.831999040148161,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.6199880240559512,
+        "eyeY": 6.940875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac212c9d1c9b60530f7618178f47bc04b08cff1b9ef66eeee6506f6c801b7a46",
+          "elevation": 5.320886975944049,
+          "absoluteEye": 6.940875
+        },
+        {
+          "version": "after",
+          "sha256": "cc6f274c678bdfc3a586f8c6f42efaaa96de72705ff38c20d5098b3f863b0e18",
+          "elevation": 5.320886975944049,
+          "absoluteEye": 6.940875
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7b9ea01e-c584-4cc8-a2b2-67ec92dc838f",
+      "description": "14 Iceni Way, Cambridge via Rightmove. Undated. Porches at the bend and a distant view of the rear lean-to roofs, garden walls and timber gates."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262289385",
+      "description": "Mapped footprint of w262289385. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 14 Iceni Way. Plum door at the bend under a deep white truss with central upright and diagonal braces. The left return has no flanking window in the source. Restored the garden rail and clipped verge.",
+    "Roof pitch and rear openings estimated. The hedge line and gate dimensions are approximate. No residential access."
+  ],
+  "photoViews": [
+    "ref-18a803b05ae14264#streets-ca/oie14"
+  ]
+}

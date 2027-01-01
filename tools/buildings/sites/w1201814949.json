@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "226–238 Osprey Drive",
+      "address": "226–238 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d77f24cd-f376-44bf-8a4c-2780c5759439",
+      "windows": "Four storeys. Three recessed balconies across the end, four narrow vertical window bays on the return and a lower service door under an outdoor gallery."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d77f24cd-f376-44bf-8a4c-2780c5759439",
+      "date": "2026-04-24",
+      "description": "Rightmove · 226 Osprey Drive, Cambridge. Exposure date from EXIF. The taller corner with three tall recessed openings facing the green, slim windows, return wings and the tree outside the entrance. Grey block paving, black lamp and several bollards in the foreground."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e86dd716-d20d-4298-ac03-fd69a3cba3c8",
+      "date": "2025-11-28",
+      "description": "Rightmove · 240 Osprey Drive, Cambridge. Exposure date from EXIF. Street view between the pair on the bend and the tall apartment building. A low garden wall ends in black railings, with the entrance path on the left under a dark canopy."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+      "date": "2025-06-06",
+      "description": "John Sutton, Geograph 8065741, CC BY-SA 2.0. From the grass verge near Deacon Drive. The stepped parapets and loggias run towards the tall corner at Shepherd’s Green. Low front walls and iron railings flank the black footway. Young trees spell out the grassy margin."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The original four storeys marked the corner well. They met in a single red wall with a hipped roof, white square windows and a door in the narrow end. Retain the height and the crossing but expose the deep balcony openings.",
+    "Two adjoining wings follow the April and November views. The long front steps 2.92 m behind the corner and extends 3.03 m farther south than the original outline. The rear depth is inferred. The two footprints used for collision leave about 1.19 m between this wing and No. 240. The 2022 surface predates the finished roofs.",
+    "The black light, low railings and four timber posts follow the view from the crossing. Positions and heights are estimates. The gaps on w1255736806 and the crossing between w500805698 and w1021983267 stay open.",
+    "Private flats. The small hall behind the closed entrance screen, curtains, balcony doors and rear windows are estimates. The entrance does not admit walkers."
+  ],
+  "photoViews": [
+    "ref-29c052e2c04ad540#streets-cd/ospreycorner",
+    "ref-756c00bcac5278b6#streets-cc/meadow240"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "references": [
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2026/07/HE_Prospectus2027_WEB.pdf#page=30",
+      "description": "Cambridge Regional College, Higher Education Prospectus 2027/28, PDF p. 30. The wider view shows the glass return, steel sunshade, banner on the recessed buff wall and concrete seats with reflective ends."
+    },
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2025/08/Adult_Student-Handbook-2025-26.pdf#page=4",
+      "description": "Cambridge Regional College, Adult Learners Handbook 2025–26, PDF p. 4. The entrance photograph shows the teal fascia below the high timber canopy, dark frames, glass doors and short metal posts."
+    },
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2025/08/Adult_Student-Handbook-2025-26.pdf#page=6",
+      "description": "Cambridge Regional College, Adult Learners Handbook 2025–26, PDF p. 6. The photograph shows the change in counter height, wood trim, clear screen, teal wall, wall display, waiting seats and suspended light."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/wp-content/uploads/2025/10/CRC_Hiring-List_25_WEB.pdf#page=5",
+      "description": "Cambridge Regional College, 2025 campus hire guide, PDF p. 5. The plan places reception at the junction of A and B, with the sports halls on the eastern side."
+    },
+    {
+      "url": "https://www.camre.ac.uk/about/our-locations/cambridge-campus-location/",
+      "description": "Cambridge Regional College directs visitors to report to reception and register vehicles on arrival."
+    },
+    {
+      "url": "https://capturingcambridge.org/places-in-south-cambridgeshire/milton/cambridge-regional-college-crc/",
+      "description": "Capturing Cambridge identifies Powell and Moya as the architects of the first two phases of the campus, built in 1991–95."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The college photographs have no confirmed capture date. The entrance follows the mapped path, with the covered walk to Block A kept clear. The position within the two blocks, precise bay spacing and sign text are estimates.",
+    "The planting along the recessed garden follows the mapped edge of Block B. The locations of the concrete seats, paving strips and short metal posts are approximate. Their positions keep the diagonal path and turn under Block A clear.",
+    "The desk is visible behind closed doors. The two counter heights follow the handbook photograph. Its orientation, the glazed lobby and room depth are inferred. The office and teaching areas remain private. No new indoor route is open.",
+    "Environment Agency TL4560 samples distinguish the lower wings around the court from the higher roof and glazing to the north. The measured opening differs from the map. The model retains the mapped quadrangle. Window runs, the roof edges and rear elevations are approximate."
+  ],
+  "photoViews": [
+    "ref-75ebaa1946faa802#streets-ca/cy-crc-approach",
+    "ref-9bcdb43e08437060#streets-ca/cy-crc-desk",
+    "ref-b0c078450b3677a1#streets-ca/cy-crc-front"
+  ]
+}

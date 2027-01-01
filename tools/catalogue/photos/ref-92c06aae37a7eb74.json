@@ -1,0 +1,51 @@
+{
+  "id": "ref-92c06aae37a7eb74",
+  "url": "https://www.cambridgeprivatetutors.co.uk/perse-entrance-exam",
+  "aliases": [
+    "https://static.wixstatic.com/media/d89fe7_968e058f2dac4788b8750b57b6d9d087~mv2.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0a0863b57b52c67059065fa94b6fa2f82c5696f2d5c28da689ae27b107b67cfa",
+  "width": 600,
+  "height": 600,
+  "views": {
+    "streets-bj/perse-drive": {
+      "name": "The Perse · drive towards the hall",
+      "targets": [
+        "w1513761944"
+      ],
+      "context": [
+        "w4235911"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "Telephoto view along the private drive towards the east elevation, matched to the spire base, principal gable and low eaves. Use the foliage, clipped borders and unobstructed forecourt as context. The temporary parking signs and rail cannot be dated. Source credit Cambridge Private Tutors · Perse entrance exam.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1558.497,2505.368],
+        "view": [1548.2694727902597,2509.4174057803607],
+        "heading": 248.3998,
+        "pitch": 0.087534,
+        "rollDeg": -0.041,
+        "vfov": 14.7419,
+        "zoom": 5.93163565216627,
+        "viewSize": [880,880],
+        "eyeHeight": 1.62,
+        "eyeY": 11.278972238242627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c31fc71060178c183d5a06cc7f30d0627455346d7a4cc28a88d80cb2407f1a31",
+          "elevation": 9.658972238242626
+        },
+        {
+          "version": "after",
+          "sha256": "b6552eada06cf2cb87841159ab72f1c6f8d34fad4a825fbb55c1ed0e945ed4d3",
+          "elevation": 9.658972238242626,
+          "absoluteEye": 11.278972238242627
+        }
+      ]
+    }
+  }
+}

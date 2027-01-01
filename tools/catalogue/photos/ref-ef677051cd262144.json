@@ -1,0 +1,51 @@
+{
+  "id": "ref-ef677051cd262144",
+  "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2022/10/The-Pavilion3.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6255f787f618f2802f406dd34f809008a0981d5a46d6853a9c470648d5fc792c",
+  "width": 640,
+  "height": 478,
+  "views": {
+    "streets-cf/fdclub": {
+      "name": "The club room overlooking the pitch",
+      "targets": [
+        "w94342171"
+      ],
+      "role": "support",
+      "context": [
+        "w94342170",
+        "w305516903",
+        "w367700625"
+      ],
+      "cameraBlock": "B202",
+      "status": "Supplementary view",
+      "note": "Third photo on the same page. Match the double door, round fanlight, blue court post through the glass, heaters and stored chairs. Supplementary view from the private room. Ordinary players see it through closed glazing. Source credit Fen Ditton Parish Council · The Pavilion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3554.9768,-2173.7735],
+        "view": [3544.3950984603184,-2176.778095234819],
+        "heading": 285.8515,
+        "pitch": -0.09694,
+        "vfov": 56.07842,
+        "zoom": 1.440752718493868,
+        "viewSize": [1024,765],
+        "eyeHeight": 1.6434387360542928,
+        "eyeY": 8.8062
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f497ec97f4a0bb169e28cdc2315c4ff056200fa3a5e656be7ccdca2ecf7deeaf",
+          "elevation": 7.162761263945708,
+          "absoluteEye": 8.8062
+        },
+        {
+          "version": "after",
+          "sha256": "5d70cb924a4964eb03a551a39674e6ac6be0afd207b7b00195da0d2f50b1dcf7",
+          "elevation": 7.162761263945708,
+          "absoluteEye": 8.8062
+        }
+      ]
+    }
+  }
+}

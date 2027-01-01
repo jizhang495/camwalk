@@ -1,0 +1,50 @@
+{
+  "id": "ref-813bf1d17b5c43fa",
+  "url": "https://lid.zoocdn.com/u/2400/1800/304c573845855c115abdc80ebb7285edba6c8862.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "858888100f857da61829dee8c61deba7a280e70191f1d79b09fb399ffbc8d25c",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "streets-ce/fdquarry": {
+      "name": "The arched porch at No. 11 and the flank of No. 13",
+      "targets": [
+        "w211733122",
+        "w211733108"
+      ],
+      "context": [
+        "w211733118",
+        "w98957831"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Public exterior photograph. The original listing now links to a search page. Compare the curved arch, decorative brickwork, broad chimney and the profile of the lighter house beyond. The camera is on the garden side of the hedge. Source credit Zoopla · Horningsea Road, sales listing 62854307.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3845.7149,-1894.9479],
+        "view": [3837.4920023461736,-1902.2543323835025],
+        "heading": 311.6226,
+        "pitch": 0.20324,
+        "vfov": 69.28804,
+        "zoom": 1.1104775131749787,
+        "viewSize": [1092,728],
+        "eyeHeight": 1.6516275148272488,
+        "eyeY": 10.3162
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "089f5846c8049075a859121ab47db1b88fb1562551f6fda5f04e57029e086142",
+          "elevation": 8.664572485172751,
+          "absoluteEye": 10.3162
+        },
+        {
+          "version": "after",
+          "sha256": "9322c2fc19ac8f9fc79864ae101757fed105181f94d2c9ae126fefd4969d3792",
+          "elevation": 8.664572485172751,
+          "absoluteEye": 10.3162
+        }
+      ]
+    }
+  }
+}

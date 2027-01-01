@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "9 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/77f86121-2026-46c1-9f6b-9813d28e1e3e",
+      "windows": "The door and thin upper light are visible behind the low fence. The ridge and centre stack tie this front to 10."
+    },
+    {
+      "name": "9 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9852b16d-0806-4708-abd5-6b55cf4a8f3f",
+      "windows": "The elevated view in the January 2024 advert shows the green and blue doors at 7 and 8 and the left edge of 9 behind the brown picket fence."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The January 2024 advert for 8a helps locate this end of the pair. A photograph dated 20 January 2025 in the March 2025 advert for 10a shows the porch and garden in closer detail. The fence ends are estimates."
+  ],
+  "photoViews": [
+    "ref-6d518a1ed36d9fad#streets-bz/whitehill-close-10a"
+  ]
+}

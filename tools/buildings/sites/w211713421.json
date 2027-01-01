@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "1 High Street",
+      "address": "1 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "windows": "The hipped slate roof steps down over a narrow side range next to the junction. Two upper openings face the crossing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "The appraisal records a later twentieth-century brick and slate house on the corner, beside an altered nineteenth-century house with modern casements. The two photographs on the left show the roof outlines and hedge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "The more recent view from the east shows the hedge at the entrance to High Street and the brick wall beside the approach to Ancient Shepherds. Only a small part of the houses is visible. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first view at the junction showed two full floors across every projection. The existing slate colour and hipped main roof fit the council view. The lower ranges, dark window frames and hedge wrapping around the corner were missing.",
+    "The hedge masks most of the entrance and garden. Openings away from the corner are estimates, and the street furniture in the older photograph may have changed.",
+    "The main hip and low return follow the 2022 Environment Agency surface and the mapped outline. No public access to the house."
+  ],
+  "photoViews": [
+    "ref-1f3110b3d938687c#streets-by/fdcorner",
+    "ref-649b8d4a28309dac#streets-by/fdjunction"
+  ]
+}

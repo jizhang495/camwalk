@@ -1,0 +1,57 @@
+{
+  "id": "geograph-7346129",
+  "url": "https://www.geograph.org.uk/photo/7346129",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "102fd3cb5b74cec3d4c59c1749c733d6d065c28d258ebea103556d9116dfe932",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/61/7346129_d064cf59.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-bw-current/fdwalled": {
+      "name": "Walled Cottage opposite Ancient Shepherds",
+      "targets": [
+        "w677150656",
+        "w677150657",
+        "w211713399"
+      ],
+      "context": [
+        "w3702267",
+        "w211724292",
+        "w211724327",
+        "w211736230"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Fit the western corner of the banded front and the white window frames on the right. The restaurant chimney and dormers constrain the perspective. The image predates the restaurant refurbishment and work at Nos. 4 and 6.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3799.2781,-1826.6131],
+        "view": [3788.337018104397,-1827.7500815098354],
+        "heading": 275.9328,
+        "pitch": -0.05338,
+        "vfov": 44.99161,
+        "zoom": 1.852874917141962,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5941772617658145,
+        "eyeY": 9.1306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef5a8421b4585e3dc714a21d71ab863cb7344d7fb3bb2cbf48cd443c1f5d0f1d",
+          "elevation": 7.536422738234185,
+          "absoluteEye": 9.1306
+        },
+        {
+          "version": "after",
+          "sha256": "cf3eda846ef3ecb9d46d3d6d147de1123c2354c525524da19c0aadc02847f7fa",
+          "elevation": 7.536422738234185,
+          "absoluteEye": 9.1306
+        }
+      ]
+    }
+  }
+}

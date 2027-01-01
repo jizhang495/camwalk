@@ -1,0 +1,53 @@
+{
+  "id": "ref-b936565a7e5963e2",
+  "url": "https://www.thegrantchestergreenman.com/events-and-parties/",
+  "aliases": [
+    "https://www.thegrantchestergreenman.com/wp-content/uploads/2024/11/IMG_2357-2-scaled.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1d594dc9962e476e0462287fbf98232bbd3f7df3ae04b7b23b6230b2f1c6504b",
+  "width": 2560,
+  "height": 1707,
+  "views": {
+    "streets-ce/gc-foot-gate": {
+      "name": "Grantchester · Green Man garden towards The Footpath",
+      "targets": [
+        "w337007266"
+      ],
+      "context": [
+        "w1259660901",
+        "w108883385"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Undated reverse from the pub’s Events and Parties page. The file is hosted under November 2024. Low viewpoint estimated from the fence lines, paving joints, gate width and cottage stack. The trellis, light fittings and open parasols supplement the June 2023 view. Source credit The Grantchester Green Man · Events & Parties · garden looking east.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1458.33572,2681.71048],
+        "view": [-1447.3379733640372,2681.933120812003],
+        "heading": 91.15975,
+        "pitch": -0.00598,
+        "rollDeg": -0.29984,
+        "vfov": 61.7074,
+        "zoom": 1.2844643424167594,
+        "viewSize": [1280,854],
+        "eyeHeight": 0.9291583346581405,
+        "eyeY": 11.48581
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3aaa32423ef26e35dea904113d11578459297ebeb03f2b714b8d9cd84a169a1a",
+          "elevation": 10.55665166534186,
+          "absoluteEye": 11.48581
+        },
+        {
+          "version": "after",
+          "sha256": "335ac0dd98905322d1be05845d995cc9c34f7fc96f88e03e8e4f3a464ad796c4",
+          "elevation": 10.55665166534186,
+          "absoluteEye": 11.48581
+        }
+      ]
+    }
+  }
+}

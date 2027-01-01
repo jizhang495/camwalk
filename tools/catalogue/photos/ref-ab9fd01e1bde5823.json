@@ -1,0 +1,49 @@
+{
+  "id": "ref-ab9fd01e1bde5823",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3b353cbb-3958-47a4-b7b9-a22718fa504a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/112707e89/113169425/112707e8993ebddf10f8f0d390716e4c.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e1c4dc094b11b7aa381395fb314c9efed8b5636e0179ca8365d68b9be437417",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/oie2": {
+      "name": "Iceni Way · signed corner opposite Chariot Way",
+      "targets": [
+        "w262226505",
+        "w262226506"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Elevated street angle estimated from the break in the cream finish. The cedar middle bay, gable copings and eaves of No. 2 fix the right corner. The pale green base of No. 4 and intervening parking gap are on the left. Source credit 2 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-17.262088,-3226.230334],
+        "view": [-27.864856808010355,-3223.300949490605],
+        "heading": 254.55533,
+        "pitch": 0.098661,
+        "vfov": 49.930809,
+        "zoom": 1.6481354651256401,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.895998304358004,
+        "eyeY": 9.942056
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "045d6c251351bf02693b57ec65ef4f96a77bd3a2a172b6222bc7129741a36b5f",
+          "elevation": 7.046057695641995,
+          "absoluteEye": 9.942056
+        },
+        {
+          "version": "after",
+          "sha256": "ea7f021f7579e0b9202abb2e94527855caba9742ee0ff9b79fb62827cb86f518",
+          "elevation": 7.046057695641995,
+          "absoluteEye": 9.942056
+        }
+      ]
+    }
+  }
+}

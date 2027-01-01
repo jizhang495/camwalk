@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/61260df6-6ec3-478b-970b-a8f4086615b7",
+      "description": "4 Aster Way via Rightmove. Undated. Oblique view of the gable and the door facing the turn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596837",
+      "description": "Mapped footprint of w262596837. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 2 Sweetpea Way. The wide house has a low continuous ridge along the street. The older view from Aster Way catches a red end and a strip of pale cladding beyond the white corner. The survey separates this roof from the much lower garage to the rear.",
+    "The overlap at the left of the photograph is small. The dark frames, precise bay width and lower garden layout use the nearby houses as a guide. Only the exterior is modelled."
+  ]
+}

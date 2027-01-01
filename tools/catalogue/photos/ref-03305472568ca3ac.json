@@ -1,0 +1,92 @@
+{
+  "id": "ref-03305472568ca3ac",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/BHO_2om3fUSsApWCRHfqZA.pdf#page=1",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/BHO_2om3fUSsApWCRHfqZA.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d26e9127d228884ad4918c777c50d13222e40b6072c643781669227a4565540",
+  "width": 1410,
+  "height": 997,
+  "views": {
+    "streets-by/hurst40": {
+      "name": "40 and 38 Hurst Park Avenue, both gables and entrances",
+      "targets": [
+        "w170739151"
+      ],
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. The agent's brochure is undated. Front approach from the left drive, paired arches, partly glazed return, red diamond and leaded bay lights. Fit to each gable, the two arch heads, brick course and side eaves. The PDF page has a footer overlaid. Source credit Redmayne Arnold & Harris, 40 Hurst Park Avenue, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [722.81,-1822.09],
+        "view": [733.2851386168983,-1825.4473011418047],
+        "heading": 72.22925,
+        "pitch": 0.024369,
+        "rollDeg": 0.3698,
+        "vfov": 45.164694,
+        "zoom": 1.8449867117634478,
+        "viewSize": [1410,997],
+        "eyeHeight": 1.875148391890523,
+        "eyeY": 9.6283
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "58b24fbfac02edf6bc2deadb4c984e69f94e5b9a1793f295e9c11c95f4e26d86",
+          "elevation": 7.7531516081094765,
+          "absoluteEye": 9.6283
+        },
+        {
+          "version": "after",
+          "sha256": "48330ef355cc330bd80cdd3b1b9199f314a1943082f6b133477a52eab2192fe4",
+          "elevation": 7.7531516081094765,
+          "absoluteEye": 9.6283
+        }
+      ]
+    },
+    "streets-by/hurst40-4x": {
+      "name": "40 Hurst Park Avenue, leaded lights and white bay returns",
+      "targets": [
+        "w170739151"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970"
+      ],
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Identical camera at fourfold magnification. Check the canted bay, framing bars and brick arch at the left-hand entrance. Both homes remain private. Source credit Redmayne Arnold & Harris, 40 Hurst Park Avenue, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [722.81,-1822.09],
+        "view": [733.2851386168983,-1825.4473011418047],
+        "heading": 72.22925,
+        "pitch": 0.024369,
+        "rollDeg": 0.3698,
+        "vfov": 11.871952,
+        "zoom": 7.379946969921873,
+        "viewSize": [1410,997],
+        "eyeHeight": 1.875148391890523,
+        "eyeY": 9.6283
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "373c909210f450ebd0d1cf0eb824528ce2dcf4257f2c5fdd5de43037e1e0c7ae",
+          "elevation": 7.7531516081094765,
+          "absoluteEye": 9.6283
+        },
+        {
+          "version": "after",
+          "sha256": "5ec3acbf9866c3a39d818da8041c07fed033b7d66d86d246dea5dee7d291dfe5",
+          "elevation": 7.7531516081094765,
+          "absoluteEye": 9.6283
+        }
+      ]
+    }
+  }
+}

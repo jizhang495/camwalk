@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 26 Badminton Close, 12 December 2016, EXIF",
+      "source": "https://www.rightmove.co.uk/house-prices/details/26c83e80-b2de-46aa-8709-71ef91c0138e",
+      "windows": "White horizontal boarding and red brick piers surround three-light windows. The white front door and the garage have one continuous fascia. Low clipped evergreens run beside the lawn.",
+      "address": "26 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The flat extension at the entrance sits beside a taller ridge at about 7.3 m. The adjacent side room is nearer the kerb."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The archive establishes the house in December 2016, before the adjacent planning consent. Tree heights and locations are estimates. The garage is closed."
+  ],
+  "photoViews": [
+    "ref-9e056d0729f8adbf#streets-cd/pbad26"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "31 Frank’s Lane",
+      "address": "31 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d64fee1c-0ff3-4345-92cb-15718b75ca3f",
+      "windows": "Brown brick contrasts with No. 29. The front door and a narrow light sit by the open side passage. The canted bay has white framing and a small hipped roof."
+    }
+  ],
+  "issues": [
+    "The photograph shows the gravel forecourt between a low white wall and timber edging. The paving limits, side fence height and small rear room are approximate. Access remains private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-a3bcb8d1a1b66c85#streets-cg/ger-franks-31"
+  ]
+}

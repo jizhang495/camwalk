@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "140 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8b32b318-c722-4e29-80bd-c9c20851f28a",
+      "windows": "The view listed under 140a shows a white gabled porch, three unequal upper windows, a blue car on a broad concrete drive and two low brick stores with a timber gate between."
+    },
+    {
+      "name": "Whitehill Road flats",
+      "source": "https://democracy.cambridge.gov.uk/documents/s40316/171579FUL%20-%20Report.pdf",
+      "windows": "Council report 17/1579/FUL describes the red brick and tiled roofs of these postwar pairs and the subdivision of homes into flats. The proposal does not establish the current interior of this property."
+    },
+    {
+      "name": "140a Whitehill Road",
+      "source": "https://www.rightmove.co.uk/properties/162898493",
+      "windows": "The Bush & Co page dates the listing to June 2025. The photograph itself is undated."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph is undated. The map records the lower number 140, and the listing does not establish a separate external door for each flat. The partition and rear are unassessed."
+  ],
+  "photoViews": [
+    "ref-4b9b2d24e40b45ce#streets-bp-current/whitehill-140a"
+  ]
+}

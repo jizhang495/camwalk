@@ -1,0 +1,50 @@
+{
+  "id": "ref-1f744110f593e2f1",
+  "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2022/10/The-Pavilion1.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "65dee50ff96841fda949f7a0e98c3f13b418bb968b17dcc34d1edf16c07ef5a3",
+  "width": 640,
+  "height": 478,
+  "views": {
+    "streets-cf/fdpavilion": {
+      "name": "The covered walk and the white doors",
+      "targets": [
+        "w94342171"
+      ],
+      "context": [
+        "w94342170",
+        "w305516903",
+        "w367700625"
+      ],
+      "cameraBlock": "B202",
+      "fit": "estimated",
+      "note": "First photo on the Parish Council pavilion page. Compare the brow of the long tiled roof, timber posts, yellow stock and round fanlight. Later repairs are uncertain. Source credit Fen Ditton Parish Council · The Pavilion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3542.96,-2184.6164],
+        "view": [3551.2665143039767,-2177.4051712477117],
+        "heading": 130.9626,
+        "pitch": -0.00485,
+        "vfov": 41.25502,
+        "zoom": 2.0384680204464503,
+        "viewSize": [1024,765],
+        "eyeHeight": 1.8134018702387795,
+        "eyeY": 8.6269
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5cd5de30f03598577ee9da4d0b385580d5662d79eaa2d698bbfe8cf4a2df8678",
+          "elevation": 6.81349812976122,
+          "absoluteEye": 8.6269
+        },
+        {
+          "version": "after",
+          "sha256": "8daee58f70c56fed627213e5fa473d10b0ae438bc3e21ccf2c436f8767da2ba1",
+          "elevation": 6.81349812976122,
+          "absoluteEye": 8.6269
+        }
+      ]
+    }
+  }
+}

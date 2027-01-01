@@ -1,0 +1,102 @@
+{
+  "id": "geograph-6128683",
+  "url": "https://www.geograph.org.uk/photo/6128683",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Chesterton,_Kendal_Way_-_geograph.org.uk_-_6128683.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-04-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f88744f9c6abeede70db1f7d6926317d40f3936aecd13e8841b12d631d814e6c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Chesterton%2C_Kendal_Way_-_geograph.org.uk_-_6128683.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-be/kwbend": {
+      "name": "Kendal Way · paired bays at the bend",
+      "targets": [
+        "w131054974",
+        "w430102158",
+        "w131105995",
+        "w430102159"
+      ],
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "Look west towards the near picket and the two facing pairs. Eaves, the exposed ends of the two hips and party wall set position and lens. Route curvature and garden widths estimated. Later alterations are possible.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1977.701,-2111.547],
+        "view": [1967.275816958118,-2115.0563530092104],
+        "heading": 288.6044,
+        "pitch": 0.05064,
+        "rollDeg": -0.3905,
+        "vfov": 31.57603,
+        "zoom": 2.7138427166941645,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.69772781662643,
+        "eyeY": 4.566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e0c2d1a70cefe7ff6150792ddcdc6334d3acda2d5d314e2f5a1168138bba792",
+          "elevation": 2.86827218337357,
+          "absoluteEye": 4.566
+        },
+        {
+          "version": "after",
+          "sha256": "f05ddaf62f03ac6a2cb5667a667a3f5813c8b6f59b645a8e787bb78a3ae79d80",
+          "elevation": 2.86827218337357,
+          "absoluteEye": 4.566
+        }
+      ]
+    },
+    "streets-be/kwbend-4x": {
+      "name": "Kendal Way · paired bays at the bend · 4× detail",
+      "targets": [
+        "w131054974",
+        "w430102158",
+        "w131105995",
+        "w430102159"
+      ],
+      "role": "support",
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "status": "Zoom control",
+      "note": "Look west towards the near picket and the two facing pairs. Eaves, the exposed ends of the two hips and party wall set position and lens. Route curvature and garden widths estimated. Later alterations are possible. Recentered close inspection from the same station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1977.701,-2111.547],
+        "view": [1968.2332677381937,-2117.1471826594097],
+        "heading": 300.6044,
+        "pitch": 0.02,
+        "rollDeg": -0.3905,
+        "vfov": 8.08661,
+        "zoom": 10.855375172843967,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.69772781662643,
+        "eyeY": 4.566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3944a2de8886a087a51298092233e2a1bad8048d34fe5583e9b54d8e114d64f4",
+          "elevation": 2.86827218337357,
+          "absoluteEye": 4.566
+        },
+        {
+          "version": "after",
+          "sha256": "af74e0cf1d67c2c4082518cd3c10d144d72d505077d4afa3c8726b93fcdfbc53",
+          "elevation": 2.86827218337357,
+          "absoluteEye": 4.566
+        }
+      ]
+    }
+  }
+}

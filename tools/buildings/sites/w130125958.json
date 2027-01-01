@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "101 Green End Road",
+      "address": "101 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/069b6d87-f2d8-408b-b849-d942951ef160",
+      "windows": "Two low timber fences flank a light gravel drive. Pale roughcast, a cream door and a flat hood over the angled bay sit below a single chimney on the shared ridge."
+    }
+  ],
+  "issues": [
+    "The EXIF camera date is 11 October 2021. The decorative brickwork and tree position are approximate. The rear elevation is inferred."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-aab1d46fbaae274d#streets-bw-current/ger-101"
+  ]
+}

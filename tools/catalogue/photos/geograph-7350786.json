@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7350786",
+  "url": "https://www.geograph.org.uk/photo/7350786",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "acc70a86d9cb5bf105823a12ea4bccf3e958a4789b4adbd87c4a5460da3512c1",
+  "download": "https://s0.geograph.org.uk/geophotos/07/35/07/7350786_9bd17b3c.jpg",
+  "width": 427,
+  "height": 640,
+  "views": {
+    "streets-by/fdbooth": {
+      "name": "Grade II K6 facing the Old Post Office",
+      "targets": [
+        "w211713413",
+        "w211713411",
+        "n8920619731"
+      ],
+      "context": [
+        "n383712916",
+        "w3702267"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Match the crown and two visible glazed faces against No. 15 and its neighbouring pitched roof. The photographer’s title says Church Street. The caption, current map and Historic England identify the High Street kiosk by the Old Post Office. The position of the kiosk relative to the doorway is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3706.9996,-1860.526],
+        "view": [3710.4403903763273,-1850.0779876729507],
+        "heading": 161.772,
+        "pitch": -0.05679,
+        "vfov": 28.25327,
+        "zoom": 3.048857502562808,
+        "viewSize": [768,1151],
+        "eyeHeight": 1.4408583656430274,
+        "eyeY": 8.9647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a099ce0b99c5e13b986abd6ac16eabba5c6fdf26686a9772b77d602d4d513c4",
+          "elevation": 7.523841634356973,
+          "absoluteEye": 8.9647
+        },
+        {
+          "version": "after",
+          "sha256": "ebe11f3e058289f02422047124d9b8af0c859f0bd3c4ac9f065a8f4a0220ece7",
+          "elevation": 7.523841634356973,
+          "absoluteEye": 8.9647
+        }
+      ]
+    }
+  }
+}

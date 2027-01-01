@@ -1,0 +1,109 @@
+{
+  "id": "geograph-7562211",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7562211"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4a3f24e6395741dbd9cb79c4aae2e2f026e10cdce5b8f55517dbaf69d037d742",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cd/pax2": {
+      "name": "Avalon Way from the meadow path",
+      "targets": [
+        "w389552511",
+        "w389552514",
+        "w389552517",
+        "w389550489"
+      ],
+      "context": [
+        "w453551419",
+        "w453548760",
+        "w453548761",
+        "w453551420",
+        "w389548168",
+        "w449183914"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "From the path by the hedge, July 2023. The unequal pale roof levels, two main dormers and lower single dormer on each linking wing distinguish these houses. The hedge clips No 20. The four ridges and the start of Otter Close set the fit. The near edge of the gravel path constrains the lateral camera position. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-931.456,3433.869],
+        "view": [-921.3408280406743,3438.1914178688867],
+        "heading": 113.138,
+        "pitch": -0.045902,
+        "rollDeg": -0.082,
+        "vfov": 54.887,
+        "zoom": 1.477577076914978,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620428603708742,
+        "eyeY": 9.875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b4be9d18b9d6d82221aa10d306adbc17b26c278756403f007008758d3efef132",
+          "elevation": 8.254571396291258,
+          "absoluteEye": 9.875
+        },
+        {
+          "version": "after",
+          "sha256": "635c20804bfc2694f9f199962ff65972f670c8588c0971ed877a7ef678369e95",
+          "elevation": 8.254571396291258,
+          "absoluteEye": 9.875
+        }
+      ]
+    },
+    "streets-cd/pax4": {
+      "name": "Avalon Way from the meadow path, fourfold detail",
+      "targets": [
+        "w389552514",
+        "w389552517"
+      ],
+      "role": "support",
+      "context": [
+        "w453551419",
+        "w453548760",
+        "w453548761",
+        "w453551420",
+        "w389548168",
+        "w449183914"
+      ],
+      "cameraBlock": "B830",
+      "status": "Zoom control",
+      "note": "4× detail at the same eye as the 2023 path photograph to check dormers and street-level openings of Nos 16 and 18. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-931.456,3433.869],
+        "view": [-921.3408280406743,3438.1914178688867],
+        "heading": 113.138,
+        "pitch": -0.045902,
+        "rollDeg": -0.082,
+        "vfov": 14.794508,
+        "zoom": 5.910308313487892,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620428603708742,
+        "eyeY": 9.875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8830f8a7024189c23aed387a26031648d5e2060fd1ab39da05e776889c4228e6",
+          "elevation": 8.254571396291258,
+          "absoluteEye": 9.875
+        },
+        {
+          "version": "after",
+          "sha256": "5e7c83900fc0300b8288965abe65b9bf4425195b56897859f0f5589dcb47e9a9",
+          "elevation": 8.254571396291258,
+          "absoluteEye": 9.875
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/07f10b96-4670-4dd0-a9e8-2a8dd9e1bb06",
+      "description": "1 Iceni Way, Cambridge via Rightmove. Photograph undated. No. 1 at the north corner. White canopy, cream upper band and low front rail."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d354a75-d8bc-45da-b1f2-24af2ad905c4",
+      "description": "3 Iceni Way, Cambridge via Rightmove. Photograph undated. Projecting bay and stepped upper parapet. The entrance to no. 5 appears on the right edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226507",
+      "description": "Mapped footprint of w262226507. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1395035010",
+      "description": "Public footway between the garden rail and Chariot Way."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 1 Iceni Way. Buff brick below a cream band, stone heads over the dark middle windows and a single white door under a suspended canopy. Light iron rails turn the corner toward Chariot Way.",
+    "The side and rear openings are estimates. The front gate line is left clear up to the shut door. The two tree centres have been moved onto the verge to preserve the path."
+  ],
+  "photoViews": [
+    "ref-9b6e10f653163941#streets-bx/oic1",
+    "ref-f89a9dbc06f9d22d#streets-bx/oic3"
+  ]
+}

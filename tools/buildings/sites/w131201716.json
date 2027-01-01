@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "45 Green End Road",
+      "address": "45 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/131201716",
+      "windows": "The first of four attached houses near the end of the long terrace sits forward of No. 43. The Environment Agency profile shows a separate ridge ending above this side drive."
+    }
+  ],
+  "issues": [
+    "The No. 37 frontage guides the brick palette only. Entrance, hip length, gate and private rear are inferred. The walking check covers these four homes together. https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Brown’s Field Community Centre",
+      "address": "31a Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.cambridge.gov.uk/browns-field-community-centre",
+      "windows": "The council venue page shows the white arch, dark cladding, two entrance bays and low benches from the lawn. It lists cycle racks at the entrance, a small car park, a kitchen, foyer and separate activity rooms."
+    },
+    {
+      "name": "Brown's Field Youth and Community Centre",
+      "address": "Front entrance from the cycle track",
+      "source": "https://www.cambridge.gov.uk/polling-stations",
+      "windows": "Cambridge City Council polling-station photograph taken on 23 March 2023. The larger roof slopes away from the narrow vertical windows towards a pale end wall. A dark signboard with coloured letters faces the field. Folded security screens flank the entrance."
+    }
+  ],
+  "issues": [
+    "The earlier hipped roofs and domestic windows did not match the venue. The new roof follows the principal breaks in the Environment Agency 1 m surface model. Roof slopes, the curve of the clerestory and the rear elevations are estimated. The Cambridge 2000 photograph dated 28 June 2006 attributes the building to BDS Architects. https://www.cambridge2000.com/cambridge2000/html/2006/P62817552.html",
+    "The photographs and height data show low walls across two notches in the mapped front. The plan closes only these recesses and keeps the routes to the doors open. The exact sizes of planting, rail, furniture and paved surfaces are estimates. The cycle path w223420888 and vehicle route w223420890 remain in place.",
+    "Only a shallow foyer is visible through the closed doors. Desk, notice board and lighting positions are estimates. The adjoining halls and nursery are outside this view."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-a9d2bb1758218095#streets-be/ger-field",
+    "ref-beef315e35daafbd#streets-be/ger-field-lawn"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-b828d37dc8b1865e",
+  "url": "https://trumpingtonlocalhistorygroup.org/changingface/changingface_schools/",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_school_6655_0713.jpg"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2013-07-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "726b252fbd91ad4499e5064c254c9768e39f3bae3e7ec1ad389d28e5f8a09eb9",
+  "width": 461,
+  "height": 307,
+  "views": {
+    "streets-bd/kestrelprimary": {
+      "name": "Trumpington Meadows Primary School, handover elevation",
+      "targets": [
+        "w532900372"
+      ],
+      "context": [
+        "w921305036"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Historic view of the building alone, prior to completion of the square. Date in caption and EXIF, 27 mm equivalent. Anchor the glazing, red frame, wind catchers and sloping roof to this view. Retain the later landscaping and newer facilities documented in 2020 and 2023. Local comparison only. Source credit Andrew Roberts · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-873.306,3843.339],
+        "view": [-866.122734319701,3851.669707903068],
+        "heading": 139.23,
+        "pitch": 0.04185,
+        "rollDeg": 0,
+        "vfov": 47.811,
+        "zoom": 1.7311231127042164,
+        "viewSize": [922,614],
+        "eyeHeight": 1.7902938970327398,
+        "eyeY": 13.503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a0a7fb77a3c021a505d2369ec436903dfd59a984efafc3bc1dac11a3ba55366f",
+          "elevation": 11.71270610296726,
+          "absoluteEye": 13.503
+        },
+        {
+          "version": "after",
+          "sha256": "8b61eafc0ec361ab8eae7b615e2f28c1e197c23723bcd344ed1deb9da68d0433",
+          "elevation": 11.71270610296726,
+          "absoluteEye": 13.503
+        }
+      ]
+    }
+  }
+}

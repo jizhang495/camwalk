@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Fresh Cut",
+      "address": "45 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://stmarksnewnham.org/wp-content/uploads/2026/02/03-march-26-seek-for-website.pdf#page=11",
+      "windows": "The March 2026 parish magazine identifies a Turkish barber at this address. The company registration agrees. The rust stall riser, curled glass, barber pole and blue residential door follow the older photographs. https://find-and-update.company-information.service.gov.uk/company/12923505"
+    },
+    {
+      "name": "Lamonica Salon",
+      "address": "47 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.geograph.org.uk/photo/4124265",
+      "windows": "N Chadwick, 28 May 2014. The name on the grey fascia supersedes the business in the 2013 appraisal. The painted shutters are red above this shop and blue next door. A directory still lists the salon at this address. https://towncentre.app/cambridge/lamonica-salon"
+    },
+    {
+      "name": "Rooms above the shops",
+      "source": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=15",
+      "windows": "The first of the three undated photographs in the 2023–24 handbook shows the four upper sashes, two different attic pediments, fluted pilasters and separate residential entrances. Darwin College confirms the accommodation above the ground-floor shops. https://www.darwin.cam.ac.uk/study/accommodation/off-site/"
+    }
+  ],
+  "issues": [
+    "EA 2022 gives a ridge near 9.9 m. The front is divided between the shops below the attic. Party walls, room depths and service elevations are approximate. The Newnham Croft appraisal describes the joinery, blinds and separate doors. https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=55",
+    "The fittings behind the bowed glass, extent of the display shelves and present lettering at No. 45 are estimates. The shop and private doors stay closed."
+  ],
+  "photoViews": [
+    "geograph-4124265#streets-ca/newnham-parade",
+    "geograph-4124265#streets-ca/newnham-parade-4x",
+    "geograph-4124267#streets-ca/newnham-dental-row",
+    "geograph-5011498#streets-ca/newnham-mansard-row",
+    "geograph-5011498#streets-ca/newnham-mansard-row-4x"
+  ]
+}

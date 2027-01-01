@@ -1,0 +1,48 @@
+{
+  "id": "ref-a63388458c368a28",
+  "url": "https://www.jesus.cam.ac.uk/articles/giving-old-building-new-lease-life",
+  "aliases": [
+    "https://www.jesus.cam.ac.uk/sites/default/files/styles/image/public/field/image/external_forum_3.jpg?h=1cbaf49c&itok=Vi3dkX98"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "72a4e9066cdbc303115dcde9b445624f4999b19f5b29a9d04c9fe8a883da70d4",
+  "width": 650,
+  "height": 366,
+  "views": {
+    "streets-bb/jwc-forum-ramp": {
+      "name": "Jesus College Forum · north ramp",
+      "targets": [
+        "w112080986"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Article published on 5 October 2020. No confirmed date on this photograph. Match the east pier, three glazed gable bays, the four north windows and the ramp. The game ground rises higher against the terrace. Omit the temporary one-way signs. Source credit Paul Vonberg Architects for Jesus College · the Forum exterior.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [252.616,-574.775],
+        "view": [245.68825494438698,-566.2306247481498],
+        "heading": 219.035,
+        "pitch": -0.02789,
+        "vfov": 34.231,
+        "zoom": 2.491836555701725,
+        "viewSize": [1200,676],
+        "eyeHeight": 1.491343490794304,
+        "eyeY": 3.494
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "98abc559d5c89ca7648e05406d3e6ad355c552daff7918613787a798962a8ace",
+          "elevation": 2.0026565092056963,
+          "absoluteEye": 3.494
+        },
+        {
+          "version": "after",
+          "sha256": "9c21056d43b7ef2c2fb02e4c192b9f82003fe533cf73084f3dd4c2de4e655af8",
+          "elevation": 2.0026565092056963,
+          "absoluteEye": 3.494
+        }
+      ]
+    }
+  }
+}

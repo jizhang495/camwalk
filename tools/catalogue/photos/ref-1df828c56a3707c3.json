@@ -1,0 +1,94 @@
+{
+  "id": "ref-1df828c56a3707c3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5a991952-de6e-4f56-bb5f-051fa3ebdae6",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2a35036da/138966428/2a35036dab4c2c06f0a566611fb5740c.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ef1e45dda668ec4ce43042585fb1684e4444226f602be8e6d0650c4dd2fee5b5",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cb/hurst64": {
+      "name": "62 and 64 Hurst Park Avenue, brick archways and paired timbered gables",
+      "targets": [
+        "w170756174"
+      ],
+      "context": [
+        "w4075970",
+        "w170756161"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The 2023 sale date is distinct from the image date. Approximate elevated eye over Hurst Park Avenue, aligned to the two gables, bays, side return and central roof. The western edge of the image includes No. 66. The August 2023 Savills brochure confirms the covered side access to No. 64. Source credit Rightmove, 64 Hurst Park Avenue, 2023 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [612.47,-1955.8],
+        "view": [623.2765069224595,-1957.854119795639],
+        "heading": 79.237512,
+        "pitch": -0.030576,
+        "rollDeg": -0.265439,
+        "vfov": 60.450347,
+        "zoom": 1.317068383270441,
+        "viewSize": [1024,682],
+        "eyeHeight": 4.069538435018062,
+        "eyeY": 11.4856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f50e44c0286aeb46a899793ca0d258bc97965b7bb91caf93a687eeb0b9d37ff",
+          "elevation": 7.416061564981938,
+          "absoluteEye": 11.4856
+        },
+        {
+          "version": "after",
+          "sha256": "3ac4037603786639eda30e6b9a3f13ee077d8d2d5721671b5bdf7c8f1741a86a",
+          "elevation": 7.416061564981938,
+          "absoluteEye": 11.4856
+        }
+      ]
+    },
+    "streets-cb/hurst64-4x": {
+      "name": "Hurst Park Avenue, No. 64 upper casements and central brickwork",
+      "targets": [
+        "w170756174"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970",
+        "w170756161"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Same elevated camera, fourfold detail of the nearer bay, dark framing, stepped brick surround and the long central canopy. The tree conceals the lower part of the right house. Source credit Rightmove, 64 Hurst Park Avenue, 2023 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [612.47,-1955.8],
+        "view": [623.2765069224595,-1957.854119795639],
+        "heading": 79.237512,
+        "pitch": -0.030576,
+        "rollDeg": -0.265439,
+        "vfov": 16.573781,
+        "zoom": 5.268273606307076,
+        "viewSize": [1024,682],
+        "eyeHeight": 4.069538435018062,
+        "eyeY": 11.4856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca6d99615171c800720e2a37ad99dd01e9d897efc760d86917f0830b521a9482",
+          "elevation": 7.416061564981938,
+          "absoluteEye": 11.4856
+        },
+        {
+          "version": "after",
+          "sha256": "e5f0496e5301291082d2f55314e3f3f652dbb823ae697330bd48ad7cfeb477ef",
+          "elevation": 7.416061564981938,
+          "absoluteEye": 11.4856
+        }
+      ]
+    }
+  }
+}

@@ -16,7 +16,12 @@ import type { StreetStudy } from '../streetStudies'
 // - https://www.rightmove.co.uk/properties/121107134 (2022)
 // - https://www.rightmove.co.uk/properties/169059482 (2025)
 //
-// Estimates: which house has which finish, all windows and doors, the backs, and
+// - w176178441, confirmed from the roof of 5 Pearce Close. A white central
+//   panel surrounds the paired upper casements. The south roof carries solar
+//   modules. The garage and door are partly hidden by a mature hedge.
+//   https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg
+//
+// Estimates: other finishes, windows, doors, the backs and
 // the gardens. The estate dates from about 1965:
 // https://capturingcambridge.org/newnham/gough-way/larchfield-gough-way-estate-newnham/
 const buff = 'gault:#b09c7c'
@@ -176,6 +181,12 @@ export default {
             setBack: 2.7,
             depth: 11.6,
             wall: brick,
+            glazing: 'top',
+            upperWindows: [
+              [0.365, 2.036, 2, 4.657, 1.175],
+              [0.649, 2.096, 2, 4.658, 1.175],
+            ],
+            patches: [[0.506, 4.886, 2.713, 5.407, boards]],
             add: [
               { at: [5, 8.98, -2.7, 0], wing: { eaves: 2.75, garage: true, paint: blue } },
               { at: [2.2, 5, -2.7, 0], wing: { eaves: 2.75, open: 2.45, posts: true } },

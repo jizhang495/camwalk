@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Building D, Pheasant Drive bridge",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "Five pairs of glazed and screened panels line the charcoal brick on each storey. The communal bay projects from the short western return towards the swale.",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819696.html"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819696.html",
+      "description": "Cambridge 2000, 18 April 2018. The bridge, dark end block and western kitchen bay locate the five-bay frontage. The pale window heads run across the full width of each opening."
+    },
+    {
+      "url": "https://www.cibsejournal.com/technical/motorway-services-controlling-external-noise-in-naturally-ventilated-homes/",
+      "description": "CIBSE Journal, May 2018. A perforated vent sits beside each bedroom window. A second screen can shade the glass on a southerly aspect."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last returns, 11 December 2019. The roof section is consistent with the four mapped storeys. The model uses an estimated 12.9 m parapet."
+    },
+    {
+      "url": "https://www.girton.cam.ac.uk/accommodation/swirles-court",
+      "description": "Girton College, Swirles Court. Access to the residential staircases requires a card."
+    }
+  ],
+  "issues": [
+    "The old six-bay face placed the common room on the south wall. The bridge photograph places it on the return. The back and side doors are estimates. No residential access is added.",
+    "Mature trees now interrupt the view from the bridge. The façade assessment is limited to the supported elevations. Retain the existing trees and crossing."
+  ],
+  "photoViews": [
+    "ref-e6fa3a1cb2ae40d5#streets-cg/psw-charcoal"
+  ]
+}

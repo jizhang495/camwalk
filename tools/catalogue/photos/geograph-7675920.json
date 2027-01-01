@@ -1,0 +1,154 @@
+{
+  "id": "geograph-7675920",
+  "url": "https://commons.wikimedia.org/wiki/File:Half_finished_path_-_Trumpington_Meadows_-_geograph.org.uk_-_7675920.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675920"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "95846d106d7082cc25713d428885b92c30cc0f329588ff8b437fade3d9610180",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/93/Half_finished_path_-_Trumpington_Meadows_-_geograph.org.uk_-_7675920.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bq-current/avocetmeadow": {
+      "name": "Trumpington Meadows, Avocet Road and Britannia Walk",
+      "targets": [
+        "w860629832",
+        "w860629831",
+        "w860629830",
+        "w860629829",
+        "w860629828",
+        "w860629827"
+      ],
+      "context": [
+        "w620818160",
+        "w694358314",
+        "w1165929789",
+        "w860629810"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Mr Ignavy, 7 October 2023, looking north along the compacted path. Fitted to the five stepped front parapets on the right, the two ends of Britannia Walk and the path. Low grass borders the houses. Long grass and a rough hedge line the far side. The path was still under construction. Heights and planting are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1077.648,4137.319],
+        "view": [-1082.3941896990543,4127.395609282076],
+        "heading": 334.439,
+        "pitch": -0.10029,
+        "rollDeg": 0,
+        "vfov": 53.443,
+        "zoom": 1.524234738204195,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5762276923060483,
+        "eyeY": 13.178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e548593e0dc4d6eee02dbb73eeba32d454f3894369850356ac76a31017a5b857",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        },
+        {
+          "version": "after",
+          "sha256": "459686851184bdbf30a7055fef7b6e5814445edfce0441e9756f0a3987541655",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        }
+      ]
+    },
+    "streets-bq-current/avocetmeadow-4x": {
+      "name": "Avocet Road, the five narrow park fronts (4×)",
+      "targets": [
+        "w860629831",
+        "w860629830",
+        "w860629829",
+        "w860629828",
+        "w860629827"
+      ],
+      "role": "support",
+      "context": [
+        "w860629832",
+        "w860629810",
+        "w1165929789"
+      ],
+      "cameraBlock": "B855",
+      "status": "Zoom control",
+      "note": "Same photograph and camera, recentered near source pixel 3450,1150. The five narrow fronts have staggered flat parapets and repeated dark-framed windows. Ground-floor details are partly screened by vegetation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1077.648,4137.319],
+        "view": [-1077.685437240182,4126.319063706865],
+        "heading": 359.805,
+        "pitch": 0.01776,
+        "rollDeg": 0,
+        "vfov": 14.3464,
+        "zoom": 6.096952093713899,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5762276923060483,
+        "eyeY": 13.178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "502c9e58e2efcf51289df6ad17737789ad7d1d8ca81646c30d98a3a374424ddf",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        },
+        {
+          "version": "after",
+          "sha256": "ad84d2b75786495d3a936defd80297e2786e3c68d870b7c8277d56932e780711",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        }
+      ]
+    },
+    "streets-bq-current/meadowflats-4x": {
+      "name": "Trumpington Meadows, the flats above Railway Green (4×)",
+      "targets": [
+        "w860629832",
+        "w620818160"
+      ],
+      "role": "support",
+      "context": [
+        "w694358314",
+        "w860629831",
+        "w1165929789",
+        "w956996063"
+      ],
+      "cameraBlock": "B855",
+      "status": "Zoom control",
+      "note": "Same photograph and camera, recentered near source pixel 2744,1190. A pale balcony wing sits in front of the brick apartments at the bend. The stepped upper storeys of The Prow are partly visible on the left. Treat this as a distant massing check.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1077.648,4137.319],
+        "view": [-1079.9370003645918,4126.559795692483],
+        "heading": 347.9895,
+        "pitch": 0.00633,
+        "rollDeg": 0,
+        "vfov": 14.3464,
+        "zoom": 6.096952093713899,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5762276923060483,
+        "eyeY": 13.178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf79bd4210fec773025a646008b9662d62dd7e12e7e8b7f244687d49c048cd65",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        },
+        {
+          "version": "after",
+          "sha256": "26dc462d56091efa03d9ed3dcc161f7668fe41fc9b8449a11b892111bfc8e5fb",
+          "elevation": 11.601772307693953,
+          "absoluteEye": 13.178
+        }
+      ]
+    }
+  }
+}

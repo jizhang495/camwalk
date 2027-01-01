@@ -9,8 +9,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://jlg-london.com/Eddington-Cambridge
 // EA flight 11 Dec 2019 gives 18.1 m to the roof of 2B and 15.3–18.9
 // for 2C. Treat the high point on 2C as rooftop plant above its five
-// mapped storeys. The tall ground floor of 2B, window counts, shop glazing,
-// entrance sides and roof details estimated. No tenant labels.
+// mapped storeys. Counts on the service fronts, entrances and roof
+// details are estimates. See eddingtonShops for the five retail bays.
 const stone = {
   wall: 'gault:#dcd9cd',
   base: 'gault:#c4b395',
@@ -63,26 +63,52 @@ export default {
       'cityFlats',
       {
         ...stone,
+        // Bidwells 341190, views 3–6. The western end turns forward above
+        // the first two shops. A brick parapet encloses the broad terrace
+        // over the rest. The upper rails stand behind its coping.
+        // https://homes.bidwells.co.uk/properties/eddington-cambridge-cb3-0qz/341190/
+        // RIBA's typical floor puts the return at 239/661 of the front
+        // and the terrace at 203/367 of the depth, counting four openings
+        // south, one east, eleven north, six west, and seven over the deck.
+        // https://www.riba.org/media/b1sdppwf/east_2021_keyworker_typical_plan.jpg
         front: 0,
         floors: 5,
-        ground: 4,
+        ground: 4.4,
         eaves: 17.72,
         ridge: 17.72,
-        bands: [
-          [3.94, 0.15, 'render:#e6e0cf'],
-          [7.37, 0.15, 'render:#e6e0cf'],
-          [10.8, 0.15, 'render:#e6e0cf'],
-          [14.23, 0.15, 'render:#e6e0cf'],
+        bars: [
+          { at: [-1, 16.32, -1, 26] },
+          { at: [-1, 46, 13.55, 26] },
+          { at: [-1, 46, -1, 26], eaves: 4.48, ridge: 4.48, parapet: 1.32 },
         ],
+        wall: 'brick:#d8c7a6:#c4ad85:0.7',
+        base: 'brick:#ccb58f:#b9a380:0.7',
+        upper: 'gault:#ded5be',
+        frame: '#473f39',
+        trim: '#c8bfa8',
+        rail: '#423a32',
+        piers: 0,
+        pitch: 4.16,
+        bands: [
+          [7.51, 0.13, 'render:#e2dacb'],
+          [10.76, 0.13, 'render:#e2dacb'],
+          [14.01, 0.13, 'render:#e2dacb'],
+        ],
+        head: 2.85,
+        usual: ['FJnFnFF'],
+        sizes: { ...stone.sizes, F: [1.91, 2.34, 2], n: [1.05, 2.33, 1], J: [2.14, 2.64, 2] },
+        recesses: { 0: { deep: 0.41, sill: 0.18 }, 3: { deep: 0.31, sill: 0.17 } },
+        displayWindows: { 0: [0.02, 4.08] },
+        widths: { 0: [2.95, 5.12, 2.06, 6.19, 28.82], 1: [5.21, 5.5, 3.85, 3.78, 6.08] },
         walls: {
-          0: ['FPRFJFPgFPJFRPF', 'XXXDXXXXXXXDXXX'],
-          1: ['JFPFRFPJ', 'XXXXDXXX'],
-          2: ['PFFRJFPgFJFRFFP', 'FFFLFFFDFFFLFFF'],
-          3: ['FRPFFPRF', 'FDFXFXLF'],
+          0: ['nFnF.', '.....'],
+          1: ['...n.', 'XXDL.'],
+          2: ['FnnnFnngnnn', 'FFDL.LL.DLL'],
+          3: ['nnnFnF', 'XXXLXX'],
         },
         plant: [
           [10.6, 11, 6.3, 6.3, 1.15],
-          [34.4, 11, 6.3, 6.3, 1.15],
+          [34.4, 18, 6.3, 6.3, 1.15],
         ],
       },
     ],

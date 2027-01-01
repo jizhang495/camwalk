@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "references": [
+    {
+      "url": "https://reports.ofsted.gov.uk/provider/21/136802",
+      "description": "Ofsted lists Trumpington Meadows Primary School on Kestrel Rise."
+    },
+    {
+      "url": "https://www.flickr.com/photos/16497759@N07/52714541727/",
+      "date": "2023-02-27",
+      "description": "london road, CC BY 2.0, Piper Green. The dark edge to the glass tower, red door surround, green terminals and split window light at the end of the school remain visible. Cars, hoops, planting and the steel edges to the raised beds occupy the apron."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/southwesttrumpington_5000years/",
+      "date": "2020-05-22",
+      "description": "Andrew Roberts, Trumpington Local History Group, TM_1961_0520. Keith Wilson’s Hopscotch stands between the local centre and the school. The image fixes the seven levels of brickwork, small white seats, cycle stands and pale bands across the paved pedestrian area."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/changingface/changingface_schools/",
+      "date": "2013-07-08",
+      "description": "Andrew Roberts, Trumpington Local History Group. View of the newly built school with the clearest record of the long window positions, wood panels, green vents and red frame. Earthworks in front predate the completed square."
+    },
+    {
+      "url": "https://construction-update.co.uk/2015/09/30/kawneer-glazing-helps-with-a-new-schools-vision-2/",
+      "description": "Construction Update, 30 September 2015. The Kawneer specification confirms the 50 mm curtain wall sightlines, high glazing at the entrance, assembly hall, top-hung casements and classroom access doors."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s5397/ii%20Trumpington%20Meadows%20Schools%20Committee%20Report.pdf#page=5",
+      "description": "Cambridge City Council, S/00506/11/CC. The design describes mono-pitch roofs, a central street, render on the classroom wings, timber infills and brick. Use the photographs and height survey for the built entrance in place of the proposed taller tower."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Roof heights fall from about 6.5 m to 3.8 m at the front and rise again over the rear hall. The entrance is approximately 9 m high."
+    }
+  ],
+  "issues": [
+    "The previous model was a two-storey brick block with a continuous pitched roof. Retain its mapped returns and private boundary. The central glass tower, red entrance and shaded hall replace the uninterrupted row of gridded windows.",
+    "Model only the foyer and the visible face of the hall. The desk, blinds, strip lights and benches are estimates. Keep both entrances closed and leave the teaching rooms private. The exact classroom bays, secondary roof junctions and clerestories are approximate.",
+    "The previous pedestrian area w921305036 enclosed grass. The paving bands, planters, street furniture and sculpture are estimated from the 2020 and 2023 views. Preserve the links to w835065508 and the public passage w1250772823 beneath w653651366."
+  ],
+  "photoViews": [
+    "ref-7ee68c8fcc7497b8#streets-bd/kestrelhop",
+    "ref-b828d37dc8b1865e#streets-bd/kestrelprimary",
+    "ref-f7fc967cd77cadf6#streets-bc/kestrelpark",
+    "ref-f7fc967cd77cadf6#streets-bc/kestrelpark-4x"
+  ]
+}

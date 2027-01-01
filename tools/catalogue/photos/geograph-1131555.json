@@ -1,0 +1,57 @@
+{
+  "id": "geograph-1131555",
+  "url": "https://commons.wikimedia.org/wiki/File:Darwin_College_-_Silver_Street_-_geograph.org.uk_-_1131555.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1131555"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2008-12-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c8024c9eba561e0af605cc0c1f6d6a7b39d85382c7666704994b2c324f579b2c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Darwin_College_-_Silver_Street_-_geograph.org.uk_-_1131555.jpg",
+  "width": 640,
+  "height": 477,
+  "views": {
+    "streets-cg/newnham-grange-cants": {
+      "name": "Newnham Grange · historic frontage and cants",
+      "targets": [
+        "w143469258"
+      ],
+      "context": [
+        "w138164880",
+        "w143469274"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Historical context. Sebastian Ballard, 27 December 2008. Match the canted windows, lantern recess, side railings and the stepped eaves of Newnham Grange. The bushes and climber have since been cut back. Use John Sutton’s May 2020 view for the later planting.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-240.06686,321.850035],
+        "view": [-242.58591256587175,332.55771328104555],
+        "heading": 193.238486,
+        "pitch": 0.20823,
+        "rollDeg": -1.586794,
+        "vfov": 39.948283,
+        "zoom": 2.111177698945079,
+        "viewSize": [1152,859],
+        "eyeHeight": 1.7284632626553775,
+        "eyeY": 3.248014
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dc179160e368b9b0843c0e54f5bc7b94980af6fabd094a4edee4abaff0b72a08",
+          "elevation": 1.5195507373446224,
+          "absoluteEye": 3.248014
+        },
+        {
+          "version": "after",
+          "sha256": "ed7c1dc8fb669c28dc44322d7ac718e84788a8cee8712732727bea3b16f4f745",
+          "elevation": 1.5195507373446224,
+          "absoluteEye": 3.248014
+        }
+      ]
+    }
+  }
+}

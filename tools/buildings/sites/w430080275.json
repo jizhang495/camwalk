@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "3 Norton Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fb71a91f-55f4-44e6-997c-e6081fee9fd2",
+      "windows": "A deep brick porch projects beyond the white rendered front. It has a tall glazed door and narrow sidelight. A pale garage door sits under brown cladding beside it. Shingle meets the paved drive below the main window."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The September 2024 advert gives the porch, garage and front window. The end pair is inferred from the house numbers and side gaps. The hipped roof is clearer in the December 2019 Environment Agency surface than in the cropped photograph."
+  ],
+  "photoViews": [
+    "ref-f64e08c3a2d7a2a4#streets-ce/norton-3"
+  ]
+}

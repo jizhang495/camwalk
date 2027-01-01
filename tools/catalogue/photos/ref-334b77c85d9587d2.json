@@ -1,0 +1,53 @@
+{
+  "id": "ref-334b77c85d9587d2",
+  "url": "https://media.rightmove.co.uk/property-photo/1d9ab2c55/147864968/1d9ab2c5570379499d66924391b91ea9.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/92dd29e9-cb02-4d54-a325-143e33b6e631"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4c5d30e806d23de88dcabaaa5dc24bc247d872f936c31c020608458855668f92",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/orc5a": {
+      "name": "Cranesbill Close · rooflights and garden wall",
+      "targets": [
+        "w868696703",
+        "w868696704",
+        "w868696702",
+        "w552133306",
+        "w868696701",
+        "w868696700"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Hockeys aerial photograph with surrounding plots desaturated in the supplied image. The back slope, four pairs of lights and the two parked bays locate the frontage. Camera height inferred. No garden access. Source credit Hockeys via Rightmove, 5 Cranesbill Close, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-224.579633,-3185.421727],
+        "view": [-221.3226265052791,-3195.9284823837206],
+        "heading": 17.223,
+        "pitch": -0.576292,
+        "vfov": 45.968369,
+        "zoom": 1.8090973486574673,
+        "viewSize": [1024,682],
+        "eyeHeight": 14.271004228047103,
+        "eyeY": 21.479065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2298df6edbc7644ce344212ca625299588ff2db272652901eacc6fdb7c6576aa",
+          "elevation": 7.208060771952896,
+          "absoluteEye": 21.479065
+        },
+        {
+          "version": "after",
+          "sha256": "7ea6e7ceef0d52b972c7949966fe9d6f75a6e1037d3d5577153cc03888153843",
+          "elevation": 7.208060771952896,
+          "absoluteEye": 21.479065
+        }
+      ]
+    }
+  }
+}

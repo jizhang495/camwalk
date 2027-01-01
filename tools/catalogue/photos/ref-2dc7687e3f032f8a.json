@@ -1,0 +1,56 @@
+{
+  "id": "ref-2dc7687e3f032f8a",
+  "url": "https://www.onthemarket.com/details/19008960/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19008960/1600821660/image-0-480x320.jpg",
+    "https://alto4-alto-media.s3.amazonaws.com/6nu55V19mzWTS3fL2Q8jP2MOYvk/f3rr6k2UzQR6aFdaG321mQTsHqo/Brochure/%5B0%5D/S8CoKVko30SNlVK1ivFewQ.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d0af76c51d8792bbaa3dc44cfbe715d2c016f2da3e74e713020f6e0d76ef377",
+  "width": 480,
+  "height": 320,
+  "views": {
+    "streets-ce/ger-lisa": {
+      "name": "Lisa Court at the turn into the rear parking",
+      "targets": [
+        "w130127361"
+      ],
+      "context": [
+        "w4008208",
+        "w223064635",
+        "w781135430",
+        "w130127359",
+        "w781135431",
+        "w781135432"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The photograph from an EPS letting brochure for March 2026 shows the hipped end facing Lisa Court. The corner of the two-storey front, the entrance recess, window heads and fence post constrain the fit. The lens and ground level are estimates. The listing does not establish which entrances serve the flat. Source credit EPS Properties via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2124.4958,-2035.8993],
+        "view": [2130.041708034182,-2026.3996734770046],
+        "heading": 149.7235,
+        "pitch": 0.23534,
+        "vfov": 60.249,
+        "zoom": 1.3224049194401246,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.08342193746567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed4aa952f4432dfc85037bf85f6c5ac6edd9b15bfa7e480166262b7a128522e8",
+          "elevation": 2.46342193746567
+        },
+        {
+          "version": "after",
+          "sha256": "35239718c00236a4a42c27cfb253878fd90aebb063e5dc4591bf452d9e5cbb14",
+          "elevation": 2.46342193746567,
+          "absoluteEye": 4.08342193746567
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-e0bc2bd4a7a69602",
+  "url": "https://www.camre.ac.uk/wp-content/uploads/2026/08/HE_Student_Handbook_2026-27.pdf#page=3",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "932e78d817378c16b264d56ef677630a0f1781fb98e6f6263d01e985496ec49a",
+  "width": 1254,
+  "height": 1160,
+  "views": {
+    "streets-ca/cy-crc-sign": {
+      "name": "Cambridge Regional College, pond and campus sign",
+      "targets": [
+        "w45867575"
+      ],
+      "context": [
+        "w44313598",
+        "w44436697",
+        "w46788334"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Cambridge Campus exterior, Higher Education Student Handbook 2026–27, PDF p. 3. Date of capture unknown. The roof pitches, edge of the pond and turquoise lettering set the view. Placement of the sign and height over the mapped footbridge are estimates. Source credit Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1200.704,-3381.228],
+        "view": [1204.4371610684223,-3391.5751497735955],
+        "heading": 19.839,
+        "pitch": 0.01943,
+        "rollDeg": -1.209,
+        "vfov": 37.745,
+        "zoom": 2.244693780143977,
+        "viewSize": [1254,1160],
+        "eyeHeight": 1.5728714801073078,
+        "eyeY": 8.888
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83d9d5c79cf3bee7cb21a88f0da9c3c140a1f439e6dcc30ec92eaab6258b4835",
+          "elevation": 7.315128519892692,
+          "absoluteEye": 8.888
+        },
+        {
+          "version": "after",
+          "sha256": "a30c766d4298a688d1c6de795faf14ab52cb885d51bb977330ab6fc6057af1e0",
+          "elevation": 7.315128519892692,
+          "absoluteEye": 8.888
+        }
+      ]
+    }
+  }
+}

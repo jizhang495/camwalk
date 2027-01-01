@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "The Old Rectory",
+      "address": "1 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127431",
+      "windows": "The Grade II* house has five sash and door bays in the red-brick centre, transomed casements above, a deep bracketed cornice and five hipped dormers. A pediment and oval fanlight mark the entrance between two sets of ground-floor sashes. The painted wings step down towards the old hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4298472",
+      "photographer": "John Sutton",
+      "date": "2015-01-02",
+      "description": "Winter view of the front, attic dormers, central doorway, stepped painted wings and clipped planting within the drive. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4293917",
+      "photographer": "Alan Murray-Rust",
+      "date": "2014-12-25",
+      "description": "The urn-topped gate piers and the front elevation from Church Street. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4222196",
+      "photographer": "John Sutton",
+      "date": "2014-10-27",
+      "description": "More distant view through the iron gates. Tree cover, bin positions and low planting beside the gravel drive. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6590356",
+      "photographer": "John Sutton",
+      "date": "2020-09-02",
+      "description": "The slate-hung gable and projecting chimney show beyond the former church hall to the north. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=18",
+      "description": "The 2006 conservation appraisal, paragraphs 7.53–7.54, identifies the house opposite the church, the formal garden, the iron gates, the tile roofs and the painted gault wings."
+    }
+  ],
+  "issues": [
+    "The previous model had three regular storeys across the frontage, without the entrance, dormers or separate wings. The photographs agree with the listed elevation. Roof breaks and tree heights were checked against the 2022 Environment Agency 1 m survey.",
+    "No newer clear frontal view was found. Finishes, exact gate position, foliage, yard layout, rear windows and wing junctions remain approximate. The images show the gate open. The game keeps it shut with an open view through the bars, preserving the private drive. The house remains closed and has no public destination.",
+    "The low wall in the foreground of the gate view belongs to churchyard w211713408 and remains in place. The winter photographs show more sky through the branches than the leafy game trees."
+  ],
+  "photoViews": [
+    "geograph-4293917#streets-be/fdgate",
+    "geograph-4298472#streets-bd/fdrectory",
+    "geograph-4298472#streets-bd/fdrectory-4x"
+  ]
+}

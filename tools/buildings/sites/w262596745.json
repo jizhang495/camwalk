@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way via Rightmove. Undated photograph. Local reference for buff brick, low front beds, shallow canopies and casement heads."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+      "description": "29 Sweetpea Way via Rightmove. Undated street view. Pale lower storeys, buff brick, dark slate, planted edges and paving near the busway."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596745",
+      "description": "Mapped footprint of w262596745. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596784",
+      "description": "Lane on the south side of no. 21."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 21 Sweetpea Way. Model the two angled wings under one low roof with a mitred valley at the bend. The 7.8 m ridge and narrow internal face distinguish this end from the tall corner across the lane.",
+    "The two photographs establish treatment elsewhere on the same road. Neither gives a close view of the return. The casement arrangement and planted verge are inferred. No access to the private house."
+  ]
+}

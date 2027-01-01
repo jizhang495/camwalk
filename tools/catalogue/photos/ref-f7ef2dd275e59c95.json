@@ -1,0 +1,54 @@
+{
+  "id": "ref-f7ef2dd275e59c95",
+  "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/18559895/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e65a9ec07aa64ece817fda91bed91c87023ef082f3ba96491e196bc0189f6602",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/pae1": {
+      "name": "Paired dormers on the corner of Hereward Road",
+      "targets": [
+        "w389554568",
+        "w389556891"
+      ],
+      "context": [
+        "w389554555",
+        "w389554559"
+      ],
+      "cameraBlock": "B825",
+      "fit": "estimated",
+      "note": "Undated property photograph. The two box dormers, the tall side window over the projecting bay and railings on both streets anchor the oblique view at about 2.3 m. The space between the two gables contains garage doors and first-floor rooms. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-822.924,3627.82],
+        "view": [-812.1248573716134,3625.7275090222984],
+        "heading": 79.034,
+        "pitch": 0.147794,
+        "rollDeg": -0.84,
+        "vfov": 49.39,
+        "zoom": 1.6686720836937328,
+        "viewSize": [1152,770],
+        "eyeHeight": 2.3271486804485324,
+        "eyeY": 12.391
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8955e7b62580c73a2781a1b6fd82b544edc7277f7e67e1aae92037856d1f81ac",
+          "elevation": 10.063851319551468,
+          "absoluteEye": 12.391
+        },
+        {
+          "version": "after",
+          "sha256": "4b02b22b28e0715b28f824c7e1186e078a5c82dc9e8ae588534ac82f86582932",
+          "elevation": 10.063851319551468,
+          "absoluteEye": 12.391
+        }
+      ]
+    }
+  }
+}

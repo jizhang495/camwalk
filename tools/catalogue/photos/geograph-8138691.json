@@ -1,0 +1,51 @@
+{
+  "id": "geograph-8138691",
+  "url": "https://www.geograph.org.uk/photo/8138691",
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "39fa8888bdd82cf3bd48d999b37040b4fd712f6e6092137e9de3539886502b3b",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-bq-current/wbp-hall-court": {
+      "name": "Hall, Porters’ Lodge, front ramp and Lee Room across Wolfson’s Front Court",
+      "targets": [
+        "w24620505"
+      ],
+      "context": [
+        "w137260092"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Fit from the Hall’s two front corners and five upper windows. The neighbouring Lee Room corner provides a further constraint. Camera coordinates and bearing are estimated from the image rather than the less precise grid references. The open leaves, freestanding board, dry summer lawn and construction work are transient. Source credit Stephen Craven / Wolfson College: front quadrangle / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1151.746,636.973],
+        "view": [-1143.0760853978989,630.2030235752055],
+        "heading": 52.0152,
+        "pitch": 0.0343,
+        "vfov": 44.4806,
+        "zoom": 1.8765034254261312,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.6200035991158481,
+        "eyeY": 7.079459
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34410e554e6da9e4ba0f124cea9140d1b9e7f0e6c6300839167af89fffcb6172",
+          "elevation": 5.459455400884152,
+          "absoluteEye": 7.079459
+        },
+        {
+          "version": "after",
+          "sha256": "0e432b8580f13db5b97576dfa6011a42ff67d824d6b5b5bb2c3ca1fdb5ca2773",
+          "elevation": 5.459455400884152,
+          "absoluteEye": 7.079459
+        }
+      ]
+    }
+  }
+}

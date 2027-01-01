@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5810d1c2-049a-4749-9e1f-f732c1abbde3",
+      "description": "2 Chadwick Court via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/404c7b12-a782-495f-bf20-ca9bdd9804aa",
+      "description": "4 Chadwick Court via Rightmove. Opposite view of the paired red elevations and gable. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928231",
+      "description": "Mapped footprint of w869928231. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 3 Chadwick Court. This gable reaches farther into the paved court than the longer wall of no. 1. The measured ridge, about 7.5 m, runs perpendicular to the long side of no. 1.",
+    "The red finish, three-light casement and hood follow the similar gable of no. 4. They are estimates for this house. The vehicle approach and footway remain clear."
+  ]
+}

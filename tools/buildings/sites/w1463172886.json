@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, solar gable opposite the planted verge",
+      "source": "https://www.presentmade.com/neighbourhoods/eddington",
+      "windows": "A single railed window faces the street above broad ground-floor glazing. A narrower upper light lies towards the shared gable line."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The second prominent run of dark solar panels fixes this position in the photograph. The zinc-coloured edge of the flat link is lower than the ridge. Its entrance now lines up with the threshold beyond the broad window.",
+    "The photograph resolves the number of main openings better than the sash widths. The bronze reveals and short upper light follow the pair nearer the crossing. No public room is visible."
+  ],
+  "photoViews": [
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne",
+    "ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne-4x"
+  ]
+}

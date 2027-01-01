@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stickfast Place, first plot beyond the transverse lane",
+      "windows": "A large dark-framed light sits high in the pale end wall. The windows on the long face appear as thin vertical strips from Milne Avenue.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, principal plan, June 2023, printed pages 10–11. The rendering places the lane and rear access between Huxley Row and Florey Terrace."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. Notes on the use of upper dormers, ground-floor studies, roof terraces and dark metal-clad projections in the completed neighbourhood."
+    }
+  ],
+  "issues": [
+    "The access lane passes the west end before it meets the two wider houses. The metal top recedes from the parapet and aligns with the next house.",
+    "The earlier plot assigned a flat cap to the two mapped levels. The metal profile and return openings remain estimates. The image does not establish habitable space in the roof."
+  ],
+  "photoViews": [
+    "geograph-8247206#streets-by/psf-lane",
+    "geograph-8247206#streets-by/psf-lane-4x"
+  ]
+}
