@@ -1,7 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { coat, type Coat } from './homeFinish'
+import { coat, face, type Coat } from './homeFinish'
 import { casement, paintWall, segment, type Hole } from './homeFronts'
 import { glazed, houseDoor, pitched, sheet, stack, type P3 } from './placeParts'
 import { row, yaw } from './places/plans/grantchesterHoneysuckle'
@@ -130,12 +130,21 @@ function street(k: Kit, i: number, plaster: Coat) {
   // The pitched front carries a shallow red head and a band above
   // the divided upper lights. Only No. 38 has the square inset.
   const apertures = [door(gate), light(c, 1.03, 1.92, 1.39, i === 0 ? 4 : 3), light(c, 3.87, 1.62, 1.21, 3)]
-  wall(k, a, b, plaster, eaves, apertures, colour, [
-    [c - half, eaves],
-    [c, high],
-    [c + half, eaves],
-  ])
+  wall(k, a, b, plaster, eaves, apertures, colour)
   k.at(a[0], 0, a[1], Math.atan2(a[1] - b[1], w), () => {
+    // Only the window bay rises above the eaves. Keep the shoulders
+    // clear of render where the cross roof meets the main pitch.
+    const peak: Vec2[] = [
+      [c - half, eaves],
+      [c + half, eaves],
+      [c, high],
+    ]
+    face(
+      k,
+      peak.map(([x, y]): P3 => [x, y, 0]),
+      plaster,
+      peak
+    )
     const curve = segment(c, 2.085, 2.662, 0.171, 0)
     for (const [j, p] of curve.slice(1).entries()) {
       const [x, y] = curve[j]
