@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ca80e74b-1d6f-4003-8bb5-0b2bdcdd9081",
+      "description": "Purplebricks, 11 Chieftain Way, Cambridge via Rightmove. Photograph undated. Curved corner into Cornell Court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596829",
+      "description": "Mapped footprint of w262596829. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 1 Cornell Court. An asymmetric roof falls nearly to single-storey height at the back. The front has a second row of lights towards the court. Red brick and slate follow the gable glimpsed just beyond the nearer flats.",
+    "The roof section is measured. The red gable is a very small sliver and identification is uncertain. Doors and windows are inferred."
+  ]
+}

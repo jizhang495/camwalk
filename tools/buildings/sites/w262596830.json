@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0ddef4af-d956-4ad6-a776-94e91c7d1133",
+      "description": "Daniela K Photography via Rightmove. 9 May 2025, from EXIF. Looking past 17–39 Aster Way towards 8–22 Cornell Court in the right background."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596830",
+      "description": "Mapped footprint of w262596830. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205970402",
+      "description": "Footpath along the front of the building."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 8–22 Cornell Court. A four-storey wing appears just to the right of the flats in the May 2025 photograph. It has stacked full-height windows in a raised buff brick end bay, low dark rails and a strip of pale render at the neighbouring bays. The survey shows the roof stepping down one storey toward the court with a raised stair volume.",
+    "Only the upper part of the elevation towards the green is visible. The door, parking, lower storey, return windows and rear finishes are estimated from the mapped wings, the roof survey and the neighbouring flats. Private entrance."
+  ]
+}
