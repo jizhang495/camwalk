@@ -13,7 +13,7 @@ import type { StreetStudy } from '../streetStudies'
 // samples from the EA 2022 lidar composite along continuous terraces. The number of
 // doors in each north-side outline follows its paired rear projections.
 // Openings, bay shapes, gate positions, finishes and decoration estimated.
-// No names on shop fronts and no assumed access from the rear lane.
+// The barber at 54 is fitted in cherryHospices. Keep the rear lane private.
 
 const ashlar: HomeChange = {
   wall: 'gault:#beab84',
@@ -160,6 +160,8 @@ export default {
       ridge: 8.79,
       depth: 8.94,
       loft: ['light'],
+      trim: '#292835',
+      cover: 'plain:#66574f',
       lower: [[0.65, 1.31, 1]],
       arch: 'segment',
       lintel: 'brick:#91513b',
@@ -176,8 +178,9 @@ export default {
         [3.25, [5.69, 6.43, 'cross']],
         [4.8, 2.97],
       ],
-      dormers: [{ at: 0.51, wide: 1.64, high: 0.87, roof: 'flat', up: 0.3, wall: 'zinc:#5e6164' }],
-      shop: { paint: '#2c4143', fascia: '#233130', door: 'left', stall: 0.37, round: 2.2 },
+      trim: '#292835',
+      cover: 'plain:#66574f',
+      shop: { paint: '#232327', fascia: '#232327', door: 'right', stall: 0.37 },
       paint: '#2c4143',
       doorStyle: 'none',
       garden: 'paved',

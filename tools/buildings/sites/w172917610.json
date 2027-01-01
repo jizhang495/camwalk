@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Eddie’s Barber Shop",
+      "address": "54 Cherry Hinton Road, Cambridge CB1 7AA",
+      "source": "https://www.eddiesbarbershop.co.uk/",
+      "windows": "Dark fascia with light lettering, a striped pole on the left and a glazed display below the first-floor canted bay. A steep gable with one attic sash faces the road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7958711",
+      "date": "2025-01-15",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. Looking east along the shops at the dark gables, fascias and private driveway."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7173038",
+      "date": "2022-05-15",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. The opposite approach shows the paired bays at 52 and 54, the two shop entrances and the display glazing."
+    }
+  ],
+  "issues": [
+    "The earlier opaque shopfront and flat dormer missed the stepped bay and the gable shared in profile with 52. Keep the mapped footprint and rear returns. The main roof height is informed by the local survey. The bay depth, narrow side light and roof trim are estimates.",
+    "The street views identify the shop and the lit frontage. The arrangement of mirrors, chairs, posters and bottles behind the closed glass is illustrative. The upper rooms and the private drive beside the shop stay inaccessible."
+  ]
+}
