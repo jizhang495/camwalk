@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "3 Green End",
+      "address": "3 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/607106569",
+      "windows": "No. 3 is the east half of the white pair beside the turn. The slate roof runs to the end chimney above a small upper gable light. The front door is to the right of the ground-floor window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7106414",
+      "photographer": "John Sutton",
+      "date": "2022-02-27",
+      "description": "The pair of slate roofs and painted gables near the entrance to The Plough. The thatched house faces the service spur further back. A pale gable shows beyond the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraphs 7.69–7.70. Nos. 3 and 5 are a nineteenth-century brick pair under slate. The former barn is a single-storey dwelling. A photograph shows the white gables from the entrance to the spur."
+    }
+  ],
+  "issues": [
+    "The generic east face had two tiers of large repeated windows, a hipped roof and a door facing the road. The entrance side in the photograph is the north face beside the spur.",
+    "The eastern gable, two tall end stacks and low returns follow the street view. The 2022 Environment Agency 1 m survey shows two parallel ridges behind the pair. No direct photograph establishes the rear elevations or the exact roof joins.",
+    "Keep w588359438 clear. The door, garden side and rear ranges remain private."
+  ]
+}

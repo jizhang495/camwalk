@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Riverside Cottage",
+      "address": "7 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127391",
+      "windows": "The Grade II listed house at No. 7 has a tall straw roof, pale plaster, brick stacks and a lower tiled range. On the north side a gabled dormer rises over casements and a boarded entrance. The map label River Cottage refers to this footprint."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8115880",
+      "photographer": "John Sutton",
+      "date": "2025-08-06",
+      "description": "Summer view from the west bank. The straw roof has a high ridge, a brick chimney at the gable and a second stack further back. Lower glazing faces the sloping lawn. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7106414",
+      "photographer": "John Sutton",
+      "date": "2022-02-27",
+      "description": "The pair of slate roofs and painted gables near the entrance to The Plough. The thatched house faces the service spur further back. A pale gable shows beyond the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraphs 7.69–7.70. Nos. 3 and 5 are a nineteenth-century brick pair under slate. The former barn is a single-storey dwelling. A photograph shows the white gables from the entrance to the spur."
+    }
+  ],
+  "issues": [
+    "The generic three-storey brick shell filled the view across the Cam. Its repeated upper windows, short hips and bare lawn conflicted with the photograph. The model restores the thatch, a lower range and the tree line while preserving the mapped footprint.",
+    "The two photographs are from opposite sides. The 2025 view gives the river elevation and upper roof. The 2022 view and the listed description support the entrance and dormer. The 2022 Environment Agency 1 m surface suggests a return wing below the main crown.",
+    "The first revision still left the range exposed along the Cam. The updated view has fuller planting around the flanks and a short run of retaining boards on the dry side of the mapped bank. More of the near bank shows at lower left than in the photograph.",
+    "Roof junctions, glazing behind foliage, rear extensions, planting and the slope of the lawn are estimates. The private house stays closed."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "5 Green End",
+      "address": "5 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/607106570",
+      "windows": "The western half of the white pair has a red front door next to the central downpipe and a narrow casement bay below the slate eaves."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7106414",
+      "photographer": "John Sutton",
+      "date": "2022-02-27",
+      "description": "The pair of slate roofs and painted gables near the entrance to The Plough. The thatched house faces the service spur further back. A pale gable shows beyond the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-november-2026/",
+      "description": "Fen Ditton Parish Council, November 2026. Item 26/03784/CL2PD concerns window and door replacement at No. 5. No assumption about completion."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-december-2026/",
+      "description": "Fen Ditton Parish Council, December 2026. Item 26/03967/HFUL refers to a single-storey annexe at No. 5. The agenda does not establish its exact location."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraphs 7.69–7.70. Nos. 3 and 5 are a nineteenth-century brick pair under slate. The former barn is a single-storey dwelling. A photograph shows the white gables from the entrance to the spur."
+    }
+  ],
+  "issues": [
+    "The old hipped roof broke the pictured straight ridge above the central downpipe. The two mapped houses now meet under a shared front pitch. Footpath w588359438 continues to the private section w1349236518.",
+    "The frontage follows the winter photograph. Frames and door colour may have changed. The 2022 Environment Agency 1 m survey supports the long rear return. Its window and entrance details are estimates.",
+    "No access is implied to the house, side door or garden. The quoted annexe is private. Its relation to the nearby mapped buildings is uncertain."
+  ]
+}

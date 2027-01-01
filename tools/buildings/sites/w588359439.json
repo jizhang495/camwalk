@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-december-2026/",
+      "description": "Fen Ditton Parish Council, December 2026. Item 26/03967/HFUL refers to a single-storey annexe at No. 5. The agenda does not establish its exact location."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7106414",
+      "photographer": "John Sutton",
+      "date": "2022-02-27",
+      "description": "The pair of slate roofs and painted gables near the entrance to The Plough. The thatched house faces the service spur further back. A pale gable shows beyond the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7344497",
+      "photographer": "John Sutton",
+      "date": "2022-11-18",
+      "description": "The tree belt between the garden of The Plough and the cottages. The canopy screens much of the building line. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first game view had a full two-storey house with a front door facing Green End. The 2022 Environment Agency 1 m survey has sparse returns under the canopy here. The February photograph shows planting along this edge of the lane, with no sign of a tall house.",
+    "The first revision still obscured the lane. Last returns are near ground for much of the east and south of the outline. The model keeps a small timber store under the western canopy and fences around the remaining court. The nearby annexe in the parish record may be elsewhere. The extent, height and finish of any surviving structure are uncertain.",
+    "The game control looks along w588359438, a designated public footpath. There is no matched view of the full outbuilding. The mapped outline remains closed without a public destination."
+  ]
+}
