@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+      "description": "haart Cambridge, 3 Aster Way via Rightmove. Photograph undated. Covered drive between nos. 1 and 3."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596808",
+      "description": "Mapped footprint of w262596808. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596812",
+      "description": "Garage at the end of the paired drives."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 1 Aster Way. The cream front recedes behind a small projection. Paired windows and the dark gutter sit on either side of the lower brick link. The photographed blue bin fits inside the left drive.",
+    "The corner appears in the left half of the photograph. Upper windows, the covered section beyond the bin and the rear return are estimated from the survey."
+  ]
+}

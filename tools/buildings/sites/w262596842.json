@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2673e263-60e2-4c12-a3d0-dddfeda2517d",
+      "description": "2 Aster Way, Cambridge via Rightmove. Photograph undated. Pale brick at the bend."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596842",
+      "description": "Mapped footprint of w262596842. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Garage and upper room beside 2 Aster Way. The upper floor at the right edge of the photo changes from buff brick to cream render. The roof survey continues above the mapped garage width. The lower doors stay closed.",
+    "Only one window and part of a dark door show in the frame. The pair of doors and the light on the far side are estimates."
+  ]
+}
