@@ -9,7 +9,9 @@ import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
 import { cavendishMoleWalls } from './cavendishMole'
 import { chestertonWmcWalls } from './chestertonWmcPlan'
+import { fenGalleryWalls } from './fenGalleryPlan'
 import { fenPloughWalls } from './fenPloughPlan'
+import { fenShepherdsWalls } from './fenShepherdsPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
 import { furnessWalls, keelsonWalls } from './hillsPavilions'
@@ -31,6 +33,7 @@ import { grantchesterWestWalls } from './places/plans/grantchesterWest'
 import { gardenWalls } from './places/plans/grantchesterGardens'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { kendalCornerWalls } from './places/plans/kendalCorner'
 import { berwickPassage, dovePassage } from './places/plans/kestrelRise'
 import { lammasEndWall } from './places/plans/lammasEnd'
 import { croftersWall, lammasToiletsWall } from './places/plans/lammasPool'
@@ -38,17 +41,21 @@ import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
 import { coopWalls } from './places/plans/newnhamCoop'
+import { orchardAsterMewsPassages } from './places/plans/orchardAsterMews'
 import { orchardAsterPassages } from './places/plans/orchardAsterWay'
 import { chambersRecesses } from './places/plans/orchardChambers'
 import { orchardCornellPassage } from './places/plans/orchardCornell'
 import { grahamRecesses } from './places/plans/orchardEast'
 import { orchardPassage } from './places/plans/orchardGate'
 import { orchardStanleyPassages } from './places/plans/orchardStanley'
+import { orchardSweetpeaArchPassages } from './places/plans/orchardSweetpeaArch'
 import { orchardSweetpeaPassages } from './places/plans/orchardSweetpeaBridge'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
 import { kinsmanPassage } from './places/plans/railwayGreen'
 import { rosehipPassage } from './places/plans/rosehipRoad'
+import { silverGroveWalls } from './places/plans/silverGrove'
+import { sladwellWalls } from './places/plans/sladwellClose'
 import { tabrumWalls } from './places/plans/tabrumClose'
 import { valesPassage } from './places/plans/valesPlace'
 import { waitroseWalls } from './places/plans/waitrose'
@@ -95,9 +102,14 @@ const walls: Record<string, Walls> = {
   ...grahamRecesses,
   ...groomWalls,
   ...hardwickWestWalls,
+  ...kendalCornerWalls,
+  ...orchardAsterMewsPassages,
   ...orchardAsterPassages,
   ...orchardStanleyPassages,
+  ...orchardSweetpeaArchPassages,
   ...orchardSweetpeaPassages,
+  ...silverGroveWalls,
+  ...sladwellWalls,
   ...tabrumWalls,
   ...wolfsonHallWalls,
   w262729090: orchardPassage,
@@ -148,6 +160,16 @@ const walls: Record<string, Walls> = {
   w108883430: redLionWalls,
   w179316433: rupertBrookeWalls,
   w211724267: fenPloughWalls,
+  w211713393: fenGalleryWalls,
+  w211713399: fenShepherdsWalls,
+  // Bradmore Court. Keep the intercom approach open between the railings.
+  w134555064: {
+    corners: 7,
+    ring: [
+      1085.255, 112.435, 1097.555, 93.535, 1113.596, 103.847, 1118.896, 95.747, 1114.396, 92.547, 1094.855,
+      80.235, 1077.355, 107.335,
+    ],
+  },
   w653651366: dovePassage,
   w620818161: berwickPassage,
   // The Red Bull. The mapped Barton Road elevation reaches the kerb. The
