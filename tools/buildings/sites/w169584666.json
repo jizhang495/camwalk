@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "10 Rawlyn Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b16755a5-f39d-4e6b-9596-9137766ffed8",
+      "windows": "The pale rendered pair behind the low fence has a common hipped roof, a central stack and a shallow canopy over the near door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The June 2015 advert records the trees in front of the house. The 2026 Cambridge City Council tree schedule 2569 identifies the service trees and other species along the street. The side store and fence gaps are estimates."
+  ]
+}

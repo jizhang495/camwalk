@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "2 Malden Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9ac08218-69ce-4b95-9f30-bbd80d7e42ae",
+      "windows": "A dark stair window runs across two floors in a projecting section of golden brick. Narrow lights sit beside the entrance and a lower garage reaches the side boundary."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The advert dates from June 2015. The 2019 survey shows the main ridge and low side projection. The side openings and width of the exposed stair return are estimates. Retain the public path and the private front door. The adjacent row partly masks the right of the matched street view. Retain the measured row and its path."
+  ]
+}
