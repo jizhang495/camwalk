@@ -399,6 +399,8 @@ export type HomeOptions = Extra & {
   dividerHigh?: number
   /** Colour of hedges and privet, for example of copper beech. */
   leaves?: Hex
+  /** Paint or weathered timber on the front pickets. */
+  pickets?: Hex
   /** Height of the brick foot under a `rail`, 0.41 m by default. */
   railFoot?: number
   /**

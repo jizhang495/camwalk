@@ -8,7 +8,7 @@ import type { PlacePlan } from './places'
 export type Quad = [Vec2, Vec2, Vec2, Vec2]
 export type Edge = {
   /** Close boards, upright palings, brick with a coping, a clipped or loose hedge, iron rails on a low wall. */
-  kind: 'board' | 'palings' | 'wall' | 'hedge' | 'leaves' | 'rails'
+  kind: 'board' | 'palings' | 'wall' | 'hedge' | 'privet' | 'leaves' | 'rails'
   line: Vec2[]
   height: number
   tint: string
@@ -86,7 +86,7 @@ export function plot([x, z]: Vec2, yaw: number, w: number, d: number): Quad {
   return [at(-w / 2, -d / 2), at(w / 2, -d / 2), at(w / 2, d / 2), at(-w / 2, d / 2)]
 }
 
-export const depths = { board: 0.1, palings: 0.1, wall: 0.24, hedge: 0.6, leaves: 1, rails: 0.3 }
+export const depths = { board: 0.1, palings: 0.1, wall: 0.24, hedge: 0.6, privet: 0.6, leaves: 1, rails: 0.3 }
 
 export function guards({ edges = [], sheds = [], cars = [], bins = [] }: Yard) {
   return {
