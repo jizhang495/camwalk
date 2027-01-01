@@ -1,0 +1,100 @@
+{
+  "id": "commons-116224603",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Betty_and_Gordon_Moore_Library_-_geograph.org.uk_-_3346725.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3346725"
+  ],
+  "page": 116224603,
+  "photographer": "David Purchase",
+  "date": "2012-09-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [2592,1944],
+  "sha256": "1737c94ff2dbcb4a42850b9059192ab6b9613e07418b40abd77de32488dff400",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/The_Betty_and_Gordon_Moore_Library_-_geograph.org.uk_-_3346725.jpg/1280px-The_Betty_and_Gordon_Moore_Library_-_geograph.org.uk_-_3346725.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-br-current/mooredrum": {
+      "name": "Betty and Gordon Moore Library from the south court",
+      "targets": [
+        "w12861793"
+      ],
+      "context": [
+        "w31775561",
+        "w135774064"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "Match the two zinc eaves, stacked drum and full-height entrance. Fitting the 7.3 mm EXIF lens at the measured drum radius would put the camera in the closed gatehouse, so advance to the court and widen the field. The foreground fence and roof perspective differ. Use the August 2024 survey for the entrance itself.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-978.56391194,-660.79029465],
+        "view": [-978.3166002915442,-671.7875141598823],
+        "heading": 1.28828252,
+        "pitch": 0.1888,
+        "rollDeg": 0.36,
+        "vfov": 50.92669012,
+        "zoom": 1.6113866748914205,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5841126128636045,
+        "eyeY": 7.174
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8785372249c2b10a94bc01f351d0e27cce7e07f64a40f89e90c57030b247a01",
+          "elevation": 5.589887387136396,
+          "absoluteEye": 7.174
+        },
+        {
+          "version": "after",
+          "sha256": "f252f7be127d86e738dba4bd36e49395c09f26893d838c411dd2ed19a519b806",
+          "elevation": 5.589887387136396,
+          "absoluteEye": 7.174
+        }
+      ]
+    },
+    "streets-br-current/mooredrum-4x": {
+      "name": "Moore Library south bay and revolving door · 4×",
+      "targets": [
+        "w12861793"
+      ],
+      "role": "support",
+      "context": [
+        "w31775561",
+        "w135774064"
+      ],
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "Zoom from the same point. Check the stone bands ending beside the high opening, recessed screen and clerestory glazing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-978.56391194,-660.79029465],
+        "view": [-977.9528960137275,-671.773311518686],
+        "heading": 3.18424198,
+        "pitch": 0.069,
+        "rollDeg": 0.36,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [960,720],
+        "eyeHeight": 1.5841126128636045,
+        "eyeY": 7.174
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09c724179f2ef55e8e1a16015aa6c8d2f0d018e349483d362f257ec0e92e4315",
+          "elevation": 5.589887387136396,
+          "absoluteEye": 7.174
+        },
+        {
+          "version": "after",
+          "sha256": "54ea0236441f1bc6083971622f208c01e03f99562244ea330cccc61c77f6e1ec",
+          "elevation": 5.589887387136396,
+          "absoluteEye": 7.174
+        }
+      ]
+    }
+  }
+}

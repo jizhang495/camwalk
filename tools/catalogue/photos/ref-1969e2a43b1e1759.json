@@ -1,0 +1,52 @@
+{
+  "id": "ref-1969e2a43b1e1759",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/B1876_N152_medium.jpg",
+  "photographer": "Richard Franklin",
+  "date": "2021-04-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8852308348211a9a1a2a2ced6bbbfece7ec8fb9eff676a43723f8a04646528b6",
+  "width": 750,
+  "height": 1125,
+  "views": {
+    "streets-bo/cy-gate1-hall": {
+      "name": "1 Cambridge Science Park, atrium looking across the link",
+      "targets": [
+        "w860340587"
+      ],
+      "role": "support",
+      "context": [
+        "w860340588"
+      ],
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "Private interior control from the end of the atrium before the fit-out. Compare shell, reception position and revolving door. Lens shift in this 24 mm image cannot be matched exactly. Date from image metadata. Source credit Richard Franklin for SDC, Cambridge Science Park Unit 1–21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2131.52,-3021.2],
+        "view": [2124.862530263949,-3012.4433969649435],
+        "heading": 217.245,
+        "pitch": 0.3796,
+        "rollDeg": 0.158,
+        "vfov": 73.253,
+        "zoom": 1.0322089354646569,
+        "viewSize": [750,1125],
+        "eyeHeight": 1.7227534267902351,
+        "eyeY": 5.436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "447a6ea4f06411369c521b51bcf0595ae6dabac8d8453046acba7ec08e90dc64",
+          "elevation": 3.713246573209765,
+          "absoluteEye": 5.436
+        },
+        {
+          "version": "after",
+          "sha256": "a0bbfc7e6bf1e719aa9f15c13ac5289c31824a246ed7d95518aba40e258139f6",
+          "elevation": 3.713246573209765,
+          "absoluteEye": 5.436
+        }
+      ]
+    }
+  }
+}

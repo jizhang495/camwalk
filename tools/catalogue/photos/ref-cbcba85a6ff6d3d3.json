@@ -1,0 +1,54 @@
+{
+  "id": "ref-cbcba85a6ff6d3d3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0ddef4af-d956-4ad6-a776-94e91c7d1133",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e9f1b0140/91263189/e9f1b01407b2a09b410842a94c97688c.jpeg"
+  ],
+  "photographer": "Daniela K Photography",
+  "date": "2025-05-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f24b98bdf0f95dd678c335229b80966b17c34d4a8f15d9b9db533d4bc912a021",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bp-current/oa39": {
+      "name": "Aster Way · corner balcony and the route to Cornell Court",
+      "targets": [
+        "w262427084",
+        "w262596830"
+      ],
+      "context": [
+        "w262521917"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. The May 2025 view from the foot of Aster Way shows pale brick, a metal corner balcony and a curved rendered stair face. Match to the corner of the flats, path, both roof edges and the strip of hedging. Looking along the path, the three vertical bays of the four-storey Cornell flats appear beyond at right, around pixels 758–902. Only the upper facade is clear at that distance. Source credit Daniela K Photography, 39 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [283.861693,-3221.11686],
+        "view": [285.65923830927346,-3231.9689948526966],
+        "heading": 9.405067,
+        "pitch": 0.193448,
+        "vfov": 71.563756,
+        "zoom": 1.0646346944758496,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649969264610736,
+        "eyeY": 8.744223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fda1fd6aec4945097ce7ec0fa845a64e7f1cc0e0558cd114eadf63902879c60f",
+          "elevation": 7.079226073538926,
+          "absoluteEye": 8.744223
+        },
+        {
+          "version": "after",
+          "sha256": "f9d1b6e94e33892a516088088c9ef534d1dac108f00fbc5cb65fcdb49ea5b3a2",
+          "elevation": 7.079226073538926,
+          "absoluteEye": 8.744223
+        }
+      ]
+    }
+  }
+}

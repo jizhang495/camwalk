@@ -1,0 +1,87 @@
+{
+  "id": "ref-3e91afc64b55bbd4",
+  "url": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "767b485be90e7066b783c008617a5b75ee2c1fdb16cc43b0c81155d5a666bfea",
+  "width": 902,
+  "height": 508,
+  "views": {
+    "streets-bo/lammas-counter": {
+      "name": "Crofters and the western pool path",
+      "targets": [
+        "w210068662"
+      ],
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "First photograph on page 21. Published in 2023, capture date unknown. The pool is to the left. The service canopy, pool notice and southern end of the kiosk place the camera just off the western path. The temporary kiosk furnishings vary. This fit uses the kiosk ridge centre measured from the local terrain survey. Source credit Cam Valley Forum · Bathing water application, 2023, p. 21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-204.889381,928.866629],
+        "view": [-194.3317170614954,925.77863091684],
+        "heading": 73.696395,
+        "pitch": -0.045923,
+        "vfov": 42.001856,
+        "zoom": 1.9988583780068165,
+        "viewSize": [902,508],
+        "eyeHeight": 1.4252882932247073,
+        "eyeY": 3.608556
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5cfd685287115ebb45edd787777c31fc2489aa944593941db73958118adc3ad4",
+          "elevation": 2.183267706775293,
+          "absoluteEye": 3.608556
+        },
+        {
+          "version": "after",
+          "sha256": "ea8b08a1cb344e801ed4ddfd69a6a54b5018fc1a6af94cf69e3ed0200798a609",
+          "elevation": 2.183267706775293,
+          "absoluteEye": 3.608556
+        }
+      ]
+    },
+    "streets-bo/lammas-counter-4x": {
+      "name": "Crofters and the western pool path · 4×",
+      "targets": [
+        "w210068662"
+      ],
+      "role": "support",
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "First photograph on page 21. Published in 2023, capture date unknown. The pool is to the left. The service canopy, pool notice and southern end of the kiosk place the camera just off the western path. The temporary kiosk furnishings vary. This fit uses the kiosk ridge centre measured from the local terrain survey. Source credit Cam Valley Forum · Bathing water application, 2023, p. 21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-204.889381,928.866629],
+        "view": [-193.88942435079525,928.8975112864548],
+        "heading": 90.160857,
+        "pitch": 0.00113,
+        "vfov": 10.963849,
+        "zoom": 7.995433403967085,
+        "viewSize": [902,508],
+        "eyeHeight": 1.4252882932247073,
+        "eyeY": 3.608556
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbd32f87f7f0fb88423d36adcb49e29681cbcc31d6452431ef0f8c7b28f0b1f2",
+          "elevation": 2.183267706775293,
+          "absoluteEye": 3.608556
+        },
+        {
+          "version": "after",
+          "sha256": "d458066d91cc7805a98ea1ceeb443a242037c132f12b49d9daf23713a32d1cab",
+          "elevation": 2.183267706775293,
+          "absoluteEye": 3.608556
+        }
+      ]
+    }
+  }
+}

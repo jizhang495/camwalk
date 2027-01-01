@@ -1,0 +1,54 @@
+{
+  "id": "ref-bdced1e33c906873",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f67d1be12/172771175/f67d1be125f137b4039a96d5fdd3c9fe_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b09c4c3cbd21545a297a354b319aca97f00e014ba917e23cba7c3d20966f4e81",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bo/ger-73": {
+      "name": "Green End Road at No. 73",
+      "targets": [
+        "w130125959",
+        "w430102625",
+        "w192556645"
+      ],
+      "context": [
+        "w53019315",
+        "w701664956",
+        "w130125963"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The 2026 listing shows the dark door beneath the continuous red canopy and a brick divider across the drive. A rear red garage door is glimpsed through the side gate. The photograph is undated. No. 71 is screened by the hedge. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2116.0316,-2282.128],
+        "view": [2106.463327020164,-2276.7013848318365],
+        "heading": 240.4404,
+        "pitch": 0.02602,
+        "vfov": 50.4162,
+        "zoom": 1.6300546578691641,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.633302485942841
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "29e843da28e743bcb67e112346578320e92a70dbd89cfa46d4464d073781f716",
+          "elevation": 3.013302485942841
+        },
+        {
+          "version": "after",
+          "sha256": "c83bd1c8445ddee17b496e54dbe45b9eda398a6af2cb73fe4f3f8453dfe5754f",
+          "elevation": 3.013302485942841,
+          "absoluteEye": 4.633302485942841
+        }
+      ]
+    }
+  }
+}

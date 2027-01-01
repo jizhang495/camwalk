@@ -1,0 +1,90 @@
+{
+  "id": "ref-cf8c31845a2e0291",
+  "url": "https://camra.org.uk/pubs/orator-cambridge-194381",
+  "aliases": [
+    "https://d2s8km3brsjp0y.cloudfront.net/eyJidWNrZXQiOiJ3aGF0cHViIiwia2V5IjoiQ0FNXC9DQU0rMzI0LTEyNTY1Ni0yNDAwLTE4MDAuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAwLCJoZWlnaHQiOjE1MDAsImZpdCI6ImNvdmVyIn0sInJvdGF0ZSI6bnVsbH19"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5fd2d5840bc31ab69a95fead5aae6b1e1c35332a5fae2d636a098329df75439e",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-br-current/ora-link": {
+      "name": "The Orator · entrance and tall windows on Round Church Street",
+      "targets": [
+        "w132297255"
+      ],
+      "context": [
+        "w1087907233"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "CAMRA published this photograph on 22 June 2021. The six bays, dormers and arms on the door pier set the approximate view. The entrance and its sill sit too high relative to the street, and the door is recessed farther than it appears here. Source credit CAMRA · The Orator, external view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [117.563,-549.84],
+        "view": [115.33233975107836,-539.0685490831606],
+        "heading": 191.7,
+        "pitch": 0.20391,
+        "vfov": 48.907,
+        "zoom": 1.687373100996787,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7634479510933128,
+        "eyeY": 3.556
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce340ef9947a4e50310dd1ab58ac4b3b0196c9e81f01b5d9965ebbf8dc5ee9af",
+          "elevation": 1.7925520489066873,
+          "absoluteEye": 3.556
+        },
+        {
+          "version": "after",
+          "sha256": "95fa0ad926e3c802ec6156ba09c78b21fbe68af4b7ff5c4970e38552d0dcd5df",
+          "elevation": 1.7925520489066873,
+          "absoluteEye": 3.556
+        }
+      ]
+    },
+    "streets-br-current/ora-link-4x": {
+      "name": "The Orator · doorway and stair · 4×",
+      "targets": [
+        "w132297255"
+      ],
+      "role": "support",
+      "context": [
+        "w1087907233"
+      ],
+      "cameraBlock": "B454",
+      "status": "Zoom control",
+      "note": "Same standing point, with the door and stair beyond it enlarged. CAMRA shows the door open. The game retains the closed threshold. Source credit CAMRA · The Orator, external view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [117.563,-549.84],
+        "view": [117.7169679186443,-538.841077603691],
+        "heading": 179.198,
+        "pitch": 0.05222,
+        "vfov": 12.972,
+        "zoom": 6.749404794087166,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7634479510933128,
+        "eyeY": 3.556
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4dc11bd4f63de1f40bb88ad71fe6dda619152a5c6250bc95c5682c16a6a3b204",
+          "elevation": 1.7925520489066873,
+          "absoluteEye": 3.556
+        },
+        {
+          "version": "after",
+          "sha256": "588e38bd48cfea3ae642fe6b42c515797c4d46761b8376fab3fe00a7f87994be",
+          "elevation": 1.7925520489066873,
+          "absoluteEye": 3.556
+        }
+      ]
+    }
+  }
+}

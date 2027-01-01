@@ -1,0 +1,49 @@
+{
+  "id": "ref-70c034b35c72c4f3",
+  "url": "https://cdn.staycity.com/media/4j0jalru/cambridge-27.jpg?format=webp&height=400&quality=70&width=400",
+  "aliases": [
+    "https://www.wilde.com/cambridge/city-centre"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "312a8db8e4e016f49631d81b43946dc5b65811bd215933011941d736a039271b",
+  "width": 400,
+  "height": 400,
+  "views": {
+    "streets-bo/wde-oscars-terrace": {
+      "name": "Oscar’s at Wilde Cambridge · terrace entrance from the lounge",
+      "targets": [
+        "r18226032"
+      ],
+      "role": "support",
+      "cameraBlock": "B454",
+      "status": "Detail control",
+      "note": "Non-playable interior comparison. The single light with a low curtain and the large doors align with the opening and grid shown from the court by Studio Moren. Estimated seated camera height and furniture layout. The model retains the access limits. Source credit Wilde Cambridge · lounge facing the terrace.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [129.832,-587.844],
+        "view": [118.8915388615397,-586.7010607724643],
+        "heading": 264.036,
+        "pitch": -0.045,
+        "vfov": 54.65,
+        "zoom": 1.4850785410183498,
+        "viewSize": [960,960],
+        "eyeHeight": 1.317563859760762,
+        "eyeY": 3.392
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "30c46e260ff54fb0890100777655857186c28f186bec0173fd3fed5ab815c411",
+          "elevation": 2.074436140239238,
+          "absoluteEye": 3.392
+        },
+        {
+          "version": "after",
+          "sha256": "47bb11e0e7468b96a47734df5fc28499ec5290590e5f8b1157efc2e26b74626a",
+          "elevation": 2.074436140239238,
+          "absoluteEye": 3.392
+        }
+      ]
+    }
+  }
+}

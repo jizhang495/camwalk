@@ -1,0 +1,55 @@
+{
+  "id": "ref-0a4a02921192fc24",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fae443d4-c004-4209-aecb-6f224fae8a7c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0d0ffdda4/145372829/0d0ffdda44142090889124c0a8828a3d_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3234de2453e635a347e5f3b41ce7766ffc974ae46bb5756f559d25cf51d91eb1",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-br-current/kinsmangreen": {
+      "name": "Kinsman Way and the country park",
+      "targets": [
+        "w620818160"
+      ],
+      "context": [
+        "w837967783",
+        "w1249378415",
+        "w1249378418",
+        "w694358314"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Fit to the west gallery corner and stepped upper rooms on the two wings, with the Prow behind. Wide-angle perspective and distant ground levels are approximate. Rightmove listing view. Exposure date unknown. Source credit Rightmove · 47 Kinsman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1120.847,3963.806],
+        "view": [-1116.1806324937827,3953.8448246528374],
+        "heading": 25.101,
+        "pitch": 0.03373,
+        "rollDeg": 0,
+        "vfov": 82.287,
+        "zoom": 0.8782565180189659,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.1803970866799247,
+        "eyeY": 10.073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4d1a9195b201278c669f978f154065891bc2b06f8ed63a6ba602e9b837da289",
+          "elevation": 8.892602913320076,
+          "absoluteEye": 10.073
+        },
+        {
+          "version": "after",
+          "sha256": "23f44fa4462ad6648079f9dfb5e4a59b0d11d3c0d024ddc953dfe2efb1113982",
+          "elevation": 8.892602913320076,
+          "absoluteEye": 10.073
+        }
+      ]
+    }
+  }
+}

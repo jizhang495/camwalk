@@ -1,0 +1,112 @@
+{
+  "id": "geograph-7675771",
+  "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675771.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675771"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3dbd27e81d6614695e3ff81676f7141433c39562fdd8b443fc46bee609f27d61",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675771.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-br-current/avocethornet": {
+      "name": "Avocet Road from Hornet Road",
+      "targets": [
+        "w860629832",
+        "w860629831",
+        "w860629830",
+        "w860629829",
+        "w860629828",
+        "w860629827"
+      ],
+      "context": [
+        "w620818160",
+        "w860629810",
+        "w650349226",
+        "w952762336"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Walking north past the paired slate and buff frontages, fitted to 23 Avocet Road and the stepped parapets as far as Britannia Walk. Approximate eye height relative to survey ground. The first entrance faces Hornet Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1074.153,4089.09],
+        "view": [-1073.9965365090104,4078.0911128210178],
+        "heading": 0.815,
+        "pitch": 0.01708,
+        "rollDeg": 0,
+        "vfov": 49.056,
+        "zoom": 1.6815672095816652,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7449420846700594,
+        "eyeY": 12.249
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "42a0862be5b3955e89bae35baf4c99dccc0b805129b63b123e2dce08a19cf1f5",
+          "elevation": 10.504057915329941,
+          "absoluteEye": 12.249
+        },
+        {
+          "version": "after",
+          "sha256": "a5349278d822af31fbbbc3db48568f9b88ca585466bbb24cb087b979cc179355",
+          "elevation": 10.504057915329941,
+          "absoluteEye": 12.249
+        }
+      ]
+    },
+    "streets-br-current/avocethornet-4x": {
+      "name": "Avocet Road from Hornet Road (4×)",
+      "targets": [
+        "w860629832",
+        "w860629831",
+        "w860629830",
+        "w860629829",
+        "w860629828",
+        "w860629827"
+      ],
+      "role": "support",
+      "context": [
+        "w620818160",
+        "w860629810",
+        "w650349226",
+        "w952762336"
+      ],
+      "cameraBlock": "B855",
+      "status": "Zoom control",
+      "note": "Same photograph, fourfold crop recentered near source pixel 1528,1394 to inspect the intermediate doors, canopies, window transoms and parking on the approach to Britannia Walk.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1074.153,4089.09],
+        "view": [-1075.6019969141157,4078.1858536352966],
+        "heading": 352.4306,
+        "pitch": 0.05241,
+        "rollDeg": 0,
+        "vfov": 13.0162,
+        "zoom": 6.726288061153393,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7449420846700594,
+        "eyeY": 12.249
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7d8116f5e134b08184c541d6c7236d072322af82a6d06b37ba07a7827f57ef2",
+          "elevation": 10.504057915329941,
+          "absoluteEye": 12.249
+        },
+        {
+          "version": "after",
+          "sha256": "0f7b4035a736141ed9b2ef9975c73a61ba960a05b196e1e42a98084966004b53",
+          "elevation": 10.504057915329941,
+          "absoluteEye": 12.249
+        }
+      ]
+    }
+  }
+}

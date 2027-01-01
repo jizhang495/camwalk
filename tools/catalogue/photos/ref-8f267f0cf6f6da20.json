@@ -1,0 +1,54 @@
+{
+  "id": "ref-8f267f0cf6f6da20",
+  "url": "https://www.onthemarket.com/details/14343389/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/14343389/1517317399/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "635efea55a6b222dee5d68ac34748f39ee1486a9f8e4c5b69dde16e3efa92584",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bp-current/whitehill-5": {
+      "name": "Whitehill Road · Interwar bays by the Whitehill Road junction",
+      "targets": [
+        "w168721705",
+        "w168721687"
+      ],
+      "context": [
+        "w168721708",
+        "w3752191"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The two-storey canted bays, bracketed door heads, block drive, low red wall and rendered neighbouring pair set this fit. No. 5 is identified with the second pair from Newmarket Road by the sequence of addresses and the gabled neighbour. The mapped outline has no number. An independently addressed listing confirms the match. Estimated camera height 1.17 m above game terrain. No private access implied. Source credit haart Cambridge via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2783.935125,-887.538522],
+        "view": [2789.7759238033645,-878.2173059131035],
+        "heading": 147.928191,
+        "pitch": 0.141821,
+        "rollDeg": -0.322729,
+        "vfov": 71.232248,
+        "zoom": 1.0711540089753906,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.1254905047745236,
+        "eyeY": 7.558956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "54d44a39ab53d235f0520bff763a0c723f8dfbf65364ca94f50dbcd8aacf378b",
+          "elevation": 6.433465495225477,
+          "absoluteEye": 7.558956
+        },
+        {
+          "version": "after",
+          "sha256": "8c7655c5a0fada0f3016aceff7acbaf85122c75acec2b72567594ab36339a273",
+          "elevation": 6.428810406169571,
+          "absoluteEye": 7.558956
+        }
+      ]
+    }
+  }
+}

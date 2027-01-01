@@ -12,5 +12,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The shrubs obscure a lower window. Its width and the side access are inferred."]
+  "issues": ["The shrubs obscure a lower window. Its width and the side access are inferred."],
+  "photoViews": [
+    "ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54"
+  ]
 }

@@ -49,6 +49,58 @@
           "absoluteEye": 4.35557
         }
       ]
+    },
+    "streets-bq-current/fdlowroofs-4x": {
+      "name": "The bend beside Nos. 25 to 29 (4×)",
+      "targets": [
+        "w211724249",
+        "w607106572",
+        "w211724234",
+        "w211724197"
+      ],
+      "role": "support",
+      "context": [
+        "w3702216",
+        "w211724219"
+      ],
+      "cameraBlock": "B183",
+      "status": "Zoom control",
+      "note": "Magnified towards the right of the photograph from the original camera position. Use the shallow roofs and the break in the trees to assess the skyline beyond No. 21. The frontages are too distant to resolve individual windows.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          3489.11426,
+          -2323.53395
+        ],
+        "view": [
+          3490.0925275236295,
+          -2334.490363311491
+        ],
+        "heading": 5.10225,
+        "pitch": 0.00327,
+        "vfov": 14.2897,
+        "zoom": 6.121398294305051,
+        "viewSize": [
+          1080,
+          1080
+        ],
+        "eyeHeight": 1.465554335004974,
+        "eyeY": 4.35557
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64acc30a7141c7eac644e812d4c69939f7b910d39d8a6d1c2b53f4b828bcd60c",
+          "elevation": 2.890015664995026,
+          "absoluteEye": 4.35557
+        },
+        {
+          "version": "after",
+          "sha256": "ed5ec9be314816dbb7669722380883a449bfff6ab1c164fee009e2fb4d4ce22a",
+          "elevation": 2.890015664995026,
+          "absoluteEye": 4.35557
+        }
+      ]
     }
   }
 }

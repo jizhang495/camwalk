@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["Only the corner beside 35a is visible. The rest of the terrace and its garden are inferred."]
+  "issues": ["Only the corner beside 35a is visible. The rest of the terrace and its garden are inferred."],
+  "photoViews": [
+    "ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a"
+  ]
 }

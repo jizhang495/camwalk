@@ -1,0 +1,85 @@
+{
+  "id": "ref-676852053bdfab78",
+  "url": "https://www.rightmove.co.uk/house-prices/details/eecbd940-3ef2-4844-9c73-55643667a9c0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4614aabf1/42887003/4614aabf176e8bb13202ce79d3b60531_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "641bc70d5acbf4e5ff59ac37ad4de79c719acdaa15e36305dcd5f5928ac0e7f1",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bq-current/aschamgurney": {
+      "name": "Ascham Road, corner with Gurney Way",
+      "targets": [
+        "w166075652",
+        "w166075661"
+      ],
+      "cameraBlock": "B311",
+      "fit": "estimated",
+      "note": "Link only. Gurney Way side of the corner. Fitted to bay, brick chimneys and garage. Lens tilt makes the return and opposite roof line approximate. Only the upper part of the pale house to the left is clearly visible. The property record supplies no photograph date. Source credit Rightmove, Ascham Road exterior photograph, no photographer credited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [693.68,-1647.41],
+        "view": [690.380011560681,-1636.9166651487546],
+        "heading": 197.45754,
+        "pitch": 0.120492,
+        "rollDeg": -0.546437,
+        "vfov": 70.161473,
+        "zoom": 1.0925765197964015,
+        "viewSize": [1312,870],
+        "eyeHeight": 1.62,
+        "eyeY": 9.18874952155193
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3eeb920acc87d8d86745db814346f8b57ab70b6773de4f01b8c0be3f1efcb291",
+          "elevation": 7.56874952155193
+        },
+        {
+          "version": "after",
+          "sha256": "1e68bc726cc14c4d0aab3d22dbd00072afeb0a86a5cb06c22edb8c14e78da0ed",
+          "elevation": 7.568749521551931,
+          "absoluteEye": 9.18874952155193
+        }
+      ]
+    },
+    "streets-bq-current/aschamgurney-4x": {
+      "name": "Ascham Road, canted bay and glass blocks",
+      "targets": [
+        "w166075652"
+      ],
+      "role": "support",
+      "cameraBlock": "B311",
+      "status": "Zoom control",
+      "note": "Link only. Fourfold detail from the same eye. Compare the bay cill, tiled apron, vertical glass blocks and downpipe. Source credit Rightmove, Ascham Road exterior photograph, no photographer credited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [693.68,-1647.41],
+        "view": [693.0566975216159,-1636.4276735606504],
+        "heading": 183.24834,
+        "pitch": 0.146275,
+        "rollDeg": -0.546437,
+        "vfov": 19.916684,
+        "zoom": 4.370306084005624,
+        "viewSize": [1312,870],
+        "eyeHeight": 1.62,
+        "eyeY": 9.18874952155193
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77323ddc00b1864d0497db0ad2fe689b4dde22aaec8f886a464c2f7f903f9e06",
+          "elevation": 7.56874952155193
+        },
+        {
+          "version": "after",
+          "sha256": "391b2c5f61a5bf81f55de7acb9c95d2d02d3ac5214575f60b699108ad443ce8d",
+          "elevation": 7.568749521551931,
+          "absoluteEye": 9.18874952155193
+        }
+      ]
+    }
+  }
+}

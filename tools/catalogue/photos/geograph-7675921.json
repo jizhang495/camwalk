@@ -1,0 +1,69 @@
+{
+  "id": "geograph-7675921",
+  "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675921.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675921"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "00373926af82db3fd16c3b5d90ac656256da3ecea029d0de3ddf885223d3ccb1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/98/Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-br-current/forestermeadow": {
+      "name": "Hornet Road from the country park path",
+      "targets": [
+        "w620818160",
+        "w860629832",
+        "w860629831",
+        "w860629830",
+        "w860629829",
+        "w860629828",
+        "w860629827",
+        "w953103442",
+        "w953103443",
+        "w953103444",
+        "w953103445"
+      ],
+      "context": [
+        "w1165929789",
+        "w650349226",
+        "w952762336",
+        "w860629810"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Looking north-east over the grass and bramble edge. Fit to the full run of stepped parapets and corner lights, including the rear of Britannia Walk. The foreground exposes the stepped garaging, links and roof terraces on Forester Road. Meadow ground levels are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1081.227,4138.703],
+        "view": [-1077.833839086878,4128.23942226494],
+        "heading": 17.967,
+        "pitch": -0.0739,
+        "rollDeg": 0,
+        "vfov": 52.925,
+        "zoom": 1.5415456765007423,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6661088309883976,
+        "eyeY": 13.283
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a01af912da79e1e1222c4d4b02aeab83de5a7db2ae8a9cf993b1aedd86ec0c6c",
+          "elevation": 11.616891169011602,
+          "absoluteEye": 13.283
+        },
+        {
+          "version": "after",
+          "sha256": "720bd39021df80ce58b88c8c6383ef34c017909205695c67bfb55cc745e13501",
+          "elevation": 11.616891169011602,
+          "absoluteEye": 13.283
+        }
+      ]
+    }
+  }
+}

@@ -651,7 +651,7 @@
     "type": "Feature",
     "id": "B084",
     "properties": {
-      "photoViews": ["commons-153215908#streets-bc/girtontower","commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x","commons-34746537#streets-bd/girtonspire","commons-69779797#streets-bd/girtonbaker","commons-70294774#streets-bc/girtonoriel","commons-70294774#streets-bc/girtonoriel-4x","ref-0024549f74229423#streets-bk/girtonnew","ref-0024549f74229423#streets-bk/girtonnew-4x","ref-241ea6ca0ef3f03c#streets-bg/girtonwood","ref-472925bf6f0ca965#streets-bl/girtonash","ref-472925bf6f0ca965#streets-bl/girtonash-4x","ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran","ref-7a8f507d1c733933#streets-bd/girtonchapel","ref-7bb3de04cce96d26#streets-bk/girtonwest","ref-86b48160e004be58#streets-bm-current/girtonashgarden-b","ref-8d20f100883a775d#streets-bg/girtonflat","ref-9be4c85886765460#streets-bd/girtonhall","ref-bb9378655f4916d9#streets-ag/girton-duke","ref-bb9378655f4916d9#streets-ag/girton-duke-4x","ref-c1ca18b059376117#streets-bd/girtonearly","ref-f4606f5f731b3405#streets-ag/girton-campbell","ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"],
+      "photoViews": ["commons-153215908#streets-bc/girtontower","commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x","commons-34746537#streets-bd/girtonspire","commons-69779797#streets-bd/girtonbaker","commons-70294774#streets-bc/girtonoriel","commons-70294774#streets-bc/girtonoriel-4x","ref-0024549f74229423#streets-bk/girtonnew","ref-0024549f74229423#streets-bk/girtonnew-4x","ref-241ea6ca0ef3f03c#streets-bg/girtonwood","ref-472925bf6f0ca965#streets-bl/girtonash","ref-472925bf6f0ca965#streets-bl/girtonash-4x","ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran","ref-589ce12f606a37a7#streets-bo/pvr-33","ref-589ce12f606a37a7#streets-bo/pvr-33-4x","ref-7a8f507d1c733933#streets-bd/girtonchapel","ref-7bb3de04cce96d26#streets-bk/girtonwest","ref-86b48160e004be58#streets-bm-current/girtonashgarden-b","ref-8d20f100883a775d#streets-bg/girtonflat","ref-9be4c85886765460#streets-bd/girtonhall","ref-bb9378655f4916d9#streets-ag/girton-duke","ref-bb9378655f4916d9#streets-ag/girton-duke-4x","ref-c1ca18b059376117#streets-bd/girtonearly","ref-e6e79f9f04d23e14#streets-bo/pvr-33a","ref-e6e79f9f04d23e14#streets-bo/pvr-33a-4x","ref-f4606f5f731b3405#streets-ag/girton-campbell","ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"],
       "name": "Girton College",
       "category": "college",
       "description": "The main college buildings, library, chapel, Ash Court and the adjoining sports ground now form one development block. It also includes a few homes facing Girton Road.",
@@ -1144,7 +1144,7 @@
     "type": "Feature",
     "id": "B168",
     "properties": {
-      "photoViews": ["commons-116948034#entrances/en-windsor-4x","commons-116948034#entrances/en10","commons-13684820#heldout-100/r-n04-support-1","commons-181886653#photo-first/p013","ref-e25cd0a730ffad6e#heldout-100/r-n13","ref-f85a7f193d076d17#heldout-100/r-n04"],
+      "photoViews": ["commons-116948034#entrances/en-windsor-4x","commons-116948034#entrances/en10","commons-13684820#heldout-100/r-n04-support-1","commons-181886653#photo-first/p013","ref-47fef0fc21b9c045#streets-bp-current/tavp23","ref-c40c51bf47b62a1f#streets-bp-current/tavp22","ref-ca2d076dd379aa3c#streets-bp-current/tavp3","ref-e25cd0a730ffad6e#heldout-100/r-n13","ref-f85a7f193d076d17#heldout-100/r-n04"],
       "name": "Martingale Close · Iguana Way",
       "category": "residential",
       "description": "The homes around Martingale Close and Iguana Way are grouped separately from Mayfield Primary School. The outline includes adjoining development land.",
@@ -1785,7 +1785,7 @@
     "type": "Feature",
     "id": "B196",
     "properties": {
-      "photoViews": ["ref-24394f2d86e002bf#streets-ao/caris38","ref-40856c270fc2311b#streets-ak/tavpair","ref-40856c270fc2311b#streets-ak/tavpair-4x","ref-68da10862d48e9da#streets-ao/caris40","ref-90976919b1739d75#streets-ao/tav56","ref-92b0a3a7410aa24c#streets-ao/tav54","ref-e9d09fdc37ab4f38#streets-al/tav44"],
+      "photoViews": ["ref-24394f2d86e002bf#streets-ao/caris38","ref-32e6c0374abf82c3#streets-bp-current/tavp38","ref-40856c270fc2311b#streets-ak/tavpair","ref-40856c270fc2311b#streets-ak/tavpair-4x","ref-47fef0fc21b9c045#streets-bp-current/tavp23","ref-5cb39bb82fa67f99#streets-bp-current/tavp40","ref-5cb39bb82fa67f99#streets-bp-current/tavp40-4x","ref-68da10862d48e9da#streets-ao/caris40","ref-90976919b1739d75#streets-ao/tav56","ref-92b0a3a7410aa24c#streets-ao/tav54","ref-a15bae3fd9e27ff3#streets-bp-current/tavp42","ref-c40c51bf47b62a1f#streets-bp-current/tavp22","ref-e5058aecfb2143d7#streets-bp-current/tavp16","ref-e9d09fdc37ab4f38#streets-al/tav44"],
       "name": "Tavistock Road · Fontwell Avenue",
       "category": "residential",
       "buildings": {

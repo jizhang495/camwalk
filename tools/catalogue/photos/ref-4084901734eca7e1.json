@@ -1,0 +1,51 @@
+{
+  "id": "ref-4084901734eca7e1",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20&zoom=215,289,394",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "28a20d3f9360569cec0217a2c19654c1dc87882e9d53734f927712d809a26581",
+  "width": 228,
+  "height": 171,
+  "views": {
+    "streets-bq-current/fdharvest": {
+      "name": "Nos. 33–41 Green End and Harvest House",
+      "targets": [
+        "w607106573",
+        "w211724289",
+        "w211724320"
+      ],
+      "context": [
+        "w211724317",
+        "w3702216"
+      ],
+      "cameraBlock": "B159",
+      "fit": "estimated",
+      "note": "Image Im1 (138 0 R), PDF page 20 of the 2006 appraisal. Reverse view through the gap across from No. 4. Fit the hipped roof of Nos. 33 and 35, entrance doors, red boundary wall and tall gable beside the former pub. The 2026 photograph takes precedence for the more distant façades. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 18.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3545.0241,-2419.4569],
+        "view": [3540.8933365220214,-2429.6518395824105],
+        "heading": 337.9433,
+        "pitch": 0.0649,
+        "vfov": 51.69618,
+        "zoom": 1.5838980524995094,
+        "viewSize": [1068,801],
+        "eyeHeight": 1.8803161510139628,
+        "eyeY": 4.4389
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d66895bb6bd21fb3b8fd806a10999d710f6770d15ddbcb6ef019d5501444f7f9",
+          "elevation": 2.5585838489860375,
+          "absoluteEye": 4.4389
+        },
+        {
+          "version": "after",
+          "sha256": "fe14d039912cc001c27a71c19506c5385a9ad6c64f39db22ef474d84d41298b3",
+          "elevation": 2.5585838489860375,
+          "absoluteEye": 4.4389
+        }
+      ]
+    }
+  }
+}

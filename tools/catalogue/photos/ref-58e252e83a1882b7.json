@@ -1,0 +1,52 @@
+{
+  "id": "ref-58e252e83a1882b7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/22d3804f-a973-49ef-82d1-4aba90ed6377",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/da501dc26/173531813/da501dc26daf89144feefa99fe15a196.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b8f9c4c77386aee156731288e975bc64d079a971a93e01fef3487ce01c4c1a79",
+  "width": 1024,
+  "height": 478,
+  "views": {
+    "streets-bn-next/oh13c": {
+      "name": "Cornell Court · view from the junction past the brick kiosk",
+      "targets": [
+        "w870571523",
+        "w262723097"
+      ],
+      "context": [
+        "w262729090"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Wide view along the service court. Fit to the two timber porches, curved entrance, silver lamp and vented equipment hut. The far left shows the glazed corner at the other end of the street. A closer view of the same bays is filed with 13A. Source credit 13c Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [363.280996,-3348.836635],
+        "view": [374.1590699537201,-3347.2033845423557],
+        "heading": 98.538695,
+        "pitch": 0.124853,
+        "vfov": 53.838051,
+        "zoom": 1.5112401822957309,
+        "viewSize": [1024,478],
+        "eyeHeight": 1.6239543697057108,
+        "eyeY": 8.715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b76cf6c767bcfa0bdd4e9ee150430d9ac8a3683eef525e65e7a78ac7fd1a8faa",
+          "elevation": 7.091045630294289,
+          "absoluteEye": 8.715
+        },
+        {
+          "version": "after",
+          "sha256": "ce849ef88518bee9b6bf7733d862cdf09ed65de5b3451f47d41ed7f56762f19c",
+          "elevation": 7.091045630294289,
+          "absoluteEye": 8.715
+        }
+      ]
+    }
+  }
+}

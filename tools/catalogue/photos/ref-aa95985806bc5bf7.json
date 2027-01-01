@@ -1,0 +1,91 @@
+{
+  "id": "ref-aa95985806bc5bf7",
+  "url": "https://cdn.bookplay.co.uk/venues/lammas-land-playground-cambridge/3-1f2vx1s.jpg",
+  "aliases": [
+    "https://bookplay.co.uk/venues/lammas-land-playground-cambridge"
+  ],
+  "date": "2023-07-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "114596942e93c073f164d9eac9ec8fe487d2bdf428ecd75c6125293354762888",
+  "width": 1067,
+  "height": 800,
+  "views": {
+    "streets-bq-current/lammas-spinner": {
+      "name": "Lammas Land spinner, swings and rope dome",
+      "targets": [
+        "w25815440"
+      ],
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Capture date from EXIF. The seat heights, beam, rope dome and riverside planting locate the camera between the path and the spinner. The two July photographs were taken four seconds apart. The equipment positions are estimated against the surface survey. Source credit BookPlay · Lammas Land Playground, photo 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-200.584113,820.30376],
+        "view": [-195.788390398345,810.4042122967978],
+        "heading": 25.847337,
+        "pitch": -0.057399,
+        "vfov": 55.816052,
+        "zoom": 1.4487377188349357,
+        "viewSize": [1067,800],
+        "eyeHeight": 1.6359977904787995,
+        "eyeY": 3.964042
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dea529f50af9adf8c670bc73d5d73253c8e79808eb35fba4e33e63d4f9f11f7c",
+          "elevation": 2.3280442095212006,
+          "absoluteEye": 3.964042
+        },
+        {
+          "version": "after",
+          "sha256": "78ec46f97f18e56bc425a8c4e142f42b930f3f668bba45d3f490ae1be3c59101",
+          "elevation": 2.3280442095212006,
+          "absoluteEye": 3.964042
+        }
+      ]
+    },
+    "streets-bq-current/lammas-spinner-4x": {
+      "name": "Lammas Land spinner, swings and rope dome · 4×",
+      "targets": [
+        "w25815440"
+      ],
+      "role": "support",
+      "context": [
+        "w1113730531"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Capture date from EXIF. The seat heights, beam, rope dome and riverside planting locate the camera between the path and the spinner. The two July photographs were taken four seconds apart. The equipment positions are estimated against the surface survey. Source credit BookPlay · Lammas Land Playground, photo 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-200.584113,820.30376],
+        "view": [-199.24043355665785,809.3861354619634],
+        "heading": 7.016356,
+        "pitch": -0.029428,
+        "vfov": 15.085657,
+        "zoom": 5.794950891990376,
+        "viewSize": [1067,800],
+        "eyeHeight": 1.6359977904787995,
+        "eyeY": 3.964042
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81a35caeeb888f9138323dcd295527e7f029083f32da97a2489607b2e127ea96",
+          "elevation": 2.3280442095212006,
+          "absoluteEye": 3.964042
+        },
+        {
+          "version": "after",
+          "sha256": "30d404e3bdc573959ae40bc8cd34f54118fe2334c6ae1f1bdfbd7586522e6e73",
+          "elevation": 2.3280442095212006,
+          "absoluteEye": 3.964042
+        }
+      ]
+    }
+  }
+}

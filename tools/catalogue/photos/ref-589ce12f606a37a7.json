@@ -1,0 +1,90 @@
+{
+  "id": "ref-589ce12f606a37a7",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=22",
+  "date": "2025-04-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44de3d8776b184861ff31222b989339c72c7945a7c6f803ed310dcb15027d16f",
+  "width": 2126,
+  "height": 1418,
+  "views": {
+    "streets-bo/pvr-33": {
+      "name": "Huntingdon Road, hipped roof beyond the verge",
+      "targets": [
+        "w171764978"
+      ],
+      "context": [
+        "w1328845510",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Link only. Original 50 mm frame from the Eddington assessment. Page 21 gives the 1 April 2025 exposure at 15:10 and the surveyed tripod location. The model uses this position and height, 26.792 m AOD less the river datum of 5.38 m. The stated 39.69° horizontal field fixes the framing. Heading and pitch are fitted estimates. The main roof and short chimney are visible between mature trees. The boundary hedge conceals most of the elevation. The height grid indicates a low link to the right. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.22, viewpoint 33.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2399.129,-2689.523],
+        "view": [-2403.5172485488238,-2679.4362128666385],
+        "heading": 203.51141,
+        "pitch": -0.001668,
+        "vfov": 27.06942,
+        "zoom": 3.1876385343871747,
+        "viewSize": [1260,840],
+        "eyeHeight": 1.951451233863832,
+        "eyeY": 21.412
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a7a7aca7682e15d926a654ed3d59ba5fb5d546aa341f1ce79fe0a1d471c70c2f",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        },
+        {
+          "version": "after",
+          "sha256": "257ce4e460c0840c5bbe38d22cebd9cb837f066787fdab44e8c9b7c48c3d85fb",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        }
+      ]
+    },
+    "streets-bo/pvr-33-4x": {
+      "name": "Huntingdon Road, hipped roof beyond the verge at 4×",
+      "targets": [
+        "w171764978"
+      ],
+      "role": "support",
+      "context": [
+        "w1328845510",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Link only. Original 50 mm frame from the Eddington assessment. Page 21 gives the 1 April 2025 exposure at 15:10 and the surveyed tripod location. The model uses this position and height, 26.792 m AOD less the river datum of 5.38 m. The stated 39.69° horizontal field fixes the framing. Heading and pitch are fitted estimates. The main roof and short chimney are visible between mature trees. The boundary hedge conceals most of the elevation. The height grid indicates a low link to the right. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.22, viewpoint 33.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2399.129,-2689.523],
+        "view": [-2403.5172485488238,-2679.4362128666385],
+        "heading": 203.51141,
+        "pitch": -0.001668,
+        "vfov": 6.887801,
+        "zoom": 12.750553797106216,
+        "viewSize": [1260,840],
+        "eyeHeight": 1.951451233863832,
+        "eyeY": 21.412
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d16cf9ff4961144b4ec286977b7f53e4671538cc5c36e2c2bdf2016c9c49d6e",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        },
+        {
+          "version": "after",
+          "sha256": "b5436e1130cf6a506354f11ff1ee3d45f7d84fbcbd392d46ba74dc7d864b8781",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        }
+      ]
+    }
+  }
+}

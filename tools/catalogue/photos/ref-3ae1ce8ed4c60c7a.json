@@ -1,0 +1,86 @@
+{
+  "id": "ref-3ae1ce8ed4c60c7a",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/wchest.htm",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/wchrog1.jpg"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5321a77dbf816d337f71c2333fab9fc950658b3a3d2e28a462cb78ebdf8605cb",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-bo/aschamoffice": {
+      "name": "Cambridgeshire Register Office, former Roger Ascham double classroom",
+      "targets": [
+        "w179453983"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Private reference only. EXIF date and 52 mm equivalent lens. Fitted to corner pier, west lights, front bay posts, hipped roof and eaves. Photograph precedes the register office conversion. Compare the original six-bay facade and roof, not later access, fixtures or vehicles. Source credit Jo Edkins, Cambridge listed buildings in West Chesterton ward.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [698.7,-1661.56],
+        "view": [708.4922009135544,-1666.5712674313577],
+        "heading": 62.8984,
+        "pitch": 0.037564,
+        "rollDeg": 1.254,
+        "vfov": 27.7024,
+        "zoom": 3.1119884054619473,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.272948991656303
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bd553901ae84693e9741b30da2ee31c2b9ee17f519ff6168e7e0337060e42ae",
+          "elevation": 7.652948991656303
+        },
+        {
+          "version": "after",
+          "sha256": "c1d086809dd000b3a749624f108552f60f90cdd5a0f671e82c84c7addca9c41e",
+          "elevation": 7.652948991656302,
+          "absoluteEye": 9.272948991656303
+        }
+      ]
+    },
+    "streets-bo/aschamoffice-4x": {
+      "name": "Former Roger Ascham double classroom, folding windows and paired doors",
+      "targets": [
+        "w179453983"
+      ],
+      "role": "support",
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the forecourt. Compare the timber glazing bars, nearest pair of doors, red corner pier and common eave line with the April 2019 reference. Source credit Jo Edkins, Cambridge listed buildings in West Chesterton ward.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [698.7,-1661.56],
+        "view": [708.9653337439577,-1665.5125843602846],
+        "heading": 68.9412,
+        "pitch": 0.006351,
+        "rollDeg": 1.254,
+        "vfov": 7.0548,
+        "zoom": 12.447989665159461,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.272948991656303
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21cfc9172b137802f3bf8d7a1cb0e51f9c8ab0b2d427722741768ab2ac73fc2b",
+          "elevation": 7.652948991656303
+        },
+        {
+          "version": "after",
+          "sha256": "d3a7decd5d21e44a6ee269ed29e37b80f26fccff0e7a46f17159a56d4e8ae060",
+          "elevation": 7.652948991656302,
+          "absoluteEye": 9.272948991656303
+        }
+      ]
+    }
+  }
+}

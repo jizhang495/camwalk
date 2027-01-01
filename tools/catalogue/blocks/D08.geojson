@@ -59,6 +59,7 @@
     "type": "Feature",
     "id": "B159",
     "properties": {
+      "photoViews": ["geograph-8381249#streets-bq-current/fdsunday","ref-4084901734eca7e1#streets-bq-current/fdharvest","ref-8d1d692dada0959c#streets-bq-current/fdlode"],
       "name": "Green End · Wright's Close",
       "category": "residential",
       "buildings": {
@@ -194,7 +195,7 @@
     "type": "Feature",
     "id": "B175",
     "properties": {
-      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293917#streets-be/fdgate","geograph-4298472#streets-bd/fdrectory","geograph-4298472#streets-bd/fdrectory-4x","geograph-5044965#streets-bd/fdpassage","geograph-6169491#streets-bm-current/fdgrassey","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7106414#streets-bk/fdgreen","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7344497#streets-bd/fdplough","geograph-7344497#streets-bd/fdplough-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8115880#streets-bk/fdriverside","geograph-8115880#streets-bk/fdriverside-4x","ref-0fbd20b9449f1a88#streets-bd/fdbar","ref-2f3c0b9d4f4a706c#streets-be/fdcorner","ref-9abba8c94f190aaf#streets-bd/fdterrace","ref-d80fe1adbce6bc91#streets-bd/fddining","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
+      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293917#streets-be/fdgate","geograph-4298472#streets-bd/fdrectory","geograph-4298472#streets-bd/fdrectory-4x","geograph-5044965#streets-bd/fdpassage","geograph-6169491#streets-bm-current/fdgrassey","geograph-6169491#streets-bq-current/fdlowroofs-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7106414#streets-bk/fdgreen","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7344497#streets-bd/fdplough","geograph-7344497#streets-bd/fdplough-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8115880#streets-bk/fdriverside","geograph-8115880#streets-bk/fdriverside-4x","geograph-8381029#streets-bo/fdjetties","geograph-8381249#streets-bq-current/fdsunday","ref-0f1524985453c6da#streets-bq-current/fdapril","ref-0fbd20b9449f1a88#streets-bd/fdbar","ref-2f3c0b9d4f4a706c#streets-be/fdcorner","ref-4084901734eca7e1#streets-bq-current/fdharvest","ref-4d987df8c5a9c176#streets-bo/fdbakery","ref-8d1d692dada0959c#streets-bq-current/fdlode","ref-9abba8c94f190aaf#streets-bd/fdterrace","ref-cf1bbeb2a4fd977e#streets-bo/fdrow","ref-d80fe1adbce6bc91#streets-bd/fddining","ref-edbd91497bf19e84#streets-bo/fdlink","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
       "name": "River Cam · Green End",
       "category": "residential",
       "buildings": {
@@ -852,7 +853,7 @@
     "type": "Feature",
     "id": "B183",
     "properties": {
-      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-6169491#streets-bm-current/fdgrassey","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
+      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-6169491#streets-bm-current/fdgrassey","geograph-6169491#streets-bq-current/fdlowroofs-4x","geograph-8381249#streets-bq-current/fdsunday","ref-0f1524985453c6da#streets-bq-current/fdapril","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
       "name": "Green End",
       "category": "residential",
       "buildings": {
@@ -1040,7 +1041,7 @@
     "type": "Feature",
     "id": "B237",
     "properties": {
-      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x"],
+      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293906#streets-bo/fdwillys","geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8381029#streets-bo/fdjetties","ref-0a6b527c41394f73#streets-bo/fdno2","ref-4d987df8c5a9c176#streets-bo/fdbakery","ref-cf1bbeb2a4fd977e#streets-bo/fdrow","ref-edbd91497bf19e84#streets-bo/fdlink"],
       "name": "Church Street & Stanbury Close",
       "category": "residential",
       "description": "This group retains the houses around Church Street and Stanbury Close. The narrow piece beside open land to the north has been removed.",

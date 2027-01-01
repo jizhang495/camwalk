@@ -1,0 +1,49 @@
+{
+  "id": "ref-86963c419e9df816",
+  "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-Richard-Fraser-DSC1227-copy.jpg",
+  "aliases": [
+    "https://www.bbcarchitects.co.uk/project/ramanujan-house-round-church-street/"
+  ],
+  "photographer": "Richard Fraser",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba79688a89372489aa9f369a4edf21b2edf1586f06405252abd010d3f5108184",
+  "width": 1229,
+  "height": 2000,
+  "views": {
+    "streets-bq-current/rmh-gable": {
+      "name": "Ramanujan House · three box windows and the pierced stack",
+      "targets": [
+        "w1087907233"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "The original photograph has corrected verticals. Compare the rhythm of the box windows, shadow of the projecting gable ornament and view into the slot. Camera position at the garden edge is estimated. Source credit Richard Fraser · bb+c architects.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [170.646,-560.493],
+        "view": [161.70759490993433,-554.0816885549142],
+        "heading": 234.349,
+        "pitch": 0.35082,
+        "vfov": 33.019,
+        "zoom": 2.588876140203196,
+        "viewSize": [787,1280],
+        "eyeHeight": 1.035552303418514,
+        "eyeY": 3.514
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "891fea37e8b059f9b42efcb6f4157de1de608bd01aeaf45de2fac92ddd99eda5",
+          "elevation": 2.478447696581486,
+          "absoluteEye": 3.514
+        },
+        {
+          "version": "after",
+          "sha256": "14b4d51c1ba3695408ae0d09e4d72a47a906f3f7dd8ade479f70bc997d1b03f8",
+          "elevation": 2.478447696581486,
+          "absoluteEye": 3.514
+        }
+      ]
+    }
+  }
+}

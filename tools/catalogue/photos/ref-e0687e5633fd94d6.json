@@ -1,0 +1,85 @@
+{
+  "id": "ref-e0687e5633fd94d6",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2021/P51620961m.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2021/P51620961m.jpg"
+  ],
+  "date": "2021-05-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a01bf5e2ab5cb2bc2b3c3f1b1bab359c057435ed6afa028c8e15878fa0c335e8",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bq-current/rmh-park": {
+      "name": "Ramanujan House · Park Street and Round Church Street",
+      "targets": [
+        "w1087907233"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "The caption refers to the whole redevelopment. Trinity College and bb+c identify the double gable as Ramanujan House. The view dates from shortly after completion and before later fence lettering. The cabinet positions, corner glazing and dark blue stair can be checked independently. Source credit Cambridge 2000 · Round Church Street and the Cambridge Union development.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [156.261,-575.276],
+        "view": [151.33032913096042,-565.4429697050601],
+        "heading": 206.631,
+        "pitch": 0.25085,
+        "vfov": 40.903,
+        "zoom": 2.0576172860509523,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.2165758252195205,
+        "eyeY": 3.45
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8142c7405ff947884416b1b39a3a5c8bf73d5c91cecf0d7a01d774730413e5d3",
+          "elevation": 2.2334241747804797,
+          "absoluteEye": 3.45
+        },
+        {
+          "version": "after",
+          "sha256": "03c7eb72bc3a35767536b4e215d49c7acc952370f30f10ea544498bc4a04378a",
+          "elevation": 2.2334241747804797,
+          "absoluteEye": 3.45
+        }
+      ]
+    },
+    "streets-bq-current/rmh-park-4x": {
+      "name": "Ramanujan House · chamfered corner and shop · 4×",
+      "targets": [
+        "w1087907233"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "Zoom from the same point to check the corner under the projecting floor, unlettered shopfront and gates. The photograph is too early to establish a current tenant. Source credit Cambridge 2000 · Round Church Street and the Cambridge Union development.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [156.261,-575.276],
+        "view": [151.6883709891341,-565.2714478396588],
+        "heading": 204.563,
+        "pitch": 0.00895,
+        "vfov": 10.653,
+        "zoom": 8.230145580576355,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.2165758252195205,
+        "eyeY": 3.45
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db13bd42303d6e3b3801e13e427d6098574e52fb2fcb1daaf476f568ec0c8cc9",
+          "elevation": 2.2334241747804797,
+          "absoluteEye": 3.45
+        },
+        {
+          "version": "after",
+          "sha256": "dbfaaf349bca0c50fd77c8cdaedb7b458d104a445065b022d0216746e62c6c8b",
+          "elevation": 2.2334241747804797,
+          "absoluteEye": 3.45
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-f82b587f81b59ce5",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/WdL0Vu0nhU-7h4z9aP7BdA.pdf#page=1",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/WdL0Vu0nhU-7h4z9aP7BdA.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1f2713bd058c8acf637381840efd01f0b9cd5b6820df788f50aafb184292cc6e",
+  "width": 2048,
+  "height": 2048,
+  "views": {
+    "streets-bq-current/britanniaeast": {
+      "name": "Britannia Walk, the balcony facing Railway Green",
+      "targets": [
+        "w860629832"
+      ],
+      "context": [
+        "w766622780",
+        "w956996063",
+        "w986230671"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Cheffins cover, exposure date unknown. Original upper-left JPEG tile of page 1, fitted to parapets, blank service doors, and the two end corners. The cut through the wider photograph and corrected verticals leave some perspective uncertainty. Dark railings, pale horizontal bands and cherry-red planters face the green. Source credit Cheffins · Britannia Walk, cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1065.382,3977.272],
+        "view": [-1071.0978584982552,3986.670348877751],
+        "heading": 211.307,
+        "pitch": 0.16365,
+        "rollDeg": 0,
+        "vfov": 53.239,
+        "zoom": 1.5310148940997221,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.7803760286569599,
+        "eyeY": 10.979
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eccd8891a01e9ba8d5c6d31b9852c7b832daeca59f78207007ec29f1eb084fac",
+          "elevation": 9.19862397134304,
+          "absoluteEye": 10.979
+        },
+        {
+          "version": "after",
+          "sha256": "358e3f9f95e0735d4aaecd9b3bd75033cf6188221677dd148b0e76725e002575",
+          "elevation": 9.19862397134304,
+          "absoluteEye": 10.979
+        }
+      ]
+    }
+  }
+}

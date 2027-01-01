@@ -1,0 +1,54 @@
+{
+  "id": "ref-0b0d617c52edfaa3",
+  "url": "https://rah.co.uk/property/whitehill-road-cambridge-3/",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Photo/%5B3%5D/zd52FPzSBUmKS0TgdQe3mA.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "55a13b87ad42484ec076b6a068fce7372c69f3a76d85464edb964eb180a7de7e",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-bp-current/whitehill-10": {
+      "name": "Whitehill Road · Stadium-side bays and loft extension",
+      "targets": [
+        "w168721697",
+        "w168721706"
+      ],
+      "context": [
+        "w168721709",
+        "w3752191"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Undated agency view of No. 10. The dark frames, inset front door, canted bay and single-storey extension set the camera. No. 10 is identified with the third mapped pair on the west side from house sequence, the preceding pair’s setback and the matching roof extension in the height survey. The mapped outline has no number. An independently addressed listing confirms the match. Estimated camera height 1.68 m above game terrain. No private access implied. Source credit Redmayne Arnold & Harris · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2772.988141,-880.225661],
+        "view": [2762.202243599461,-878.065934798592],
+        "heading": 258.67706,
+        "pitch": 0.042317,
+        "rollDeg": 0.13435,
+        "vfov": 46.159104,
+        "zoom": 1.8007534943280152,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6195883727838147,
+        "eyeY": 7.841216
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1199b2eea0cd0d283198f0c963e43051aceb7527a357646df6d6915cf8b18f8",
+          "elevation": 6.2216276272161855,
+          "absoluteEye": 7.841216
+        },
+        {
+          "version": "after",
+          "sha256": "e19fff318259b4d59ddb02679000ca6c5941cd3fcea4740d5504c48cd1b991f2",
+          "elevation": 6.20566286273674,
+          "absoluteEye": 7.841216
+        }
+      ]
+    }
+  }
+}

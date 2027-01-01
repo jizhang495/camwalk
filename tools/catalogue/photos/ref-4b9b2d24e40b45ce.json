@@ -1,0 +1,55 @@
+{
+  "id": "ref-4b9b2d24e40b45ce",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8b32b318-c722-4e29-80bd-c9c20851f28a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/2337a1847/162898493/2337a184799ead55539eb2a93e16bb9d_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6a2f3125d40cb925cc6ed58087288baacd494f0b0d03524bc3101b4fccb7846f",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-140a": {
+      "name": "Whitehill Road · Postwar flats and single-storey links",
+      "targets": [
+        "w168717316",
+        "w430080103"
+      ],
+      "context": [
+        "w430080090",
+        "w168717308",
+        "w51946809"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "A June 2025 Bush & Co listing shows the roof, narrow windows, paired gabled hoods and side stores. The photo date is not supplied. The elevated lens is estimated from verticals and front and return roof edges. Estimated camera height 2.61 m above game terrain. No private access implied. Source credit Bush & Co via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2890.314376,-422.275646],
+        "view": [2895.1759795944495,-412.40828513245117],
+        "heading": 153.770743,
+        "pitch": 0.074609,
+        "rollDeg": -0.034877,
+        "vfov": 57.060118,
+        "zoom": 1.4114741141844036,
+        "viewSize": [1166,874],
+        "eyeHeight": 2.6112763349020174,
+        "eyeY": 5.663117
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1fedaf9e5454893d075a384e610a394fc1faa9723c9790317672a9d6739e0b6a",
+          "elevation": 3.0518406650979824,
+          "absoluteEye": 5.663117
+        },
+        {
+          "version": "after",
+          "sha256": "b4dec78ea51e9b9891d9c357088bd3239cbc78263b3cfc12aebb2954aa960051",
+          "elevation": 3.1288958539690643,
+          "absoluteEye": 5.663117
+        }
+      ]
+    }
+  }
+}

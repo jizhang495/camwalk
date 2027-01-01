@@ -1,0 +1,55 @@
+{
+  "id": "ref-1fe27ed6344af75e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/92729103-3bab-40e3-93d0-d078aabefdb6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/bc49a68d9/174455588/bc49a68d9d826fc6800c72678f47afd9_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7928b0ecce757a31beaf4cc598cf8e378f12a5cb0f3e6feefbf5c501638572e2",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-br-current/kinsmangarden": {
+      "name": "Kinsman Way, loggias facing the green",
+      "targets": [
+        "w620818160"
+      ],
+      "context": [
+        "w837967783",
+        "w1249378415",
+        "w1249378418",
+        "w694358314"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Fit to the brick piers, stepped parapets and corner loggia. The listing shows hedges flanking paths to closed residential entrances. Rightmove listing view. Exposure date unknown. Source credit Rightmove · 43 Kinsman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1119.179,3955.539],
+        "view": [-1115.9836639879827,3945.0133253056965],
+        "heading": 16.887,
+        "pitch": 0.13915,
+        "rollDeg": 0,
+        "vfov": 62.758,
+        "zoom": 1.2581200898868785,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.7306178508400727,
+        "eyeY": 10.375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c24f7d494814472570c150055b73d94a586d9476d473f4a6e68c21f1916ac183",
+          "elevation": 8.644382149159927,
+          "absoluteEye": 10.375
+        },
+        {
+          "version": "after",
+          "sha256": "43a1a25a2599b7e82a46dca43ad1d185feae2214b43d7576868b0db44e684e03",
+          "elevation": 8.644382149159927,
+          "absoluteEye": 10.375
+        }
+      ]
+    }
+  }
+}

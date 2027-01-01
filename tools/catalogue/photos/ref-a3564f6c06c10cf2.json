@@ -1,0 +1,84 @@
+{
+  "id": "ref-a3564f6c06c10cf2",
+  "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/Redfern-Ascham-Road-Case-Study-FINAL.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eaac49314ec03295ac43fd64c4fb06766355179daa37a917648e7a961c631de9",
+  "width": 702,
+  "height": 554,
+  "views": {
+    "streets-bo/aschamsemi": {
+      "name": "Ascham Road, 1929 semi-detached pair beside the school gates",
+      "targets": [
+        "w179453979"
+      ],
+      "context": [
+        "w179453984"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Link only. Undated winter photograph in the 2014 study of this Ascham Road semi. Attribution to the south-east member of this pair rests on the adjoining lane, shared ridge, projecting bays and street alignment. Fit to the arch, corner, upper window and tiled bay. Compare architecture independent of the snow. Source credit Cambridge Carbon Footprint, Open Eco Homes, Ascham Road case study (2014), p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [698.79,-1661.63],
+        "view": [688.507326669882,-1657.7227465930555],
+        "heading": 249.194,
+        "pitch": 0.10619,
+        "rollDeg": -0.206,
+        "vfov": 28.5176,
+        "zoom": 3.0194133747967418,
+        "viewSize": [1080,852],
+        "eyeHeight": 1.62,
+        "eyeY": 9.274105000793934
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eeb230da37ef59eed5e8f062719c3e563ae54a54d58a3be191f18cec8055474e",
+          "elevation": 7.654105000793934
+        },
+        {
+          "version": "after",
+          "sha256": "307cc9e5cb7d5c6011da22051f5da08e68cbbae7c6e39d5b10e70b5f417d0203",
+          "elevation": 7.654105000793935,
+          "absoluteEye": 9.274105000793934
+        }
+      ]
+    },
+    "streets-bo/aschamsemi-4x": {
+      "name": "Ascham Road, arched porch and oak door",
+      "targets": [
+        "w179453979"
+      ],
+      "role": "support",
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the timber entrance, fitted sidelights and rendered arch. Same eye as the oblique view from across Ascham Road. Source credit Cambridge Carbon Footprint, Open Eco Homes, Ascham Road case study (2014), p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [698.79,-1661.63],
+        "view": [688.2500271474846,-1658.4821479913696],
+        "heading": 253.3713,
+        "pitch": -0.01462,
+        "rollDeg": -0.206,
+        "vfov": 7.2705,
+        "zoom": 12.07773562895801,
+        "viewSize": [1080,852],
+        "eyeHeight": 1.62,
+        "eyeY": 9.274105000793934
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "501e496ca737156986a9269c91019badb881cf971c378528650538ede3ffdd9f",
+          "elevation": 7.654105000793934
+        },
+        {
+          "version": "after",
+          "sha256": "b389392b76aae9f5711f25f42abd368b3856824a1ecd405de273322a68e51dc9",
+          "elevation": 7.654105000793935,
+          "absoluteEye": 9.274105000793934
+        }
+      ]
+    }
+  }
+}

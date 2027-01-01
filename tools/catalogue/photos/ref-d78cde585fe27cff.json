@@ -1,0 +1,51 @@
+{
+  "id": "ref-d78cde585fe27cff",
+  "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f8aeee93e/135798209/f8aeee93e5d0ac57b8e25aac5f162dd9.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0c810e48dc56cecd19ed7b53941d189b08ab8b92f76ee7368c95fdf83d5f21c7",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bm-next/os52": {
+      "name": "Stanley Avenue · trees and open coach arch",
+      "targets": [
+        "w262725345",
+        "w262725346",
+        "w869928288",
+        "w262725351"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Link only. Fit to both sides of the brick arch, double doors, adjoining dormers and cream projection. The archive associates this view with no. 52. The bay at no. 54 is visible from the other angle. Trees have matured since the earlier no. 54 photograph. Source credit 52 Stanley Avenue, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [314.263781,-3383.194126],
+        "view": [325.18943504163127,-3384.4708733370194],
+        "heading": 83.334774,
+        "pitch": 0.211781,
+        "vfov": 46.618487,
+        "zoom": 1.7809224009776843,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650005660161078,
+        "eyeY": 8.582926
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "658f08d94c09def1b0bc0fb7d040ca789ef93975a025f518ffca565d05d7e2e5",
+          "elevation": 6.917925433983893,
+          "absoluteEye": 8.582926
+        },
+        {
+          "version": "after",
+          "sha256": "fc0740def1277f6301ffa6041c81246de629f4b455ca6c1769030fb1dc92094f",
+          "elevation": 6.917925433983893,
+          "absoluteEye": 8.582926
+        }
+      ]
+    }
+  }
+}

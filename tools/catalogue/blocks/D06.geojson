@@ -6601,6 +6601,7 @@
     "type": "Feature",
     "id": "B784-07",
     "properties": {
+      "photoViews": ["ref-453734cba15d2bf6#streets-bo/perse-gate"],
       "name": "Sedley Taylor Road and Luard Road",
       "category": "residential",
       "description": "Homes and gardens along Sedley Taylor Road and Luard Road. The gardens reach the edge of The Perse Upper School and Homerton College, both separate blocks.",

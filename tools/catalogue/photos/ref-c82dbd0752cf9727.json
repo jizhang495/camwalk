@@ -1,0 +1,54 @@
+{
+  "id": "ref-c82dbd0752cf9727",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ec02bb3b-3eeb-41f0-8f3c-81388a66d7c1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b37882c26/160944935/b37882c26d4cd02268f9d323643e237c_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5dc9a1351856ef168f1ec828c9ccb0a517d0d97a93b7d9aa5baad23de78b44e3",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bo/chargerstair": {
+      "name": "Charger Road, the northern glazed stair",
+      "targets": [
+        "w638606886"
+      ],
+      "context": [
+        "w832594070",
+        "w918251008",
+        "w918251006"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Public CB2 9EA image for No. 28. Low-resolution thumbnail, exposure date unknown. Four storeys of red brick above a stone-paved parking court. The glass lobby faces a small tree and the car park. Fitted to the main corners and projecting top window at a raised viewpoint of about 4 m. Source credit Rightmove · 28 Charger Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-872.876,3650.416],
+        "view": [-879.526437339707,3641.654054828371],
+        "heading": 322.801,
+        "pitch": 0.0946,
+        "rollDeg": 0,
+        "vfov": 52.546,
+        "zoom": 1.5544118743418973,
+        "viewSize": [1052,788],
+        "eyeHeight": 4.071923757076265,
+        "eyeY": 13.274
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c282819568933c1c25138fa83807866840639cb39c961daa5a81bb800fded580",
+          "elevation": 9.202076242923734,
+          "absoluteEye": 13.274
+        },
+        {
+          "version": "after",
+          "sha256": "c3c11ce3dce2c53b04921be2c3ca89750b901ec749e400c3a8f2108dbfe5814d",
+          "elevation": 9.202076242923734,
+          "absoluteEye": 13.274
+        }
+      ]
+    }
+  }
+}

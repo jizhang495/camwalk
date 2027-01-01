@@ -1,0 +1,18 @@
+{
+  "batch": "streets-bo",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "d765ab6d7d8088730a9096200af6140234b88e15",
+      "timestamp": "2027-01-01T05:25:08.958Z",
+      "round": "3cc3a3ce505caf18fe667c7599f9e6537ff85d13819236cdbb2eaf9b0a7e15ad"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "59d1b763fbceb91b4e51c57e09df86e3ec161e46",
+      "timestamp": "2027-01-01T06:31:59.112Z",
+      "round": "ec5aa6f1d14e4ffa6c2c158d1e7c300faecbb0e8bafc6ea4a0121c42e57b2c8c"
+    }
+  }
+}

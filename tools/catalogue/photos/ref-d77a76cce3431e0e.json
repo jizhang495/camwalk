@@ -1,0 +1,89 @@
+{
+  "id": "ref-d77a76cce3431e0e",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,411,197,148",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "81dc8d34c7465b6f6506f87af3f66413e14c0fd82b22234c7d207b2a94136279",
+  "width": 576,
+  "height": 432,
+  "views": {
+    "streets-bo/pyf-hall": {
+      "name": "Huntingdon Road farm, boarded gable and service court",
+      "targets": [
+        "w155194945",
+        "w155194978"
+      ],
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. The report dates the farm survey to 2024. No individual exposure date is given. The observer and eye height are estimated using the two stepped gables in the 1 m EA surface model. Their measured positions differ from the older map buildings. The closer gable, ventilated cladding, high windows and timber yard screen are visible. The link and rear pitches are partly concealed. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, sheet 22, second photograph in the right column.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2720.3482,-2820.7711],
+        "view": [-2723.8506780333937,-2831.198594791444],
+        "heading": 341.43338,
+        "pitch": 0.173013,
+        "vfov": 49.832893,
+        "zoom": 1.6518227652938458,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7528872781932332,
+        "eyeY": 12.99
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "36ea205091b993beaed015d097af0373e7b4c895d08c9daad4e23c03932143ce",
+          "elevation": 11.237112721806767,
+          "absoluteEye": 12.99
+        },
+        {
+          "version": "after",
+          "sha256": "871ff91195d5428a0d2042d20cc586a6a76309760e95cf20dd9292b7cd145da5",
+          "elevation": 11.237112721806767,
+          "absoluteEye": 12.99
+        }
+      ]
+    },
+    "streets-bo/pyf-hall-4x": {
+      "name": "Huntingdon Road farm, boarded gable and service court at 4×",
+      "targets": [
+        "w155194945",
+        "w155194978"
+      ],
+      "role": "support",
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "status": "Zoom control",
+      "note": "Link only. The report dates the farm survey to 2024. No individual exposure date is given. The observer and eye height are estimated using the two stepped gables in the 1 m EA surface model. Their measured positions differ from the older map buildings. The closer gable, ventilated cladding, high windows and timber yard screen are visible. The link and rear pitches are partly concealed. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, sheet 22, second photograph in the right column.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2720.3482,-2820.7711],
+        "view": [-2723.8506780333937,-2831.198594791444],
+        "heading": 341.43338,
+        "pitch": 0.173013,
+        "vfov": 13.248556,
+        "zoom": 6.607291012058935,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7528872781932332,
+        "eyeY": 12.99
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56a6797d3cd2b8c4d5d69f12dabe858d0340298f44abf2f7698d8dadfe119f56",
+          "elevation": 11.237112721806767,
+          "absoluteEye": 12.99
+        },
+        {
+          "version": "after",
+          "sha256": "f36b920303902043b3f9df9b7483822de53090c1e92c9ff321a9d3b24a053550",
+          "elevation": 11.237112721806767,
+          "absoluteEye": 12.99
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-3c4442ea6874101c",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d3bdf5e96da69b90bafbe5cc758338d2b3ec4e15a1ae7ae37130d0a65169cfff",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bo/wbp-selwyn-link": {
+      "name": "View from East Court into Lee Court and towards the bay of Selwyn Gardens House",
+      "targets": [
+        "w137260094",
+        "w137260087"
+      ],
+      "context": [
+        "w24620676",
+        "w137260101"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Cambridge Colleges gallery https://www.cambridge-colleges.co.uk/wolfson-college/ in its December 2020 directory. Exposure undated. Estimated telephoto position by the western opening along the line of w137260122 and w117300024. The eastern brick jambs frame the white bay on the left, with Toda House beyond Lee Court. Identification from campus plan and path alignment. The lens and relative distance to the piers remain estimates. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1087.542,594.414],
+        "view": [-1076.7147078468938,596.3555830219913],
+        "heading": 100.1664,
+        "pitch": -0.02091,
+        "vfov": 18.7274,
+        "zoom": 4.6533410428817445,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.62,
+        "eyeY": 7.250225482225422
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2f40c72ad69dad9f498fc827a26730ce4ef7bfb5d1ebfc96d9c5988d6137c8c",
+          "elevation": 5.630225482225422
+        },
+        {
+          "version": "after",
+          "sha256": "7feaa2cd4e8cc1e8e40b008fcc7189bc36fc4aa7449b507f8e5853cd5860eeec",
+          "elevation": 5.630225482225422,
+          "absoluteEye": 7.250225482225422
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "ref-e6e79f9f04d23e14",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=24",
+  "date": "2025-04-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "defa395401e6db55ae0fb1cf2c645e19a3d7e425bd5e32bb4b85b261a0644949",
+  "width": 2126,
+  "height": 1418,
+  "views": {
+    "streets-bo/pvr-33a": {
+      "name": "Huntingdon Road, courtyard drive opposite Girton College",
+      "targets": [
+        "w171764959"
+      ],
+      "context": [
+        "w53166350",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Link only. Original 50 mm frame from the Eddington assessment. Page 23 gives the 1 April 2025 exposure at 15:26 and the surveyed tripod location. The model uses this position and height, 26.604 m AOD less the river datum of 5.38 m. The stated 39.9° horizontal field fixes the framing. Heading and pitch are fitted estimates. The tall landing window, three roof lights and setback of the wing identify the house. The centre of the entrance is between the wall piers. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.24, viewpoint 33a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2224.098,-2538.209],
+        "view": [-2230.852482723154,-2529.527009263849],
+        "heading": 217.88248,
+        "pitch": 0.009746,
+        "vfov": 27.219111,
+        "zoom": 3.1694367467109186,
+        "viewSize": [1260,840],
+        "eyeHeight": 2.376494005322453,
+        "eyeY": 21.224
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80612549d5d994cc2e5de95c6d2ef80b6ff658926d3569419f64f3da2bd2a431",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        },
+        {
+          "version": "after",
+          "sha256": "c8481ce9eff999e8d746cd0625b05c7b0101dbc99c310c6d548a662bf2e5b892",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        }
+      ]
+    },
+    "streets-bo/pvr-33a-4x": {
+      "name": "Huntingdon Road, courtyard drive opposite Girton College at 4×",
+      "targets": [
+        "w171764959"
+      ],
+      "role": "support",
+      "context": [
+        "w53166350",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Link only. Original 50 mm frame from the Eddington assessment. Page 23 gives the 1 April 2025 exposure at 15:26 and the surveyed tripod location. The model uses this position and height, 26.604 m AOD less the river datum of 5.38 m. The stated 39.9° horizontal field fixes the framing. Heading and pitch are fitted estimates. The tall landing window, three roof lights and setback of the wing identify the house. The centre of the entrance is between the wall piers. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.24, viewpoint 33a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2224.098,-2538.209],
+        "view": [-2230.852482723154,-2529.527009263849],
+        "heading": 217.88248,
+        "pitch": 0.009746,
+        "vfov": 6.927261,
+        "zoom": 12.677746632034738,
+        "viewSize": [1260,840],
+        "eyeHeight": 2.376494005322453,
+        "eyeY": 21.224
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63ec499114ff6bff45f6872964f83d8d31b2195668ff9f7d19acdeb7836a3635",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        },
+        {
+          "version": "after",
+          "sha256": "f6b6f77e3065be1f870c84eeb1ef2260868b38a228ff5e01d9cdba784f454104",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        }
+      ]
+    }
+  }
+}

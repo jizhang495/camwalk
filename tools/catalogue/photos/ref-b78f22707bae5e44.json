@@ -1,0 +1,86 @@
+{
+  "id": "ref-b78f22707bae5e44",
+  "url": "https://maplefacades.co.uk/hubfs/New%20Website%202026/CAMBRIDGE%20SCIENCE%20PARK%201920%20x%201080%20px.jpg",
+  "aliases": [
+    "https://maplefacades.co.uk/case-studies/cambridge-science-park"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "37d480d517593f0a0e3a2fc647643bc8f8ccfc71f5f1eb82aa44c1c5e0258d37",
+  "width": 1920,
+  "height": 1080,
+  "views": {
+    "streets-bn-next/cy-mscp": {
+      "name": "Science Park split-level car park, east stair",
+      "targets": [
+        "w860340586"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "East stair alongside the raised path, aligned on fin spacing and door. Camera placed above the lower deck. The gallery page was current in 2026, exact photo date unknown. Source credit Maple Facades, Cambridge Science Park project gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2128.01,-2886.9],
+        "view": [2118.346586708232,-2892.1553252565827],
+        "heading": 298.539,
+        "pitch": 0.0094,
+        "rollDeg": -0.01,
+        "vfov": 47.544,
+        "zoom": 1.7420683972647324,
+        "viewSize": [1280,720],
+        "eyeHeight": 6.511054384499791,
+        "eyeY": 10.354
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6713c4b22eb646d2515f2f37fa7cbd498981b985aad547b78e43580fe3f2e97f",
+          "elevation": 3.8429456155002084,
+          "absoluteEye": 10.354
+        },
+        {
+          "version": "after",
+          "sha256": "5c0167ebbb840e0261eab7258171503236eba101161e5a6301a24d23b52bf1bb",
+          "elevation": 3.8429456155002084,
+          "absoluteEye": 10.354
+        }
+      ]
+    },
+    "streets-bn-next/cy-mscp-4x": {
+      "name": "Science Park split-level car park, screen detail",
+      "targets": [
+        "w860340586"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the hexagonal screen over the stair. Source credit Maple Facades, Cambridge Science Park project gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2128.01,-2886.9],
+        "view": [2118.346586708232,-2892.1553252565827],
+        "heading": 298.539,
+        "pitch": 0.0094,
+        "rollDeg": -0.01,
+        "vfov": 12.56787,
+        "zoom": 6.968273486067552,
+        "viewSize": [1280,720],
+        "eyeHeight": 6.511054384499791,
+        "eyeY": 10.354
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89411145d0ded75ab8ee16b831e06428c6c9d5b14b49e5b55f1a3b71ef090d0e",
+          "elevation": 3.8429456155002084,
+          "absoluteEye": 10.354
+        },
+        {
+          "version": "after",
+          "sha256": "5951329b2ff322a0120b65e34b2911e71dc33ad4bd14410655efbb1412e8863d",
+          "elevation": 3.8429456155002084,
+          "absoluteEye": 10.354
+        }
+      ]
+    }
+  }
+}

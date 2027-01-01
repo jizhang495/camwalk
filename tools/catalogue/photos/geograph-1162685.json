@@ -1,0 +1,100 @@
+{
+  "id": "geograph-1162685",
+  "url": "https://commons.wikimedia.org/wiki/File:End_of_a_terrace_-_geograph.org.uk_-_1162685.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1162685"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2008-12-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a9b49369ed77a0900d5e9e0855b2d5cd95591f018d9383835c4fd6814773d00d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/End_of_a_terrace_-_geograph.org.uk_-_1162685.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-bq-current/anu-peters": {
+      "name": "Petersfield Terrace, eastern end",
+      "targets": [
+        "w134555062"
+      ],
+      "context": [
+        "w3986800",
+        "w3986801",
+        "w3986802"
+      ],
+      "cameraBlock": "B558",
+      "fit": "estimated",
+      "note": "Nos 8–10 facing the park. Matched to the eastern gable, lower roof slope and the lintels, fanlights and rail. The geotag is approximate. More recent evidence for the raised central houses is the council appraisal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1065.405,109.229],
+        "view": [1066.2433580103182,98.26099398949219],
+        "heading": 4.371,
+        "pitch": 0.15435,
+        "rollDeg": 0.293,
+        "vfov": 45.522,
+        "zoom": 1.8288825294404651,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.8529804002046557,
+        "eyeY": 10.027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b7210ba395068afdfeec72629b2b3af9468b126bae37a991ab8a0737245c10f",
+          "elevation": 8.174019599795344,
+          "absoluteEye": 10.027
+        },
+        {
+          "version": "after",
+          "sha256": "adef677433743f2a0ef9e131ff780f5fdb924348fbc2a20686c0f2aaee063bb0",
+          "elevation": 8.174019599795344,
+          "absoluteEye": 10.027
+        }
+      ]
+    },
+    "streets-bq-current/anu-peters-4x": {
+      "name": "Petersfield Terrace, eastern end (4×)",
+      "targets": [
+        "w134555062"
+      ],
+      "role": "support",
+      "context": [
+        "w3986800",
+        "w3986801",
+        "w3986802"
+      ],
+      "cameraBlock": "B558",
+      "status": "Zoom control",
+      "note": "Nos 8–10 facing the park. Matched to the eastern gable, lower roof slope and the lintels, fanlights and rail. The geotag is approximate. More recent evidence for the raised central houses is the council appraisal. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1065.405,109.229],
+        "view": [1067.2574369607548,98.38610014311536],
+        "heading": 9.695,
+        "pitch": 0.09158,
+        "rollDeg": 0.293,
+        "vfov": 11.976,
+        "zoom": 7.315366540623971,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.8529804002046557,
+        "eyeY": 10.027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2c10d2bd2c2cd2549e4bdff72cca0ab99bc93a3b36ca80c10f39cedb5a706fee",
+          "elevation": 8.174019599795344,
+          "absoluteEye": 10.027
+        },
+        {
+          "version": "after",
+          "sha256": "8b5ecd6bc212c5dc59a46ea0b5f06897204b9acfbd4700ceb5936ad96c44f0e6",
+          "elevation": 8.174019599795344,
+          "absoluteEye": 10.027
+        }
+      ]
+    }
+  }
+}

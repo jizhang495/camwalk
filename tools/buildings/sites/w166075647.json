@@ -25,5 +25,8 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-9ac00fe1c93dc775#streets-bq-current/aschamtiles"
+  ]
 }

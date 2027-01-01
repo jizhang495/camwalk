@@ -1,0 +1,53 @@
+{
+  "id": "ref-076841750305de7b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ca80e74b-1d6f-4003-8bb5-0b2bdcdd9081",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/8449ebc9d/53194285/8449ebc9df3099e9eb8a185192c5836e.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "384f6701c7f21457c22e1cad6d8ad0c2613ac4846f0f50c5be5a226ff5fb4801",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-bn-next/oh11": {
+      "name": "Chieftain Way · curved corner into Cornell Court",
+      "targets": [
+        "w870571523"
+      ],
+      "context": [
+        "w262725347",
+        "w262596827",
+        "w262596826"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Fit to the curve, transomed light, cream bands, hood and balustrade. A sliver of the opposite gable is visible on the right of the photograph only. The rear court beyond it is indistinct. Source credit Purplebricks, 11 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [394.467397,-3365.861134],
+        "view": [389.42362956403485,-3356.08563349865],
+        "heading": 207.291925,
+        "pitch": 0.14039,
+        "vfov": 52.361225,
+        "zoom": 1.5607472738415475,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.6650013912188104,
+        "eyeY": 8.748737
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d41c906ea6430c8946bdea581e13fec4596712c207e08e31c29ba0976145bcb",
+          "elevation": 7.08373560878119,
+          "absoluteEye": 8.748737
+        },
+        {
+          "version": "after",
+          "sha256": "023bd3b9e89cc40d5a9514cce08282f80519b873e6841c615dd47ba5b6a7715e",
+          "elevation": 7.08373560878119,
+          "absoluteEye": 8.748737
+        }
+      ]
+    }
+  }
+}

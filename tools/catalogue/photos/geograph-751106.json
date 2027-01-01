@@ -1,0 +1,95 @@
+{
+  "id": "geograph-751106",
+  "url": "https://www.geograph.org.uk/photo/751106",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/75/11/751106_58bd16bb.jpg"
+  ],
+  "photographer": "Ben Harris",
+  "date": "2008-04-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a054147b91bbbf4c1d8b6f5cc5d89eaf44e7d6e3b16fb1ccbc62035e89a541a9",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bs-current/faulkeast": {
+      "name": "Faulkes Gatehouse from the eastern path",
+      "targets": [
+        "w31775561"
+      ],
+      "context": [
+        "w31775522"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "Geograph 751106. Fit the two leaves, central join, light timber soffit and eye-level metalwork. Estimate the plan scale from the drum diameter and the CMS ground plan. Look west towards the glass-fronted central building. The camera is outside the retained solid footprint.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-966.16247753,-653.70925909],
+        "view": [-976.9914710812487,-655.6413301722881],
+        "heading": 280.11606875,
+        "pitch": 0.00048,
+        "rollDeg": -0.00526,
+        "vfov": 43.66438213,
+        "zoom": 1.9153327480710076,
+        "viewSize": [640,426],
+        "eyeHeight": 1.3990115419461127,
+        "eyeY": 7.06261
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "72875361ccb042e987548a190a663380be68f018e7edc239e2f9a7ecb2df39ee",
+          "elevation": 5.663598458053888,
+          "absoluteEye": 7.06261
+        },
+        {
+          "version": "after",
+          "sha256": "2655a81a4db67954798368b575369619c2a8a8165f2ef6616bd647b62dd30e9c",
+          "elevation": 5.663598458053888,
+          "absoluteEye": 7.06261
+        }
+      ]
+    },
+    "streets-bs-current/faulkeast-4x": {
+      "name": "Faulkes Gatehouse, right-hand knot · 4×",
+      "targets": [
+        "w31775561"
+      ],
+      "role": "support",
+      "context": [
+        "w31775522"
+      ],
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "From the same spot inspect the curves, uprights and woven centre of the north leaf. The precise crossings are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-966.16247753,-653.70925909],
+        "view": [-976.5840616599803,-657.229285257764],
+        "heading": 288.66306875,
+        "pitch": -0.00785,
+        "rollDeg": 0,
+        "vfov": 22.65420357,
+        "zoom": 3.8306654963397104,
+        "viewSize": [960,639],
+        "eyeHeight": 1.3990115419461127,
+        "eyeY": 7.06261
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a9a937dbaee4e250d2c1c19001c99d059ec2e733d6bf3e2ae97a3e6d1235821",
+          "elevation": 5.663598458053888,
+          "absoluteEye": 7.06261
+        },
+        {
+          "version": "after",
+          "sha256": "4bd9a06a10a3175538ff2a27e215aab95a4b8eeea307562e5ca423cddf006ae6",
+          "elevation": 5.663598458053888,
+          "absoluteEye": 7.06261
+        }
+      ]
+    }
+  }
+}

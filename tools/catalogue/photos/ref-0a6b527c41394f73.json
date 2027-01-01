@@ -1,0 +1,50 @@
+{
+  "id": "ref-0a6b527c41394f73",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=16&zoom=215,38,448",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "90c215c4f70e1f0a7fb369f80aab81749ee6455ba9f0e8127bf38091b80daf72",
+  "width": 230,
+  "height": 301,
+  "views": {
+    "streets-bo/fdno2": {
+      "name": "2 Church Street, set back beside the King’s Head",
+      "targets": [
+        "w211724276"
+      ],
+      "context": [
+        "w211724201",
+        "w800526311",
+        "w3702285"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Image Im1 (102 0 R), PDF page 16 of the 2006 appraisal. Check the dark frames, single upper window and chimney in the gap south of the almshouses. Exact door and roof set-back estimated. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 14.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3571.66859,-1938.78873],
+        "view": [3581.9733973395137,-1942.637229148436],
+        "heading": 69.52103,
+        "pitch": 0.15923,
+        "vfov": 44.53488,
+        "zoom": 1.8739691623455357,
+        "viewSize": [840,1099],
+        "eyeHeight": 1.7491582418677103,
+        "eyeY": 8.06657
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4533daadc0a2cea09bfc7e3b04ec6ecb225e25641f3d7baa849028ddbbf46031",
+          "elevation": 6.31741175813229,
+          "absoluteEye": 8.06657
+        },
+        {
+          "version": "after",
+          "sha256": "80334164cb2ed77f4e098cb0b3506c3429297c6be28eb43607cf9876718f668d",
+          "elevation": 6.31741175813229,
+          "absoluteEye": 8.06657
+        }
+      ]
+    }
+  }
+}

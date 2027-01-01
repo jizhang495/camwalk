@@ -30,5 +30,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton",
+    "ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton-4x",
+    "ref-9ac00fe1c93dc775#streets-bq-current/aschamtiles"
+  ]
 }

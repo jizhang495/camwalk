@@ -1,0 +1,91 @@
+{
+  "id": "ref-5cb39bb82fa67f99",
+  "url": "https://www.zoopla.co.uk/to-rent/details/65764498/",
+  "aliases": [
+    "https://lid.zoocdn.com/1024/768/d60c40278812d6b126636d7a03d13a91171457d9.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "64f926389cede7a1478ff32718e00fd8e4cfa53959856ae30b9cb45e4a1eec36",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bp-current/tavp40": {
+      "name": "Tavistock Road, tall dormer at No. 40",
+      "targets": [
+        "w163036858",
+        "w190443591"
+      ],
+      "context": [
+        "w4076114",
+        "w190443590"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "The glazed side panel is numbered 40. The white porch and driveway agree with the left edge of the later Bidwells photograph. Align the near corner, gable, stack and two joined dormers. The foreground boat is transient. No date is available. Source credit Zoopla, property reference 65764498.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-682.945,-2281.942],
+        "view": [-671.9488299738024,-2282.2322494702003],
+        "heading": 88.488,
+        "pitch": 0.1068,
+        "vfov": 56.2642,
+        "zoom": 1.4351400217523615,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 11.844140065133576
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fae461c0404f5b4fb1fe12de6102922564172999d0bfc81e7721a412879d96e3",
+          "elevation": 10.224140065133575
+        },
+        {
+          "version": "after",
+          "sha256": "2152216a28d93105b5866f356d0f79b8e20939454332a58ae290e6063295780e",
+          "elevation": 10.224140065133575,
+          "absoluteEye": 11.844140065133576
+        }
+      ]
+    },
+    "streets-bp-current/tavp40-4x": {
+      "name": "Tavistock Road, stair light and porch at No. 40",
+      "targets": [
+        "w163036858"
+      ],
+      "role": "support",
+      "context": [
+        "w4076114",
+        "w190443590"
+      ],
+      "cameraBlock": "B196",
+      "status": "Zoom control",
+      "note": "Same station. Inspect the stepped eave, stair light and porch. Source credit Zoopla, property reference 65764498.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-682.945,-2281.942],
+        "view": [-671.9474124817767,-2281.7116333812833],
+        "heading": 91.2,
+        "pitch": 0.147,
+        "vfov": 15.15,
+        "zoom": 5.770052079950387,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 11.844140065133576
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "571ee6476ba2cf4871aea280f466ae03eed0480f24f45f2e338f63f283216a08",
+          "elevation": 10.224140065133575
+        },
+        {
+          "version": "after",
+          "sha256": "1ee740b71e566280cc00598b88787f53b08221979e449de1e5e47d63839be26c",
+          "elevation": 10.224140065133575,
+          "absoluteEye": 11.844140065133576
+        }
+      ]
+    }
+  }
+}

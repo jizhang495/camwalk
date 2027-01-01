@@ -1,0 +1,54 @@
+{
+  "id": "ref-c40c51bf47b62a1f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/30a5e249-daad-4b82-a21e-154988106d06",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e3fd9fa2b/154762205/e3fd9fa2b6edbad6fc4f5b55cdfb56d2_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "731cbec7512af6f06db15052b663a3458240104cd9d4c72921dc6b3d7a87193d",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bp-current/tavp22": {
+      "name": "Tavistock Road, rendered bungalow pair near the bend",
+      "targets": [
+        "w190443600",
+        "w163036880"
+      ],
+      "context": [
+        "w4076114",
+        "w163036890"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "Match the central stack, bare red gable and lawn. OS Open UPRN 200004192682 locates No. 22 inside w190443600. Source credit Rightmove, No. 22 Tavistock Road property archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-633.552,-2353.067],
+        "view": [-627.4621346453283,-2343.906566606215],
+        "heading": 146.384,
+        "pitch": -0.03277,
+        "rollDeg": 0.486,
+        "vfov": 36.8643,
+        "zoom": 2.3023558479427857,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7099038470536438,
+        "eyeY": 11.08
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dee76221c8604588e4183488b848d006f9237e231b6af5c3fb863471a6bff3d9",
+          "elevation": 9.370096152946356,
+          "absoluteEye": 11.08
+        },
+        {
+          "version": "after",
+          "sha256": "3446fb67e171131d329e1d5784f8279bade66c925a96e4a29f471c984109d392",
+          "elevation": 9.370096152946356,
+          "absoluteEye": 11.08
+        }
+      ]
+    }
+  }
+}

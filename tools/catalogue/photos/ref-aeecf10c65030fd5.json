@@ -1,0 +1,96 @@
+{
+  "id": "ref-aeecf10c65030fd5",
+  "url": "https://panoramax.openstreetmap.fr/#focus=pic&pic=a00b6d45-a299-453a-b149-ef89675372a4",
+  "aliases": [
+    "https://api.panoramax.xyz/api/collections/01e6cca9-14ec-4ca7-9046-a183ff129f9f/items/a00b6d45-a299-453a-b149-ef89675372a4",
+    "https://panoramax.openstreetmap.fr/images/a0/0b/6d/45/a299-453a-b149-ef89675372a4.jpg"
+  ],
+  "photographer": "maxwellward",
+  "date": "2026-03-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "3e4e1aec0b059fdbcb6f3b729ac8642415a869cb6a988cd7462c87005f60f062",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bn-next/lammas-fountain": {
+      "name": "Lammas Land drinking fountain and accessible cubicles",
+      "targets": [
+        "w210068676"
+      ],
+      "context": [
+        "w1488650607",
+        "w1488650608"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "North-west corner. Matched from the west path by the three round lights, panel ends, wall junctions and eaves. The phone position is approximate and the stored compass bearing differs by about a quarter turn. Bare branches in March differ from summer foliage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-197.195331,913.185213],
+        "view": [-187.14210123227318,917.649803825293],
+        "heading": 113.945776,
+        "pitch": 0.041988,
+        "vfov": 30.525467,
+        "zoom": 2.812059958353049,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.315825082155977,
+        "eyeY": 3.37435
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3eade2943b3f005af5f829ec5f69b928d0b5f866644a8050971950a8c36f12d8",
+          "elevation": 2.0585249178440232,
+          "absoluteEye": 3.37435
+        },
+        {
+          "version": "after",
+          "sha256": "66392cddfd774f95cdeb66aa138678bb1bc0689456a1f500acb2abe1c83367d2",
+          "elevation": 2.0585249178440232,
+          "absoluteEye": 3.37435
+        }
+      ]
+    },
+    "streets-bn-next/lammas-fountain-4x": {
+      "name": "Lammas Land drinking fountain and accessible cubicles · 4×",
+      "targets": [
+        "w210068676"
+      ],
+      "role": "support",
+      "context": [
+        "w1488650607",
+        "w1488650608"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "North-west corner. Matched from the west path by the three round lights, panel ends, wall junctions and eaves. The phone position is approximate and the stored compass bearing differs by about a quarter turn. Bare branches in March differ from summer foliage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-197.195331,913.185213],
+        "view": [-187.30662592461124,918.0032532584432],
+        "heading": 115.976576,
+        "pitch": 0.010246,
+        "vfov": 7.805059,
+        "zoom": 11.248240249333584,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.315825082155977,
+        "eyeY": 3.37435
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68e7d9f13a7343e03ce175d0581c67a487ecc66c2b27e1fa408c343f9765a527",
+          "elevation": 2.0585249178440232,
+          "absoluteEye": 3.37435
+        },
+        {
+          "version": "after",
+          "sha256": "c78aef0c44c2e0a2c1d7bcb5fff9a6019515767da166939d43519bd6572d4542",
+          "elevation": 2.0585249178440232,
+          "absoluteEye": 3.37435
+        }
+      ]
+    }
+  }
+}

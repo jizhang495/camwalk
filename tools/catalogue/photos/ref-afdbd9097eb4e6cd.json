@@ -1,0 +1,90 @@
+{
+  "id": "ref-afdbd9097eb4e6cd",
+  "url": "https://www.better.org.uk/leisure-centre/cambridge/cambridge-splashpads/facilities",
+  "aliases": [
+    "https://media.better.org.uk/7x/lv/7xlvj07e5usd5ad8gil60c11s0w5.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0cece9b3ac9835d38a39e8123f7638fe8405b09d339d65661157b4f1c3dd4c9b",
+  "width": 575,
+  "height": 330,
+  "views": {
+    "streets-bo/lammas-water": {
+      "name": "Lammas Land paddling pool from the southern flags",
+      "targets": [
+        "w23207532"
+      ],
+      "context": [
+        "w1488650607"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Operator photograph with the filled pool in summer. Date unknown. The short end, paving joints and vanishing point between trees give an approximate station on the southern walk. The camera is estimated at 1.92 m above grade. The foreground water slopes slightly in the terrain model. Source credit Better · Cambridge Splashpads, Lammas Land.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-178.959812,917.2],
+        "view": [-180.66883256396437,906.3335724034093],
+        "heading": 351.062005,
+        "pitch": -0.094137,
+        "vfov": 47.275445,
+        "zoom": 1.753194863519658,
+        "viewSize": [1150,660],
+        "eyeHeight": 1.921372570785703,
+        "eyeY": 3.78963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "59a8876b3ab167ae5341efde65f0e0869387ed7f8450f5b5aaa12d96f9bdfbae",
+          "elevation": 1.8682574292142968,
+          "absoluteEye": 3.78963
+        },
+        {
+          "version": "after",
+          "sha256": "d4b399dddf9b81f5f583c988a1cc978c8cda0ba0a58398874c7ad14a4341a982",
+          "elevation": 1.8682574292142968,
+          "absoluteEye": 3.78963
+        }
+      ]
+    },
+    "streets-bo/lammas-water-4x": {
+      "name": "Lammas Land paddling pool from the southern flags · 4×",
+      "targets": [
+        "w23207532"
+      ],
+      "role": "support",
+      "context": [
+        "w1488650607"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Operator photograph with the filled pool in summer. Date unknown. The short end, paving joints and vanishing point between trees give an approximate station on the southern walk. The camera is estimated at 1.92 m above grade. The foreground water slopes slightly in the terrain model. Source credit Better · Cambridge Splashpads, Lammas Land.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-178.959812,917.2],
+        "view": [-180.4210755870143,906.297490714094],
+        "heading": 352.36614,
+        "pitch": -0.023577,
+        "vfov": 12.488741,
+        "zoom": 7.012779581671484,
+        "viewSize": [1150,660],
+        "eyeHeight": 1.921372570785703,
+        "eyeY": 3.78963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34898f797c4f83f6f7ca3d930669bcd58b064c715bd149aa33849c5ee0eeed4b",
+          "elevation": 1.8682574292142968,
+          "absoluteEye": 3.78963
+        },
+        {
+          "version": "after",
+          "sha256": "a43c6fae154647ccae795706fe57a5e63a98ff44b627739644400552a2368815",
+          "elevation": 1.8682574292142968,
+          "absoluteEye": 3.78963
+        }
+      ]
+    }
+  }
+}

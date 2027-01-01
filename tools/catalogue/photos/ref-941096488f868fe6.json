@@ -1,0 +1,46 @@
+{
+  "id": "ref-941096488f868fe6",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0834c063b39608fb963f80980c238463-1st%20Floor%20%20101%20CSP%20Brochure%20July%2023.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "188d7c1726d8fefc2b7aaa11f79f03e500d6369e738d1f88c1209527ad204aae",
+  "width": 975,
+  "height": 695,
+  "views": {
+    "streets-bo/cy-101-door": {
+      "name": "101 Cambridge Science Park, north entrance",
+      "targets": [
+        "w28875290"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "The glass box and vertical lettering on the north side before redevelopment. Fit to the pale panels, projecting doorway and glazing. The original exposure date is unknown. Source credit JLL, 101 Cambridge Science Park, July 2023 letting brochure 156016, p. 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2188.32,-3201.22],
+        "view": [2197.475221922641,-3195.1223027668475],
+        "heading": 123.665,
+        "pitch": 0.0186,
+        "rollDeg": -0.702,
+        "vfov": 28.929,
+        "zoom": 2.9746353269148096,
+        "viewSize": [975,695],
+        "eyeHeight": 1.498942825257779,
+        "eyeY": 5.241
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81943ae358d9fe7ff781e42078f815f4935d0581cb5bed0c935f984897865727",
+          "elevation": 3.7420571747422207,
+          "absoluteEye": 5.241
+        },
+        {
+          "version": "after",
+          "sha256": "39b29e707cbaf7d1aa83478c23f6dd2dc339a445feb23d8941a8029533e2d8c6",
+          "elevation": 3.7420571747422207,
+          "absoluteEye": 5.241
+        }
+      ]
+    }
+  }
+}

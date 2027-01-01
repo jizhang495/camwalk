@@ -1,0 +1,53 @@
+{
+  "id": "ref-2a95645f62a748e8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f68d4469-c708-4c19-91d9-b5c14a43b4b4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/327cd06be/167055965/327cd06bed3cfbb14a4ad9e91a02c873_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2d02ee5a4d6ed00f2ffd60508722e6c7d2022a8206c155a193c452b4d5335697",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bo/ger-75": {
+      "name": "Green End Road at No. 75",
+      "targets": [
+        "w430102625",
+        "w130125959",
+        "w130125955"
+      ],
+      "context": [
+        "w53019315",
+        "w701664956"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The listing from September 2025 to February 2026 shows both homes and the red quoins on the side of No. 77. The common hip, chimney and outer doors establish the angle. The photograph has no confirmed date. Source credit haart via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2124.8198,-2273.2459],
+        "view": [2114.1406101929892,-2270.608684600031],
+        "heading": 256.1284,
+        "pitch": -0.01816,
+        "vfov": 40.6484,
+        "zoom": 2.071664837255803,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.577788579419255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c61c88e96878d9ac1a3356eb062f2b9c076ddaa945f39521ad4993d09846f070",
+          "elevation": 2.9577885794192547
+        },
+        {
+          "version": "after",
+          "sha256": "05e6efa6e404cac40e2cdc9dfcaa83a2b72f36e96cc9b19eb3c1624eb2ca7fbd",
+          "elevation": 2.9577885794192547,
+          "absoluteEye": 4.577788579419255
+        }
+      ]
+    }
+  }
+}

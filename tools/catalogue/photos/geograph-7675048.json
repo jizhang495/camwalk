@@ -1,0 +1,102 @@
+{
+  "id": "geograph-7675048",
+  "url": "https://commons.wikimedia.org/wiki/File:Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675048"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-08-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1a2896404866c0d358ddc37f6f00e96ef8882664c9b201a9da7feecfdd61b0e6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 3932,
+  "height": 2949,
+  "views": {
+    "streets-bo/chargerpark": {
+      "name": "Trumpington Meadows, the three villas at Charger Road",
+      "targets": [
+        "w638606885",
+        "w638606884",
+        "w638606886"
+      ],
+      "context": [
+        "w685911539",
+        "w832594070",
+        "w305487505"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Mr Ignavy, 9 August 2023, looking northeast over the long grass. Three successive red brick villa blocks with clipped hedges, grey balcony screens and low grassland rail. Fitted to the stepped roof corners across the full panorama. Approximate slope and focal length, eye about 1.56 m above local terrain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-998.34,3708.495],
+        "view": [-988.5438138699953,3703.4915274752125],
+        "heading": 62.944,
+        "pitch": -0.03463,
+        "rollDeg": 0,
+        "vfov": 50.315,
+        "zoom": 1.6337974355535863,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5639088087975992,
+        "eyeY": 8.992
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09792944ce29fb7a93a007a92fcd3d96aa5d4ca4508a45f6835c455c3f793e88",
+          "elevation": 7.428091191202402,
+          "absoluteEye": 8.992
+        },
+        {
+          "version": "after",
+          "sha256": "1348ec542b1ed2766440e91b3895321494939a33b163392ae7f033addf92f04b",
+          "elevation": 7.428091191202402,
+          "absoluteEye": 8.992
+        }
+      ]
+    },
+    "streets-bo/chargerpark-4x": {
+      "name": "Trumpington Meadows, garden deck and paired casements (4×)",
+      "targets": [
+        "w638606884"
+      ],
+      "role": "support",
+      "context": [
+        "w638606885",
+        "w638606886",
+        "w685911539"
+      ],
+      "cameraBlock": "B830",
+      "status": "Zoom control",
+      "note": "Same camera and licensed photograph, recentered near original pixel 1780,1119 for the middle red villa. The parapet drops behind the supporting columns. Paired casements and narrow slits face the garden. Bushes screen the ground floor.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-998.34,3708.495],
+        "view": [-988.8557808874147,3702.9227842984615],
+        "heading": 59.5647,
+        "pitch": 0.07799,
+        "rollDeg": 0,
+        "vfov": 13.3934,
+        "zoom": 6.535191666006234,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.5639088087975992,
+        "eyeY": 8.992
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9512e289ed80cde5a6d7e53a0ae06336594a6c16237209cf778411862b8262b5",
+          "elevation": 7.428091191202402,
+          "absoluteEye": 8.992
+        },
+        {
+          "version": "after",
+          "sha256": "0363789bf50b378ecc7963a7e4f003247a3c8ee093559dfdb6a6c11ace48bf22",
+          "elevation": 7.428091191202402,
+          "absoluteEye": 8.992
+        }
+      ]
+    }
+  }
+}

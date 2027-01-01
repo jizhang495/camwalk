@@ -1,0 +1,51 @@
+{
+  "id": "ref-8d1d692dada0959c",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20&zoom=215,292,68",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "71da158693c403fd77c42bd63d7c339579e56c9183c3ae6e0e8340c562ab8b20",
+  "width": 231,
+  "height": 176,
+  "views": {
+    "streets-bq-current/fdlode": {
+      "name": "Mansard roofs and thatch at 45–51 Green End",
+      "targets": [
+        "w211724228",
+        "w607106574",
+        "w211724257"
+      ],
+      "context": [
+        "w211724248",
+        "w3702216"
+      ],
+      "cameraBlock": "B159",
+      "fit": "estimated",
+      "note": "Image Im0 (137 0 R), PDF page 20 of the 2006 appraisal. Match the two pitches at the end of the mansard, four windows in the tiled front, high garden wall and the lower row of thatched dormers beyond. The photograph has no capture date. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 18.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3579.496,-2487.8349],
+        "view": [3577.536675132235,-2498.6589956233097],
+        "heading": 349.7397,
+        "pitch": 0.0089,
+        "vfov": 50.09243,
+        "zoom": 1.6420786916716228,
+        "viewSize": [1068,814],
+        "eyeHeight": 1.815297743047771,
+        "eyeY": 3.9892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96a6427f1634e73e5d99ba178e63a291dcb6a59db39f7e09bb5fda1fde83ea19",
+          "elevation": 2.173902256952229,
+          "absoluteEye": 3.9892
+        },
+        {
+          "version": "after",
+          "sha256": "7a0bd24919524a6fdf6d6eb0a3f8430b85972cca11465dda7189c8a8a29b5bad",
+          "elevation": 2.173902256952229,
+          "absoluteEye": 3.9892
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-a15bae3fd9e27ff3",
+  "url": "https://homes.bidwells.co.uk/properties/tavistock-road-cambridge/rps_bid-CAM250243/",
+  "aliases": [
+    "https://homes.bidwells.co.uk/globalassets/reapit/cb4/tavistock-road-cambridge_cam250243/picture-no.-02.jpg?height=900&width=1600",
+    "https://www.zoopla.co.uk/for-sale/details/70241145/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "adbc45601f63d0e78f334805b4445447a8a8f5f227e37007b9acdf954c589d70",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-bp-current/tavp42": {
+      "name": "Tavistock Road, McManus estate pair at Nos. 42 and 44",
+      "targets": [
+        "w190443590",
+        "w163036855"
+      ],
+      "context": [
+        "w4076114",
+        "w163036858"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Bidwells’ 2026 listing shows a circular 42 beside the recessed door and the white porch of No. 40 on the left. No image date. Fit the gable, stack, porch, dormers and first floor side light. The listing photo has vertical perspective correction. Reassess the earlier pair without changing access. Source credit Bidwells, CAM250243.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-683.155,-2285.042],
+        "view": [-680.0689561106235,-2274.4837646780893],
+        "heading": 163.707,
+        "pitch": -0.00614,
+        "vfov": 63.9774,
+        "zoom": 1.228518954857518,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 11.884332220006247
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5f9381629dd9abd37211599c341cb9b4276a64fc0f443f0b6bdfc5225d5f586",
+          "elevation": 10.264332220006246
+        },
+        {
+          "version": "after",
+          "sha256": "e249078e4423afdf931ceee5e21b8cb03b138af97e86ce6495250b66dbfc27bd",
+          "elevation": 10.264332220006246,
+          "absoluteEye": 11.884332220006247
+        }
+      ]
+    }
+  }
+}

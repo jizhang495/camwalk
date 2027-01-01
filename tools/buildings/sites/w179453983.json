@@ -49,5 +49,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-3ae1ce8ed4c60c7a#streets-bo/aschamoffice",
+    "ref-3ae1ce8ed4c60c7a#streets-bo/aschamoffice-4x"
+  ]
 }

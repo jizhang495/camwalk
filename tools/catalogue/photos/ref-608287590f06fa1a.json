@@ -1,0 +1,54 @@
+{
+  "id": "ref-608287590f06fa1a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/eecd1c9f-24a2-4897-9879-50608c3ed048",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/870136636/173062595/8701366363abb9f608a34a5d146a01e9_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2e531f55a9ee90ba295b6338fea9fbff859e7064be3cba139a11d6420d261604",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bo/renardwest": {
+      "name": "Renard Way, the park path and stepped western elevation",
+      "targets": [
+        "w694358319"
+      ],
+      "context": [
+        "w694358314",
+        "w694358318",
+        "w835500516"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Public CB2 9FZ photograph for No. 146. Low-resolution thumbnail, exposure date unknown. Fitted to the nearest corner of the terrace, central rear roof and taller street wing. A black estate rail with short timber posts edges the path. Approximate correction for verticals, camera about 1.8 m above the park. Source credit Rightmove · 146 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1138.408,3861.282],
+        "view": [-1128.0613063952906,3865.0164251833803],
+        "heading": 109.846,
+        "pitch": 0.19969,
+        "rollDeg": 0,
+        "vfov": 61.237,
+        "zoom": 1.2965234561085444,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.840523268938064,
+        "eyeY": 9.183
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d17832f9bb82a673867bfbfd410b255c59e018a763a32ad5e8f905887fe046c3",
+          "elevation": 7.342476731061936,
+          "absoluteEye": 9.183
+        },
+        {
+          "version": "after",
+          "sha256": "d584123194178ce62870bec7126d2c85567687d62dcbdce7ec618c285ccac72a",
+          "elevation": 7.342476731061936,
+          "absoluteEye": 9.183
+        }
+      ]
+    }
+  }
+}

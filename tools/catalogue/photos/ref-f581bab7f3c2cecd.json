@@ -1,0 +1,48 @@
+{
+  "id": "ref-f581bab7f3c2cecd",
+  "url": "https://studiomoren.co.uk/media/pages/work/wilde-aparthotel-by-staycity-cambridge/2ea315a367-1774447091/studio-moren-wilde-aparthotel-by-staycity-new-jordan-yard-courtyard-view-840x-q80.jpg",
+  "aliases": [
+    "https://studiomoren.co.uk/work/wilde-aparthotel-by-staycity-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "da398b475464e3143fe0ba5e44ef199349bb893e5346364d3efd86401638be8f",
+  "width": 840,
+  "height": 1071,
+  "views": {
+    "streets-bo/wde-yard": {
+      "name": "New Jordan’s Yard · Oscar’s terrace and glazed bridge",
+      "targets": [
+        "r18226032"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "The photographer corrected the verticals. Align the cream posts and brick corner opposite the raised flower bed. The route between Park Street and Jordan’s Yard passes beside the tables. Source credit Studio Moren · New Jordan’s Yard looking towards Park Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [110.894,-574.198],
+        "view": [116.98338570715323,-583.3587522458321],
+        "heading": 33.613,
+        "pitch": 0.29446,
+        "vfov": 80.049,
+        "zoom": 0.913670973934771,
+        "viewSize": [942,1200],
+        "eyeHeight": 1.8491496120840347,
+        "eyeY": 3.887
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "970bb9fee260d6995e5715c21c5a9136ccb910deaaa5c7982e2ceafc78c10135",
+          "elevation": 2.0378503879159653,
+          "absoluteEye": 3.887
+        },
+        {
+          "version": "after",
+          "sha256": "43c4e5f91167db3c4420c0a82af87add8cc79cb18bf7569de65ed94a0be8fb63",
+          "elevation": 2.0378503879159653,
+          "absoluteEye": 3.887
+        }
+      ]
+    }
+  }
+}

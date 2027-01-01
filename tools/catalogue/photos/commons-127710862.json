@@ -1,0 +1,102 @@
+{
+  "id": "commons-127710862",
+  "url": "https://commons.wikimedia.org/wiki/File:Premier_convenience_store_-_geograph.org.uk_-_4270377.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4270377"
+  ],
+  "page": 127710862,
+  "photographer": "Hugh Venables",
+  "date": "2014-11-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d25a0cc527834da3fbeb788a376d3288ca845b88897497fdbac153b181481a10",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Premier_convenience_store_-_geograph.org.uk_-_4270377.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-bp-current/ger-shans-pair": {
+      "name": "Shan’s, the narrow drive and No. 190 Green End Road",
+      "targets": [
+        "w135931074",
+        "w135931073"
+      ],
+      "context": [
+        "w49061987",
+        "w135931078",
+        "w135931075",
+        "w135931077",
+        "n1492004498"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The older 2014 photograph gives the complete forecourt and the side window and cream-painted gable of No. 190. The 2019 view and current trading records supersede both older fascia names. Roof profile, drive width and door positions set the fit. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1969.6421,-1862.3348],
+        "view": [1977.0296610258265,-1854.1847115287203],
+        "heading": 137.8096,
+        "pitch": 0.04012,
+        "vfov": 59.4931,
+        "zoom": 1.3427314452081376,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.089799135059119
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ab8506984170185db54590b70673212887d7b0a9e7339611df1096f5d31e49c",
+          "elevation": 2.4697991350591186
+        },
+        {
+          "version": "after",
+          "sha256": "f4e0924f018ebda03133dd50270a10e0fe7af77a7715d0b2fb19cea51419dbc3",
+          "elevation": 2.4697991350591186,
+          "absoluteEye": 4.089799135059119
+        }
+      ]
+    },
+    "streets-bp-current/ger-190": {
+      "name": "The small shop front at 190 Green End Road",
+      "targets": [
+        "w135931074"
+      ],
+      "role": "support",
+      "context": [
+        "w49061987",
+        "w135931078",
+        "w135931075",
+        "w135931077",
+        "n1492004498"
+      ],
+      "cameraBlock": "B225",
+      "status": "Detail control",
+      "note": "Close control of No. 190 at four times magnification. The 2014 office has changed to a takeaway. Compare only the retained shell, window and opening positions here. The current fit-out is an estimate. Source credit Hugh Venables / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1969.6421,-1862.3348],
+        "view": [1980.0092131367817,-1858.6574415446453],
+        "heading": 109.5303,
+        "pitch": 0.01484,
+        "vfov": 16.2613,
+        "zoom": 5.370922226259431,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.089799135059119
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6cb7dff3055786150f35fbb3705d7c4072552e8474cd86e7bdbd7b7024053223",
+          "elevation": 2.4697991350591186
+        },
+        {
+          "version": "after",
+          "sha256": "4bfb36222bc45e4cfba3b8d6fe08b4198f3e72b1425e690bd1d924ee5c6993e5",
+          "elevation": 2.4697991350591186,
+          "absoluteEye": 4.089799135059119
+        }
+      ]
+    }
+  }
+}

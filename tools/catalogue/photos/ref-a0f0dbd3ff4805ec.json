@@ -1,0 +1,51 @@
+{
+  "id": "ref-a0f0dbd3ff4805ec",
+  "url": "https://www.rightmove.co.uk/house-prices/details/01387991-9d18-460b-8766-a30486b3697e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b63f74287/53852233/b63f742877519a6f9b7e6b58616b3918.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "740a38a6d093ebdb21d346e92a402740e18b17c6c767629c33b7bd815fd405dc",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bm-next/os54": {
+      "name": "Stanley Avenue · close look through the brick arch",
+      "targets": [
+        "w262725345",
+        "w262725346",
+        "w869928288",
+        "w262725351"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Link only. Historic supporting angle. Fit to the gable, double doors, fine railing, first-floor window and inner drive visible through the arch. Planting and street surface had not yet matured in this reference. Use the later summer view for these details. Source credit 54 Stanley Avenue, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [324.360999,-3390.025129],
+        "view": [335.0811166179083,-3387.5595503137256],
+        "heading": 102.952519,
+        "pitch": 0.183921,
+        "vfov": 64.64621,
+        "zoom": 1.2127082620698526,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649970957369806,
+        "eyeY": 8.550087
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1918fadf2be2bf800d80820ca79a52cb6a4301816447193ce0d27629cdd7b809",
+          "elevation": 6.885089904263019,
+          "absoluteEye": 8.550087
+        },
+        {
+          "version": "after",
+          "sha256": "385aac7fc988bfc9d51683cc74ee86fb7325351ccf015623ae55ea75384e4dfd",
+          "elevation": 6.885089904263019,
+          "absoluteEye": 8.550087
+        }
+      ]
+    }
+  }
+}

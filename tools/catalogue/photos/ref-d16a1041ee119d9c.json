@@ -91,6 +91,57 @@
           "absoluteEye": 14.498
         }
       ]
+    },
+    "streets-bp-current/pam2": {
+      "name": "40B Trumpington Mews past the gable of No. 40a",
+      "targets": [
+        "w150898912"
+      ],
+      "role": "support",
+      "context": [
+        "w4079992",
+        "w871616212",
+        "w150898910",
+        "w150898911"
+      ],
+      "status": "Detail control",
+      "note": "Control from the same eye as pak1, looking towards the right edge of the undated letting photograph. The lower return to the west and conduit above the casements are visible from this angle. Source credit Zoopla, listing 50586116.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -322.791,
+          3258.2
+        ],
+        "view": [
+          -333.31795653628654,
+          3261.391110478052
+        ],
+        "heading": 253.136,
+        "pitch": 0.03112,
+        "rollDeg": 0,
+        "vfov": 12.2,
+        "zoom": 7.180059356946238,
+        "viewSize": [
+          1024,
+          768
+        ],
+        "eyeHeight": 1.8661260633468633,
+        "eyeY": 14.498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f614ef54cf4bb94a5aa7fb2df0397a1860608be21c57cdadb3f7bc0fd853468d",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        },
+        {
+          "version": "after",
+          "sha256": "f1519d6eadceb2f1cb448930349663b3239ca416f31c77838a68568b5afbe41e",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        }
+      ]
     }
   }
 }

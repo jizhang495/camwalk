@@ -1,0 +1,53 @@
+{
+  "id": "ref-c7a0b3b880ee7814",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1df0f650-cb78-4f16-82a8-3e4be4a1eee8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/cb769f47b/161950757/cb769f47b01a499a08e402adfe37f8b7_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "85d0b772695e82059129f30c03f023ca73ecb0e41441226f414c2d43cdf83f4e",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bo/renardpark": {
+      "name": "Renard Way, final block and west end from the meadow",
+      "targets": [
+        "w694358319"
+      ],
+      "context": [
+        "w694358314",
+        "w835500516"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Public CB2 9FZ copy of the Haart photograph. Exposure date unknown. Calibration from balcony corners and roof terrace, with the pale stepped building partly visible at right. Low-resolution image, perspective correction and slope make the overlap uncertain. Source credit Haart via Rightmove · 158 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1121.384,3827.65],
+        "view": [-1119.0838277510366,3838.406821446185],
+        "heading": 167.93,
+        "pitch": -0.03553,
+        "rollDeg": 0,
+        "vfov": 34.61,
+        "zoom": 2.462846321841423,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.6385364427566493,
+        "eyeY": 9.05
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67e4a04d6df625396993a8e8bc8abb12df9c7bcf03e83e9ffc512051d1fcb2f6",
+          "elevation": 7.411463557243351,
+          "absoluteEye": 9.05
+        },
+        {
+          "version": "after",
+          "sha256": "6e381382f9c41c5d4c81e15a78f218d62c22690a4f42193e6b35cc73ce53e1c2",
+          "elevation": 7.411463557243351,
+          "absoluteEye": 9.05
+        }
+      ]
+    }
+  }
+}

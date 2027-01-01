@@ -1,0 +1,56 @@
+{
+  "id": "ref-399a6b116a14fa83",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9aac38f5-065a-4a2f-b752-21ffb161ef72",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a26eec6fc/121829312/a26eec6fc94ea8960d0f1fec53bb80fe_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ba7b37a722967832fdf6c59860082542032365d72bbd6a2a7470ea34715d398",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-110": {
+      "name": "Whitehill Road · Porch pair on the southern curve",
+      "targets": [
+        "w430080037",
+        "w168717297"
+      ],
+      "context": [
+        "w430080020",
+        "w430080017",
+        "w168717320",
+        "w51946809"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Main gable, chimney, porch, end store and the next terrace determine this oblique street fit. The site elevation, division of hardstanding and garden planting are estimates. Estimated camera height 2.05 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2749.713728,-462.681644],
+        "view": [2739.0668458096343,-459.9168836804666],
+        "heading": 255.44307,
+        "pitch": 0.100271,
+        "rollDeg": 0.609528,
+        "vfov": 67.935069,
+        "zoom": 1.1390006656910623,
+        "viewSize": [1200,801],
+        "eyeHeight": 2.050297053954126,
+        "eyeY": 5.057442
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bac8f26a5ff605b36b27b16d40618c49091aa4531a170825e014b72b8262ceb",
+          "elevation": 3.007144946045874,
+          "absoluteEye": 5.057442
+        },
+        {
+          "version": "after",
+          "sha256": "5150bdfaf2cb3d40b690a6de0a7dfd51600aa83beb93332d7f48f378efbba162",
+          "elevation": 3.007144946045874,
+          "absoluteEye": 5.057442
+        }
+      ]
+    }
+  }
+}

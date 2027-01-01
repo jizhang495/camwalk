@@ -1,0 +1,55 @@
+{
+  "id": "ref-c0cd329cdf302982",
+  "url": "https://www.onthemarket.com/details/11148053/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/11148053/1522609259/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3077a64dfe6ac526aee6dc5b22bedf8d09c4bfcdbaa62a628f0e2700fa31c6d2",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bo/chargernorth": {
+      "name": "Charger Road, the corner by Greenway Park",
+      "targets": [
+        "w638606886",
+        "w638606884"
+      ],
+      "context": [
+        "w832594070",
+        "w832594071",
+        "w638606885"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Archived listing for No. 40. Exposure date unknown. A raised view about 4.9 m above the lower path near Greenway Park. Fitted to the stepped parapets and downhill wing. The next garden, hedge and outer black rail appear beyond two young trees. Plant maturity and grass colour vary. Source credit OnTheMarket · 40 Charger Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-911.846,3583.231],
+        "view": [-908.5930280497313,3593.7390052098754],
+        "heading": 162.799,
+        "pitch": 0.00942,
+        "rollDeg": 0,
+        "vfov": 47.797,
+        "zoom": 1.7316941622936308,
+        "viewSize": [1024,683],
+        "eyeHeight": 4.881650279164315,
+        "eyeY": 13.136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ccaf8963c764a0b60ad80719d8ba39a1c1ffe1fd25447e17aa3c80453749b61",
+          "elevation": 8.254349720835684,
+          "absoluteEye": 13.136
+        },
+        {
+          "version": "after",
+          "sha256": "9db846187dca49c1174c2ab285994dad60f57c02386286868876cc1bfdb2c1b1",
+          "elevation": 8.254349720835684,
+          "absoluteEye": 13.136
+        }
+      ]
+    }
+  }
+}

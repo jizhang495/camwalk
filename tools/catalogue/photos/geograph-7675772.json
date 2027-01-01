@@ -1,0 +1,63 @@
+{
+  "id": "geograph-7675772",
+  "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675772.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675772"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "361d135ef5d0fb2aa29793558ffddd879aeb0a30c446c58702010f59e12b797b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675772.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-br-current/foresterwest": {
+      "name": "Forester Road, the western bend",
+      "targets": [
+        "w953103442",
+        "w953103443",
+        "w953103444",
+        "w953103445",
+        "w953103446"
+      ],
+      "context": [
+        "w860629827",
+        "w952762336",
+        "w650349226",
+        "w837853506"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "From the bend approaching 8 Forester Road. Fit to all five corner parapets and the back of the next crossing. Low charcoal entrance canopy, buff stack-bond feature panels, contrasting bands of paving and arched lanterns. Survey ground undulations and camera roll approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1056.782,4138.695],
+        "view": [-1055.1889526320238,4127.810965817612],
+        "heading": 8.327,
+        "pitch": 0.10185,
+        "rollDeg": 0,
+        "vfov": 51.009,
+        "zoom": 1.608409375188976,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.2137230023544667,
+        "eyeY": 12.558
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2138f21b6563db854d5fbb3c0fb4c01bbaeedcb1a9c2947ad3d3c3b6c0bb5f24",
+          "elevation": 11.344276997645533,
+          "absoluteEye": 12.558
+        },
+        {
+          "version": "after",
+          "sha256": "796809015261e729a0deb54bc9588b41fced67e33ad391b811b9f3e23d82249d",
+          "elevation": 11.344276997645533,
+          "absoluteEye": 12.558
+        }
+      ]
+    }
+  }
+}

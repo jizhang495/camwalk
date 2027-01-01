@@ -1,0 +1,94 @@
+{
+  "id": "ref-a84588f1f8f2c581",
+  "url": "https://cdn.bookplay.co.uk/venues/lammas-land-playground-cambridge/0-oj91kw.jpg",
+  "aliases": [
+    "https://bookplay.co.uk/venues/lammas-land-playground-cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc59c5d30bf6b1972f625ae2b62d932260c56b6d7b1831e701acc805e7342440",
+  "width": 1200,
+  "height": 675,
+  "views": {
+    "streets-bq-current/lammas-bend": {
+      "name": "Lammas Land play area at the bend towards Crofters",
+      "targets": [
+        "w25815440"
+      ],
+      "context": [
+        "w3997856",
+        "w1113730531",
+        "w23207532"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Undated gallery photograph. The foreground bench, path bend, birch trunks and two distant roofs beside the paddling pool give an approximate station on the grass. The toddler tower details in the dated July 2023 photograph take priority. Source credit BookPlay · Lammas Land Playground, photo 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.045707,794.116061],
+        "view": [-226.4885287698966,804.1276606014159],
+        "heading": 155.525455,
+        "pitch": -0.078182,
+        "vfov": 32.743067,
+        "zoom": 2.611943898561835,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.8359658085255308,
+        "eyeY": 4.38
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "951a71f8167cd3d9ff83678226f9c12be3e70daeb686205368e28a037c91e8d3",
+          "elevation": 2.544034191474469,
+          "absoluteEye": 4.38
+        },
+        {
+          "version": "after",
+          "sha256": "26d96637b83965d0f1bc66eda931c77873776fb363e6b6f399fa2c35fffb0bd6",
+          "elevation": 2.544034191474469,
+          "absoluteEye": 4.38
+        }
+      ]
+    },
+    "streets-bq-current/lammas-bend-4x": {
+      "name": "Lammas Land play area at the bend towards Crofters · 4×",
+      "targets": [
+        "w25815440"
+      ],
+      "role": "support",
+      "context": [
+        "w3997856",
+        "w1113730531",
+        "w23207532"
+      ],
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Undated gallery photograph. The foreground bench, path bend, birch trunks and two distant roofs beside the paddling pool give an approximate station on the grass. The toddler tower details in the dated July 2023 photograph take priority. Source credit BookPlay · Lammas Land Playground, photo 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-231.045707,794.116061],
+        "view": [-226.52692318445273,804.1450486272905],
+        "heading": 155.744993,
+        "pitch": -0.01927,
+        "vfov": 8.400985,
+        "zoom": 10.447775826954118,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.8359658085255308,
+        "eyeY": 4.38
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60158e3909564bc20e20c70644e6b8cc66687cd53e6aab00aac0b849f37d1e05",
+          "elevation": 2.544034191474469,
+          "absoluteEye": 4.38
+        },
+        {
+          "version": "after",
+          "sha256": "8c8c20b724553a9154813f5954e91d58e9fdaf9dbcdf9f991cc95af43b9b00fb",
+          "elevation": 2.544034191474469,
+          "absoluteEye": 4.38
+        }
+      ]
+    }
+  }
+}

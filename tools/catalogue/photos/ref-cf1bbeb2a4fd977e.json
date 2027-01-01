@@ -1,0 +1,55 @@
+{
+  "id": "ref-cf1bbeb2a4fd977e",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17&zoom=215,317,160",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "328cd78a63fd93e210904d44572ed53f861ea9034da2b97abfd30047950fa563",
+  "width": 230,
+  "height": 149,
+  "views": {
+    "streets-bo/fdrow": {
+      "name": "The rendered terrace at 26 to 36 Church Street",
+      "targets": [
+        "w800526306",
+        "w800526305",
+        "w800526304",
+        "w800526303",
+        "w800526302",
+        "w800526301"
+      ],
+      "context": [
+        "w3702285",
+        "w211713419",
+        "w800526300"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Image Im2 (113 0 R), PDF page 17 of the 2006 appraisal. Check six short fronts, alternate door positions, tall window openings, light truncated chimney stacks and end gable from near the Village Hall. Rear extensions and later window replacements remain estimates. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3525.70172,-2034.90969],
+        "view": [3534.459901875602,-2041.5650825679766],
+        "heading": 52.76859,
+        "pitch": 0.1094,
+        "vfov": 33.53098,
+        "zoom": 2.5470530336473347,
+        "viewSize": [1130,732],
+        "eyeHeight": 1.6097191650030016,
+        "eyeY": 8.61171
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d3a41267261fa0e92cfe212d7a64eac9a99d75e6017bb82259ae93c5f74f28d",
+          "elevation": 7.001990834996999,
+          "absoluteEye": 8.61171
+        },
+        {
+          "version": "after",
+          "sha256": "2035de2c58b8198954770c3e5025e128a2aaf033dc833397e1b04475d455de34",
+          "elevation": 7.001990834996999,
+          "absoluteEye": 8.61171
+        }
+      ]
+    }
+  }
+}

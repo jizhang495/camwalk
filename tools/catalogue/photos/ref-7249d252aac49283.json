@@ -1,0 +1,45 @@
+{
+  "id": "ref-7249d252aac49283",
+  "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/Redfern-Ascham-Road-Case-Study-FINAL.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2b0f3130b3300fb3b95f1d759c6f1870718450b7902c963e00d9ef20813667c5",
+  "width": 701,
+  "height": 939,
+  "views": {
+    "streets-bo/aschamgarden": {
+      "name": "Ascham Road, rear gable and photovoltaic array",
+      "targets": [
+        "w179453979"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Link only. Rear extension, timber folding doors, glazed dormer and two roof arrays. The 2014 report describes the 2011 works. Exact date unknown. Diagnostic garden viewpoint with no arrival or access change. Source credit Cambridge Carbon Footprint, Open Eco Homes, Ascham Road case study (2014), p. 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [663.04,-1642.42],
+        "view": [670.8790371766017,-1650.1368320017903],
+        "heading": 45.4501,
+        "pitch": 0.08437,
+        "rollDeg": 0.326,
+        "vfov": 42.7325,
+        "zoom": 1.9613878035992478,
+        "viewSize": [810,1085],
+        "eyeHeight": 1.62,
+        "eyeY": 9.126828498840332
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "729e5c5d944e8b3a20d0d4644985e1604f38917d64083d731cbfce9ae913cf74",
+          "elevation": 7.506828498840332
+        },
+        {
+          "version": "after",
+          "sha256": "8cf0f996f42adf4ced4fa6ed7062eb4473cedc1005a7924705b604b82944fc89",
+          "elevation": 7.506828498840333,
+          "absoluteEye": 9.126828498840332
+        }
+      ]
+    }
+  }
+}

@@ -90,6 +90,57 @@
           "absoluteEye": 14.379
         }
       ]
+    },
+    "streets-bp-current/pam1": {
+      "name": "40B Trumpington Mews through the Sloane Court gap",
+      "targets": [
+        "w150898912"
+      ],
+      "role": "support",
+      "context": [
+        "w4079992",
+        "w871616212",
+        "w150898910",
+        "w150898911"
+      ],
+      "status": "Detail control",
+      "note": "Control from the same eye as pas1b. A tighter view turned towards the office in the left margin of the October 2026 Sloane Court exterior. The gap, paired openings, downpipe and roof glazing are visible here. Source credit Trumpington Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -318.056,
+          3250.05
+        ],
+        "view": [
+          -328.0126342391871,
+          3254.726049040274
+        ],
+        "heading": 244.8433,
+        "pitch": 0.02638,
+        "rollDeg": 0,
+        "vfov": 10.8,
+        "zoom": 8.11747163143565,
+        "viewSize": [
+          1024,
+          683
+        ],
+        "eyeHeight": 1.772593947887417,
+        "eyeY": 14.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46bb3ed09c05fce53fcfe3db57bca2ba9562574589e6b670bb9093af4dc95544",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        },
+        {
+          "version": "after",
+          "sha256": "19ba204b6dfdaeee4419cf479288a7ed8bd1f62c0e4902e9b3681c0ff4d67621",
+          "elevation": 12.606406052112582,
+          "absoluteEye": 14.379
+        }
+      ]
     }
   }
 }

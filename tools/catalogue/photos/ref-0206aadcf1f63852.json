@@ -1,0 +1,54 @@
+{
+  "id": "ref-0206aadcf1f63852",
+  "url": "https://www.rightmove.co.uk/house-prices/details/42dc6ede-bdc9-4f0b-a831-c56952d9ec50",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1a1800af4/168968963/1a1800af42cd9f14a5542bd7d04a3a54.jpeg"
+  ],
+  "date": "2024-12-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "91477426a2559ec679c7a1e289dd74f9fd1d3486613907c9bc883ecd2e2d8bc7",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bp-current/oh19b": {
+      "name": "Chieftain Way · balcony and dormers along the curved terrace",
+      "targets": [
+        "w262725345",
+        "w262725344",
+        "w262725353",
+        "w262725354",
+        "w262725355",
+        "w262725346"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. Winter companion to the summer 2025 photo of the same corner. More of the row at 15 to 17A is visible on the left. Match to the roofline, main entrance, edge of the road, dormers, return wall and paving. Moved 3.5 m towards the junction from a blocked initial fit at the opposite flats, with a wider field of view to retain the corner. The left edge of the terrace remains foreshortened. Source credit 19 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [354.1,-3416.2],
+        "view": [353.0801002916945,-3405.2473836648496],
+        "heading": 185.32,
+        "pitch": -0.04,
+        "vfov": 67.3,
+        "zoom": 1.1527362623101725,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6650060594081904,
+        "eyeY": 8.641875
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6d52bbe3c0e8a2b41aa16370502caa6200dfe0c4b8f8f86aa73e5c487a7e13bb",
+          "elevation": 6.97686894059181,
+          "absoluteEye": 8.641875
+        },
+        {
+          "version": "after",
+          "sha256": "ba023adfe459558f853ea1a98a8305de7cff066ac22dc9032d116288fab0abb7",
+          "elevation": 6.97686894059181,
+          "absoluteEye": 8.641875
+        }
+      ]
+    }
+  }
+}

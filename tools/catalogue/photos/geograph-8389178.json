@@ -1,0 +1,154 @@
+{
+  "id": "geograph-8389178",
+  "url": "https://commons.wikimedia.org/wiki/File:Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8389178"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "662711de936c51b4ff82f35e7a40b69fe0621cfc1bd353f50ed746a50f1cc2f5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+  "width": 5706,
+  "height": 4077,
+  "views": {
+    "streets-bn-next/anu-brad": {
+      "name": "Helmore and Opus One on Bradmore Street",
+      "targets": [
+        "w135077614",
+        "w135077618",
+        "w225249052"
+      ],
+      "context": [
+        "w135077620",
+        "w548862198",
+        "w3987034"
+      ],
+      "cameraBlock": "B558",
+      "fit": "estimated",
+      "note": "Bradmore Street towards East Road. The upper buff-brick return, lower ribbon of glazing, horizontal cladding, dark plinth and cycle racks fix this view. Fitted to the mapped street and building corners, with the 2022 Environment Agency roof sections and the photographer’s 26 mm equivalent lens. The original geotag is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1088.937,71.822],
+        "view": [1082.966433990732,62.58336690148512],
+        "heading": 327.127,
+        "pitch": -0.00234,
+        "rollDeg": 0.285,
+        "vfov": 50.074,
+        "zoom": 1.6427675109441604,
+        "viewSize": [1200,857],
+        "eyeHeight": 1.6192539466321474,
+        "eyeY": 9.074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ce18cc04c995114f8f5a7a65a870fa754de6f3608e6c217001b2a00c11c48d9",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        },
+        {
+          "version": "after",
+          "sha256": "a5d6b43d129218813ff42d187fba225c673fab3e561b3536042403166c5d8dac",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        }
+      ]
+    },
+    "streets-bn-next/anu-brad-4x": {
+      "name": "Helmore and Opus One on Bradmore Street (4×)",
+      "targets": [
+        "w135077614",
+        "w135077618",
+        "w225249052"
+      ],
+      "role": "support",
+      "context": [
+        "w135077620",
+        "w548862198",
+        "w3987034"
+      ],
+      "cameraBlock": "B558",
+      "status": "Zoom control",
+      "note": "Bradmore Street towards East Road. The upper buff-brick return, lower ribbon of glazing, horizontal cladding, dark plinth and cycle racks fix this view. Fitted to the mapped street and building corners, with the 2022 Environment Agency roof sections and the photographer’s 26 mm equivalent lens. The original geotag is approximate. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1088.937,71.822],
+        "view": [1083.822207709757,62.08347342624805],
+        "heading": 332.291,
+        "pitch": 0.15578,
+        "rollDeg": 0.285,
+        "vfov": 13.321,
+        "zoom": 6.571035281167811,
+        "viewSize": [1200,857],
+        "eyeHeight": 1.6192539466321474,
+        "eyeY": 9.074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e12d9411753727671957489a5a4fc0cb1600d947eda6d94d79f2ac2ecfa8eda7",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        },
+        {
+          "version": "after",
+          "sha256": "07350eb41f6be034909e8eae3ab8f66437f2e3f4c13fe90d171259d991c795df",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        }
+      ]
+    },
+    "streets-bo/anu-eye-4x": {
+      "name": "University Eye Clinic on Bradmore Street (4×)",
+      "targets": [
+        "w548862198"
+      ],
+      "role": "support",
+      "context": [
+        "w135077614",
+        "w3987034"
+      ],
+      "cameraBlock": "B558",
+      "status": "Zoom control",
+      "note": "North elevation of the current University Eye Clinic. The glazed ribbons are at the left in the original. This uses the exact eye and roll from anu-brad, looking towards East Road. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          1088.937,
+          71.822
+        ],
+        "view": [
+          1079.7331182099597,
+          65.79800132843928
+        ],
+        "heading": 303.205,
+        "pitch": 0.04639,
+        "rollDeg": 0.285,
+        "vfov": 13.321,
+        "zoom": 6.571035281167811,
+        "viewSize": [
+          1200,
+          857
+        ],
+        "eyeHeight": 1.6192539466321474,
+        "eyeY": 9.074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "558ab6fda1e8e7e6022d8811361b95cc8f11cefcaf5486b969af50d66f1b9abe",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        },
+        {
+          "version": "after",
+          "sha256": "81d480eb6992a2aa41d39c25f9a33b1b764103b544d1cca929565531386a57f6",
+          "elevation": 7.4547460533678525,
+          "absoluteEye": 9.074
+        }
+      ]
+    }
+  }
+}

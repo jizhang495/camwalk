@@ -30,5 +30,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-127710862#streets-bp-current/ger-190",
+    "commons-127710862#streets-bp-current/ger-shans-pair"
+  ]
 }

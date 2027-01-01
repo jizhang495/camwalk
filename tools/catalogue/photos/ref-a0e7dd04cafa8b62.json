@@ -1,0 +1,85 @@
+{
+  "id": "ref-a0e7dd04cafa8b62",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P71010802o.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2025/P71010802o.jpg"
+  ],
+  "date": "2025-07-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04eb5de24999e522b980990ac18d63fa946cfafac1a6521c3949649218ac9bba",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bo/wde-park": {
+      "name": "Wilde Aparthotel · Park Street and Round Church Street",
+      "targets": [
+        "r18226032"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "The image dates from four days before opening. Compare the two brick colours, upper profile, corner lettering and rooms visible through the door. Temporary paper coverings are not permanent signs. Source credit Cambridge 2000 · Wilde Aparthotel from Park Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [161.2,-561.52],
+        "view": [151.27926160202009,-566.2717312254426],
+        "heading": 295.593,
+        "pitch": 0.12887,
+        "vfov": 57.574,
+        "zoom": 1.3965130745289758,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5562544937133809,
+        "eyeY": 3.907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6dfa224ce5d96ccab3c86945c25135b28f691af7368ab2e01b40d8050654894",
+          "elevation": 2.350745506286619,
+          "absoluteEye": 3.907
+        },
+        {
+          "version": "after",
+          "sha256": "ddec91a32e3eac9ba7435b7b57a5712ad2010d84761b1455247d7859af8ee3a7",
+          "elevation": 2.350745506286619,
+          "absoluteEye": 3.907
+        }
+      ]
+    },
+    "streets-bo/wde-park-4x": {
+      "name": "Wilde Aparthotel · corner entrance and reception · 4×",
+      "targets": [
+        "r18226032"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "A tighter view from the same point looking at the dark louvres and the glazed entrance in the little brick surround. The four days before opening establish much of the exterior. Check furniture against Wilde’s current gallery. Source credit Cambridge 2000 · Wilde Aparthotel from Park Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [161.2,-561.52],
+        "view": [150.886422468701,-565.3449337910458],
+        "heading": 290.348,
+        "pitch": -0.01186,
+        "vfov": 15.643,
+        "zoom": 5.586033521228496,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5562544937133809,
+        "eyeY": 3.907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4684bfc91ace7b1287dfe5dcbf32369bdb3474e4753eb485d4aecf99ed942d9a",
+          "elevation": 2.350745506286619,
+          "absoluteEye": 3.907
+        },
+        {
+          "version": "after",
+          "sha256": "cb889bf869052f6d9e231bdc5ca19a3783103256275954826b83e5382805b5a2",
+          "elevation": 2.350745506286619,
+          "absoluteEye": 3.907
+        }
+      ]
+    }
+  }
+}

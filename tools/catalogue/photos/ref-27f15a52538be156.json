@@ -1,0 +1,56 @@
+{
+  "id": "ref-27f15a52538be156",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a45b9f6a-d0dd-4be0-b45b-44edac8dfd1a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1fd8dca25/145434215/1fd8dca25e898748e242f850a6670993_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "42176be468a4019651d9c144c282509ed0d2f69e78e0d8be798f385c868ced69",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bs-current/whitehill-end": {
+      "name": "Stanesfield Road · Outer gable, oak hood and side store",
+      "targets": [
+        "w168706436",
+        "w430080279"
+      ],
+      "context": [
+        "w430080000",
+        "w168706431",
+        "w3752198",
+        "w718122882"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The double kink at the party walls, pale brickwork, timber porch, divided upper glazing and end of roof establish the view. The listing dates to October 2024. No capture date was provided. The foreground fence and paths are estimates. The fitted camera is about 1.31 m above game terrain. The private entrances remain closed. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2715.555052639417,-696.189360871125],
+        "view": [2719.0632153978127,-706.6149445027787],
+        "heading": 18.59785862439992,
+        "pitch": -0.06468636534533768,
+        "rollDeg": -0.9648346605246069,
+        "vfov": 72.79784817245269,
+        "zoom": 1.0408179266652278,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.3115792277235832,
+        "eyeY": 4.336158550260118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edbb113ac3f8d675670d54ed2d62b817d46f28f59562b48a94d279264bdc7f99",
+          "elevation": 3.0245793225365345,
+          "absoluteEye": 4.336158550260118
+        },
+        {
+          "version": "after",
+          "sha256": "40572470f199e01f3f7b18861aa3644352012dd104fb5f052b6f8d80e4ffab61",
+          "elevation": 3.0245793225365345,
+          "absoluteEye": 4.336158550260118
+        }
+      ]
+    }
+  }
+}

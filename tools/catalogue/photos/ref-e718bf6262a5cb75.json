@@ -1,0 +1,50 @@
+{
+  "id": "ref-e718bf6262a5cb75",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/b1876_n134.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/unit-1-21-cambridge-science-park/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e87e22369096eacd8d6553208f44af02948b1c6464769c14a40c1092de0b68e",
+  "width": 2001,
+  "height": 1309,
+  "views": {
+    "streets-bn-next/cy-gate1": {
+      "name": "1 Cambridge Science Park, colonnade from the east",
+      "targets": [
+        "w860340587",
+        "w860340588"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Approximate perspective fit to the tilted front and 18 m fins from the contractor’s dusk gallery. Completed in April 2021. Planting and fit-out have changed since this early view. Source credit SDC, Cambridge Science Park Unit 1–21.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2117.53,-3080.37],
+        "view": [2118.7340241461056,-3069.436092836703],
+        "heading": 173.716,
+        "pitch": 0.0489,
+        "rollDeg": -0.001,
+        "vfov": 64.129,
+        "zoom": 1.2249093207655972,
+        "viewSize": [1280,837],
+        "eyeHeight": 5.66168848894006,
+        "eyeY": 9.28
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9cd3a79b11fbe2114e5d30e7b804369ce77c3158c89c694bca64d3901d3703db",
+          "elevation": 3.6183115110599395,
+          "absoluteEye": 9.28
+        },
+        {
+          "version": "after",
+          "sha256": "dfd7f88a81e1dd45a5a33d422131631daa4ef3ef8043660227f60c8e1b0ed8df",
+          "elevation": 3.6183115110599395,
+          "absoluteEye": 9.28
+        }
+      ]
+    }
+  }
+}

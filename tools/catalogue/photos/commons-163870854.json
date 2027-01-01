@@ -1,0 +1,64 @@
+{
+  "id": "commons-163870854",
+  "url": "https://commons.wikimedia.org/wiki/File:Whitehill_Road_-_Newmarket_Road_-_geograph.org.uk_-_7563775.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7563775"
+  ],
+  "page": 163870854,
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "78ebedbf75cbdbd3a1e22897d44baf471f938f2072f69f37c83190c59e16b43f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/29/Whitehill_Road_-_Newmarket_Road_-_geograph.org.uk_-_7563775.jpg",
+  "width": 3860,
+  "height": 2781,
+  "views": {
+    "streets-bq-current/whitehill-junction": {
+      "name": "Whitehill Road · Newmarket Road entrance and paired twenty zone signs",
+      "targets": [
+        "w169996608",
+        "w169996631",
+        "w3752191"
+      ],
+      "context": [
+        "w31278731",
+        "w54202529",
+        "w168721690",
+        "w168721706",
+        "w168721697",
+        "w168721709"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "July 2023 view down Whitehill Road. The two near eaves, the white return of the house opposite Autumn House and the more distant chimneys anchor the fit. The two 20 zone signs and the width of the grass verges are estimated. The camera stands about 1.38 m above game terrain near the mouth of the junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2805.48615,-951.11035],
+        "view": [2798.549471525803,-942.5732256747011],
+        "heading": 219.09493,
+        "pitch": 0.0712176,
+        "rollDeg": 0.1656,
+        "vfov": 49.28486,
+        "zoom": 1.6727136700435026,
+        "viewSize": [1200,865],
+        "eyeHeight": 1.3795287321695682,
+        "eyeY": 8.81334
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63c7fca4f374bb18028765564b8853739eb63dd72878c42f8bbb7d70581e7c78",
+          "elevation": 7.433811267830432,
+          "absoluteEye": 8.81334
+        },
+        {
+          "version": "after",
+          "sha256": "96a1817c5bf60d4e11492f35028d3901f7461cb134ae744a8c92408645f4d505",
+          "elevation": 7.433811267830432,
+          "absoluteEye": 8.81334
+        }
+      ]
+    }
+  }
+}

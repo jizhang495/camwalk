@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B205",
     "properties": {
+      "photoViews": ["ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne","ref-1ed1f42406c5b3b6#streets-bq-current/pay-milne-4x","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x"],
       "name": "Ayrton Avenue",
       "category": "residential",
       "description": "Four compact groups of terraced homes share the same 57 m² median house footprint. A footpath runs between the two central rows.",
@@ -82,7 +83,7 @@
     "type": "Feature",
     "id": "B212",
     "properties": {
-      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn"],
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x","ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"],
       "name": "Huntingdon Road · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -175,7 +176,7 @@
     "type": "Feature",
     "id": "B227",
     "properties": {
-      "photoViews": ["ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x"],
+      "photoViews": ["ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x","ref-d77a76cce3431e0e#streets-bo/pyf-hall","ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x"],
       "name": "North West Cambridge research station",
       "category": "university",
       "description": "Research buildings, stables, animal pens and stores near Huntingdon Road.",
@@ -214,7 +215,7 @@
     "type": "Feature",
     "id": "B227-U1",
     "properties": {
-      "photoViews": ["commons-134660006#heldout-100/r-n19","commons-155223079#heldout-100/r-n19-support-1"],
+      "photoViews": ["commons-134660006#heldout-100/r-n19","commons-155223079#heldout-100/r-n19-support-1","ref-589ce12f606a37a7#streets-bo/pvr-33","ref-589ce12f606a37a7#streets-bo/pvr-33-4x","ref-e6e79f9f04d23e14#streets-bo/pvr-33a","ref-e6e79f9f04d23e14#streets-bo/pvr-33a-4x"],
       "name": "Huntingdon Road and Ridgeway homes · 1",
       "category": "residential",
       "group": "Huntingdon Road and Ridgeway homes",
@@ -358,7 +359,7 @@
     "type": "Feature",
     "id": "B229",
     "properties": {
-      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x","ref-34f7557cb17fbe39#heldout-100/r-w19-support-1","ref-8912faf5a7ea1a1c#heldout-100/r-w19"],
+      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x","ref-34f7557cb17fbe39#heldout-100/r-w19-support-1","ref-8912faf5a7ea1a1c#heldout-100/r-w19","ref-905e5ed903c76146#streets-br-current/pay-terraces"],
       "name": "Dobb Way · Milne Avenue",
       "category": "residential",
       "buildings": {

@@ -1,0 +1,52 @@
+{
+  "id": "ref-b237e70a0619822a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c0047ae2-79a6-4519-8741-697c10b324bb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/37aec2aec/43194535/37aec2aec161b599ee3d086edb78c1e4_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3c4592bc49f7eccf13b5f70ce75a71d122735a252273438ce1f24e3cf88b673",
+  "width": 620,
+  "height": 414,
+  "views": {
+    "streets-bp-current/ger-165": {
+      "name": "No. 165 and the return of the former Cam Sight centre",
+      "targets": [
+        "w135919632",
+        "w135919638"
+      ],
+      "context": [
+        "w49061987",
+        "w135919633"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The 2014 archive shows the hipped rear of No. 165 and No. 167’s cream upper wall, tiled hip and stepped lower roof beyond the drive. Fit from the brick corners, hedge and upper casements. This is a private historical view, not a public entrance. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1946.0693,-1892.4209],
+        "view": [1953.918835271192,-1884.714746872381],
+        "heading": 134.4719,
+        "pitch": -0.02173,
+        "vfov": 44.4096,
+        "zoom": 1.8798272000788316,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.1747167567461725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c66db2e5c3f7aaab45c7157789704fc359017c59d788c15f1e5a9fd6db64dcf4",
+          "elevation": 2.5547167567461724
+        },
+        {
+          "version": "after",
+          "sha256": "2e77681d8a564ab13a39a45c3ea60080154815a071d40ef3149468d6cddc1f26",
+          "elevation": 2.5547167567461724,
+          "absoluteEye": 4.1747167567461725
+        }
+      ]
+    }
+  }
+}

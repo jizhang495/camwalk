@@ -1,0 +1,50 @@
+{
+  "id": "ref-f7c8b04cfcf5c682",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/831948894/74638982/8319488946b7143df111a6b5614cfbaa.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a9a8d65b56e7a3dc3d57c121a02a223ae1b0d70b054f10fe7e5ee30dd00ccf39",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bq-current/osp5": {
+      "name": "Sweetpea Way · Gable, canopy and raised front beds",
+      "targets": [
+        "w262596862",
+        "w262596788",
+        "w262596785"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Match the pale gable, red brick at left, shallow metal canopy, lamp and dark frames along the near terrace. The archive view only shows part of no. 7 to the right, and the crop and the exact height of the gable are uncertain. Source credit 5 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [186.082559,-3223.724295],
+        "view": [193.9107591841187,-3215.9964698287527],
+        "heading": 134.630305,
+        "pitch": 0.059587,
+        "vfov": 38.454873,
+        "zoom": 2.2000702259506224,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649979513305713,
+        "eyeY": 8.659524
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "635bad1bbc19793ea75ca67cefe2582e0c36506c087b5125f11ecc6242865f00",
+          "elevation": 6.994526048669428,
+          "absoluteEye": 8.659524
+        },
+        {
+          "version": "after",
+          "sha256": "565462fd7bf616366b73a589a6261f122bfa364ec181292baea97dad64aa76d8",
+          "elevation": 6.994526048669428,
+          "absoluteEye": 8.659524
+        }
+      ]
+    }
+  }
+}

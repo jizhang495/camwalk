@@ -1,0 +1,50 @@
+{
+  "id": "ref-4d987df8c5a9c176",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=16&zoom=215,290,605",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad8b49b3be56f9064bf92b4b049a25618d689d1389039464aeb9d7f61bd8ee5d",
+  "width": 231,
+  "height": 166,
+  "views": {
+    "streets-bo/fdbakery": {
+      "name": "The Old Bakery, 16 Church Street",
+      "targets": [
+        "w211724246"
+      ],
+      "context": [
+        "w800526309",
+        "w3702285",
+        "w67191286"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Image Im3 (104 0 R), PDF page 16 of the 2006 appraisal. Fit the gault front and three parapet panels, bright north gable and twin stacks. The centre sash occupies the former entrance. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 14.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3541.52867,-1984.63582],
+        "view": [3551.5466319802194,-1980.0926451450248],
+        "heading": 114.39443,
+        "pitch": 0.14587,
+        "vfov": 35.37853,
+        "zoom": 2.405909434992566,
+        "viewSize": [1130,812],
+        "eyeHeight": 1.7334916377294096,
+        "eyeY": 8.71788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71865f96cac698a6383c417cb4e901c905683f67b65795aa5182e5bfbadc2403",
+          "elevation": 6.98438836227059,
+          "absoluteEye": 8.71788
+        },
+        {
+          "version": "after",
+          "sha256": "46cb4d54cc5f67a268fb7c2c0b3e4fd634b1c247647208013ccd9750aa71e84b",
+          "elevation": 6.98438836227059,
+          "absoluteEye": 8.71788
+        }
+      ]
+    }
+  }
+}

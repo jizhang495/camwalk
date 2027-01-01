@@ -1,0 +1,54 @@
+{
+  "id": "ref-920f6178bbe39e2f",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/6df22fe8-5e25-9a42-becb-40b790e547d4",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/betty-and-gordon-moore-library"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e6230e33e7928d5ada934f745caf567fab8c1a4b67c9fd3b1f8ab3c64f8982fb",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-br-current/mooreentry": {
+      "name": "Moore Library, revolving door and automatic side entrance",
+      "targets": [
+        "w12861793"
+      ],
+      "context": [
+        "w135774064"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "AccessAble · survey photograph. The individual photographer and licence are unstated. EXIF 15 August 2024 at 10:05, iPhone 7, 28 mm equivalent. Fit the revolving drum and 0.95 m automatic side opening. Estimate eye 1.29 m over the threshold. The card-controlled library stays closed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-978.30470282,-672.60584495],
+        "view": [-975.366403016726,-683.2061465620335],
+        "heading": 15.49285252,
+        "pitch": 0.00098,
+        "rollDeg": 0.9435,
+        "vfov": 49.75345373,
+        "zoom": 1.6548242542934004,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.2791206262552715,
+        "eyeY": 6.93176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d610e6d011fa571713ecf66a3f7cc747bcd8bc22e1f9fe8d37e20e5c5eab4202",
+          "elevation": 5.652639373744728,
+          "absoluteEye": 6.93176
+        },
+        {
+          "version": "after",
+          "sha256": "9e67ecdb5f11fc4479603b63e05fed6088f2a7a6fe04a2fc6a48137fe2945d79",
+          "elevation": 5.652639373744728,
+          "absoluteEye": 6.93176
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "ref-4628d641ac203dbc",
+  "url": "https://assets.savills.com/properties/GB0405L279940/c282f1570ded9168073c27f1d780ba6a-270-csp.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a31c7d998eef3e7a40880ebfd8424410624b599e19dd18e81a5895142a69170c",
+  "width": 1714,
+  "height": 1286,
+  "views": {
+    "streets-bq-current/cy-270a-reverse": {
+      "name": "270A Cambridge Science Park, from the parking court",
+      "targets": [
+        "w584488550"
+      ],
+      "context": [
+        "w4013848"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "The upper right photo in the 26 February 2025 particulars. Estimated from the near pier and deep overhang. The camera sits clear of the adjacent deck. Tenancy signage may have changed. Source credit Savills, 270 Cambridge Science Park Building A particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1670.05,-3684.26],
+        "view": [1680.672795255779,-3687.115909829424],
+        "heading": 74.952,
+        "pitch": 0.2956,
+        "rollDeg": -0.066,
+        "vfov": 55.202,
+        "zoom": 1.4676987624713254,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3253381730318097,
+        "eyeY": 8.192
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4818286e45719ee8a7e29a663dd93f07eba6397298b92e7d9e1147479603995c",
+          "elevation": 6.8666618269681905,
+          "absoluteEye": 8.192
+        },
+        {
+          "version": "after",
+          "sha256": "03da4bcf8487e1225be864573ace328195f13127528b9892291304a2d762ada6",
+          "elevation": 6.8666618269681905,
+          "absoluteEye": 8.192
+        }
+      ]
+    },
+    "streets-bq-current/cy-270a-reverse-4x": {
+      "name": "270A Cambridge Science Park, from the parking court (4×)",
+      "targets": [
+        "w584488550"
+      ],
+      "role": "support",
+      "context": [
+        "w4013848"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the entrance glazing, concrete pier and lamps. Source credit Savills, 270 Cambridge Science Park Building A particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1670.05,-3684.26],
+        "view": [1680.672795255779,-3687.115909829424],
+        "heading": 74.952,
+        "pitch": 0.2956,
+        "rollDeg": -0.066,
+        "vfov": 14.892968,
+        "zoom": 5.870795170412158,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3253381730318097,
+        "eyeY": 8.192
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff9f6ba80912eeb5127300a51e10610ac58ca129e59d4399315922bc9517cd04",
+          "elevation": 6.8666618269681905,
+          "absoluteEye": 8.192
+        },
+        {
+          "version": "after",
+          "sha256": "ac3a2be05944ae6840e2a789e4cc204c824b43ebd7b38c32e0b1212d7c9ddb56",
+          "elevation": 6.8666618269681905,
+          "absoluteEye": 8.192
+        }
+      ]
+    }
+  }
+}

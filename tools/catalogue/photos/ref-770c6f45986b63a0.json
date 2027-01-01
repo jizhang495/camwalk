@@ -1,0 +1,54 @@
+{
+  "id": "ref-770c6f45986b63a0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e0ec7a01-44ec-4ae8-b154-2859f7fa5358",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b79932ec8/171166850/b79932ec8c0d90d8e3327557287c5bce_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "50bb51a031d954d75744c2121fe2c964e9b4c8cb1d0809f2204ec9ad4c37ca37",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bq-current/britanniadoor": {
+      "name": "Britannia Walk, green-side entrance",
+      "targets": [
+        "w860629832"
+      ],
+      "context": [
+        "w766622780",
+        "w956996063",
+        "w986230671"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Rightmove CB2 9GG view from No. 18. Date unknown. Tilt and narrow-view perspective corrected approximately from the front parapet and outer corners. The narrower upper lights have a low crossbar. The main entrance sits between ochre and taupe brick wings, beside the shrub bed. Source credit Rightmove · 18 Britannia Walk.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1079.989,3987.064],
+        "view": [-1083.024332646259,3997.636925599216],
+        "heading": 196.018,
+        "pitch": 0.21953,
+        "rollDeg": 0,
+        "vfov": 58.774,
+        "zoom": 1.3625087636849844,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.7417088150978053,
+        "eyeY": 10.98
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b680055738e0f4b15641120688682503f5685d52a202a7cb3503697821a442a",
+          "elevation": 9.238291184902195,
+          "absoluteEye": 10.98
+        },
+        {
+          "version": "after",
+          "sha256": "969f481f5ba2b96e99e464344fec70dcdbdc3905c4344ee8c7b79d4ccae8fec7",
+          "elevation": 9.238291184902195,
+          "absoluteEye": 10.98
+        }
+      ]
+    }
+  }
+}

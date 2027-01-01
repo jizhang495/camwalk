@@ -1,0 +1,58 @@
+{
+  "id": "ref-29b82f3a67e2d5a6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/64a6f6eb-8c76-43a5-80f3-0d9e6dffc822",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0095e28f5/128810603/0095e28f579b385210db1954e33309b8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "85550e3144c140568bd3aba0ca04a3027a58fb1527cc6258ddbac0b3bfebfe7d",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-33": {
+      "name": "Whitehill Road · Four-house terrace beside the infill",
+      "targets": [
+        "w168721686",
+        "w430553311",
+        "w430553326",
+        "w430553340"
+      ],
+      "context": [
+        "w168721695",
+        "w430080229",
+        "w168721703",
+        "w3752191"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "Wide-angle photograph aligned on the terrace roof, party stack, paired entrance hood, red and white door positions and exposed gable end. The flanking store and garden grass are visible. Camera roll and garden depth remain approximate. Estimated camera height 1.79 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2707.077133,-750.991693],
+        "view": [2718.0607349463216,-751.592099766076],
+        "heading": 86.871102,
+        "pitch": -0.013615,
+        "rollDeg": -0.109046,
+        "vfov": 87.15819,
+        "zoom": 0.8063616353490474,
+        "viewSize": [1166,874],
+        "eyeHeight": 1.7872424076628848,
+        "eyeY": 5.140553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8362c64ba1c3f012234f4c0de1db78adac4e4eef0f6ef5ffe359cf31e1705e04",
+          "elevation": 3.353310592337115,
+          "absoluteEye": 5.140553
+        },
+        {
+          "version": "after",
+          "sha256": "d04d3b95f09a5ca8616cf92483e93c70a8c68e14a250932b277993c346b95373",
+          "elevation": 3.353310592337115,
+          "absoluteEye": 5.140553
+        }
+      ]
+    }
+  }
+}

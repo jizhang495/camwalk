@@ -1,0 +1,54 @@
+{
+  "id": "ref-b8affd976882aeab",
+  "url": "https://www.rightmove.co.uk/house-prices/details/78d9ff62-d8dd-4d28-a476-70692b0d92a9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/61d04b7d4/89074296/61d04b7d44c8d6fbafa8f6aa800946fd_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5fcbe1b26f5c92610bc5352e50c510e88ab6495742a3327d56113754791c39f6",
+  "width": 580,
+  "height": 437,
+  "views": {
+    "streets-bp-current/whitehill-124": {
+      "name": "Whitehill Road · Painted porch above the planted approach",
+      "targets": [
+        "w168717317",
+        "w430080072"
+      ],
+      "context": [
+        "w430080067",
+        "w51946809"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Undated listing image aligned on the gable hood, narrow upper windows, exposed end and brick store. Low shrubs and paths are estimated. Cambridge’s planning report for 17/1579/FUL supports the red-brick, tiled postwar pair type and the division into flats. Estimated camera height 1.64 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2810.902614,-425.457747],
+        "view": [2806.2868723900056,-415.4730121818004],
+        "heading": 204.810149,
+        "pitch": 0.015394,
+        "rollDeg": 0.119211,
+        "vfov": 68.820397,
+        "zoom": 1.1202250075108229,
+        "viewSize": [1160,874],
+        "eyeHeight": 1.6444720279294396,
+        "eyeY": 4.714919
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7443379daa94ec0fa386dcdbd02ddd4d8790506547deeed44908a15d07b50fcb",
+          "elevation": 3.0704469720705605,
+          "absoluteEye": 4.714919
+        },
+        {
+          "version": "after",
+          "sha256": "3ed0f0e79c24120078dcb058dce6869aa6325b957b5ef1e22a2c1f691bb8612d",
+          "elevation": 3.0704469720705605,
+          "absoluteEye": 4.714919
+        }
+      ]
+    }
+  }
+}

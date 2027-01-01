@@ -1,0 +1,51 @@
+{
+  "id": "ref-edbd91497bf19e84",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17&zoom=215,68,196",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a379f24bab485ce8783b4386df10d7ce221af60bf59c67f628e6d8fd6c2ff3df",
+  "width": 230,
+  "height": 165,
+  "views": {
+    "streets-bo/fdlink": {
+      "name": "The linked white houses at 18 and 18A Church Street",
+      "targets": [
+        "w211724202",
+        "w211724303"
+      ],
+      "context": [
+        "w211724246",
+        "w3702285",
+        "w67191286"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Image Im0 (111 0 R), PDF page 17 of the 2006 appraisal. Check the gable at No. 18A, low tiled section, narrow vertical openings, taller southern range and grass in front. The trees have grown since the appraisal. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 15.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3530.34617,-2015.40884],
+        "view": [3540.105845462261,-2010.3345188758165],
+        "heading": 117.47115,
+        "pitch": 0.04382,
+        "vfov": 34.19733,
+        "zoom": 2.4944421592897483,
+        "viewSize": [1120,803],
+        "eyeHeight": 1.9091001477789682,
+        "eyeY": 8.9117
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49cd4e06837cd56951d45f6f000dc8895bd03b9adc7a53f1b19ea7420509f636",
+          "elevation": 7.0025998522210315,
+          "absoluteEye": 8.9117
+        },
+        {
+          "version": "after",
+          "sha256": "3af4a792067b3996cd6cfc3ddff8bbbd796606533d1b032a62ee612eb0df5705",
+          "elevation": 7.0025998522210315,
+          "absoluteEye": 8.9117
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-e5058aecfb2143d7",
+  "url": "https://www.grayandtoynbee.com/property/34856494/cb4/cambridge/tavistock-road/semi-detached-bungal/2-bedrooms",
+  "aliases": [
+    "https://cdn.webdadi.net/Media/image/l/a10e08d4-73dc-43e0-9389-003cecffaa09.jpg",
+    "https://media.rightmove.co.uk/property-brochure/af6c29f19/91714362/af6c29f19117abec5c0630c43d1c4e0a.pdf",
+    "https://www.rightmove.co.uk/properties/91714362"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0403064214cd0b28aad3a40776fa9e13a7204828141dea535e2f7355e9d8a1e",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-bp-current/tavp16": {
+      "name": "Tavistock Road, bungalow pair at Nos. 14 and 16",
+      "targets": [
+        "w163036868",
+        "w190443595"
+      ],
+      "context": [
+        "w4076114",
+        "w190443606"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Right-hand No. 16 is identified on the wall and in the brochure. The published 2026 sale details do not date the image. Fit the gable, chimney, lower window heads and the paired front doors. The footprint assignment follows the house sequence from No. 42 and the extended left neighbour in the survey. The image is corrected for verticals. Source credit Gray & Toynbee.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-614.572,-2363.029],
+        "view": [-603.71898590105,-2361.236770949908],
+        "heading": 99.377,
+        "pitch": -0.01786,
+        "vfov": 59.7073,
+        "zoom": 1.336924086145832,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 10.730004604220394
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea9a61b490833c8268467ae027e1f5f3c6c77441a2da2fabf8595ba1e64658bd",
+          "elevation": 9.110004604220393
+        },
+        {
+          "version": "after",
+          "sha256": "10f56d973a7e115aa466bd463b6b78813bcefbbe3737f52c9d6f8d22753667d0",
+          "elevation": 9.110004604220393,
+          "absoluteEye": 10.730004604220394
+        }
+      ]
+    }
+  }
+}

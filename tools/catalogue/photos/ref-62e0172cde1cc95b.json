@@ -1,0 +1,53 @@
+{
+  "id": "ref-62e0172cde1cc95b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fe919f19-e145-46ce-9f44-3d531848b40e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e3b0e652e/118365152/e3b0e652ea548f3f5e182f1fcfbba3c2_max_656x437.jpg"
+  ],
+  "date": "2020-12-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "73a61e9c7cc92a5f84fa2b8c1006f018c815c7e5e4182aa0fa4afff1e5a43d35",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bo/ger-69": {
+      "name": "Green End Road at No. 69",
+      "targets": [
+        "w130125956"
+      ],
+      "context": [
+        "w4008215",
+        "w53019315",
+        "w130125963"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The 2020 photograph faces the two shallow square bays, masonry aprons and continuous tiled hood at No. 69. The mapped house lies beside Sherbourne Close but its entrance is on Green End Road. Original and digitized EXIF times agree. No. 71 is partly visible at left. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2100.7781,-2305.1249],
+        "view": [2091.4476587852164,-2299.298849301845],
+        "heading": 238.0188,
+        "pitch": 0.10776,
+        "vfov": 64.6875,
+        "zoom": 1.2117417300719073,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.62,
+        "eyeY": 4.812102450810373
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bdc7e5e56d91ae3346adf93afe8405e54b7bfe2b7ee67dada0cc6c4af8a95db",
+          "elevation": 3.1921024508103732
+        },
+        {
+          "version": "after",
+          "sha256": "83fc82175bfe4584050a1bd2a822d61a073d3cf6fd13946728ec12c3bb7cdc45",
+          "elevation": 3.1921024508103732,
+          "absoluteEye": 4.812102450810373
+        }
+      ]
+    }
+  }
+}

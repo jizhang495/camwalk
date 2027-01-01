@@ -1,0 +1,57 @@
+{
+  "id": "ref-20e73d91c796579f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/769607a5-4837-42dc-b70b-502f68d9ab9a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9e2252aab/139491305/9e2252aab5a16e68392ec2310c920077_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1d1aef6fcd48082411d4c2381d1178c6f8dab3bca0d643fb3c91abdb916cf9b0",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bo/renardbend": {
+      "name": "Renard Way, the last glazed entrance on the crescent",
+      "targets": [
+        "w694358319",
+        "w694358318",
+        "w694358315"
+      ],
+      "context": [
+        "w694358314",
+        "w694358320",
+        "w921305033",
+        "w835500516"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Public CB2 9FZ photograph for No. 164. Low-resolution thumbnail, exposure date unknown. Fitted to the front parapet, glass stair and oriel, about 1.5 m above the path. A planted court and address plate stand in front, with two lower houses to the right. The Prow is partly visible at left. Source credit Rightmove · 164 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1104.451,3903.541],
+        "view": [-1104.3494407337346,3892.5414688411083],
+        "heading": 0.529,
+        "pitch": 0.05506,
+        "rollDeg": 0,
+        "vfov": 82.828,
+        "zoom": 0.8699330212087635,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.5292191600799523,
+        "eyeY": 9.565
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8851ac7657807033889d95ce8043f42af90f35b8356c38de7f1c5e6d2fababe6",
+          "elevation": 8.035780839920047,
+          "absoluteEye": 9.565
+        },
+        {
+          "version": "after",
+          "sha256": "25c84b5334bab4d40a58903c849397e50859d866a6f12b37ec8d6e1b5d610d4f",
+          "elevation": 8.035780839920047,
+          "absoluteEye": 9.565
+        }
+      ]
+    }
+  }
+}

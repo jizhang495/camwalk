@@ -1,0 +1,81 @@
+{
+  "id": "ref-ca7de20f556b2598",
+  "url": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a27cf19859fa0504e81bcb862c3539ac303b0aa93e4824b2f643c66e0d358fcd",
+  "width": 903,
+  "height": 508,
+  "views": {
+    "streets-bn-next/lammas-cubicles": {
+      "name": "Lammas Land cubicles beside the pool",
+      "targets": [
+        "w210068676"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Second photograph on page 19. Published in 2023, capture date unknown. The pool is behind the four doors to the right from the grass between the path and the stream. Three end lights, the eaves and relative door widths constrain the estimated south-eastern station. Source credit Cam Valley Forum · Bathing water application, 2023, p. 19.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-160.345,931.936873],
+        "view": [-167.7480858188309,923.800883794069],
+        "heading": 317.700365,
+        "pitch": 0.010426,
+        "vfov": 31.894475,
+        "zoom": 2.685317704647813,
+        "viewSize": [903,508],
+        "eyeHeight": 1.652932467467529,
+        "eyeY": 3.543081
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0dec37bdd885e9f246ceeea888d3bfb44cd6989a1b828b94c7be3b5768d7053d",
+          "elevation": 1.890148532532471,
+          "absoluteEye": 3.543081
+        },
+        {
+          "version": "after",
+          "sha256": "2c28b4a1af7358eb7d465d870d5b3190f5c7790c6001fe7f97b5c00d35f56d74",
+          "elevation": 1.890148532532471,
+          "absoluteEye": 3.543081
+        }
+      ]
+    },
+    "streets-bn-next/lammas-cubicles-4x": {
+      "name": "Lammas Land cubicles beside the pool · 4×",
+      "targets": [
+        "w210068676"
+      ],
+      "role": "support",
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Second photograph on page 19. Published in 2023, capture date unknown. The pool is behind the four doors to the right from the grass between the path and the stream. Three end lights, the eaves and relative door widths constrain the estimated south-eastern station. Source credit Cam Valley Forum · Bathing water application, 2023, p. 19.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-160.345,931.936873],
+        "view": [-168.39581403131453,924.4412480471899],
+        "heading": 312.954742,
+        "pitch": -0.00241,
+        "vfov": 8.172224,
+        "zoom": 10.741271451124213,
+        "viewSize": [903,508],
+        "eyeHeight": 1.652932467467529,
+        "eyeY": 3.543081
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11fe5d8d273e54d60252ac13b88f4d99c2b883161d95f91277a90fdf8a45d7dc",
+          "elevation": 1.890148532532471,
+          "absoluteEye": 3.543081
+        },
+        {
+          "version": "after",
+          "sha256": "ca674ca9666bcae9aa274bca29bc3bcec07ef823ff73a63eec88272b80bd0cf0",
+          "elevation": 1.890148532532471,
+          "absoluteEye": 3.543081
+        }
+      ]
+    }
+  }
+}

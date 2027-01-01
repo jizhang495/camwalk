@@ -32,5 +32,10 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-112908596#streets-bo/ger-mace-road",
+    "commons-153108682#streets-bo/ger-mace",
+    "commons-153108682#streets-bo/ger-mace-window"
+  ]
 }

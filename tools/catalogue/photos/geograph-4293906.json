@@ -1,0 +1,56 @@
+{
+  "id": "geograph-4293906",
+  "url": "https://www.geograph.org.uk/photo/4293906",
+  "photographer": "Alan Murray-Rust",
+  "date": "2014-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dbe7e72571a46f48daf8c303a5ac695951361400de46aa0c1fa15cce99134507",
+  "download": "https://s0.geograph.org.uk/geophotos/04/29/39/4293906_66ed0b98.jpg",
+  "width": 640,
+  "height": 451,
+  "views": {
+    "streets-bo/fdwillys": {
+      "name": "Willys Almshouses, Church Street",
+      "targets": [
+        "w800526311",
+        "w800526310",
+        "w800526309"
+      ],
+      "context": [
+        "w211724246",
+        "w211724276",
+        "w3702285"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Sight the shaped bargeboard, paired diagonal chimney shafts, brick chimneys and projecting roofs over the doorways. The Old Bakery rises immediately north of the row.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3571.09589,-1933.35982],
+        "view": [3573.4007161564937,-1944.1156452304665],
+        "heading": 12.09479,
+        "pitch": 0.15006,
+        "vfov": 41.86689,
+        "zoom": 2.0059165456682755,
+        "viewSize": [1152,812],
+        "eyeHeight": 1.328007356267273,
+        "eyeY": 7.46323
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02acbd15787c839bf2e71bddc3b75a5456a25d0f3444a96efb4065c64d463ff0",
+          "elevation": 6.135222643732727,
+          "absoluteEye": 7.46323
+        },
+        {
+          "version": "after",
+          "sha256": "4245b9596c209f268b836b84a03bbb2dd16f29be89e7cbf8a01e198f8d5e3c2b",
+          "elevation": 6.135222643732727,
+          "absoluteEye": 7.46323
+        }
+      ]
+    }
+  }
+}

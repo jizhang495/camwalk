@@ -1,0 +1,53 @@
+{
+  "id": "ref-0a74530c04177f98",
+  "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776010215441-22PGF5U52M19ZT9BBV4E/IMG_9945.jpeg",
+  "photographer": "Colin Bass",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1cadd67f9cfc70d14b84e60bf9251c588da2027e77a0c495b20e5eedfb5c1bd5",
+  "width": 1000,
+  "height": 684,
+  "views": {
+    "streets-bo/ctntabrumgreen": {
+      "name": "Bungalows on the Stulpfield Road green",
+      "targets": [
+        "w179424769"
+      ],
+      "context": [
+        "w4159703",
+        "w1143906129",
+        "w201629971",
+        "w179424796"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "Colin Bass / Michelle Bullivant Archives, Bass Collection, IMG_9945. The paired store doors, low overhanging eaves, footpath bend and two-storey neighbours set the angle looking north along the grass. The archive covers the early 1970s onwards. The date of this photograph and the present survival of the blossom trees and blue paint are unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1854.48814,2654.9348],
+        "view": [-1859.5321027887549,2645.1594002953507],
+        "heading": 332.70693,
+        "pitch": 0.07206,
+        "rollDeg": 1.14899,
+        "vfov": 30.08663,
+        "zoom": 2.8550679502428182,
+        "viewSize": [1000,684],
+        "eyeHeight": 1.3960153745472432,
+        "eyeY": 14.88796
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0cb316d0f415c741c626bb899f9eae0b88e4c117c96048bb94172b4abfaa0ac5",
+          "elevation": 13.491944625452756,
+          "absoluteEye": 14.88796
+        },
+        {
+          "version": "after",
+          "sha256": "506675a58a4af4251b035660842da1744bd176bffb141a8090a2d9fa9820ca3b",
+          "elevation": 13.491944625452756,
+          "absoluteEye": 14.88796
+        }
+      ]
+    }
+  }
+}

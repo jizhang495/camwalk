@@ -1,0 +1,52 @@
+{
+  "id": "ref-780b7bacc650799a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9d5b0b5a0/135037334/9d5b0b5a07372cee12348d0c4f4641ca.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "359650e7e66bdc26e3a21c66f65481000d2bc1df187fbddc0c337b6e34a8a375",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bp-current/oa3": {
+      "name": "Aster Way · covered drive between nos. 1 and 3",
+      "targets": [
+        "w262596811",
+        "w262596808"
+      ],
+      "context": [
+        "w262596812"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Fit to the projecting front bay, glass hood, gable, jamb and dark soffit. A dormer rises behind the shallow parapet. The angle only reveals the start of the drive. The garage beyond it is mapped. Source credit haart Cambridge, 3 Aster Way via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [197.28409,-3237.634629],
+        "view": [197.82832143857192,-3248.621157666566],
+        "heading": 2.8359,
+        "pitch": 0.174923,
+        "vfov": 55.595804,
+        "zoom": 1.4554943158315086,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649951300754875,
+        "eyeY": 8.662176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60c6ade832007c998981d59306eafcbf1119bfc8cdfb872bed3e15f796d6554e",
+          "elevation": 6.997180869924513,
+          "absoluteEye": 8.662176
+        },
+        {
+          "version": "after",
+          "sha256": "d07e67616b5031baf3503a68eb1189f12bc7e7578f082373ac23acc5cb7b8754",
+          "elevation": 6.997180869924513,
+          "absoluteEye": 8.662176
+        }
+      ]
+    }
+  }
+}

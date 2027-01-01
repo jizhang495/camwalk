@@ -1,0 +1,84 @@
+{
+  "id": "ref-0d5cc593080f6b1c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6c0557d6-f6c8-4405-a5b2-6f76ddf6cbaf",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ae880a4c9/145697069/ae880a4c97b4f8f1a31fa61f5d54349c_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "31bd2f3af1eab06736c957fd46f5fdd0cc3bb951f36555e2bb15e3c160778994",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bq-current/aschamatherton": {
+      "name": "Ascham Road, garden beside Atherton Close",
+      "targets": [
+        "w166075630"
+      ],
+      "cameraBlock": "B311",
+      "fit": "estimated",
+      "note": "Link only. Oblique view of the red-tiled end house. Fit to the gable verge, asymmetric double-glazed windows, corner piers and shared garage. Camera height and front tree spread estimated. The property record supplies no photograph date. Source credit Rightmove, Ascham Road exterior photograph, no photographer credited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [735.92,-1605.41],
+        "view": [741.8128851096233,-1614.6983747278402],
+        "heading": 32.392538,
+        "pitch": 0.022302,
+        "rollDeg": -0.249508,
+        "vfov": 39.748024,
+        "zoom": 2.1227251989293,
+        "viewSize": [1166,874],
+        "eyeHeight": 1.62,
+        "eyeY": 8.289117150008675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cdf5c4a3d7aae99a1ebf6414f93aac881b885ef6c401a0cffe6488042ec88647",
+          "elevation": 6.669117150008675
+        },
+        {
+          "version": "after",
+          "sha256": "8abebce6f428ad319ba2a50b6ec3eb8578fb02b0583a8eb446b824962793d3a6",
+          "elevation": 6.669117150008674,
+          "absoluteEye": 8.289117150008675
+        }
+      ]
+    },
+    "streets-bq-current/aschamatherton-4x": {
+      "name": "Ascham Road, red tile hanging and glazing",
+      "targets": [
+        "w166075630"
+      ],
+      "role": "support",
+      "cameraBlock": "B311",
+      "status": "Zoom control",
+      "note": "Link only. Fourfold detail from the same eye. Compare rounded tile courses, jambs, sash proportions and lintel. Source credit Rightmove, Ascham Road exterior photograph, no photographer credited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [735.92,-1605.41],
+        "view": [742.4169244745232,-1614.2863715769645],
+        "heading": 36.201692,
+        "pitch": 0.103172,
+        "rollDeg": -0.249508,
+        "vfov": 10.327643,
+        "zoom": 8.490901014986102,
+        "viewSize": [1166,874],
+        "eyeHeight": 1.62,
+        "eyeY": 8.289117150008675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a5dcc2e8509e203fa33d59dfc32912a30b77cfb3e18f0991684df8f61b50977",
+          "elevation": 6.669117150008675
+        },
+        {
+          "version": "after",
+          "sha256": "f4c4a76368c03f50005a8b8fc2c39505a47b111e7193dcc6f7714a096799d987",
+          "elevation": 6.669117150008674,
+          "absoluteEye": 8.289117150008675
+        }
+      ]
+    }
+  }
+}

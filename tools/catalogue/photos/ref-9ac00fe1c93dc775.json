@@ -1,0 +1,50 @@
+{
+  "id": "ref-9ac00fe1c93dc775",
+  "url": "https://www.rightmove.co.uk/house-prices/details/296c0919-75be-49fe-ab5d-14bfc5b6b0f6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c21760139/86094471/c217601391014598189e797dd32bffee_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fe2ace550c9d8589db65b130dc95c5b3971cbff50207e0db6c8b5feb68f76e44",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-bq-current/aschamtiles": {
+      "name": "Ascham Road, three tile-hung gables and paired garages",
+      "targets": [
+        "w166075647",
+        "w166075630",
+        "w166075658"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Link only. Central brown and flanking red tile panels. Matched three front edges, ridges, upper windows, recessed garage and kerb. The property record supplies no photograph date. Source credit Rightmove, Ascham Road exterior photograph, no photographer credited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [739.92,-1605.5],
+        "view": [749.659281156033,-1610.6133553136606],
+        "heading": 62.299454,
+        "pitch": -0.002481,
+        "rollDeg": -0.216791,
+        "vfov": 67.590326,
+        "zoom": 1.1464287220301497,
+        "viewSize": [1312,868],
+        "eyeHeight": 1.62,
+        "eyeY": 8.265831394791604
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f14d2e7c953d7cd4009a9462c61c50923af2bed6f3d383af5b17b6cb1b987666",
+          "elevation": 6.645831394791604
+        },
+        {
+          "version": "after",
+          "sha256": "7373c4e85ae0effe320409b985a98e95b19d406904d6b9f2bc585e7980afa8ea",
+          "elevation": 6.645831394791603,
+          "absoluteEye": 8.265831394791604
+        }
+      ]
+    }
+  }
+}

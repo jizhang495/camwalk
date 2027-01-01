@@ -34,5 +34,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-7249d252aac49283#streets-bo/aschamgarden",
+    "ref-a3564f6c06c10cf2#streets-bo/aschamsemi",
+    "ref-a3564f6c06c10cf2#streets-bo/aschamsemi-4x"
+  ]
 }
