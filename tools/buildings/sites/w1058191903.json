@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "291 Hills Road · Queen Edith’s Way",
+      "source": "https://www.geograph.org.uk/photo/7281215",
+      "windows": "Tall paired lights sit beside recessed balconies. The upper terraces occupy half the width of each tile-hung gable. The eastern gable drops a floor towards the neighbouring bungalow."
+    },
+    {
+      "name": "291 Hills Road · driveway",
+      "source": "https://www.geograph.org.uk/photo/7326208",
+      "windows": "Dark frames and metal balusters sit well behind the brick face. The two tall gables have glazed roof lights and a narrow horizontal pane in the link."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7281215",
+      "date": "2022-09-12",
+      "photographer": "John Sutton",
+      "description": "Queen Edith’s Way: flats nearer completion. The view across the road shows the stepped roofline, brick panels, projecting eaves and retained trees. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7326208",
+      "date": "2022-10-30",
+      "photographer": "John Sutton",
+      "description": "New flats closer to completion. Nearer view from the paved entrance with the metal gate, hung tiles, window proportions and recessed terraces. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/291-hills-road/",
+      "description": "NP Architects, 291 Hills Road. The design statement identifies the red and brown brick, gables, vertical windows and hung tiles."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s43415/180806FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, planning application 18/0806/FUL. Paragraphs 8.28 and 8.34–39 describe the obscured cycle store glazing, linked villas, metal balustrades, glazed atrium and two entrances. Paragraphs 8.64–67 describe a five-metre drive from Queen Edith’s Way, pedestrian and cycle access from Hills Road, visitor cycle parking and protected trees. These are proposals."
+    }
+  ],
+  "issues": [
+    "The previous three-storey brick block had a continuous hipped roof and evenly spaced grid windows. It missed the lower wing, recessed terraces and garden screens that distinguish this corner.",
+    "Both photographs show construction in progress. Omit the temporary fencing, scaffolding, sales board and van. The gate is shown slid clear of the mapped drive. Its operating position, the planting, paving, lamp and visitor stand positions are estimates.",
+    "Heights, the screened Hills Road side, garden elevations, exact entrances and glazing behind the terraces are inferred. The drive stays at ground level. The private interiors and basement are closed."
+  ]
+}
