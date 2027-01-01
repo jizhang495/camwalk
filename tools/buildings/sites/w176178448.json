@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg",
+      "description": "Bidwells, Pearce Close, picture 32. The view from the upper terrace looks west over the junction. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/162067718",
+      "description": "2025 listing of 5 Pearce Close, the camera position for the view across Gough Way."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/ldinwwny/south-newnham-neighbourhood-plan-street-appraisal-area-d.pdf#page=3",
+      "description": "South Newnham street appraisal, area D. The two closes flank the main spine road. The planted verges, hedging and mature trees are characteristic of the estate."
+    }
+  ],
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Rear garden from Pearce Close",
+      "source": "https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg",
+      "windows": "A broad white window sits under the eaves, beside the brick gable. The tiled roof and chimney rise above the trees."
+    }
+  ],
+  "issues": [
+    "The roof, chimney and upper rear windows already agree with the view across the junction. The lower half is screened by planting. The front, side wing openings and door colours remain estimates.",
+    "The height and extent of the hedge and the trees inside it are estimated. This is a private home."
+  ]
+}

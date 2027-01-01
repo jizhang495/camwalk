@@ -7,6 +7,9 @@ import type { StreetStudy } from '../streetStudies'
 // east from its two-storey neighbour. Casements, drive surfaces,
 // chimney positions and tile colours are estimates.
 export default {
+  // A lamp on the northern verge, seen from the roof of 5 Pearce Close.
+  // https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg
+  posts: [[0, 1, 22.02, 'lamp', 1.09, 4.96]],
   homes: [
     {
       type: 'detached',
