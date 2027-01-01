@@ -50,7 +50,7 @@ function gardenWindows(k: Kit) {
     for (const x of [-1.177, -3.576]) {
       casement(k, x, 0.104, 1.844, 2.11, 12.416, 2, 'plain', white)
     }
-    k.box(-2.374, 2.274, 12.419, 4.566, 0.104, 0.11, 'gault:#c8af89')
+    k.box(-2.374, 2.274, 12.419, 4.566, 0.104, 0.11, coat('gault:#c8af89').tint)
   })
   k.at(7.314, 0, -5.52, Math.PI / 2, () => casement(k, 0, 3.749, 0.731, 1.298, 0.016, 1, 'top', white))
 }
