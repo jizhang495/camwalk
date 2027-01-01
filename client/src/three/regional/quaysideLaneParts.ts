@@ -26,6 +26,8 @@ export type Light = {
   h: number
   /** Recessed brick panel round it, with upright bricks below the window. */
   panel?: { l: number; r: number; foot: number }
+  /** Keep views into modelled rooms. */
+  clear?: boolean
   /** Glazed leaves side by side. */
   leaves?: number
 }
@@ -79,13 +81,14 @@ export function lining(
 /** Metal frame with glass, its face at Z. A pale strip shows the curtain at one side. */
 export function steelWindow(
   k: Kit,
-  { x, sill, w, h, leaves = 1 }: Light,
+  { x, sill, w, h, leaves = 1, clear = false }: Light,
   z: number,
   { frame = steel, curtain = 0, rail = 0, bar = 0.055 } = {}
 ) {
   const y = sill + h / 2
-  k.box(x, y, z - 0.03, w, h, 0.02, glass)
-  if (curtain) k.box(x + Math.sign(curtain) * w * 0.3, y, z - 0.026, w * 0.32, h - 0.1, 0.02, veil)
+  if (clear) pane(k, x - w / 2, sill, x + w / 2, sill + h, z - 0.03, 'plateGlass:#7293a0')
+  else k.box(x, y, z - 0.03, w, h, 0.02, glass)
+  if (curtain && !clear) k.box(x + Math.sign(curtain) * w * 0.3, y, z - 0.026, w * 0.32, h - 0.1, 0.02, veil)
   for (const s of sides) {
     k.box(x + s * (w / 2 - bar / 2), y, z, bar, h, 0.07, frame)
     k.box(x, y + s * (h / 2 - bar / 2), z, w - 2 * bar, bar, 0.068, frame)
@@ -243,6 +246,8 @@ export type Front = {
   foot: number
   top: number
   panes?: number
+  /** Clear panes where the caller supplies an interior. */
+  clear?: boolean
   /** Which pane is a pair of doors. */
   door?: number
   /** Height of the louvred band at the head. */
@@ -258,7 +263,8 @@ export function glazedFront(k: Kit, f: Front, lined: string) {
     w = r - l,
     head = top - band
   lining(k, l, foot, r, top, 0, z - 0.06, lined)
-  k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, dim)
+  if (f.clear) pane(k, l, foot, r, head, z - 0.05, 'plateGlass:#7996a1')
+  else k.box(x, (foot + head) / 2, z - 0.05, w, head - foot, 0.02, dim)
   if (band) {
     k.box(x, top - band / 2 + 0.005, z + 0.03, w, band - 0.01, 0.12, louvre)
     for (let i = 1; i < w / 0.16; i++)
