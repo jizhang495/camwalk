@@ -173,7 +173,7 @@ export default {
       road: 'w906215676',
       footway: 1.75,
       homes: [
-        ['w1463230890', 'R', { walls: rightLight }],
+        ['w1463230890', 'R'],
         ['w1463230893', 'L'],
       ],
     },
@@ -355,7 +355,7 @@ export default {
       edge: 2,
       homes: [
         ['w1302322112', 'R', { plot: 2.1, crossing: 4.48, walls: rightLight }],
-        ['w1302322114', 'L', { plot: 2.2, crossing: 4.55 }],
+        ['w1302322114', 'L', { plot: 2.2, crossing: 4.55, walls: rightLight }],
       ],
     },
     {
