@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "The blue entrance at 39 Fallowfield",
+      "address": "39 Fallowfield, Cambridge CB4 1PD",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9190ea37-071f-4e4b-8cf3-fa80b5cae1fe",
+      "windows": "At the buff end a timber-framed balcony projects over a ground-floor window. The blue double door sits below a tiled porch with roof glazing. Red brick rises one floor higher around the next balcony."
+    }
+  ],
+  "issues": [
+    "The Rightmove archive links the photograph to a September 2023 sale. The picture has no date. The roof levels follow the survey, while the partly hidden upper balcony, side glazing, parked car and rear windows are estimates. The entrance remains private."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ccd9d47a-6e72-4f38-a5a0-353439e5bc8a",
+      "description": "The wider view from May 2017 shows the change in height between the wings, the colour of the adjoining entrance and the low rails beside the drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface survey distinguishes the stepped ridge heights and confirms the lower roofs at the ends of the group."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20061108/Agenda/Item%203.4%20-%20060821FUL%2039%20%E2%80%93%2042%20Fallowfield.pdf",
+      "description": "The council report on 06/0821/FUL describes the taller central wings between two-storey ends and the access to parking at the back."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

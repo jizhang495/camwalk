@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "46b Fallowfield",
+      "address": "46b Fallowfield, Cambridge CB4 1PE",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A three-light casement stands to the left of the recessed entrance. The eaves run through from both neighbouring houses."
+    }
+  ],
+  "issues": [
+    "The survey shows a shallow shared ridge with lower roofs behind it. The single storey, red brickwork and right-hand door follow the previous version. The rear joins, roof finish and casements are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

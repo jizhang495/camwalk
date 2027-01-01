@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "44a Fallowfield",
+      "address": "44a Fallowfield, Cambridge CB4 1PE",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The left-hand entrance has a small canopy. A pair of casements occupy the opposite side, with the larger light below."
+    }
+  ],
+  "issues": [
+    "The paired roof rises from about 5.6 metres to just over eight metres in the surface model. The door, glazing and buff brick are inferred from the neighbouring block."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "43 Fallowfield",
+      "address": "43 Fallowfield, Cambridge CB4 1PE",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The right-hand door retains its position towards the next pair. A brown-framed casement faces the road beside the flats."
+    }
+  ],
+  "issues": [
+    "The report on the neighbouring flats records the shared wall. The surface model places the two-storey ridge. The tile colour, entrance canopy and casement sizes are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20061108/Agenda/Item%203.4%20-%20060821FUL%2039%20%E2%80%93%2042%20Fallowfield.pdf",
+      "description": "The proposal described the side wall against No. 43. The later survey shows the roof next to the lower end of the new building."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
