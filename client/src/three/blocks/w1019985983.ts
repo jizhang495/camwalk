@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { downpipe, footing, frame, pitch, plate, rect, wall, type Point } from '../regional/magdaleneRiver'
 import { spray } from './planting'
+import { boardwalkRoom } from '../regional/quayBoardwalk'
 import type { BuildingDetail } from './types'
 
 // Pale brick block beside the boardwalk, from the Quayside scheme built for
@@ -360,7 +361,8 @@ function link(k: Kit, right: number, base: number) {
   k.at(l, 0, front, 0, () => {
     k.box(glazed / 2, (0.62 + base) / 2, 0, glazed, 0.62 - base, 0.2, buff)
     k.box(glazed / 2, 0.65, 0.03, glazed, 0.06, 0.26, dark)
-    k.box(glazed / 2, 1.5, -0.06, glazed, 1.68, 0.02, 'glass:#4a5a62')
+    plate(k, rect(0, 0.66, glazed, 2.34), [], 'plateGlass:#697879', -0.06)
+    boardwalkRoom(k, glazed, w)
     const n = Math.round(glazed / 0.55)
     for (let i = 0; i <= n; i++) {
       const post = i % 3 === 0
@@ -377,8 +379,11 @@ function link(k: Kit, right: number, base: number) {
     k.box(glazed / 2, 2.2, -0.01, glazed, 0.05, 0.06, '#e3e5e2')
     // White half-glazed door at the boardwalk end of the neighbour.
     const x = glazed + 0.06 + door / 2
-    k.box(x, 1.17 + base / 2, -0.03, door, 2.34 - base, 0.08, '#e3e5e2')
-    k.box(x, 1.62, 0.015, door - 0.34, 1.05, 0.02, 'glass:#4a5a62')
+    const frame = '#e3e5e2'
+    for (const side of [-1, 1]) k.box(x + (side * (door - 0.17)) / 2, 1.62, -0.03, 0.17, 1.05, 0.08, frame)
+    k.box(x, (1.095 + base) / 2, -0.03, door, 1.095 - base, 0.08, frame)
+    k.box(x, 2.243, -0.03, door, 0.197, 0.08, frame)
+    plate(k, rect(x - door / 2 + 0.17, 1.095, x + door / 2 - 0.17, 2.145), [], 'plateGlass:#697879', -0.041)
     k.box(x, 0.52, 0.015, door - 0.34, 0.62, 0.02, '#d2d6d3')
     k.rod(x - 0.36, 1.02, 0.02, x - 0.36, 1.2, 0.05, 0.016, '#8b9092', 6)
     k.box(glazed + door + 0.16, 1.17, -0.01, 0.2, 2.36, 0.14, dark)

@@ -7,6 +7,26 @@
     }
   ],
   "issues": [
-    "No published caption names this block. The match rests on its position in the photographs and on the three hips, set-back end and recess in the 2022 lidar surface. Eaves, ridges and valleys follow that surface. The lower range at the north-east end, its windows, the rear walls and the inside of the link are estimates. The scheme of 1983–9 is by Hughes and Bicknell with Nicholas Ray Associates, but no source dates this block alone. The occupier is not verified. https://cambridge2000.com/cambridge2000/html/0004/P4060546.html The boardwalk and its rail belong to the map layer and are not repeated here."
-  ]
+    "No published caption names this block. The match rests on its position in the photographs and on the three hips, set-back end and recess in the 2022 lidar surface. Eaves, ridges and valleys follow that surface. The lower range at the north-east end, its windows, the rear walls and the inside of the link are estimates. The scheme of 1983–9 is by Hughes and Bicknell with Nicholas Ray Associates, but no source dates this block alone. The occupier is not verified. https://cambridge2000.com/cambridge2000/html/0004/P4060546.html The boardwalk and its rail belong to the map layer and are not repeated here.",
+    "Keep the three hips, planted openings and exposed rainwater pipes. The low link had an opaque glazed strip. The new closed half door and panes look into an unsigned seating area. Seating, shades and furnishings are estimates. No operator is assigned here."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5184006",
+      "date": "2016-10-29",
+      "description": "The gap between the buff brick bay and the two sandstone gables has a low grey roof, white door and narrow window frames.",
+      "photographer": "Stephen McKay"
+    },
+    {
+      "url": "https://www.iguanas.co.uk/restaurants/cambridge",
+      "description": "Las Iguanas Cambridge. The neighbouring operator shows a conservatory with low windows and timber tables. The exact room is unverified."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01"
 }

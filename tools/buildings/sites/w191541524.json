@@ -7,6 +7,35 @@
     }
   ],
   "issues": [
-    "The council’s appraisal gives 32 Bridge Street, but which number belongs to which part is not certain. Heights follow the 2022 lidar surface. The yard side and its openings are estimates. The map counts a strip of the pale flank of No. 30 to this outline: it is drawn blank, and its depth is an estimate. The shop board carries no name, and the wording of the height notice over the arch is left out."
-  ]
+    "The timber framing, quatrefoil panels, white cupola, gabled wing and mapped service way are retained. The 2022 lidar surface fixes the roof line. The blank strip beside No. 30, its depth and the yard walls are estimates. The wording on the height board is indistinct.",
+    "Cambridge Wine Merchants gives 31/32 Bridge Street. CAMRA uses 31 and the council appraisal gives 32. The corner, two glazed fronts, gold lettering, dark blinds and pavement seats identify the premises independently of the numbering. The earlier shopfront lacked a name and showed unrelated rooms through the glass.",
+    "Both doors remain closed to players. Racks, bottles, bar, lamps and tables form one room behind the two window walls. The arrangement is an estimate. Tables leave the bollards, cycle stands, footway and both door approaches clear."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6674841",
+      "date": "2019-09-24",
+      "description": "Cambridge Wine Merchants on Bridge Street. Gold lettering, two dark blinds and the glazed street entrance between the windows.",
+      "photographer": "N Chadwick"
+    },
+    {
+      "url": "https://www.cambridgewine.com/wp-content/uploads/2022/04/Bridge-Sun-e1650620823603-500x400.webp",
+      "description": "Cambridge Wine Merchants, Bridge Street corner. Two fronts, small gold bottle marks and pavement seating. Undated image in an April 2022 upload folder."
+    },
+    {
+      "url": "https://www.cambridgewine.com/our-stores/",
+      "description": "The operator identifies its Bridge Street branch and wine bar at 31/32."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/bridge-street-wine-bar-cambridge-131429",
+      "description": "CAMRA. Bridge Street Wine Bar, Cambridge. Address and use of the shop as a bar."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

@@ -7,6 +7,29 @@
     }
   ],
   "issues": [
-    "No photograph shows the two brick storeys. Their windows are an estimate. A planning application of 2024 seems to call this building 33A Bridge Street, which was not verified, so no number is drawn."
-  ]
+    "The 2011 roof outline and the 2022 lidar agree. The former two guessed rows of windows on the south-west wall missed a brick floor and the uneven spacing. The new roof arrays and timber frames follow the 2026 photograph.",
+    "Vegetation obscures some lower lights. Their spacing, the depth of the slate recesses and the windows on the other elevations remain estimates. The student accommodation stays private. No house number is drawn."
+  ],
+  "references": [
+    {
+      "url": "https://coulson.co.uk/wp-content/uploads/2026/07/Ext-35-scaled.jpg",
+      "description": "Coulson Building Group, capture date from the photograph metadata. The south-west elevation has three storeys in brick with four irregular columns of timber windows below the slate-hung top floor. Three separate two-row photovoltaic arrays run across the slope.",
+      "date": "2026-06-23"
+    },
+    {
+      "url": "https://coulson.co.uk/project/granby-court-st-johns-college/",
+      "description": "Coulson describes the Granby Court refurbishment including the conversion of the Warehouse to private student rooms."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20241105/179/SMH3ARDXJRK00/fo8t8itg5u40yhez.pdf",
+      "description": "The 2024 plans distinguish the Warehouse footprint and the riverside office at No. 33A."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01"
 }

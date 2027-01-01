@@ -7,6 +7,41 @@
     }
   ],
   "issues": [
-    "The arms are reduced to their colours and outline. The side towards Thompson’s Lane has not been photographed, so its windows are estimates. Shop boards carry no names. Eaves and ridge follow the 2022 lidar surface."
-  ]
+    "Retain the seven bays, date panel, arms, planted troughs, paired lamps and through route to Richmond Terrace. The shield and supporters are simplified. The windows towards Thompson’s Lane are estimates. The eaves and ridge follow the 2022 lidar surface.",
+    "The unnamed shop windows had unrelated interiors. Cheffins’ November 2026 photograph shows Ryuki to the left of the passage, with VarsiTea and Tripots to the right. Older photographs identify earlier tenants. The freestanding signs use the two English trading names.",
+    "Both entrances remain closed. The tables with cooking wells, pickup counter, lanterns, blossom and lighting follow photographs. Room depths and furniture positions are estimates. The planted signs stand to one side of the open passage."
+  ],
+  "references": [
+    {
+      "url": "https://www.cheffins.co.uk/about/news/view,cheffins-secures-new-restaurant-and-deli-occupiers-for-magdalene-and-sidney-sussex-colleges_1820.htm",
+      "date": "2026-11-17",
+      "description": "Cheffins. The photograph shows the burgundy Ryuki sign, glass doors and pale chairs, the service counter and the two planted signs by the arch. Publication date, photograph undated."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1978539/tripots-varsitea-cambridge",
+      "date": "2026-09-19",
+      "description": "Food Standards Agency. Tripots and VarsiTea at 3–5 Quayside. Inspection date."
+    },
+    {
+      "url": "https://ryuki.uk/",
+      "description": "Ryuki Sushi and Tea Bar gives 6–8 Quayside."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2026/11/14/ryuki-teri-aki-is-back/",
+      "date": "2026-11-14",
+      "description": "Cambridge Foodies. Ryuki counter, lanterns, pale dining furniture and pink blossom."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2026/09/02/tripot-quayside-sharing-hotpots-at-your-table/",
+      "date": "2026-09-02",
+      "description": "Cambridge Foodies. Tripots tables with pans set into dark tops and the timber slats overhead."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

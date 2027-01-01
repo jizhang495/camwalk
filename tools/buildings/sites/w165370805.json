@@ -8,6 +8,39 @@
     }
   ],
   "issues": [
-    "The board stays blank because no recent picture confirms the tenant. A tree hides the left end of the front, and the back has not been seen: both are estimates."
-  ]
+    "The low gault walls, coping and rooflights agree with the earlier views. The blank fascia and left-hand entrance differed from the gallery photograph. The parapet and the join at 33A remain estimates.",
+    "The bank is only 0.35 to 0.75 m below restaurant level in the terrain model. The terrace therefore shows the railings and framed upper part of the lower deck. Both tiers stay behind the mapped river edge. The two sets of chairs on the street side leave the central door clear.",
+    "The arrangement and depth of the closed dining room, its furnishings, artwork and lighting are estimates. The side doors and upper deck follow the operator’s view."
+  ],
+  "references": [
+    {
+      "url": "https://galleriacambridge.co.uk/wp-content/uploads/2026/01/Galleria-Cambridge-1024x683.webp",
+      "description": "Galleria photograph uploaded in January 2026. The central door has a broad white window on either side, with a white sign and a dark framed menu. Two levels of river seating have glazed doors, folded awnings and white rails."
+    },
+    {
+      "url": "https://galleriacambridge.co.uk/reservations/",
+      "description": "The operator confirms the balconies and weather-dependent seating."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473258",
+      "description": "Food Standards Agency entry for Galleria at No. 33."
+    },
+    {
+      "url": "https://www.lacartes.com/business/Galleria-Restaurant-Cambridge-Cambridge/19189",
+      "description": "Galleria description of the dining room, wall art and river views."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Quayside_Magdalene_Bridge.jpg",
+      "photographer": "Cmglee",
+      "date": "2011-06-22",
+      "description": "The older view shows the low gault front beside Magdalene Bridge, its white fascia and the awning over the glazed river doors."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

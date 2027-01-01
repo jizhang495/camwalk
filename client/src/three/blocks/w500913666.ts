@@ -17,6 +17,7 @@ import {
   type Hole,
 } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
+import { ryuki, tripots } from '../regional/quayRestaurants'
 import type { BuildingDetail } from './types'
 
 // East side of the Quayside plaza: seven bays over an open way to Richmond
@@ -85,8 +86,10 @@ function front(k: Kit, w: number, base: number) {
   pierced(k, rect(0, base, l, low), [shops[0]], red, 0.34)
   pierced(k, rect(r, base, w, low), [shops[1]], red, 0.34)
   plate(k, rect(l, clear, r, low), [], red)
-  glassFront(k, { l: 0.45, r: 5.95, top: 3.27, foot: 0.02, bays: 5, door: 4, awning: 'matte:#2d3231' })
-  glassFront(k, { l: 10.55, r: 15.95, top: 3.24, foot: -0.12, bays: 5, door: 2 })
+  glassFront(k, { l: 0.45, r: 5.95, top: 3.27, foot: 0.02, bays: 5, door: 4, clear: true })
+  glassFront(k, { l: 10.55, r: 15.95, top: 3.24, foot: -0.12, bays: 5, door: 2, clear: true })
+  ryuki(k)
+  tripots(k)
   const holes = [...xs, mid].flatMap((x): Hole[] =>
     [4.05, 7.45].map((sill) => ({ x, sill, w: x === mid ? 2.2 : 1.35, h: 2.5 }))
   )
@@ -127,6 +130,7 @@ function front(k: Kit, w: number, base: number) {
 const model: BuildingDetail = {
   id: eastId,
   name: 'Quayside, East Front',
+  aliases: ['Tripots', 'VarsiTea', '3–5 Quayside', 'Ryuki', '6–8 Quayside'],
   partOf: mainId,
   view: [-21, -676.3, -5.9, -672.4, 6.4],
   wall: red,
