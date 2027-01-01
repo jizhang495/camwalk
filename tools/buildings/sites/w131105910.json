@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "165 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131105910",
+      "windows": "The approach faces Kendal Way with a bay towards No. 167 and a narrow landing light in the outer wall. The low planting and flags are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. Street reference for the light brick, tiled bays and upper casements at the bend. The photograph does not resolve this particular frontage."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model shows one hip over Nos. 165 and 167. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior."
+  ]
+}

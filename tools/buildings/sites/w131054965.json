@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "178 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131054965",
+      "windows": "The side drive and a short length of hedge follow the turn in the footway. The extent of the openings is estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. Street reference for the light brick, tiled bays and upper casements at the bend. The photograph does not resolve this particular frontage."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model shows one hip over Nos. 178 and 180. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior.",
+    "Application 17/1481/FUL proposed extensions and a rear dormer. The December 2026 map does not confirm them, so the model retains the surveyed hip. Cambridge City Council, 10 January 2018. https://democracy.cambridge.gov.uk/documents/s41204/171481FUL%20-%20Report.pdf"
+  ]
+}

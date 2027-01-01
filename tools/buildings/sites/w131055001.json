@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "174 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131055001",
+      "windows": "The long approach runs between the boundary planting and the side drive. The landing light on the outer wall is estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. Street reference for the light brick, tiled bays and upper casements at the bend. The photograph does not resolve this particular frontage."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model shows one hip over Nos. 174 and 176. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior."
+  ]
+}

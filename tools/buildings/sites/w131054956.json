@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "166 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131054956",
+      "windows": "The right-hand half seen from the street. The tall door stands at the end away from Shirley Grove. The picket fence is estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. View past Shirley Grove towards the roof of this pair. The better exposed houses at the bend provide the detail of the bays and brickwork."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model shows one hip over Nos. 166 and 168. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior."
+  ]
+}

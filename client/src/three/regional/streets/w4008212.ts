@@ -44,12 +44,9 @@ export default {
   tarmac: true,
   // The narrow grass strip breaks at the corner beside 95. Parking is
   // illustrative, leaving the drives either side of the bend open.
-  verges: [
-    [2, 1, 12.4, 30.16],
-    [3, 1, 0.06, 4.98],
-  ],
+  verges: [[2, 1, 12.4, 30.16]],
   parking: [
-    [11, 3.86, 1.925, 2, true],
+    [11, 3.64, 1.925, 2, true],
     [14, 4.17, -1.927, 1],
   ],
   posts: [
@@ -58,6 +55,69 @@ export default {
     [15, -1, 5.94, 'lamp', 0.24, 5.18],
   ],
   homes: [
+    // On the straight, survey sections show a shared hip with a short
+    // ridge across each pair. The view past Shirley Grove shows the
+    // closer corner of 166/168. Other casements, bays and gates here
+    // are estimates from the better exposed pairs around the bend.
+    {
+      type: 'hoodedRow',
+      ...stock,
+      edge: 3,
+      depth: 7.5,
+      levels: [9.21, 11.46],
+      gutter: '#45423e',
+      pipe: '#45423e',
+      homes: [
+        [
+          'w131105910',
+          'L',
+          {
+            paint: '#4b5c52',
+            paving: 'flags',
+            garden: 'beds',
+            walls: { left: { lower: [], upper: [[0.44, 0.7, 1]] } },
+          },
+        ],
+        ['w430102142', 'R', { paint: '#754a38', doorStyle: 'half', pickets: '#aba18e', screen: true }],
+      ],
+    },
+    {
+      type: 'hoodedRow',
+      ...stock,
+      edge: 1,
+      levels: [9.12, 11.42],
+      garden: 'hedge',
+      leaves: '#6a8545',
+      paving: 'concrete',
+      homes: [
+        [
+          'w430102144',
+          'L',
+          {
+            paint: '#444d48',
+            screen: true,
+            walls: { left: { lower: [], upper: [[0.5, 0.77, 1, 5.24, 1.34]] } },
+          },
+        ],
+        ['w131054956', 'R', { paint: '#6e6052', garden: 'picket', doorStyle: 'tall' }],
+      ],
+    },
+    {
+      type: 'hoodedRow',
+      ...stock,
+      edge: 3,
+      levels: [9.02, 11.19],
+      wall: 'gault:#cbbf9d:#c7ba98:0.31',
+      upper: 'gault:#cbbf9d:#c7ba98:0.31',
+      homes: [
+        [
+          'w131105997',
+          'L',
+          { paint: '#444f52', garden: 'open', paving: 'block', drive: 'front', screen: true },
+        ],
+        ['w430102156', 'R', { paint: '#826a5c', garden: 'hedge', leaves: '#748449', paving: 'flags' }],
+      ],
+    },
     // Nos 172 and 170, west of the road. One high, narrow landing light.
     {
       type: 'hoodedRow',
@@ -112,6 +172,46 @@ export default {
               },
             ],
           },
+        ],
+      ],
+    },
+    // Front gardens turn progressively towards the south. No. 178
+    // received an application for side and rear additions in 2017.
+    // Retain the paired roof recorded in both the height and map data.
+    // https://democracy.cambridge.gov.uk/documents/s41204/171481FUL%20-%20Report.pdf
+    {
+      type: 'hoodedRow',
+      ...stock,
+      edge: 1,
+      levels: [8.72, 11.01],
+      homes: [
+        ['w430102161', 'L', { paint: '#5c3f39', garden: 'privet', leaves: '#778f50', drive: 'none' }],
+        [
+          'w131055001',
+          'R',
+          {
+            paint: '#3c4942',
+            paving: 'concrete',
+            walls: { right: { lower: [], upper: [[0.52, 0.7, 1, 5.24, 1.28]] } },
+          },
+        ],
+      ],
+    },
+    {
+      type: 'hoodedRow',
+      ...stock,
+      edge: 2,
+      levels: [8.59, 10.87],
+      gutter: '#4b4942',
+      pipe: '#48453f',
+      cover: 'agedClay:#635549',
+      homes: [
+        ['w430102167', 'L', { paint: '#494845', garden: 'picket', doorStyle: 'tall', screen: true }],
+        // Keep the short hedge behind the turning footway.
+        [
+          'w131054965',
+          'R',
+          { paint: '#30454c', garden: 'hedge', footway: 4.94, leaves: '#717e45', paving: 'block' },
         ],
       ],
     },
