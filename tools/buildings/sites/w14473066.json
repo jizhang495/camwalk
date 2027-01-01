@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Nanoscience Centre",
@@ -10,12 +16,24 @@
       "name": "Nanoscience Centre, laboratory range",
       "address": "South side of The Green",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2003/P41111163.html",
-      "windows": "The April 2003 record identifies the laboratory and the adjacent offices. The darker external finish follows the description in Geograph 6069452. The screened service face is an estimate."
+      "windows": "The April 2003 record identifies the laboratory and the adjacent offices. The darker service face also appears behind the electrical engineering building in Geograph 6069452, 21 February 2019. https://www.geograph.org.uk/photo/6069452"
+    },
+    {
+      "name": "Laboratory end and The Green",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Nanoscience_Centre,_Cambridge_-_geograph.org.uk_-_6068476.jpg",
+      "windows": "Jim Barton, 21 February 2019, Geograph 6068476. A dark coping and deep silver trim turn down over the sharply raked service wall. Pale sliding panels interrupt the charcoal metalwork. The east end has a broad, pale wall above low strip glazing, with exposed framing beside the service bays. The approach passes a dark sign on a concrete plinth, a low two-rail fence and white-trunked trees. BDP describes the glazed link and meeting pod at https://www.bdp.com/ca/projects/nanoscience-centre."
+    },
+    {
+      "name": "Entrance W054-A and glazed link",
+      "source": "https://www.building-estate-services.eng.cam.ac.uk/department-access-and-opening-hours",
+      "windows": "The department places the sign-in screen in the entrance lobby. Visitors must arrange access in advance. The centre has no staffed reception. The plan in Cambridge Architecture 52 locates research desks beside the glazed link and shows an exit to the south."
     }
   ],
   "issues": [
-    "The December 2026 OSM outline and regional Environment Agency height range give the main mass. The northern eave, curve, glazing pattern, small roof levels, entrance dimensions and panel finishes are estimates.",
+    "The Environment Agency TL4055 surface scan of 11 December 2019 puts the high point about 8 m behind the service wall. The asymmetric profile, taper and pale end panel follow the scan, the published cross section and the 2019 photograph. The overhang, rib spacing and sliding panel positions are estimates. The western return, south gallery and office wing retain their earlier approximations.",
     "The University gives the postal address at https://quantum.eng.cam.ac.uk/home. OpenStreetMap entrance W054-A (n1759889724) is at the north end of the link on The Green. The mapped building has private access.",
+    "Both sets of doors stay closed. Interior lighting, screen position, desks, glazing and floor levels are estimates. The approach on w164348408, the route along The Green and service access stay open. The sign, posts, planting and rail positions on the lawns w164365707 and w164365708 are inferred from the winter view. Seasonal foliage differs in the game.",
+    "The campus wayfinding proposal of September 2025 includes revised post signs. Replacement of the pictured entrance marker is unconfirmed. https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=2",
     "Cambridge University Reporter 6815, 18 February 2026, §5 distinguishes this site and the Magnetic Resonance Research Centre from the six former physics buildings. Recheck the approach when those works finish. https://www.admin.cam.ac.uk/reporter/2025-26/weekly/6815/6815.pdf#page=14"
   ],
   "lastVerified": "2026-12-26"
