@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 38 Lingholme Close sale archive, photograph undated",
+      "address": "38 Lingholme Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9e4483f6-7386-4a78-9393-a171bce30ec3",
+      "windows": "A broad three-light casement fills the front of the projecting wing. Its entrance is on the return. The paired lean-to has a single rooflight on each side of the party line."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The front step is about 2.15 m deep, with a higher 6.5 m ridge behind. The rear projects beyond the main wall."
+    },
+    {
+      "name": "Rightmove, 39 Lingholme Close sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a3016e55-74ad-4a23-929e-b73126a3b0a5",
+      "windows": "The neighbouring photograph confirms the pair of rooflights and the relative positions of the steps."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, PDF page 67",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=67",
+      "windows": "The green by Nos. 38 to 42 has apples, birch, ash and ironwood in the works schedule. EA crowns suggest approximate planting positions."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The clipped front hedge is interrupted at the door path. Rooflight dimensions and current hedge height are estimated. Keep the door closed."
+  ]
+}

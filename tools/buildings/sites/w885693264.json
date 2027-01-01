@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 35 Lingholme Close sale archive, 2020-07-28 EXIF",
+      "source": "https://www.rightmove.co.uk/house-prices/details/65046298-3024-4af6-a448-bd24aedb98a4",
+      "windows": "The edge of the adjoining house repeats the low store and entrance canopy visible in full next door. Their doors have different finishes."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof rises to about 6.3 m over the first bay of this shallower row. A low return is visible at the front."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the adjacent frontage is partly visible. Door colour, store width and path are estimates. Keep the rear and store private."
+  ]
+}

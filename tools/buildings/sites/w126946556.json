@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 14 Lingholme Close sale archive, photograph undated",
+      "address": "14 Lingholme Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/da6f6e70-2fce-46c4-a626-31cfb6aabe20",
+      "windows": "The two balcony pairs shelter glazed ground-floor openings. The central stair has a broad rectangular screen over its door. A bicycle stands on the lawn side of the wider approach."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 21.66 m block has almost the same roof profile as the first block, with a ridge near 9.1 m. The lawn puts its entrance further from the footway."
+    },
+    {
+      "name": "OS Open UPRN, 14 Lingholme Close",
+      "source": "https://uprns.io/uprns/200004192378",
+      "windows": "The public address point helps identify this building. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The upper openings are estimated from a wide lens view. Back and return walls have fewer observations. Keep the stair locked and preserve the access path."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Redmayne Arnold and Harris via Rightmove, listing reduced 24 September 2026, photograph undated",
+      "address": "30a Lingholme Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/93522657",
+      "windows": "Dark frames and pale render sit between narrow brick piers. A low tiled strip projects over the right entrance and lower window. A hedge and short wall flank the separate drive."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The narrow detached building has a roughly 5.4 m front and a ridge near 9.4 m, set apart from the adjoining terrace."
+    },
+    {
+      "name": "OS Open UPRN, 30a Lingholme Close",
+      "source": "https://uprns.io/uprns/200004194022",
+      "windows": "The public address point helps identify this building. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Redmayne Arnold and Harris, 30a Lingholme Close",
+      "source": "https://rah.co.uk/property/lingholme-close-cambridge-2/",
+      "windows": "The address and detached three-storey layout distinguish the subject from the terrace."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The September 2026 listing supersedes the white frame finish in an earlier neighbouring view. Roof projection and planting depth are estimated. Preserve the gap to No. 30 and the garage access beyond."
+  ]
+}
