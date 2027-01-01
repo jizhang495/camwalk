@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/92489079",
+      "description": "Gray & Toynbee via Rightmove. Ring Fort Road listing, 28 August 2026. Exposure undated. No. 21 has a grey door, low privet and a clear covered drive up to the dark rear gate. No. 23 has a closed orange-brown shutter. Part of the No. 19 projection appears at left."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c6f6a571-8c16-49a4-bb75-9d208281298e",
+      "description": "19 Ring Fort Road, Cambridge via Rightmove. EXIF 7 October 2020. The wide white shutter at No. 17 is part raised in this exposure. No. 19 has a drive below the upper storeys. Foreground cars hide the thresholds. Dormers and two corner bays determine the fit."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/33c8b93a-cce2-40be-af9c-c560b85b83e5",
+      "description": "21 Ring Fort Road, Cambridge via Rightmove. Undated. Oblique pavement view facing back along the pairs. The raised brick bay, downpipe and four-pane light above the opening are the main anchors. The far end is foreshortened and the brown shutter is clipped on the right."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721248103",
+      "description": "Mapped footprint of w721248103. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 19 Ring Fort Road. A broad four-light casement stands over the drive. Paired and single dormers, shallow hood, dark door and the projecting buff corner follow the two street views. The passage is open under the upper rooms.",
+    "The arch height is estimated from adjacent thresholds. The rear gate follows the neighbouring drive. Garden and interior remain closed. Parked cars are omitted to keep the approach usable."
+  ]
+}

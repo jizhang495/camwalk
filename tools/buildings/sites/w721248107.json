@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6d65c080-f9bb-44a3-a937-6da86e39c9e3",
+      "description": "25 Ring Fort Road, Cambridge via Rightmove. Undated. Pavement view across the white garage pair. Fit to the projecting bay, two pitched eaves and foreground street light. The nearest end of No. 23 is cropped at left."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721248107",
+      "description": "Mapped footprint of w721248107. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 27 Ring Fort Road. Eastern half of the pair. Two white garage fronts share a party line. White door, two-storey cream projection, dark transoms and a third-storey slit follow the street photograph.",
+    "The end return is cropped and the garden cannot be seen from the pavement. The house, garage and garden remain private."
+  ]
+}

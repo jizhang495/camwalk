@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3ee75d76-229b-4cf4-82ad-df4fcf2c4680",
+      "description": "5 Ring Fort Road, Cambridge via Rightmove. Undated. Matched to the hip, stacked glass balconies and the line of the corner. Foreground bramble height and tripod position estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/73d5ffa6-4feb-4122-b57f-2f13451389ca",
+      "description": "1 Ring Fort Road, Cambridge via Rightmove. Undated. Fitted against the southeast corner and glazed Juliet rail from the cycle path. Estimated low camera position. Uprights in the photograph may be perspective-corrected. West lawn partly obscured by trees."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/192671053",
+      "description": "Mapped footprint of w192671053. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/956394251",
+      "description": "Existing cycleway leading to the Iceni junction."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066473",
+      "description": "Ring Fort Road bend on the west side."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. Flats beside the busway at Ring Fort Road. A three-storey hip overlooks the road bend. Two deep glass balconies, the white eaves band and long ochre brick frontage are distinct from the lower wing with white French doors, Juliet rail and three lattice panels. The low hedges, verge trees and foreground bramble patch follow the two seasonal views.",
+    "The hidden north projection, rear openings, stair access, exact roof join and hedge extents are estimates. Private flats stay closed. The existing walking and cycling route remains clear."
+  ]
+}

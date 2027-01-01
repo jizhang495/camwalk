@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5097fe4-7aa4-4e5e-a3a4-8cf3713b8ecf",
+      "description": "31 Ring Fort Road, Cambridge via Rightmove. Undated. Low-resolution oblique view. The tall timber portion, narrow step and white gable locate the corner. The two pairs at Nos. 16 to 10 recede on the right. The mature planting in the No. 29 record takes precedence over the bare lawn here."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/39118162-51b7-4252-9d0b-19c87138e87d",
+      "description": "29 Ring Fort Road, Cambridge via Rightmove. Undated. Fit from the corner pavement to the hip and two ranks of three slit windows. Hedge depth is estimated. The cream return appears only beyond the timber wall."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696692",
+      "description": "Mapped footprint of w868696692. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 31 Ring Fort Road. A lower ivory wing turns onto the green beside the three-storey timber corner. A dark door, two narrow ground lights and a second gable break up the frontage.",
+    "The oblique photograph sets the dark entrance and first gable. The merge between the two roof slopes and the hidden rear fence are estimated. House and garden are private."
+  ]
+}

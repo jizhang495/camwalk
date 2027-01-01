@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/39118162-51b7-4252-9d0b-19c87138e87d",
+      "description": "29 Ring Fort Road, Cambridge via Rightmove. Undated. Fit from the corner pavement to the hip and two ranks of three slit windows. Hedge depth is estimated. The cream return appears only beyond the timber wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5097fe4-7aa4-4e5e-a3a4-8cf3713b8ecf",
+      "description": "31 Ring Fort Road, Cambridge via Rightmove. Undated. Low-resolution oblique view. The tall timber portion, narrow step and white gable locate the corner. The two pairs at Nos. 16 to 10 recede on the right. The mature planting in the No. 29 record takes precedence over the bare lawn here."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/25430b3b-51f0-4e87-a2ac-f759e46b70de",
+      "description": "4 Cranesbill Close, Cambridge via Rightmove. Undated. Fitted to the undercroft, green door and two projecting bays. No. 29 Ring Fort Road is visible beyond the boundary wall. The footway and rear gate depth are estimated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696693",
+      "description": "Mapped footprint of w868696693. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 29 Ring Fort Road. The timber house stands back from the mapped edge behind the clipped hedge and Cranesbill blade. The two ranks of three narrow lights, dark casements, ground projection and pyramidal hip identify it from both streets.",
+    "The hedge, tree and blue-grey door follow the more developed garden view, with only a strip of the door visible through leaves. The sparsely planted view shows red. The lower rear roof, walls and exact setback use survey estimates. The house and rear remain private."
+  ]
+}

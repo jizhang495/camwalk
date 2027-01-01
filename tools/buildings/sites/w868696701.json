@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2d73208c-b022-4fe8-872d-e7cbf794c782",
+      "description": "7 Cranesbill Close, Cambridge via Rightmove. Undated. The right end wall and narrow path fix the terrace. The daylight and vegetation are incompatible with its January 2015 03:08 EXIF time, so date unknown. No. 7 had a green door in this exposure. The No. 5 view takes precedence on colour."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/1d9ab2c55/147864968/1d9ab2c5570379499d66924391b91ea9.jpeg",
+      "description": "Hockeys via Rightmove, 5 Cranesbill Close, Cambridge. Undated aerial photograph with surrounding plots desaturated in the supplied image. The back slope, four pairs of lights and the two parked bays locate the frontage. Camera height inferred. No garden access."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696701",
+      "description": "Mapped footprint of w868696701. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 9 Cranesbill Close. The right side of the passage and the next gable fix the opposite end house. The aerial records the back wall, paired windows, rooflights and open timber shade.",
+    "The frame dimensions and colours are estimates because this part of the aerial is desaturated. The entrances use the opposite end as a guide. Private house and garden stay closed."
+  ]
+}

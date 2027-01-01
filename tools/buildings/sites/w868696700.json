@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/1d9ab2c55/147864968/1d9ab2c5570379499d66924391b91ea9.jpeg",
+      "description": "Hockeys via Rightmove, 5 Cranesbill Close, Cambridge. Undated aerial photograph with surrounding plots desaturated in the supplied image. The back slope, four pairs of lights and the two parked bays locate the frontage. Camera height inferred. No garden access."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696700",
+      "description": "Mapped footprint of w868696700. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 11 Cranesbill Close. Only the near edge of the second rear terrace is visible at left in the aerial. The LiDAR section continues the same eaves and ridge.",
+    "Door, timber, fence and window positions repeat the measured opposite row and are estimates. The homes and back gardens remain private."
+  ]
+}

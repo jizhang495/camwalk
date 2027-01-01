@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c6f6a571-8c16-49a4-bb75-9d208281298e",
+      "description": "19 Ring Fort Road, Cambridge via Rightmove. EXIF 7 October 2020. The wide white shutter at No. 17 is part raised in this exposure. No. 19 has a drive below the upper storeys. Foreground cars hide the thresholds. Dormers and two corner bays determine the fit."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/33c8b93a-cce2-40be-af9c-c560b85b83e5",
+      "description": "21 Ring Fort Road, Cambridge via Rightmove. Undated. Oblique pavement view facing back along the pairs. The raised brick bay, downpipe and four-pane light above the opening are the main anchors. The far end is foreshortened and the brown shutter is clipped on the right."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721248102",
+      "description": "Mapped footprint of w721248102. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B046. 17 Ring Fort Road. Three levels behind buff brick, zinc dormers, dark crossed windows, navy entrance and a white roller shutter above the front drive.",
+    "The partly lifted shutter in the 2020 view is shown down. Rear lights and fence returns are estimated. The house, garage and garden remain private."
+  ]
+}
