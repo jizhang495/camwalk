@@ -71,13 +71,19 @@
       "address": "JJ Thomson Avenue, Cambridge CB3 0US",
       "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/west-hub-shared-facilities-hub",
       "windows": "The access survey distinguishes the two entrances and locates the low card reader next to the automatic sliding pair."
+    },
+    {
+      "name": "Occidente restaurant behind the corner bar",
+      "source": "https://grub.cam/west-cambridge/occidente",
+      "windows": "Giulio Orlandi’s undated photograph, CC BY 4.0 (https://grub.cam/credits), shows white linen, two chair colours, a lower slatted ceiling and a tiled serving hatch. Beyond them are the exposed pendants, shades and a single exit in the glazed end. University Estates records the 15 April 2026 opening after refurbishment (https://www.em.admin.cam.ac.uk/news/new-mediterranean-inspired-bistro-and-restaurant-opens-cambridge-west)."
     }
   ],
   "issues": [
     "Storey heights, stair geometry, opening widths, loading doors and roof screen setbacks are estimates. The roughly 6.3 m terrace depth comes from fitting the university room diagrams to the survey.",
     "The warm west-wing backing is inferred from a handover photograph. The final colour through the aluminium is uncertain. The upper folds use averaged colours to avoid flicker. Only the closer perforations are resolved.",
     "The furniture, stair landings and interior lighting fit shallow rooms behind the glazing. The café lettering follows the January 2023 photographs. Its continued display is uncertain.",
-    "The camera and forecourt remain on the campus side. The garden doors and upper terrace are visual details within the existing collision boundary."
+    "The camera and forecourt remain on the campus side. The garden doors and upper terrace are visual details within the existing collision boundary.",
+    "The restaurant is aligned to the single door of the existing corner bar. Its length, kitchen depth, furniture layout and wall art are estimates. The blinds screen the older café lettering from inside. Its current exterior treatment is unverified. Keep the two main entrances, stairs, canteen and access as before."
   ],
   "lastVerified": "2026-12-18"
 }

@@ -173,8 +173,10 @@ const model: BuildingDetail = {
       [12.272, -15.789],
       [27.97, -17.287],
       [38.986, -13.519],
-      [39.01, -33.236],
-      [27.917, -29.495],
+      // Set back the opaque core just behind the corner dining room.
+      // occidente.ts restores the upper storeys above this cut.
+      [39.004, -28.149],
+      [24.964, -27.878],
       [11.693, -20.613],
       [-25.843, -24.275],
     ]

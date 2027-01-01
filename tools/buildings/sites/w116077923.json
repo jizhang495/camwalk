@@ -14,13 +14,19 @@
       "name": "South wing and roof terrace",
       "source": "https://www.geograph.org.uk/photo/1662075",
       "windows": "Two storeys of grey and off-white panels behind white louvres, with an open steel frame over the terrace. Photograph of 12 January 2010."
+    },
+    {
+      "name": "Scholars Brew counter in the glazed hall",
+      "source": "https://grub.cam/west-cambridge/scholars-brew",
+      "windows": "Giulio Orlandi’s undated photograph, CC BY 4.0 (https://grub.cam/credits), shows irregular timber boards with painted blue and red strips, two serving cases, espresso equipment, till screens and a hedge on castors. The computer science department confirms an early 2026 refit (https://www.cst.cam.ac.uk/facilities/catering.html)."
     }
   ],
   "issues": [
     "Floor, roof and frame heights come from the Environment Agency 1 m laser survey. Its flight date is not recorded here.",
     "The number of glass bays, the depth of the deck, the interior and all tints are estimates from the photographs.",
     "The north and west walls of the wing were not seen clearly. Their windows and yard door are estimates.",
-    "The cafe reopened under a new name on 20 January 2026 (https://www.em.admin.cam.ac.uk/news/scholars-brew-cafe-opening-tuesday-20-january). No view of its new lettering was found, so its name and the large letters behind the glass in 2017 are left out."
+    "The cafe reopened under a new name on 20 January 2026 (https://www.em.admin.cam.ac.uk/news/scholars-brew-cafe-opening-tuesday-20-january). No view of its new lettering was found, so its name and the large letters behind the glass in 2017 are left out.",
+    "The long servery keeps its earlier position on the back wall. Estimate its height from the two door heads. The timber colours, products, menu details and floor boundary are approximate. The counter view is an interior check only. No change to entry or the glazed envelope."
   ],
   "lastVerified": "2026-12-25"
 }

@@ -1,3 +1,4 @@
+import { occidente } from '../blocks/occidente'
 import type { Kit } from '../kit'
 
 type Point = [number, number, number]
@@ -467,24 +468,28 @@ function table(k: Kit, x: number, z: number, floor: number, width: number, wood:
 
 // ADF Jan 2023 pp. 38–39 show the same doorway from both directions.
 // Keep the line through the left door clear, with the two pink words
-// suspended in separate panes. Distances into the room are compressed.
+// suspended in separate panes. The dining room now continues past the red bench.
 function bar(k: Kit, w: number) {
   const x = (t: number) => w * (t - 0.5)
   const floor = 0.075
   k.box(0, 0.029, -1.355, w - 0.053, 0.092, 2.684, '#95765f')
   k.box(0, 3.761, -1.433, w - 0.025, 0.191, 2.88, '#493d34')
-  k.box(0, 1.911, -2.812, w - 0.089, 3.843, 0.161, '#683f33')
+  occidente(k)
   k.box(x(0.007), 1.914, -1.403, 0.122, 3.806, 2.79, '#442925')
   for (let i = 0; i < 19; i++) k.box(x(0.017), 1.914, -0.2 - i * 0.133, 0.036, 3.718, 0.037, '#7d4e37')
-  // Shaded return with a glimpse of a second room through the aisle.
-  k.box(x(0.24), 1.829, -2.704, w * 0.301, 3.571, 0.084, 'glass:#8b806f')
-  k.box(x(0.245), 2.846, -2.634, w * 0.314, 0.155, 0.114, '#a78368')
-  for (const u of [0.087, 0.394, 0.641, 0.93]) k.box(x(u), 1.857, -2.623, 0.145, 3.682, 0.231, '#bfb1a0')
-  k.box(x(0.664), 2.119, -2.68, w * 0.491, 0.956, 0.133, '#3c2e26')
-  k.box(x(0.664), 1.598, -2.436, w * 0.505, 0.067, 0.543, '#b89371')
+  // The interior photo looks towards the same corner door past the
+  // hanging bulbs. Two blinds sit just inside the original pink letters.
+  for (const u of [0.494, 0.824]) {
+    const drop = u < 0.6 ? 1.822 : 1.493
+    k.box(x(u), 3.589 - drop / 2, -0.465, w * 0.315, drop, 0.025, '#7c7d76')
+    k.box(x(u), 3.578 - drop, -0.465, w * 0.316, 0.041, 0.049, bead)
+  }
+  for (const u of [0.087, 0.394, 0.93]) k.box(x(u), 1.857, -2.623, 0.145, 3.682, 0.231, '#bfb1a0')
+  k.box(x(0.664), 0.518, -2.488, w * 0.492, 0.894, 0.387, '#4c392b')
+  k.box(x(0.664), 0.987, -2.436, w * 0.505, 0.067, 0.543, '#b89371')
   for (const u of [0.455, 0.492, 0.539, 0.664, 0.694, 0.742, 0.789, 0.83]) {
-    const h = u < 0.5 ? 0.304 : 0.224
-    k.box(x(u), 1.629 + h / 2, -2.439, 0.105, h, 0.11, u > 0.692 ? '#d2aa66' : '#b2b5a5')
+    const h = u < 0.5 ? 0.213 : 0.122
+    k.box(x(u), 1.021 + h / 2, -2.439, 0.105, h, 0.11, u > 0.692 ? '#d2aa66' : '#b2b5a5')
   }
   k.box(x(0.642), 0.529, -2.154, w * 0.445, 0.92, 0.253, '#783332')
   k.box(x(0.633), 0.301, -1.866, w * 0.426, 0.466, 0.458, '#602628')
