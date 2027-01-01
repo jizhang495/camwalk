@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "73 Green End Road",
+      "address": "73 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3",
+      "windows": "The dark entrance sits on the right below an uninterrupted red tile canopy. The white square bay has a deep rendered apron. Behind the tall iron gate a red garage door shows through the hedge."
+    }
+  ],
+  "issues": [
+    "The 2026 listing contains an undated photograph. A single bay, a central stack and a dark tiled hip replace the pair of plain brick fronts. The iron gate and side passage are private. The surveyed roof and visible party line guide their dimensions."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f68d4469-c708-4c19-91d9-b5c14a43b4b4",
+      "description": "The adjoining view confirms the central downpipe and the extent of the darker canopy."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

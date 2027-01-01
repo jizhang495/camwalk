@@ -109,7 +109,7 @@ export default {
               [0.196, 0.827, 1],
               [0.621, 1.673, 3],
             ],
-            fences: [['fence', [5.762, -0.038], [5.096, -7.622], 1.695, '#968474']],
+            fences: [['fence', [5.806, -0.038], [5.852, -7.622], 1.695, '#968474']],
           },
         ],
         [
@@ -117,7 +117,7 @@ export default {
           'R',
           {
             paint: '#353d73',
-            fences: [['wall', [5.742, -0.061], [5.162, -8.054], 0.577, '#b1a585']],
+            fences: [['wall', [5.746, -0.061], [5.649, -8.054], 0.577, '#b1a585']],
           },
         ],
         [
@@ -243,8 +243,8 @@ export default {
           drive: 'full',
           paving: 'block',
           fences: [
-            ['fence', [0.02, -0.251], [0.613, -12.081], 1.333, '#a57d4e'],
-            ['fence', [6.181, -0.258], [6.257, -12.119], 1.333, '#a57d4e'],
+            ['fence', [-0.021, -0.251], [-0.021, -12.081], 1.333, '#a57d4e'],
+            ['fence', [6.193, -0.258], [6.193, -12.119], 1.333, '#a57d4e'],
           ],
         },
         1: { paint: '#9bb798', door: 0.808, drive: 'full', paving: 'gravel' },
@@ -383,7 +383,7 @@ export default {
           {
             walls: { left: { door: 0.764 } },
             flank: 'wall',
-            fences: [['wall', [5.528, -0.041], [5.718, -10.143], 1.058, '#cab88e']],
+            fences: [['wall', [5.516, -0.041], [5.409, -10.143], 1.058, '#cab88e']],
           },
         ],
         [
@@ -610,7 +610,14 @@ export default {
         [
           'w131219899',
           'R',
-          { wall: 'brick:#9e6048', bay: { apron: 'render:#d8c8ae' }, drive: 'side', paving: 'block' },
+          // The two canted ends stop either side of a strip of red brick.
+          // The right bay has a shallower return, with its own hip.
+          {
+            wall: 'brick:#9e6048',
+            bay: { apron: 'render:#d8c8ae', out: 0.611 },
+            drive: 'side',
+            paving: 'block',
+          },
         ],
       ],
     },
@@ -1110,7 +1117,7 @@ export default {
                 },
               },
             ],
-            fences: [['fence', [0.004, -0.042], [0.205, -9.714], 1.699, '#89664e']],
+            fences: [['fence', [-0.001, -0.042], [0.05, -8.692], 1.699, '#89664e']],
           },
         ],
         [
@@ -1254,6 +1261,154 @@ export default {
         [0.778, 1.72, 3],
       ],
       homes: [['w131219850', 'C', { paint: '#4d3226' }]],
+    },
+    // No. 71. The detached house has a steeper right-hand ridge running
+    // front to back in the survey. Only its rendered flank and stack show
+    // beyond No. 69, so the casements and entrance are estimates.
+    {
+      type: 'detached',
+      edge: 1,
+      main: [0, 5.288],
+      side: {
+        eaves: 5.087,
+        ridge: 6.954,
+        roof: 'gable',
+        cover: 'agedClay:#745247',
+        walls: {
+          front: {
+            lower: [[0.488, 1.911, 3, 2.361, 1.364]],
+            upper: [[0.488, 1.754, 3, 4.799, 1.359]],
+          },
+          right: { lower: [], upper: [] },
+        },
+      },
+      eaves: 4.472,
+      ridge: 6.828,
+      ridgeAt: 4.014,
+      rearEaves: 3.004,
+      // The long rear pitch leaves room for one floor facing the garden.
+      walls: {
+        rear: {
+          lower: [
+            [0.26, 1.15, 2, 2.12, 1.1],
+            [0.7, 1.586, 2, 2.12, 2.02],
+          ],
+        },
+      },
+      cover: 'agedClay:#725148',
+      roof: 'gable',
+      stack: 'right',
+      stackWall: 'brick:#9e5b42',
+      stackHigh: 0.821,
+      stackIn: 0.424,
+      pots: 2,
+      trim: '#ece5d8',
+      wall: 'render:#e8ddc0',
+      frame: white,
+      gutter: '#302a2a',
+      bay: false,
+      door: 4.102,
+      doorStyle: 'half',
+      porch: 'lean',
+      paint: '#584034',
+      lower: [[0.208, 1.963, 3]],
+      upperWindows: [
+        [0.207, 1.785, 3],
+        [0.447, 0.891, 1],
+      ],
+      heads: [2.286, 4.257],
+      tall: [1.296, 1.01],
+      garden: 'hedge',
+      drive: 'front',
+      paving: 'gravel',
+      homes: [['w130125963', 'L']],
+    },
+    // Nos. 73 and 75 sit under the same pantiled hip. The recent
+    // listings agree on the change of tile at the central rainwater pipe.
+    // https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3
+    // https://www.rightmove.co.uk/house-prices/details/f68d4469-c708-4c19-91d9-b5c14a43b4b4
+    {
+      type: 'lowSemi',
+      edge: 1,
+      eaves: 5.329,
+      ridge: 7.446,
+      roof: 'hip',
+      trim: white,
+      crest: '#8b4d35',
+      cover: 'pantile:#774839',
+      wall: 'render:#e7dfd2',
+      plinth: 'render:#433831',
+      frame: white,
+      gutter: '#393432',
+      glazing: 'plain',
+      stack: 'far',
+      stackWall: 'gault:#8a7d6b',
+      stackHigh: 0.849,
+      stackBand: red,
+      pots: 3,
+      door: 1.092,
+      doorStyle: 'half',
+      paint: '#222838',
+      porch: 'none',
+      lower: [],
+      bay: {
+        shape: 'square',
+        storeys: 1,
+        wide: 2.615,
+        out: 0.565,
+        lights: 3,
+        at: 0.674,
+        top: 'hood',
+        base: 'render:#e9e4db',
+      },
+      upperWindows: [
+        [0.211, 0.641, 1],
+        [0.677, 1.583, 3],
+      ],
+      heads: [2.432, 4.961],
+      tall: [1.527, 1.348],
+      garden: 'open',
+      drive: 'full',
+      paving: 'block',
+      bins: false,
+      homes: [
+        [
+          'w130125959',
+          'R',
+          {
+            walls: {
+              right: {
+                lower: [[0.515, 0.513, 1]],
+                upper: [[0.582, 0.546, 1]],
+              },
+            },
+          },
+        ],
+        [
+          'w430102625',
+          'L',
+          {
+            wall: 'render:#edebe3',
+            cover: 'pantile:#a5553b',
+            paint: '#2d3343',
+            glazing: 'top',
+            stack: 'none',
+            bay: { wide: 2.52 },
+          },
+        ],
+      ],
+    },
+    // Narrow painted door at the left of the rear block through the
+    // iron gate at 73. The rest of the frontage is screened by the hedge.
+    {
+      type: 'garage',
+      edge: 1,
+      eaves: 2.468,
+      ridge: 2.468,
+      door: 1.518,
+      paint: '#8b2026',
+      wall: 'brick:#84634c',
+      homes: [['w192556645', 'L']],
     },
   ],
 } satisfies StreetStudy

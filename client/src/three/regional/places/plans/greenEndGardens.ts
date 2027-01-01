@@ -138,18 +138,18 @@ export const gardens: Yard = {
   edges: [
     {
       kind: 'leaves',
-      line: [sash(11.464, 0.96), sash(11.678, 12.203)],
+      line: [sash(11.342, 1.076), sash(11.362, 12.203)],
       height: 1.674,
-      depth: 0.752,
+      depth: 0.525,
       tint: '#617939',
       sprays: 1.196,
     },
     // https://www.rightmove.co.uk/house-prices/details/7006687d-efe8-4dc1-b214-5480d6fdf282
     {
       kind: 'leaves',
-      line: [sash(20.911, 0.784), sash(20.791, 9.544)],
+      line: [sash(21.021, 0.942), sash(21.016, 9.544)],
       height: 1.332,
-      depth: 0.627,
+      depth: 0.497,
       tint: '#647b39',
       sprays: 0.875,
     },
@@ -276,7 +276,7 @@ export const gardens: Yard = {
 }
 const guarded = guards(gardens)
 export default {
-  bounds: [1962, -2551, 2153, -2291],
+  bounds: [1975, -2544, 2145, -2296],
   trees: [
     [...court(1.813, 5.993), 6.845, 4.512],
     [...low(7.915, 2.013), 5.478, 3.217],

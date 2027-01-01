@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Garage behind No. 73",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2b66f61d-717e-4008-ba12-bb72c86458c3",
+      "windows": "The iron gate frames a small red garage door with a dark trim. The garage sits at the far end of the driveway."
+    }
+  ],
+  "issues": [
+    "The map supplies the wider rear outline. The roof, walls and extent of the red panel are estimates from the glimpse through the gate. Access remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
