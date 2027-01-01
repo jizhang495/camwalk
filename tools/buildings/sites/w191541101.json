@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "The Baron of Beef, 19 Bridge Street",
@@ -7,6 +13,39 @@
     }
   ],
   "issues": [
-    "The rear walls, the windows towards the yard and the lobby are estimates. Roofs follow the 2022 lidar surface."
+    "The rear walls, the windows towards the yard and the lobby are estimates. Roofs follow the 2022 lidar surface.",
+    "The white brick, blank central recesses, lamps and green fascia already fit. Keep them. The newer view shows a break in the top string course, copper lettering, pale timber fanlight and patterned upper glazing over wide clear panes.",
+    "The earlier windows showed a photograph of unrelated furniture displays, and the plinth crossed the entrance. Both windows now look into a single room. The bar along the left, bare boards and tiles follow published accounts. Seating, prints, the extent of the counter, plants and sightlines beyond the windows are estimates. Keep the entrance closed despite the photograph showing it open.",
+    "Two tables, a low planter and two angled boards follow the June 2025 photograph. Their positions are approximate and preserve the central approach."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_Buildings_on_the_Eastern_side_of_Bridge_Street_-_geograph.org.uk_-_7513190.jpg",
+      "date": "2023-04-03",
+      "description": "Sandy Gerrard, Geograph 7513190. The three houses seen together from across Bridge Street, with the two pub fronts, covered passage and corner shop."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1338552_II_THE_BARON_OF_BEEF_PUBLIC_HOUSE,_19,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The green and copper fascia, timber entrance, brewery sign, vases, leaded top lights, planters, menu boards and timber pavement seating."
+    },
+    {
+      "url": "https://www.greeneking.co.uk/pubs/cambridgeshire/baron-of-beef/find-us",
+      "description": "Greene King. Current pub name and address at 19 Bridge Street."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/baron-of-beef-cambridge-131204",
+      "description": "CAMRA, Cambridge branch. Interior, floor finishes and the alley to the side."
+    },
+    {
+      "url": "https://www.varsity.co.uk/features/29592",
+      "description": "Varsity, Pints from the past. The account describes the shortened counter on the left."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8247188",
+      "date": "2026-02-04",
+      "description": "John Sutton, Bridge Street on a February afternoon. Beyond St Clement’s, the projecting signs and outdoor seating are still visible. The view is too distant to read small lettering."
+    }
   ]
 }

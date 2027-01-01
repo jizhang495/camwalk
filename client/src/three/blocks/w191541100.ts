@@ -1,20 +1,13 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
-import {
-  diningRoom,
-  footway,
-  front,
-  gaultArch,
-  planes,
-  sides,
-  slate,
-  type Light,
-} from '../regional/bridgeLaneParts'
+import { footway, front, gaultArch, planes, sides, slate, type Light } from '../regional/bridgeLaneParts'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { mitre, passage, wayWall, yardWall } from '../regional/mitrePlan'
-import { basket, dark, gilt, hangingSign, lantern, pilaster, rect, windowBox } from '../regional/mitreParts'
+import { basket, dark, gilt, lantern, pilaster, rect, windowBox } from '../regional/mitreParts'
+import { mitreLettering, mitreSign, sillGuard } from '../regional/blackmoorSigns'
+import { mitreRoom, mitreDoor } from '../regional/blackmoorPubs'
 import { downpipe, paveWay } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
 import { walkHeight } from '../walkHeight'
@@ -69,6 +62,7 @@ const model: BuildingDetail = {
         { x, sill: 10.35, w: 1, h: 1.6 },
       ])
       front(k, tall, shop, parapet, brick, lights, gaultArch)
+      for (const { x, sill, w: span } of lights) sillGuard(k, x, sill, span + 0.18)
       k.box(tall / 2, 9.72, 0.03, tall, 0.1, 0.09, brick)
       k.box(tall / 2, parapet + 0.04, -0.1, tall + 0.06, 0.1, 0.42, 'stone:#a99e88')
       bays.forEach((x, i) => windowBox(k, x, 3.92, 1.05, '#26282a', i))
@@ -89,13 +83,11 @@ const model: BuildingDetail = {
         )
         k.box((w - tall) / 2, lowTop + 0.04, -0.1, w - tall + 0.02, 0.1, 0.4, 'stone:#a99e88')
         k.box((w - tall) / 2, lowTop - 0.45, 0.02, w - tall, 0.08, 0.08, brick)
-        windowBox(k, 2.2, 4.15, 1.3, '#26282a', 3)
+        sillGuard(k, 2.2, 4.15, 1.55)
         basket(k, 0.75, 4.7, 0.45)
         basket(k, 4.1, 4.5, 0.45)
       })
-      // Gilded ball of the sign over the door.
-      hangingSign(k, tall + 1.1, 5.3, 0.62, 0.8, '#2b2a26', gilt)
-      k.ball(tall + 1.1, 5.98, 0.57, 0.2, 0.2, 0.2, 'metal:#c99b3c')
+      mitreSign(k)
 
       // Black pub front from end to end, open at its left for the yard.
       const [sill, head] = [foot + 0.72, 2.78]
@@ -106,20 +98,14 @@ const model: BuildingDetail = {
         [rect(l, base + 0.001, r, clear), rect(4, sill, 8.85, head), rect(door.l, foot + 0.02, door.r, head)],
         dark
       )
-      diningRoom(k, 4, 8.85, sill, head)
-      k.box(6.42, (sill + head) / 2, -0.11, 4.85, head - sill, 0.012, 'plateGlass:#a1b7be')
+      mitreRoom(k, foot, sill, head)
       for (let i = 0; i <= 3; i++)
         k.box(4 + (4.85 * i) / 3, (sill + head) / 2, -0.08, 0.13, head - sill, 0.14, dark)
       for (const y of [sill + 0.05, head - 0.05]) k.box(6.42, y, -0.08, 4.85, 0.11, 0.14, dark)
       k.box(6.42, sill - 0.04, 0.05, 5, 0.09, 0.24, dark)
       for (let i = 0; i < 4; i++) k.box(4.62 + i * 1.21, foot + 0.36, 0.015, 1, 0.46, 0.04, 'enamel:#242626')
       const dx = (door.l + door.r) / 2
-      k.box(dx, (foot + head) / 2, -0.4, 1.1, head - foot, 0.05, 'enamel:#1f2221')
-      for (const s of sides) {
-        k.box(dx + s * 0.27, foot + 0.55, -0.36, 0.4, 0.7, 0.03, 'enamel:#2a2d2c')
-        k.box(dx + s * 0.27, foot + 1.62, -0.365, 0.4, 1.1, 0.02, 'glass:#39434d')
-        k.box(dx + s * 0.545, (foot + head) / 2, -0.2, 0.02, head - foot, 0.4, dark)
-      }
+      mitreDoor(k, dx, foot, head)
       k.box(dx, foot + 0.05, -0.15, 1.1, 0.12, 0.55, 'stone:#a69c89')
       for (const x of [0.18, 3.66, 9.2, 11.2]) pilaster(k, x, foot, 2.72, x < 1 ? 0.3 : 0.36, dark, 0.55)
       k.box(w / 2, 3.08, 0.08, w, 0.42, 0.2, 'enamel:#141616')
@@ -134,6 +120,7 @@ const model: BuildingDetail = {
         font: 'Georgia, serif',
         pixelsPerMetre: 300,
       })
+      mitreLettering(k)
       lantern(k, 0.85, 2.18, 0.12, 0.9)
       lantern(k, 2.85, 2.18, 0.12, 0.9)
       downpipe(k, tall + 0.12, shop + 0.1, lowTop - 0.5, '#232627', 0.08)
@@ -232,7 +219,26 @@ const model: BuildingDetail = {
     wall([tall, 0.35], [0, 0.35], (v) => plate(k, rect(0, 14.85, v, parapet), [], brick))
     k.at(...([p[4][0], 0, p[4][1]] as Point), Math.atan2(p[4][1] - p[0][1], p[0][0] - p[4][0]), () => {
       stack(k, 0.5, -3.9, 0.95, 2.7, 7, 16.8, brick, 5)
-      stack(k, tall - 0.4, -3.6, 0.75, 1.9, 7, 16.2, brick, 4)
+      // Projecting chimney breast and capped head above the lower range.
+      // The June 2025 view shows the stepped shoulders and rainwater pipe.
+      const flue = 'stock:#978d7e'
+      stack(k, tall - 0.051, -3.023, 1.022, 2.146, 6.946, 17.51, flue, 0)
+      stack(k, tall - 0.143, -5.342, 0.842, 1.467, 13.262, 16.97, flue, 0)
+      k.box(tall + 0.142, 11.47, -2.961, 0.611, 8.99, 3.316, flue)
+      for (const s of [-1, 1])
+        for (let i = 0; i < 3; i++) {
+          k.box(
+            tall + 0.146,
+            16.049 + 0.166 * i,
+            -3.023 + s * (1.422 - 0.076 * i),
+            0.621,
+            0.185,
+            0.469 - 0.077 * i,
+            flue
+          )
+        }
+      downpipe(k, tall + 0.118, 6.95, 14.618, '#515453', -0.677)
+      k.box(tall + 0.133, 14.655, -0.678, 0.313, 0.262, 0.302, '#505456')
       stack(k, tall - 1.6, -(deep + 1), 0.7, 1.1, 7, 11.4, brick, 2)
     })
 
