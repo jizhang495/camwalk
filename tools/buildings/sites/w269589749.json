@@ -1,14 +1,31 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Department of Materials Science and Metallurgy",
       "address": "27 Charles Babbage Road, Cambridge CB3 0FS",
       "source": "https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/Material_Eyes_Issue25_Autumn2013.pdf#page=2",
-      "windows": "The autumn 2013 departmental newsletter documents the grain relief brickwork and roof solar array. The directory view faces the east wall from Philippa Fawcett Drive. Across the car park on the north side, N Chadwick’s photograph of 26 October 2018 shows buff brick, 14 clearly visible narrow paired lights with dark spandrels, a taller western slit and two groups of flues above a charcoal screen. https://commons.wikimedia.org/wiki/File:West_Cambridge_Site_-_Department_of_Materials_Science_-_geograph.org.uk_-_6438069.jpg The department gives the address at https://www.msm.cam.ac.uk/about-us/department/. The main entrance W107-A faces Charles Babbage Road at OpenStreetMap n2747726357. AccessAble describes an unsigned, sheltered pair of sliding doors with 1.02 m clearance beside a revolving door with 0.98 m clearance. https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-materials-science-and-metallurgy"
+      "windows": "The autumn 2013 departmental newsletter documents the grain relief brickwork and roof solar array. The directory view faces the east wall from Philippa Fawcett Drive. Across the car park on the north side, N Chadwick’s photograph of 26 October 2018 shows buff brick, 14 clearly visible narrow paired lights with dark spandrels, a taller western slit and two groups of flues above a charcoal screen. https://commons.wikimedia.org/wiki/File:West_Cambridge_Site_-_Department_of_Materials_Science_-_geograph.org.uk_-_6438069.jpg The department gives the address at https://www.msm.cam.ac.uk/about-us/department/."
+    },
+    {
+      "name": "W107-A and the paved square",
+      "source": "https://commons.wikimedia.org/wiki/File:West_Cambridge_Site_-_Innes_Building_-_geograph.org.uk_-_6438071.jpg",
+      "windows": "N Chadwick, 26 October 2018. Despite the Innes caption, the tall slit, brick shoulder and three bands of pale fins match both Geograph 6438069 and the back cover of the department’s June 2026 report. https://www.msm.cam.ac.uk/wp-content/uploads/sites/11/2026/11/msm-annual-report-jun26.pdf#page=32 The cover photograph is undated. The entrance faces Charles Babbage Road across rows of trees, grey paving and four raised beds with low shrubs. The fins curve around the western end above a low brick return."
+    },
+    {
+      "name": "Reception behind the main doors",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-materials-science-and-metallurgy",
+      "windows": "OpenStreetMap n2747726357 marks W107-A. A gentle slope leads to a 0.98 m revolving door beside 1.02 m sliding doors with intercom and card reader. The latter serve deliveries and visitors unable to use the revolving door. The guide places a screened reception desk 5 m diagonally right of the entrance with 0.96 m and 0.76 m counter heights. It also records fixed seating, coffee tables, dark mats and a polished floor."
     }
   ],
   "issues": [
-    "The north elevation’s 3.3 m pitch, four obscured or off-frame bays, exact brick bond, plinth and west end are estimates. W107-A lies beyond the photograph. Its canopy span, door order and adjacent windows are uncertain.",
+    "The north elevation’s 3.3 m pitch, four obscured or off-frame bays, exact brick bond and plinth are estimates. The terrace setback, fin pitch and door handing at the west end are approximate. Reception is a closed view through glass. Room depth, finishes, furniture layout and glazing divisions are estimates.",
+    "OpenStreetMap w164365692, w164365690 and w164365693 give three of the four raised beds. The Environment Agency surface scan on TL4055 from 11 December 2019 also shows the fourth bed 8–14 m from the façade. Its corners, lamp positions, tree heights and paving colours are estimated. The six mapped trees beside the approach appear larger than in 2018.",
     "The Environment Agency roof range is 16.0–21.4 m. The north parapet is estimated at 16 m above the middle of the sloping frontage. Flue count, roof plant layout, grain locations and other elevations are approximate. The lower planted roof and loading doors remain unresolved.",
     "OpenStreetMap n2747726332 marks a private service entrance W107-B on the rear return. Its appearance is estimated. The separate upper and lower rear entrances in the survey have yet to be matched to specific bays."
   ],
