@@ -9,6 +9,8 @@ import { crippsFloors } from './crippsPlan'
 import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
 import { typewriterFloors } from '../typewriterPlan'
+import { abbeyFloors } from './places/plans/abbeyChestertonBridge'
+import { mathsBridgeFloors } from './places/plans/mathsBridge'
 import { hillsRoadSoffit } from './places/plans/hillsRoadBridge'
 import { hobsonFloors } from './places/plans/hobsonMainWalk'
 import { skateFloors } from './places/plans/orchardSkate'
@@ -732,6 +734,8 @@ export const placedFloors = [
   ...polarFloors,
   ...typewriterFloors,
   ...shellyFloors,
+  ...abbeyFloors,
+  ...mathsBridgeFloors,
   ...hobsonFloors,
   ...skateFloors,
 ]
