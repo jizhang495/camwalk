@@ -1,0 +1,48 @@
+{
+  "references": [
+    {
+      "url": "https://thepark-cambridge.co.uk/",
+      "description": "The Park, Cambridge Regional College. The college labels the courtyard view CRC 27-04-2021 (76). A separate gallery image shows the dining room, with its round tables, dark leafy upholstery, folding screen, awards and curtains. It was uploaded in November 2025. The capture dates are unconfirmed."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/contact-us/",
+      "description": "Current directions to the venue and client car park, including the different route for weekend bookings."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/the-park-restaurant-cafe/",
+      "description": "The operator offers reservations at its training restaurant and lists a 2026 Travellers’ Choice award."
+    },
+    {
+      "url": "https://www.camre.ac.uk/wp-content/uploads/2026/08/HE_Student_Handbook_2026-27.pdf#page=25",
+      "description": "Cambridge Regional College, Higher Education Student Handbook 2026–27. The college lists the café and restaurant, sports centre and training salons."
+    },
+    {
+      "url": "https://www.camre.ac.uk/about/services-for-the-public/hair-beauty-salons/",
+      "description": "The college confirms the Cambridge training salons operate in The Park by appointment during term."
+    },
+    {
+      "url": "https://thepark-cambridge.co.uk/gym-sports-centre/",
+      "description": "The operator distinguishes gym membership from venue and facility hire."
+    },
+    {
+      "url": "https://capturingcambridge.org/places-in-south-cambridgeshire/milton/cambridge-regional-college-crc/",
+      "description": "Capturing Cambridge identifies The Park as Block J, built in 2008–09."
+    },
+    {
+      "url": "https://www.brocktoneverlast.com/portfolio/building-418-cambridge-science-park/",
+      "description": "The owner’s view of 418 Cambridge Science Park shows part of The Park on the far side of Kings Hedges Drive, including the high ribbon of glass, light panels and wall sign."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The courtyard and entrance curtain wall follow the college view. Environment Agency TL4560 samples indicate several roof slopes between 10.5 and 14 m. The long street face, equipment and end walls are less certain.",
+    "The restaurant follows the table settings and furniture in the operator’s image. Its position behind the courtyard glass, floor level and connection to the entrance are estimates. The lobby is suggested through the glazing. The private teaching rooms are omitted.",
+    "The restaurant accepts customers and the salon takes appointments. Sports facilities have separate booking and membership arrangements. Indoor access in the game remains closed. The outdoor seating and paths remain approachable from the car park.",
+    "The hedges, small trees and paving are approximations. Earlier banners are represented in colour without reconstructing superseded services."
+  ]
+}
