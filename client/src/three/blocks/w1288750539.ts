@@ -1,18 +1,7 @@
 import type { Kit } from '../kit'
 import { alterations, bridgeHouseBoard, jordanDoors } from '../regional/bridgeAlterations'
 import { pizzaPaint, pizzaWindow } from '../regional/bridgePizzeria'
-import {
-  buff,
-  footOf,
-  forecourt,
-  gault,
-  glass,
-  joinery,
-  paving,
-  shopRow,
-  tile,
-  verge,
-} from '../regional/bridgeRow'
+import { buff, footOf, forecourt, gault, glass, joinery, paving, shopRow, verge } from '../regional/bridgeRow'
 import { jetty } from '../regional/bridgeRowPlan'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { bracket, stack } from '../regional/magdaleneStreet'
@@ -29,6 +18,7 @@ import type { BuildingDetail } from './types'
 const plaster = 'matte:#efeae0',
   oak = 'matte:#4a3f36',
   mauve = 'enamel:#8f8088'
+const tile = 'agedClay:#73583f'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 // Studs are hewn, so neither their widths nor their gaps repeat.
 const uneven = (i: number) => ((i * 7 + 3) % 5) / 4 - 0.5

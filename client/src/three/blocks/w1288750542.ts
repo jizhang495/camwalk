@@ -19,7 +19,7 @@ import type { BuildingDetail } from './types'
 const white = 'matte:#f2f0ec',
   pale = 'matte:#c9c8c4',
   slate = 'slate:#85796a',
-  tile = 'plain:#86624e',
+  tile = 'agedClay:#655649',
   frame = 'enamel:#4f5357',
   green = 'enamel:#36433f'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]

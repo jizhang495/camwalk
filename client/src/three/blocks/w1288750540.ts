@@ -1,17 +1,7 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pizzaPaint, pizzaEntrance } from '../regional/bridgePizzeria'
-import {
-  boxDormer,
-  fillet,
-  footOf,
-  forecourt,
-  gault,
-  joinery,
-  paving,
-  shopRow,
-  tile,
-} from '../regional/bridgeRow'
+import { boxDormer, fillet, footOf, forecourt, gault, joinery, paving, shopRow } from '../regional/bridgeRow'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { framedSash, stack } from '../regional/magdaleneStreet'
 import { axes } from '../regional/quaysidePlan'
@@ -24,6 +14,7 @@ import type { BuildingDetail } from './types'
 // https://historicengland.org.uk/listing/the-list/list-entry/1121992
 // https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg
 const cream = 'matte:#ead9b2'
+const tile = 'agedClay:#846853'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 
 const model: BuildingDetail = {
