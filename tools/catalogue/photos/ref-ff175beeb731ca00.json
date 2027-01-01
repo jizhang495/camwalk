@@ -1,0 +1,53 @@
+{
+  "id": "ref-ff175beeb731ca00",
+  "url": "https://www.rightmove.co.uk/house-prices/details/64783bb4-0eea-4bd4-9499-2a2d6738bec0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/80a58613a/116561585/80a58613a9de871ffc85911145505aed_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "16dc2e9962f282d09ed55af0f7bf7f1c7da96bbdfbf6a65ca532a9f762de7489",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-111": {
+      "name": "The projecting canopy and gravel drive at 111 Green End Road",
+      "targets": [
+        "w130125960",
+        "w876585876"
+      ],
+      "context": [
+        "w49061987",
+        "w876585875",
+        "w130125953"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The November 2021 sale photograph shows the small side room, boarded gable over the entrance and autumn leaves against the next house. The later photograph from No. 107 shows the same climber in leaf. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2110.6151,-2130.8526],
+        "view": [2100.873450794628,-2135.961442408949],
+        "heading": 297.674,
+        "pitch": 0.06037,
+        "vfov": 41.627,
+        "zoom": 2.0185696921094753,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.278916602864862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c60221cb2b9ef94442afbbd27b7b7ded5d8644cc97a0773de245f5eb8cff3f98",
+          "elevation": 2.6589166028648616
+        },
+        {
+          "version": "after",
+          "sha256": "7449f73951d5a67d5b1c544bc10a8759f24eef78d33e68b6ae0b53524f4692f8",
+          "elevation": 2.6589166028648616,
+          "absoluteEye": 4.278916602864862
+        }
+      ]
+    }
+  }
+}

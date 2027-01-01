@@ -1,0 +1,53 @@
+{
+  "id": "ref-3f2845c6180361c7",
+  "url": "https://vioperso.wixsite.com/29thcambridgescouts/site",
+  "aliases": [
+    "https://static.wixstatic.com/media/12664f_15c2308147c148a99b040efc47f396de~mv2_d_2048_1536_s_2.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d13a097a1e57275392b818b134fb825d2d7af4fbc201178001bb90dd64d3f708",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-bv/barnwell-scout": {
+      "name": "East Barnwell Scout Centre · Double doors from the lawn",
+      "targets": [
+        "w613056120"
+      ],
+      "context": [
+        "w613056116",
+        "w613056119"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The two sets of doors, two smaller windows and seven posts fix the fit together with the reverse view. The group dates the opening to November 2015. The photographs are undated. The post depth, tree positions and west return are estimates. Estimated lens height 1.59 m above game terrain. This is a booked hall and enclosed site, with no new public access implied. Source credit 29th Cambridge Scout Group · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2875.479492682873,-606.107741915859],
+        "view": [2880.8241374446347,-615.7220423256952],
+        "heading": 29.069933712755017,
+        "pitch": -0.10869404957909337,
+        "rollDeg": -0.36615573770065385,
+        "vfov": 59.4362712555236,
+        "zoom": 1.3442785584234114,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5884663758318665,
+        "eyeY": 5.709610779711293
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbf86d46dd8ce4994a10de4fbb2fbbf3a7f90f6323267a40f33991e2f16ba005",
+          "elevation": 4.121144403879427,
+          "absoluteEye": 5.709610779711293
+        },
+        {
+          "version": "after",
+          "sha256": "ad4bc178c5e077f13b2a4251c308cbf2e1bcc90240bdb68028c01e01c3a05927",
+          "elevation": 4.121144403879427,
+          "absoluteEye": 5.709610779711293
+        }
+      ]
+    }
+  }
+}

@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["Only part of this half of the pair is visible. The door, hand and drive follow the shared plan."]
+  "issues": ["Only part of this half of the pair is visible. The door, hand and drive follow the shared plan."],
+  "photoViews": [
+    "ref-8409e5b6b7242bff#streets-bu/elfleda-14"
+  ]
 }

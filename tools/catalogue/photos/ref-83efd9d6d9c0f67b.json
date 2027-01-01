@@ -1,0 +1,53 @@
+{
+  "id": "ref-83efd9d6d9c0f67b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/99715d80-4735-4860-956a-770cdb038b0f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8d3d29b62/41465662/8d3d29b6271982e4dc96e21f45658018_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a29203c020dc574ab43d4cf077b13fbf964b6d2c48ac6a08cdbba1dd0253efe9",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/ger-161": {
+      "name": "The freestanding bungalow at 161 Green End Road",
+      "targets": [
+        "w135919626",
+        "w430102127"
+      ],
+      "context": [
+        "w49061987",
+        "w135919633",
+        "w135919623"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The October 2013 sales photograph shows the rendered bungalow, its dark plinth and the red tiled hip beside it at No. 159. The roof and perspective are estimates from the left return and the drive. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1984.195,-1879.0885],
+        "view": [1982.4912321290328,-1889.9557524145646],
+        "heading": 351.0897,
+        "pitch": 0.05148,
+        "vfov": 40.0261,
+        "zoom": 2.1067204576582363,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.078773514694734
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92fc0402d27edae985fde324d093818393e38bb50657070b9119d15a1b3b5ff0",
+          "elevation": 2.458773514694734
+        },
+        {
+          "version": "after",
+          "sha256": "d0030497b9fd78c71b536283b6a965102336a91a194b33ba07ef0c641d095b63",
+          "elevation": 2.458773514694734,
+          "absoluteEye": 4.078773514694734
+        }
+      ]
+    }
+  }
+}

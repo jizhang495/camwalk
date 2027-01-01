@@ -1,0 +1,84 @@
+{
+  "id": "ref-c7aa7aa069f9c90e",
+  "url": "https://www.christie.com/news-resources/press-releases/hurst-park-dental-practice-cambridge-sold/",
+  "aliases": [
+    "https://assets-eu-01.kc-usercontent.com/6bb3df3c-b648-01ae-2357-22fa5c7d5f19/a9c53e79-eb1b-47c9-85ed-6ef10fe36990/Hurst%20Park%20Dental_%20%283%29.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b18a518083ba4ba83dbdb55813ba43088cf4e7db9a9f391f9bf0011c1f80471a",
+  "width": 1500,
+  "height": 1125,
+  "views": {
+    "streets-bt/hurstpark": {
+      "name": "Hurst Park Dental Practice, court and low consulting rooms",
+      "targets": [
+        "w45827327"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. The release dates the publication. The original photograph has no capture date. Matched on the wing corner, main forecourt wall, recessed entrance and the right end of the short front. The wide-angle lens and roof edges make the outer corners approximate. Source credit Christie & Co, Hurst Park Dental Practice press release, 20 February 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [842.13,-1659.76],
+        "view": [852.6468062784221,-1662.9844047050801],
+        "heading": 72.9547,
+        "pitch": -0.018141,
+        "vfov": 73.948022,
+        "zoom": 1.0192388802758692,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.3996246043205254,
+        "eyeY": 7.7016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15305d09da164874c9905b93974de03aed7b9674dff447cd486f519128321501",
+          "elevation": 6.301975395679475,
+          "absoluteEye": 7.7016
+        },
+        {
+          "version": "after",
+          "sha256": "41e5dedca82b92faa9d736051ef8fc905ae99ae67c21a1eeb81377921b41681c",
+          "elevation": 6.301975395679475,
+          "absoluteEye": 7.7016
+        }
+      ]
+    },
+    "streets-bt/hurstpark-4x": {
+      "name": "Hurst Park Dental Practice, recessed door and high canopy",
+      "targets": [
+        "w45827327"
+      ],
+      "role": "support",
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Fourfold detail at the same eye. The shallow canopy, side window, slim entrance stile, white inset wall and exposed muntins are the principal checks. Source credit Christie & Co, Hurst Park Dental Practice press release, 20 February 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [842.13,-1659.76],
+        "view": [852.6468062784221,-1662.9844047050801],
+        "heading": 72.9547,
+        "pitch": -0.018141,
+        "vfov": 21.31798,
+        "zoom": 4.076956274084906,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.3996246043205254,
+        "eyeY": 7.7016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b6d156e8ecfc8761d2cea766996f9988bc04e6a4c0ccebc7acb6a078da0aa34",
+          "elevation": 6.301975395679475,
+          "absoluteEye": 7.7016
+        },
+        {
+          "version": "after",
+          "sha256": "fda1ed28b8f36690f6b3e610f2a241273db84f99cbf522a89424f42322f481f3",
+          "elevation": 6.301975395679475,
+          "absoluteEye": 7.7016
+        }
+      ]
+    }
+  }
+}

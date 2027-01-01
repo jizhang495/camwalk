@@ -1,0 +1,53 @@
+{
+  "id": "ref-f4b20f4648813c5a",
+  "url": "https://static.wixstatic.com/media/50b332_5710b9ba79d446ebaa7a8995ee252d13~mv2.jpg/v1/fill/w_1805%2Ch_774%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/50b332_5710b9ba79d446ebaa7a8995ee252d13~mv2.jpg",
+  "aliases": [
+    "https://www.soleandduck.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "72ce9872d840d8ac28681a328f9d9b13e1eaca198b999cfbd2ea0550aea9eb1b",
+  "width": 1805,
+  "height": 774,
+  "views": {
+    "streets-bu/pad4": {
+      "name": "Sole & Duck, High Street front",
+      "targets": [
+        "w178831293"
+      ],
+      "role": "support",
+      "context": [
+        "w45132758",
+        "w4079892"
+      ],
+      "status": "Detail control",
+      "note": "Restaurant photograph with a wide crop, date unconfirmed. Match from the bracketed eaves, three pairs of windows, two doors and projecting Georgian wing. The pavement edge differs from the mapped street. Beyond the playable boundary. Source credit Sole & Duck.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-310.282,3050.931],
+        "view": [-315.1834740202253,3041.083383413787],
+        "heading": 333.539,
+        "pitch": 0.09753,
+        "rollDeg": 1.157,
+        "vfov": 21.464,
+        "zoom": 4.048567994998831,
+        "viewSize": [1805,774],
+        "eyeHeight": 1.8527402089834197,
+        "eyeY": 13.742
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "438139d6d4545b75defce289362dce345aad74c0bbb126762d60d25375dc4c33",
+          "elevation": 11.889259791016581,
+          "absoluteEye": 13.742
+        },
+        {
+          "version": "after",
+          "sha256": "7e8cc60110eb2a730f731ad162394eeb1563a4ed2542f3cb74ac72cee863c41e",
+          "elevation": 11.889259791016581,
+          "absoluteEye": 13.742
+        }
+      ]
+    }
+  }
+}

@@ -30,5 +30,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-3762f88a9155d0f6#streets-bu/kw78",
+    "ref-3762f88a9155d0f6#streets-bu/kw78-4x",
+    "ref-7d97aaf1d9ef66c3#streets-bu/kw78turn"
+  ]
 }

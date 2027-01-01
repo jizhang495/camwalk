@@ -1,0 +1,55 @@
+{
+  "id": "ref-06fc1bbac00f6a4e",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/952d7178-eaa1-4d4b-a562-091794805c8d",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e636f8dfba24399af0e74d6e2f6e26e17ada6424124fdff6b18ca653aad036c",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bu/inicrossing": {
+      "name": "Isaac Newton Institute across the bridge",
+      "targets": [
+        "w12861842"
+      ],
+      "context": [
+        "w37617246",
+        "w3997929"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 5 September 2024 at 12:58, Pixel 7, 24 mm equivalent. Fit the bridge ends, lettering, four half dormers and stepped apron. Compare the new entrance at walking distance. Foreground posts and sculpture positions differ from the survey, the roof light appears wider and trees may obscure the sign. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1011.15959592,-596.60881201],
+        "view": [-1005.4881955162513,-606.0340556387004],
+        "heading": 31.03635491,
+        "pitch": 0.05492,
+        "rollDeg": 0.85105,
+        "vfov": 56.9013863,
+        "zoom": 1.4161453871653003,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.6292167396458979,
+        "eyeY": 6.93764
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3788575bb8d7a217d87e1b887d5a17f775d4d21b16b3c442784b3815d652d13b",
+          "elevation": 5.308423260354102,
+          "absoluteEye": 6.93764
+        },
+        {
+          "version": "after",
+          "sha256": "57540fe81f8492cdb4dbd72551669c9987ec29d1ddda183d8696bcb63cd9fa02",
+          "elevation": 5.308423260354102,
+          "absoluteEye": 6.93764
+        }
+      ]
+    }
+  }
+}

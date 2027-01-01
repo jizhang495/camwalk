@@ -1,0 +1,57 @@
+{
+  "id": "ref-65aee82ab30db251",
+  "url": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a083c8193/159609641/a083c8193d4cdb3584235bc4993a8b7d_max_296x197.jpeg"
+  ],
+  "date": "2024-10-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "16c5257ba8da22b0061a71182d14f7493d3e44c5e30bedb4516f01b47d881c08",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bu/osprey151": {
+      "name": "151 Osprey Drive",
+      "targets": [
+        "w860629750",
+        "w860629751",
+        "w860629753"
+      ],
+      "context": [
+        "w833358848",
+        "w650349226",
+        "w833358849"
+      ],
+      "cameraBlock": "B847",
+      "fit": "estimated",
+      "note": "Facing the pair by Porter Road. Tall charcoal frames, dark entrance canopies and low garden walls. Small sales photograph. Vertical perspective and camera height are approximate. Exposure date from the photograph’s EXIF data. Source credit Rightmove · 151 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-984.966,4054.873],
+        "view": [-975.2872188525164,4060.0999680981536],
+        "heading": 118.371,
+        "pitch": 0.16368,
+        "rollDeg": 0,
+        "vfov": 36.856,
+        "zoom": 2.3029119155950477,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.7275701328516053,
+        "eyeY": 11.842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "709854ce053abab9c034c341f04e78bb61f09570f294680477eaacd2dafceeb2",
+          "elevation": 10.114429867148395,
+          "absoluteEye": 11.842
+        },
+        {
+          "version": "after",
+          "sha256": "a86f8d6b13ea399f72f7503719747d52c21bcb7987f32203b296177709fab93c",
+          "elevation": 10.114429867148395,
+          "absoluteEye": 11.842
+        }
+      ]
+    }
+  }
+}

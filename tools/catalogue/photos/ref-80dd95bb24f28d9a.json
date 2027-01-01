@@ -1,0 +1,51 @@
+{
+  "id": "ref-80dd95bb24f28d9a",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/23107e58-c3f5-6f46-8289-1e69c9a87c3f",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-f"
+  ],
+  "photographer": "AccessAble",
+  "date": "2019-05-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4beaff039b13f10076f73d9e4198ebd42432320011199b54279126969e70537a",
+  "width": 200,
+  "height": 150,
+  "views": {
+    "streets-bv/pavflawn": {
+      "name": "Mathematics Pavilion F from the lawn",
+      "targets": [
+        "w12861717"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 2019-05-29 at 10:59, COOLPIX L340, 23 mm equivalent. Small 200 × 150 survey image, model capture at matching 4:3 aspect. Fit to the south door, paired brick piers, two roof tiers and lantern. Camera distance and rolling angle approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1049.06351445,-620.84584695],
+        "view": [-1044.3342724913714,-630.7773257168678],
+        "heading": 25.46318684,
+        "pitch": 0.24533,
+        "rollDeg": -0.56294,
+        "vfov": 55.19220507,
+        "zoom": 1.4680043629494528,
+        "viewSize": [960,720],
+        "eyeHeight": 1.5722465356328126,
+        "eyeY": 6.90378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d13a9369e56b604bd8144e8f934731b36c71323708e77b34ae35dddab9752a1",
+          "elevation": 5.331533464367188,
+          "absoluteEye": 6.90378
+        },
+        {
+          "version": "after",
+          "sha256": "48ed5594cba5a6fa9b9b8df6bf55977505a1b0d608067795028d087023e9169c",
+          "elevation": 5.331533464367188,
+          "absoluteEye": 6.90378
+        }
+      ]
+    }
+  }
+}

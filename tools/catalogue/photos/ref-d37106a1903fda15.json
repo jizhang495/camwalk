@@ -1,0 +1,50 @@
+{
+  "id": "ref-d37106a1903fda15",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19&zoom=215,292,417",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2cd1124ef30834086e703d2f4f176cab63c4328960068f9efd20ea56a203801c",
+  "width": 234,
+  "height": 176,
+  "views": {
+    "streets-bu/fdruby": {
+      "name": "Ruby Cottage opposite Lode Cottage",
+      "targets": [
+        "w211724248"
+      ],
+      "context": [
+        "w3702216",
+        "w211724257",
+        "w211724205"
+      ],
+      "cameraBlock": "B159",
+      "fit": "estimated",
+      "note": "Image Im2 (131 0 R), PDF page 19 of the 2006 appraisal. Fit the two dormers on the dark front mansard, the right gable and the low hipped wing beyond it. The undated photograph and the 2022 height survey agree on the broad form. The apparent roof line sits closer to the road in the survey than in the mapped outline. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3600.8523,-2526.9725],
+        "view": [3610.5439149469394,-2532.175633644282],
+        "heading": 61.77,
+        "pitch": 0.0774,
+        "vfov": 42.66249,
+        "zoom": 1.9649251774187897,
+        "viewSize": [1068,803],
+        "eyeHeight": 1.7889151353508153,
+        "eyeY": 3.8124
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6c60ed6fcbceeca62a1c08adf5289ad3bc1e3586d41a40cf86f8cab08760d96",
+          "elevation": 2.0234848646491845,
+          "absoluteEye": 3.8124
+        },
+        {
+          "version": "after",
+          "sha256": "b74574d8170ac1b22a0f9731bf2760726fa1134adac5fbb8777b83ebad53fac8",
+          "elevation": 2.0234848646491845,
+          "absoluteEye": 3.8124
+        }
+      ]
+    }
+  }
+}

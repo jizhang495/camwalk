@@ -1,0 +1,53 @@
+{
+  "id": "ref-77c7c0553de0accf",
+  "url": "https://www.brocktoneverlast.com/wp-content/uploads/2021/05/Building-436_CSP_DSK-1-scaled.jpg",
+  "aliases": [
+    "https://www.brocktoneverlast.com/portfolio/building-436-cambridge-science-park/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d511930223cec8048d03d9d14cc2e4803688bb9a5ec7f1f8d4b4bd474301694c",
+  "width": 2560,
+  "height": 1186,
+  "views": {
+    "streets-bu/cy-436-high": {
+      "name": "436 Cambridge Science Park, visitor parking",
+      "targets": [
+        "w32554657"
+      ],
+      "context": [
+        "w53017273",
+        "w691067458"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Elevated photograph from the property portfolio, undated. Framed with the far wing and entrance facing the accessible bays. Yard depths and camera elevation are estimates. Source credit Brockton Everlast, Building 436, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1487.62,-3633.32],
+        "view": [1497.9059430543068,-3637.218637644557],
+        "heading": 69.242,
+        "pitch": -0.1999,
+        "rollDeg": -0.44,
+        "vfov": 38.863,
+        "zoom": 2.1751254585028263,
+        "viewSize": [1280,593],
+        "eyeHeight": 10.503754900217055,
+        "eyeY": 17.262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b5346e607c1e4c63ebe51e418f374039dca951b26a9e41a818cad3d1d19362ad",
+          "elevation": 6.758245099782945,
+          "absoluteEye": 17.262
+        },
+        {
+          "version": "after",
+          "sha256": "5446ab95848816c78ea8ce253999145ab903e180cd1729117e778f2b1388ac84",
+          "elevation": 6.758245099782945,
+          "absoluteEye": 17.262
+        }
+      ]
+    }
+  }
+}

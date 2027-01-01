@@ -1,0 +1,53 @@
+{
+  "id": "ref-2ec3f1e9aee00fd2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/468003044/160284920/46800304490bcde3faeeea2b9db4ecb9.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cd548684935a7e70104bc58dd665dca885b33715de40bcfaf1236c4eb15439df",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bq-next/osp36": {
+      "name": "Sweetpea Way · Red brick bridge over the shared drive",
+      "targets": [
+        "w262427078",
+        "w869928293",
+        "w262298759"
+      ],
+      "context": [
+        "w262427077"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The red brick upper rooms, underside of the arch, garage and narrow door line up with the paved link w886314989. Match the porch, soffit, height bar, left outbuilding and right edge of the flats. The selected position leaves space beside the outbuilding opposite, with a wider field of view than the first fit. Only a small section of the tall rear wall can be seen through the drive. Source credit 36 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [118.577578,-3167.826059],
+        "view": [113.96504992892157,-3157.8398392550957],
+        "heading": 204.79171,
+        "pitch": 0.225595,
+        "vfov": 74.432316,
+        "zoom": 1.0103242088060636,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6650007773686646,
+        "eyeY": 8.694445
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4307003b1848af629fc8d219ace243b02cbd2ac28a71e9d74502119b53148e37",
+          "elevation": 7.029444222631335,
+          "absoluteEye": 8.694445
+        },
+        {
+          "version": "after",
+          "sha256": "80c6f94ef4dda0ce7051cee70cd4289a228c819cd50426bf797650b304206314",
+          "elevation": 7.029444222631335,
+          "absoluteEye": 8.694445
+        }
+      ]
+    }
+  }
+}

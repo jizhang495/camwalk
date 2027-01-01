@@ -1,0 +1,50 @@
+{
+  "id": "ref-ec512012a495ae40",
+  "url": "https://static.wixstatic.com/media/12664f_5e7eebe169664a2681becf2b1accf0e9~mv2.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f85f166ad2b592ea91db35fbb5d8170b8d352dc228f41551decb77b64f554f20",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "streets-bv/barnwell-veranda": {
+      "name": "East Barnwell Scout Centre · Along the canopy",
+      "targets": [
+        "w613056120"
+      ],
+      "context": [
+        "w613056116",
+        "w613056119"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "A second photograph on https://vioperso.wixsite.com/29thcambridgescouts/site identifies the posts, sloping path, rail spacing and fenced lawn from the parking end. The group dates the opening to November 2015. The photographs are undated. The post depth, tree positions and west return are estimates. Estimated lens height 1.61 m above game terrain. This is a booked hall and enclosed site, with no new public access implied. Source credit 29th Cambridge Scout Group · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2895.8824987167714,-619.7196827428993],
+        "view": [2886.5716856272797,-613.8623147663628],
+        "heading": 237.82628653929538,
+        "pitch": -0.06689691258239737,
+        "rollDeg": 0.46323099478589536,
+        "vfov": 58.57054835081679,
+        "zoom": 1.3681844446331126,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6057227285094235,
+        "eyeY": 5.918360509638138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c25cbb8d53fe775fbe5d850ea6f7a449f8b8191be11f9626c9fc74c3144cf1a8",
+          "elevation": 4.312637781128714,
+          "absoluteEye": 5.918360509638138
+        },
+        {
+          "version": "after",
+          "sha256": "5de8aade1cf3139ad0d3057698e868ef0bec56745c8a6bc50512de1abd3f6107",
+          "elevation": 4.312637781128714,
+          "absoluteEye": 5.918360509638138
+        }
+      ]
+    }
+  }
+}

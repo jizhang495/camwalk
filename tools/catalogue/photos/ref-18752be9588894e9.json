@@ -1,0 +1,53 @@
+{
+  "id": "ref-18752be9588894e9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8335d94e-1644-43d8-ac8e-303b49b34a2c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/333b7034b/52420385/333b7034b01671c4bed445ef6fbe0ef8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "184099edbf9648b8909c7e032777aa931dbad7f57573c8ac10b8662e20258baf",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/ger-135": {
+      "name": "The lawn at 135 Green End Road",
+      "targets": [
+        "w135922238"
+      ],
+      "context": [
+        "w49061987",
+        "w244849033",
+        "w879060066",
+        "w135922252"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "This May 2015 listing faces the end house beside the lawn. The bay, brick foot, tree and offset path survive as the useful points of reference. Distinct from the neighbouring off-licence, also listed at 135. The camera is just inside the lawn. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2067.0739,-2036.7889],
+        "view": [2059.007699577576,-2029.3098351690676],
+        "heading": 227.163,
+        "pitch": -0.09385,
+        "vfov": 69.3306,
+        "zoom": 1.1095961155751606,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.084966890864075
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80b8cc6e29e35c554384ae928ef6b82f09db3795530103ef17ba632cff7e40cd",
+          "elevation": 2.4649668908640745
+        },
+        {
+          "version": "after",
+          "sha256": "1cc92255e52e5c7a26b8266131d9d68b709c883f306b9f2aaba11e9d065e9428",
+          "elevation": 2.4649668908640745,
+          "absoluteEye": 4.084966890864075
+        }
+      ]
+    }
+  }
+}

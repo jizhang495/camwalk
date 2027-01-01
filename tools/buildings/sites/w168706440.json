@@ -12,5 +12,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["Perspective correction leaves the side wall and end of the drive approximate."]
+  "issues": ["Perspective correction leaves the side wall and end of the drive approximate."],
+  "photoViews": [
+    "ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11"
+  ]
 }

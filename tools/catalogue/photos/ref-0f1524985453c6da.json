@@ -47,6 +47,56 @@
           "absoluteEye": 4.0627
         }
       ]
+    },
+    "streets-bu/fdapril-4x": {
+      "name": "The pair beyond April Cottage (4×)",
+      "targets": [
+        "w607106576",
+        "w211724203"
+      ],
+      "role": "support",
+      "context": [
+        "w211724283",
+        "w3702216"
+      ],
+      "cameraBlock": "B183",
+      "status": "Zoom control",
+      "note": "Re-aimed at the roofline of Nos. 12 and 14 beyond April Cottage. The council photograph resolves their gable, roof and warm brick from a distance. Exact openings are indistinct and the nearer hedge partly covers the front. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          3510.9747,
+          -2398.8396
+        ],
+        "view": [
+          3519.5350370548576,
+          -2405.747611979378
+        ],
+        "heading": 51.0972,
+        "pitch": 0.0499,
+        "vfov": 13.1041,
+        "zoom": 6.680777543528515,
+        "viewSize": [
+          1068,
+          793
+        ],
+        "eyeHeight": 1.6202624889820596,
+        "eyeY": 4.0627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc1270d9c1586e126c8b047ad48018fff3a764425eb7a11346e76ff957903aeb",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        },
+        {
+          "version": "after",
+          "sha256": "949cbf2baa2daab726580838735acd88895b1a08e7d4388fca4decc54c94d9e9",
+          "elevation": 2.442437511017941,
+          "absoluteEye": 4.0627
+        }
+      ]
     }
   }
 }

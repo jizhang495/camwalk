@@ -25,5 +25,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-625654a1526657b2#streets-bu/dalegarth2000",
+    "ref-7e576cd09affdd36#streets-bu/dalegarth"
+  ]
 }

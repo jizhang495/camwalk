@@ -1,0 +1,56 @@
+{
+  "id": "ref-19a9a05d72d326c1",
+  "url": "https://www.rightmove.co.uk/properties/160835864#/media?id=media0&ref=photoCollage&channel=RES_BUY",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e2f091896/160835864/e2f091896e59e77465bdb18a04f69d7f_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "19a9a05d72d326c1d9bbac87dd4f70715fed769324f093371601bfeff873c7e6",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bv/holyoake-steps": {
+      "name": "Holyoake Court · Southern steps on Whitehill Road",
+      "targets": [
+        "w168717739"
+      ],
+      "context": [
+        "w3752191",
+        "w51946807",
+        "w3752203",
+        "w808168116",
+        "w168719520"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The nearest raised block, steps, projecting apron below the farther roof and upper floor line constrain the camera. The verge, lighting, and line of parked cars are approximate on the steepening road. The haart listing shows a price change on 3 August 2026. The photograph is undated. Estimated lens height 1.39 m above game terrain. No private access implied. Source credit haart Cambridge via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2730.9911248307344,-790.4706469324665],
+        "view": [2728.133255973436,-801.0929153151842],
+        "heading": 344.9414334014934,
+        "pitch": -0.018166361160658097,
+        "rollDeg": 0.7208121413806601,
+        "vfov": 68.01360317098003,
+        "zoom": 1.1373177908944507,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.3549910347308254,
+        "eyeY": 5.413679729612182
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "414cb9bf316f6103f4d03ebf99c12071f8d0c2ea505ce9c1d6ccbb54daa4085e",
+          "elevation": 4.058688694881357,
+          "absoluteEye": 5.413679729612182
+        },
+        {
+          "version": "after",
+          "sha256": "521bbeb66583471fcbf8538ed68810715743f20ecda15afe783edb3d42da3e3b",
+          "elevation": 4.058688694881357,
+          "absoluteEye": 5.413679729612182
+        }
+      ]
+    }
+  }
+}

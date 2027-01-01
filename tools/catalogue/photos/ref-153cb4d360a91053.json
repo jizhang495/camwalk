@@ -1,0 +1,54 @@
+{
+  "id": "ref-153cb4d360a91053",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ebcd5370-b35f-4624-a0ff-dd7b5a42fa33",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/96d714dc4/73776361/96d714dc44749992bc6e525159ec0a0f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "af13dd61625b2358165155a322c54a898b075559a894cdfa517a78bac63dbbf1",
+  "width": 479,
+  "height": 437,
+  "views": {
+    "streets-bu/ger-133": {
+      "name": "The gravel forecourt and two rooflights at 133 Green End Road",
+      "targets": [
+        "w879060065",
+        "w879060066",
+        "w135922238"
+      ],
+      "context": [
+        "w49061987",
+        "w244849033",
+        "w879060064"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The August 2019 listing shows the dark door and bay of No. 135 beside No. 133’s white door and rooflights. The right margin gives a second view of No. 131’s upper window. The gutter and main stack anchor the fit from the footway. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2068.2068,-2042.57],
+        "view": [2058.0203168322264,-2038.4184267231963],
+        "heading": 247.8263,
+        "pitch": 0.13173,
+        "vfov": 62.2351,
+        "zoom": 1.2711320078227586,
+        "viewSize": [1200,1095],
+        "eyeHeight": 1.62,
+        "eyeY": 4.103033287972211
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53d630ac46fd61b90ee8db13ced21090539db4f490bd0337ccbf3d6a8d0b90a2",
+          "elevation": 2.4830332879722112
+        },
+        {
+          "version": "after",
+          "sha256": "6e7f1220c3d695f5fdf9e0baff8ec88d0bec535cd22ec1b8de19821426c0d33c",
+          "elevation": 2.4830332879722112,
+          "absoluteEye": 4.103033287972211
+        }
+      ]
+    }
+  }
+}

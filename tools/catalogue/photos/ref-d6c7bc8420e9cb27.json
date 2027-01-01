@@ -1,0 +1,51 @@
+{
+  "id": "ref-d6c7bc8420e9cb27",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/4a721934e/116728052/4a721934eaacf4ababa677dd0fcdbf4e_max_656x437.jpg",
+  "date": "2021-11-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0896fd5a23a10d243f371325d6983ef0cc66751b10ac84607b9323f575ec4117",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/gc10-gable": {
+      "name": "10 Bridle Way · garden and rear hall",
+      "targets": [
+        "w201629952",
+        "w201629955"
+      ],
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal, 18 November 2021. The property was sold in April 2022. Comparison from the private garden. The shallow upper extension at No. 10 and the two brick gables at No. 12 are distinct. Check the raised threshold, small lean-to and right-hand glazed panels. Source credit No. 10 Bridle Way sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2048.10829,2474.62581],
+        "view": [-2049.9298026305687,2485.473947708228],
+        "heading": 189.53163,
+        "pitch": 0.06812,
+        "rollDeg": 0.42376,
+        "vfov": 39.5571,
+        "zoom": 2.1338388642997876,
+        "viewSize": [655,437],
+        "eyeHeight": 2.1025293538975838,
+        "eyeY": 13.41751
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2db46aabb9ad23729b3f2e20138132179e61b22446bd0eea455e32b3d8f536c6",
+          "elevation": 11.314980646102416,
+          "absoluteEye": 13.41751
+        },
+        {
+          "version": "after",
+          "sha256": "6bd1268b4e606c8ab00612c6d4d7bf350579727264928114e7eb4a24717d53b6",
+          "elevation": 11.314980646102416,
+          "absoluteEye": 13.41751
+        }
+      ]
+    }
+  }
+}

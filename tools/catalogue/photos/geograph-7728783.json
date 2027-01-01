@@ -1,0 +1,98 @@
+{
+  "id": "geograph-7728783",
+  "url": "https://www.geograph.org.uk/photo/7728783",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/07/72/87/7728783_0956b36a.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2024-03-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dad75c2a7ed516d7af3df6a2e3c95ab580e0368304aaecb1046c2ac1ccd71838",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-bu/cy-436": {
+      "name": "436 Cambridge Science Park, road frontage",
+      "targets": [
+        "w32554657"
+      ],
+      "context": [
+        "w4013864",
+        "w53017273",
+        "w691067458"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "14 March 2024, Geograph 7728783, CC BY-SA 2.0. Estimate close to grid square TL 4617 6197, fitting the left brick wing, site sign, front hedge and spiral stair. Source credit Hugh Venables, Geograph Britain and Ireland.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1477.19,-3620.45],
+        "view": [1487.1983794058253,-3625.0142460132042],
+        "heading": 65.485,
+        "pitch": 0.0258,
+        "rollDeg": -0.524,
+        "vfov": 39.43,
+        "zoom": 2.1412946136994133,
+        "viewSize": [1120,747],
+        "eyeHeight": 2.1699031368494026,
+        "eyeY": 8.956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d697e9445b015952219f78c74e3e4704dc1936191c7930e05d66d0f02d4de5aa",
+          "elevation": 6.786096863150597,
+          "absoluteEye": 8.956
+        },
+        {
+          "version": "after",
+          "sha256": "1c27f3dcc3482e0146b3097ce84a1bfe4ac53241799ff3a2baf03e95eb19696f",
+          "elevation": 6.786096863150597,
+          "absoluteEye": 8.956
+        }
+      ]
+    },
+    "streets-bu/cy-436-4x": {
+      "name": "436 Cambridge Science Park, road frontage (4×)",
+      "targets": [
+        "w32554657"
+      ],
+      "role": "support",
+      "context": [
+        "w4013864",
+        "w53017273",
+        "w691067458"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Same view at fourfold magnification on the glazed bays behind the shelter. Geograph 7728783, CC BY-SA 2.0. Source credit Hugh Venables, Geograph Britain and Ireland.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1477.19,-3620.45],
+        "view": [1487.1983794058253,-3625.0142460132042],
+        "heading": 65.485,
+        "pitch": 0.0258,
+        "rollDeg": -0.524,
+        "vfov": 10.238559,
+        "zoom": 8.565178775119552,
+        "viewSize": [1120,747],
+        "eyeHeight": 2.1699031368494026,
+        "eyeY": 8.956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "684efc2407bc69e39f1152a54a108bfde52804c4a4c6169dff5cb29c0a732422",
+          "elevation": 6.786096863150597,
+          "absoluteEye": 8.956
+        },
+        {
+          "version": "after",
+          "sha256": "599f2da2085c5e198e6caf66f5c2878e384c2cfcec15b5b58aaad980bca96225",
+          "elevation": 6.786096863150597,
+          "absoluteEye": 8.956
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ref-1a9ee37b4a9fef8e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7ff1e087-d5e0-4cd0-aa7a-bc1ae6d085a2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4e0c704d9/125699636/4e0c704d96694d4753d88cabe28d1d23_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b003072b4b330a149f94e886b21d33b16a781389e9bda3ad9337d25a9547bbde",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bw-current/ger-95": {
+      "name": "The blue door and canted bay of 95 Green End Road",
+      "targets": [
+        "w430102659"
+      ],
+      "context": [
+        "w49061987",
+        "w130125962",
+        "w130125961"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "Close from inside the forecourt, aligned on the door canopy, paired white casements and drainpipe. This August 2022 rental listing shows a low fence in the foreground. The neighbours’ 2026 photograph also shows the blue door. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2116.5559,-2194.112],
+        "view": [2105.556993787482,-2194.267119722258],
+        "heading": 270.808,
+        "pitch": 0.14471,
+        "vfov": 55.3746,
+        "zoom": 1.4623300098619871,
+        "viewSize": [1200,796],
+        "eyeHeight": 1.62,
+        "eyeY": 4.419999828338623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "faa4727539d35cf82cde4bc9090bb05ed4ff4a77f6058ea6f99456473f638b30",
+          "elevation": 2.799999828338623
+        },
+        {
+          "version": "after",
+          "sha256": "e3746e25530e3bf44a4c2723a75edbb15b065df88ef24d9d7e5de3e821cb89f8",
+          "elevation": 2.799999828338623,
+          "absoluteEye": 4.419999828338623
+        }
+      ]
+    }
+  }
+}

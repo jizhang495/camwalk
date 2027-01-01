@@ -1,0 +1,54 @@
+{
+  "id": "ref-bc91a09ee096e9c3",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/69122f5f-cb82-3d47-a25f-90ab4c65fa22",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/centre-for-mathematical-sciences-faulkes-gatehouse"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b4b76c828394132c41451c23265d5ff2901060979348f4076a5d991aac3f46c6",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bu/faulkapproach": {
+      "name": "Faulkes Gatehouse from the east approach",
+      "targets": [
+        "w31775561"
+      ],
+      "context": [
+        "w31775522"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 15 August 2024 at 10:49, iPhone 7, 28 mm equivalent. Fit the entrance width, pale column, two dark panels and path. Daytime gates in this view stand open against the walls. Keep the closed leaves in the game. The forecourt and central path axes differ. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-956.90429599,-652.36153701],
+        "view": [-967.7713809735933,-654.0663724740148],
+        "heading": 278.91592875,
+        "pitch": -0.12636,
+        "rollDeg": -0.19755,
+        "vfov": 49.91578507,
+        "zoom": 1.6487003536997125,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.432564870886412,
+        "eyeY": 7.21449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84f084570823a6a8fe7961f3ca9f15bd1a622631dcf7ec5c76f0d47cf795ec1f",
+          "elevation": 5.781925129113588,
+          "absoluteEye": 7.21449
+        },
+        {
+          "version": "after",
+          "sha256": "564f4744f12444a725b3ce87de219af037d8444fa17ba597d2a34f8256285b9a",
+          "elevation": 5.781925129113588,
+          "absoluteEye": 7.21449
+        }
+      ]
+    }
+  }
+}

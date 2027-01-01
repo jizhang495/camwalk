@@ -1,0 +1,97 @@
+{
+  "id": "geograph-4040435",
+  "url": "https://www.geograph.org.uk/photo/4040435",
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ad963ab3a22946600a9f5e432f8d6f7580c4a21b9dadc8c853427a8ada2c937e",
+  "download": "https://s0.geograph.org.uk/geophotos/04/04/04/4040435_fb6073d1.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-bv/anu-mill-arch": {
+      "name": "Petersfield Mansions, Mill Road arch",
+      "targets": [
+        "w134555065"
+      ],
+      "context": [
+        "w1530338643",
+        "w642028187",
+        "w3986799"
+      ],
+      "cameraBlock": "B609-03",
+      "fit": "estimated",
+      "note": "Across Mill Road. The TL 4585 5809 geotag is approximate. Fit to the wing end, extent of the undercroft drive, repeated horizontal lights, soffit and the 2022 EA roof height. The iron gate inside the arch is private. Preserve the public crossings and the closed vehicle route.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1040.101,244.495],
+        "view": [1040.8926421619933,233.52352322212937],
+        "heading": 4.127,
+        "pitch": 0.19598,
+        "rollDeg": 1.619,
+        "vfov": 48.484,
+        "zoom": 1.7040380700740307,
+        "viewSize": [1200,806],
+        "eyeHeight": 1.897456643342963,
+        "eyeY": 10.535
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5af465093b9335b11df77056ff9e36581d4eb8b256598eba63a8af12a8b367e3",
+          "elevation": 8.637543356657037,
+          "absoluteEye": 10.535
+        },
+        {
+          "version": "after",
+          "sha256": "806259746814a866efc8db6bcc4dd26c694ed14991c31ff79428faa239eb0797",
+          "elevation": 8.637543356657037,
+          "absoluteEye": 10.535
+        }
+      ]
+    },
+    "streets-bv/anu-mill-arch-4x": {
+      "name": "Petersfield Mansions, Mill Road arch (4×)",
+      "targets": [
+        "w134555065"
+      ],
+      "role": "support",
+      "context": [
+        "w1530338643",
+        "w642028187",
+        "w3986799"
+      ],
+      "cameraBlock": "B609-03",
+      "status": "Zoom control",
+      "note": "Across Mill Road. The TL 4585 5809 geotag is approximate. Fit to the wing end, extent of the undercroft drive, repeated horizontal lights, soffit and the 2022 EA roof height. The iron gate inside the arch is private. Preserve the public crossings and the closed vehicle route. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1040.101,244.495],
+        "view": [1041.441753332434,233.57701573084267],
+        "heading": 7.001,
+        "pitch": 0.13861,
+        "rollDeg": 1.619,
+        "vfov": 12.846,
+        "zoom": 6.816172532525486,
+        "viewSize": [1200,806],
+        "eyeHeight": 1.897456643342963,
+        "eyeY": 10.535
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d804d0e3f1b2efda1bb5f39486f86f8221e0c1101f9d127ca6683cf5231636d2",
+          "elevation": 8.637543356657037,
+          "absoluteEye": 10.535
+        },
+        {
+          "version": "after",
+          "sha256": "be2b6fac3e35fce6f3b6a59122d60a8ea8de2b1adf819811c8a09da579c3040e",
+          "elevation": 8.637543356657037,
+          "absoluteEye": 10.535
+        }
+      ]
+    }
+  }
+}

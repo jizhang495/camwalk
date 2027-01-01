@@ -1,0 +1,98 @@
+{
+  "id": "geograph-5024288",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartments_on_Fen_Causeway_-_geograph.org.uk_-_5024288.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5024288"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "532ac4754eeaa21fd935a0bddfabaa2a9ebc5b21f501a4707ca898cc72893051",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Apartments_on_Fen_Causeway_-_geograph.org.uk_-_5024288.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bu/fen-bows": {
+      "name": "Causewayside grouped bow windows",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "context": [
+        "w53456163",
+        "w1491873540"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "The central run repeats. Fit the canopied entrance between paired groups of three white bows and the gap between the two surveyed flues. The near silver trunk at the right supports the eastern of the two possible stations. March framing and tree height are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-261.75712,652.353872],
+        "view": [-258.95060022725045,641.7179213248057],
+        "heading": 14.781772,
+        "pitch": 0.139877,
+        "vfov": 51.277792,
+        "zoom": 1.5987487958127051,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6839840131831956,
+        "eyeY": 4.68
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f8e9dc1467e3681ad7e76e2492ed26c79991cb6cc231f94e16f6ad7472f2280",
+          "elevation": 2.996015986816804,
+          "absoluteEye": 4.68
+        },
+        {
+          "version": "after",
+          "sha256": "6ee4f4b7bf310c9b1ce80d2cb1e2217f9be66875f2381f7ea548a111208f7d60",
+          "elevation": 2.996015986816804,
+          "absoluteEye": 4.68
+        }
+      ]
+    },
+    "streets-bu/fen-bows-4x": {
+      "name": "Causewayside grouped bow windows · 4×",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "role": "support",
+      "context": [
+        "w53456163",
+        "w1491873540"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "The central run repeats. Fit the canopied entrance between paired groups of three white bows and the gap between the two surveyed flues. The near silver trunk at the right supports the eastern of the two possible stations. March framing and tree height are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-261.75712,652.353872],
+        "view": [-258.69756071337196,641.7879315794029],
+        "heading": 16.14933,
+        "pitch": 0.15843,
+        "vfov": 13.684267,
+        "zoom": 6.394995328378147,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6839840131831956,
+        "eyeY": 4.68
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "731e0fc925b6951210398c6887bb20a58e1673803bb0da5a7acded3869e5e823",
+          "elevation": 2.996015986816804,
+          "absoluteEye": 4.68
+        },
+        {
+          "version": "after",
+          "sha256": "7a76b19a2c6114d59f9489629dc5d5124b3efc4d66d72c95a1eb678a5a233af1",
+          "elevation": 2.996015986816804,
+          "absoluteEye": 4.68
+        }
+      ]
+    }
+  }
+}

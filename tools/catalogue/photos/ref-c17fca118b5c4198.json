@@ -1,0 +1,52 @@
+{
+  "id": "ref-c17fca118b5c4198",
+  "url": "https://www.onthemarket.com/details/15384991/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15384991/1526546746/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a03af2f0ec2ed484c64a95a81122899d80f732acb1a38b30bb037936260ab046",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bu/font11": {
+      "name": "Fontwell Avenue, forward gable and covered side passage",
+      "targets": [
+        "w190444617",
+        "w190444621"
+      ],
+      "context": [
+        "w4076115",
+        "w190444622"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Undated. Fit the forward brick gable and ridge, low steel canopy over the side route, and the shared tile slope over the next bungalow. The planter masks the entrance. The mapped projection and the two adjacent public address points support this pairing. Source credit Cheffins, Cambridge via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-603.46,-2271.334],
+        "view": [-608.2131163755137,-2281.2540748344363],
+        "heading": 334.399,
+        "pitch": 0.06145,
+        "vfov": 36.6661,
+        "zoom": 2.315700859675532,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 10.593702211022379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e4e75c396e3fedfd1aa400ce9bb711fa924d91893c282faabb3259f0d033e6b",
+          "elevation": 8.973702211022378
+        },
+        {
+          "version": "after",
+          "sha256": "906e2cd743f205aaf545e0b5277be2a97ad245171e0fc191a9503d78d6d639a0",
+          "elevation": 8.973702211022378,
+          "absoluteEye": 10.593702211022379
+        }
+      ]
+    }
+  }
+}

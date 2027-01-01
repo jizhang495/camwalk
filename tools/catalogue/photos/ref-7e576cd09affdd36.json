@@ -1,0 +1,87 @@
+{
+  "id": "ref-7e576cd09affdd36",
+  "url": "https://www.onthemarket.com/details/16334713/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16334713/1539229935/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc26e7ab12a200ac8fddc8d39b95174f444303acd8149a94ad1f69de8ac85270",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bu/dalegarth": {
+      "name": "Dalegarth from Hurst Park Avenue, tile cladding and projecting lights",
+      "targets": [
+        "w191235193",
+        "w27117957"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. The property archive gives no capture date. Fitted to the left corner, centre pier, lower windows, far roof return and high dark fascia. The sapling and lighting column differ from the April 2000 photo. Source credit Hockeys, Cambridge, Dalegarth exterior via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [866.93,-1636.3],
+        "view": [855.9838320376842,-1635.2130745468185],
+        "heading": 264.32927,
+        "pitch": 0.15618,
+        "rollDeg": -0.620656,
+        "vfov": 55.85578,
+        "zoom": 1.4475241925452065,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.4755670846819937,
+        "eyeY": 7.0792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb8ce61cc3470dd24cd8444181140baf2fd9d963e9f4646de4ce0b65c45dc455",
+          "elevation": 5.6036329153180064,
+          "absoluteEye": 7.0792
+        },
+        {
+          "version": "after",
+          "sha256": "d9ab0d317e930ee5386ef1c200acd2259360559325e1acf58636fe406f1b9107",
+          "elevation": 5.6036329153180064,
+          "absoluteEye": 7.0792
+        }
+      ]
+    },
+    "streets-bu/dalegarth-4x": {
+      "name": "Dalegarth, pointed tile courses and paired window screens",
+      "targets": [
+        "w191235193"
+      ],
+      "role": "support",
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the property archive eye. Compare paired wide windows with white infill, individual opening sashes, upper tile courses and the brick plinth. Source credit Hockeys, Cambridge, Dalegarth exterior via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [866.93,-1636.3],
+        "view": [855.9838320376842,-1635.2130745468185],
+        "heading": 264.32927,
+        "pitch": 0.15618,
+        "rollDeg": -0.620656,
+        "vfov": 15.09816,
+        "zoom": 5.790096089907056,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.4755670846819937,
+        "eyeY": 7.0792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4504ff23a25b5cf1b4651ff4c61b0fdab10ecce95f886c2aca3d54eb64857aed",
+          "elevation": 5.6036329153180064,
+          "absoluteEye": 7.0792
+        },
+        {
+          "version": "after",
+          "sha256": "8a31ae9074151db8bb84188b9a244d2bf134eab596961ff81c8d6c425d31408e",
+          "elevation": 5.6036329153180064,
+          "absoluteEye": 7.0792
+        }
+      ]
+    }
+  }
+}

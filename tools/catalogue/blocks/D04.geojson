@@ -813,7 +813,7 @@
     "type": "Feature",
     "id": "B789",
     "properties": {
-      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-2826783#streets-at/coton-hedges","geograph-2826783#streets-at/coton-hedges-4x","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-ay/east-bridle-return","geograph-8306526#streets-as/lacies-boards","geograph-8306526#streets-as/lacies-boards-4x","ref-2bb3224069ba0f3b#streets-ay/coton-47-garden","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-c88f225925ac5f8b#streets-az/coton-47-porch","ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"],
+      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-2826783#streets-at/coton-hedges","geograph-2826783#streets-at/coton-hedges-4x","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-ay/east-bridle-return","geograph-8306526#streets-as/lacies-boards","geograph-8306526#streets-as/lacies-boards-4x","ref-2bb3224069ba0f3b#streets-ay/coton-47-garden","ref-4030adbfa4091554#streets-bw-current/gc10-lawn","ref-5b4c3e005f72c3ba#streets-bw-current/gc10-threshold","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-a2fe3b6c9e0a25c5#streets-bw-current/gc10-paving","ref-a2fe3b6c9e0a25c5#streets-bw-current/gc10-paving-4x","ref-c88f225925ac5f8b#streets-az/coton-47-porch","ref-d6c7bc8420e9cb27#streets-bw-current/gc10-gable","ref-f72f1c786e2b8ce9#streets-av/bridle-paddock","ref-f9ac22888ca3b792#streets-bw-current/gc03-west","ref-f9ac22888ca3b792#streets-bw-current/gc03-west-4x"],
       "name": "Bridle Way · Coton Road",
       "category": "residential",
       "buildings": {
@@ -957,7 +957,7 @@
     "type": "Feature",
     "id": "B799",
     "properties": {
-      "photoViews": ["geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5571211#streets-bc/ctnwest","geograph-5571211#streets-bc/ctnwest-4x","geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x","geograph-6835262#streets-bc/ctnpair","geograph-6835262#streets-bc/ctnpair-4x","ref-0a74530c04177f98#streets-bo/ctntabrumgreen","ref-4d5a0c693ff53539#streets-bd/ctn35","ref-6195055bc4323f28#streets-bm-current/ctnbend","ref-69e0359f1ac7625c#streets-bp-current/ctncrome","ref-96d96faf98637686#streets-bk/ctnnutters","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-b6a2bbdfb389c3b9#streets-bd/ctn27","ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"],
+      "photoViews": ["geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5571211#streets-bc/ctnwest","geograph-5571211#streets-bc/ctnwest-4x","geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x","geograph-6835262#streets-bc/ctnpair","geograph-6835262#streets-bc/ctnpair-4x","ref-0a74530c04177f98#streets-bo/ctntabrumgreen","ref-4d5a0c693ff53539#streets-bd/ctn35","ref-6195055bc4323f28#streets-bm-current/ctnbend","ref-69e0359f1ac7625c#streets-bp-current/ctncrome","ref-96d96faf98637686#streets-bk/ctnnutters","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-b6a2bbdfb389c3b9#streets-bd/ctn27","ref-e2c0f6e8dc23e482#streets-bw-current/ctnsilvergarden","ref-eb41593c3161f1a5#streets-bw-current/ctnsilver","ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"],
       "name": "Stulpfield Road · Crome Ditch Close",
       "category": "residential",
       "buildings": {
@@ -1061,7 +1061,7 @@
     "type": "Feature",
     "id": "B800",
     "properties": {
-      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-3424005#streets-at/bridle-way","geograph-5005671#streets-bg/ctnstulp","geograph-5005671#streets-bg/ctnstulp-4x","geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-6982577#streets-ay/east-bridle-return","ref-28cddfa5aa21b34e#streets-ax/salt-aerial","ref-304921469e6b6fee#streets-bo/ctntabrum","ref-3c5c00ab2f3eba88#streets-ax/salt-drive","ref-47c60fd9a876f7bc#streets-bg/ctnstulp2","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn-4x","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-e23dbf43aefb87c9#streets-ax/salt-carport"],
+      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-3424005#streets-at/bridle-way","geograph-5005671#streets-bg/ctnstulp","geograph-5005671#streets-bg/ctnstulp-4x","geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-6982577#streets-ay/east-bridle-return","ref-28cddfa5aa21b34e#streets-ax/salt-aerial","ref-304921469e6b6fee#streets-bo/ctntabrum","ref-3c5c00ab2f3eba88#streets-ax/salt-drive","ref-47c60fd9a876f7bc#streets-bg/ctnstulp2","ref-6ea1c4d49c1eb105#streets-bt/ctnsladwell","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn-4x","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-e23dbf43aefb87c9#streets-ax/salt-carport","ref-f2b33a90df2e0c15#streets-bt/ctnsladwellend","ref-f9ac22888ca3b792#streets-bw-current/gc03-west","ref-f9ac22888ca3b792#streets-bw-current/gc03-west-4x"],
       "name": "Bridle Way · Sladwell Close",
       "category": "residential",
       "buildings": {
@@ -1115,7 +1115,7 @@
     "type": "Feature",
     "id": "B802",
     "properties": {
-      "photoViews": ["ref-3d54aa159bed15c6#streets-bo/ctntabrum7","ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"],
+      "photoViews": ["ref-05199247108aed01#streets-bu/ctnsladwellrear","ref-3d54aa159bed15c6#streets-bo/ctntabrum7","ref-ece8028eedfa8568#streets-bm-current/ctnstulp13","ref-f2b33a90df2e0c15#streets-bt/ctnsladwellend"],
       "name": "Stulpfield Road · Sladwell Close",
       "category": "residential",
       "description": "Mapped housing covers 92% of the block between Stulpfield Road and Sladwell Close, though neither building has a specific use tag.",

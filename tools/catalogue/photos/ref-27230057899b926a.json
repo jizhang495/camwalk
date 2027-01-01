@@ -1,0 +1,48 @@
+{
+  "id": "ref-27230057899b926a",
+  "url": "https://images.squarespace-cdn.com/content/v1/5b125ce189c1724aa3eaf1a7/b14ab12e-c4b9-4f17-a705-d2bb677a6ad2/Fen%2BDitton%2BGallery%2Bfront%2Bphoto.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c81e29c3eb79069d72d74e85e5a93a5558ddf277a3b8d3872cbf32cc213f6719",
+  "width": 1350,
+  "height": 1495,
+  "views": {
+    "streets-bu/fdgside": {
+      "name": "Fen Ditton Gallery, former National School",
+      "targets": [
+        "w211713393"
+      ],
+      "context": [
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Use the plaque, centre sash, pale door surround and west corner at the gateway. The operator’s photograph looks obliquely along the stock brick front. Date unknown. Source credit Fen Ditton Gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3664.8228,-1870.4164],
+        "view": [3654.1429477257516,-1867.781868656433],
+        "heading": 256.1428,
+        "pitch": 0.08542,
+        "vfov": 58.93949,
+        "zoom": 1.3579184244210343,
+        "viewSize": [972,1076],
+        "eyeHeight": 1.2585236479997643,
+        "eyeY": 8.2785
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67c0adec6fdc60b6c33f0f3d9ff6f983afd451ddaa389231900b0bc10ffde94f",
+          "elevation": 7.019976352000235,
+          "absoluteEye": 8.2785
+        },
+        {
+          "version": "after",
+          "sha256": "81b44a33a42684675a1a2f3b21de47a6c0532e5f9fce1e76f50a3c158f7db6c3",
+          "elevation": 7.019976352000235,
+          "absoluteEye": 8.2785
+        }
+      ]
+    }
+  }
+}

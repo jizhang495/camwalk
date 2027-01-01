@@ -1,0 +1,51 @@
+{
+  "id": "ref-f02a1dd2b37af374",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/b49c9a7e-65d4-e146-9d8d-5cfaa6dd27ea",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aaf379e1a0eeaf1ac285a6703358435f6961efd42cebc8f73a92501bd7f454df",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bv/paveentry": {
+      "name": "Pavilion E main entrance",
+      "targets": [
+        "w12861665"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 2024-08-12 at 13:24, Pixel 7, 24 mm equivalent. Fit to both portal jambs and the bands above the flanking ground-floor windows. The bronze sign and hedge are detached from the wall. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1016.95202289,-718.73179455],
+        "view": [-1014.1021677527092,-708.1073733565205],
+        "heading": 164.98465447,
+        "pitch": -0.1512,
+        "rollDeg": -2.1242,
+        "vfov": 57.65020681,
+        "zoom": 1.3943151899904132,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.61285186253488,
+        "eyeY": 6.9479
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4f08db40e721dc74552466c477025590fed61d6c13b1cd2183612248cea5c6ca",
+          "elevation": 5.33504813746512,
+          "absoluteEye": 6.9479
+        },
+        {
+          "version": "after",
+          "sha256": "3bc3e8f71b407a71838380b64e3f909af8b168d9f1ee13746ec2ae0968f0c57d",
+          "elevation": 5.33504813746512,
+          "absoluteEye": 6.9479
+        }
+      ]
+    }
+  }
+}

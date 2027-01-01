@@ -1,0 +1,59 @@
+{
+  "id": "commons-169207721",
+  "url": "https://commons.wikimedia.org/wiki/File:Across_the_Cam_-_geograph.org.uk_-_7881114.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7881114"
+  ],
+  "page": 169207721,
+  "photographer": "John Sutton",
+  "date": "2024-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9a8bceef7b14e26c38c3df4d5c5ae8786bc471017155af521467a686d3fd5b55",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/41/Across_the_Cam_-_geograph.org.uk_-_7881114.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-bw-current/fenlineportal": {
+      "name": "Ditton Meadows, the railway portal above the Chisholm Trail",
+      "targets": [
+        "w4276086",
+        "w208455524",
+        "w34563343",
+        "w311690087"
+      ],
+      "context": [
+        "w1190510316",
+        "w1324475014"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Telephoto estimate from the shared path looking north. Match the portal, repeated crossbeams and overhead equipment above the rising bank. The 19.884 mm SX60 HS frame was cropped square. Estimate the remaining field from the spacing of the two trusses. Sutton 8074346, 17 June 2025, confirms the portal and electrification. The passing train and the foreground railing are context. The 1 m Environment Agency surface returns for TL4560 constrain the two steelwork lines. Their height above the paths is estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2643.67,-1684.93],
+        "view": [2644.639231787768,-1695.8872163317872],
+        "heading": 5.055,
+        "pitch": 0.0408,
+        "vfov": 11.56,
+        "zoom": 7.580511640100351,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 2.308913277685639
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00c9b312ab5ae44357fbc9d81c63554d42286b1dffac8491f4e78b2351a68ccd",
+          "elevation": 0.6889132776856388
+        },
+        {
+          "version": "after",
+          "sha256": "948d9d182200247be5e0413a57a97c48fff5521184935b5d8839ce61f20b636a",
+          "elevation": 0.6889132776856388,
+          "absoluteEye": 2.308913277685639
+        }
+      ]
+    }
+  }
+}

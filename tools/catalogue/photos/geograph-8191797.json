@@ -1,0 +1,53 @@
+{
+  "id": "geograph-8191797",
+  "url": "https://www.geograph.org.uk/photo/8191797",
+  "photographer": "John Sutton",
+  "date": "2025-11-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "475e38db838da55283ab0e99002dff18d3049013c96b0be0f38dc6d618348711",
+  "download": "https://s0.geograph.org.uk/geophotos/08/19/17/8191797_e7189757.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-bu/fdcross": {
+      "name": "Ancient Shepherds across the High Street junction",
+      "targets": [
+        "w211713399"
+      ],
+      "context": [
+        "w3702267",
+        "w211736230",
+        "w211736226"
+      ],
+      "fit": "estimated",
+      "note": "Fit the east gable, flues and pale sign on the left and the roof of No. 4 opposite. The temporary scaffold and street crossing are context.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3825.6004,-1810.8932],
+        "view": [3815.9113198515815,-1816.1010523286984],
+        "heading": 298.2579,
+        "pitch": 0.06775,
+        "vfov": 30.2564,
+        "zoom": 2.8382852333747777,
+        "viewSize": [1120,800],
+        "eyeHeight": 1.495016986584666,
+        "eyeY": 9.0731
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4068abc64d42bf491f575c1dd3958597e6be6ba8e19732b6cb7f4065c3424a6",
+          "elevation": 7.578083013415334,
+          "absoluteEye": 9.0731
+        },
+        {
+          "version": "after",
+          "sha256": "65ab05dab211cd0866fa3bd6c776bc86b81179975ecfa3792e4533c1a59706f6",
+          "elevation": 7.578083013415334,
+          "absoluteEye": 9.0731
+        }
+      ]
+    }
+  }
+}

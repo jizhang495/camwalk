@@ -1,0 +1,85 @@
+{
+  "id": "ref-e9041a19129ce567",
+  "url": "https://www.edlanta.com/appdata/pics/e_b_p/csvpa-accommodation-brochure-40_49401085032_o.jpg",
+  "aliases": [
+    "https://www.edlanta.com/pansionni-uchilishta/CSVPA"
+  ],
+  "date": "2017-04-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d8733a3c3be5b1e9f5dc6eca7d36deb26a70fd5fe3ff485f11897494725257e6",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-bu/csvpa-front": {
+      "name": "Bridge House · Cambridge School of Visual & Performing Arts",
+      "targets": [
+        "w1288750541"
+      ],
+      "cameraBlock": "B465-U1",
+      "fit": "estimated",
+      "note": "EXIF date. The photograph shows the original 2017 banners and the principal school doorway. Framing prioritises the doorway and oriel on the narrow street opposite the Union. The extreme edges of the wide-angle photograph deviate from the mapped wall, particularly towards No. 15. The promotional graphics are historical. Source credit CSVPA accommodation brochure, via EDLANTA.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [98.79,-522.319],
+        "view": [92.6589475566664,-531.4519182596305],
+        "heading": 326.126,
+        "pitch": 0.29927,
+        "vfov": 97.142,
+        "zoom": 0.677180294485246,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6343412994146336,
+        "eyeY": 3.95
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e33983820e8a02ecb1a404aea4d4c018e651795943f38c06ca4b77111312279",
+          "elevation": 2.3156587005853666,
+          "absoluteEye": 3.95
+        },
+        {
+          "version": "after",
+          "sha256": "c91e8e13e02f4df74847f777e2c76a04cc7eaac60b88b155d69f31cb8d9d8f92",
+          "elevation": 2.3156587005853666,
+          "absoluteEye": 3.95
+        }
+      ]
+    },
+    "streets-bu/csvpa-door-4x": {
+      "name": "Bridge House · glazed door and lobby · 4×",
+      "targets": [
+        "w1288750541"
+      ],
+      "role": "support",
+      "cameraBlock": "B465-U1",
+      "status": "Zoom control",
+      "note": "From the same point as the broad 2017 view, enlarged to check the arched joinery, name plaque, steps, iron rail and the lobby visible through the closed door. Source credit CSVPA accommodation brochure, via EDLANTA.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [98.79,-522.319],
+        "view": [91.92927514790088,-530.9172820670055],
+        "heading": 321.413,
+        "pitch": 0.00272,
+        "vfov": 31.633,
+        "zoom": 2.708698476909351,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6343412994146336,
+        "eyeY": 3.95
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "efe357e95966b2a7479656aa444b16613e0b4b239fa973ac7a6272add747c5eb",
+          "elevation": 2.3156587005853666,
+          "absoluteEye": 3.95
+        },
+        {
+          "version": "after",
+          "sha256": "a64e2b590807f3339e4ab7d0846045b12f0945aad1df76a065b7a2aaf21f9a35",
+          "elevation": 2.3156587005853666,
+          "absoluteEye": 3.95
+        }
+      ]
+    }
+  }
+}

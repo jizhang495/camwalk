@@ -500,6 +500,7 @@
     "type": "Feature",
     "id": "B807",
     "properties": {
+      "photoViews": ["ref-1a57ac5028725f2c#streets-bw-current/pai1","ref-ae1c9b697299b671#streets-bw-current/pai2","ref-b439818a77e28af5#streets-bw-current/pai3"],
       "name": "Winchmore Drive",
       "category": "residential",
       "buildings": {
@@ -586,6 +587,7 @@
     "type": "Feature",
     "id": "B808-U2",
     "properties": {
+      "photoViews": ["geograph-6531699#streets-bt/pah4","geograph-6531700#streets-bt/pah3","geograph-6531703#streets-bt/pah1","geograph-7010160#streets-bu/pad1","geograph-7017476#streets-bu/pad3","geograph-7017477#streets-bu/pad2","ref-1a57ac5028725f2c#streets-bw-current/pai1","ref-ae1c9b697299b671#streets-bw-current/pai2","ref-f4b20f4648813c5a#streets-bu/pad4"],
       "name": "High Street and Winchmore Drive",
       "category": "residential",
       "description": "Houses on the High Street and buildings near the eastern entrance to Trumpington Hall.",
@@ -1693,7 +1695,7 @@
     "type": "Feature",
     "id": "B845",
     "properties": {
-      "photoViews": ["ref-7ee68c8fcc7497b8#streets-bd/kestrelhop","ref-b828d37dc8b1865e#streets-bd/kestrelprimary","ref-d0f7a34a2d36477f#streets-bc/kestrelshop","ref-d0f7a34a2d36477f#streets-bc/kestrelshop-4x"],
+      "photoViews": ["geograph-7675765#streets-bu/porterjunction","geograph-7675770#streets-bu/horneteast","geograph-7675770#streets-bu/horneteast-4x","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-7ee68c8fcc7497b8#streets-bd/kestrelhop","ref-b165a07e3e62db59#streets-bu/porter2","ref-b828d37dc8b1865e#streets-bd/kestrelprimary","ref-d0f7a34a2d36477f#streets-bc/kestrelshop","ref-d0f7a34a2d36477f#streets-bc/kestrelshop-4x"],
       "name": "Trumpington Meadows homes",
       "category": "residential",
       "description": "Homes around Kestrel Rise, Osprey Drive and Deacon Drive surround the school, Park and Ride and distribution centre. The shop with apartments on Kestrel Rise and the homes at 13–23 Dove Drive have separate blocks.",
@@ -2024,7 +2026,7 @@
     "type": "Feature",
     "id": "B847",
     "properties": {
-      "photoViews": ["geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest","ref-770c6f45986b63a0#streets-bq-current/britanniadoor","ref-f82b587f81b59ce5#streets-bq-current/britanniaeast"],
+      "photoViews": ["geograph-7675770#streets-bu/horneteast","geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest","ref-616588e1054cd9ea#streets-bu/ospreyyard","ref-645ddb245cea4866#streets-bu/osprey140","ref-65aee82ab30db251#streets-bu/osprey151","ref-67fb54d6e65272bb#streets-bu/osprey145","ref-770c6f45986b63a0#streets-bq-current/britanniadoor","ref-a80937d6fda6ce4a#streets-bu/osprey149","ref-b7860124aa815cca#streets-bu/osprey146","ref-f82b587f81b59ce5#streets-bq-current/britanniaeast","ref-f837f468023b641c#streets-bu/osprey142"],
       "name": "Avocet Road · Britannia Walk",
       "category": "residential",
       "buildings": {
@@ -2082,6 +2084,7 @@
     "type": "Feature",
     "id": "B848",
     "properties": {
+      "photoViews": ["geograph-7675765#streets-bu/porterjunction","geograph-7675765#streets-bu/porterjunction-4x","geograph-7675770#streets-bu/horneteast","geograph-7675770#streets-bu/horneteast-4x","ref-645ddb245cea4866#streets-bu/osprey140","ref-65aee82ab30db251#streets-bu/osprey151","ref-67fb54d6e65272bb#streets-bu/osprey145","ref-a80937d6fda6ce4a#streets-bu/osprey149","ref-b7860124aa815cca#streets-bu/osprey146","ref-f837f468023b641c#streets-bu/osprey142"],
       "name": "Porter Road · Osprey Drive",
       "category": "residential",
       "buildings": {
@@ -2112,6 +2115,7 @@
     "type": "Feature",
     "id": "B849",
     "properties": {
+      "photoViews": ["geograph-7675765#streets-bu/porterjunction","geograph-7675765#streets-bu/porterjunction-4x","ref-b165a07e3e62db59#streets-bu/porter2","ref-cd17695c236f7690#streets-bu/porter1"],
       "name": "Porter Road",
       "category": "residential",
       "description": "This group includes 26 residential footprints around Porter Road. Median residential footprints range from 37 to 40 m² across the original blocks.",
@@ -2224,7 +2228,7 @@
     "type": "Feature",
     "id": "B851",
     "properties": {
-      "photoViews": ["geograph-7675772#streets-br-current/foresterwest","geograph-7675921#streets-br-current/forestermeadow"],
+      "photoViews": ["geograph-7675770#streets-bu/horneteast","geograph-7675770#streets-bu/horneteast-4x","geograph-7675772#streets-br-current/foresterwest","geograph-7675921#streets-br-current/forestermeadow","ref-616588e1054cd9ea#streets-bu/ospreyyard"],
       "name": "Forester Road · Osprey Drive",
       "category": "residential",
       "buildings": {
@@ -2264,6 +2268,7 @@
     "type": "Feature",
     "id": "B853",
     "properties": {
+      "photoViews": ["geograph-7675774#streets-bv/oxbowbend","geograph-7675774#streets-bv/oxbowbend-4x","ref-09c1fcd8b0736795#streets-bv/oxbownine","ref-524ba0913551c4b7#streets-bv/oxbowseven"],
       "name": "Oxbow Place · Forester Road",
       "category": "residential",
       "buildings": {
@@ -2295,7 +2300,7 @@
     "type": "Feature",
     "id": "B855",
     "properties": {
-      "photoViews": ["geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675772#streets-br-current/foresterwest","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/avocetmeadow-4x","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest"],
+      "photoViews": ["geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675772#streets-br-current/foresterwest","geograph-7675774#streets-bv/oxbowbend","geograph-7675774#streets-bv/oxbowbend-4x","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/avocetmeadow-4x","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","ref-09c1fcd8b0736795#streets-bv/oxbownine","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest","ref-450b56f8a45a9a24#streets-bv/oxbowshepherd","ref-524ba0913551c4b7#streets-bv/oxbowseven","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-7f7ce39c5abfd2ff#streets-bv/oxbowgallery","ref-e16408f569eea75f#streets-bv/oxbowgreen"],
       "name": "Harston-Trumpington cycleway · Jupiter Way",
       "category": "residential",
       "buildings": {

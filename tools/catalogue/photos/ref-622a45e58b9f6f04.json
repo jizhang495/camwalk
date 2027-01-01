@@ -1,0 +1,49 @@
+{
+  "id": "ref-622a45e58b9f6f04",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ed1074bd-e178-48b6-a2b3-24419d37fe85",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/953487449/90727092/953487449be28ee3ee0484c9c3a109bd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fe3e6c9e371fd2c79aacf823de2db9d39b1af1fbc3193b47321d4f3f0856147",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-br-next/osp32": {
+      "name": "Sweetpea Way · Tinted boarding and curved balconies",
+      "targets": [
+        "w262298759",
+        "w262298758"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Match the dark entrance bay with its low mailbox, projecting curved balconies and roofline against the darker bay at the right. The brick wing with stacked balconies at left is seen only in part. Source credit 32 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [67.45678,-3158.564242],
+        "view": [78.39014821426983,-3157.3553336117448],
+        "heading": 96.309595,
+        "pitch": 0.125164,
+        "vfov": 60.17068,
+        "zoom": 1.3244894658371773,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649990253813254,
+        "eyeY": 8.525802
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66d0b2f946f1941101f0e90d46c160f7cf8a0ee70deee4e384c711a4ec057236",
+          "elevation": 6.860802974618675,
+          "absoluteEye": 8.525802
+        },
+        {
+          "version": "after",
+          "sha256": "3c84c70e8d04d9d0d5e5042af7cbb602eae65649f9bdeaab48fa762c02439943",
+          "elevation": 6.860802974618675,
+          "absoluteEye": 8.525802
+        }
+      ]
+    }
+  }
+}

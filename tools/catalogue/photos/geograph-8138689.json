@@ -1,0 +1,84 @@
+{
+  "id": "geograph-8138689",
+  "url": "https://www.geograph.org.uk/photo/8138689",
+  "photographer": "Stephen Craven",
+  "date": "2025-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0d0a6d4eb3e6e278044b715cd181807f77217f01a9d49ae682a74d0a922bd804",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-bs-next/wbp-centre": {
+      "name": "East entrance and clock of the Chancellor’s Centre, Wolfson College",
+      "targets": [
+        "w137260097"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Looking west along the approach to W staircase. Approximate camera position from the two brick towers, side door, dome and lantern. The college guide confirms the door. Vehicles and the arrangement of cycles vary. Source credit Stephen Craven / Wolfson College: Chancellor’s Centre / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1165.858,639.156],
+        "view": [-1176.808326931301,638.1118064845901],
+        "heading": 275.4471,
+        "pitch": 0.1151,
+        "vfov": 22.4376,
+        "zoom": 3.8686218571221094,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.6200086392402646,
+        "eyeY": 7.075275
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4899024ae32f29092a59f5ebe1d7849ad39b4bb71d5ecb94b4976d6d284c7563",
+          "elevation": 5.455266360759736,
+          "absoluteEye": 7.075275
+        },
+        {
+          "version": "after",
+          "sha256": "ed37cc90bf233fc86f3e2d39fe9ea38f5b0b228e495fa06dbdafce94056f132c",
+          "elevation": 5.455266360759736,
+          "absoluteEye": 7.075275
+        }
+      ]
+    },
+    "streets-bs-next/wbp-centre-4x": {
+      "name": "East entrance and clock of the Chancellor’s Centre, Wolfson College at 4×",
+      "targets": [
+        "w137260097"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Central 4× crop from the same camera. Check the tall middle glazing and stepped northern pier. Source credit Stephen Craven / Wolfson College: Chancellor’s Centre / Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1165.858,639.156],
+        "view": [-1176.808326931301,638.1118064845901],
+        "heading": 275.4471,
+        "pitch": 0.1151,
+        "vfov": 5.6776,
+        "zoom": 15.47436120308382,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.6200086392402646,
+        "eyeY": 7.075275
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd080f96f8916212ee56d818ae4e2145fa5b570977a8be0fef4c7187d49d35c6",
+          "elevation": 5.455266360759736,
+          "absoluteEye": 7.075275
+        },
+        {
+          "version": "after",
+          "sha256": "c6f639b422beccd797b67bbeb49a80836fc38664d3d2ec98355d8765803dde3a",
+          "elevation": 5.455266360759736,
+          "absoluteEye": 7.075275
+        }
+      ]
+    }
+  }
+}

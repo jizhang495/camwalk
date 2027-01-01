@@ -1,0 +1,82 @@
+{
+  "id": "ref-9c7306d749a778b5",
+  "url": "https://www.staffordhouse.com/wp-content/uploads/2026/02/SHI-Brochure-2027.pdf#page=11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "888eb920c656c03b16a8d2f13ef231ec9d9217bac7169a030e810248c78f8a57",
+  "width": 525,
+  "height": 334,
+  "views": {
+    "streets-bu/rcs-school": {
+      "name": "No. 15 · Stafford House Cambridge",
+      "targets": [
+        "w1288750538",
+        "w1288750542"
+      ],
+      "cameraBlock": "B465",
+      "fit": "estimated",
+      "note": "The undated Cambridge photograph in the school’s 2027 brochure shows the arched door, address panel, blue hanging sign and café bench. The doorway is open for the photograph. The October 2025 British Council inspection confirms card access to the street entrances, retained here. Source credit Stafford House International · 2027 brochure, p. 11.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [92.301,-515.039],
+        "view": [81.38215218669447,-513.7052974732449],
+        "heading": 263.036,
+        "pitch": 0.09263,
+        "vfov": 35.844,
+        "zoom": 2.3725749259816977,
+        "viewSize": [1176,748],
+        "eyeHeight": 1.3379061313569425,
+        "eyeY": 4.03
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd2fa3e4025a591fd6c31a846a747b6429ee07a7f47288d81e98768048f20ca8",
+          "elevation": 2.6920938686430578,
+          "absoluteEye": 4.03
+        },
+        {
+          "version": "after",
+          "sha256": "abd063e9acc829b6944e008590ed545af856a0fa89b0e52963830782ec4c6b96",
+          "elevation": 2.6920938686430578,
+          "absoluteEye": 4.03
+        }
+      ]
+    },
+    "streets-bu/rcs-school-4x": {
+      "name": "No. 15 · lintel, sign and reception · 4×",
+      "targets": [
+        "w1288750538"
+      ],
+      "role": "support",
+      "cameraBlock": "B465",
+      "status": "Zoom control",
+      "note": "Look at the raised surround, lettering, sign and the upper part of the closed door from the same point. Source credit Stafford House International · 2027 brochure, p. 11.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [92.301,-515.039],
+        "view": [81.5083730830509,-517.1648420053112],
+        "heading": 281.143,
+        "pitch": 0.16477,
+        "vfov": 9.245,
+        "zoom": 9.49035570133729,
+        "viewSize": [1176,748],
+        "eyeHeight": 1.3379061313569425,
+        "eyeY": 4.03
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f84eed63d3bcf9feabb0c541c03e2f88084ae11435b58d924a78114eeb3901b3",
+          "elevation": 2.6920938686430578,
+          "absoluteEye": 4.03
+        },
+        {
+          "version": "after",
+          "sha256": "b06472483d3cfcba1528904ed9eba774c1cfb7ae623119587ff8c9e04290e26d",
+          "elevation": 2.6920938686430578,
+          "absoluteEye": 4.03
+        }
+      ]
+    }
+  }
+}

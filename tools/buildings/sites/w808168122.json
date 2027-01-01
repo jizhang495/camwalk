@@ -12,5 +12,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The fall to the footway is estimated. The image does not show the rear."]
+  "issues": ["The fall to the footway is estimated. The image does not show the rear."],
+  "photoViews": [
+    "ref-8409e5b6b7242bff#streets-bu/elfleda-14"
+  ]
 }

@@ -1,0 +1,92 @@
+{
+  "id": "ref-056606cf8fab7a76",
+  "url": "https://www.onthemarket.com/details/19416322/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19416322/1627972073/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0897719d5d042d7468cc3b8d360f753af83e987582efef77b6ede6b92dd87444",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bv/anu-mansion-park": {
+      "name": "Petersfield Mansions, park elevation",
+      "targets": [
+        "w134555065"
+      ],
+      "context": [
+        "w3986801"
+      ],
+      "cameraBlock": "G058",
+      "fit": "estimated",
+      "note": "Undated listing photo facing across Petersfield. Fitted to three stair bays, the bow windows and the raised central section. The lens and the photographer’s position in the park are estimates. This retained park elevation provides context for the changes at the Mill Road end. Source credit OnTheMarket · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1012.078,156.674],
+        "view": [1022.8286408275909,159.0028885323552],
+        "heading": 102.223,
+        "pitch": 0.02991,
+        "rollDeg": 0.573,
+        "vfov": 60.415,
+        "zoom": 1.3180028947505928,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7179996948242184,
+        "eyeY": 9.518
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5439631e16edda9269656f40e9f0cc424ad135aaf76c4c3942a2c7537af4b50c",
+          "elevation": 7.800000305175782,
+          "absoluteEye": 9.518
+        },
+        {
+          "version": "after",
+          "sha256": "42e454de8355905198fd693d83abe47bb6f9509353b3c770888456e25eb5cf43",
+          "elevation": 7.800000305175782,
+          "absoluteEye": 9.518
+        }
+      ]
+    },
+    "streets-bv/anu-mansion-park-4x": {
+      "name": "Petersfield Mansions, park elevation (4×)",
+      "targets": [
+        "w134555065"
+      ],
+      "role": "support",
+      "context": [
+        "w3986801"
+      ],
+      "cameraBlock": "G058",
+      "status": "Zoom control",
+      "note": "Undated listing photo facing across Petersfield. Fitted to three stair bays, the bow windows and the raised central section. The lens and the photographer’s position in the park are estimates. This retained park elevation provides context for the changes at the Mill Road end. Detail crop from the same eye. Source credit OnTheMarket · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1012.078,156.674],
+        "view": [1022.2695982359996,160.8130005310422],
+        "heading": 112.103,
+        "pitch": 0.08341,
+        "rollDeg": 0.573,
+        "vfov": 16.562,
+        "zoom": 5.2720738299406325,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7179996948242184,
+        "eyeY": 9.518
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e99d41433d7571d62725c3c0e3ecefb02376812baeb1c1d1c6f2fab0e1f77057",
+          "elevation": 7.800000305175782,
+          "absoluteEye": 9.518
+        },
+        {
+          "version": "after",
+          "sha256": "c7980d99e54d27d762cebf5f497cda0da43da461ede670b42951d386c40122e3",
+          "elevation": 7.800000305175782,
+          "absoluteEye": 9.518
+        }
+      ]
+    }
+  }
+}

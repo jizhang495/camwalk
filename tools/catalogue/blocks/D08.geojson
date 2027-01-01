@@ -59,7 +59,7 @@
     "type": "Feature",
     "id": "B159",
     "properties": {
-      "photoViews": ["geograph-8381249#streets-bq-current/fdsunday","ref-4084901734eca7e1#streets-bq-current/fdharvest","ref-8d1d692dada0959c#streets-bq-current/fdlode"],
+      "photoViews": ["geograph-8381249#streets-bq-current/fdsunday","ref-0f1524985453c6da#streets-bu/fdapril-4x","ref-4084901734eca7e1#streets-bq-current/fdharvest","ref-8d1d692dada0959c#streets-bq-current/fdlode","ref-d37106a1903fda15#streets-bu/fdruby"],
       "name": "Green End · Wright's Close",
       "category": "residential",
       "buildings": {
@@ -869,7 +869,7 @@
     "type": "Feature",
     "id": "B183",
     "properties": {
-      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-6169491#streets-bm-current/fdgrassey","geograph-6169491#streets-bq-current/fdlowroofs-4x","geograph-8381249#streets-bq-current/fdsunday","ref-0f1524985453c6da#streets-bq-current/fdapril","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
+      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-6169491#streets-bm-current/fdgrassey","geograph-6169491#streets-bq-current/fdlowroofs-4x","geograph-8381249#streets-bq-current/fdsunday","ref-0f1524985453c6da#streets-bq-current/fdapril","ref-0f1524985453c6da#streets-bu/fdapril-4x","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
       "name": "Green End",
       "category": "residential",
       "buildings": {
@@ -1061,7 +1061,7 @@
     "type": "Feature",
     "id": "B237",
     "properties": {
-      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293906#streets-bo/fdwillys","geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8381029#streets-bo/fdjetties","ref-0a6b527c41394f73#streets-bo/fdno2","ref-4d987df8c5a9c176#streets-bo/fdbakery","ref-cf1bbeb2a4fd977e#streets-bo/fdrow","ref-edbd91497bf19e84#streets-bo/fdlink"],
+      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293906#streets-bo/fdwillys","geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7346129#streets-bw-current/fdwalled","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8381029#streets-bo/fdjetties","ref-0a6b527c41394f73#streets-bo/fdno2","ref-27ce703908dc211f#streets-bw-current/fdjasmine","ref-4afbbc7aa7ccdfe1#streets-bw-current/fdclunch","ref-4d987df8c5a9c176#streets-bo/fdbakery","ref-a5293c8c42545b42#streets-bw-current/fdmusgrave","ref-cf1bbeb2a4fd977e#streets-bo/fdrow","ref-edbd91497bf19e84#streets-bo/fdlink"],
       "name": "Church Street & Stanbury Close",
       "category": "residential",
       "description": "This group retains the houses around Church Street and Stanbury Close. The narrow piece beside open land to the north has been removed.",
@@ -1310,7 +1310,7 @@
     "type": "Feature",
     "id": "B284",
     "properties": {
-      "photoViews": ["geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x"],
+      "photoViews": ["geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7346129#streets-bw-current/fdwalled","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-8191797#streets-bu/fdcross","ref-1172f5a3d8950f38#streets-bu/fdspub","ref-27230057899b926a#streets-bu/fdgside","ref-27ce703908dc211f#streets-bw-current/fdjasmine","ref-4afbbc7aa7ccdfe1#streets-bw-current/fdclunch","ref-5159c8971f81324a#streets-bu/fdgnov","ref-5ef62caeb06f0342#streets-bu/fdgdoor","ref-6dd05d9fced009ad#streets-bu/fdgnovsq","ref-844fc9715f7e580e#streets-bu/fdsroom","ref-a5293c8c42545b42#streets-bw-current/fdmusgrave"],
       "name": "Fen Ditton High Street · Ditton Lane",
       "category": "residential",
       "buildings": {
@@ -1626,7 +1626,7 @@
     "type": "Feature",
     "id": "B321",
     "properties": {
-      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6237082#streets-ah/waterstreet-bank"],
+      "photoViews": ["commons-131559009#streets-bw-current/fenlinejetty","geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6237082#streets-ah/waterstreet-bank"],
       "name": "Stourbridge Common",
       "category": "green",
       "buildings": {
@@ -4474,7 +4474,7 @@
     "type": "Feature",
     "id": "G003",
     "properties": {
-      "photoViews": ["geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8210210#streets-ai/fen-view-white"],
+      "photoViews": ["commons-169207721#streets-bw-current/fenlineportal","geograph-7111934#streets-bt/dittonpondwalk","geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8074346#streets-bt/dittonriders","geograph-8210210#streets-ai/fen-view-white"],
       "name": "Ditton Meadows",
       "category": "green",
       "description": "The common is mostly meadow grassland. The block includes adjoining woodland and gardens. Two infiltration basins by the railway are mapped separately.",

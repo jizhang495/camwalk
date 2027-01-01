@@ -1,0 +1,57 @@
+{
+  "id": "ref-56342c090344e9b3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/65189257-538d-426b-ad64-bb7cc78db4a2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/26fbe3695/66953027/26fbe3695ea60571c90930ccd3044a5e_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1de50e2b7a5428975e814d5ed3c34127758d28481bd7955fc891bad06f991738",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-bu/elfleda-44": {
+      "name": "Elfleda Road · Side annex and brick arch",
+      "targets": [
+        "w430080397",
+        "w168721696"
+      ],
+      "context": [
+        "w808168133",
+        "w168721688",
+        "w168721698",
+        "w430080427",
+        "w3752203"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The leftmost extension has a tall white casement below the felt cap. The opposite half of the pair is visible past a parked vehicle. A narrow alley continues beside the annex. The listing shows August 2017. The photograph is undated. Estimated lens height 1.52 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2867.48781909486,-808.8187660561323],
+        "view": [2859.9428718692557,-800.8141566738545],
+        "heading": 223.30676624808652,
+        "pitch": 0.046753522208768716,
+        "rollDeg": -0.19463338214921308,
+        "vfov": 50.11367197797653,
+        "zoom": 1.6412853629811412,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.5151743438341922,
+        "eyeY": 6.852308776384388
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b928fa2e18265296c9b051be95a35000f6330c11ae878344814457b49de0d39b",
+          "elevation": 5.3371344325501955,
+          "absoluteEye": 6.852308776384388
+        },
+        {
+          "version": "after",
+          "sha256": "e7704b3eca3162faad178c87a46a90d55816096ad346233e90820fe27392dde0",
+          "elevation": 5.3371344325501955,
+          "absoluteEye": 6.852308776384388
+        }
+      ]
+    }
+  }
+}

@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The right half is cropped. The garden division and side wall are inferred."]
+  "issues": ["The right half is cropped. The garden division and side wall are inferred."],
+  "photoViews": [
+    "ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11"
+  ]
 }

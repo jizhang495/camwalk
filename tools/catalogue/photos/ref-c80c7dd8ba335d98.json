@@ -1,0 +1,55 @@
+{
+  "id": "ref-c80c7dd8ba335d98",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3e7dcd10-2fe4-46b5-970b-a429fcc82ca7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/283798762/41178203/283798762f0eba47b88cf095df3b3adc_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ccad0d98c3ea205c5f27e7124e4dd1f72b53dfad13f9c164219d778836780a7c",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-21": {
+      "name": "Stanesfield Road · Shared hoods and the central passage",
+      "targets": [
+        "w168706430"
+      ],
+      "context": [
+        "w430080146",
+        "w430080458",
+        "w168706444",
+        "w3752198"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The long footprint covers four homes. The view fits the second entrance, from beside the leftmost door, and includes a gate to the central passage. Exact divisions are inferred. The old sale board is omitted. The listing shows September 2013. The photograph is undated. Estimated lens height 1.67 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2811.729550034057,-703.3964538881683],
+        "view": [2817.622420380259,-712.6848379824472],
+        "heading": 32.3924469311811,
+        "pitch": 0.07401782805027644,
+        "rollDeg": -0.2787204611364188,
+        "vfov": 55.936668148354265,
+        "zoom": 1.4450582930056637,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.6115948517794765,
+        "eyeY": 4.9104760943577475
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "844cbb95d29e7e4b375e19155f3e63297847d05682fdf078b1b72c99b0471e1c",
+          "elevation": 3.298881242578271,
+          "absoluteEye": 4.9104760943577475
+        },
+        {
+          "version": "after",
+          "sha256": "d8d3d3a17f85f07e669655c6daae483379cbc81c336e5d76dc54f6e7d044146b",
+          "elevation": 3.288689267651363,
+          "absoluteEye": 4.9104760943577475
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-7e9f86a7bcc724a4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d308832e7/90629649/d308832e79c3257dd6267391002912c1_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c31b81a74e079c3912b5c26d576d96eb340225ee1c8a25fa3b0b562821a66041",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-97": {
+      "name": "The dark tiled bay roof of 97 Green End Road",
+      "targets": [
+        "w130125961",
+        "w430102659",
+        "w130125962"
+      ],
+      "context": [
+        "w49061987",
+        "w430102662",
+        "w430102657"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The July 2026 rental listing looks past the high dividing hedge and shows the tiled roof over a single bay. Camera position estimated from the two main eaves, the corner quoins and the gap to No. 95. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2119.7106,-2183.3835],
+        "view": [2109.9789112570406,-2188.5112903828217],
+        "heading": 297.7855,
+        "pitch": 0.11822,
+        "vfov": 62.5692,
+        "zoom": 1.2627956676509136,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.393075198866427
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90644aee1e51c11dca3c40d89cffbf83d3c6af4368dfb22cf0a451cff9d2f68b",
+          "elevation": 2.773075198866427
+        },
+        {
+          "version": "after",
+          "sha256": "30b98852418bde0c9bd75992769ae78af05e6fe16b14dca05daa3a7bf8f37109",
+          "elevation": 2.773075198866427,
+          "absoluteEye": 4.393075198866427
+        }
+      ]
+    }
+  }
+}

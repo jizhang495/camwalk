@@ -1,0 +1,55 @@
+{
+  "id": "ref-8409e5b6b7242bff",
+  "url": "https://www.rightmove.co.uk/house-prices/details/996552e5-f1d8-4460-964f-99d6fa9e7fbb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e3b320d02/150106838/e3b320d023bd9b781c031feb1de108ef_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2187d47e75f350f31e1675be45a982ab114e04e9d087913d548a02121ce07be5",
+  "width": 654,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-14": {
+      "name": "Elfleda Road · Gabled bay and green side gate",
+      "targets": [
+        "w808168122",
+        "w168719511"
+      ],
+      "context": [
+        "w808168121",
+        "w168719515",
+        "w51946807"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The right half and a small part of the adjoining gable are visible. The door head, coping, front corner and casement set the fitted width. The sloping drive and perspective correction leave the position less certain. The listing shows March 2025. The photograph is undated. Estimated lens height 2.22 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2608.519225434873,-890.0461237984068],
+        "view": [2607.453445871807,-900.9943708691918],
+        "heading": 354.4399438754274,
+        "pitch": 0.11425180859458783,
+        "rollDeg": 0.1565166225675106,
+        "vfov": 35.86659700091427,
+        "zoom": 2.370977955485825,
+        "viewSize": [1200,802],
+        "eyeHeight": 2.2151477305234826,
+        "eyeY": 6.714196960275324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "55b09708541d7c965b227cc0950ca1b4cc9f707e7ed20a6f2a46c952c59526f4",
+          "elevation": 4.499049229751842,
+          "absoluteEye": 6.714196960275324
+        },
+        {
+          "version": "after",
+          "sha256": "64ac61777f3e5997fda284b3fe3e938d6ddf4348500b6e76629d780da2ab5deb",
+          "elevation": 4.499049229751842,
+          "absoluteEye": 6.714196960275324
+        }
+      ]
+    }
+  }
+}

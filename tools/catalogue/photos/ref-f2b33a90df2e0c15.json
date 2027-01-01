@@ -1,0 +1,56 @@
+{
+  "id": "ref-f2b33a90df2e0c15",
+  "url": "https://www.onthemarket.com/details/16832257/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16832257/1553164097/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f0ed2c20ba166faf8af8f58e26ac39105e720929ec571b8754d8a3f25f7a6f28",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bt/ctnsladwellend": {
+      "name": "Sladwell Close at the Stulpfield footpath corner",
+      "targets": [
+        "w179424801"
+      ],
+      "context": [
+        "w4159703",
+        "w4159706",
+        "w1143906119",
+        "w1143906126",
+        "w179424791"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "The footpath return, long verge, stepped houses beyond and roof setback behind the left neighbour locate this eastern gable. The listing number conflicts with mapped address positions so identification is by building group only. Fit to gable, chimney, porch and windows. The raised camera is estimated at 2.11 m above the local ground. Exposure date unknown. Source credit Bidwells, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1858.32822,2755.87204],
+        "view": [-1860.8493981375827,2745.164861996503],
+        "heading": 346.75014,
+        "pitch": -0.02279,
+        "rollDeg": -0.01112,
+        "vfov": 52.6585,
+        "zoom": 1.550574808078365,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.108693790467978,
+        "eyeY": 15.51841
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70bda7e7ca3e1c057da4e4518ac273b12972da73544a9c7774d9542141878ae1",
+          "elevation": 13.409716209532021,
+          "absoluteEye": 15.51841
+        },
+        {
+          "version": "after",
+          "sha256": "61dc5d24a84c05dff69ab437a898b44c29e76e0ed0a1a0c59643dcedfa11f4b3",
+          "elevation": 13.409716209532021,
+          "absoluteEye": 15.51841
+        }
+      ]
+    }
+  }
+}

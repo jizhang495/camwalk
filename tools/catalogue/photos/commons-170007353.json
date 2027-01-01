@@ -1,0 +1,89 @@
+{
+  "id": "commons-170007353",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_College_of_Visual_Arts_-_geograph.org.uk_-_7906597.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7906597"
+  ],
+  "page": 170007353,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aaa054295224e56da849c26501ee27cfe1c7c9ef7785df6f43f128fc19f4b38f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cambridge_College_of_Visual_Arts_-_geograph.org.uk_-_7906597.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bu/csvpa-round": {
+      "name": "Bridge House · looking towards the Round Church",
+      "targets": [
+        "w1288750541"
+      ],
+      "cameraBlock": "B465-U1",
+      "fit": "estimated",
+      "note": "The July 2023 photograph shows the school board and name beside the door, without the two large 2017 banners. Perspective fitted to the oriel, entrance, wooden relief and first brick arch. The gap to the Union limits the camera setback, particularly affecting the second arch at the right. Source credit N Chadwick · Cambridge College of Visual Arts · Geograph 7906597 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [103.334,-526.301],
+        "view": [92.43937451212585,-527.8199257647966],
+        "heading": 277.937,
+        "pitch": 0.32,
+        "vfov": 76.486,
+        "zoom": 0.9735942742318501,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.464303145468234,
+        "eyeY": 3.675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56380c17026ee449e85357187fd0b8d1af8cf8895897f7bae26f4c261978c8c9",
+          "elevation": 2.210696854531766,
+          "absoluteEye": 3.675
+        },
+        {
+          "version": "after",
+          "sha256": "73c8e110a4b40686cd0bb264053f2bcd732937b6ccb7fb391adfdb2d78247a35",
+          "elevation": 2.210696854531766,
+          "absoluteEye": 3.675
+        }
+      ]
+    },
+    "streets-bu/csvpa-round-4x": {
+      "name": "Bridge House · oriel return, school board and soffit · 4×",
+      "targets": [
+        "w1288750541"
+      ],
+      "role": "support",
+      "cameraBlock": "B465-U1",
+      "status": "Zoom control",
+      "note": "Close view from the same point. Compare the glazed return, light soffit, name board and reclaimed brick around the entrance. Source credit N Chadwick · Cambridge College of Visual Arts · Geograph 7906597 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [103.334,-526.301],
+        "view": [92.33533900947793,-526.4726287142877],
+        "heading": 270.894,
+        "pitch": 0.1721,
+        "vfov": 22.293,
+        "zoom": 3.8943659712956205,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.464303145468234,
+        "eyeY": 3.675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e310e510f5636abf763c8e3067e23f0c11271fc7c1194b000789235d44ebef15",
+          "elevation": 2.210696854531766,
+          "absoluteEye": 3.675
+        },
+        {
+          "version": "after",
+          "sha256": "49a2a4f0325be94bb3777345f99f89eab2f4201a7db7e96044985b72b3aa2c7f",
+          "elevation": 2.210696854531766,
+          "absoluteEye": 3.675
+        }
+      ]
+    }
+  }
+}

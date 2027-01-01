@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The front door and the drive are only partly seen."]
+  "issues": ["The front door and the drive are only partly seen."],
+  "photoViews": [
+    "ref-c688fd2575e7c715#streets-bu/elfleda-54"
+  ]
 }

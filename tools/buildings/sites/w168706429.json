@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["Only part of the lower opening is visible. The door follows the neighbouring pair."]
+  "issues": ["Only part of the lower opening is visible. The door follows the neighbouring pair."],
+  "photoViews": [
+    "ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37"
+  ]
 }

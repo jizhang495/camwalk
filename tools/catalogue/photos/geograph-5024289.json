@@ -1,0 +1,100 @@
+{
+  "id": "geograph-5024289",
+  "url": "https://commons.wikimedia.org/wiki/File:Apartments_on_Fen_Causeway_-_geograph.org.uk_-_5024289.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5024289"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eec92908fdcbe63202e6b73c196cc24bd915673631ecec942d748fdfadd50781",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Apartments_on_Fen_Causeway_-_geograph.org.uk_-_5024289.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bu/fen-door": {
+      "name": "Causewayside east entrance and clipped garden",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "context": [
+        "w53456163",
+        "w1491873540",
+        "w1494372473"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "A second March frame taken along the north footway, square to the eastern wing. Fit by the right end, cap, narrow stair windows and red double doors. The adjacent private passage is retained at its mapped position.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-222.186936,661.585821],
+        "view": [-220.46502522652315,650.7214285508943],
+        "heading": 9.005968,
+        "pitch": 0.091231,
+        "vfov": 49.55397,
+        "zoom": 1.6624011567607806,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6159404810909699,
+        "eyeY": 4.380732
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "511cf3f5e004e5a1b8a1bb91f90906fe37ca3aa4530a0ce2dbd3a690640e6108",
+          "elevation": 2.76479151890903,
+          "absoluteEye": 4.380732
+        },
+        {
+          "version": "after",
+          "sha256": "18dfe7fc80f1746bd3aac70ca49cbb2c646e37288b0c89e2abe0dd8534ae76f9",
+          "elevation": 2.76479151890903,
+          "absoluteEye": 4.380732
+        }
+      ]
+    },
+    "streets-bu/fen-door-4x": {
+      "name": "Causewayside east entrance and clipped garden · 4×",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "role": "support",
+      "context": [
+        "w53456163",
+        "w1491873540",
+        "w1494372473"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "A second March frame taken along the north footway, square to the eastern wing. Fit by the right end, cap, narrow stair windows and red double doors. The adjacent private passage is retained at its mapped position.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-222.186936,661.585821],
+        "view": [-221.60012888991093,650.601484087125],
+        "heading": 3.057958,
+        "pitch": 0.055625,
+        "vfov": 13.164993,
+        "zoom": 6.649604775650014,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6159404810909699,
+        "eyeY": 4.380732
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a4ad726835e53cb5dc0cb40d061552dbac04f3c07fcf18a502b2a0399e0621c",
+          "elevation": 2.76479151890903,
+          "absoluteEye": 4.380732
+        },
+        {
+          "version": "after",
+          "sha256": "a114a5fda5c7facc204692494594d89651d910e1e011d5a96e7a5ebd4f438589",
+          "elevation": 2.76479151890903,
+          "absoluteEye": 4.380732
+        }
+      ]
+    }
+  }
+}

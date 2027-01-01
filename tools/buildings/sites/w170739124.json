@@ -29,5 +29,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-fd67a2455f75febf#streets-bu/hursttwo",
+    "ref-fd67a2455f75febf#streets-bu/hursttwo-4x"
+  ]
 }

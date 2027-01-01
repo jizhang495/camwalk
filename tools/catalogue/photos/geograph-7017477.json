@@ -1,0 +1,56 @@
+{
+  "id": "geograph-7017477",
+  "url": "https://commons.wikimedia.org/wiki/File:Sole_%5E_Duck_-_Trumpington_-_geograph.org.uk_-_7017477.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7017477"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "577cb774b509d82a73f688032fdbeb02a0e97a0443536940b1dca806d3b60ec9",
+  "width": 1200,
+  "height": 1600,
+  "views": {
+    "streets-bu/pad2": {
+      "name": "Sole & Duck, south wall beside Winchmore Drive",
+      "targets": [
+        "w178831293"
+      ],
+      "context": [
+        "w45132758",
+        "w4079892"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "28 October 2021, Geograph 7017477. The closer field checks the hipped roof against its two pots and the sign on roughcast. This is a second framing of the same approach. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-324.046,3049.68],
+        "view": [-324.9105811996948,3038.71402994035],
+        "heading": 355.492,
+        "pitch": 0.11936,
+        "rollDeg": -0.334,
+        "vfov": 54.269,
+        "zoom": 1.4972645713488713,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.8187866255044884,
+        "eyeY": 13.655
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71ee7ec8c79e76f94b2201fbb1f345194163181ce0ae75d26923930db2cb7394",
+          "elevation": 11.836213374495511,
+          "absoluteEye": 13.655
+        },
+        {
+          "version": "after",
+          "sha256": "5cd654bb93eb6f88972fc632bb30afeae06ac7f4b88e96f6c0b3387026d94938",
+          "elevation": 11.836213374495511,
+          "absoluteEye": 13.655
+        }
+      ]
+    }
+  }
+}

@@ -17,5 +17,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["A marketing caption obscures one corner. Timber colour varies between the two views."]
+  "issues": ["A marketing caption obscures one corner. Timber colour varies between the two views."],
+  "photoViews": [
+    "ref-3a38f473546d266f#streets-bu/stanesfield-44"
+  ]
 }

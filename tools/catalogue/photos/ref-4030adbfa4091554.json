@@ -1,0 +1,51 @@
+{
+  "id": "ref-4030adbfa4091554",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/1414a6002/116728052/1414a6002a12dc265957daa17e9c898d_max_656x437.jpg",
+  "date": "2021-11-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1188d63fa75c9538abe9870ca9dd20d0d3a7203b1ebf3f5f2dfffba189e351f1",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/gc10-lawn": {
+      "name": "10 Bridle Way · back lawn",
+      "targets": [
+        "w201629952",
+        "w201629955"
+      ],
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal, 18 November 2021. The property was sold in April 2022. Longer private-garden comparison aligned to the upper windows and chimney tops. The sheds, low timber fence and lattice determine garden depth. The right-hand gable belongs to No. 12. Source credit No. 10 Bridle Way sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2047.42262,2464.88209],
+        "view": [-2050.115441469468,2475.547394146323],
+        "heading": 194.17013,
+        "pitch": 0.033,
+        "rollDeg": 0.76777,
+        "vfov": 37.79619,
+        "zoom": 2.241421911707181,
+        "viewSize": [655,437],
+        "eyeHeight": 2.461671119914053,
+        "eyeY": 13.53553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b7f2f216d04afa41fdf1a45ab194ceb20e53bf2112901ef56735b63be0ef52a",
+          "elevation": 11.073858880085947,
+          "absoluteEye": 13.53553
+        },
+        {
+          "version": "after",
+          "sha256": "4fa37305e2d46a38119340669b4c58b12f2d925486b8d56c35d498367f158cb8",
+          "elevation": 11.073858880085947,
+          "absoluteEye": 13.53553
+        }
+      ]
+    }
+  }
+}

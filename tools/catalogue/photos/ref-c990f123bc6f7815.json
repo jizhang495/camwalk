@@ -1,0 +1,56 @@
+{
+  "id": "ref-c990f123bc6f7815",
+  "url": "https://www.rightmove.co.uk/house-prices/details/687f02b8-36cb-425e-98fb-608d96fc8a2f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/883b4599f/99374459/883b4599f9b39b97e3833e97d2dac0d6_max_656x437.jpg"
+  ],
+  "date": "2020-10-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba69e18777276accc51d7b74e881aa6d540390007cb2f24aee7354f115c39290",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-93": {
+      "name": "The shallow porch and neighbours of 93 Green End Road",
+      "targets": [
+        "w130125962",
+        "w430102659",
+        "w430102657"
+      ],
+      "context": [
+        "w49061987",
+        "w130125952",
+        "w130125961",
+        "w430102662"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The camera looks past the hedge of No. 91 and the timber fence of No. 97. EXIF records 21 October 2020 as the camera date. The 2022 and 2026 views to the left take precedence for the garden boundaries. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2124.0961,-2201.5218],
+        "view": [2113.36863255293,-2199.0883986413974],
+        "heading": 257.2194,
+        "pitch": 0.17144,
+        "vfov": 58.3082,
+        "zoom": 1.375556431898372,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.419999828338623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75308c8a43afe2e47a8efb5cecec3252743e67fd648b4d12cf08780dc7d4d31b",
+          "elevation": 2.799999828338623
+        },
+        {
+          "version": "after",
+          "sha256": "bca365a01e4e347a289aed6152fc0d601c9cb04c7e028bd5530e3adc9e3c7a04",
+          "elevation": 2.799999828338623,
+          "absoluteEye": 4.419999828338623
+        }
+      ]
+    }
+  }
+}

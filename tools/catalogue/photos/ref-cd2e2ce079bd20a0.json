@@ -1,0 +1,56 @@
+{
+  "id": "ref-cd2e2ce079bd20a0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/54563860-d173-4254-a4c5-7a0b0c83ef76",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/249a7f41e/149729915/249a7f41e3172f0a8b496df4eb5c901b_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "300c71106b6f3ee6409cb93bf35826a83fce00ef6c2fb00f8f37d831952ec012",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bu/elfleda-57": {
+      "name": "Elfleda Road · Roof lights and steep gable above a dark door",
+      "targets": [
+        "w168721683",
+        "w430080448"
+      ],
+      "context": [
+        "w430080440",
+        "w168721699",
+        "w430080382",
+        "w3752203"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The narrow gable and run of roof lights distinguish the later loft work. The arches, canted faces, gate piers and pickets provide positioning points. The hedge conceals the far corner. The listing shows November 2025. The photograph is undated. Estimated lens height 1.90 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2840.4492577210967,-814.1721235998622],
+        "view": [2838.917627046122,-825.0649702193404],
+        "heading": 351.9961783287022,
+        "pitch": 0.05073573791447859,
+        "rollDeg": -0.4829528502923165,
+        "vfov": 53.914050254932725,
+        "zoom": 1.5087605331717346,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.9032272548674474,
+        "eyeY": 7.1896252155163
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f75f48c96a22a0b62cf220e740773a894dbe9f0c0f9bff3f48ac7bf051b1050d",
+          "elevation": 5.286397960648853,
+          "absoluteEye": 7.1896252155163
+        },
+        {
+          "version": "after",
+          "sha256": "b8dd2994491647ed2c56f6c00c686c803dc42c79e7beea1de2959db06a3de769",
+          "elevation": 5.286397960648853,
+          "absoluteEye": 7.1896252155163
+        }
+      ]
+    }
+  }
+}

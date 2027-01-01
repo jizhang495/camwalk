@@ -1,0 +1,56 @@
+{
+  "id": "ref-ba3d1b18bc771155",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dc376e84-50a2-40f6-bbcd-038ba32192a8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/54ee79d07/140362412/54ee79d077e69844d50fa5a3554cc5f7_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6d1eb24d5e739e279c52a02fd777f4fb79a6ff7a3a447113aeeb9a879e5db6ab",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-29": {
+      "name": "Stanesfield Road · Projecting casement below the central stack",
+      "targets": [
+        "w430080265",
+        "w168706444"
+      ],
+      "context": [
+        "w168706435",
+        "w430080293",
+        "w168707201",
+        "w3752198"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The gate, canopy, shared chimney, low box and right end of the roof constrain this pair. The lower left wall is largely hidden by a clipped hedge. The listing shows February 2024. The photograph is undated. Estimated lens height 1.68 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2855.5853500478906,-704.3290244197541],
+        "view": [2849.4205034633064,-713.439165285215],
+        "heading": 325.91372645115325,
+        "pitch": 0.10887379155028477,
+        "rollDeg": 0.24212553429692615,
+        "vfov": 39.62689809050647,
+        "zoom": 2.12976400565987,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.6832994492009279,
+        "eyeY": 5.134818587944534
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "51b27e79b7c21b15abf69ff58db7fa94197026be34c128400ec5f748241c70e9",
+          "elevation": 3.451519138743606,
+          "absoluteEye": 5.134818587944534
+        },
+        {
+          "version": "after",
+          "sha256": "0fbbb90471d275902b2c88eab0919c3055a212f230a27f13439425fdcc6a2d7a",
+          "elevation": 3.451519138743606,
+          "absoluteEye": 5.134818587944534
+        }
+      ]
+    }
+  }
+}

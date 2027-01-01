@@ -1,0 +1,51 @@
+{
+  "id": "ref-f912db216d064565",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/322393ea-3ad6-d447-b2f0-055dc79bfcf4",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "394a73f0af920780bc74f65fa481928c9ef8527c6d143f6798e1b5ec0f4648b3",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bv/pavepark": {
+      "name": "Faulkes Institute for Geometry from the car park",
+      "targets": [
+        "w12861665"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 2024-08-13 at 10:28, Pixel 7, 24 mm equivalent. Fit to the north entrance, continuous stone courses, open upper vents and lantern. Oblique piers and roof overhang constrain approximate camera range. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1020.93790698,-727.07764765],
+        "view": [-1019.8304200471237,-716.1335408936901],
+        "heading": 174.22163447,
+        "pitch": 0.20892,
+        "rollDeg": 1.35357,
+        "vfov": 54.20049916,
+        "zoom": 1.4994723065411175,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.5119333471058223,
+        "eyeY": 7.20985
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed989dbfa1bd68858b014135a201e0437625c9aa78781f89163fe6ec4bf10627",
+          "elevation": 5.697916652894178,
+          "absoluteEye": 7.20985
+        },
+        {
+          "version": "after",
+          "sha256": "6bbe8fa9b94c91d28166aad63f27d3a2b81a1332b18520ba735c834358c7f31a",
+          "elevation": 5.697916652894178,
+          "absoluteEye": 7.20985
+        }
+      ]
+    }
+  }
+}

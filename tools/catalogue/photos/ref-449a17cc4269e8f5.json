@@ -1,0 +1,51 @@
+{
+  "id": "ref-449a17cc4269e8f5",
+  "url": "https://media.rightmove.co.uk/property-photo/86c0a7108/737018261328625/86c0a710865771c71da9c3b395287e7f.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/properties/737018261328625",
+    "https://search.savills.com/property-detail/gb0405l353274"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e924577aaeaf604a10d5682569185fc01f2e13e1ec340e879f0473f2c928a806",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bv/cy-418-foyer": {
+      "name": "418 Cambridge Science Park, private reception",
+      "targets": [
+        "w32554651"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "The 2026 letting photograph shows a dark tiled lobby, red stairwell, revolving door and four chairs. The camera follows this interior view. Dimensions and position within the recess are estimates. Access remains private. Source credit Savills, 418 Cambridge Science Park letting on Rightmove, photograph 0060.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1371.95,-3546.34],
+        "view": [1379.8161811756058,-3538.6508392062237],
+        "heading": 134.348,
+        "pitch": -0.006,
+        "rollDeg": 0.006,
+        "vfov": 71.055,
+        "zoom": 1.0746613459874048,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7386535912156091,
+        "eyeY": 8.669
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "225e4810cbe14981a2f8f29d90635090f11b884b106212648eaeda216091a40b",
+          "elevation": 6.930346408784391,
+          "absoluteEye": 8.669
+        },
+        {
+          "version": "after",
+          "sha256": "be98be56dc5b28923f3def7c96aff2f0351c908465a7bb35ccd397556b363902",
+          "elevation": 6.930346408784391,
+          "absoluteEye": 8.669
+        }
+      ]
+    }
+  }
+}

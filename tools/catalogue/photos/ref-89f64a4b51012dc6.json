@@ -1,0 +1,81 @@
+{
+  "id": "ref-89f64a4b51012dc6",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ee6d5f4c3dfb00f325c6657fbd37020e677a493e7ee624e5df8ed9b4491067bb",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bv/wbp-west-c": {
+      "name": "Wolfson College, C to G across West Court",
+      "targets": [
+        "w137260110"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "The five staircases on the east side share paired student windows and recessed doors. Fit from the first three thresholds, window sills and two near piers. Tree positions and the lens are estimates. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 14.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1142.143,583.879],
+        "view": [-1151.3368177316584,589.9183472757447],
+        "heading": 236.6994,
+        "pitch": 0.00263,
+        "vfov": 32.7285,
+        "zoom": 2.613172197963737,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6200020951058862,
+        "eyeY": 7.206984
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "61565693d676f93389dccbc1b290567d4a2944017c40197eed434bf19603a5ee",
+          "elevation": 5.586981904894114,
+          "absoluteEye": 7.206984
+        },
+        {
+          "version": "after",
+          "sha256": "1a127ba713f3a50057f4a3c7230017ca76e36f3c37c62c8372851a0a9980cc4b",
+          "elevation": 5.586981904894114,
+          "absoluteEye": 7.206984
+        }
+      ]
+    },
+    "streets-bv/wbp-west-c-4x": {
+      "name": "Wolfson College, C to G across West Court at 4×",
+      "targets": [
+        "w137260110"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Same camera at 4×. The college image is 354 pixels wide and cannot resolve the smaller fittings. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 14.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1142.143,583.879],
+        "view": [-1151.3368177316584,589.9183472757447],
+        "heading": 236.6994,
+        "pitch": 0.00263,
+        "vfov": 8.3971,
+        "zoom": 10.452626951656367,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6200020951058862,
+        "eyeY": 7.206984
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c5c3f9ea19f5938f794ff03c6af58d1ac50c00106255fcac729f8eb96523ea1c",
+          "elevation": 5.586981904894114,
+          "absoluteEye": 7.206984
+        },
+        {
+          "version": "after",
+          "sha256": "a16427fa93e3de8a49cb9faddb0cb14845b192634a2664c06f2fbbf1a5ce4b4b",
+          "elevation": 5.586981904894114,
+          "absoluteEye": 7.206984
+        }
+      ]
+    }
+  }
+}

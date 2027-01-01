@@ -113,6 +113,7 @@
     "type": "Feature",
     "id": "B609-03",
     "properties": {
+      "photoViews": ["geograph-4040435#streets-bv/anu-mill-arch","geograph-4040435#streets-bv/anu-mill-arch-4x"],
       "name": "Mortimer Road (Gonville & Caius College)",
       "category": "college",
       "group": "Gonville & Caius College",

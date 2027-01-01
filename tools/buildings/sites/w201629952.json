@@ -54,5 +54,12 @@
       "description": "Environment Agency TL4055, 1 m composite. The ridge of the pair is about 7.6 m high with higher returns at the stacks. The roof and the footprint are offset. The shared pitch is aligned to the mapped houses."
     }
   ],
-  "photoViews": ["ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"]
+  "photoViews": [
+    "ref-4030adbfa4091554#streets-bw-current/gc10-lawn",
+    "ref-5b4c3e005f72c3ba#streets-bw-current/gc10-threshold",
+    "ref-a2fe3b6c9e0a25c5#streets-bw-current/gc10-paving",
+    "ref-a2fe3b6c9e0a25c5#streets-bw-current/gc10-paving-4x",
+    "ref-d6c7bc8420e9cb27#streets-bw-current/gc10-gable",
+    "ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"
+  ]
 }

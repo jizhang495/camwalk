@@ -1,0 +1,106 @@
+{
+  "id": "geograph-7675774",
+  "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675774"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c9c164f7a99b49fc1c6521c69af3381724ff5264436c8251fa6005a6e548eaab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Oxbow_Place_-_geograph.org.uk_-_7675774.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bv/oxbowbend": {
+      "name": "Oxbow Place towards the red garage front",
+      "targets": [
+        "w860629825",
+        "w953104321",
+        "w995663273",
+        "w995663272",
+        "w995663271"
+      ],
+      "context": [
+        "w953103447",
+        "w995663269",
+        "w838298602",
+        "w953166607"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "The long garden wall and two street plates lead to the row of solar panels and dark sectional doors. The fit uses the rear of the end house on the left, both garage corners and the two roofs at the end of the street. Paving levels and lens roll are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1031.543,4194.574],
+        "view": [-1023.1241672521361,4187.494222096457],
+        "heading": 49.938,
+        "pitch": -0.00976,
+        "rollDeg": 0,
+        "vfov": 49.087,
+        "zoom": 1.6803634287580285,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.2055268880724874,
+        "eyeY": 12.79
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2e67fed1102c35edffcee3ba3d6409e0c74db69adc257b6057fc8586d912f34",
+          "elevation": 11.584473111927512,
+          "absoluteEye": 12.79
+        },
+        {
+          "version": "after",
+          "sha256": "5d2c1be29eeb32341c1593257b5d3b9eb76ac1f355a4640a08bee4e72fa01958",
+          "elevation": 11.584473111927512,
+          "absoluteEye": 12.79
+        }
+      ]
+    },
+    "streets-bv/oxbowbend-4x": {
+      "name": "Oxbow Place towards the red garage front (4×)",
+      "targets": [
+        "w860629825",
+        "w953103447"
+      ],
+      "role": "support",
+      "context": [
+        "w838298602",
+        "w995663269",
+        "w995663271"
+      ],
+      "cameraBlock": "B855",
+      "status": "Zoom control",
+      "note": "Detail from the same position. The curtain panels between the upper casements, strip of dark tiles, garage doors and bin positions are estimated from the street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1031.543,4194.574],
+        "view": [-1022.9164483982737,4187.748854766178],
+        "heading": 51.6497,
+        "pitch": 0.04724,
+        "rollDeg": 0,
+        "vfov": 13.0255,
+        "zoom": 6.721444025229096,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.2055268880724874,
+        "eyeY": 12.79
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a45f6948ef4154d2b70d4634762a43ef961dc79bcfea882a349322ff8fbcdcd",
+          "elevation": 11.584473111927512,
+          "absoluteEye": 12.79
+        },
+        {
+          "version": "after",
+          "sha256": "f12cc1b5f1f447fae1472466b2fdc9648126ac30bcfe01de8c125b0827720352",
+          "elevation": 11.584473111927512,
+          "absoluteEye": 12.79
+        }
+      ]
+    }
+  }
+}

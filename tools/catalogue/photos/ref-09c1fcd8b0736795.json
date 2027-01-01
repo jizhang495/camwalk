@@ -1,0 +1,57 @@
+{
+  "id": "ref-09c1fcd8b0736795",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/5ve_5I3urU-ENcL4ZlfaEQ.pdf#page=1",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/5ve_5I3urU-ENcL4ZlfaEQ.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68c00a6a64e3e6c9dc9e79983e740dfc6124d1a22a189246a98a5737e73fd793",
+  "width": 1100,
+  "height": 778,
+  "views": {
+    "streets-bv/oxbownine": {
+      "name": "9 Forester Road",
+      "targets": [
+        "w953104317",
+        "w953104316",
+        "w953104315"
+      ],
+      "role": "support",
+      "context": [
+        "w838298602",
+        "w837853506",
+        "w953103446"
+      ],
+      "cameraBlock": "B855",
+      "status": "Detail control",
+      "note": "Towards 5 and 7, with the edge of the previous group beyond. The whole first page is shown. The photo reaches every margin and a title band lies over the closest drive. Roof lines and the outer window stacks constrain the pitch. Source credit Redmayne Arnold & Harris · 9 Forester Road, page 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1049.771,4157.643],
+        "view": [-1044.3254579147463,4148.0854861288235],
+        "heading": 29.673,
+        "pitch": 0.23201,
+        "rollDeg": 0,
+        "vfov": 54.652,
+        "zoom": 1.4850149863691902,
+        "viewSize": [1100,778],
+        "eyeHeight": 1.5365705765485842,
+        "eyeY": 13.044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a291c0128a7e6dc561335792a5c94366603d245828aa1a92497bea7cdac7f194",
+          "elevation": 11.507429423451416,
+          "absoluteEye": 13.044
+        },
+        {
+          "version": "after",
+          "sha256": "4a573d129171daf7a3c69b3e0118c5c4a14a23aaeaa07f65cb4db6a1c6a361d1",
+          "elevation": 11.507429423451416,
+          "absoluteEye": 13.044
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-be542edd4988b829",
+  "url": "https://www.rightmove.co.uk/house-prices/details/12669d8e-e862-4620-9841-bcbeb455ff59",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/eb9151a18/143140349/eb9151a187d234c702790a4d681b30ba.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "442042f5ac3a2316120e876a7691dcb10d8ec71a2c2c7592d5dfd7f0b87b7e91",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bs-next/ocir59": {
+      "name": "Circus Drive · black doors under shallow steel canopies",
+      "targets": [
+        "w262269418",
+        "w262269417",
+        "w262269416",
+        "w262269415"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The service lane gives a close view of the white rendered arc. Fit against the four sets of tall ground windows and small framed lights over doors. The top course at the first two houses is already outside the photograph. Source credit 59 Circus Drive, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [104.87344,-3219.233318],
+        "view": [110.23208348735226,-3209.626812913578],
+        "heading": 150.846608,
+        "pitch": 0.116924,
+        "vfov": 41.888274,
+        "zoom": 2.0047953545334263,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649993690821514,
+        "eyeY": 8.799437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75f671c51d0a39f0315c0595c2bf6c46c09ec92be3a0ca708e3c427e97b69aff",
+          "elevation": 7.134437630917848,
+          "absoluteEye": 8.799437
+        },
+        {
+          "version": "after",
+          "sha256": "99ef42dc11779f94b75185a99e0d28589dba207a5c0e181bdab41f03ba049722",
+          "elevation": 7.134437630917848,
+          "absoluteEye": 8.799437
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ref-fa806eb39736bc6e",
+  "url": "https://www.onthemarket.com/details/17778159/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1ee0af66776eb0b484ff6f1835576bbf941b41a3f7bcf5e693b640031d130de0",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bu/pgi-west": {
+      "name": "Gildenhowe, from the path west of No. 1",
+      "targets": [
+        "w1127507056",
+        "w1127507057",
+        "w1127507058",
+        "w1127507059",
+        "w1127507060",
+        "w1127507061"
+      ],
+      "context": [
+        "w585442405",
+        "w906215726"
+      ],
+      "cameraBlock": "B236",
+      "fit": "estimated",
+      "note": "Link only. The agency dates the house to 2024 and does not date the exposure. This elevated wide view fits the end wall, repeated garage heads, recessed loggias and folded zinc wall of the eight-house terrace. The camera height is estimated at 3.94 m above the road. Vertical correction and the projection of the nearest top corner are uncertain. The first three houses are clearest. Six houses can be assessed from this end. The two farther homes have insufficient coverage. Source credit Savills Cambridge via OnTheMarket, 1 Gildenhowe, Front.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2096.3319,-1972.4286],
+        "view": [-2099.036433927159,-1983.0909400919707],
+        "heading": 345.76694,
+        "pitch": 0.09463,
+        "vfov": 64.51573,
+        "zoom": 1.2157698374796695,
+        "viewSize": [1280,853],
+        "eyeHeight": 3.9434868614911984,
+        "eyeY": 22.1497
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "488b6efef8235495de1c4ee072df239ff9d2b42d9149bbe3c3dfa251f813bc68",
+          "elevation": 18.2062131385088,
+          "absoluteEye": 22.1497
+        },
+        {
+          "version": "after",
+          "sha256": "587464e5d42a66495bbe042dd4c90becd752a2a48fac9ff30c3c57f6f6aa5065",
+          "elevation": 18.2062131385088,
+          "absoluteEye": 22.1497
+        }
+      ]
+    },
+    "streets-bu/pgi-west-4x": {
+      "name": "Gildenhowe, loggia at No. 1, 4×",
+      "targets": [
+        "w1127507056",
+        "w1127507057"
+      ],
+      "role": "support",
+      "context": [
+        "w585442405",
+        "w906215726"
+      ],
+      "cameraBlock": "B236",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the loggia, garage opening and neighbouring parapet from the elevated west view. Exposure date unknown. The nearest corner shows some perspective correction. Source credit Savills Cambridge via OnTheMarket, 1 Gildenhowe, Front.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2096.3319,-1972.4286],
+        "view": [-2099.036433927159,-1983.0909400919707],
+        "heading": 345.76694,
+        "pitch": 0.09463,
+        "vfov": 17.933122,
+        "zoom": 4.863079411452525,
+        "viewSize": [1280,853],
+        "eyeHeight": 3.9434868614911984,
+        "eyeY": 22.1497
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea1a7ccb0a18ff892a68b1ed2b7a74a422e2d572116175ca2dd73d6b91e34d7a",
+          "elevation": 18.2062131385088,
+          "absoluteEye": 22.1497
+        },
+        {
+          "version": "after",
+          "sha256": "ac2cc2f18b8680362c9df960d96d85087260fb261ec70b3181526de1bfddc6e7",
+          "elevation": 18.2062131385088,
+          "absoluteEye": 22.1497
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ref-c688fd2575e7c715",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b372bd3c-f7a0-4c0f-ba2a-5c17b1905aa5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5d9e93175/128946026/5d9e93175916c881d84ec2a4df98f4f1_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d3b4e75dce8afa72082465a2667c807155b43a229fd7e04ee4a4509b1f40fc8",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-bu/elfleda-54": {
+      "name": "Elfleda Road · The red gate and paired white bays",
+      "targets": [
+        "w430080427",
+        "w168721698"
+      ],
+      "context": [
+        "w168721689",
+        "w168721684",
+        "w430080397",
+        "w3752203"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The gate, eaves and projecting white window set the camera. The low angle favours the height of the door and bricks over the partly hidden roof. The agent also describes the 1930s pair and front parking. The listing shows March 2023. The photograph is undated. Estimated lens height 1.37 m above game terrain. No private access implied. Source credit Radcliffe & Rust via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2855.445877287266,-811.7339179813944],
+        "view": [2863.4605620813377,-819.2681616495853],
+        "heading": 46.769799993538925,
+        "pitch": -0.015465826171809376,
+        "rollDeg": -0.043300072022252487,
+        "vfov": 67.42179549597431,
+        "zoom": 1.1500843356118073,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.3663140607378654,
+        "eyeY": 6.6828448791913955
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce6d4d23e0e5b06738a2d24382d726e87ed87933faa9ce27867701c4f44e1c5a",
+          "elevation": 5.31653081845353,
+          "absoluteEye": 6.6828448791913955
+        },
+        {
+          "version": "after",
+          "sha256": "c8c11c9033a61368b36f72490c3b001078ef69baf44cb3c99c8a775b7b94f2ae",
+          "elevation": 5.31653081845353,
+          "absoluteEye": 6.6828448791913955
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-2da76a98aca3acc0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/38ddceac-85f7-41a1-a312-2ef1fa64a0a3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/13549abef/67684678/13549abefcc6f9de475b3c6a97974240_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c09aacb932a139fc44f0d0043f3154c1592b2dfbf57c5af69b735a53a753009",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-47": {
+      "name": "Stanesfield Road · Curved drive and low hedge on the east pair",
+      "targets": [
+        "w168706439",
+        "w430080411"
+      ],
+      "context": [
+        "w168706434",
+        "w3752198"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The door, bay lights, utility wing and narrow curving path set this composition. The tree hides part of the end gable. The older marketing board is omitted. The listing shows January 2019. The photograph is undated. Estimated lens height 1.58 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2930.9578456160566,-714.1560403172555],
+        "view": [2924.9586088384744,-723.3760814281459],
+        "heading": 326.9490118433091,
+        "pitch": 0.005014942716645275,
+        "rollDeg": -0.4763170723063981,
+        "vfov": 57.24331518024906,
+        "zoom": 1.4061123566408784,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.5249802791088927,
+        "eyeY": 5.738862774776089
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "51edeb6243b871f8b0aad8ecffd2cdb20ec37a416ed7a35d352b722ef8d47367",
+          "elevation": 4.213882495667196,
+          "absoluteEye": 5.738862774776089
+        },
+        {
+          "version": "after",
+          "sha256": "fffb7631ede4f8a65d7969d8058127e4a06c6b537349339373f63c1dd1f94c8a",
+          "elevation": 4.198973933451214,
+          "absoluteEye": 5.738862774776089
+        }
+      ]
+    }
+  }
+}

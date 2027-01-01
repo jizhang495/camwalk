@@ -1,0 +1,53 @@
+{
+  "id": "ref-e16408f569eea75f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7fd5a818-6159-4b92-9117-bec08a3b8b99",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6df4511b3/172544501/6df4511b3bf7e33186f33d4729d81dc2_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ecfb3e977bdc9afa36397669ac5b4468654f936b019be4738a8a5a8b2786914",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bv/oxbowgreen": {
+      "name": "196 Osprey Drive from the green",
+      "targets": [
+        "w995663269"
+      ],
+      "role": "support",
+      "context": [
+        "w500805698"
+      ],
+      "cameraBlock": "B855",
+      "status": "Detail control",
+      "note": "Southern return of the L-shaped apartment block. The three-storey wing rises at the corner. The camera in the green lies beyond the last mapped frontage. The neighbouring block to the right lies beyond this study. Source credit Rightmove · 196 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-975.936,4220.875],
+        "view": [-975.9957074205174,4209.8751620455605],
+        "heading": 359.689,
+        "pitch": 0.04168,
+        "rollDeg": 0,
+        "vfov": 51.599,
+        "zoom": 1.5873274628681522,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.1128408136367796,
+        "eyeY": 13.114
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48033c0823e364347898343f5128d2a84721d227397d3e82e97b7831cc1f9d7e",
+          "elevation": 12.001159186363221,
+          "absoluteEye": 13.114
+        },
+        {
+          "version": "after",
+          "sha256": "80163ff91193468084f0064baff476bd46555031c4ec34de1394372dad71f324",
+          "elevation": 12.001159186363221,
+          "absoluteEye": 13.114
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-759f2990884ec6c8",
+  "url": "https://www.cambridgenetwork.co.uk/sites/default/files/styles/article_main/public/_ASTEX%20building%20front%20logo.jpg?itok=fk_OXgyg",
+  "aliases": [
+    "https://www.cambridgenetwork.co.uk/news/taiho-and-astex-extend-strategic-oncology-collaboration-msd"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f9b889f1e6dd6413d3b96783dfd0d744d86e3ddcf76aabfc8393401bdf653394",
+  "width": 679,
+  "height": 400,
+  "views": {
+    "streets-bu/cy-436-court": {
+      "name": "436 Cambridge Science Park, entrance and stair",
+      "targets": [
+        "w32554657"
+      ],
+      "role": "support",
+      "context": [
+        "w53017273",
+        "w691067458"
+      ],
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "Published on 13 January 2021. The 2024 view takes precedence for signs and planting. Fitted to the two brick bays, main entrance and exposed steel stair. Source credit Cambridge Network, Astex Pharmaceuticals.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1505.28,-3627.6],
+        "view": [1515.4649390952472,-3631.75535986722],
+        "heading": 67.805,
+        "pitch": 0.182,
+        "rollDeg": 0.98,
+        "vfov": 39.817,
+        "zoom": 2.118735266733507,
+        "viewSize": [1086,640],
+        "eyeHeight": 3.7089996957778926,
+        "eyeY": 10.405
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "218b901d31084545dc69fc00ab85cb481c6927c686298d6f492c2d9f1b97cf2b",
+          "elevation": 6.696000304222107,
+          "absoluteEye": 10.405
+        },
+        {
+          "version": "after",
+          "sha256": "f45965f1c9ca24953b2458f3bf8a386de7d1c51e450d7476a6054077b42d302f",
+          "elevation": 6.696000304222107,
+          "absoluteEye": 10.405
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-0d61b34cd1598232",
+  "url": "https://www.rightmove.co.uk/house-prices/details/81fe7933-aa81-4680-b8c6-717584d603c0",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9d8fa19f0/53066392/9d8fa19f0f512908d40bbe42a2139537.jpg"
+  ],
+  "date": "2016-04-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "78eb36b0642da1315f5b33face149a50e1982355decd947cf57c2be2e739938b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bs-next/ocir65": {
+      "name": "Circus Drive · the white arc below the slate roofs",
+      "targets": [
+        "w262269415",
+        "w262269414",
+        "w262269413",
+        "w262269411"
+      ],
+      "context": [
+        "w262269410"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. Fit against the small squared lights and four chimney stacks. Differing offsets along the curved terrace and the position of young planting give some uncertainty. The view of no. 59 guides changes to the grass strip and parking layout. Source credit 65 Circus Drive, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [92.388523,-3198.893378],
+        "view": [101.40280128496117,-3192.5891899475005],
+        "heading": 124.967242,
+        "pitch": 0.195084,
+        "vfov": 49.370088,
+        "zoom": 1.6694362632028832,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650041934297963,
+        "eyeY": 8.8454
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2f1b27b62824ed0ac61a62d5ec53db699f76ad4aaff6622b7866954098671669",
+          "elevation": 7.180395806570203,
+          "absoluteEye": 8.8454
+        },
+        {
+          "version": "after",
+          "sha256": "f9a9409bb2d6d2798316da1f84654f28835f3aa0446cac0d4feecfe86164edff",
+          "elevation": 7.180395806570203,
+          "absoluteEye": 8.8454
+        }
+      ]
+    }
+  }
+}

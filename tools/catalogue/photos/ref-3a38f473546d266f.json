@@ -1,0 +1,58 @@
+{
+  "id": "ref-3a38f473546d266f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0bbec070-9ca1-463a-83c3-4db3b65972d9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/affb54142/72397744/affb54142509c3c73429b9d179457454_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "23da8cc276eea083918885e337f9926516d3ed440620c8d435dc8af8ce97fc04",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-44": {
+      "name": "Stanesfield Road · Timber panel and paired entrances at the court",
+      "targets": [
+        "w613056125",
+        "w613056124"
+      ],
+      "context": [
+        "w613056127",
+        "w613056126",
+        "w613056123",
+        "w613056122",
+        "w613056121",
+        "w375366248"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "One pair in the newer close. The post-and-rail boundary, central timber boards and roof shaft distinguish the built houses. A second view from 46 supports the offset between this pair and its neighbours. The listing shows October 2019. The photograph is undated. Estimated lens height 2.04 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2890.57006934613,-668.7587926620621],
+        "view": [2890.2184850851913,-657.7644128019945],
+        "heading": 181.8316114287344,
+        "pitch": 0.11646381011645555,
+        "rollDeg": -0.23641865088688305,
+        "vfov": 35.823486511147095,
+        "zoom": 2.374026338261922,
+        "viewSize": [1200,799],
+        "eyeHeight": 2.0382947935243747,
+        "eyeY": 6.010927943882367
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee6ad7571f8835cac4fe3926e6fb4b491615cf171e55abfdaf8cc30b98904d12",
+          "elevation": 3.972633150357992,
+          "absoluteEye": 6.010927943882367
+        },
+        {
+          "version": "after",
+          "sha256": "fddbad7abb9a3cef03f8f4cdf912d0355edfbf6e1409c08a3a9b6d34766688da",
+          "elevation": 3.972633150357992,
+          "absoluteEye": 6.010927943882367
+        }
+      ]
+    }
+  }
+}

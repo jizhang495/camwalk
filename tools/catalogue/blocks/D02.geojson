@@ -83,7 +83,7 @@
     "type": "Feature",
     "id": "B212",
     "properties": {
-      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x","ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"],
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","ref-3d6147bf30ef5696#streets-bv/pgi-17","ref-3d6147bf30ef5696#streets-bv/pgi-17-4x","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x","ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"],
       "name": "Huntingdon Road · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -359,7 +359,7 @@
     "type": "Feature",
     "id": "B229",
     "properties": {
-      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x","ref-34f7557cb17fbe39#heldout-100/r-w19-support-1","ref-8912faf5a7ea1a1c#heldout-100/r-w19","ref-905e5ed903c76146#streets-br-current/pay-terraces"],
+      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x","ref-34f7557cb17fbe39#heldout-100/r-w19-support-1","ref-8912faf5a7ea1a1c#heldout-100/r-w19","ref-905e5ed903c76146#streets-br-current/pay-terraces","ref-ce50e5f1a30a265a#streets-bw-current/pmg-play"],
       "name": "Dobb Way · Milne Avenue",
       "category": "residential",
       "buildings": {
@@ -393,7 +393,7 @@
     "type": "Feature",
     "id": "B236",
     "properties": {
-      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","commons-162654117#architecture/a12","commons-162654117#finishes/fm-milne","commons-164670326#finishes/fm-milne-b","commons-164670326#streets-k/fm-milne-b"],
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","commons-162654117#architecture/a12","commons-162654117#finishes/fm-milne","commons-164670326#finishes/fm-milne-b","commons-164670326#streets-k/fm-milne-b","ref-fa806eb39736bc6e#streets-bu/pgi-west","ref-fa806eb39736bc6e#streets-bu/pgi-west-4x"],
       "name": "Stickfast Place & Gildenhowe",
       "category": "residential",
       "description": "Terraced rows are common around Stickfast Place. Median house footprints range from 87 to 103 m² across the original blocks.",

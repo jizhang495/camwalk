@@ -1,0 +1,55 @@
+{
+  "id": "ref-d1690d4dcb778f0a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2d5a866d-d4ea-48a4-8254-9310bcaf3883",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d101f4316/54022198/d101f43165c6ab8c0e92786c38a52add_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0929b4cb5b8bca3f2fa692dae9933f9ff7f0340473c56eaf152f738f76373deb",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/stanesfield-28": {
+      "name": "Stanesfield Road · Three vertical sidelights in the projecting wing",
+      "targets": [
+        "w168707201",
+        "w430080293"
+      ],
+      "context": [
+        "w168707211",
+        "w168706444",
+        "w3752198"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The lens is low over the gravel drive and the elevation appears strongly corrected. The width of the extension is clearer than its depth. The three narrow lights are a more reliable guide than the back of the tiled slope. The listing shows November 2016. The photograph is undated. Estimated lens height 1.13 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2837.6071472762624,-695.1717329246401],
+        "view": [2844.6333405651967,-686.7081280268123],
+        "heading": 140.30171074113588,
+        "pitch": 0.0736250762569638,
+        "rollDeg": -1.1484759453268572,
+        "vfov": 75.06406090000672,
+        "zoom": 0.9988433275804234,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.1345990194768065,
+        "eyeY": 4.502119294863805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "156becfa693fa58f6b0be59283cc86322986061fcf16e0af1c41193c9d230471",
+          "elevation": 3.3675202753869984,
+          "absoluteEye": 4.502119294863805
+        },
+        {
+          "version": "after",
+          "sha256": "a5bcb769f0ac1f9fe25e150a273fbf9775bd4db797ec6b28511475dc177beaee",
+          "elevation": 3.433044401643551,
+          "absoluteEye": 4.502119294863805
+        }
+      ]
+    }
+  }
+}

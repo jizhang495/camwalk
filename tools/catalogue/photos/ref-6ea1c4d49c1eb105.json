@@ -1,0 +1,54 @@
+{
+  "id": "ref-6ea1c4d49c1eb105",
+  "url": "https://www.rightmove.co.uk/properties/87941415",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f601f2dc8/87941415/f601f2dc8f13a5a078dd9c8a92b51e34.jpeg",
+    "https://rah.co.uk/property/sladwell-close-grantchester-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "436aa58f94fd510442969ea51899be05d4ccae8902ebbc3ce7f778551d47329b",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bt/ctnsladwell": {
+      "name": "No. 1 Sladwell Close across the gravel forecourt",
+      "targets": [
+        "w179424771"
+      ],
+      "context": [
+        "w4159704",
+        "w4159703"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "The agency brochure identifies No. 1. The extension joint, four upper window edges, white portico and chimney locate the camera near the entrance from the Stulpfield turning head. Estimated lens height 1.46 m above local terrain. The forecourt remains private. Exposure date unknown. Source credit Redmayne Arnold & Harris.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1857.70923,2778.79898],
+        "view": [-1856.1588051596807,2789.6891674554354],
+        "heading": 171.89731,
+        "pitch": 0.04143,
+        "rollDeg": 0.18532,
+        "vfov": 67.65555,
+        "zoom": 1.1450182501660513,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4573485087877476,
+        "eyeY": 14.75053
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dcd672baaf17fe860ad3fdabff05e64dcbf53ac26f4d1a586c2deb6fe3fd8f6",
+          "elevation": 13.293181491212252,
+          "absoluteEye": 14.75053
+        },
+        {
+          "version": "after",
+          "sha256": "b12e89de65c28ca76e46365b55fe96ee70676d19e47d85b9e7ff7c6f46afedc3",
+          "elevation": 13.293181491212252,
+          "absoluteEye": 14.75053
+        }
+      ]
+    }
+  }
+}

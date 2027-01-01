@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6531699",
+  "url": "https://commons.wikimedia.org/wiki/File:28_-_30,_High_St_-_geograph.org.uk_-_6531699.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6531699"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "752b4a49108d9a816f2378ea87cdc0ff363d6b0bb310e8e383c2e690ee624511",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-bt/pah4": {
+      "name": "28–30 High Street, Trumpington looking north",
+      "targets": [
+        "w178831291"
+      ],
+      "context": [
+        "w45132758",
+        "w178831292",
+        "w178831289",
+        "w267263062"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "16 February 2019, Geograph 6531699. The exposed end stack, pair of pots, tiled eaves, flint boundary and two floors of windows set the sight line. The hedge masks the base of the gable. The game kerb lies farther east than the photographed one. Source credit N Chadwick / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-329.786,3144.655],
+        "view": [-330.9014392688985,3133.7117008979285],
+        "heading": 354.18,
+        "pitch": 0.18158,
+        "rollDeg": -1.086,
+        "vfov": 39.883,
+        "zoom": 2.1149298791046425,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.373182681322092,
+        "eyeY": 13.582
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1badc94498ddab130c6ebf6e859f33f84b24d7e36d6ff021ce33e930076b99c4",
+          "elevation": 12.208817318677909,
+          "absoluteEye": 13.582
+        },
+        {
+          "version": "after",
+          "sha256": "3f86dd407553ffc8d4a51d6753f0e750a5b2c7a134be5897122a7c0206bf83c5",
+          "elevation": 12.208817318677909,
+          "absoluteEye": 13.582
+        }
+      ]
+    }
+  }
+}

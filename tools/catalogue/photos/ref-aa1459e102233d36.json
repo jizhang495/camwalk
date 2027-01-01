@@ -1,0 +1,52 @@
+{
+  "id": "ref-aa1459e102233d36",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8dfe1b30-5410-4c75-aed2-6d085dd2c1f5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/18d4ee1a7/163725659/18d4ee1a78b0db573ebf261f0b27e3c6.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9e46df160e1bfd17a0e2468008a12fcda252efe2b7664c1b765c068b84f4beb9",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-br-next/osp70": {
+      "name": "Sweetpea Way · Overhanging penthouse and paved verge",
+      "targets": [
+        "w262298760",
+        "w262298759"
+      ],
+      "context": [
+        "w262298758"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Match to the flat roof flashing, planted footway and penthouse setback. The camera sits by the outer footway and uses a wider field of view to avoid a building in the line of sight. Tree canopies may obscure part of the left wing. Source credit 70 Sweetpea Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [64.421448,-3123.32389],
+        "view": [73.3878633174081,-3129.6959694373386],
+        "heading": 54.600086,
+        "pitch": 0.271526,
+        "vfov": 53.929948,
+        "zoom": 1.5082426507185727,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650001126564735,
+        "eyeY": 8.526704
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f24c0559d2ee8a16f26b61b5ef0e9558fae373d6fdd389ee76e19744a2a861a",
+          "elevation": 6.861703887343527,
+          "absoluteEye": 8.526704
+        },
+        {
+          "version": "after",
+          "sha256": "c927956a10b66a08ebc525fc444e033a6d4803a8b78be27069145dc202321ef7",
+          "elevation": 6.861703887343527,
+          "absoluteEye": 8.526704
+        }
+      ]
+    }
+  }
+}

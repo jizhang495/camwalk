@@ -1,0 +1,110 @@
+{
+  "id": "geograph-7675765",
+  "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7675765"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a91521265591dac85b35e40cb5482773495e376b056643d449c9089ede4fc704",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Porter_Road_-_geograph.org.uk_-_7675765.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bu/porterjunction": {
+      "name": "Porter Road from Osprey Drive",
+      "targets": [
+        "w860629751",
+        "w650349240",
+        "w650349231",
+        "w860629746",
+        "w650349228",
+        "w860629815"
+      ],
+      "context": [
+        "w860629747",
+        "w650349223",
+        "w650349222",
+        "w833358849",
+        "w500805698"
+      ],
+      "cameraBlock": "B848",
+      "fit": "estimated",
+      "note": "Looking across the hipped studio of 153 and the long brick wall to the Porter Road gables. The larger red gable, nearest studio eaves and the tall side walls of the two wings constrain the camera. Heights on the right differ slightly between the film plane and the measured ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-974.985,4076.983],
+        "view": [-964.1141355884427,4078.663567447482],
+        "heading": 98.788,
+        "pitch": 0.0327,
+        "rollDeg": 0,
+        "vfov": 49.071,
+        "zoom": 1.6809845568226858,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.681621766879152,
+        "eyeY": 12.06
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac1b5b53b7d2007e94c7d84a3a325613fb636991442073cc1b824f88532c462e",
+          "elevation": 10.378378233120849,
+          "absoluteEye": 12.06
+        },
+        {
+          "version": "after",
+          "sha256": "c16fe08c5eb306c56a48d7c4b55ce3f9c8b5fc2239f3e76c58271a6a42aafaa5",
+          "elevation": 10.378378233120849,
+          "absoluteEye": 12.06
+        }
+      ]
+    },
+    "streets-bu/porterjunction-4x": {
+      "name": "Porter Road from Osprey Drive (4×)",
+      "targets": [
+        "w860629746",
+        "w650349240"
+      ],
+      "role": "support",
+      "context": [
+        "w860629747",
+        "w650349223",
+        "w650349222",
+        "w833358849",
+        "w500805698"
+      ],
+      "cameraBlock": "B848",
+      "status": "Zoom control",
+      "note": "From the same point at 4×. Hipped studio and sloping verge of the first Porter Road house, with a staggered yellow brick wall and north-side planting.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-974.985,4076.983],
+        "view": [-964.0016019984274,4076.3788739046763],
+        "heading": 86.8517,
+        "pitch": 0.11041,
+        "rollDeg": 0,
+        "vfov": 13.0207,
+        "zoom": 6.723943312465022,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.681621766879152,
+        "eyeY": 12.06
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38f6dd6026b88d3666f65011fde523b39de00c03545b5b96ac7b269feb8cf757",
+          "elevation": 10.378378233120849,
+          "absoluteEye": 12.06
+        },
+        {
+          "version": "after",
+          "sha256": "b22448c69bcb8acd151272d1d2f86e7fc45453d3a774d258fc4b3abb91d0482d",
+          "elevation": 10.378378233120849,
+          "absoluteEye": 12.06
+        }
+      ]
+    }
+  }
+}

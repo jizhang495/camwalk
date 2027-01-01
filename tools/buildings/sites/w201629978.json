@@ -44,5 +44,9 @@
   "issues": [
     "The mapped rectangle extends north across the drive. The house and its closed boundary follow the surveyed roof and porch instead. The western wall, bin shelter, solar panel layout, furniture and planting are estimates. The small view through the closed folding doors ends at the kitchen units.",
     "This is a private home. Both comparison views use positions on the property. Neither opens a route inside."
+  ],
+  "photoViews": [
+    "ref-e2c0f6e8dc23e482#streets-bw-current/ctnsilvergarden",
+    "ref-eb41593c3161f1a5#streets-bw-current/ctnsilver"
   ]
 }

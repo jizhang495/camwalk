@@ -1,0 +1,53 @@
+{
+  "id": "ref-31f0b67b6a1b994b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/58ea6de5-5762-4e62-b6e3-85db17f18e3c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0812c1b0e/123717200/0812c1b0ecc87fde960dd5c6f3124d32_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1557ca5600720685cdee824f2a92be76503f37de5ef3dae2aa07196ebe0244af",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/ger-107": {
+      "name": "The paved drive of 107 Green End Road and ivy on No. 109",
+      "targets": [
+        "w876585875",
+        "w876585876",
+        "w876585874"
+      ],
+      "context": [
+        "w49061987",
+        "w130125960"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "A May 2022 listing shows the grey-green door, the block paving and the climbing plant on the next house. The paired chimney positions and the centre of the tiled bay give a close alignment looking down the drive. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2116.4584,-2147.6237],
+        "view": [2105.458584668311,-2147.687439067596],
+        "heading": 270.332,
+        "pitch": 0.09203,
+        "vfov": 42.5241,
+        "zoom": 1.9719502340041286,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.3086746799126265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0bd973f5af32a3c8359d46eaf8d80639a9bccebe7bfa6d02226c50601813cd5",
+          "elevation": 2.6886746799126264
+        },
+        {
+          "version": "after",
+          "sha256": "3a5a844693d299092ecf2e114968e4bcb510d514014d28c2c12d6c2bb93a87cd",
+          "elevation": 2.6886746799126264,
+          "absoluteEye": 4.3086746799126265
+        }
+      ]
+    }
+  }
+}

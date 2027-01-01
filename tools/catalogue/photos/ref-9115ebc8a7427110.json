@@ -1,0 +1,52 @@
+{
+  "id": "ref-9115ebc8a7427110",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/972819ab-8bb4-214a-9cd9-a3721b0c7a64",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/centre-for-mathematical-sciences-faulkes-gatehouse"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "16fe62d137fa395f05e1b7789d4247f45b8cf166596c15ad1d36dee491774ece",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bu/faulklift": {
+      "name": "Faulkes Gatehouse, seminar room entrance",
+      "targets": [
+        "w31775561"
+      ],
+      "role": "support",
+      "cameraBlock": "B440",
+      "status": "Detail control",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 15 August 2024 at 10:49, iPhone 7, 28 mm equivalent. Interior control from the centre of the passage, inaccessible on foot. Inspect the manual door with 0.83 m opening, locked extension leaf, reader and the lift beyond. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-973.23416395,-654.23341447],
+        "view": [-977.0484341756651,-664.5509404644234],
+        "heading": 339.71122875,
+        "pitch": -0.11456,
+        "rollDeg": 0.27377,
+        "vfov": 49.87285243,
+        "zoom": 1.6503163446515248,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.504215635398963,
+        "eyeY": 7.10807
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97edd02ece5e5f08ea01aec7bd3278b65f36f60a046d4b277dd94dfbbfe4ed39",
+          "elevation": 5.603854364601037,
+          "absoluteEye": 7.10807
+        },
+        {
+          "version": "after",
+          "sha256": "41180971a750359581383d85a309cedd6eae62030da32f724d442a1f5c829f4b",
+          "elevation": 5.603854364601037,
+          "absoluteEye": 7.10807
+        }
+      ]
+    }
+  }
+}

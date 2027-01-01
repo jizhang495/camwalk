@@ -1,0 +1,58 @@
+{
+  "id": "ref-450b56f8a45a9a24",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9a002454-626b-4b21-b5ae-0bb119e9f77d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1336b3eae/160084934/1336b3eaeda40c770a1988562b9ff6d1_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "02ca812055597213c22e3336c4e027064ec53f710e3670100b55c442c0a9a4a9",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bv/oxbowshepherd": {
+      "name": "200–206 Osprey Drive from Shepherd’s Green",
+      "targets": [
+        "w995663264",
+        "w995663265",
+        "w995663266",
+        "w995663270"
+      ],
+      "context": [
+        "w996450135",
+        "w1491018744",
+        "w1165510786",
+        "w995663269"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Both three-storey pairs face the path beside Shepherd’s Green. This small photograph confirms the end bay widths, window groupings and the line of low rails. Lens correction and the grass edge are estimates. Source credit Rightmove · 200 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-988.835,4216.047],
+        "view": [-996.7775509792717,4208.436751387657],
+        "heading": 313.776,
+        "pitch": 0.06976,
+        "rollDeg": 0,
+        "vfov": 59.629,
+        "zoom": 1.3390425504577106,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.578177805960184,
+        "eyeY": 13.483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26bbb20bad40e692c4a6d4567d44ac6a05f61b9a56bb0a4ea67bf1c43236e137",
+          "elevation": 11.904822194039816,
+          "absoluteEye": 13.483
+        },
+        {
+          "version": "after",
+          "sha256": "75e1ea2db7ac57819fe922fa2601751962df1636aec93e981becc4454a3d474a",
+          "elevation": 11.904822194039816,
+          "absoluteEye": 13.483
+        }
+      ]
+    }
+  }
+}

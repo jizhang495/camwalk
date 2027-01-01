@@ -17,5 +17,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The paved frontage and darker gate are estimated from both views. The rear cannot be seen."]
+  "issues": ["The paved frontage and darker gate are estimated from both views. The rear cannot be seen."],
+  "photoViews": [
+    "ref-17ab5f75c663cd36#streets-bu/elfleda-8"
+  ]
 }

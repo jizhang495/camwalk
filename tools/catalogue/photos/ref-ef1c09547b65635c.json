@@ -1,0 +1,52 @@
+{
+  "id": "ref-ef1c09547b65635c",
+  "url": "https://www.sharmanquinney.co.uk/properties/22114950/sales/ORP102426",
+  "aliases": [
+    "https://mr1.homeflow-assets.co.uk/files/photo/image/48349/2124/1100x_/ORP1024261.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0df6a0b4f176d408a82cb592f0f4c4907d94ccc5dae3ce9626bc1ad22bcb66c1",
+  "width": 1100,
+  "height": 700,
+  "views": {
+    "streets-bs-next/osp48sq": {
+      "name": "Sweetpea Way · cycle shelter below the south front",
+      "targets": [
+        "w262427077",
+        "w262298760"
+      ],
+      "context": [
+        "w42582139"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Current marketing photograph, date of exposure unknown. View towards the junction along the cycle track. Match the roof of the cycle shelter, pair of balconies and dark end projection. Strong correction of the verticals in the original makes the top of the photograph approximate. Source credit Sharman Quinney, Orchard Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [116.264717,-3117.298446],
+        "view": [109.11330115476582,-3125.656511051705],
+        "heading": 319.448693,
+        "pitch": 0.397951,
+        "vfov": 92.317122,
+        "zoom": 0.7369061878961194,
+        "viewSize": [1100,700],
+        "eyeHeight": 1.6650022915850293,
+        "eyeY": 8.606558
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aad9ad3adc88f37214f57513fbdc74a9bcfa28bcacc0e9a756141edd76df2742",
+          "elevation": 6.94155570841497,
+          "absoluteEye": 8.606558
+        },
+        {
+          "version": "after",
+          "sha256": "e17f7af65a867e7e7e0663447e3c0bd48a6706cb2c8633f0b8ec524e1f7e11b2",
+          "elevation": 6.94155570841497,
+          "absoluteEye": 8.606558
+        }
+      ]
+    }
+  }
+}

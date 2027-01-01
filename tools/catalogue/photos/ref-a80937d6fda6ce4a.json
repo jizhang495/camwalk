@@ -1,0 +1,54 @@
+{
+  "id": "ref-a80937d6fda6ce4a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c682486a-d7e0-4874-afa3-6bd10cb0f277",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/959be1d76/166514891/959be1d76921d325707d36c92d96a3e5_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d372a8fb1e557eff4b7cf7326e9a277cec3d506fe8c1c234de0ca8dd88ab43dc",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bu/osprey149": {
+      "name": "149 Osprey Drive",
+      "targets": [
+        "w860629752",
+        "w860629753",
+        "w860629750"
+      ],
+      "context": [
+        "w833358848"
+      ],
+      "cameraBlock": "B847",
+      "fit": "estimated",
+      "note": "Straight across the avenue to the central pair. The tree and lamp sit in front of the paved entrances. Small sales photograph. Vertical perspective and camera height are approximate. Exposure date unknown. Source credit Rightmove · 149 Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-987.142,4057.697],
+        "view": [-976.1751007939378,4056.8442856257393],
+        "heading": 85.554,
+        "pitch": 0.14597,
+        "rollDeg": 0,
+        "vfov": 39.165,
+        "zoom": 2.1569890652061225,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.5210963922739023,
+        "eyeY": 11.662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bfae8eaed0c7866b106a0bf691b12f5a24edf5c0dd0ed18b23c5b0f1ca1a00ee",
+          "elevation": 10.140903607726099,
+          "absoluteEye": 11.662
+        },
+        {
+          "version": "after",
+          "sha256": "6e21b5d3753a56441d458dfdc174ef78d341f63436643a57860fd31a36431fd7",
+          "elevation": 10.140903607726099,
+          "absoluteEye": 11.662
+        }
+      ]
+    }
+  }
+}

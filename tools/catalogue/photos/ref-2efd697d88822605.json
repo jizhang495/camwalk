@@ -1,0 +1,52 @@
+{
+  "id": "ref-2efd697d88822605",
+  "url": "https://www.rightmove.co.uk/house-prices/details/61260df6-6ec3-478b-970b-a8f4086615b7",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e8d703431/29547084/e8d7034317f4fa3f6d2b3525be162118.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9ca0cea1b3f612e7a0f9984cd83b0a19462b62a16f4310b5c9ec5317650aab5e",
+  "width": 694,
+  "height": 460,
+  "views": {
+    "streets-bp-next/oa4": {
+      "name": "Aster Way · pale gable at the Sweetpea Way junction",
+      "targets": [
+        "w262596838"
+      ],
+      "context": [
+        "w262596841",
+        "w262596837"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The small archive photograph is undated and appears to predate the mature street. Use the later view at no. 2 to check colours. Match to the gable, ridge, white boarded projection and edge of the adjacent red brick. Source credit 4 Aster Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [221.988309,-3238.525177],
+        "view": [211.63386034290883,-3234.8123084314047],
+        "heading": 250.273327,
+        "pitch": 0.076736,
+        "vfov": 22.131863,
+        "zoom": 3.9234455447143914,
+        "viewSize": [694,460],
+        "eyeHeight": 1.6649976127786026,
+        "eyeY": 8.600895
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0df7d0d26163e070337bdf832e47cdac179bfd4814318ca330171e07b0e13819",
+          "elevation": 6.935897387221397,
+          "absoluteEye": 8.600895
+        },
+        {
+          "version": "after",
+          "sha256": "75d55850c246808422914a2b3647485e59327bb34fb0fdd35b46248f17339af6",
+          "elevation": 6.935897387221397,
+          "absoluteEye": 8.600895
+        }
+      ]
+    }
+  }
+}

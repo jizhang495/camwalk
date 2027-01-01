@@ -1,0 +1,52 @@
+{
+  "id": "ref-89c988aa1969e4c9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dfd8339f-01b5-4231-95d0-fd0b563db9f5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/070de21d6/121168313/070de21d60bc00e636ddf09afb044adc.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd18e7dfc72546b6bc3638762ebb72a40fdbca19bc98c190078747caffc4a879",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-br-next/osp34": {
+      "name": "Sweetpea Way · Garage doors under the rear flats",
+      "targets": [
+        "w262298759",
+        "w262298758"
+      ],
+      "context": [
+        "w262298760"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Match the white garage doors, the two recessed entries and the return with four pairs of lights. The camera has been moved closer to the front of the court to avoid clipping the right edge, and the taller parapet at left is partly cropped. Source credit haart Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [109.351553,-3149.078725],
+        "view": [98.59560863210933,-3151.382995113255],
+        "heading": 282.091828,
+        "pitch": 0.172012,
+        "vfov": 68.122359,
+        "zoom": 1.1349929465762367,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650008577262163,
+        "eyeY": 8.697595
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ada50e16ba7beafd18bd7ae11602012ddd4d12c73f28829e4dec6748d706d66",
+          "elevation": 7.032594142273783,
+          "absoluteEye": 8.697595
+        },
+        {
+          "version": "after",
+          "sha256": "df482debc9d5a885d10a17592eb564720377040effd7ac3ee29843d423b8fc09",
+          "elevation": 7.032594142273783,
+          "absoluteEye": 8.697595
+        }
+      ]
+    }
+  }
+}

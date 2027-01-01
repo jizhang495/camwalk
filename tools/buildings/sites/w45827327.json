@@ -29,5 +29,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-c7aa7aa069f9c90e#streets-bt/hurstpark",
+    "ref-c7aa7aa069f9c90e#streets-bt/hurstpark-4x"
+  ]
 }

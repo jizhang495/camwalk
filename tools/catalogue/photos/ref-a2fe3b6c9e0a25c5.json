@@ -1,0 +1,91 @@
+{
+  "id": "ref-a2fe3b6c9e0a25c5",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/307e68d9c/116728052/307e68d9cb8a0df2c1827f0ec9960200_max_656x437.jpg",
+  "date": "2021-11-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "95012b7b90a2a159f8f440d1feb18846835b34da242287f3c3e86dfea258801e",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bw-current/gc10-paving": {
+      "name": "10 Bridle Way · street and paired roofs",
+      "targets": [
+        "w201629952",
+        "w201629955"
+      ],
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal, 18 November 2021. The property was sold in April 2022. View from the edge of the drive towards the southern elevation. Fit to all three chimneys, the shared ridge and the front projection. No. 12 is on the left. Preserve the newer copper hedge and the clear paved approach. Source credit No. 10 Bridle Way sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2044.8148,2518.32233],
+        "view": [-2049.691520852298,2508.462431738417],
+        "heading": 333.68293,
+        "pitch": 0.02728,
+        "rollDeg": -0.50783,
+        "vfov": 38.35942,
+        "zoom": 2.2059779863777886,
+        "viewSize": [655,437],
+        "eyeHeight": 1.8247581039535987,
+        "eyeY": 13.99278
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "465f1e243a95858655743a4bbf7fb26c2dcd15b0b0abb932c322bfb3fb1c7428",
+          "elevation": 12.168021896046401,
+          "absoluteEye": 13.99278
+        },
+        {
+          "version": "after",
+          "sha256": "d85a689aee463fe0e80083cbdf9034d19142b9684beade870281c434a449dfa7",
+          "elevation": 12.168021896046401,
+          "absoluteEye": 13.99278
+        }
+      ]
+    },
+    "streets-bw-current/gc10-paving-4x": {
+      "name": "10 Bridle Way · rooflight and door · 4×",
+      "targets": [
+        "w201629952"
+      ],
+      "role": "support",
+      "context": [
+        "w4159734"
+      ],
+      "cameraBlock": "B789",
+      "status": "Zoom control",
+      "note": "EXIF DateTimeOriginal, 18 November 2021. Fourfold detail from the same position, centred on the separate rooflight and the closed front door. Source credit No. 10 Bridle Way sales particulars via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2044.8148,2518.32233],
+        "view": [-2050.026482180498,2508.635309361564],
+        "heading": 331.71945,
+        "pitch": 0.022,
+        "rollDeg": -0.50783,
+        "vfov": 9.93987,
+        "zoom": 8.823913690298385,
+        "viewSize": [655,437],
+        "eyeHeight": 1.8247581039535987,
+        "eyeY": 13.99278
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "293c2ef5ded83291bfbee782ebce9dd00d0ab97fe388642605d234e45ec1be71",
+          "elevation": 12.168021896046401,
+          "absoluteEye": 13.99278
+        },
+        {
+          "version": "after",
+          "sha256": "d5de44f18150736c51c40b88acc0f9b9983537e10a406f4204ff1293734325a9",
+          "elevation": 12.168021896046401,
+          "absoluteEye": 13.99278
+        }
+      ]
+    }
+  }
+}

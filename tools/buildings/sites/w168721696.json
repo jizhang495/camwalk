@@ -10,5 +10,8 @@
     "interior": "none",
     "priority": "ordinary"
   },
-  "issues": ["The side opening is largely obscured by the parked vehicle."]
+  "issues": ["The side opening is largely obscured by the parked vehicle."],
+  "photoViews": [
+    "ref-56342c090344e9b3#streets-bu/elfleda-44"
+  ]
 }

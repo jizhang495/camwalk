@@ -943,7 +943,7 @@
     "type": "Feature",
     "id": "B185",
     "properties": {
-      "photoViews": ["geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","ref-02c2373e4c690e7e#streets-bk/ger-63","ref-0babb9d120e9aebf#streets-bh/ger-33","ref-0d6e33439f46d5aa#streets-bh/ger-59","ref-1253a36537ad9ab3#streets-bc/ger-coop","ref-16695b93b7db1432#streets-bd/ger-lodge","ref-16695b93b7db1432#streets-bd/ger-lodge-4x","ref-2a95645f62a748e8#streets-bo/ger-75","ref-3a3cef214a77742e#streets-bm-current/ger-19","ref-3a476d9a8778f8da#streets-bh/ger-37","ref-62e0172cde1cc95b#streets-bo/ger-69","ref-8c2c4d741078ae07#streets-bm-current/ger-11","ref-a9d2bb1758218095#streets-be/ger-field","ref-aa08a84b8050da3e#streets-bk/ger-62","ref-afb71416a4ccf28c#streets-bm-current/ger-17","ref-bae73aba3b1415c1#streets-bh/ger-55","ref-bdced1e33c906873#streets-bo/ger-73","ref-beef315e35daafbd#streets-be/ger-field-lawn","ref-cfd5d378726ebd2c#streets-bo/ger-77"],
+      "photoViews": ["geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","ref-02c2373e4c690e7e#streets-bk/ger-63","ref-0babb9d120e9aebf#streets-bh/ger-33","ref-0d6e33439f46d5aa#streets-bh/ger-59","ref-1253a36537ad9ab3#streets-bc/ger-coop","ref-16695b93b7db1432#streets-bd/ger-lodge","ref-16695b93b7db1432#streets-bd/ger-lodge-4x","ref-1a9ee37b4a9fef8e#streets-bw-current/ger-95","ref-2a95645f62a748e8#streets-bo/ger-75","ref-31f0b67b6a1b994b#streets-bw-current/ger-107","ref-3a3cef214a77742e#streets-bm-current/ger-19","ref-3a476d9a8778f8da#streets-bh/ger-37","ref-62e0172cde1cc95b#streets-bo/ger-69","ref-7d97aaf1d9ef66c3#streets-bu/kw78turn","ref-7e9f86a7bcc724a4#streets-bw-current/ger-97","ref-89eb31f04bc345d0#streets-bw-current/ger-85","ref-8c2c4d741078ae07#streets-bm-current/ger-11","ref-a2332916878d1c79#streets-bw-current/ger-89","ref-a6ef1181b60513d7#streets-bw-current/ger-123","ref-a9d2bb1758218095#streets-be/ger-field","ref-aa08a84b8050da3e#streets-bk/ger-62","ref-aab1d46fbaae274d#streets-bw-current/ger-101","ref-afb71416a4ccf28c#streets-bm-current/ger-17","ref-bae73aba3b1415c1#streets-bh/ger-55","ref-bdced1e33c906873#streets-bo/ger-73","ref-beef315e35daafbd#streets-be/ger-field-lawn","ref-c990f123bc6f7815#streets-bw-current/ger-93","ref-cfd5d378726ebd2c#streets-bo/ger-77","ref-ee5bf5136e4d675f#streets-bw-current/ger-99","ref-ff175beeb731ca00#streets-bw-current/ger-111"],
       "name": "Green End Road · Kendal Way",
       "category": "residential",
       "description": "The 122 house footprints plus detached and semi-detached homes define this area around Green End Park despite a shop and community centre.",
@@ -1367,6 +1367,7 @@
     "type": "Feature",
     "id": "B195",
     "properties": {
+      "photoViews": ["ref-aab1d46fbaae274d#streets-bw-current/ger-101"],
       "name": "Laxton Way and The Grove",
       "category": "residential",
       "description": "The houses on Laxton Way and The Grove share a residential frontage.",
@@ -1488,7 +1489,7 @@
     "type": "Feature",
     "id": "B206",
     "properties": {
-      "photoViews": ["geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x"],
+      "photoViews": ["geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x","ref-3762f88a9155d0f6#streets-bu/kw78","ref-3762f88a9155d0f6#streets-bu/kw78-4x","ref-7d97aaf1d9ef66c3#streets-bu/kw78turn"],
       "name": "Kendal Way",
       "category": "residential",
       "buildings": {
@@ -2108,7 +2109,7 @@
     "type": "Feature",
     "id": "B225",
     "properties": {
-      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108682#streets-bo/ger-mace","commons-153108682#streets-bo/ger-mace-window","commons-153108804#streets-bp-current/ger-shans","geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x","ref-200f789bb4c1a3a3#streets-ao/chesterton-hall","ref-904ea168d38d65a8#streets-ao/chesterton-drive","ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west","ref-b237e70a0619822a#streets-bp-current/ger-165"],
+      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108682#streets-bo/ger-mace","commons-153108682#streets-bo/ger-mace-window","commons-153108804#streets-bp-current/ger-shans","geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x","ref-153cb4d360a91053#streets-bu/ger-133","ref-17c0c55563bd4a24#streets-bu/ger-151","ref-18752be9588894e9#streets-bu/ger-135","ref-200f789bb4c1a3a3#streets-ao/chesterton-hall","ref-83efd9d6d9c0f67b#streets-bu/ger-161","ref-904ea168d38d65a8#streets-ao/chesterton-drive","ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west","ref-b237e70a0619822a#streets-bp-current/ger-165","ref-c0ec0f37b7d5fcd2#streets-bu/ger-139","ref-c7630f53c54fdab8#streets-bu/ger-143"],
       "name": "Kendal Way · Green End Road",
       "category": "residential",
       "description": "The homes around Kendal Way and Green End Road are grouped separately from Chesterton Primary School.",
@@ -3918,7 +3919,7 @@
     "type": "Feature",
     "id": "B262",
     "properties": {
-      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108804#streets-bp-current/ger-shans","commons-168327311#streets-bp-current/ger-cb4","commons-168327311#streets-bp-current/ger-cb4-window","commons-168327311#streets-bp-current/ger-grumpy","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x"],
+      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108804#streets-bp-current/ger-shans","commons-168327311#streets-bp-current/ger-cb4","commons-168327311#streets-bp-current/ger-cb4-window","commons-168327311#streets-bp-current/ger-grumpy","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","ref-c0ec0f37b7d5fcd2#streets-bu/ger-139","ref-c7630f53c54fdab8#streets-bu/ger-143"],
       "name": "Fallowfield",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Fallowfield. Median house footprints range from 46 to 51 m² across the original blocks.",
@@ -4553,7 +4554,7 @@
     "type": "Feature",
     "id": "B278",
     "properties": {
-      "photoViews": ["geograph-7682091#streets-af/five-trees","geograph-7682091#streets-af/five-trees-4x"],
+      "photoViews": ["commons-168851174#streets-bw-current/fenlinetow","geograph-7682091#streets-af/five-trees","geograph-7682091#streets-af/five-trees-4x"],
       "name": "Fen Road",
       "category": "residential",
       "buildings": {

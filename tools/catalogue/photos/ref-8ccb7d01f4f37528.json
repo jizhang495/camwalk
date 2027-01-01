@@ -1,0 +1,81 @@
+{
+  "id": "ref-8ccb7d01f4f37528",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-01/wolfson-chancellors-centre-cropped.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "237922f64f360030f2945c6c1abbfc8985226a1716b505b4174b8ea13ea492af",
+  "width": 3368,
+  "height": 1954,
+  "views": {
+    "streets-bu/wbp-centre-drum": {
+      "name": "Chancellor’s Centre entrance beneath the dome at Wolfson College",
+      "targets": [
+        "w137260097"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Wolfson Receives AIM Accreditation, https://www.wolfson.cam.ac.uk/wolfson-receives-aim-accreditation. Image from the January 2019 folder. Date of exposure unknown. Position estimated from the curved window bays, central arms and lantern. Vertical lean and cropping vary. Source credit Wolfson College, University of Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1249.534,654.513],
+        "view": [-1243.7645963751802,645.14742570827],
+        "heading": 31.634,
+        "pitch": 0.2837,
+        "vfov": 51.9365,
+        "zoom": 1.575468663332896,
+        "viewSize": [1188,689],
+        "eyeHeight": 1.6200016923098568,
+        "eyeY": 7.019853
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a60bf641e11cbaeee9ad9048f74e2c088e2e519ca4aa60d6ba4fca8ca2bcc3bc",
+          "elevation": 5.3998513076901435,
+          "absoluteEye": 7.019853
+        },
+        {
+          "version": "after",
+          "sha256": "cf59f9d739d23a4174a5cd92767db451b6d6f50bd12123c21a555301f0b7f5b4",
+          "elevation": 5.3998513076901435,
+          "absoluteEye": 7.019853
+        }
+      ]
+    },
+    "streets-bu/wbp-centre-drum-4x": {
+      "name": "Chancellor’s Centre entrance beneath the dome at Wolfson College at 4×",
+      "targets": [
+        "w137260097"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Central 4× crop from the same camera, showing the masonry bands and curved glazing. Source credit Wolfson College, University of Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1249.534,654.513],
+        "view": [-1243.7645963751802,645.14742570827],
+        "heading": 31.634,
+        "pitch": 0.2837,
+        "vfov": 13.8845,
+        "zoom": 6.301881834274,
+        "viewSize": [1188,689],
+        "eyeHeight": 1.6200016923098568,
+        "eyeY": 7.019853
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc7e9b47f99a9bda09dfdc4881366f7300c74a835898803ffe32c7827c36b89b",
+          "elevation": 5.3998513076901435,
+          "absoluteEye": 7.019853
+        },
+        {
+          "version": "after",
+          "sha256": "858df4259a7f428e9905d7f1c245bd087b58f21d689fba74087b863df007b959",
+          "elevation": 5.3998513076901435,
+          "absoluteEye": 7.019853
+        }
+      ]
+    }
+  }
+}

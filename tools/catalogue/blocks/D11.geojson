@@ -369,7 +369,7 @@
     "type": "Feature",
     "id": "B014",
     "properties": {
-      "photoViews": ["geograph-7579630#streets-as/central42","ref-07c4301534701533#streets-ay/chief89","ref-125579dfb7548a34#streets-av/vales4","ref-2864180747a3bb38#streets-aw/stan24","ref-7df17c7fd663aa40#streets-ar/rose7","ref-88fd5c5d71065b10#streets-ba/chief51b","ref-9ec4d9a3820a6a7d#streets-aw/chief45","ref-a0f0dbd3ff4805ec#streets-bm-next/os54","ref-b9cd18ba343a3a4b#streets-az/chief87","ref-d78cde585fe27cff#streets-bm-next/os52"],
+      "photoViews": ["geograph-7579630#streets-as/central42","ref-07c4301534701533#streets-ay/chief89","ref-125579dfb7548a34#streets-av/vales4","ref-2864180747a3bb38#streets-aw/stan24","ref-7a661514cfec9880#streets-bs-next/oca33","ref-7df17c7fd663aa40#streets-ar/rose7","ref-88fd5c5d71065b10#streets-ba/chief51b","ref-9ec4d9a3820a6a7d#streets-aw/chief45","ref-a0f0dbd3ff4805ec#streets-bm-next/os54","ref-b9cd18ba343a3a4b#streets-az/chief87","ref-d78cde585fe27cff#streets-bm-next/os52"],
       "name": "Central Avenue & Stanley Avenue",
       "category": "residential",
       "description": "Terraced rows are common around Central Avenue. Median house footprints range from 48 to 67 m² across the original blocks.",
@@ -1188,7 +1188,7 @@
     "type": "Feature",
     "id": "B028",
     "properties": {
-      "photoViews": ["ref-09441493140e7706#streets-ax/unwin2","ref-2db9ef59bf91de3c#streets-ax/unwin4","ref-77335499d16ce17f#streets-au/circus10","ref-9e149a9f066d5cb8#streets-at/chiefcorner","ref-9e149a9f066d5cb8#streets-at/chiefcorner-4x","ref-aa7f711b013e913f#streets-au/chief103","ref-c67723dfbd275b63#streets-au/circus1"],
+      "photoViews": ["ref-09441493140e7706#streets-ax/unwin2","ref-2db9ef59bf91de3c#streets-ax/unwin4","ref-38685bc2c7b37b27#streets-bs-next/oca43","ref-77335499d16ce17f#streets-au/circus10","ref-9e149a9f066d5cb8#streets-at/chiefcorner","ref-9e149a9f066d5cb8#streets-at/chiefcorner-4x","ref-aa7f711b013e913f#streets-au/chief103","ref-c67723dfbd275b63#streets-au/circus1"],
       "name": "Circus Drive · Rosehip Road",
       "category": "residential",
       "buildings": {
@@ -1850,7 +1850,7 @@
     "type": "Feature",
     "id": "B038",
     "properties": {
-      "photoViews": ["geograph-7578171#streets-y/orchardhall","geograph-7578171#streets-y/orchardhall-4x","geograph-7579630#streets-as/central42","ref-0206aadcf1f63852#streets-bp-current/oh19b","ref-053c8d813d10da04#streets-bq-current/osp37","ref-076841750305de7b#streets-bn-next/oh11","ref-2864180747a3bb38#streets-aw/stan24","ref-2d436189684eb319#streets-bm-next/oh13a","ref-3e48f25b5a1ecffa#streets-bq-current/osp29","ref-58e252e83a1882b7#streets-bn-next/oh13c","ref-641139cef101025f#streets-be/ow32","ref-780b7bacc650799a#streets-bp-current/oa3","ref-855d0dbf2acb6330#streets-bs-current/osp29sq","ref-86aaab4273847c59#streets-be/ow28","ref-8f88bd07224099b8#streets-bm-next/oh19c","ref-94e2931d14cbcba2#streets-bp-current/oa25","ref-a0f0dbd3ff4805ec#streets-bm-next/os54","ref-a3b5aa6966ad7401#streets-bp-current/oa45","ref-a8bddebd862437dd#streets-bp-current/oa37","ref-b4233d135231181d#streets-bp-current/oa51","ref-b54f78b22224e71c#streets-bn-next/oh7","ref-b686beb4282cd97a#streets-bp-current/oa67","ref-b9e64f1ca2a4b5f9#streets-bq-current/osp49","ref-cbcba85a6ff6d3d3#streets-bp-current/oa39","ref-d78cde585fe27cff#streets-bm-next/os52","ref-f7c8b04cfcf5c682#streets-bq-current/osp5","ref-f9fbd6cb071a7c96#streets-bp-current/oa2"],
+      "photoViews": ["geograph-7578171#streets-y/orchardhall","geograph-7578171#streets-y/orchardhall-4x","geograph-7579630#streets-as/central42","ref-0206aadcf1f63852#streets-bp-current/oh19b","ref-053c8d813d10da04#streets-bq-current/osp37","ref-076841750305de7b#streets-bn-next/oh11","ref-0b0b2d2508768515#streets-bs-next/ocir53","ref-0d61b34cd1598232#streets-bs-next/ocir65","ref-2864180747a3bb38#streets-aw/stan24","ref-2d436189684eb319#streets-bm-next/oh13a","ref-2ec3f1e9aee00fd2#streets-bq-next/osp36","ref-2efd697d88822605#streets-bp-next/oa4","ref-38685bc2c7b37b27#streets-bs-next/oca43","ref-3e48f25b5a1ecffa#streets-bq-current/osp29","ref-58e252e83a1882b7#streets-bn-next/oh13c","ref-622a45e58b9f6f04#streets-br-next/osp32","ref-641139cef101025f#streets-be/ow32","ref-780b7bacc650799a#streets-bp-current/oa3","ref-7a661514cfec9880#streets-bs-next/oca33","ref-855d0dbf2acb6330#streets-bs-current/osp29sq","ref-86aaab4273847c59#streets-be/ow28","ref-89c988aa1969e4c9#streets-br-next/osp34","ref-8f88bd07224099b8#streets-bm-next/oh19c","ref-94e2931d14cbcba2#streets-bp-current/oa25","ref-a0f0dbd3ff4805ec#streets-bm-next/os54","ref-a3b5aa6966ad7401#streets-bp-current/oa45","ref-a8bddebd862437dd#streets-bp-current/oa37","ref-aa1459e102233d36#streets-br-next/osp70","ref-b4233d135231181d#streets-bp-current/oa51","ref-b54f78b22224e71c#streets-bn-next/oh7","ref-b686beb4282cd97a#streets-bp-current/oa67","ref-b7ca721918265c37#streets-bs-next/oca45","ref-b82974042ff6c32a#streets-br-next/osp44","ref-b9e64f1ca2a4b5f9#streets-bq-current/osp49","ref-be542edd4988b829#streets-bs-next/ocir59","ref-c3cb5ea81c55d2c7#streets-br-next/osp18","ref-cbcba85a6ff6d3d3#streets-bp-current/oa39","ref-d78cde585fe27cff#streets-bm-next/os52","ref-ef1c09547b65635c#streets-bs-next/osp48sq","ref-f7c8b04cfcf5c682#streets-bq-current/osp5","ref-f9fbd6cb071a7c96#streets-bp-current/oa2"],
       "name": "Sweetpea Way · Aster Way",
       "category": "residential",
       "buildings": {
@@ -2516,6 +2516,7 @@
     "type": "Feature",
     "id": "B053",
     "properties": {
+      "photoViews": ["ref-aa1459e102233d36#streets-br-next/osp70"],
       "name": "Buttercup Road & Iceni Way",
       "category": "residential",
       "description": "Terraced rows are common around Buttercup Road. Median house footprints range from 45 to 49 m² across the original blocks.",

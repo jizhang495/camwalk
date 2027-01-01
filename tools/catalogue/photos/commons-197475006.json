@@ -1,0 +1,89 @@
+{
+  "id": "commons-197475006",
+  "url": "https://commons.wikimedia.org/wiki/File:Up_Round_Church_Street_-_geograph.org.uk_-_8361780.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8361780"
+  ],
+  "page": 197475006,
+  "photographer": "John Sutton",
+  "date": "2026-07-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "32a3b2b96cdda87543833e17f4d74a4b73e2fa88618ffd30ad7dc736a8db9936",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Up_Round_Church_Street_-_geograph.org.uk_-_8361780.jpg",
+  "width": 1600,
+  "height": 1600,
+  "views": {
+    "streets-bu/csvpa-ram": {
+      "name": "Round Church Street · from Ramanujan House",
+      "targets": [
+        "w1288750541"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "July 2026. The camera looks past the Stafford House classrooms at No. 12 to the art school and its three black posts. The oblique view prioritises the arches, projecting oriel and relief. Perspective and spacing at the curved corner and neighbouring gates differ. Source credit John Sutton · Up Round Church Street · Geograph 8361780 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [132.035,-552.397],
+        "view": [122.76864430312351,-546.4695509619261],
+        "heading": 237.394,
+        "pitch": 0.1336,
+        "vfov": 41.691,
+        "zoom": 2.015180366389831,
+        "viewSize": [1040,1040],
+        "eyeHeight": 1.9404869654849164,
+        "eyeY": 3.738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d82328c39ff75b0fd870b2920b4c021b1f38b87a4dad4bebdf602d41996014bc",
+          "elevation": 1.7975130345150836,
+          "absoluteEye": 3.738
+        },
+        {
+          "version": "after",
+          "sha256": "5328a230befb3b620ee799f516f194771952329e6ab3dbbe846d88c70d65541f",
+          "elevation": 1.7975130345150836,
+          "absoluteEye": 3.738
+        }
+      ]
+    },
+    "streets-bu/csvpa-ram-4x": {
+      "name": "No. 12 · Stafford House classrooms · 4×",
+      "targets": [
+        "w1288750541"
+      ],
+      "role": "support",
+      "cameraBlock": "B454",
+      "status": "Zoom control",
+      "note": "From the same position. Check the classrooms, dark projecting board, access door and rounded corner beside the lane. Source credit John Sutton · Up Round Church Street · Geograph 8361780 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [132.035,-552.397],
+        "view": [122.71329371085,-546.5569835737542],
+        "heading": 237.933,
+        "pitch": 0.0756,
+        "vfov": 10.876,
+        "zoom": 8.0604093582199,
+        "viewSize": [1040,1040],
+        "eyeHeight": 1.9404869654849164,
+        "eyeY": 3.738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aebcb90c94d7be7c52d9edb4f9289a94c05c56468e0b420c608e97af2735626b",
+          "elevation": 1.7975130345150836,
+          "absoluteEye": 3.738
+        },
+        {
+          "version": "after",
+          "sha256": "e8a10c0782d0ca0377140cd41e539f1e189882f7fce05824082f942bc9288fa7",
+          "elevation": 1.7975130345150836,
+          "absoluteEye": 3.738
+        }
+      ]
+    }
+  }
+}

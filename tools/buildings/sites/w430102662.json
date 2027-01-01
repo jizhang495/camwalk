@@ -33,5 +33,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-aab1d46fbaae274d#streets-bw-current/ger-101",
+    "ref-ee5bf5136e4d675f#streets-bw-current/ger-99"
+  ]
 }

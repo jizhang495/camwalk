@@ -1,0 +1,54 @@
+{
+  "id": "ref-c0ec0f37b7d5fcd2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d3652532-8775-448a-a471-fb42d146b3f0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e6edce172/88286583/e6edce172af7b3f65c989b681ee7bfcb_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ddc6480c064f54518bd50e0188976cdcc59686b4ba5d5ba4004c7537a1418efe",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bu/ger-139": {
+      "name": "Gravel drive at 139 Green End Road",
+      "targets": [
+        "w879060067",
+        "w879060068",
+        "w879060069"
+      ],
+      "context": [
+        "w49061987",
+        "w135922252",
+        "w879060070"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The May 2026 listing shows the mint-green door between the first hedge and a painted timber screen. Earlier views of Mace show an older ochre finish on the end house. The pair of chimney stacks and drainpipes locate the terrace across the carriageway. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2055.9593,-1986.9994],
+        "view": [2046.6846151222303,-1992.913807867071],
+        "heading": 302.5254,
+        "pitch": 0.06268,
+        "vfov": 34.8817,
+        "zoom": 2.442439569852333,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.100902384341301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bdbf945ca87e5f307e5f650fab6b8964fcd6fac785c1ee7bb69cfc0254bcb74",
+          "elevation": 2.4809023843413005
+        },
+        {
+          "version": "after",
+          "sha256": "c06e30592fabb7b575abcaa79a79ed19e3af41cd7d8e743767f19f3f824ba302",
+          "elevation": 2.4809023843413005,
+          "absoluteEye": 4.100902384341301
+        }
+      ]
+    }
+  }
+}

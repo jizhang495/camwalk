@@ -1,0 +1,94 @@
+{
+  "id": "ref-dc8b95e24569a110",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/3c9948fc-1644-e94a-b62b-838b1d99a2ae",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/isaac-newton-institute-for-mathematical-science"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "87f8b659f8281b3de6532ec0f73c109b476850a00b3a11c577dbe8781afddf32",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bu/inientry": {
+      "name": "Isaac Newton Institute, main entrance",
+      "targets": [
+        "w12861842"
+      ],
+      "context": [
+        "w37617246"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 5 September 2024 at 12:56, Pixel 7, 24 mm equivalent. Fit the sign, tiled recess, single white door and pair of potted trees on the approach from Clarkson Road. The survey places a screened reception on the left beyond a second automatic door. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1005.47596411,-609.76655601],
+        "view": [-997.7457496897251,-617.5923968604503],
+        "heading": 44.64779491,
+        "pitch": -0.0633,
+        "rollDeg": 0.35553,
+        "vfov": 56.93984241,
+        "zoom": 1.4150114823247901,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.8488631226213803,
+        "eyeY": 7.12993
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56384a55f7bbcaf5961ac5d99b1e438abec0b32f195e6db76cbc32311e14d989",
+          "elevation": 5.28106687737862,
+          "absoluteEye": 7.12993
+        },
+        {
+          "version": "after",
+          "sha256": "1b8163d96167ad30127f1a54195dee79c529a226dd7947e924e7d7f4698adc86",
+          "elevation": 5.28106687737862,
+          "absoluteEye": 7.12993
+        }
+      ]
+    },
+    "streets-bu/inientry-4x": {
+      "name": "Isaac Newton Institute, automatic door and inner screen · 4×",
+      "targets": [
+        "w12861842"
+      ],
+      "role": "support",
+      "context": [
+        "w37617246"
+      ],
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "The survey does not name the photographer or state a reuse licence. EXIF 5 September 2024 at 12:56, Pixel 7, 24 mm equivalent. Same stance, aimed just right of centre across the white leaf at the inner timber door and lift. Both doors stay closed. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1005.47596411,-609.76655601],
+        "view": [-997.297801350502,-617.1230262151433],
+        "heading": 48.02779491,
+        "pitch": -0.0433,
+        "rollDeg": 0.35553,
+        "vfov": 15.440930653,
+        "zoom": 5.6600459293578735,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.8488631226213803,
+        "eyeY": 7.12993
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26198f081e978a12f8581a92cd7a76039e0bd1524f9f516f167cf9c16ee8913a",
+          "elevation": 5.28106687737862,
+          "absoluteEye": 7.12993
+        },
+        {
+          "version": "after",
+          "sha256": "e00f0e8d4e306c0a8713412b0cb51a92bbe1ed3ed8aac9381bdc50191262792b",
+          "elevation": 5.28106687737862,
+          "absoluteEye": 7.12993
+        }
+      ]
+    }
+  }
+}

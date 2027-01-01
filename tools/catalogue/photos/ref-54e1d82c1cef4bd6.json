@@ -1,0 +1,48 @@
+{
+  "id": "ref-54e1d82c1cef4bd6",
+  "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/05/Messenger_creation_babbc4cf-8255-4f60-8519-678faf049d52.jpeg",
+  "aliases": [
+    "https://cambridgefoodies.me.uk/2024/05/22/build-your-own-burger-byron-burger-bridge-street/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "19e968c72be701be3af929a0bda11872fb9f5890dc2e111501294ebbdb9501ae",
+  "width": 1222,
+  "height": 1985,
+  "views": {
+    "streets-bw-current/brg-byron": {
+      "name": "Byron · Bridge Street",
+      "targets": [
+        "w1288750543"
+      ],
+      "cameraBlock": "B454",
+      "fit": "estimated",
+      "note": "The May 2024 local review shows the closed pair of doors beside the tall menu, the projecting sign, letters on the glass and booths. Height and distance are estimated. The June 2025 photograph is the stronger evidence for the pavement. Source credit Simon Tompkins · The Cambridge Foodies · published 22 May 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.948,-517.005],
+        "view": [64.7974266648528,-515.1911805371037],
+        "heading": 99.491,
+        "pitch": 0.06358,
+        "vfov": 42.389,
+        "zoom": 1.978850472284072,
+        "viewSize": [739,1200],
+        "eyeHeight": 1.2768216614127166,
+        "eyeY": 4.614
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4602ea91388a8a16c7b532f6bfae4290174713b4e347e620aae1a25b559b13f",
+          "elevation": 3.3371783385872833,
+          "absoluteEye": 4.614
+        },
+        {
+          "version": "after",
+          "sha256": "3f3c3dcd66fc08cb04a4c4997bf70701933ab7cfe776e986fb1900655d766497",
+          "elevation": 3.3371783385872833,
+          "absoluteEye": 4.614
+        }
+      ]
+    }
+  }
+}

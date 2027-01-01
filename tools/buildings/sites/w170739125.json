@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-d4c6519e941eb3a1#streets-bw-current/hurstmills",
+    "ref-d4c6519e941eb3a1#streets-bw-current/hurstmills-4x"
+  ]
 }

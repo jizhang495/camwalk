@@ -1,0 +1,52 @@
+{
+  "id": "ref-02c5e2740f25502a",
+  "url": "https://www.onthemarket.com/details/16590677/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16590677/1532795186/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c67e4c3e5ccb2af775135966bd880cbc517ff420faf02d15098292315937879",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bu/font12": {
+      "name": "Fontwell Avenue, concrete ramp and boarded garage beside No. 11",
+      "targets": [
+        "w190444621",
+        "w190444617"
+      ],
+      "context": [
+        "w4076115",
+        "w190444622"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Undated. Fit the seam with the pale pink render, white fascia, forward ramp and taller setback over the garage. The same garage, render and windows appear in the oblique companion view. Survey and UPRN 200004192650 identify the pair. Source credit Cheffins, Cambridge via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-594.614,-2284.167],
+        "view": [-603.3512779791592,-2290.849811797058],
+        "heading": 307.411,
+        "pitch": -0.04178,
+        "vfov": 39.1536,
+        "zoom": 2.157668800634035,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 10.51464661204815
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "42ad98e14fe19bdf9f315e5515e1ffde04d4887f4dd71f0dd32496c04ce0574c",
+          "elevation": 8.894646612048149
+        },
+        {
+          "version": "after",
+          "sha256": "6cf5b8774dc4536cc8d02d0fbdfa53e012206e0d3ffb013c1a9cb627a0fbed0c",
+          "elevation": 8.894646612048149,
+          "absoluteEye": 10.51464661204815
+        }
+      ]
+    }
+  }
+}

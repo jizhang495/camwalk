@@ -1,0 +1,102 @@
+{
+  "id": "geograph-3837617",
+  "url": "https://commons.wikimedia.org/wiki/File:Causewayside,_Fen_Causeway_-_geograph.org.uk_-_3837617.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3837617"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7388f1ce1ca4a0b0adaa62ee95ebcfcc0ba8365b4405e35025e29beec8c11a73",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Causewayside%2C_Fen_Causeway_-_geograph.org.uk_-_3837617.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-bu/fen-east": {
+      "name": "Causewayside and the east garden wall",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "context": [
+        "w53456163",
+        "w1491873538",
+        "w1491873540",
+        "w1494372473"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "January view from the north pavement. Match the east corner, end wall, stepped roof, canopied entrance and white bows. Compare the clipped boundary and cobble panels below. Tree stems are approximate and the in-game season differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-207.056912,665.001796],
+        "view": [-213.3008124031798,655.9456540093303],
+        "heading": 325.415064,
+        "pitch": 0.154898,
+        "vfov": 46.982686,
+        "zoom": 1.7654606732026064,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.6506460961990195,
+        "eyeY": 4.306579
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3ec24999291bbb45f0e3afd66190c95e1f63d3b43f9eafeac5885dc7c496e338",
+          "elevation": 2.6559329038009807,
+          "absoluteEye": 4.306579
+        },
+        {
+          "version": "after",
+          "sha256": "8a90fd351bc7187b8588b748abafaed8851b07e2ea9b60a8ee511254a81652b8",
+          "elevation": 2.6559329038009807,
+          "absoluteEye": 4.306579
+        }
+      ]
+    },
+    "streets-bu/fen-east-4x": {
+      "name": "Causewayside and the east garden wall · 4×",
+      "targets": [
+        "w87043727",
+        "w373910223"
+      ],
+      "role": "support",
+      "context": [
+        "w53456163",
+        "w1491873538",
+        "w1491873540",
+        "w1494372473"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "January view from the north pavement. Match the east corner, end wall, stepped roof, canopied entrance and white bows. Compare the clipped boundary and cobble panels below. Tree stems are approximate and the in-game season differs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-207.056912,665.001796],
+        "view": [-211.78544034570945,655.0699774513241],
+        "heading": 334.54093,
+        "pitch": 0.166799,
+        "vfov": 12.402652,
+        "zoom": 7.0618427780573425,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.6506460961990195,
+        "eyeY": 4.306579
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e80d4e40ae0f92c933e28aa6399db546a2b24164a96950734272bb0a37cc2cb1",
+          "elevation": 2.6559329038009807,
+          "absoluteEye": 4.306579
+        },
+        {
+          "version": "after",
+          "sha256": "6d751ca1719ecd0fa6efca37161a3445fc8507bc6a2d6124abb71a33b6b156f3",
+          "elevation": 2.6559329038009807,
+          "absoluteEye": 4.306579
+        }
+      ]
+    }
+  }
+}

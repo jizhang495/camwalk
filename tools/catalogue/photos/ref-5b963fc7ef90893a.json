@@ -1,0 +1,95 @@
+{
+  "id": "ref-5b963fc7ef90893a",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/244800be2beca9abda872ec921e43d63-newnham-mill-mill-pond-2026.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cff963df41ce72c61bcbd2d29c6531b350c2a5bac365b6ceb7ab0478fddccd2e",
+  "width": 2856,
+  "height": 2142,
+  "views": {
+    "streets-bw-current/newnham-mill-entrance": {
+      "name": "Millworks entrance and hoist from the lane",
+      "targets": [
+        "w143469256"
+      ],
+      "context": [
+        "w3993085",
+        "w586117615",
+        "w1561012765",
+        "w143469303"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Bidwells brochure, September 2025, page 1. Photograph undated. Look along the paved approach towards the western hoist. Compare vertical sign, two doors, sash alignment, corner drainpipe and wall vents. Minor residual pitch and eaves differences remain. Source credit Bidwells · Newnham Mill, September 2025, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-243.492377,525.392565],
+        "view": [-236.76691608876615,534.0970566871387],
+        "heading": 142.308798,
+        "pitch": 0.2231379,
+        "rollDeg": 1.716594,
+        "vfov": 62.434844,
+        "zoom": 1.2661384257319044,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.9064789480855602,
+        "eyeY": 3.057469
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a8e3290f705370ebb4e4fb338587cef1a43b38ab2264cd22be331073061e37f",
+          "elevation": 1.15099005191444,
+          "absoluteEye": 3.057469
+        },
+        {
+          "version": "after",
+          "sha256": "91506ff565217d3702c48ac9a0128371fb4b450e7301ad8e3b498f251bb19c7c",
+          "elevation": 1.15099005191444,
+          "absoluteEye": 3.057469
+        }
+      ]
+    },
+    "streets-bw-current/newnham-mill-entrance-4x": {
+      "name": "Millworks entrance and hoist from the lane · 4×",
+      "targets": [
+        "w143469256"
+      ],
+      "role": "support",
+      "context": [
+        "w3993085",
+        "w586117615",
+        "w1561012765",
+        "w143469303"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Bidwells brochure, September 2025, page 1. Photograph undated. Look along the paved approach towards the western hoist. Compare vertical sign, two doors, sash alignment, corner drainpipe and wall vents. Minor residual pitch and eaves differences remain. Source credit Bidwells · Newnham Mill, September 2025, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-243.492377,525.392565],
+        "view": [-236.76691608876615,534.0970566871387],
+        "heading": 142.308798,
+        "pitch": 0.2231379,
+        "rollDeg": 1.716594,
+        "vfov": 17.230641,
+        "zoom": 5.064553678338395,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.9064789480855602,
+        "eyeY": 3.057469
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a21e897781265c60030c61014df81f7496103e2c62fb6a1f09c1a5b3b52b633",
+          "elevation": 1.15099005191444,
+          "absoluteEye": 3.057469
+        },
+        {
+          "version": "after",
+          "sha256": "9c0135f11240791e6b06132991b5f77ff59482f2b6cf88ed46cb0a4a69321ba1",
+          "elevation": 1.15099005191444,
+          "absoluteEye": 3.057469
+        }
+      ]
+    }
+  }
+}

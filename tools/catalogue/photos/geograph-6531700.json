@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6531700",
+  "url": "https://commons.wikimedia.org/wiki/File:24_-_26,_High_St_-_geograph.org.uk_-_6531700.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6531700"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4275a1c006ba5bbee96aaefc6528b28e3ad69a9c198c21c9d61ec111e8493cc9",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "streets-bt/pah3": {
+      "name": "24–26 High Street, Trumpington looking north",
+      "targets": [
+        "w267263062",
+        "w178831289"
+      ],
+      "context": [
+        "w45132758",
+        "w178831292"
+      ],
+      "cameraBlock": "B808-U2",
+      "fit": "estimated",
+      "note": "16 February 2019, Geograph 6531700. The south brick gable, two thatch edges, end outshut and ground casements set the sight line. The tree and plinth mask part of the nearest corner. The game kerb lies farther east than the photographed one. Source credit N Chadwick / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-326.043,3104.085],
+        "view": [-327.2353826724488,3093.149817168312],
+        "heading": 353.777,
+        "pitch": 0.12032,
+        "rollDeg": 0.001,
+        "vfov": 40.357,
+        "zoom": 2.0879510951354514,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.5758880289793016,
+        "eyeY": 13.632
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f420cce9e47b09181769a0e07d07d95d063bef2636a06fbf7c446ca2073ebc6",
+          "elevation": 12.056111971020698,
+          "absoluteEye": 13.632
+        },
+        {
+          "version": "after",
+          "sha256": "a785da4c13c88f78b8cd29098d3746faaebd63babd76423f00513958797c322e",
+          "elevation": 12.056111971020698,
+          "absoluteEye": 13.632
+        }
+      ]
+    }
+  }
+}

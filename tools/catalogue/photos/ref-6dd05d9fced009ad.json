@@ -1,0 +1,48 @@
+{
+  "id": "ref-6dd05d9fced009ad",
+  "url": "https://images.squarespace-cdn.com/content/v1/5b125ce189c1724aa3eaf1a7/1796033855314-JUJPBALGPU3URUPI0PHT/Objects+and+Artworks+-+Installation+Image+2+%28square%29.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6e6fd974de952efabedb6da4e7fc5d39a414262e515d1503791d952bffb51f78",
+  "width": 1796,
+  "height": 1796,
+  "views": {
+    "streets-bu/fdgnovsq": {
+      "name": "Gallery, reverse view towards the High Street sashes",
+      "targets": [
+        "w211713393"
+      ],
+      "context": [
+        "w3702267"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Second operator installation view for Objects and Artworks, November–December 2026. Fit the near sash, front corner and height of the display shelf. Art and objects represented by original studies. Source credit Fen Ditton Gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3654.7253,-1865.6504],
+        "view": [3651.060483391323,-1876.0219533660472],
+        "heading": 340.539,
+        "pitch": -0.06224,
+        "vfov": 56.73638,
+        "zoom": 1.4210267000621652,
+        "viewSize": [1000,1000],
+        "eyeHeight": 1.290595236951111,
+        "eyeY": 8.3791
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d6320364b6b4c3ff58ef87850825f50594b2012dccc31e2dfd17f490e94a595",
+          "elevation": 7.088504763048888,
+          "absoluteEye": 8.3791
+        },
+        {
+          "version": "after",
+          "sha256": "c76d29b9e67ee77423a7f854d44d8a9f6674fc078d69fa3d271750ef921a10ce",
+          "elevation": 7.088504763048888,
+          "absoluteEye": 8.3791
+        }
+      ]
+    }
+  }
+}

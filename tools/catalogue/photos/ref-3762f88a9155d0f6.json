@@ -1,0 +1,87 @@
+{
+  "id": "ref-3762f88a9155d0f6",
+  "url": "https://media.onthemarket.com/properties/17061118/1545590632/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/17061118/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07976bebaee8567ce7148cd72e940b63497fe449ec1ca2ab0b83b227d5b7cc51",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bu/kw78": {
+      "name": "Kendal Way · Nos. 78 and 78A across the shared drive",
+      "targets": [
+        "w430102629",
+        "w1546989162"
+      ],
+      "cameraBlock": "B206",
+      "fit": "estimated",
+      "note": "The paired number plates, bay and change of direction identify the two fronts. Undated room listing advertising August 2026 availability. The photograph has corrected verticals. The camera fits the roof edge and doors from the drive entrance at an estimated eye height. Source credit Kendal Way, Cambridge · OnTheMarket listing 17061118.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1990.656,-2129.361],
+        "view": [1983.1710384139,-2137.4217288786194],
+        "heading": 317.1211,
+        "pitch": 0.226339,
+        "rollDeg": 0,
+        "vfov": 59.85911,
+        "zoom": 1.3328310900657916,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5397650633389306,
+        "eyeY": 4.455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1efcbfa3bed2bec7f5ad287d1242a15107edfa75951f8c18306dbdea014dacda",
+          "elevation": 2.9152349366610695,
+          "absoluteEye": 4.455
+        },
+        {
+          "version": "after",
+          "sha256": "0acce8d342b0d08b046761f59726e36eb66f3218ebe19dcc7ad87c21c399c13b",
+          "elevation": 2.9152349366610695,
+          "absoluteEye": 4.455
+        }
+      ]
+    },
+    "streets-bu/kw78-4x": {
+      "name": "Kendal Way · glazing and upper lights at No. 78 (4×)",
+      "targets": [
+        "w430102629"
+      ],
+      "role": "support",
+      "cameraBlock": "B206",
+      "status": "Zoom control",
+      "note": "Same eye as kw78. Detail of the first-floor window above the green door on the left of the shared entrance. The photograph appears to have corrected verticals. Source credit Kendal Way, Cambridge · OnTheMarket listing 17061118.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1990.656,-2129.361],
+        "view": [1983.1710384139,-2137.4217288786194],
+        "heading": 317.1211,
+        "pitch": 0.226339,
+        "rollDeg": 0,
+        "vfov": 16.3804476,
+        "zoom": 5.331323982822768,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5397650633389306,
+        "eyeY": 4.455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e05e8fc0d400865322b383cebb826d51248619b4530861edb36e0dc51dca5da7",
+          "elevation": 2.9152349366610695,
+          "absoluteEye": 4.455
+        },
+        {
+          "version": "after",
+          "sha256": "c2d93a8fd28f9bac445d939ba5fc530cfbf07a27ce2308de70efb64fcec4cd6d",
+          "elevation": 2.9152349366610695,
+          "absoluteEye": 4.455
+        }
+      ]
+    }
+  }
+}
