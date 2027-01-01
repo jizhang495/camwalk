@@ -30,12 +30,18 @@ const p = old.at
 export const gate = [p(house[1], 1.33), p(27.757, 1.27)]
 export const wall = [gate[1], p(33.475, 0.673), p(37.261, 0.182)]
 export const lamp = p(30.894, 0.409)
+// The 2025 appraisal cover shows the pole against the hedge, beyond
+// the back of the pavement and a little east of the pedestrian sign.
+export const pole = { at: p(33.17, 0.152), height: 7.624 }
 export const ivy = [p(31.465, 1.452), p(35.259, 0.997), p(37.051, 0.72)]
 
 export default {
-  bounds: [-501, 3306, -462, 3344],
+  bounds: [-499, 3306, -459, 3340],
   homes: [...oldHouseGround.keys()],
-  solids: [['lamp', boxAt(lamp, old.yaw, 0.179, 0.179), 6.72]],
+  solids: [
+    ['lamp', boxAt(lamp, old.yaw, 0.179, 0.179), 6.72],
+    ['pole', boxAt(pole.at, old.yaw, 0.29, 0.29), pole.height],
+  ],
   walls: [
     ['gate', gate, 0.145, 1.947],
     ['garden', wall, 0.327, 2.03],

@@ -1,9 +1,11 @@
-import { rigid, type Kit } from '../../kit'
+import { absolute, rigid, type Kit } from '../../kit'
+import { serviceWire, timberPole } from '../kerbPosts'
 import type { Place } from '../placePainters'
 import { along, gardenWall, hedge, pave } from '../placeParts'
 import { column, noWaiting } from '../yardParts'
 import { oldHouse } from '../oldHouse'
-import { old, gate, wall, ivy, lamp } from './plans/oldHouse'
+import { lane, row } from './plans/churchLanePairs'
+import { old, gate, house, wall, ivy, lamp, pole } from './plans/oldHouse'
 
 // The warning sign is on the east lamp, facing traffic from High Street.
 function pedestrians(k: Kit) {
@@ -52,6 +54,17 @@ export default {
         k.at(-0.084, 2.812, 0, -Math.PI / 2, () => pedestrians(k))
       })
     )
+    rigid(k, k.ground(...pole.at), () =>
+      k.at(pole.at[0], 0, pole.at[1], old.yaw, () => timberPole(k, 1, pole.height))
+    )
+    // The attachments on the two gable ends are estimated from the
+    // overhead wires in the Church Lane views.
+    absolute(k, () => {
+      const gable = p(house[1], 2.586)
+      const terrace = lane.at(row[0], row[2] + 0.731)
+      serviceWire(k, pole, gable, k.ground(...gable) + 5.678)
+      serviceWire(k, pole, terrace, k.ground(...terrace) + 5.412)
+    })
     // Two faded yellow lines on each side up to the change of alignment.
     for (const s of [-1, 1])
       noWaiting(
