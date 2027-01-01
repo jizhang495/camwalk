@@ -1,11 +1,14 @@
 import type { Feature, Vec2 } from '../../../geo'
-import type { Kit } from '../../kit'
+import { bicycle } from '../../furniture'
+import { rigid, type Kit } from '../../kit'
+import { fenceBoards } from '../../materials'
 import { beam, slope, type Plan } from '../conduitShell'
-import { coat } from '../homeFinish'
+import { coat, face, flat, panel, type Coat } from '../homeFinish'
 import { framed, on, step, windows } from '../huntingdonShell'
 import type { Place } from '../placePainters'
-import { boardFence, hedge, lampColumn, pave, sheet, type P3 } from '../placeParts'
-import plan, { houses, lamp, put, rightward } from './plans/spens'
+import { alongParts, hedge, lampColumn, pave, sheet, shrub, type P3 } from '../placeParts'
+import { diningSet, rear } from '../spensParts'
+import plan, { bike, houses, lamp, put, rightward, table } from './plans/spens'
 
 // Four detached houses at the north-east end of Spens Avenue, built 2011 to 2013.
 //
@@ -19,9 +22,14 @@ import plan, { houses, lamp, put, rightward } from './plans/spens'
 // Agency 1 m height survey flown on 11 December 2019. The turrets and garages stand
 // in front of the outline on the map.
 // Estimated: window sizes to about 0.2 m, the wall between garage and porch, the
-// width of the drives, and the planting as it is today.
-const buff = 'stock:#fff6e6',
-  blue = coat('brick:#4e4c4c').tint,
+// width of the drives, side doors, lights and some of the planting.
+// The No. 9 photograph and the Cheffins views show the reversed sidelight
+// on the plots with their garage to the right. The latter also show the
+// mature tree and lavender on the verge, paved terrace and timber screens.
+// https://www.cambridge2000.com/cambridge2000/html/2014/P41464257e.html
+// https://www.cheffins.co.uk/residential/property/5-bed-spens-avenue-cambridge-cb3-34236765
+const buff = coat('gault:#ccbea4:#c7bca7:0.41'),
+  blue = coat('brick:#424149:#aea894:0.58'),
   zinc = 'matte:#624a44',
   seam = 'matte:#503c37',
   frame = '#353b3f',
@@ -42,25 +50,19 @@ const behind: Vec2[] = [
   [-11.5, 6.35],
 ]
 
-/** Upright wall across X, or along Z where it faces left or right. Points are [z, y] there. */
-const front = (k: Kit, x: number, X: number, z: number, top: number, finish: string, base = foot) =>
-  sheet(
-    k,
-    [
-      [x, base, z],
-      [X, base, z],
-      [X, top, z],
-      [x, top, z],
-    ],
-    finish
-  )
-function flank(k: Kit, x: number, out: 1 | -1, base: number, top: Vec2[], finish: string) {
+/** Upright wall along Z, facing left or right. Points are [z, y]. */
+function flank(k: Kit, x: number, out: 1 | -1, base: number, top: Vec2[], finish: Coat) {
   // From the left as seen from outside. The top runs back from the front.
   const ring = [[top[0][0], base] as Vec2, [top[top.length - 1][0], base] as Vec2, ...[...top].reverse()]
   k.at(x, 0, 0, (out * Math.PI) / 2, () => {
     const turned = ring.map(([z, y]): P3 => [-out * z, y, 0])
     if (out < 0) turned.reverse()
-    sheet(k, turned, finish)
+    face(
+      k,
+      turned,
+      finish,
+      turned.map(([u, v]) => [u, v])
+    )
   })
 }
 /** Metal roof between an eave and a ridge, with its standing seams and a fascia. */
@@ -117,7 +119,7 @@ function garage(k: Kit, [x, X]: Vec2, right: boolean) {
           [half, b, 0],
           [-half, a, 0],
         ],
-        blue
+        blue.tint
       )
       if (!back)
         for (const y of [a + 0.03])
@@ -152,6 +154,18 @@ function garage(k: Kit, [x, X]: Vec2, right: boolean) {
     k.box(0, 1.08, 0.03, 2.76, 2.16, 0.03, '#2b2f32')
     for (let i = 1; i < 5; i++) k.box(0, i * 0.43, 0.047, 2.74, 0.02, 0.01, frame)
   })
+  // Narrow service entrance faces the paved area beside the house.
+  if (!right) {
+    k.box(x - 0.031, 1.047, 3.215, 0.062, 2.156, 0.946, frame)
+    k.box(x - 0.068, 1.039, 3.215, 0.027, 2.052, 0.827, '#282b2b')
+    k.box(x - 0.097, 1.047, 3.498, 0.054, 0.136, 0.035, 'metal:#b5b7b6')
+  }
+  k.cyl(door + s * 0.085, 1.203, 3.987, 0.053, 0.053, 2.758, seam, 6)
+  k.at(door + s * 0.061, 1.926, Z - 0.142, (s * Math.PI) / 2, () => {
+    k.box(0, 0, 0, 0.164, 0.239, 0.129, frame)
+    k.ball(0, -0.035, 0.046, 0.081, 0.112, 0.086, '#d8d9cc')
+    k.box(0, 0.044, 0.049, 0.18, 0.095, 0.173, frame)
+  })
   k.at(right ? x + 1.75 : X - 1.75, 0, Z, 0, () => {
     k.box(0, 2.12, 0.01, 2.5, 0.52, 0.05, frame)
     for (const [at, w] of [
@@ -162,15 +176,17 @@ function garage(k: Kit, [x, X]: Vec2, right: boolean) {
   })
 }
 
+const rooms = ['sitting', undefined, 'dining', 'kitchen'] as const
+
 function house(k: Kit, site: Feature, h: (typeof houses)[number]) {
   const right = rightward(h)
   const [[x, z], [X, Z]] = h.front,
     wide = Math.hypot(X - x, Z - z)
   framed(k, [h.front[0], [(X - x) / wide, (Z - z) / wide]], () => {
     // Walls of the low part, the middle and the stairs
-    front(k, low[0], low[1], 0, 5.1, buff)
-    front(k, mid[0], mid[1], 0, 7.05, buff)
-    front(k, stair[0], stair[1], 2.2, 5.75, buff)
+    panel(k, low[0], low[1], foot, 5.1, 0, buff)
+    panel(k, mid[0], mid[1], foot, 7.05, 0, buff)
+    panel(k, stair[0], stair[1], foot, 5.75, 2.2, buff)
     flank(
       k,
       low[0],
@@ -207,11 +223,6 @@ function house(k: Kit, site: Feature, h: (typeof houses)[number]) {
       ],
       buff
     )
-    k.at(0, 0, -9.9, Math.PI, () => front(k, -low[1], -low[0], 0, 5.15, buff))
-    k.at(0, 0, -11.5, Math.PI, () => {
-      front(k, -stair[1], -mid[0], 0, 5.65, buff)
-      front(k, -stair[1] + 0.1, -mid[0] - 0.1, 0, 6.5, 'glass:#8fa5a8', 5.65)
-    })
     // Roofs
     metal(k, [-0.1, low[1]], [0.3, 4.95], [-4.95, 7.65])
     metal(k, [-0.1, low[1]], [-10.15, 5.05], [-4.95, 7.65])
@@ -226,7 +237,7 @@ function house(k: Kit, site: Feature, h: (typeof houses)[number]) {
         [0.2, 6.99],
         [-4.6, 9.28],
       ],
-      zinc
+      flat(zinc)
     )
     slope(
       k,
@@ -241,22 +252,32 @@ function house(k: Kit, site: Feature, h: (typeof houses)[number]) {
     )
     // Top room towards the terrace at the back
     k.box(7.27, 6.8, -8.55, 3.6, 2.5, 2.9, zinc)
-    k.box(7.27, 6.65, -10.01, 3.3, 2.1, 0.03, glass)
     k.box(7.27, 5.35, -10.7, 5, 0.12, 1.6, 'flags:#b4b0a6')
+
+    for (const [x, z, height] of [
+      [-0.064, -0.938, 5.112],
+      [4.79, 0.078, 7.063],
+      [7.278, 2.282, 5.711],
+    ])
+      k.cyl(x, height * 0.5 - 0.067, z, 0.049, 0.049, height + 0.146, 'matte:#503e38', 6)
 
     // Porch roof from the left end to the stairs
     metal(k, [-0.1, stair[0]], [2.05, 2.8], [0, 3.5])
-    for (const at of right ? [4.95] : [0.05, 4.95]) k.box(at, 1.05, 1.9, 0.13, 3.5, 0.13, frame)
+    k.box(3.55, 2.754, 2.122, 7.3, 0.094, 0.098, 'matte:#413c37')
+    for (const at of [0.217, 1.315, 2.43, 3.564, 4.697, 5.807, 6.925])
+      k.box(at, 2.738, 2.14, 0.027, 0.11, 0.111, 'metal:#746c60')
+    for (const at of right ? [6.958] : [0.187, 6.361]) k.box(at, 1.05, 1.9, 0.13, 3.5, 0.13, frame)
 
     const style = { frame, sill: '' }
-    windows(k, low, 'front', style, [1.05, 3.8, 2.1, 1.15, 2])
+    windows(k, low, 'front', style, [1.184, 3.786, 2.34, 1.188, 2])
     windows(k, low, 'left', style, [-0.38, 3.8, 0.76, 1.15, 1])
     windows(k, mid, 'front', style, [5.95, 3.95, 2, 1.25, 2], [5.95, 6.2, 2, 0.68, 2])
+    windows(k, mid, 'left', style, [-2.472, 6.693, 0.494, 0.604, 1])
     windows(k, stair, 'right', style, [-7.4, 6.3, 0.5, 1.05, 1])
     k.at(0, 0, 0, 0, () => corner(k))
     if (right) {
       // The garage runs on under the porch as far as the house.
-      front(k, h.garage[0], 3.3, 2.28, 2.8, blue)
+      panel(k, h.garage[0], 3.3, foot, 2.8, 2.28, blue)
       flank(
         k,
         3.3,
@@ -271,22 +292,23 @@ function house(k: Kit, site: Feature, h: (typeof houses)[number]) {
       k.box(3.33, 1.03, 1.2, 0.05, 2.1, 0.95, frame)
       windows(k, low, 'front', style, [4.02, 1, 1.15, 1.35, 1])
     } else {
-      windows(k, low, 'front', style, [1.4, 1, 2.5, 1.35, 3])
+      windows(k, low, 'front', style, [1.218, 1, 2.409, 1.35, 2])
       windows(k, low, 'left', style, [-0.38, 1, 0.76, 1.35, 1])
     }
     // Front door with a sheet of glass beside it
-    on(k, mid, 'front', 6.15, () => {
+    const side = right ? -1 : 1
+    on(k, mid, 'front', right ? 6.15 : 5.64, () => {
       const y = step(k, site)
-      k.box(-0.3, y + 1.1, 0.01, 1.75, 2.24, 0.05, frame)
-      k.box(-0.84, y + 1.08, 0.03, 0.5, 2.08, 0.03, glass)
+      k.box(side * 0.293, y + 1.1, 0.01, 1.75, 2.24, 0.05, frame)
+      k.box(side * 0.823, y + 1.08, 0.03, 0.5, 2.08, 0.03, glass)
       k.box(0, y + 1.06, 0.04, 1, 2.1, 0.04, '#272c30')
-      k.box(-0.36, y + 1.1, 0.075, 0.035, 0.9, 0.04, 'metal:#b5b7b6')
+      k.box(side * 0.36, y + 1.1, 0.075, 0.035, 0.9, 0.04, 'metal:#b5b7b6')
+      k.box(0, y + 0.72, 0.071, 0.306, 0.048, 0.023, 'metal:#a8a7a0')
       k.box(0, y + 0.16, 0.063, 0.92, 0.2, 0.01, 'metal:#b5b7b6')
-      k.box(-0.3, y - 0.1, 0.3, 1.9, 0.2, 0.6, 'stone:#a9a8a4')
+      k.box(side * 0.293, y - 0.1, 0.3, 1.9, 0.2, 0.6, 'stone:#a9a8a4')
     })
-    // Rear windows of the living rooms
-    windows(k, stair, 'back', style, [7.3, 0.1, 3.9, 2.15, 4], [7.3, 2.95, 3.9, 2.2, 4])
-    windows(k, low, 'back', style, [2.4, 0.1, 2.4, 2.1, 3], [2.4, 3.6, 1.8, 1.1, 2])
+    // Garden doors, upper rooms and the two glass balustrades
+    rear(k, buff, rooms[houses.indexOf(h)])
     garage(k, h.garage, right)
   })
 }
@@ -305,21 +327,216 @@ const head: Vec2[] = [
   [-1231.6, 516.9],
 ]
 
+/** The Cheffins street view and garden. The tree on the verge is in the plan. */
+function* endGarden(k: Kit) {
+  const home = houses[3]
+  const paving: Vec2[] = [
+    [-0.345, -9.8],
+    [4.75, -9.8],
+    [4.75, -11.38],
+    [10.074, -11.38],
+    [10.074, -14.388],
+    [3.643, -14.388],
+    [3.643, -12.799],
+    [-0.345, -12.799],
+  ]
+  pave(
+    k,
+    paving.map(([u, v]) => put(home, u, v)),
+    -0.033,
+    'flags:#928f85'
+  )
+  for (const [u, v, r] of [
+    [0.744, -12.654, 0.147],
+    [4.319, -14.01, 0.198],
+    [4.451, -11.672, 0.184],
+  ]) {
+    const [x, z] = put(home, u, v)
+    rigid(k, k.ground(x, z), () => {
+      k.cyl(x, 0.14, z, r, r * 0.648, 0.332, '#656259', 9)
+      k.cyl(x, 0.308, z, r * 0.843, r * 0.843, 0.016, '#403a2e', 9)
+      k.ball(x, 0.359, z, r * 0.861, 0.11, r * 0.85, '#404f32')
+    })
+  }
+  yield
+  // Keep the planted edge behind the turn in the drive.
+  for (let i = 0; i < 8; i++) {
+    const [x, z] = put(home, i * 0.717 - 0.175, 11.083 + 0.052 * Math.sin(i))
+    shrub(k, x, z, 0.659 + 0.059 * Math.cos(i), '#71745c')
+    if (i === 3) yield
+  }
+  for (const [u, v, size] of [
+    [8.526, 8.709, 0.731],
+    [9.438, 8.832, 1.038],
+    [10.457, 8.772, 1.295],
+  ])
+    shrub(k, ...put(home, u, v), size, '#485338')
+  yield
+}
+
+// Dense planting and the step in the paved area are visible on the
+// neighbouring plot. A row of square slabs continues towards the field.
+// https://www.onthemarket.com/details/19405609/
+function* terrace(k: Kit) {
+  const h = houses[2]
+  const outline: Vec2[] = [
+    [-0.121, -9.834],
+    [4.759, -9.834],
+    [4.759, -11.394],
+    [10.374, -11.394],
+    [10.374, -15.252],
+    [4.572, -15.252],
+    [4.572, -13.841],
+    [-0.121, -13.841],
+  ]
+  pave(
+    k,
+    outline.map(([a, b]) => put(h, a, b)),
+    -0.033,
+    'flags:#827d75'
+  )
+  const [x, z] = put(h, ...table),
+    [X, Z] = put(h, table[0] + 1, table[1])
+  rigid(k, k.ground(x, z), () =>
+    framed(
+      k,
+      [
+        [x, z],
+        [X - x, Z - z],
+      ],
+      () => diningSet(k, true)
+    )
+  )
+  for (const u of [5.026, 9.539]) {
+    const [x, z] = put(h, u, -11.906)
+    rigid(k, k.ground(x, z), () => {
+      k.cyl(x, 0.172, z, 0.211, 0.163, 0.387, '#dedbcf', 10)
+      k.cyl(x, 0.512, z, 0.021, 0.025, 0.335, '#63513e', 5)
+      k.ball(x, 0.749, z, 0.218, 0.268, 0.181, '#4b5c35')
+    })
+  }
+  yield
+  for (let i = 0; i < 6; i++) {
+    const d = -15.913 - i * 1.108
+    const square: Vec2[] = [
+      [7.861, d],
+      [8.54, d],
+      [8.54, d - 0.682],
+      [7.861, d - 0.682],
+    ]
+    pave(
+      k,
+      square.map(([a, b]) => put(h, a, b)),
+      -0.033,
+      'flags:#c1baaa'
+    )
+  }
+  for (const u of [0.917, 1.466, 2.051, 2.828, 3.682])
+    shrub(k, ...put(h, u, -14.464), 0.629 + 0.183 * Math.cos(u), '#56653c')
+  yield
+}
+
+// The first and third plots expose the rails towards the west. The
+// low boards between drives climb to meet the side gates.
+function boards(k: Kit, line: Vec2[], height: number, name: string) {
+  const low = name.startsWith('low-'),
+    weathered = name.startsWith('side-') || name.startsWith('sports')
+  const wood = weathered ? '#847a6c' : timber
+  const finish = 'fence:' + wood
+  return alongParts(k, line, low ? 1.5 : 1.83, (w, i, last) => {
+    const end = w / 2,
+      right = last && low ? 1.8 : height
+    for (const [x, high] of last
+      ? [
+          [-end, height],
+          [end, right],
+        ]
+      : [[-end, height]])
+      k.box(x, (high - 0.044) / 2, 0, 0.093, high + 0.179, 0.096, wood)
+    const u = (i % 4) / fenceBoards,
+      v = u + Math.round(w / 0.147) / fenceBoards
+    for (const side of [-1, 1]) {
+      const z = side * 0.012
+      const facePoints: P3[] = [
+        [-end, -0.096, z],
+        [end, -0.096, z],
+        [end, right, z],
+        [-end, height, z],
+      ]
+      const map: Vec2[] = [
+        [u, 0],
+        [v, 0],
+        [v, 1],
+        [u, 1],
+      ]
+      if (side < 0) {
+        facePoints.reverse()
+        map.reverse()
+      }
+      k.tri(facePoints[0], facePoints[1], facePoints[2], finish, [map[0], map[1], map[2]])
+      k.tri(facePoints[0], facePoints[2], facePoints[3], finish, [map[0], map[2], map[3]])
+    }
+    if (weathered) {
+      for (const y of height > 1 ? [0.384, height - 0.288] : [0.363]) k.box(0, y, -0.029, w, 0.085, 0.039, wood)
+      k.box(0, 0.062, 0, w, 0.156, 0.046, 'stone:#a49b88')
+    }
+    beam(k, [-end, height, 0], [end, right, 0], 0.055, 0.083, wood)
+  })
+}
+
 const place: Place = {
   homes: Object.fromEntries(houses.map((h) => [h.id, (k: Kit, site: Feature) => house(k, site, h)])),
   *paint(k) {
     for (const h of houses) {
       const [u, U] = h.drive
       const edge = (v: number): [Vec2, Vec2] => [put(h, u, v), put(h, U, v)]
-      const [[a, b], [c, d]] = [edge(-0.1), edge(h.reach)]
-      pave(k, [a, b, d, c], -0.034, paving)
+      if (h === houses[3]) {
+        // The front of the drive turns around a grass verge. Keep the
+        // kerb approach on the right and the footway across it open.
+        const outline: Vec2[] = [
+          [u, -0.1],
+          [U, -0.1],
+          [U, 8.024],
+          [8.188, 8.024],
+          [9.647, 9.76],
+          [11.202, h.reach],
+          [7.157, h.reach],
+          [5.786, 10.638],
+          [u, 10.638],
+        ]
+        pave(
+          k,
+          outline.map(([a, b]) => put(h, a, b)),
+          -0.034,
+          paving
+        )
+      } else {
+        const [[a, b], [c, d]] = [edge(-0.1), edge(h.reach)]
+        pave(k, [a, b, d, c], -0.034, paving)
+      }
       yield
     }
     for (const [name, line, depth, height] of plan.walls) {
       if (name.startsWith('hedge')) hedge(k, line, height, depth)
-      else boardFence(k, line, height, timber)
+      else yield* boards(k, line, height, name)
       yield
     }
+    // A black bicycle rests against No. 9 in the 2014 photograph.
+    const [x, z] = put(houses[1], ...bike),
+      [X, Z] = put(houses[1], bike[0] + 1, bike[1])
+    rigid(k, k.ground(x, z), () =>
+      framed(
+        k,
+        [
+          [x, z],
+          [X - x, Z - z],
+        ],
+        () => k.at(0, 0, 0, -Math.PI / 2, () => bicycle(k, '#363535', false))
+      )
+    )
+    yield
+    yield* endGarden(k)
+    yield* terrace(k)
     lampColumn(k, ...lamp, -0.17, 5.5)
     pave(k, head, -0.026, 'asphalt:#8f8c88')
   },

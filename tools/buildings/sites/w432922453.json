@@ -1,0 +1,59 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Eastern house on Spens Avenue",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=7",
+      "windows": "The ground and upper windows turn the corner below the zinc eaves. A door and narrow sidelight face the drive beside the garage."
+    },
+    {
+      "name": "Playing field side",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/YRec27zrrkuNvU6aznHljQ.pdf#page=7",
+      "windows": "Two wide sets of doors rise one above the other on the projecting part. Glazed balustrades protect the upper doors and the terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=7",
+      "description": "Cheffins, Spens Avenue, p. 7. View across the turning head towards the end plot. A tree and a planted strip flank the block paving. Photograph undated."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "description": "NP Architects, Spens Avenue. The development of four houses has weathered buff walls, darker garages and a standing-seam zinc roof. The gallery shows the full-height stair window and rear terraces."
+    },
+    {
+      "url": "https://news.velfac.co.uk/commercial/commercial/spens-avenue-cambridge",
+      "description": "VELFAC. The manufacturer describes slim frames in dark blue-grey outside and white inside, with sliding doors to the upper living space."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s8536/11-1175-FUL.pdf#page=2",
+      "description": "Cambridge City Council, 11/1175/FUL. Alternating garage positions on four plots beyond No. 5, linking porches, stepped eaves and approximate ridge height."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/YRec27zrrkuNvU6aznHljQ.pdf#page=7",
+      "description": "Cheffins, Spens Avenue, p. 7. Glazed doors on two levels, terrace, smaller sliding door, downpipes and screens in the eastern garden. The third house is visible beyond the fence."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=1",
+      "description": "Cheffins, Spens Avenue, cover. The corner study shows the zinc porch, dark square posts, door, glazed sidelight, rainwater goods and lavender."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=2",
+      "description": "Cheffins, p. 2. View of the open-plan kitchen, island, stools and fitted units beside the doors."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/fAJAe1vVr0WzV1xwAXlREg.pdf#page=8",
+      "description": "Cheffins, p. 8. Plan of the ground floor facing the garden. Furniture positions may be staging."
+    }
+  ],
+  "issues": [
+    "The stepped roofs and garages follow the Environment Agency height survey of 11 December 2019. The window dimensions, posts, pipe positions and planting are estimated from photographs.",
+    "The end plot is identified by the tree belt, turning head, garage position and adjacent house. The positions of the garden fences, paved edge, lawn tree and furnishings are estimates. The first birch by the garage is unclear in the more recent views.",
+    "The house, garage and side gate remain private."
+  ],
+  "lastVerified": "2027-01-01"
+}

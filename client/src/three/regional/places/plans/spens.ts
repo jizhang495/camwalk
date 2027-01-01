@@ -71,18 +71,33 @@ const block = (h: House, [u, U]: Vec2, [v, V]: Vec2): Four => [
 const [a, b, c, d] = houses
 /** The drive lies right of the garage at the first and third house, and left of it at the others. */
 export const rightward = (h: House) => h.drive[0] === h.garage[1]
+export const bike: Vec2 = [2.792, 0.238]
+export const table: Vec2 = [2.254, -12.271]
 export const lamp: Vec2 = put(c, 3.4, 13.4)
 
 // The first word of each name tells ../spens.ts what to draw.
 export default {
-  bounds: [-1257, 454, -1206, 525.5],
+  bounds: [-1258.05, 432.1, -1203.4, 525.5],
   homes: houses.map((h) => h.id),
   trees: [
     // Young birches in front of the garages, 2013. Their height is an estimate.
     [...put(b, 8.2, 9.9), 5.5, 2.6, 'Betula'],
     [...put(c, 1.9, 9.9), 5.2, 2.6, 'Betula'],
     [...put(a, 1.6, 10), 5.4, 2.6, 'Betula'],
-    [...put(d, 8.6, 9.9), 5, 2.4, 'Betula'],
+    // First returns of 11 December 2019 over the two grass verges reach
+    // 7.8 m and 6.8 m. The Cheffins street photograph shows the eastern
+    // crown over the path, with the trunk inside the lawn. Its centre and
+    // growth since the survey are estimates. The early fourth birch at
+    // the end garage cannot be identified in the later street view.
+    [...put(a, 10.642, 15.215), 8.11, 5.472],
+    [...put(d, 2.21, 13.327), 8.54, 6.694],
+    [...put(d, 13.413, 11.622), 11.24, 6.672],
+    // Broad peaks in both returns mark the mature belt this side
+    // of the playing field. Heights measured, trunks estimated.
+    [...put(d, 8.35, -27.84), 14.453, 7.581],
+    [...put(d, 0.721, -28.354), 4.837, 3.959],
+    [...put(d, -15.462, -29.27), 11.584, 7.189],
+    [...put(d, -28.581, -28.416), 13.335, 7.915],
     // From the height survey: the bend of Gough Way and behind the flats.
     [-1315, 506.5, 16, 8],
     [-1314.8, 491.5, 6.3, 5.5],
@@ -111,6 +126,17 @@ export default {
     ['fence-gap-middle', [put(b, 9.8, -1.5), put(c, 0, -1.5)], 0.12, 1.8],
     ['fence-gap-east', [put(c, 9.8, -1.5), put(d, 0, -1.5)], 0.12, 1.8],
     ['fence-end', [put(d, 9.8, -1.5), put(d, 14.2, -1.5)], 0.12, 1.8],
+    // The end garden has tall side fences and a low fence towards the
+    // playing field. Follow the measured strip of returns south of its
+    // boundary. The established access gate between the houses stays shut.
+    ['side-east', [put(d, 14.2, -1.5), put(d, 14.2, -29.231)], 0.12, 1.843],
+    // Timber return behind the tree and planter by the end drive.
+    ['side-garden', [put(d, 14.2, -1.5), put(d, 14.2, 11.061)], 0.12, 1.826],
+    ['side-return', [put(d, 14.2, 11.061), put(d, 18.946, 11.42)], 0.12, 1.826],
+    ['side-west', [put(c, 10.9, -1.5), put(d, -0.582, -29.128)], 0.12, 1.78],
+    ['sports', [put(d, -0.582, -29.128), put(d, 14.2, -29.231)], 0.12, 0.858],
+    ['side-middle', [put(c, -0.446, -1.5), put(c, -0.418, -27.682)], 0.12, 1.78],
+    ['sports-middle', [put(c, -0.418, -27.682), put(d, -0.582, -29.128)], 0.12, 1.361],
     ['hedge-west', [put(a, 10.45, 9.3), put(a, 10.45, 13.6)], 0.6, 0.55],
     ['hedge-east', [put(c, 10.85, 9.3), put(c, 10.85, 13.4)], 0.6, 0.55],
   ],
@@ -120,6 +146,11 @@ export default {
     ...houses
       .filter(rightward)
       .map((h): [string, Four, number] => ['lobby-' + h.id, block(h, [h.garage[0], 3.3], [0, 2.3]), 2.8]),
+    ['bicycle', block(b, [bike[0] - 0.91, bike[0] + 0.91], [0.063, 0.399]), 1.078],
+    ['dining-table', block(c, [table[0] - 1, table[0] + 1], [table[1] - 0.932, table[1] + 0.932]), 0.924],
+    // The eastern mapped outline ends early, before the projected
+    // garden room below the stair and balcony. Guard it to the doors.
+    ['garden-room', block(d, [4.75, 9.8], [-11.5, -9.904]), 5.65],
     ['lamp', block(c, [3.32, 3.48], [13.32, 13.48]), 5],
   ],
 } satisfies PlacePlan

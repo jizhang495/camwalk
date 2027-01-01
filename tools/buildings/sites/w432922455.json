@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "No. 9 Spens Avenue",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2014/P41464257e.html",
+      "windows": "The ground and upper windows turn the corner below the zinc eaves. A door and narrow sidelight face the drive beside the garage."
+    },
+    {
+      "name": "Playing field side",
+      "source": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "windows": "Two wide sets of doors rise one above the other on the projecting part. Glazed balustrades protect the upper doors and the terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2014/P41464257e.html",
+      "description": "Cambridge 2000, 14 April 2014. No. 9 has a dark door, a narrow sidelight on its right, a recessed roller shutter and a short gate beside the neighbouring drive. The bicycle against the wall records the scene that day."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/",
+      "description": "NP Architects, Spens Avenue. The development of four houses has weathered buff walls, darker garages and a standing-seam zinc roof. The gallery shows the full-height stair window and rear terraces."
+    },
+    {
+      "url": "https://news.velfac.co.uk/commercial/commercial/spens-avenue-cambridge",
+      "description": "VELFAC. The manufacturer describes slim frames in dark blue-grey outside and white inside, with sliding doors to the upper living space."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s8536/11-1175-FUL.pdf#page=2",
+      "description": "Cambridge City Council, 11/1175/FUL. Alternating garage positions on four plots beyond No. 5, linking porches, stepped eaves and approximate ridge height."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-015.jpg",
+      "description": "The earlier street view includes this house beside the first one. The middle pair share a garage wall."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/SE03_EDITED.jpg",
+      "description": "NP Architects, dusk view of the family houses from the garden. The upper sitting room and its railing are visible. The exact plot is uncertain."
+    }
+  ],
+  "issues": [
+    "The stepped roofs and garages follow the Environment Agency height survey of 11 December 2019. The window dimensions, posts, pipe positions and planting are estimated from photographs.",
+    "The kitchen doors, railing divisions and parts of the garden elevation use the eastern house as a guide. Planting may have changed since the first photographs.",
+    "The house, garage and side gate remain private."
+  ],
+  "lastVerified": "2027-01-01"
+}
