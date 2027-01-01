@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "9 Porter Road",
+      "address": "9 Porter Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/14308df3-f322-4af6-b0c5-d68c990840d7",
+      "windows": "A narrow red brick gable faces the street. Paired lights sit above a metal canopy and dark front door. A smaller window looks out from the long side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/14308df3-f322-4af6-b0c5-d68c990840d7",
+      "description": "Rightmove, 1 Porter Road. Undated. The first gable and its neighbours seen across the turning. The longer elevation carries the two tall groups of casements and the front door. Dark panels cover part of the south-facing roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Porter Road w833358849 from the intersection with Osprey Drive. The hipped studio stands above a long wall and shrubs. Opposite the flat-roofed apartments, the first red brick gables on the two arms w650349222 and w650349223 rise above the junction."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "In the first corner view the row had two storeys of white-framed windows. The photograph shows a closer sequence of pitched gables with much narrower dark upper lights.",
+    "The gable is one of five on the east side of the spur. The nearest corner house gives the trim and frame colours. The window grouping, side yard and gate position at this address are inferred.",
+    "The roof uses the surveyed footprint and height with an allowance for the eaves. Rear openings, blinds and individual fittings are estimates. The house stays private. The Porter Road footways remain open."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garage behind 149 Osprey Drive",
+      "address": "Garage behind 149 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/166514891",
+      "windows": "Dark sectional doors below a flat roof with fine metal guards. The garden side has a smaller door, with a stair to the terrace on the return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/166514891",
+      "description": "Isabel Hastie, 149 Osprey Drive. The listing describes a garage roof terrace reached by an outside stair."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Porter Road w833358849 from the intersection with Osprey Drive. The hipped studio stands above a long wall and shrubs. Opposite the flat-roofed apartments, the first red brick gables on the two arms w650349222 and w650349223 rise above the junction."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=6",
+      "description": "Cheffins, 146 Osprey Drive. Undated garden photograph. The back of the studio has a door and a drainpipe. Steps up the side meet the first floor. Paving and a narrow path lead between the beds."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The first view along the spur did not distinguish the terrace plot. The garage below a low open roof is supported by the listing and the low height return.",
+    "The listing confirms a garage roof terrace. The side selected for the stair, the upper rail and opening widths are estimates.",
+    "The survey distinguishes a low roof around 2.9 m from the taller studios on either side. The plot association is approximate. Doors stay closed and the passage along Porter Road w650349223 is clear."
+  ]
+}

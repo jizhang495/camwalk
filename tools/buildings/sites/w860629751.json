@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "153 Osprey Drive",
+      "address": "153 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+      "windows": "Pale heads above warm brickwork, dark narrow outer lights and a taller central pair of casements above the front garden. A metal hood shelters the door and sidelight. A short light on each floor looks towards Porter Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+      "date": "2024-10-28",
+      "description": "Rightmove, 151 Osprey Drive. Exposure date in EXIF. The two wide fronts at the end of the eastern row. A slim window over each door, full-height paired lights, dark hoods, low railings, hedges and a white car along the grass verge."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avocet_Road_-_Hornet_Road_-_geograph.org.uk_-_7675770.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675770, CC BY-SA 2.0. Looking east along Hornet Road w650349226. The studio and garden wall at 146 lead to a three-storey end wall. Across the road the pale bands continue around the flats. The carriageway changes from asphalt to small dark paving blocks."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Porter Road w833358849 from the intersection with Osprey Drive. The hipped studio stands above a long wall and shrubs. Opposite the flat-roofed apartments, the first red brick gables on the two arms w650349222 and w650349223 rise above the junction."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The earlier scene had the correct storey count and approximate roof line. Its regular white windows, shared central doorway and open lawn missed the two dark outer entrances, clipped gardens and railing.",
+    "The fitted corner view shows the end wall above the planted margin and a tall garden wall to the east. The stepped coping and side lights are estimated.",
+    "The hedges, verge and forecourt railings follow the sales photographs. Tree positions, parked vehicles and the paving behind the house are approximate.",
+    "The homes and garden gates stay private. Curtains and glimpses through the glazing are estimates. The routes along both sides of w833358848 and across the junction remain open."
+  ]
+}

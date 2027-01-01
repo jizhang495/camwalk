@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "147 Osprey Drive",
+      "address": "147 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c682486a-d7e0-4874-afa3-6bd10cb0f277",
+      "windows": "Pale heads above warm brickwork, dark narrow outer lights and a taller central pair of casements above the front garden. A metal hood shelters the door and sidelight."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c682486a-d7e0-4874-afa3-6bd10cb0f277",
+      "description": "Rightmove, 149 Osprey Drive. Undated. The middle pair. Tall hedges obscure part of the ground-floor glazing and the dark canopies. A lamp with a disc head rises from the verge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9eca8854-6d51-4614-b372-5a9a750ff388",
+      "description": "Rightmove, 145 Osprey Drive. Undated. The detached house has a wider glazed ground floor and two columns of lights. The low railing runs to the corner of the adjacent apartments."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/20241341-68a5-468e-bca1-0ee8740d34aa",
+      "date": "2024-10-28",
+      "description": "Rightmove, 151 Osprey Drive. Exposure date in EXIF. The two wide fronts at the end of the eastern row. A slim window over each door, full-height paired lights, dark hoods, low railings, hedges and a white car along the grass verge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The old view showed the correct flat roof but put both entrances to the same side and repeated white frames across the upper floors. The photograph shows mirrored stacks of tall windows and a taller hedge in front.",
+    "The photo of 145 confirms both the warmer brick and the high hedge at the entrance to the pair. The return and rear window details are estimated.",
+    "The hedges, verge and forecourt railings follow the sales photographs. Tree positions, parked vehicles and the paving behind the house are approximate.",
+    "The homes and garden gates stay private. Curtains and glimpses through the glazing are estimates. The routes along both sides of w833358848 and across the junction remain open."
+  ]
+}

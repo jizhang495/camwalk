@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Porter Road",
+      "address": "2 Porter Road, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/87dace31-6de6-4a75-9dfb-1e37e19dcdae",
+      "windows": "The long face has full-height paired lights with small stair windows between. A shallow dark canopy links the door and one of the shorter ground-floor windows. The roof has a band of dark panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/87dace31-6de6-4a75-9dfb-1e37e19dcdae",
+      "description": "Rightmove, 2 Porter Road. Undated. The house faces the bend. The narrow return has vertically aligned lights. A dark hood links the front door to a ground-floor window. Dark panels sit on the pitch above."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/14308df3-f322-4af6-b0c5-d68c990840d7",
+      "description": "Rightmove, 1 Porter Road. Undated. The first gable and its neighbours seen across the turning. The longer elevation carries the two tall groups of casements and the front door. Dark panels cover part of the south-facing roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The first corner view showed two floors and no roof pitch. The survey and detail photograph establish the ridge and a third level of lights.",
+    "The double-height pair of lights on the return and the panels on the street slope follow the corner photograph. The bend in the street turns the front towards the opposite garage.",
+    "The roof uses the surveyed footprint and height with an allowance for the eaves. Rear openings, blinds and individual fittings are estimates. The house stays private. The Porter Road footways remain open."
+  ]
+}

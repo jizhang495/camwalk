@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "155–169 Osprey Drive",
+      "address": "155–169 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "windows": "The deep balconies face Osprey Drive. Dark metal guards, sliding doors and narrow return openings sit between long bands of pale stone. Recessed entrance screens reveal a short common hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Porter_Road_-_geograph.org.uk_-_7675765.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675765, CC BY-SA 2.0. Porter Road w833358849 from the intersection with Osprey Drive. The hipped studio stands above a long wall and shrubs. Opposite the flat-roofed apartments, the first red brick gables on the two arms w650349222 and w650349223 rise above the junction."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avocet_Road_-_Hornet_Road_-_geograph.org.uk_-_7675770.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675770, CC BY-SA 2.0. Looking east along Hornet Road w650349226. The studio and garden wall at 146 lead to a three-storey end wall. Across the road the pale bands continue around the flats. The carriageway changes from asphalt to small dark paving blocks."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=7",
+      "description": "Cheffins, Osprey Drive sales brochure, page 7 lower right. Undated. The rear of 146 and the adjoining house have shorter lights and a pale band below the parapet. Above the wall the north end of the opposite flats has a narrow opening at the balcony return."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "Both long buildings had three levels of square window grids in red brick, without balconies on the main road. The corner views show pale brick, projecting string courses and open loggias.",
+    "The street view across the junction confirms the three recessed balcony levels and continuous pale bands. The survey gives about 9 m to the roof. The internal bays and exact lobby position are estimates.",
+    "The backs of both buildings use the window pattern seen from Hornet Road. The planting, rail and small furnishings beside w500805698 follow the Porter Road photograph. The public approaches remain open.",
+    "Both entrances remain closed. The intercom, hall lighting and inner doors seen through the glazing are estimates. The model gives no access to private rooms or stairs."
+  ]
+}

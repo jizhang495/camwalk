@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "138 Osprey Drive",
+      "address": "138 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b81614c2-ef71-47f8-9705-d53b37293ef8",
+      "windows": "Pale heads above warm brickwork, dark narrow outer lights and a taller central pair of casements above the front garden. A metal hood shelters the door and sidelight."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b81614c2-ef71-47f8-9705-d53b37293ef8",
+      "date": "2024-10-28",
+      "description": "Rightmove, 140 Osprey Drive. Exposure date in EXIF. The narrow pair and its wider neighbours along the west side. The two central casements have slender vertical mullions and a fixed pane below. Pavers line the gardens beyond a strip of grass."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f5121134-7584-4584-8972-46399999b541",
+      "description": "Rightmove, 142 Osprey Drive. Undated. The full elevation of the central pair. Two paths interrupt the garden wall between dark canopies and the verge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    }
+  ],
+  "issues": [
+    "The low pitched roof in the oblique view conflicts with the survey. The taller volume and broad front follow the measured pair. The exact window sizes are less certain at this end.",
+    "Part of the wider pair shows at the edge of the photograph of 140. The second entrance and the rear lights follow the matching southern houses.",
+    "The verge trees and low plinth follow the views of 140 and 146. The back path, individual beds and fence line are estimates.",
+    "The homes and garden gates stay private. Curtains and glimpses through the glazing are estimates. The routes along both sides of w833358848 and across the junction remain open."
+  ]
+}
