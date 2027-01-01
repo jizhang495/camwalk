@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7648651",
+      "date": "2023-10-22",
+      "photographer": "Chris Heaton",
+      "description": "Hills Road, Cambridge. Looking towards Luard Road past the grass verge posts, lamp column and densely planted eastern gardens. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s66234/24-01360-FUL%20237%20Hills%20Road.pdf",
+      "description": "Cambridge City Council, 24/01360/FUL, sections 2.2 and 9.24. The replacement dwelling at 237 is behind the road frontage, served by the neighbouring drive."
+    }
+  ],
+  "issues": [
+    "The road view previously exposed the whole garden. Trees, hedges and an opening for the drive now screen this house. The frontage line and plant heights are estimates.",
+    "The photograph gives no clear view of the house itself. The existing exterior and private access restrictions remain."
+  ]
+}

@@ -16,6 +16,23 @@ export default {
   walks: [
     [2, -1, red],
     [2, 1, red],
+    // Blinco Grove to Hills Avenue, looking north past Luard Road.
+    // Tim and Chris Heaton, 22 October 2023, Geograph 7650129 and
+    // 7648651. A grass margin separates each red strip from the walk.
+    [5, -1, red],
+    [5, 1, red],
+    [6, -1, red],
+    [6, 1, red],
+  ],
+  // The lamp bases are behind the separate pavement. The overhead
+  // wire crosses the road south of Luard Road. Offsets are estimates.
+  posts: [
+    [5, 1, 87.5, 'lamp', 4.07, 8.9],
+    [5, -1, 118.5, 'lamp', 4.62, 8.7],
+    [6, 1, 34.75, 'lamp', 4.47, 8.83],
+    [6, -1, 40.27, 'lamp', 4.54, 8.94],
+    [6, -1, 62.84, 'pole', 5.12, 9.84],
+    [6, 1, 78.94, 'pole', 4.78, 8.62],
   ],
   homes: [
     {
