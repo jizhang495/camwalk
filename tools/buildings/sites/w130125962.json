@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "93 Green End Road",
+      "address": "93 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/687f02b8-36cb-425e-98fb-608d96fc8a2f",
+      "windows": "The short glazed porch with a warm timber door stands to the right of the low bay. White frames and a buff roughcast face meet a pale brick return at the drive."
+    }
+  ],
+  "issues": [
+    "The camera date is 21 October 2020. The porch depth is approximate. The lower divider follows the 2022 view from No. 95. The bins and parked cars move between views."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7ff1e087-d5e0-4cd0-aa7a-bc1ae6d085a2",
+      "description": "The later foreground shows a low timber divider next to the bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+      "description": "The July 2026 listing still shows the shallow outer porch and a pale front beside No. 95."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

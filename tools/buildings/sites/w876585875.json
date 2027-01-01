@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "107 Green End Road",
+      "address": "107 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/58ea6de5-5762-4e62-b6e3-85db17f18e3c",
+      "windows": "A pale green door and side light face a wide paved drive. The canted bay has a red tiled roof. A low hedge separates the entrance from the climbing plants next door."
+    }
+  ],
+  "issues": [
+    "The May 2022 listing shows this face between two different hedges. The angle follows the terrace stacks and the bay. The paving depth, rear wall and hedge heights are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2688700/doc_0_0.pdf#page=1",
+      "description": "The earlier Tylers brochure identifies a mid-terrace house. The later photograph supplies the present door finish."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model gives the shared ridge and end hips of this four-house row."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

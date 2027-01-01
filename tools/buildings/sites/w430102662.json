@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "99 Green End Road",
+      "address": "99 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/df6608ba-e5ba-4620-9322-ff466c5d9deb",
+      "windows": "The left entrance has a light frame and dark inset. A canted bay faces the gravel drive, with a high hedge to the right and a low panel fence on the other side."
+    }
+  ],
+  "issues": [
+    "The March 2013 view predates the closer photograph of No. 101. The parked car is illustrative. The planning report recommended refusal of a rear extension. Its drawing does not establish what was built, so the rear follows the mapped footprint."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/069b6d87-f2d8-408b-b849-d942951ef160",
+      "description": "The 11 October 2021 view includes this door, the bay and the brick side return."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+      "description": "The hedge still divides the two drives in the July 2026 listing."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g1241/Public%20reports%20pack%2021st-Nov-2013%2018.30%20North%20Area%20Committee.pdf?T=10#page=73",
+      "description": "The council report identifies a two-storey semi-detached house west of the road and describes the proposed rear work."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

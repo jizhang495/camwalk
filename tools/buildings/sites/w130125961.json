@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "97 Green End Road",
+      "address": "97 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+      "windows": "A dark hipped tile cover and broad undivided pane mark this bay. The red door sits at the outer right corner. Flags, a narrow dark walk and pale gravel run beside the hedge."
+    }
+  ],
+  "issues": [
+    "The July 2026 rental listing is the latest identified source. The dividing hedge is retained from the older view too. The depth of the bay and garden and the rear openings are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/df6608ba-e5ba-4620-9322-ff466c5d9deb",
+      "description": "The opposite view of the hedge shows an earlier appearance of the same upper front."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "103 Green End Road",
+      "address": "103 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/069b6d87-f2d8-408b-b849-d942951ef160",
+      "windows": "At the left edge of the photograph a broad bay, pale render and a two-part casement stand under the continuous tiled roof. A timber fence divides the gardens."
+    }
+  ],
+  "issues": [
+    "The October 2021 listing for No. 101 does not include the entrance. Its position and finish, the rest of the drive and rear openings are estimated from the neighbouring pair."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

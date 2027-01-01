@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "85 Green End Road",
+      "address": "85 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/440f5691-3e7f-40d8-8cd5-3730cec38f52",
+      "windows": "Four lights span the shallow bay under a dark hood. The deep red door stands under a white bracketed canopy beside the brick return. A block drive meets a narrow strip of gravel."
+    }
+  ],
+  "issues": [
+    "The 6 April 2018 photograph establishes the paired frontage. The map leaves a slightly different width between the end walls. The rear, side gate and planting heights are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

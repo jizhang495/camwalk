@@ -1,3 +1,4 @@
+import { greenEndPairs } from '../greenEndPairs'
 import type { StreetStudy } from '../streetStudies'
 
 // Green End Road beyond the bend. Local roof profiles use the Environment
@@ -86,6 +87,8 @@ export default {
       gutter: dark,
       homes: [['w1546992511', 'C']],
     },
+
+    ...greenEndPairs,
 
     // D10 B225. Nos. 129–135 face the grass and the footway. Only 133
     // has the two rooflights. The fence and hedge sit in greenEndBays.

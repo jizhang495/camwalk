@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "91 Green End Road",
+      "address": "91 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/687f02b8-36cb-425e-98fb-608d96fc8a2f",
+      "windows": "Deeper brown pebbledash and white casements distinguish this half from the paler house next door. The hedge turns out beside its low door canopy."
+    }
+  ],
+  "issues": [
+    "Seen obliquely in October 2020 and only at the edge of the earlier view. The car obscures much of the bay. The door finish, paving and rear are inferred."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b7bf5701-4f93-4f82-acac-863704e47e8d",
+      "description": "The May 2015 listing shows the party downpipe and the change of wall finish."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+      "description": "The darker front remains visible beyond No. 93 in the July 2026 rental listing."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

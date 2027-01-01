@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "83 Green End Road",
+      "address": "83 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/440f5691-3e7f-40d8-8cd5-3730cec38f52",
+      "windows": "A tree and low timber palings partly conceal the roughcast end wall and front bay on the far right of the view towards No. 85."
+    }
+  ],
+  "issues": [
+    "The April 2018 photograph shows only the corner and side passage. The roof follows the measured hip. Casements, door and rear are inferred from the nearby pairs."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

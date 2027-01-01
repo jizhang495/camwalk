@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "109 Green End Road",
+      "address": "109 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/58ea6de5-5762-4e62-b6e3-85db17f18e3c",
+      "windows": "A climbing plant frames the upper windows and reaches the eaves. Its lower growth surrounds a broad flush window and a dark door. A single rooflight sits beside the brick stack."
+    }
+  ],
+  "issues": [
+    "The 2021 and 2022 photographs from opposite sides show different seasons. The model uses green leaves. The coverage below the hedge, rear and exact window widths are uncertain."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/64783bb4-0eea-4bd4-9499-2a2d6738bec0",
+      "description": "The November 2021 view shows the climber in autumn and the flat ground-floor frame behind the timber rail."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model gives the shared ridge and end hips of this four-house row."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

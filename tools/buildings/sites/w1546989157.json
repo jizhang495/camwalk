@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Outbuilding beside 119 Green End Road",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The long, narrow roof runs back from the road, with a lower eaves line than the terrace. The entrance faces the open strip towards the carriageway."
+    }
+  ],
+  "issues": [
+    "The survey shows a pitched roof and the footprint stands apart from No. 119. The garage use, door, finish and short drive are estimates. The building remains closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

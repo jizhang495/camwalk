@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "119 Green End Road",
+      "address": "119 Green End Road, Cambridge CB4 1RS",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The last house under the shared roof has an outer hip facing a separate lower building. A short drive leads to the entrance beside the bay."
+    }
+  ],
+  "issues": [
+    "The surface survey shows the end hip and the lower outline beyond it. The door location, wall finish, window divisions and tree cover are unverified. The walking view checks the gap."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/64783bb4-0eea-4bd4-9499-2a2d6738bec0",
+      "description": "The outer front of the next row gives a comparison for the entrance side and size of the bay."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

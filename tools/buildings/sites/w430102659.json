@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "95 Green End Road",
+      "address": "95 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7ff1e087-d5e0-4cd0-aa7a-bc1ae6d085a2",
+      "windows": "The blue door sits at the left of a white painted front. Dark boards cap the canted bay and the entrance, and toothed buff brickwork turns into the side passage."
+    }
+  ],
+  "issues": [
+    "The view is close to the door in the August 2022 rental listing. The 2026 view confirms the blue finish, return and roof. The full drive length and rear windows are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/687f02b8-36cb-425e-98fb-608d96fc8a2f",
+      "description": "The pair shares one hip and a central stack in the October 2020 view."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97ad1717-3503-4847-91c4-c0f1db3ad131",
+      "description": "The blue door is visible across the gap in the July 2026 listing."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

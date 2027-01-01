@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "127 Green End Road",
+      "address": "127 Green End Road, Cambridge CB4 1RS",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The last roof hip turns towards Kendal Way. This end of the terrace faces the wide grass strip and the curved approach path."
+    }
+  ],
+  "issues": [
+    "The shared ridge and outer hip are supported by the survey. The house is mostly outside the June 2022 image. Door, garden, window pattern and the rear follow the adjacent group as estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/043d1ae6-fe26-4a7d-bfac-fdeec2963815",
+      "description": "The view of the centre of the terrace shows the chimney nearest the end hip."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

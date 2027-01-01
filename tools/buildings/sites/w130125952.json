@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "89 Green End Road",
+      "address": "89 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b7bf5701-4f93-4f82-acac-863704e47e8d",
+      "windows": "An inset glazed panel sits in a dark door at the outer corner. The light roughcast face has wide white casements, a short lintel over the bay and a narrow black plinth."
+    }
+  ],
+  "issues": [
+    "The May 2015 listing is the closer view. The 2018 photograph confirms the door and low cover over the bay. Present colours and rear openings are uncertain."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/440f5691-3e7f-40d8-8cd5-3730cec38f52",
+      "description": "The far left of the 2018 view records the outer side of this house."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models locate the ridge and outer hips of this pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

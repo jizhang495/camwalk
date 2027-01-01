@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "111 Green End Road",
+      "address": "111 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/64783bb4-0eea-4bd4-9499-2a2d6738bec0",
+      "windows": "A small gabled canopy shelters the dark entrance beside a three-light bay. Pale render turns into a low side room with a hipped roof. Gravel, grass and timber palings divide the forecourt."
+    }
+  ],
+  "issues": [
+    "The November 2021 photograph and surface model support the set-back side room. Its rear line and side openings, the gate behind it and the height of the adjoining tree are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/58ea6de5-5762-4e62-b6e3-85db17f18e3c",
+      "description": "The May 2022 view from farther along the row shows the end bay, roof and shared chimney."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model gives the shared ridge and end hips of this four-house row."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
