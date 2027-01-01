@@ -1,17 +1,42 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "South and west sides",
-      "source": "https://commons.wikimedia.org/wiki/File:Betty_Gordon_Moore_Lib_Cambridge.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:Betty_Gordon_Moore_Lib_Cambridge.jpg",
+      "windows": "Dmitry Tonkonog, 9 August 2013. The west face has repeated buff brick piers and four pale stone bands below the ribbon windows. Two standing seam roofs frame the small glazed reading room with its folded crown."
     },
     {
       "name": "Plan and floors",
       "source": "https://www.cms.cam.ac.uk/library-design"
+    },
+    {
+      "name": "Entrance from the CMS court",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Betty_and_Gordon_Moore_Library_-_geograph.org.uk_-_3346725.jpg",
+      "windows": "David Purchase, 22 September 2012, Geograph 3346725. The stone bands stop at both shoulders of the double-height recess. One narrow light and a wider three-light bay flank the doors on each side. A low library sign stands left of the entrance."
+    },
+    {
+      "name": "Revolving door and accessible entrance",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/betty-and-gordon-moore-library",
+      "windows": "AccessAble photographs dated 15 August 2024. A cylindrical glazed drum shares the recess with a separate automatic door on the right. The survey gives 95 cm clear, with the reader outside and push pad inside at 1 m. The coloured noticeboard, tall pot and metal book box are visible. Cambridge Libraries confirms the exterior book box at https://libguides.cam.ac.uk/maths/MooreLib."
+    },
+    {
+      "name": "Entrance hall",
+      "source": "https://moore.libraries.cam.ac.uk/joining-library",
+      "windows": "The library photograph shows a portal with nested blue, white and pink frames. Beyond security, a round concrete column stands in front of the lift on green carpet between potted plants. The library describes the central lift in https://moore.libraries.cam.ac.uk/library-floorplan."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
-    "The north and east sides are not in the photograph and follow the same bays by estimate."
+    "The north and east sides are not in the photograph and follow the same bays by estimate.",
+    "The 2024 survey takes precedence over the older exterior photographs for the entrance. The doors stay shut. Entry depends on library access rights or arrangements with staff. The private court and existing collision outline are unchanged.",
+    "The recessed frames, drum radius, wing positions, noticeboard, low sign and lettering are estimates. The 2012 camera would fall inside the gatehouse at the measured drum radius. Advancing into the court and widening the view changes the foreground and the perspective on the roof.",
+    "The visible entrance hall is partial. Its depth, colours, column spacing and lighting are estimates. The interior photograph on the library website is undated. The public floor plan covers the other floors beyond this view."
   ],
   "lastVerified": "2026-12-25"
 }
