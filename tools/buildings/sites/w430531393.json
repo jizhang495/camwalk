@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "12 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/properties/93785538",
+      "windows": "A pale cream upper wall beside the white roughcast of No. 10. The canted bay projects under a shared hipped roof, with light trim behind the front foliage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m terrain and last returns, TL4560. A hipped roof approximately 8.4 m high shares a chimney with No. 10."
+    }
+  ],
+  "issues": [
+    "The adjoining December 2026 letting photograph shows the upper bay and the cream edge of this house. The vegetation obscures the door. Lower wall openings and the far garden are estimates. No private access."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

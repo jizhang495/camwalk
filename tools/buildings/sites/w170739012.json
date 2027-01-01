@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "9 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e160f961-0444-4e75-b39e-b6669229589c",
+      "windows": "Red brick with pale upper roughcast, a dark-timbered gable above a shallow box bay, and a green door under a red brick arch. The paired timber gates have diamond-shaped openings. Pantiled slopes and roof lights step down to the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m terrain and last returns, TL4560. The 2022 survey shows the roughly 8.1 m ridge and chimney. The 2026 garden view and mapped return take precedence for the later extension."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3526b4407/173933381/3526b440766785d76e1b0ec2bd99b75c.jpeg",
+      "description": "No. 9 sale photograph from the rear garden showing both roof lines."
+    }
+  ],
+  "issues": [
+    "Rightmove gives the March to November 2026 marketing period. The precise photograph date, lean-to pitch, gate width and planting are estimated. The side gates and doors stay shut."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
