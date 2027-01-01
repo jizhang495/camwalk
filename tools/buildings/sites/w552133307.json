@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd6c840f-ad63-47b9-84ef-3b8692781f4d",
+      "description": "51 Cranesbill Close, Cambridge via Rightmove. Undated. Oblique pavement fit on the green door, tall gable return, open carport and shared cream bays. The lower return at No. 59 is foreshortened and the first dormer is clipped. The apron colour is estimated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c193bd85-150b-4899-9329-6fda262b41a6",
+      "description": "57 Cranesbill Close, Cambridge via Rightmove. Undated. Fitted to the boundary between the two cream bays, upper screen, white roller face and height step to No. 59 at the far right. Exposure bleaches part of the left face. Camera kept on the approach."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b78d08e7-8955-4420-9bf2-ced3ab60118b",
+      "description": "61 Cranesbill Close, Cambridge via Rightmove. EXIF 6 November 2019. The side bay, upper landing window and cream projection locate No. 61 from the opposite corner. The paired drives and No. 59 at left recede sharply, with a parked car hiding the central threshold. Vertical correction and the wide lens make the far roofline approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133307",
+      "description": "Mapped footprint of w552133307. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 59 Cranesbill Close. The height drops immediately beyond No. 57. A short dormered return with white casements is visible in the long view, with the top of the end gutter in the closer view. The November 2019 view from No. 61 confirms a small high square light in the brick end wall.",
+    "The lower house at the opposite end guides the window spacing, materials, door and closed garden. The hipped garden structure behind the side wall is only partly visible and is omitted."
+  ]
+}

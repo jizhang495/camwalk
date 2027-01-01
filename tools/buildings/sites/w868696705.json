@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ff3e3691-2252-4044-bc78-c431b0c24c05",
+      "description": "49 Cranesbill Close, Cambridge via Rightmove. Undated. Small gable, low front walls and open covered bay locate this view across the bend. The five-storey stair is visible at rear left. The bin positions vary."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd6c840f-ad63-47b9-84ef-3b8692781f4d",
+      "description": "51 Cranesbill Close, Cambridge via Rightmove. Undated. Oblique pavement fit on the green door, tall gable return, open carport and shared cream bays. The lower return at No. 59 is foreshortened and the first dormer is clipped. The apron colour is estimated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696705",
+      "description": "Mapped footprint of w868696705. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 49 Cranesbill Close. A dark blue door under a stepped white hood, a worn timber panel between stacked white windows, a dormer, corbelled end and low garden walls identify the low house on the corner. The row of flats and glazed stair beyond the side parking is w552133305.",
+    "The end width and rear garden line are estimates. A low hip behind the parked car follows the survey return and the brick side in the foreground. Its road-side door is inferred. The bins move between views, so two sit by the wall clear of the bend. Private rooms stay closed."
+  ]
+}
