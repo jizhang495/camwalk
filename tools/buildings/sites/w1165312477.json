@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "289 Osprey Drive",
+      "address": "289 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+      "windows": "Three floors, slim outer light and broad divided window under the parapet. A dark canopy shelters the door and the full-height living-room window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+      "date": "2024-09-19",
+      "description": "Cooke Curtis & Co via Rightmove · 281 Osprey Drive, Cambridge. Exposure date from EXIF. Three storeys of pale brick with high dark casements and a continuous parapet over each pair. Low garden walls, a supported young tree, pavement, lamp and a short parking bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/169434566",
+      "description": "Cooke Curtis & Co, 281 Osprey Drive. The living room faces the front. The rear doors, garden, double garage with a separate store and concrete stairs to a terrace above are described."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8512127d-9f73-494c-a707-fdea3deb4bf8",
+      "description": "Rightmove · 289 Osprey Drive, Cambridge. Reference for the paired housing type only. The archive image shows a pair with similar neighbours on either side. It cannot be tied securely to the two end houses."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The eastern walk showed two slim three-storey houses at the turn. Their small gridded windows faced an open lawn without paths, gates or gardens.",
+    "The mapped end plots turn towards the corner. The archive image filed with 289 shows three successive pairs. The turn in the plan and separate end walls are retained, with openings and garden details based on the preceding houses.",
+    "The roof heights follow the photographed three-storey elevations. All entrance doors and garden gates remain private."
+  ]
+}

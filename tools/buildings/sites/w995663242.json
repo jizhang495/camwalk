@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garage studios behind 257–271 Osprey Drive",
+      "address": "Garage studios behind 257–271 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/163458560",
+      "windows": "Shallow hipped slate roofs over pale brick garages, a wider sectional door, side store and two upstairs lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/163458560",
+      "description": "Hockeys, 271 Osprey Drive. Detached house with an upper studio over the double garage, rear patio, kitchen and dining area, solar panels and additional front parking."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fbf1aa5c-09be-4d8f-8edc-f82f8144bced",
+      "description": "Hockeys via Rightmove · 271 Osprey Drive, Cambridge. The three-level corner house has a flat parapet, narrow return lights, a broad canopy and low garden walls. From across Osprey Drive the lower hipped roof rises above the garden wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove · 16 Maythorpe Road, Cambridge. Two narrow upper lights on the side of the corner house. The driveway ends at a wall and board gate. The shorter houses, kerb and lamp are also visible on the right."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The initial view barely cleared the wall of a three-storey range in the lane. The return behind No. 271 in the corner photograph is much lower, with a hipped roof.",
+    "The agent describes a detached garage and upper studio behind 271. The lower hip over the corner garden wall and the approach from Maythorpe Road establish the massing. The remaining studio heights, door widths and number of upper rooms are estimates.",
+    "The earlier edge overlaps the 5.9 m carriageway on w864011511 by about 0.41 m at the bend. Align the closed garage faces and their solid wall 4.12 m from the centre line. Keep a 6.22 m building depth and all access private."
+  ]
+}

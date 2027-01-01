@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garages by the Deacon Drive junction",
+      "address": "Garages by the Deacon Drive junction, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+      "windows": "A low service block with dark garage doors, narrow store doors and a flat coping."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/97bf0840-e6e2-4af3-887c-af5a1bbcac2c",
+      "date": "2024-09-19",
+      "description": "Cooke Curtis & Co via Rightmove · 281 Osprey Drive, Cambridge. Exposure date from EXIF. Three storeys of pale brick with high dark casements and a continuous parapet over each pair. Low garden walls, a supported young tree, pavement, lamp and a short parking bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/169434566",
+      "description": "Cooke Curtis & Co, 281 Osprey Drive. The living room faces the front. The rear doors, garden, double garage with a separate store and concrete stairs to a terrace above are described."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+      "description": "Bidwells via Rightmove · 16 Maythorpe Road, Cambridge. Two narrow upper lights on the side of the corner house. The driveway ends at a wall and board gate. The shorter houses, kerb and lamp are also visible on the right."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The initial walk showed a two-storey dwelling beside the bend with a residential front door. Its long narrow footprint aligns with the garage range behind the preceding houses. The use and height here are less certain.",
+    "The position behind the end houses and the orientation of the long side favour private garages facing w1021983613. Door count, roof height and material follow the longer service range. No separate upstairs terrace is assumed here. The doors stay closed."
+  ]
+}
