@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "20 Church Street",
+      "address": "20 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127390",
+      "windows": "Short curved timber braces support the projecting upper wall. White windows sit over the bend and a pair of small-paned lights face the lawn beside No. 18A."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8381029",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "The slate courses turn along the street over the continuous white upper floor. The curved brackets at No. 20 differ from the ends of the joists at No. 22. The pale side casements overlook a paling fence. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4298596",
+      "photographer": "John Sutton",
+      "date": "2015-01-02",
+      "description": "Looking towards the gable of No. 20. At right, No. 18A has dark three-light windows, a tiled link and two narrow lights down to the lawn. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127390",
+      "description": "Historic England 1127390 groups these two Grade II houses as an early timber-framed building."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.46. The roof and first-floor projection follow the curve of the carriageway. The council photograph predates the recent view of the same corner."
+    }
+  ],
+  "issues": [
+    "The original low brown walls met at the bend without an overhang. The 2026 photograph shows a full upper storey with unequal windows and a continuous jetty.",
+    "The 2026 street view guides the window divisions, brackets and white finish. The 2015 photograph records the opposite gable. Jetty depth, the bend in the ridge, the obscured entrance at No. 20, rear extensions and planting behind the fence are estimates. Both houses remain closed to visitors."
+  ]
+}

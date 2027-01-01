@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "2 Church Street",
+      "address": "2 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.openstreetmap.org/way/211724276",
+      "windows": "A dark two-light window lines up above the ground-floor casement. The narrow glazed door sits to their right under a pale lintel. The left stack rises above the slate roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=16",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.42. The small house in the gap has a gault street face, slate covering and dark replacement frames. The photograph has no date."
+    }
+  ],
+  "issues": [
+    "The first comparison showed a one-storey brown façade with a central door. The appraisal photograph shows a second storey, two windows and a chimney in this gap.",
+    "The site can be seen only through a narrow gap between the pub and the almshouses. The roof depth, lower rear range, replacement window bars and current boundary planting are estimates. The yard and house are private."
+  ]
+}

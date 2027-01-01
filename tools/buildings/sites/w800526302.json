@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "34 Church Street",
+      "address": "34 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.openstreetmap.org/way/800526302",
+      "windows": "Small window boxes project beyond the dark frames beside the right-hand doorway. A pale truncated chimney rises above the short street slope."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.47. The council records the altered windows, shortened stacks and concrete roof tiles on the rendered row of six Victorian homes. Its small photograph faces north from the bend."
+    }
+  ],
+  "issues": [
+    "The original model stepped abruptly between two-storey end units and single-storey houses in the middle. The street photograph and height survey show a continuous two-storey frontage.",
+    "The 2022 Environment Agency 1 m surface supports one ridge and a long slope towards the gardens. The appraisal image has no date and no closer recent view was found. Individual door positions, surviving replacement windows, finishes, stack locations and the rear additions are estimates. Retain private access throughout."
+  ]
+}

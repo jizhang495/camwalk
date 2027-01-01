@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Old Bakery",
+      "address": "16 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127433",
+      "windows": "The gault frontage carries six recessed twelve-pane sashes. Three blind panels occupy the parapet below a thin stone coping. A single small light sits high in each white gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7692046",
+      "photographer": "John Sutton",
+      "date": "2024-01-19",
+      "description": "The bright south gable and two pots rise just beyond the almshouses, opposite the church wall. This view also shows how close the railings are to the road. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4293906",
+      "photographer": "Alan Murray-Rust",
+      "date": "2014-12-25",
+      "description": "The southern gable has a scalloped verge above the low garden wall. Each of the three stacks has a pair of shafts. The white end of the Old Bakery can be seen beyond. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127433",
+      "description": "Historic England 1127433 describes a Grade II house dated 1828. A window took the place of the entrance in the middle bay."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=16",
+      "description": "Fen Ditton conservation area appraisal, 2006, paragraph 7.44. The undated photograph on the previous page shows the north end and the three bays of the front. The survey confirms replacement concrete roof tiles."
+    }
+  ],
+  "issues": [
+    "The original hipped block had a green street door and large windows on the return. The photographs show a taller parapet front, a white gable and a sash in the former doorway.",
+    "The 2006 photograph is small. The 2024 view supports the gable shape, pots and painted side wall. Sash dimensions, the rear return and the position of the private rear entrance are approximate. The historic name does not indicate a current shop."
+  ]
+}
