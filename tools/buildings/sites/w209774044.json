@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Grove",
+      "address": "The Grove, The Driftway, Newnham, Cambridge",
+      "source": "https://www.openstreetmap.org/way/209774044",
+      "windows": "The end beside the Driftway has two upper sashes over smaller casements protected by iron bars. The west elevation faces a private garden behind a tall Gault wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=55",
+      "description": "Cambridge City Council, Newnham Croft Conservation Area Appraisal (2013), page 55. Close approach from the west. The description identifies three parts, Gault brick, hipped slate roofs, brick dentils, eight-over-eight sashes, casements and the mixture of window types at the back."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=9",
+      "description": "Newnham Croft Conservation Area Appraisal (2013), page 9. The more distant view shows the trimmed hedge and tree on the Lammas Land side. Page 15 describes both sides of the lane and the garden wall."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/qmdhk1wj/south-newnham-evidence-base-for-development-policies.pdf#page=42",
+      "description": "South Newnham evidence base, BL8, page 42. The house still stands end on to the lane behind high Gault brickwork. Page 15 lists the hedges on both sides of the Driftway as AH1."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, cover. The oblique aerial shows the western garden, the entrance porch between the bays, the southern projection and the hips. Capture date unknown."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/209774098",
+      "description": "The mapped private fence returns down the west side of the garden. The hedge and board fence follow the western edge visible from Lammas Field. The long southern end of the garden is outside this study."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/44960948",
+      "description": "Driftway, Cambridge FP 33. The carriageway is shared with pedestrians. There is no separate pavement."
+    }
+  ],
+  "issues": [
+    "The mapped rectangle crossed the road edge. The 2022 Environment Agency 1 m composite, TL4055, and the end-on photograph place the north wall farther south. The adjusted outline also includes the porch, the splayed bay and a low rear extension.",
+    "The original long roof and front door onto the lane disagreed with both views. The three sections now have separate roofs and the entrance faces the garden. The private doors stay shut. The positions of the rear lights, the valley between the middle ridges and individual chimney pots are estimates.",
+    "The lane narrows beside the garden and opens out before both junctions. The width, the surviving road paint, the private drive, the exact tree stems and the hedge heights are estimates."
+  ]
+}
