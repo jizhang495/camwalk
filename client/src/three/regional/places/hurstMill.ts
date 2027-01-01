@@ -8,7 +8,7 @@ import { masonry, paintYard } from '../yardParts'
 import { at, piers, screen, yard, yaw } from './plans/hurstMill'
 
 // The front stack rises just behind the timber gable. At No. 32 the
-// white stack is on the rear slope. At No. 26 the short one is near a hip.
+// white stack is on the rear slope.
 function chimney(k: Kit, id: string, u: number, v: number, high: number, pots: number) {
   const [home] = homePlans.get(id)!
   const {
@@ -71,7 +71,6 @@ export default {
   *paint(k) {
     chimney(k, 'w170739152', 5.864, 1.347, 8.335, 2)
     chimney(k, 'w170739125', 0.392, 7.972, 8.673, 1)
-    chimney(k, 'w170739026', 3.728, 3.744, 8.382, 1)
     side(k)
     yield
     yield* paintYard(k, yard)

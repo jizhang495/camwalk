@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "31 and 33 Hurst Park Avenue",
+      "source": "https://www.cheffins.co.uk/residential/property/4-bed-hurst-park-avenue-cambridge-cb4-34918807",
+      "windows": "Each gable above the projecting wings carries five dark uprights. The white canted bays have three main lights and leaded upper panes. The front doors sit under one tiled storm porch below the small dormer. The nearer drive leads to dark boarded gates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://sprift.com/dashboard/custom-ipr-report/31-hurst-park-avenue-cambridge-cb4-2aa/5595134",
+      "description": "Cheffins links the street listing to this report identifying No. 31, the left half of the pair."
+    },
+    {
+      "url": "https://isabelhastie.co.uk/properties/hurst-park-avenue-1552972",
+      "description": "The view towards No. 29 dated 14 October 2026 confirms the side gates, short board fence and pitched hood over the cycle store at No. 31."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite terrain and last returns, TL4560. Two lines at 7.2–7.5 m over the projecting wings, a lower side at No. 31 and a step down to about 3 m at the back."
+    }
+  ],
+  "issues": [
+    "The Cheffins cover photograph is undated. The public listing was updated in 2026. The rear additions, smaller gate, width of the planted strip and level of the drive are estimates. Both houses, the bicycle store and rear gate remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

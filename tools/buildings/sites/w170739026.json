@@ -1,15 +1,20 @@
 {
   "frontages": [
     {
-      "name": "26 Hurst Park Avenue beyond the mill site",
+      "name": "26 Hurst Park Avenue from the drive",
+      "source": "https://www.rightmove.co.uk/house-prices/details/caa1a074-bd1e-4ed4-adfe-6ad8791abe57",
+      "windows": "A wide centre pane with narrow opening lights is set into the buff brick gable. The lower window projects from it under a separate hipped roof. A side porch stands opposite a second smaller gable on the left of the paved drive."
+    },
+    {
+      "name": "Hurst Park Avenue from the former mill site",
       "source": "https://hpehistory.uk/the-mill/",
-      "windows": "Two pale upper casements beneath the side eaves, the short chimney and dark undulating roof tiles are the parts of the house near No. 26 visible beyond the trees in the 1 May 2020 frame. The 2021 location plan and roof survey support this identification."
+      "windows": "The 1 May 2020 repeat view shows two pale upper casements beneath the side eaves. Much of this elevation is behind trees and No. 32. The view into the drive establishes which roof has a hip."
     }
   ],
   "references": [
     {
       "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
-      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4560. The main ridge of the hipped roof lies about 7 m above the ground on a footprint about 7.7 m wide."
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4560. The gabled main ridge reaches about 7 m. The lower front slope occupies roughly the first 2 m of the mapped outline. A parallel detached roof to the left reaches 4 m."
     },
     {
       "url": "https://democracy.cambridge.gov.uk/documents/g4015/Public%20reports%20pack%2001st-Sep-2021%2010.00%20Planning.pdf?T=10#page=49",
@@ -17,10 +22,10 @@
     }
   ],
   "issues": [
-    "Most of this house is screened by the trees and No. 32. Roof and approximate scale are the useful evidence. The wall tints, lower openings, boundary and front path are estimates. The house remains private."
+    "The main source image is undated. The related 2025 sale does not establish a photograph date. The two rear elevations, outbuilding depth and planting positions are estimates. The internal use of the outbuilding is unconfirmed. Both volumes remain private."
   ],
   "assessment": {
-    "exterior": "basic",
+    "exterior": "detailed",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"

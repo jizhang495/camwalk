@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "27 and 29 Hurst Park Avenue",
+      "source": "https://isabelhastie.co.uk/properties/hurst-park-avenue-1552972",
+      "windows": "No. 29 has a tall canted bay, four principal lights, leaded top panes and a projecting, dark timbered gable. A red brick pier holds the shallow porch at the paired entrances. Six dark upper panes light the boarded garage on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite survey, terrain and last return in TL4560. The ridge crosses above rows of returns around 7.2–7.4 m, the rear roof steps down near 3 m and the side roof reaches roughly 2.6 m. The garden follows the more recent photograph."
+    }
+  ],
+  "issues": [
+    "The archive photograph was taken on 14 October 2026. It identifies No. 29 in the outer half of the semi-detached pair. The tree and boundary obscure much of No. 27. Its openings, the garage depth, the rear extension and planting heights are estimates. Both dwellings and the garage stay private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
