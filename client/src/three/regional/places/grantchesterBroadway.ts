@@ -1,15 +1,15 @@
 import type { Feature } from '../../../geo'
-import { entrance, lights, lime, run, slope } from '../../blocks/grantchesterCottages'
+import { entrance, lights, lime, run } from '../../blocks/grantchesterCottages'
 import { shedRoof } from '../../blocks/sheepsGreen'
-import type { Kit } from '../../kit'
+import { rigid, terrain, type Kit } from '../../kit'
 import { panel } from '../../wallPanel'
 import { stack } from '../defrevilleParts'
 import { coat } from '../homeFinish'
 import { lattice, latticePane } from '../newCourtStone'
 import type { Place } from '../placePainters'
-import { sheet, shrub, type P3 } from '../placeParts'
+import { gardenWall, sheet, shrub, type P3 } from '../placeParts'
 import { thicket } from '../ruralParts'
-import { hedge } from './plans/grantchesterBroadway'
+import { boxAt, boxYaw, hedge, plinth } from './plans/grantchesterBroadway'
 
 // John Sutton, 17 May 2026. From the north the white end of the old shop
 // hides most of the jettied window and the boarded barn behind it.
@@ -161,9 +161,89 @@ function audley(k: Kit, { points: p }: Feature) {
 // Merton Barn has its end to the lane. The long main ridge is nearly
 // perpendicular to the cottage roof. Rear infill follows the map steps.
 // https://historicengland.org.uk/listing/the-list/list-entry/1162771
+// The street end of Merton Barn is half-hipped. In the 2019 and 2021
+// views the thatch rolls under in one line over both casements.
+// The 2026 reverse view shows the south eave starting behind this hood.
+function barnRoof(k: Kit, w: number, depth: number) {
+  const centre = w / 2,
+    back = -depth - 0.225,
+    reed = 'thatch:#645849'
+  const top: P3 = [centre, 8.182, -1.68]
+  // Distance from the ridge line, height and forward projection.
+  const section: P3[] = [
+    [centre + 0.391, 4.493, 0.444],
+    [centre + 0.231, 4.774, 0.571],
+    [centre - 0.413, 5.339, 0.656],
+    [centre - 1.542, 6.295, 0.642],
+    [0, top[1], top[2]],
+  ]
+  const point = ([x, y, z]: P3, side: number, rear = false): P3 => [centre + side * x, y, rear ? back : z]
+  const cove: P3[] = [
+    [0, 0, 0],
+    [0.054, -0.139, 0.039],
+    [0.181, -0.258, 0.019],
+    [0.296, -0.332, -0.087],
+    [0.386, -0.355, -0.238],
+    [0.463, -0.359, -0.755],
+  ]
+  const lip = (p: P3, side: number, [inset, drop, reach]: P3): P3 => [
+    centre + side * (p[0] - inset),
+    p[1] + drop,
+    p[2] + reach,
+  ]
+  for (const side of [-1, 1]) {
+    const face = (points: P3[], tint = reed) => sheet(k, side > 0 ? points : points.reverse(), tint)
+    for (let i = 1; i < section.length; i++) {
+      const low = section[i - 1],
+        high = section[i]
+      face([point(low, side), point(low, side, true), point(high, side, true), point(high, side)])
+      if (i === 4) continue
+      for (let j = 1; j < cove.length; j++) {
+        const a = cove[j - 1],
+          b = cove[j]
+        face(
+          [lip(low, side, b), lip(low, side, a), lip(high, side, a), lip(high, side, b)],
+          j < 3 ? 'thatch:#574834' : 'thatch:#393128'
+        )
+      }
+    }
+    for (let j = 1; j < cove.length; j++) {
+      const a = lip(section[0], side, cove[j - 1]),
+        b = lip(section[0], side, cove[j])
+      face([b, [b[0], b[1], back], [a[0], a[1], back], a], j < 3 ? reed : '#453b2d')
+    }
+    k.rod(...point(section[3], side), ...top, 0.088, '#655743', 7)
+  }
+  const cheek = section[3]
+  sheet(k, [point(cheek, -1), point(cheek, 1), top], reed)
+  for (let i = 1; i < cove.length; i++) {
+    const a = cove[i - 1],
+      b = cove[i]
+    sheet(
+      k,
+      [lip(cheek, -1, b), lip(cheek, 1, b), lip(cheek, 1, a), lip(cheek, -1, a)],
+      i < 3 ? 'thatch:#564734' : 'thatch:#352a21'
+    )
+  }
+  // Short binding over the nose, with the darker old coat below.
+  k.rod(centre, top[1] - 0.051, top[2] + 0.013, centre, top[1] - 0.051, back, 0.193, '#614f38', 9)
+  const cap = (fraction: number, side: number): P3 => [
+    centre + side * cheek[0] * fraction,
+    top[1] - (top[1] - cheek[1]) * fraction + 0.081,
+    top[2] + (cheek[2] - top[2]) * fraction + 0.046,
+  ]
+  sheet(k, [cap(0.336, -1), cap(0.336, 1), cap(0, 0)], 'thatch:#756547')
+  for (const side of [-1, 1]) {
+    k.rod(...cap(0.334, side), ...cap(0, 0), 0.051, '#745e43', 6)
+    for (let i = 0; i < 3; i++) {
+      const f = 0.124 + i * 0.067
+      k.rod(...cap(f, -side * 0.774), ...cap(f + 0.069, side * 0.774), 0.012, '#8e7b5d', 4)
+    }
+  }
+}
+
 function merton(k: Kit, { points: p }: Feature) {
-  const reed = 'thatch:#63584a'
-  const timber = 'weatheredOak:#474442'
+  const timber = 'weatheredOak:#494541'
   for (let i = 0; i < p.length; i++) {
     run(k, p[i], p[(i + 1) % p.length], (w) => {
       base(k, w, i >= 3 && i <= 5 ? 4.21 : 2.93, timber)
@@ -171,33 +251,83 @@ function merton(k: Kit, { points: p }: Feature) {
     })
   }
   run(k, p[4], p[5], (w) => {
-    const rise = 7.969
     const depth = 16.4
-    k.tri([0, 4.21, 0], [w, 4.21, 0], [w / 2, rise, 0], timber)
+    sheet(
+      k,
+      [
+        [0, 4.21, 0],
+        [w, 4.21, 0],
+        [w - 1.871, 6.153, 0],
+        [1.871, 6.153, 0],
+      ],
+      timber
+    )
     k.box(w / 2, 2.029, -depth + 0.047, w, 4.36, 0.095, timber)
-    k.tri([w, 4.21, -depth], [0, 4.21, -depth], [w / 2, rise, -depth], timber)
-    for (let i = 0; i < 34; i++) {
-      const y = 0.454 + i * 0.216
-      const width = w * (1 - Math.max(0, y - 4.21) / (rise - 4.21))
-      k.box(w / 2, y, 0.024, width, 0.037, 0.054, oak)
-    }
-    for (const x of [2.048, w - 2.048]) lights(k, x, 3.241, 1.261, 1.079, 2, '#a38056')
-    for (const side of [-1, 1]) {
-      k.at(side > 0 ? w : 0, 0, side > 0 ? 0 : -depth, (side * Math.PI) / 2, () =>
-        slope(k, -0.195, depth + 0.195, [4.21, 0.22], [rise, -w / 2], reed)
+    k.tri([w, 4.21, -depth], [0, 4.21, -depth], [w / 2, 8.182, -depth], timber)
+    const palette = ['weatheredOak:#595047', 'weatheredOak:#4a4847', 'weatheredOak:#54504e']
+    for (let i = 0; i < 28; i++) {
+      const y = 0.375 + i * 0.202,
+        inset = Math.max(0, y - 4.19) * 0.937
+      // Lap the boards. The lower edge of each stands proud of the next.
+      sheet(
+        k,
+        [
+          [inset, y, 0.046],
+          [w - inset, y, 0.046],
+          [w - inset, y + 0.198, 0.008],
+          [inset, y + 0.198, 0.008],
+        ],
+        palette[i % 3]
       )
-      k.rod(side > 0 ? w : 0, 4.16, -0.025, w / 2, rise - 0.129, -0.025, 0.211, '#574c3b', 8)
+      k.box(w / 2, y, 0.026, w - inset * 2, 0.016, 0.046, oak)
     }
-    k.rod(w / 2, rise - 0.056, 0.149, w / 2, rise - 0.056, -depth - 0.111, 0.237, '#625443', 9)
+    for (const x of [2.048, w - 2.048]) lights(k, x, 3.241, 1.261, 1.079, 2, '#977a56')
+    barnRoof(k, w, depth)
   })
   shedRoof(k, [p[2], p[3], p[6], p[1]], 2.93, 2.61, rearClay, timber, oak)
   shedRoof(k, [p[0], p[7], p[8], p[9]], 2.93, 2.18, rearClay, timber, oak)
+}
+
+function cabinet(k: Kit) {
+  const [x, z] = boxAt
+  const green = 'metal:#465c54'
+  rigid(k, k.ground(x, z), () =>
+    k.at(x, 0, z, boxYaw, () => {
+      k.box(0, 0.404, 0, 0.75, 0.94, 0.238, green)
+      k.box(0, 0.881, 0, 0.772, 0.05, 0.253, 'metal:#566c63')
+      k.box(0, 0.446, 0.121, 0.69, 0.749, 0.017, 'metal:#394e49')
+      for (const side of [-1, 1]) {
+        k.box(side * 0.169, 0.446, 0.134, 0.328, 0.728, 0.018, green)
+        k.box(side * 0.374, 0.46, 0, 0.014, 0.638, 0.175, 'metal:#2e3d38')
+        for (let i = 0; i < 6; i++)
+          k.box(side * 0.386, 0.232 + i * 0.094, 0, 0.042, 0.043, 0.176, green, 0, 0, side * 0.447)
+      }
+      k.box(0.045, 0.474, 0.146, 0.021, 0.079, 0.017, 'metal:#a19472')
+    })
+  )
+  // 2019 footway view. Follow the fall from the hedge to the kerb.
+  terrain(k, () =>
+    k.at(x, 0, z, boxYaw, () => {
+      sheet(
+        k,
+        [
+          [-0.082, 0.07, 0.322],
+          [-0.082, 0.062, 0.734],
+          [0.596, 0.062, 0.734],
+          [0.596, 0.07, 0.322],
+        ],
+        'grate:#786356'
+      )
+    })
+  )
 }
 
 export default {
   homes: { w201115570: audley, w179316457: merton },
   paint(k) {
     thicket(k, hedge, 0.98, 1.94, { rough: 0.075, sprays: 2.3 })
+    gardenWall(k, plinth, 0.37, 'stock:#665646', 'stone:#aa956b', 0.202)
+    cabinet(k)
     shrub(k, -1612.9, 2393.2, 3.7, '#825e43')
   },
 } satisfies Place
