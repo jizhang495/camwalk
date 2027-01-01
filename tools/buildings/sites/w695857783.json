@@ -7,7 +7,7 @@
   },
   "frontages": [
     {
-      "name": "Mount Pleasant Halls, arrival from Huntingdon Road",
+      "name": "Mount Pleasant Halls, arrival court from Mount Pleasant",
       "source": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
       "windows": "A narrow glazed slot rises through mottled dark brick alongside a framed stack of tall windows with fins and dark louvres. Horizontal ribs continue across a blank storey above a recessed ground light."
     },
@@ -15,6 +15,21 @@
       "name": "Mount Pleasant Halls, court behind Block G",
       "source": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
       "windows": "The pale brick range has five storeys at courtyard level with a partial timber-clad top storey. Paired openings sit above cream panels and doors facing the planted edge of the lawn."
+    },
+    {
+      "name": "Mount Pleasant Halls, Blocks E and D on Huntingdon Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2020/P32119997.html",
+      "windows": "Four street tiers. The paired recessed entrances have ribbed pale infill, ventilation grilles and narrow lights above them. Eight regular room bays separate the two groups. Dark timber and red-brown fins sit back above the brick parapet."
+    },
+    {
+      "name": "Mount Pleasant Halls, corner with Mount Pleasant",
+      "source": "https://www.howard-ventures.com/media/2254/outdoor-3.jpg",
+      "windows": "The three-light stair has pale projecting fins and blind slots below. The mottled brickwork continues around the corner. Dark sills, narrow openers and ventilating panels frame the bedrooms."
+    },
+    {
+      "name": "Mount Pleasant Halls, Block C facing the service court",
+      "source": "https://www.melberry.co.uk/home/project-three-dapah",
+      "windows": "A second pale stair core faces the drive. Its three storeys of four lights sit over a blank band and a single recessed ground light. A four-light strip turns onto the landing beside G."
     }
   ],
   "references": [
@@ -41,13 +56,48 @@
     {
       "url": "https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf",
       "description": "Cambridge City Council application 16/1389/FUL, sections 2.7–2.9 and 8.17–8.22. These are proposals. The photographs and December 2019 Environment Agency surface take precedence for the built scheme."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P32119997.html",
+      "description": "Cambridge 2000 Project, 21 March 2020. The junction photograph shows the window rhythm, inner walls, dark boundary railings and green and grey cabinets. Reference only."
+    },
+    {
+      "url": "https://www.howard-ventures.com/media/2254/outdoor-3.jpg",
+      "description": "Howard Group, Mount Pleasant Halls project gallery, Outdoor 3. Undated close-up of the corner reveals, materials, vents, cream stair fins and infill. Reference only."
+    },
+    {
+      "url": "https://www.howard-ventures.com/media/2251/aerial.jpg",
+      "description": "Howard Group, Mount Pleasant Halls project gallery. Undated aerial photograph of the built form, parapet steps, curved pavement edge and inner wall along Mount Pleasant. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2026/02/College-Map-2025-1.pdf",
+      "description": "St Edmund’s College map, issue 2024.5. The two approaches from Huntingdon Road serve E near the junction and D further west. Cycle parking is marked between them and by F."
+    },
+    {
+      "url": "https://www.accessable.co.uk/st-edmund-s-college/access-guides/mount-pleasant-halls-meeting-room",
+      "description": "AccessAble describes the card and intercom at the Huntingdon Road gate and the slope inside. Only the text was consulted."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/9514302590",
+      "description": "OpenStreetMap contributors, 17 February 2022. Six uncovered destination cycle spaces inside the corner fence."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/139485549",
+      "description": "OpenStreetMap contributors, college perimeter as mapped on 15 November 2025. Used to locate the railings behind the two mapped public pavements."
+    },
+    {
+      "url": "https://www.melberry.co.uk/home/project-three-dapah",
+      "description": "Melberry, undated elevated view of the mews. The return beside C is visible across the brick side of Block G, and F is at the right. Reference only."
     }
   ],
   "issues": [
     "The former continuous top floor projected over the low ends of both arms. The December 2019 Environment Agency surface steps from about 14.3 m to 17.3 m around 19 m along the two ranges. The long building is A in 16/1389/FUL and C to F on the completed site.",
     "The model keeps the simplified mapped footprint. Its flatter terrain shows more of the low wall on the street. Small recesses, the return of the pale frame, setback and exact parapet heights are approximate.",
     "The arrival board is based on the 2019 view and the badge is schematic. Temporary stakes and bare construction soil are omitted. The planted court uses the 2024 photograph. Rail positions are estimates and the existing service access and sloping paths remain clear.",
-    "The unseen elevations and entrance positions are estimates. The accommodation and communal rooms remain closed, with no interior model."
+    "The unseen elevations and entrance positions are estimates. The accommodation and communal rooms remain closed, with no interior model.",
+    "The earlier court study left regular windows and open grass around the street corner. The junction and upward views establish the contrasting stair and entrance bays. The brick colour varies with exposure and the roof setback is estimated from the junction silhouette.",
+    "The 2020 street photograph predates the cycle survey and current college map. The six-space rack is located from n9514302590. Other rack lengths, parked bicycles, tree growth, gate widths and the extent of the planting are estimates. The blue road sign is schematic. The gates remain closed and the ground follows the terrain rather than reproducing individual steps.",
+    "The two service court stair cores are retained within the mapped footprint. The elevated photograph shows some offset between the modelled corner at C and the ends of B and G. The lower paths and handrails use continuous terrain instead of the steps."
   ],
   "photoViews": [
     "commons-82682519#streets-bc/pmp-approach",

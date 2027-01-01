@@ -24,13 +24,19 @@
     {
       "url": "https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf",
       "description": "Cambridge City Council application 16/1389/FUL, sections 2.7–2.9 and 8.17–8.22. These are proposals. The photographs and December 2019 Environment Agency surface take precedence for the built scheme."
+    },
+    {
+      "url": "https://www.melberry.co.uk/home/project-three-dapah",
+      "description": "Melberry, undated elevated view of the mews. The red brick range at the left has blue curtains and a lower brick terrace wall carrying small blue plates. Reference only."
+    },
+    {
+      "url": "https://www.accessable.co.uk/st-edmund-s-college/access-guides/mount-pleasant-halls-meeting-room",
+      "description": "AccessAble describes four designated Blue Badge spaces on block paving beside B and G, each 2.32 by 4.71 m. Clearance strips are marked at the side and rear."
     }
   ],
   "issues": [
     "The old four-storey outline and central access already agreed with the survey and the available views. The finish and joinery follow nearby Block G. The planning report calls this block B2.",
-    "Only part of the range is visible in the undated view. The position of the doors, stairs, roof plant and windows along the other elevations are estimates. The terrace wall is omitted at the service turning and no rooms are open."
+    "The partial view of B gives the glazing and dark panels. Doors, stair positions and roof plant elsewhere are estimates. The low capped wall stops short of the turning area and the parking markings follow the available apron. No rooms are open."
   ],
-  "photoViews": [
-    "ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"
-  ]
+  "photoViews": ["ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"]
 }
