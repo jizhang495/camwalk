@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, third pair, east half",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "White casements and a pale bay cap can be seen below dark eaves. A row of low walls and hedges separates the drives from the shared path."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Individual openings are less clear beyond the tree. The profile follows the 2019 Environment Agency roof sample and the neighbouring pair. The drive and garden boundaries are approximate."
+  ]
+}

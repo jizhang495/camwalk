@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, fourth pair, east half",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The linked roof and front projection are visible behind the verge tree and parked cars."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The bay finish, lower openings, side and drive cannot be read individually at this distance. Their layout follows the nearby paired houses."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, set-back pair west of the bus stop",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The low wooden fence and evergreen in the foreground continue to the near drive. The house itself lies to the left of the frame."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency survey shows a deeper setback than on the next pair. Its roof and position follow that survey and the outline. The windows, door and materials are inferred from the next pair."
+  ]
+}

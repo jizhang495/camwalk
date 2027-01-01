@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, approach to Leeland Gardens",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The distant tiled roofs continue to the side street behind the bus stop."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only part of the roofline is visible in 2018. The December 2019 Environment Agency surface places the ridge lower than on the nearer pairs. Bay type, gate and finishes are estimates."
+  ]
+}
