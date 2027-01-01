@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Girton Telephone Exchange",
@@ -20,7 +26,8 @@
   "issues": [
     "Wall lines follow OpenStreetMap. Ridges, eaves and flat roofs follow 1 m Environment Agency lidar with no recorded flight date.",
     "The south-east side, the rear of the flat block and its roof plant were not seen. They repeat the visible panels, glazing and louvres.",
-    "The outline of the apron, the forecourt and the six bollards are scaled by eye from the two photographs."
+    "The rounded apron, its worn surface and the six concrete posts are scaled by eye from the two photographs. The apparent brick and tile colours vary between views.",
+    "The lower tree cover alongside the north-west drive follows the 2016 view and the Environment Agency 1 m composite. The exact extent of the undergrowth is estimated. The building remains closed."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01"
 }

@@ -1,19 +1,24 @@
 import type { Vec2 } from '../../geo'
 import { terrain, type Kit } from '../kit'
+import { clump } from '../plants'
 import type { Plan } from '../regional/conduitShell'
 import { on, shell, windows } from '../regional/huntingdonShell'
 import { pave, sheet, type P3 } from '../regional/placeParts'
-import { canopy, columns, forecourt, totem } from '../regional/places/plans/thorntonSouth'
+import { canopy, columns, forecourt, posters, totem } from '../regional/places/plans/thorntonSouth'
+import { panel } from '../wallPanel'
+import { chiller, grocery } from './brookfieldsGroceries'
+import { counter, lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // Canopy, pumps, shop front and brick, 29 June 2013: https://www.geograph.org.uk/photo/3536623
 // Car wash, price sign, hedge and board, 9 May 2010: https://www.geograph.org.uk/photo/1849525
 // Name and canopy outline: https://www.openstreetmap.org/way/171753909 and /171753913
 // Heights: Environment Agency 1 m lidar, flight date not established.
-// The shop has traded under several names, so its sign only says what it is, and
-// the brand roundels are left out. The board named the business behind in 2010.
-// Its words here are not from a photograph. Clear height, pumps, goods, doors at
-// the rear and the inside of the wash bay are estimates.
+// Sign detail, 9 May 2010: https://www.geograph.org.uk/photo/1849562
+// The 11 January 2026 inspection lists BP Garage (Londis). Haywards also
+// identifies the Costa Express. The new fascias and shop layout are estimates.
+// https://ratings.food.gov.uk/business/1433814/bp-garage-londis-girton
+// https://www.haywards.co.uk/coffee.html
 const brick = 'brick:#c2a492',
   white = '#eeeeea',
   cream = 'enamel:#e2dfd2',
@@ -22,7 +27,8 @@ const brick = 'brick:#c2a492',
   blue = 'enamel:#24458a',
   dark = 'metal:#2c3032',
   felt = 'matte:#77756f',
-  glass = 'glass:#48555c',
+  glass = 'plateGlass:#acbfc4',
+  shopGreen = 'enamel:#00854b',
   roller = 'metal:#b9bcba'
 const lettering = { font: 'Arial,sans-serif', weight: 700, border: false }
 
@@ -49,6 +55,23 @@ function fascia(k: Kit, a: Vec2, b: Vec2, y: number, Y: number, out: number, fin
   )
 }
 
+/** Shallow sunburst relief shared by the pylon and the three canopy badges. */
+function badge(k: Kit, radius: number) {
+  const point = (i: number, r: number, z: number): P3 => {
+    const a = (i * Math.PI) / 8
+    return [r * Math.cos(a), r * Math.sin(a), z]
+  }
+  for (const [j, colour] of [green, leaf, '#eed531', white].entries()) {
+    const r = radius * (1 - j * 0.22),
+      z = j * 0.009
+    for (let i = 0; i < 16; i++) {
+      const tip = point(i, r, z)
+      k.tri([0, 0, z], point(i - 0.5, r * 0.79, z), tip, colour)
+      k.tri([0, 0, z], tip, point(i + 0.5, r * 0.79, z), colour)
+    }
+  }
+}
+
 function roof(k: Kit) {
   const level = (y: number, ring = deck) => ring.map(([x, z]): P3 => [x, y, z])
   // Split at the inner corner, so that each part is convex.
@@ -66,6 +89,15 @@ function roof(k: Kit) {
     fascia(k, a, b, clear - 0.02, top, 0, white)
     fascia(k, a, b, top - 0.5, top - 0.1, 0.09, green)
     fascia(k, a, b, clear + 0.02, clear + 0.09, 0.03, '#c9cbc6')
+    if (i === 0 || i === 1 || i === 5) {
+      const t = i === 0 ? 0.5 : i === 1 ? 0.21 : 0.8
+      const dx = b[0] - a[0],
+        dz = b[1] - a[1]
+      k.at(a[0] + dx * t, top - 0.4, a[1] + dz * t, Math.atan2(-dz, dx), () => {
+        k.cyl(0, 0, 0.11, 0.42, 0.42, 0.14, white, 20, Math.PI / 2)
+        k.at(0, 0, 0.186, 0, () => badge(k, 0.35))
+      })
+    }
   })
   k.at(2.67, 0, 18.91, -0.3065, () => {
     for (const x of [-6.4, 0, 6.4])
@@ -130,47 +162,125 @@ function pumps(k: Kit, foot: (u: number, v: number) => number) {
   })
 }
 
+/** Closed sliding doors. Everything inside is visible through one layer of glass. */
+function shopWindows(k: Kit) {
+  const frame = 'enamel:#e5e6df'
+  k.box(0.08, 3.28, -0.1, 16.24, 1.4, 0.2, brick)
+  k.box(0.08, -0.41, -0.1, 16.24, 0.98, 0.2, brick)
+  for (const [l, r] of [
+    [-8.04, -7.7],
+    [-0.7, 0.25],
+    [2.75, 3.04],
+    [5.4, 8.2],
+  ])
+    k.box((l + r) / 2, 1.33, -0.1, r - l, 2.5, 0.2, brick)
+
+  for (const [l, r, count] of [
+    [-7.7, -0.7, 4],
+    [0.25, 2.75, 2],
+    [3.04, 5.4, 1],
+  ]) {
+    const w = r - l,
+      x = (r + l) / 2,
+      sill = count === 2 ? 0.16 : 0.52
+    k.box(x, (sill + 0.08) / 2, -0.02, w, sill - 0.08, 0.2, frame)
+    k.box(x, 2.57, 0.02, w, 0.14, 0.15, frame)
+    panel(k, x, (sill + 2.5) / 2, 0.026, w, 2.5 - sill, glass)
+    for (let i = 0; i <= count; i++)
+      k.box(l + (w * i) / count, (sill + 2.5) / 2, 0.03, 0.078, 2.5 - sill, 0.12, frame)
+  }
+  k.box(1.5, 2.56, 0.115, 2.64, 0.17, 0.09, '#b1b6b5')
+  k.box(1.5, 0.05, 0.04, 2.48, 0.09, 0.33, 'metal:#aeb3ad')
+  for (const x of [0.88, 2.12]) {
+    k.box(x, 1.11, 0.05, 1.16, 0.052, 0.018, shopGreen)
+    k.cyl(x, 1.11, 0.066, 0.086, 0.086, 0.02, white, 10, Math.PI / 2)
+  }
+  // Aisles, refrigerated drinks and checkout. Keep a clear approach to the till.
+  k.at(-1.15, 0.08, -0.08, 0, () => {
+    lining(k, 13.1, 2.5, 4.9, '#c7bfae', '#938a7b')
+    k.at(-5.18, 0, -2.5, 0, () => grocery(k, 1.69, shopGreen))
+    k.at(-3.12, 0, -3.4, 0, () => grocery(k, 1.95, '#934029'))
+    k.at(1.1, 0, -4.48, 0, () => grocery(k, 1.82, shopGreen))
+    k.at(2.96, 0, -4.48, 0, () => shelves(k, 1.85, cream, ['#45557c', '#afa259', '#6a7844', '#dfad7d']))
+    k.at(4.84, 0, -4.48, 0, () => grocery(k, 1.84, shopGreen))
+    k.at(-1.23, 0, -2.05, 0, () => chiller(k, '#527783'))
+    k.at(5, 0, -1.76, 0, () => counter(k, 2.47, '#246347', '#c7c0ac'))
+    k.box(2.65, 0.012, -0.65, 2.34, 0.024, 1.2, 'matte:#514e44')
+
+    // Coffee machine beside the entrance.
+    k.at(0.16, 0, -1.28, 0, () => {
+      const red = 'enamel:#932d3a'
+      k.box(0, 1, 0, 0.89, 2, 0.63, red)
+      k.sign(0, 1.81, 0.325, 0.75, 0.22, 'COSTA', 'transparent', white, 0, lettering)
+      k.box(0, 1.24, 0.324, 0.7, 0.8, 0.034, dark)
+      panel(k, 0, 1.45, 0.348, 0.35, 0.22, '#97a7af')
+      k.box(0, 1.23, 0.389, 0.26, 0.07, 0.17, '#686460')
+      k.box(0, 0.86, 0.41, 0.67, 0.05, 0.23, 'metal:#adafa9')
+    })
+  })
+}
+
 function shopFront(k: Kit) {
-  shell(k, shop, 3.98, brick, ['front', 'right', 'back'])
+  shell(k, shop, 3.98, brick, ['right', 'back'])
+  shopWindows(k)
   k.box(0.08, 4, -3.15, 16.5, 0.2, 6.56, white)
   k.box(0.08, 4.09, -3.15, 16.3, 0.06, 6.36, felt)
   k.box(-3, 4.5, -4, 1.6, 0.8, 0.9, 'metal:#b6b8b4')
   k.box(3.4, 4.42, -4.4, 1.1, 0.64, 0.8, 'metal:#a9acab')
-  // Deep white fascia with its thin red line, then the lower one below the canopy
+  // Deep white fascia, stepping down below the canopy.
   k.box(-4.2, 3.44, 0.12, 7.6, 1.14, 0.24, white)
-  k.box(-4.2, 2.98, 0.245, 7.6, 0.17, 0.02, 'enamel:#c33a36')
+  k.box(-4.2, 2.98, 0.245, 7.6, 0.17, 0.02, shopGreen)
   k.box(2.65, 3.3, 0.06, 6.1, 1.3, 0.12, '#d9dad5')
-  k.box(2.65, 2.75, 0.125, 6.1, 0.17, 0.02, 'enamel:#c33a36')
-  k.box(3.3, 3.32, 0.15, 2.5, 0.62, 0.08, 'enamel:#c33a36')
-  k.sign(3.3, 3.32, 0.195, 2.4, 0.54, 'SHOP', 'transparent', '#f7f5ee', 0, {
+  k.box(2.65, 2.75, 0.125, 6.1, 0.17, 0.02, shopGreen)
+  k.box(3.3, 3.32, 0.15, 2.5, 0.62, 0.08, shopGreen)
+  k.sign(3.3, 3.32, 0.195, 2.4, 0.54, 'LONDIS', 'transparent', '#f7f5ee', 0, {
     ...lettering,
     height: 0.72,
     tracking: 0.08,
   })
-  // Shop windows below a small white awning
-  k.box(-4.2, 1.42, 0.03, 7, 2.5, 0.06, white)
-  for (let i = 0; i < 4; i++) {
-    k.box(-6.8 + i * 1.73, 1.62, 0.07, 1.6, 1.9, 0.03, glass)
-    if (i % 2) k.box(-7.1 + i * 1.73, 1.45, 0.09, 0.55, 0.8, 0.01, ['#e8c84a', '#d9e2e4'][i >> 1])
-  }
+  // Awning and cash point
   k.box(-4.2, 2.66, 0.62, 7.4, 0.03, 1.12, '#f2f1ec', 0.3)
   k.box(-4.2, 2.42, 1.16, 7.4, 0.2, 0.02, '#e9e8e2')
-  // Sliding doors, a tall window and the brick pier
-  k.box(1.5, 1.32, 0.04, 2.5, 2.7, 0.08, '#dfe0dc')
-  for (const s of [-1, 1]) k.box(1.5 + s * 0.56, 1.28, 0.09, 1.04, 2.32, 0.03, glass)
-  k.box(1.5, 1.28, 0.11, 0.07, 2.4, 0.03, '#dfe0dc')
-  k.box(4.2, 1.32, 0.04, 2.3, 2.7, 0.08, '#dfe0dc')
-  k.box(4.2, 1.5, 0.09, 2.1, 2.1, 0.03, glass)
-  k.box(3.7, 1.4, 0.11, 0.6, 0.85, 0.01, '#d9e2e4')
   k.box(6.1, 1.36, 0.08, 0.7, 1.7, 0.14, '#3c4b8c')
   k.box(6.1, 1.5, 0.155, 0.46, 0.34, 0.02, '#1f2629')
-  // Trays of plants and logs below the awning
+  panel(k, 6.1, 1.51, 0.17, 0.35, 0.23, '#69838b')
+  k.box(6.1, 1.21, 0.19, 0.47, 0.04, 0.14, 'metal:#a5a6a5')
+  k.box(6.1, 1.04, 0.154, 0.29, 0.045, 0.02, dark)
+  // Pot trays on stands below the awning, with bundled logs at the end.
   for (let i = 0; i < 7; i++) {
     const x = -7 + i * 0.93
     k.box(x, 0.36, 0.56, 0.86, 0.1, 0.7, '#8d9292')
     k.box(x, 0.14, 0.56, 0.7, 0.4, 0.5, ['#4b5557', '#7a5a41', '#4b5557'][i % 3])
-    k.ball(x - 0.18, 0.5, 0.56, 0.22, 0.17, 0.27, ['#cf5f6a', '#e0b53c', '#7f9a4a', '#c9c5e0'][i % 4])
-    k.ball(x + 0.2, 0.49, 0.5, 0.2, 0.15, 0.26, 'grass:#6f8c46')
+    if (i === 0) {
+      for (let j = 0; j < 7; j++)
+        k.cyl(
+          x + (j < 4 ? j - 1.5 : j - 5) * 0.186,
+          j < 4 ? 0.5 : 0.655,
+          0.56,
+          0.09,
+          0.093,
+          0.54,
+          '#a37b56',
+          7,
+          Math.PI / 2
+        )
+      continue
+    }
+    for (const s of [-1, 1]) {
+      const u = x + s * 0.2,
+        height = 0.26 + ((i + s) % 3) * 0.051
+      k.cyl(u, 0.51, 0.57, 0.144, 0.107, 0.2, 'matte:#52463b', 8)
+      clump(k, [u, 0.59, 0.57], height, 0.42, '#8fa254', { seed: i + s, cards: 12 })
+      k.ball(
+        u + 0.035 * s,
+        0.56 + height,
+        0.58,
+        0.085,
+        0.064,
+        0.074,
+        ['#bb4c5d', '#eac552', '#cdbea4', '#a19dc8'][(i + s) % 4]
+      )
+    }
   }
   // Ice and gas stores against the end wall
   k.box(8.74, 0.86, -2.1, 0.84, 1.72, 1.2, '#dcdedb')
@@ -240,37 +350,49 @@ function carWash(k: Kit) {
   })
 }
 
-/** Price sign beside the drive. The figures were not legible. */
+/** Slab-sided price board with a gently arched head. Omit the old fuel prices. */
 function priceSign(k: Kit) {
-  const [u, v] = totem
-  k.at(u, 0, v, 0.9, () => {
+  const [u, v] = totem,
+    forest = '#16614c'
+  k.at(u, 0, v, Math.PI / 2, () => {
+    k.box(0, 0.12, 0, 1.72, 0.47, 0.46, dark)
+    k.box(0, 2.6, 0, 1.84, 4.56, 0.5, white)
+    k.box(0, 4.94, 0, 0.66, 0.14, 0.495, white)
+    for (const s of [-1, 1]) k.box(s * 0.61, 4.88, 0, 0.615, 0.14, 0.495, white, 0, 0, -s * 0.2)
     for (const side of [0, Math.PI])
       k.at(0, 0, 0, side, () => {
-        k.box(0, 2.35, 0.1, 1.5, 4.9, 0.2, cream)
-        k.box(-0.06, 3.96, 0.21, 0.98, 0.98, 0.02, green)
-        k.box(-0.06, 3.96, 0.222, 0.6, 0.6, 0.012, leaf, 0, 0, Math.PI / 4)
-        k.box(-0.08, 1.72, 0.21, 1.24, 2.5, 0.02, 'enamel:#12584a')
-        for (const [i, name] of ['SHOP', 'UNLEADED', 'DIESEL', 'CAR WASH'].entries()) {
-          const y = 2.68 - i * 0.56
-          k.sign(
-            i % 3 ? -0.32 : -0.08,
-            y,
-            0.225,
-            i % 3 ? 0.66 : 1.1,
-            i ? 0.24 : 0.4,
-            name,
-            i ? '#12584a' : '#f1f0ea',
-            i ? '#f1f0ea' : '#b5322f',
-            0,
-            {
-              ...lettering,
-              height: 0.66,
-            }
-          )
-          if (i % 3) k.box(0.3, y, 0.225, 0.42, 0.3, 0.012, '#0d2a25')
+        for (let i = 0; i < 10; i++) panel(k, 0, 0.46 + i * 0.445, 0.254, 1.84, 0.017, '#a4a89e')
+        k.at(0, 4.02, 0.272, 0, () => badge(k, 0.63))
+        k.sign(0.56, 4.68, 0.265, 0.39, 0.32, 'bp', 'transparent', '#22895b', 0, lettering)
+        k.box(-0.1, 1.76, 0.262, 1.64, 2.82, 0.024, forest)
+        k.sign(-0.1, 2.73, 0.283, 1.49, 0.68, 'LONDIS', white, '#007946', 0, lettering)
+        for (const [i, name] of ['unleaded', 'diesel'].entries()) {
+          const y = 2.11 - i * 0.45
+          k.sign(-0.48, y, 0.283, 0.75, 0.27, name, 'transparent', white, 0, lettering)
+          panel(k, 0.29, y, 0.281, 0.69, 0.33, '#113a35')
+          for (const x of [0.1, 0.29, 0.48]) panel(k, x, y, 0.289, 0.14, 0.035, '#c4d5bf')
         }
+        k.sign(-0.1, 1.18, 0.283, 1.49, 0.35, 'CAR WASH', '#aec837', '#154675', 0, lettering)
+        k.sign(-0.1, 0.72, 0.283, 1.49, 0.35, 'COSTA EXPRESS', '#8e2d38', white, 0, lettering)
       })
   })
+  // The 2010 photo shows two poster cases on narrow feet against the hedge.
+  // Their adverts change, so use simple silhouettes of drinks.
+  posters.forEach(([x, z], i) =>
+    k.at(x, 0, z, -Math.PI / 2, () => {
+      k.box(0, 0.22, 0, 0.55, 0.9, 0.24, dark)
+      k.box(0, 1.47, 0, 1.1, 1.66, 0.2, dark)
+      panel(k, 0, 1.47, 0.104, 1, 1.56, i ? '#253f59' : white)
+      const tint = i ? '#7daa9b' : '#a33843'
+      const roll = i ? -0.28 : 0.18
+      k.box(0, 1.41, 0.116, 0.37, 0.68, 0.016, tint, 0, 0, roll)
+      k.box(0, 1.41, 0.13, 0.35, 0.17, 0.012, white, 0, 0, roll)
+      k.box(-0.33 * Math.sin(roll), 1.41 + 0.33 * Math.cos(roll), 0.13, 0.39, 0.045, 0.012, dark, 0, 0, roll)
+      k.sign(0, 1.99, 0.117, 0.88, 0.19, i ? 'DRINKS' : 'COFFEE', 'transparent', tint, 0, lettering)
+      panel(k, 0, 0.94, 0.12, 0.76, 0.045, tint)
+      panel(k, 0, 0.85, 0.12, 0.49, 0.025, tint)
+    })
+  )
 }
 
 /** Tarmac, workshop board and yard fittings, in map coordinates. */
@@ -298,14 +420,12 @@ function yard(k: Kit) {
   )
   terrain(k, () => {
     // Board of the workshop behind, at the end of the hedge
-    const [x, z] = forecourt(-13.6, 11.5)
-    k.at(x, 0, z, 0.25, () => {
-      for (const s of [-1, 1]) k.box(s * 0.62, 0.95, 0, 0.09, 2.1, 0.09, white)
-      k.box(0, 1.72, 0.06, 1.5, 0.66, 0.04, '#24453a')
-      k.sign(0, 1.72, 0.085, 1.4, 0.24, 'MOTORCYCLES', '#24453a', '#f0eee4', 0, {
-        ...lettering,
-        height: 0.62,
-      })
+    const [x, z] = forecourt(-13.1, 12.08)
+    k.at(x, 0, z, -0.7, () => {
+      for (const s of [-1, 1]) k.box(s * 0.62, 1.12, 0, 0.09, 2.44, 0.09, white)
+      k.box(0, 2.04, 0.06, 1.5, 0.76, 0.04, '#24453a')
+      k.sign(0, 2.13, 0.085, 1.44, 0.32, 'HAYWARDS', 'transparent', white, 0, lettering)
+      k.sign(0, 1.85, 0.085, 1.14, 0.17, 'MOTORCYCLES', 'transparent', white, 0, lettering)
     })
     // Air and water point by the hedge
     const [u, v] = forecourt(-16.6, 8.6)

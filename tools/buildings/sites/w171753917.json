@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/3536629",
+      "photographer": "Stanley Howe",
+      "date": "2013-06-29",
+      "description": "The house left of Finches has a dark boarded gable edged in white over a broad window. The model retains the cross-wing and white casements seen above the Thornton Road hedge."
+    }
+  ],
+  "issues": [
+    "A tree partly covers the gable from the matched viewpoint. The clipped hedge obscures the ground floor. The sun room, entrance and other elevations remain estimates."
+  ]
+}
