@@ -239,6 +239,22 @@ const profiles: Profile[] = [
     walks: 2,
     tie: 0.071,
   },
+  // Huntingdon Road at Girton. The three bridge tags end at different
+  // stations. Project the kerbs to one 91.4 m span before sampling the
+  // TL4060 DSM. Clear the raised pavements and finish the eastern ramp
+  // before the service drive off the inbound carriageway.
+  {
+    lanes: [
+      { id: 'w4162126', before: ['w719356685'], after: ['w656852421'], extend: [17.2, 0] },
+      { id: 'w4195895', before: ['w4195896'], after: ['w4195894'], reverse: true, extend: [0, 2.5] },
+      { id: 'w791135413', before: ['w779123967'], after: ['w779123969'], reverse: true, extend: [0, 3.7] },
+    ],
+    levels: [14.86, 15.02, 15.14, 15.2, 15.19, 15.08, 14.88, 14.6, 14.29],
+    start: 54,
+    end: 70,
+    walks: 1,
+    tie: 0.1,
+  },
   // Railway crossings. Leave the guided busway and cycle path below
   // Hills Road. Keep the mapped side paths and fill the remaining
   // pavement widths from the same section used on the adjoining street.
@@ -510,7 +526,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       // metres beyond the pier. A level crossfall left a 30 cm step.
       if (pier && !i && t > pier) y -= Math.min(1, (t - pier) / 3) * Math.max(0, y - ground(p) - 0.06)
       p[1] = y
-      const thin = y - regionalDeckDepth
+      const thin = y - (first.way.id === 'w4162126' ? 0.85 : regionalDeckDepth)
       // Only the first three bays span the busway. The measured street
       // crown continues climbing towards the railway above this level soffit.
       if (first.way.id === 'w1558210078' && t >= 0 && t <= 3 / 8) return hillsRoadSoffit
@@ -533,6 +549,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       const { points: p, below: l } = prev,
         { points: q, below: h } = next
       let rails = (i === 0 ? 1 : 0) | (i === tracks.length - 1 ? 2 : 0)
+      if (way.id === 'w4162126') rails |= 2 // One guard on the shared median.
       if (fork && (s === 0 || u === 1)) rails = fork
       const paving = walks & rails
       if (pier && i === 0 && s >= pier) rails = 0
