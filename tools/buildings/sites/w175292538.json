@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "21 Barton Road",
+      "address": "21 Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=16",
+      "windows": "Three white casements and a single smaller one under the eaves of the west side. A tall chimney rises through the front hip. The door sits back behind the projecting wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Croft_Gardens_gone_-_geograph.org.uk_-_6539797.jpg",
+      "photographer": "John Sutton",
+      "date": "2020-07-17",
+      "description": "At the left of the photograph, a brief clear view after demolition next door. The front is plain above the hoarding. The longer side has small panes, two window widths, red brick and a tall stack. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Building_for_King%27s_College_on_Barton_Road_-_geograph.org.uk_-_7059665.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-01-03",
+      "description": "January view west from the St Mark’s Court junction. A hedge above a low pale brick wall, a narrow opening, lamp column, side chimney and hipped roof. The temporary site fence has since gone. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The previous front had an exposed door on a bare lawn. The short front ridge and higher rear ridge follow the Environment Agency TL4055 survey. The later Stephen Taylor Court building now screens part of the 2020 view.",
+    "The hedge follows the visible pavement edge. Its exact position, gate width, path, entrance and openings below the fence line or at the rear are estimates. The house remains private."
+  ]
+}
