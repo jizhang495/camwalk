@@ -8,7 +8,23 @@
     }
   ],
   "issues": [
-    "The board shows only the house number because the present tenant is not verified. Roof heights follow the 2019 surface. Openings beyond the passage photographs, the whole Benson Court side and the lean-to are estimates.",
-    "The open gates of the passage follow the September 2019 view. Their size is an estimate and they are fixed open."
-  ]
+    "The horizontal sash, dormer, gate and moulded board still match the August 2022 view. Retain the roof heights from the 2019 survey. The former Groovy Garage lettering dates that photograph. Fridge now lists this shop and both its clothing ranges, corroborated by the 16 October 2026 map survey. https://fridgestores.com/",
+    "The open gates of the passage follow the September 2019 view. Their size is an estimate and they are fixed open.",
+    "The exact lettering, shop lighting, garments and layout behind the closed door are estimates. The narrow room stops before the wing and keeps the passage clear."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:20_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "No. 20 with the former lettering, twin numbers and sliding sash. The current operator is Fridge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

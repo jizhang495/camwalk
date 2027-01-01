@@ -15,16 +15,15 @@ import {
   reveal,
   setback,
   sheet,
-  shopWindow,
   soffit,
   tiled,
-  underJetty,
   type Front,
   type Hole,
   type P2,
   type Section,
 } from '../regional/castleEndTimber'
 import { lawnFront, lawnRoofs, parapet } from '../regional/malloryLawnFront'
+import { countryTraditionals } from '../regional/countryTraditionals'
 import type { BuildingDetail } from './types'
 
 // 18 Magdalene Street stands over the shops at the mouth of the Mallory Court
@@ -46,12 +45,12 @@ const pink = 'paintedStock:#ece2dd',
   soot = '#2d2d2c'
 
 function eighteen(f: Front) {
-  const { k, w, base, grade } = f,
+  const { k, w, base } = f,
     top = 9.12
   const holes: Hole[] = []
   for (const x of [1.95, 4.2, 6.2, 8.05]) holes.push({ x, y: 4.3, w: 1, h: 1.9 }, { x, y: 7, w: 1, h: 1.66 })
   plain(k, 0, 0.3, base, top, 0, gault)
-  plain(k, 0.3, w, 3.42, top, 0, pink, holes)
+  plain(k, 0.3, w, 3.92, top, 0, pink, holes)
   for (const o of holes) {
     reveal(k, o, 0, 0.12, '#dccfce')
     paned(k, o.x, o.y, o.w, o.h, {
@@ -59,35 +58,15 @@ function eighteen(f: Front) {
       rows: 2,
       sash: true,
       set: 0.11,
-      frame: sash,
-      bar: sash,
+      frame: '#674541',
+      bar: '#e3ddd3',
       f: 0.05,
       sill: false,
       drape: o.y > 6 ? 0.3 : 'sides',
     })
-    k.box(o.x, o.y - 0.05, 0.05, o.w + 0.2, 0.1, 0.18, '#ddd0cf')
+    k.box(o.x, o.y - 0.05, 0.05, o.w + 0.2, 0.1, 0.18, sash)
   }
-  // Three-part shopfront. No occupier is verified for 2026.
-  const cases: Hole[] = [
-    { x: 2.1, y: 0.7, w: 2.7, h: 1.9 },
-    { x: 7.0, y: 0.7, w: 3.2, h: 1.9 },
-  ]
-  const foot = grade(4.45, -0.4)
-  plain(k, 0.3, w, base, 3.44, -0.03, '#e3ddd4', [...cases, { x: 4.45, y: base, w: 1.3, h: 2.66 - base }])
-  cases.forEach((c, i) => shopWindow(k, c, -0.03, 2, 2, sash, '#e9e4da', i ? 'pictures' : 'pots', 4 + i))
-  for (const s of both) k.box(4.45 + s * 0.67, (base + 2.66) / 2, -0.4, 0.04, 2.66 - base, 0.74, sash)
-  k.box(4.45, 2.68, -0.4, 1.34, 0.05, 0.76, sash)
-  plain(k, 3.75, 5.15, base, 2.7, -0.76, sash)
-  door(k, 4.45, foot, 0.92, 2.2, sash, { z: -0.75, kind: 'glazed' })
-  underJetty(k, f, [
-    [3.8, 0],
-    [5.1, 0],
-    [5.1, -0.76],
-    [3.8, -0.76],
-  ])
-  for (const x of [0.42, 3.72, 5.18, w - 0.13]) k.box(x, (base + 2.86) / 2, 0.02, 0.18, 2.86 - base, 0.11, sash)
-  k.box((w + 0.3) / 2, 3.04, 0.05, w - 0.3, 0.42, 0.13, '#ece7de')
-  k.box((w + 0.3) / 2, 3.32, 0.12, w - 0.26, 0.1, 0.32, '#514b49')
+  countryTraditionals(f)
   const roof: Section = [
     [0.32, top - 0.1],
     [-3.2, 11],
