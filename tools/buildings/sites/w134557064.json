@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Sinclair Building",
+      "address": "25 Willis Road, Cambridge CB1 2AQ",
+      "source": "https://woodvineblog.wordpress.com/locations/",
+      "windows": "The entrance court has three distinct elevations. Bronze-coloured panels surround a pair of square lights and the Sinclair name. The high glazed link curves into a gable with segmental brick arches, two red courses and a checked frieze."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/petersfield/willis-road/25-willis-road/",
+      "description": "Capturing Cambridge. The former Barker mineral water works, its 1896 construction, checked brickwork and the conversion for Sinclair Research."
+    },
+    {
+      "url": "https://local-heritage-list.org.uk/cambridgeshire/asset/15170",
+      "description": "Cambridgeshire’s Local Heritage List. The university building on Willis Road."
+    },
+    {
+      "url": "https://www.theregister.com/offbeat/2016/09/26/turing-hauser-sinclair-haunt-computings-cambridge-a-team-stamping-ground/363890",
+      "description": "The Register, 26 September 2016. Address and use for university IT offices and a data centre at that date."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "The 2026 Students’ Union campus map retains the Sinclair Building."
+    }
+  ],
+  "issues": [
+    "The previous uniform hipped block continued the same window and brick treatment through the glazed link. The May 2016 photograph has camera metadata giving 14 May. It is the reference for the visible courtyard and timber screen.",
+    "The Environment Agency 1 m composite for 2022, TL4555, puts the flat roof around 5.8 m and the central ridge around 10 m. The barrel profile and the smaller gable are fitted to the photograph. The landings behind the glass, planting, fence ends and rear elevation are estimates. Access to the offices remains closed."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Lord Ashcroft Building",
+      "address": "Anglia Ruskin University, East Road, Cambridge CB1 1PT",
+      "source": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building,_Anglia_Ruskin,_Cambridge,_27_Sep,_2012.jpg",
+      "windows": "The timber lecture rooms have a tall opening on the left and a narrow ribbon on the right. Behind them the classroom floors have upright terracotta-coloured screens in front of the glass."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building_at_ARU_Cambridge.jpg",
+      "description": "ARU, 12 July 2022, CC BY-SA 4.0. Contemporary café furnishings, dark-framed entrance, angled mesh screens and the weathered timber of the eastern lecture room."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2011/P81653087e.html",
+      "description": "Cambridge 2000, 16 August 2011. The completed courtyard with two low lecture rooms and a taller U-shaped teaching wing."
+    },
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "Students’ Union campus map for 2026. Ashcroft has north and south wings. The Hatch occupies the eastern side of the seating court. The Eatery is in Helmore."
+    }
+  ],
+  "issues": [
+    "The previous brick elevations continued four storeys over both low arcs. The Environment Agency 2022 1 m surface composite, TL4555, gives about 7.5 m over the projecting rooms and around 15 m beyond them. Heights and setbacks are rounded.",
+    "The upper screens approximate perforated metal. Seat positions, the lobby and the unphotographed return windows are estimates. The main doors stay closed.",
+    "The mapped trunk stays in the same place. The 2022 survey suggests a canopy about nine metres high and seven metres across. Its centre is uncertain by several metres and the tree has grown since the 2012 photograph. The 2022 café layout takes precedence over the temporary furniture visible in 2012."
+  ]
+}
