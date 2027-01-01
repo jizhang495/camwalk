@@ -24,13 +24,26 @@
     {
       "name": "Turfed roof and its edges",
       "source": "https://www.cullinanstudio.com/project-cms"
+    },
+    {
+      "name": "Western link from Pavilion B",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core",
+      "windows": "Survey photographs of 2 September 2024 show two successive automatic pairs, a curved red and white gallery, an illuminated recess, fire equipment, radiator, pendant light and the chairs and trolley seen through the inner screen. The survey map places the link behind the kitchen at the curved end of A."
+    },
+    {
+      "name": "Bridge to the Rausing Pavilion",
+      "source": "https://www.statslab.cam.ac.uk/~grg1000/photos/dfphotos.html",
+      "windows": "Aerial dated 26 April 2003 by EXIF shows a covered walkway and an upper link from the paved roof. The Part III handbook confirms external steps down from the A–B walkway. https://www.maths.cam.ac.uk/postgrad/part-iii/files/Part%20III%20Handbook%202025-26.pdf#page=23"
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The glass sides between the pavilions are estimated.",
     "The walk’s ground falls towards the entrance. The modelled threshold follows that lower terrain while the roof retains its surveyed height. The glass is taller than in the terrace photograph.",
-    "The inner doors remain shut. The route round both ends of the curved windscreen stays clear, with the outer door held open. The opposite end, seating positions, stair rail and reception depth are estimated. Only the foyer is modelled. The cafeteria and lower-ground rooms beyond it are omitted. https://www.cms.cam.ac.uk/centre-mathematical-sciences-1"
+    "The inner doors remain shut. The route round both ends of the curved windscreen stays clear, with the outer door held open. The seating positions, stair rail and reception depth are estimated. The foyer and western link are fitted. The main cafeteria and lower-ground rooms remain out of view. https://www.cms.cam.ac.uk/centre-mathematical-sciences-1",
+    "The former unbroken west glass wall omitted the controlled bridge entrance. The viewing direction from B towards the café, recess depth, curve and gallery beyond are inferred. The two pairs remain closed.",
+    "The bridge and steps follow w135774045 and w135774010. The 2019 surface survey suggests an upper walk at 9.32 m and lower surfaces near 5.55 m. Estimate the raised deck at 5.58 m over game water. The width, rails and stair profile are estimated. The lower footway w135774068 remains clear and the roof remains inaccessible.",
+    "A young tree is visible on the north side of the bridge in the 2003 aerial. The 2019 surface survey shows a small crown reaching 8.64 m over game water. The position and spread are estimated to keep the 2024 glazed approach and lower footway clear."
   ],
   "lastVerified": "2026-12-25",
   "photoViews": [

@@ -1,4 +1,5 @@
 import type { Feature, Vec2 } from '../../geo'
+import { entryLeaf } from '../blocks/mathsPavilionDoors'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
@@ -17,6 +18,7 @@ import {
   zinc,
 } from './mathsCentreParts'
 import { sheet, type P3 } from './placeParts'
+import { canopy, level, soffit } from './places/plans/mathsBridge'
 
 // Pavilion B of the Centre for Mathematical Sciences, the Märit and Hans Rausing Pavilion by Edward
 // Cullinan Architects, 2000. Two of the square pavilions are joined by a curved middle.
@@ -26,7 +28,9 @@ import { sheet, type P3 } from './placeParts'
 // Seen: https://www.cms.cam.ac.uk/marit-and-hans-rausing-pavilion (during construction) has the south
 //   end and the outer curve, https://www.cullinanstudio.com/project-cms (about 2003) the roofs and the
 //   court side from the air.
-// Estimates: the sizes of single windows, both entrances and the side of the strip away from the court.
+//   AccessAble, 15 August 2024: the ground entrances at either end and their steel masts.
+//   https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b
+// Estimates: the sizes of single windows, the bridge doors and the side of the strip away from the court.
 //
 // Heights are metres above the Cam. S runs along the middle line from the north end and U from it
 // towards the court in the east.
@@ -214,15 +218,27 @@ function topFloor(k: Kit, w: number, lights: boolean) {
   if (lights) k.box(0.2, 13, 0.14, w - 0.8, 0.62, 0.05, panel, -0.3)
 }
 
-/** Glass doors under a flat hood on the ground outside, in the frame of a wall. */
-function doors(k: Kit) {
+/** The protected door under the bridge is distinct from the two end entrances. */
+function bridgeDoors(k: Kit) {
   const y = k.ground(0, 1),
-    high = 2.7
+    high = soffit - y - 0.12
   k.box(0, y + high / 2 - 0.2, 0.45, 2.7, high + 0.4, 0.9, steel)
   quad(k, -1.15, 1.15, y + 0.06, y + 2.45, 0.92, glass)
   for (const x of [-1.15, 0, 1.15]) k.box(x, y + 1.25, 0.95, 0.07, 2.4, 0.06, edge)
   for (const x of [-0.14, 0.14]) k.box(x, y + 1.15, 1, 0.03, 0.8, 0.04, dark)
-  k.box(0, y + high + 0.06, 0.8, 3.4, 0.14, 2, zinc)
+  k.box(0, soffit - 0.06, 0.8, 3.4, 0.12, 2, zinc)
+  // The upper manual entrance is reached from the roof of A. The
+  // lower pair is automatic. Keep all three doors controlled.
+  k.at(-0.105, level, 0.107, 0, () => {
+    entryLeaf(k, -0.84, -0.002, true, edge)
+    entryLeaf(k, 0.002, 0.84, false, edge)
+    for (const m of [-1, 1]) {
+      k.box(m * 0.421, 2.021, 0.079, 0.76, 0.072, 0.081, steel)
+      k.box(m * 0.149, 1.488, 0.03, 0.152, 0.243, 0.014, '#e7e4d4')
+      k.cyl(m * 0.149, 1.531, 0.046, 0.06, 0.06, 0.023, 'enamel:#2e6591', 10, Math.PI / 2)
+    }
+  })
+  k.at(-0.105, canopy + 0.25, 0.109, 0, () => entryLeaf(k, -0.512, 0.512, false, edge))
 }
 
 /** Plant room and glass lantern above the stair of one half. */
@@ -271,7 +287,11 @@ function clerestory(k: Kit) {
   }
 }
 
-export function twinPavilion(k: Kit, site: Feature) {
+export function twinPavilion(
+  k: Kit,
+  site: Feature,
+  entrance: (k: Kit, half: number, low: number, lawn: boolean) => void
+) {
   const ends = [out, total - out]
   k.at(0, -foundationLevel(site), 0, 0, () => {
     for (const m of [1, -1]) {
@@ -284,9 +304,9 @@ export function twinPavilion(k: Kit, site: Feature) {
           quad(k, -w / 2, w / 2, low - 0.3, 11.3, -0.1, glass)
           for (const x of [-w / 2 + 0.06, 0, w / 2 - 0.06])
             k.box(x, (low + 11.3) / 2, -0.04, 0.12, 11.3 - low, 0.14, steel)
-          for (const y of [6.23, 9.6]) k.box(0, y, -0.04, w, 0.3, 0.16, steel)
+          for (const y of [level - 0.14, canopy + 0.12]) k.box(0, y, -0.04, w, 0.24, 0.16, steel)
           quad(k, -w / 2, w / 2, 11.3, 11.95, -0.06, panel)
-          return doors(k)
+          return bridgeDoors(k)
         }
         // The corner windows run on round the return
         if (i && i < list.length - 2) return brickFloors(k, w, [[0.45 - w / 2, w / 2 - 0.45]])
@@ -302,23 +322,8 @@ export function twinPavilion(k: Kit, site: Feature) {
     for (const s of ends)
       end(k, s, () => {
         k.at(0, 0, face, 0, () => {
-          const inner = half - 3,
-            n = 4,
-            step = (2 * inner + 0.95) / n
-          const open: Vec2[] = [[-half, 2.05 - half]]
-          for (let i = 0; i < n; i++) open.push([i * step - inner, (i + 1) * step - 0.95 - inner])
-          open.push([half - 2.05, half])
-          coursed(k, -half, half, open, foot(k, -half, half, 0.4) - 0.1)
-          ribbon(
-            k,
-            -half,
-            half,
-            9.8,
-            11.3,
-            open.slice(1).map(([a]) => a - 0.475)
-          )
-          quad(k, -half, half, 11.3, 11.95, -0.06, panel)
-          if (s < total / 2) doors(k)
+          const low = foot(k, -half, half, 0.4) - 0.1
+          entrance(k, half, low, s > total / 2)
         })
         corner(k, half, notch, (m, turned) => {
           // Glass at the outer end of each leg, brick in the angle

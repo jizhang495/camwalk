@@ -211,13 +211,14 @@ export function plan({ points }: Feature): Plan {
 
 const over = 1.3,
   notch = 2.9
-/** Only E and F have an outer entrance and a return entrance beside the court. */
-export type CourtHall = {
+/** Each pavilion faces a perimeter path. Only E and F have a separate court return. */
+export type PavilionEntrance = {
   wall(k: Kit, half: number, low: number, terrace: boolean): void
-  hall(k: Kit, outline: [l: number, r: number, z: number], from: number): void
+  upper?(k: Kit): void
+  hall?(k: Kit, outline: [l: number, r: number, z: number], from: number): void
 }
 
-export function pavilion(k: Kit, site: Feature, court?: CourtHall) {
+export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
   const { at, yaw, out, hall } = plan(site)
   k.at(at[0], -foundationLevel(site), at[1], yaw, () => {
     const face = out - over,
@@ -229,7 +230,7 @@ export function pavilion(k: Kit, site: Feature, court?: CourtHall) {
         // Main wall. The corner windows run on round the return.
         k.at(0, 0, face, 0, () => {
           const low = foot(k, -half, half, 0.4) - 0.1
-          if (court && s % 2 === 0) return court.wall(k, half, low, !s)
+          if (entry && (s === 2 || (!s && entry.hall))) return entry.wall(k, half, low, !s)
           const inner = half - 2.05 - 0.95,
             n = Math.round((2 * inner + 0.95) / bay),
             step = (2 * inner + 0.95) / n
@@ -260,7 +261,7 @@ export function pavilion(k: Kit, site: Feature, court?: CourtHall) {
               panel
             )
           })
-        if (front) (court?.hall ?? glazedHall)(k, hall, face)
+        if (front) (entry?.hall ?? glazedHall)(k, hall, face)
         // Second floor, set back on the lower roof
         const up = 7.15,
           cut = 2.1,
@@ -271,6 +272,7 @@ export function pavilion(k: Kit, site: Feature, court?: CourtHall) {
           // Ends just under the upper roof
           quad(k, -long, long, 14.75, 15.4, -0.04, steel)
           k.box(0, 13.9, 0, 0.95, 2, 0.14, steel)
+          if (s === 2) entry?.upper?.(k)
           // Lower lights open outwards
           for (const m of [-1, 1]) k.box((m * (long + 0.55)) / 2, 13, 0.14, long - 0.7, 0.62, 0.05, panel, -0.3)
         })

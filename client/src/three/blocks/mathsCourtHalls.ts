@@ -1,7 +1,6 @@
 import type { Kit } from '../kit'
 import { bench } from '../regional/girtonGarden'
 import {
-  coursed,
   edge,
   glass,
   panel,
@@ -11,8 +10,9 @@ import {
   steel,
   stone,
   zinc,
-  type CourtHall,
+  type PavilionEntrance,
 } from '../regional/mathsCentreParts'
+import { entryDoor, entryLeaf, entryReader, entryBays } from './mathsPavilionDoors'
 
 // Pavilions E (w12861665) and F (w12861717). Keep the brick courses,
 // eaves and lanterns shared with the other four. The facing halls have
@@ -21,8 +21,7 @@ import {
 // https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e
 // https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-f
 type Wing = 'E' | 'F'
-const buff = 'stock:#fff6da:#c9af8a:0.86',
-  iron = 'enamel:#323338',
+const iron = 'enamel:#323338',
   satin = 'metal:#928c84',
   bright = 'metal:#d9d9cb',
   screen = 'plateGlass:#799491',
@@ -31,86 +30,6 @@ const buff = 'stock:#fff6da:#c9af8a:0.86',
   plaster = '#e2dfd2',
   mat = 'matte:#8c6948'
 
-function leaf(k: Kit, a: number, b: number, right: boolean, paint: string) {
-  for (const x of [a + 0.033, b - 0.033]) k.box(x, 1.062, 0, 0.066, 2.125, 0.086, paint)
-  for (const y of [0.042, 2.083]) k.box((a + b) / 2, y, 0, b - a, 0.085, 0.084, paint)
-  const x = right ? b - 0.041 : a + 0.041
-  k.rod(x, 0.778, 0.113, x, 1.453, 0.113, 0.014, bright, 6)
-  for (const y of [0.778, 1.453]) k.rod(x, y, 0.113, x, y, 0.031, 0.014, bright, 6)
-}
-
-function reader(k: Kit, x: number, y: number) {
-  k.box(x, y, 0.007, 0.079, 0.151, 0.064, bright)
-  k.box(x, y, 0.039, 0.051, 0.138, 0.025, iron)
-}
-
-function vent(k: Kit, x: number, w: number) {
-  k.at(x, 8.332, -0.075, 0, () => {
-    k.box(0, 0, 0, w, 0.612, 0.043, satin, -0.39)
-    k.box(0, 0.009, 0.038, w - 0.112, 0.505, 0.034, glass, -0.39)
-  })
-}
-
-// The first leaf of E opens by itself. The narrow extension gives
-// 1.37 m clear in both frames. At F only the 0.80 m leaf opens.
-function mainDoor(k: Kit, wing: Wing) {
-  const e = wing === 'E',
-    colour = e ? rose : plaster,
-    floor = k.ground(0, 0.05) + 0.047
-  const h = 7.79 - floor
-  k.at(0, floor, -0.195, 0, () => {
-    // The terrain is lower than the photographed sill. Darken the high
-    // strip behind the header so daylight still reaches the entry below.
-    quad(k, -1.18, 1.18, 0.036, 2.164, 0, screen)
-    quad(k, -1.18, 1.18, 2.164, h, 0, 'glass:#393a40')
-    for (const x of [-1.139, -0.807, 0.811, 1.139]) k.box(x, h / 2, 0, 0.076, h, 0.119, satin)
-    for (const y of [0.029, 2.162, h - 0.038]) k.box(0, y, 0, 2.372, 0.075, 0.115, satin)
-    k.box(0.978, 1.089, -0.005, 0.303, 0.297, 0.067, satin)
-    reader(k, 0.978, e ? 1.08 : 1.1)
-    k.box(0.977, 1.416, 0.012, 0.158, 0.221, 0.017, '#dad5bf')
-    for (let i = -4; i <= 4; i++)
-      for (const y of [0.895, 1.497])
-        quad(k, i * 0.15 - 0.034, i * 0.15 + 0.034, y, y + 0.018, 0.013, '#babdb6')
-    k.box(0, -0.071, -3.322, 2.417, 0.142, 7.017, 'pavement:#4c403c')
-    k.box(0, 0.006, -1.324, 1.694, 0.012, 2.272, mat)
-    k.box(0, h + 0.038, -3.406, 2.436, 0.087, 6.82, plaster)
-    for (const m of [-1, 1]) {
-      k.box(1.229 * m, h / 2, -3.365, 0.102, h, 6.751, colour)
-      k.box(1.158 * m, 0.058, -1.626, 0.043, 0.117, 3.149, '#69555b')
-    }
-    for (const z of [0.031, -3.07])
-      k.at(0, 0, z, 0, () => {
-        const finish = z > 0 ? satin : iron
-        leaf(k, -0.76, 0.177, true, finish)
-        if (e) leaf(k, 0.18, 0.76, false, finish)
-        else k.box(0.194, 1.065, 0, 0.053, 2.134, 0.089, finish)
-      })
-    for (const x of [-0.994, 0.994]) k.box(x, 1.069, -3.071, 0.456, 2.14, 0.112, colour)
-    k.box(0, (2.117 + h) / 2, -3.071, 2.396, h - 2.117, 0.117, colour)
-    k.box(0, 2.029, -3.004, 0.369, 0.074, 0.066, steel)
-    k.box(0, 2.057, -0.336, 0.516, 0.036, 0.158, 'light:#fff1d8')
-    k.box(0, 1.406, -6.754, 2.391, 2.972, 0.091, 'castConcrete:#ccc2af')
-    k.box(0, 1.109, -6.677, 0.957, 2.252, 0.084, iron)
-    k.box(-0.3, 1.393, -6.632, 0.122, 1.168, 0.026, glass)
-    if (e) {
-      k.box(-1.117, 0.913, -1.843, 0.145, 0.707, 0.613, 'enamel:#8f332f')
-      k.box(-1.034, 0.891, -1.843, 0.021, 0.158, 0.139, '#dad4bd')
-      k.box(1.148, 1.453, -0.766, 0.032, 0.486, 0.319, plaster)
-    }
-  })
-  // Two tilting vents and the pale panel in the course above.
-  for (const h of [7.895, 8.735, 9.6]) k.box(0, h, -0.08, 2.36, 0.21, 0.32, stone)
-  quad(k, -1.18, 1.18, 8, 8.63, -0.237, 'glass:#4c4044')
-  quad(k, -1.18, 1.18, 8.84, 9.5, -0.198, panel)
-  if (e) {
-    for (const x of [-0.586, 0.586]) vent(k, x, 1.151)
-    for (const s of [-1, 1]) {
-      vent(k, s * 3.212, 1.634)
-      vent(k, s * 6.011, 1.349)
-    }
-  } else k.box(0, 8.319, -0.201, 0.056, 0.644, 0.087, steel)
-}
-
 // The balcony door is visible through the terrace rails. The upper
 // storey of the back wall remains in the same plane as its neighbours.
 function terraceDoor(k: Kit) {
@@ -118,67 +37,20 @@ function terraceDoor(k: Kit) {
     quad(k, -1.18, 1.18, 0, 2.18, -0.083, 'glass:#605b5e')
     for (const x of [-1.149, -0.576, 0.352, 0.68, 1.149]) k.box(x, 1.085, -0.047, 0.062, 2.171, 0.083, satin)
     for (const y of [0.028, 2.149]) k.box(0, y, -0.017, 2.36, 0.056, 0.119, satin)
-    leaf(k, -0.55, 0.349, true, satin)
+    entryLeaf(k, -0.55, 0.349, true, satin)
     k.box(0.509, 0.959, -0.034, 0.299, 0.281, 0.056, satin)
-    reader(k, 0.509, 0.95)
+    entryReader(k, 0.509, 0.95)
     k.box(0, 2.415, 0.051, 2.36, 0.48, 0.116, zinc)
   })
 }
 
-function elevation(k: Kit, half: number, low: number, terrace: boolean, wing: Wing) {
-  // Five openings, with the two broad ones at the corners. Stop the
-  // stone sill bands at the central door instead of drawing across it.
-  coursed(
-    k,
-    -half,
-    -1.18,
-    [
-      [-half, -5.311],
-      [-4.053, -2.371],
-    ],
-    low,
-    2,
-    buff
-  )
-  coursed(
-    k,
-    1.18,
-    half,
-    [
-      [2.371, 4.053],
-      [5.311, half],
-    ],
-    low,
-    2,
-    buff
-  )
-  if (terrace) {
-    quad(k, -1.18, 1.18, low - 0.3, 9.36, -0.044, plaster)
-    terraceDoor(k)
-    for (const s of [-1, 1]) {
-      ribbon(k, s < 0 ? -half : 1.18, s < 0 ? -1.18 : half, 9.8, 11.3, [s * 4.657, s * 1.784])
-      quad(k, s < 0 ? -half : 1.18, s < 0 ? -1.18 : half, 11.3, 12, -0.06, panel)
-    }
-  } else {
-    mainDoor(k, wing)
-    // The pale plinth hides the lowest bank of basement lights at the
-    // street elevation. The garden side retains the exposed lower floor.
-    for (const s of [-1, 1]) {
-      for (const [a, b] of [
-        [2.371, 4.053],
-        [5.311, half],
-      ]) {
-        k.box((s * (a + b)) / 2, (low + 6.004) / 2, -0.112, b - a, 6.254 - low, 0.038, 'matte:#aea598')
-      }
-    }
-    ribbon(k, -half, half, 9.8, 11.3, [-4.657, -1.784, 1.784, 4.657])
-    if (wing === 'E')
-      for (const x of [-1.121, 0.119]) {
-        k.box(x, 10.489, 0.123, 1.179, 1.361, 0.068, satin, -0.224)
-        k.box(x, 10.502, 0.169, 1.074, 1.229, 0.038, glass, -0.224)
-      }
-    quad(k, -half, half, 11.3, 12, -0.06, panel)
-    quad(k, -1.18, 1.18, 9.7, 9.8, -0.06, panel)
+function terraceWall(k: Kit, half: number, low: number) {
+  entryBays(k, half, low)
+  quad(k, -1.18, 1.18, low - 0.3, 9.36, -0.044, plaster)
+  terraceDoor(k)
+  for (const s of [-1, 1]) {
+    ribbon(k, s < 0 ? -half : 1.18, s < 0 ? -1.18 : half, 9.8, 11.3, [s * 4.657, s * 1.784])
+    quad(k, s < 0 ? -half : 1.18, s < 0 ? -1.18 : half, 11.3, 12, -0.06, panel)
   }
 }
 
@@ -193,9 +65,9 @@ function returnDoor(k: Kit, wing: Wing, depth: number, h: number) {
   quad(k, -0.69, 0.69, 0.027, 2.516, 0, screen)
   for (const x of [-0.69, 0.69]) k.box(x, 1.275, 0, 0.081, 2.551, 0.129, iron)
   for (const y of [0.034, 2.165, 2.516]) k.box(0, y, 0, 1.371, 0.066, 0.113, iron)
-  leaf(k, left, right, e, iron)
+  entryLeaf(k, left, right, e, iron)
   k.box(readerX, 1.083, 0, 0.392, 0.334, 0.058, iron)
-  reader(k, readerX, 1.1)
+  entryReader(k, readerX, 1.1)
   k.box(readerX, 1.462, 0.009, 0.161, 0.206, 0.016, plaster)
   k.box(readerX, 1.487, 0.023, 0.061, 0.062, 0.014, '#934339')
   k.box(readerX, 1.406, 0.023, 0.119, 0.014, 0.014, iron)
@@ -320,9 +192,9 @@ function hall(k: Kit, [l, r, z]: [number, number, number], from: number, wing: W
   k.at(opposite, floor, (from + at) / 2, (-m * Math.PI) / 2, () => lights((from - at) / 2, (at - from) / 2))
 }
 
-export function courtHall(wing: Wing): CourtHall {
+export function courtHall(wing: Wing): PavilionEntrance {
   return {
-    wall: (k, half, low, terrace) => elevation(k, half, low, terrace, wing),
+    wall: (k, half, low, terrace) => (terrace ? terraceWall(k, half, low) : entryDoor(k, half, low, wing)),
     hall: (k, outline, from) => hall(k, outline, from, wing),
   }
 }

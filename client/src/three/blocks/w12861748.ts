@@ -18,6 +18,8 @@ import {
   zinc,
 } from '../regional/mathsCentreParts'
 import { sheet, type P3 } from '../regional/placeParts'
+import { level, soffit } from '../regional/places/plans/mathsBridge'
+import { mathsBridgeLobby } from './mathsBridgeLobby'
 import type { BuildingDetail } from './types'
 
 // Common room and lecture rooms in the middle of the Centre for Mathematical
@@ -398,6 +400,8 @@ function sides(k: Kit) {
   const start = lip(0.94) + 2.75
   const line: [number, number][] = [[0.94 * half(start), -start]]
   for (let u = 8.5; u < long; u += 3) line.push([half(u) - 1, -u])
+  // The fourth chord at the west end faces the bridge from B.
+  const bridge = line.length + 4
   for (let i = 0; i <= 8; i++) {
     const a = Math.PI / 2 - (i * Math.PI) / 8
     line.push([5.9 * Math.sin(a), -long - 5.9 * Math.cos(a)])
@@ -415,10 +419,16 @@ function sides(k: Kit) {
     if (w < 0.1) continue
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
       const low = foot(k, -w / 2, w / 2, 0.3) - 0.4
-      quad(k, -w / 2, w / 2, low, 9.1, 0, glass)
-      k.box(0, 5.75, 0.04, w + 0.04, 0.4, 0.24, concrete)
-      k.box(-w / 2, (low + 9.1) / 2, 0.05, 0.3, 9.1 - low, 0.3, concrete)
-      k.box(0, (low + 9.1) / 2, 0.03, 0.07, 9.1 - low, 0.1, steel)
+      const head = i === bridge ? soffit : 9.1
+      quad(k, -w / 2, w / 2, low, head, 0, glass)
+      // The high return is rendered red up to the push plate.
+      const post = i === bridge + 1 ? soffit : 9.1
+      k.box(-w / 2, (low + post) / 2, 0.05, 0.3, post - low, 0.3, concrete)
+      k.box(0, (low + head) / 2, 0.03, 0.07, head - low, 0.1, steel)
+      if (i === bridge) {
+        k.box(0, level - 0.14, 0.04, w + 0.04, 0.28, 0.24, concrete)
+        mathsBridgeLobby(k)
+      } else k.box(0, 5.75, 0.04, w + 0.04, 0.4, 0.24, concrete)
     })
   }
   // Gutter board under the eaves

@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Pavilion D, all sides",
@@ -7,12 +13,33 @@
     {
       "name": "Bays, courses and roof lantern",
       "source": "https://www.cullinanstudio.com/project-cms"
+    },
+    {
+      "name": "Pavilion D from the central court",
+      "source": "https://www.cms.cam.ac.uk/pavilion-d",
+      "windows": "Buff piers, corner windows and a single lantern beside Pavilion A."
+    },
+    {
+      "name": "North car park and central doorway, historical aerial",
+      "source": "https://www.cms.cam.ac.uk/history-cms",
+      "windows": "The undated Faulkes Flying Foundation view places the entrance and low returns. Use only for the layout."
+    },
+    {
+      "name": "Ground-floor access survey",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-d",
+      "windows": "Two successive pairs, a reader 1.13 m up, a 70 cm active leaf and a second pair with 1.37 m clearance. The lift has an 89 cm opening about 5 m inside."
+    },
+    {
+      "name": "Pavilion colour key, 2 October 2025",
+      "source": "https://www.maths.cam.ac.uk/postgrad/files/handbooks/Research%20Student%20Handbook%202025-2026.pdf#page=2",
+      "windows": "D is yellow on the centre plan. The centre uses the internal colours to identify each pavilion."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
-    "Ground-floor doors and the finishes of the plant screens are estimated."
+    "No dated close view of the north entrance was available. Use the measured clearances and the 2024 views of adjacent C and E to estimate the vestibule, lift front, brick lamp walls, upper lights and thresholds. The ground is smoothed. Sign details and planting are unresolved.",
+    "The guide reports a held-open door, a locked leaf and a card reader. Keep the controlled boundary closed. Only the view through the first and second screens to the lift is fitted. Plant screens, other entrances, internal colours and fixtures are approximate."
   ],
   "lastVerified": "2026-12-25"
 }
