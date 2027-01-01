@@ -22,12 +22,16 @@ export const boards: [number, number, number][] = [
 export const terrace: Yard = {
   paving: [
     {
+      // Take the asphalt under the cycle path to the pavement backs.
+      // The higher cycleway and kerb strips retain their own surfaces.
       ring: [
         face(-4.423, -1.098),
-        face(-4.431, 6.031),
-        face(4.196, 6.886),
-        face(14.921, 4.979),
-        face(21.726, 0.648),
+        face(-4.431, 7.383),
+        face(5.823, 11.649),
+        face(11.908, 15.579),
+        face(19.281, 5.896),
+        face(25.965, -1.834),
+        face(25.594, -3.981),
         face(21.793, -4.658),
         face(11.472, -4.673),
         face(7.797, -1.088),
@@ -50,7 +54,7 @@ const guard = guards(terrace)
 type Solid = [string, Quad, number]
 
 export default {
-  bounds: [1928, -1824, 1958, -1808],
+  bounds: [1925, -1833, 1958, -1808],
   walls: [...guard.walls, ['alcove', [face(-3.827, -0.113), face(0, -0.113)], 0.143, 3.606]],
   solids: [
     ...guard.solids,
