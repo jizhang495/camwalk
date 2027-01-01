@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "27 Stanbury Close",
+      "address": "27 Stanbury Close, Fen Ditton, Cambridge CB5 8UP",
+      "source": "https://fenditton-pc.gov.uk/wp-content/uploads/simple-file-list/Other-Documents/Exception-Site/Exception_Site_visit_Finding-140321_RevA.pdf#page=4",
+      "windows": "The low yellow brick gable faces the short side street. The return has a dark brown window and rainwater pipe."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fenditton-pc.gov.uk/wp-content/uploads/simple-file-list/Other-Documents/Exception-Site/Exception_Site_visit_Finding-140321_RevA.pdf#page=4",
+      "description": "Infinity Architects’ site 1 photograph shows a small gable in yellow brick opposite a terrace with pale render, a brick band and a projecting porch. The paved drive continues a short way beyond the kerb and several bins stand against a hedge."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=17",
+      "description": "Paragraph 7.48 dates the housing on Stanbury Close to the late twentieth century. Paragraph 9.4 distinguishes the simpler houses behind the frontage."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The previous corner had a two-storey front door facing open grass. The photograph shows the end of a single-storey wing by the paved turn, with a hedge and bins farther along.",
+    "The low wing is visible in the public photograph. The house behind and its smaller windows are estimates. The site proposal supplies no evidence of a route through the far hedge.",
+    "The house remains private."
+  ]
+}
