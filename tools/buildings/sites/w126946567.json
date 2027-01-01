@@ -1,0 +1,49 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 26 Warwick Road, sale recorded 20 April 2022, photograph undated",
+      "address": "26 Warwick Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/19951da7-3528-4877-9759-6e5f0f63858a",
+      "windows": "Two sloping fronts meet at a step. A pale entrance with an upper light, a narrow casement and low vent occupy the deeper side. The iron gate, hedge and conifer screen the paved yard."
+    },
+    {
+      "name": "Hockeys, Warwick Road, offers by 24 February 2026, photograph undated",
+      "source": "https://hockeys.co.uk/properties/sale/uncategorized/cambridge/warwick-road-cambridge-cb4/",
+      "windows": "The side of the white addition, the break in the lower roof line and small rooflights are visible beyond the hedge beside No. 24."
+    },
+    {
+      "name": "Cambridge City Council, 24 February 2011, site and adjoining houses",
+      "source": "https://democracy.cambridge.gov.uk/documents/g386/Public%20reports%20pack%2024th-Feb-2011%2019.30%20West%20Central%20Area%20Committee.pdf?T=10#page=89",
+      "windows": "Two stepped terraces of four and three stand between the Windsor passage and Carisbrooke Road. The house next to the passage is identified as No. 18."
+    },
+    {
+      "name": "Cambridge City Council, 14/1134/FUL officer report, September 2014",
+      "source": "https://democracy.cambridge.gov.uk/documents/s25883/14-1134-FUL%20Report.pdf",
+      "windows": "The report identifies No. 28 between Nos. 30 and 26. It gives a full-width 6.2 m lean-to of depth 3.3 m with 2.7 m eaves and a top edge at 3.7 m, about 0.8 m beyond the adjoining part of No. 26."
+    },
+    {
+      "name": "Cambridge City Council, West Central Area Committee, 4 September 2014",
+      "source": "https://democracy.cambridge.gov.uk/documents/g2669/Printed%20minutes%2004th-Sep-2014%2019.00%20West%20Central%20Area%20Committee.pdf?T=1#page=6",
+      "windows": "The committee granted permission for the new frontage at No. 28. The later surface survey supports a low slope across the middle bay."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The upper roof forms one ridge over the three bays. Lower surfaces fit a broad central lean-to and a deeper projection at the far end of No. 26."
+    },
+    {
+      "name": "Cambridge City Council, works order 02225, Warwick Road",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=103",
+      "windows": "Wild cherry, ornamental cherry and a purple-leaf plum are recorded outside and beside Nos. 26 to 30. Crown extents suggest likely positions on the verge but individual trunks and current growth are estimates."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The hedge obscures most of the threshold at No. 26. Widths, colours and the storage projection at No. 30 are estimated. The gate is closed inside the private front garden. The public path remains open."
+  ]
+}

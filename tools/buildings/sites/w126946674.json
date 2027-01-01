@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Hockeys, Warwick Road, offers by 24 February 2026, photograph undated",
+      "source": "https://hockeys.co.uk/properties/sale/uncategorized/cambridge/warwick-road-cambridge-cb4/",
+      "windows": "The elevated photograph places the pale casements over a broad mottled tile strip. The white entrance at No. 24 has narrow side lights. No. 22 has a wider glazed pair set in exposed brick. Pale vents stand near the front eaves. Two small stacks rise above the ridge. Bins stand against the wall and low planting borders the path."
+    },
+    {
+      "name": "Cambridge City Council, 24 February 2011, site and adjoining houses",
+      "source": "https://democracy.cambridge.gov.uk/documents/g386/Public%20reports%20pack%2024th-Feb-2011%2019.30%20West%20Central%20Area%20Committee.pdf?T=10#page=89",
+      "windows": "Two stepped terraces of four and three stand between the Windsor passage and Carisbrooke Road. The house next to the passage is identified as No. 18."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The longer roof has a ridge near 6.5 m. Keep the pair of lower rear additions, including the return by the path."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The elevated view shows Nos. 24 and 22 most clearly. The other two houses follow the shared roof profile and inferred material band. The stack depth, rear openings, planting and bin positions are estimates. Keep the houses private."
+  ]
+}

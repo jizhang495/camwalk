@@ -1,3 +1,4 @@
+import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Warwick Road. The 24 February 2011 West Central Area Committee report
@@ -11,6 +12,13 @@ import type { StreetStudy } from '../streetStudies'
 const warm = 'brick:#9f7156'
 const grey = 'concrete:#554e47'
 const buff = 'gault:#b39e7a'
+// The hung tiles stop short of the outer brick piers.
+const hanging: HomeChange['patches'] = [
+  [0.5, 6.13, 2.39, 3.96, 'tile:#665d55'],
+  [0.019, 0.25, 0.02, 5.32, 'gault:#b89176'],
+  [0.981, 0.25, 0.02, 5.32, 'gault:#b89176'],
+]
+
 export default {
   tarmac: true,
   posts: [
@@ -200,10 +208,12 @@ export default {
       paving: 'block',
       homes: [['w162923915', 'C', { paint: '#355453' }]],
     },
-    // Three towards Carisbrooke Road. A crop of the EA 1 m surface
-    // (TL4060, 2022 composite) shows a continuous ridge. Rebuild the
-    // three steps on the OSM outline as ground floor projections.
-    // Both terraces meet w932155234, the footway by the school.
+    // Nos. 30, 28, 26 face the school. Keep one ridge behind three
+    // different front additions. No. 28's mapped step predates its
+    // full-width lean-to. The lower surface in TL4060 and the two
+    // photographs support the dimensions approved in September 2014.
+    // https://democracy.cambridge.gov.uk/documents/s25883/14-1134-FUL%20Report.pdf
+    // https://www.rightmove.co.uk/house-prices/details/19951da7-3528-4877-9759-6e5f0f63858a
     {
       type: 'steppedRow',
       edge: [2, 8],
@@ -213,14 +223,22 @@ export default {
       ridgeAt: 4.21,
       eaves: 5.3,
       ridge: 6.5,
-      wall: warm,
-      cover: grey,
-      panels: 'board:#e0ddd5',
-      porch: 'hood',
+      wall: 'render:#e8e7de',
+      cover: 'concrete:#6b554a',
+      porch: 'none',
+      doorStyle: 'none',
+      glazing: 'top',
+      frame: '#edebe4',
+      paint: '#eae9e1',
+      trim: '#efede6',
       drive: 'none',
       garden: 'open',
       paving: 'flags',
       flatBacks: true,
+      upperWindows: [
+        [0.277, 1.89, 2, 5.04, 1.08],
+        [0.753, 1.69, 2, 5.04, 1.08],
+      ],
       homes: [
         [
           'w126946567',
@@ -229,37 +247,116 @@ export default {
             crossing: 6.01,
             at: [6.3, 12.36],
             each: {
-              0: { paint: '#394a54', garden: 'beds' },
+              0: {
+                paint: '#394a54',
+                garden: 'beds',
+                door: 1.69,
+                lower: [[0.697, 2.21, 3, 2.22, 1.12]],
+                add: [
+                  {
+                    at: [3.91, 6.3, -0.7, 0],
+                    wing: {
+                      eaves: 2.54,
+                      roof: 'flat',
+                      walls: {
+                        front: { door: 0.292, lower: [[0.775, 0.63, 1, 2.06, 0.63]] },
+                        left: {},
+                        right: {},
+                      },
+                    },
+                  },
+                ],
+              },
               1: {
-                paint: '#624135',
-                door: 1.02,
+                door: 1.21,
                 lower: [],
-                add: [{ at: [2.04, 6.03, -1.07, 0], wing: [2.72, 3.1, 'lean'] }],
+                cover: 'concrete:#554e46',
+                add: [
+                  {
+                    at: [0, 6.06, -3.3, 0],
+                    wing: {
+                      eaves: 2.7,
+                      ridge: 3.7,
+                      roof: 'lean',
+                      paint: '#44554e',
+                      walls: {
+                        front: {
+                          door: 0.2,
+                          lower: [
+                            [0.379, 0.418, 1, 2.21, 1.85],
+                            [0.721, 2.42, 3, 2.22, 1.23],
+                          ],
+                        },
+                        left: {},
+                        right: {},
+                      },
+                    },
+                  },
+                ],
               },
               2: {
-                paint: '#45433e',
-                porch: 'glazed',
+                door: 3.72,
                 lower: [],
-                add: [{ at: [2.6, 6.78, -3.8, 0], wing: [2.67, 3.72, 'lean'] }],
-                garden: 'hedge',
+                glazing: 'mixed',
+                upperWindows: [
+                  [0.247, 1.74, 2, 5.01, 0.97],
+                  [0.727, 1.65, 2, 5.01, 0.97],
+                ],
+                add: [
+                  {
+                    at: [0, 2.6, -2.5, 0],
+                    wing: {
+                      eaves: 2.66,
+                      ridge: 3.71,
+                      roof: 'lean',
+                      walls: { front: { lower: [[0.508, 2.05, 3, 2.18, 1.05]] }, left: {}, right: {} },
+                    },
+                  },
+                  {
+                    at: [2.6, 6.78, -3.8, 0],
+                    wing: {
+                      eaves: 2.67,
+                      ridge: 3.72,
+                      roof: 'lean',
+                      walls: {
+                        front: { door: 0.268, lower: [[0.742, 1.18, 2, 2.16, 1.04]] },
+                        left: {},
+                        right: {},
+                      },
+                    },
+                  },
+                ],
               },
             },
           },
         ],
       ],
     },
-    // Four to the south, with two broad low rear extensions.
+    // Nos. 24 to 18. The raised view shows the window and door
+    // positions at 24 and 22, including the left-hand doors
+    // on both fronts. Keep the existing two rear wings.
+    // https://www.hockeys.co.uk/properties/sale/uncategorized/cambridge/warwick-road-cambridge-cb4/
     {
       type: 'steppedRow',
       edge: 10,
       depth: 8.2,
       eaves: 5.4,
       ridge: 6.5,
-      wall: warm,
-      cover: grey,
-      panels: 'board:#ddd9cd',
-      porch: 'hood',
+      wall: 'gault:#b69175',
+      cover: 'concrete:#4c4c47',
+      upper: 'board:#e7e7e0',
+      split: 3.94,
+      patches: hanging,
+      frame: '#e8e8e1',
+      paint: '#eae9df',
+      trim: '#e5e4da',
+      glazing: 'plain',
+      porch: 'none',
       rear: [2.45, 3.05, 'lean'],
+      upperWindows: [
+        [0.282, 1.77, 2, 5.14, 1.12],
+        [0.735, 2.31, 3, 5.14, 1.12],
+      ],
       drive: 'none',
       garden: 'open',
       paving: 'flags',
@@ -267,14 +364,42 @@ export default {
       homes: [
         [
           'w126946674',
-          'RLRL',
+          'LLRL',
           {
             crossing: 6.07,
             each: {
-              0: { paint: '#314d45', garden: 'beds' },
-              1: { paint: '#6a3735', panels: 'board:#684d42' },
+              0: {
+                wall: 'painted:#ecece5',
+                door: 1.89,
+                doorStyle: 'sunburst',
+                stack: 'middle',
+                stackHigh: 0.52,
+                stackLong: 0.43,
+                stackWall: 'gault:#997352',
+                pots: 1,
+                lower: [
+                  [0.163, 0.39, 1, 1.98, 1.93],
+                  [0.415, 0.39, 1, 1.98, 1.93],
+                  [0.703, 2.99, 3, 2.28, 1.03],
+                ],
+              },
+              1: {
+                door: 1.46,
+                doorStyle: 'half',
+                glazing: 'mixed',
+                stack: 'middle',
+                stackHigh: 0.57,
+                stackLong: 0.46,
+                stackWall: 'gault:#9e8462',
+                pots: 1,
+                patches: [...hanging, [0.708, 2.91, 0.21, 1.08, 'painted:#e4ded0']],
+                lower: [
+                  [0.378, 0.78, 1, 2.05, 1.95],
+                  [0.708, 2.94, 3, 2.26, 1.12],
+                ],
+              },
               2: { paint: '#4f514e', porch: 'glazed' },
-              3: { paint: '#283b47', garden: 'hedge', flank: 'fence' },
+              3: { paint: '#283b47', garden: 'hedge', flank: 'fence', porch: 'hood' },
             },
           },
         ],
