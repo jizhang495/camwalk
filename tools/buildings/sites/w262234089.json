@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ca579bf9-c738-4a66-941e-a335e20123ae",
+      "description": "1 Buttercup Road, Cambridge via Rightmove. Photograph undated. Buttercup Road corner. Buff gable with a pale blue panel beside an exposed brick wall and street sign."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262234089",
+      "description": "Mapped footprint of w262234089. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. Buttercup Road, single garage west of no. 1. This low narrow garage occupies the nearer of two plots behind the corner shrubs. Its front faces the garden wall beside Buttercup Road.",
+    "The right-hand roof in the photograph could also include the more distant w262234091. The gable, door position and colours are estimates. The garage stays closed."
+  ]
+}

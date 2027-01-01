@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e633c153-2e10-4fbd-9532-d2af3e6ee7c0",
+      "description": "47 Chariot Way, Cambridge via Rightmove. Undated. The staircase, corner railings and balcony posts are visible from the road. The crop hides the roof."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40721005-32c2-48af-b1a4-17c0f3b029fe",
+      "description": "49 Chariot Way, Cambridge via Rightmove. Undated. Leafless view shows all seven entrances, alternating windows, six visible chimney stacks and the western balcony."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+      "description": "2 Buttercup Road, Cambridge via Rightmove. Photograph undated. Coral upper floor over a carport. The opposite row of garages and rear of Chariot Way are visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226517",
+      "description": "Mapped footprint of w262226517. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. Chariot Way, west corner flats. The pale balcony stack beside the glazed stair frames the end of the curved terrace. A dark blue lamp and a short run of railings stand in front.",
+    "Only the rightmost edge appears in the full-row photograph. The closer view is cropped. The outer return windows, back windows and roof crease follow the footprint and height profile. The entrance stays closed."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/485e9164-677a-45fb-8be7-f09ccc791a94",
+      "description": "15 Iceni Way, Cambridge via Rightmove. Photograph undated. Paired blue bays and plain brick around the recessed doors. West corner tree and marked parking."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f6a5b2ba-9b2d-47f6-a953-552adda370f5",
+      "description": "23 Iceni Way, Cambridge via Rightmove. Photograph undated. Middle of the southern terrace. Pale timber frames, blue doors and short front hedges."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757898",
+      "description": "Mapped footprint of w868757898. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 17 Iceni Way. The second half of the first blue bay has twin upper lights with weathered concrete heads, a lower ground light and the right-hand door behind a deep jamb.",
+    "The adjoining photo confirms the door position. Depth, gutter and garden elevation are estimates. The house is closed beyond its porch."
+  ]
+}

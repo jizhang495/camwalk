@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d354a75-d8bc-45da-b1f2-24af2ad905c4",
+      "description": "3 Iceni Way, Cambridge via Rightmove. Photograph undated. Projecting bay and stepped upper parapet. The entrance to no. 5 appears on the right edge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/07f10b96-4670-4dd0-a9e8-2a8dd9e1bb06",
+      "description": "1 Iceni Way, Cambridge via Rightmove. Photograph undated. No. 1 at the north corner. White canopy, cream upper band and low front rail."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226508",
+      "description": "Mapped footprint of w262226508. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 3 Iceni Way. The centre house has a tall salmon bay below the cream upper floor. Its facing casements, suspended door canopy, hanging baskets and stepped verge are fitted to the direct frontage view.",
+    "Roof pitch is estimated from the survey. The little-seen back is simplified. The entrance path is open up to a closed private door."
+  ]
+}

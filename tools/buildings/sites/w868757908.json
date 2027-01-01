@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f5becb1e-3963-42f5-b03b-06e23cd94452",
+      "description": "20 Iceni Way, Cambridge via Rightmove. EXIF 23 November 2026. Faded render, cream doors, corbel and two different casement widths. Parked cars obscure the lower brickwork."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/72848909-965b-48ad-91f7-ec7fe43f1fc0",
+      "description": "28 Iceni Way, Cambridge via Rightmove. Undated view along the numbered terrace, tree beds, arrow markings, street lighting and paving."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7b9ea01e-c584-4cc8-a2b2-67ec92dc838f",
+      "description": "14 Iceni Way, Cambridge via Rightmove. Undated. Porches at the bend and a distant view of the rear lean-to roofs, garden walls and timber gates."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757908",
+      "description": "Mapped footprint of w868757908. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 22 Iceni Way. The left half of the eastern render pair has a short ground window, outside light and a shadowed left recess. The parking bay faces the middle of the clipped hedge.",
+    "The November photograph shows weathering at the coping. Rear roof width follows the height profile and the distant view above the fence. Front door stays closed."
+  ]
+}

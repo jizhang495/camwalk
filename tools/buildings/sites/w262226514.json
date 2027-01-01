@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+      "description": "2 Buttercup Road, Cambridge via Rightmove. Photograph undated. Coral upper floor over a carport. The opposite row of garages and rear of Chariot Way are visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226514",
+      "description": "Mapped footprint of w262226514. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. Chariot Way, west court garages. A short garage range adjoins the taller west flats. The height grid shows the pitched roof extending back at right angles to the flats.",
+    "The upper floors obscure some survey returns. Openings are inferred on the clear side facing the yard, with closed doors like those beside no. 2. The photo is a local comparison only."
+  ]
+}

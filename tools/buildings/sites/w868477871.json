@@ -1,0 +1,46 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ae314bb-76e1-411d-970a-272144b488fe",
+      "description": "16 Buttercup Road, Cambridge via Rightmove. Photograph undated. Upper view back along the guided busway. Shows the tower and the projecting gables in sequence."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0e0ec30e-38f0-4b3a-b81a-3e5e48d0c046",
+      "description": "20 Buttercup Road, Cambridge via Rightmove. Photograph undated. South row seen across the cycleway, from the stepped gables past the railed balconies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3590d846-3988-4e52-8b9e-cf4498e3dbd3",
+      "description": "27 Chariot Way, Cambridge via Rightmove. 2022-04-21. Four-storey corner, steel balcony stacks, street name board and plane trees."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s26963/C691A-Guided%20Busway.pdf#page=2",
+      "description": "South Cambridgeshire District Council, C691A. The Chariot Way design calls for a 24 m westbound platform and a 12 m glazed shelter with a steel frame. The 2008 proposal is checked against the visible roof and platform in the aerial view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868477871",
+      "description": "Mapped footprint of w868477871. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/207037327",
+      "description": "Mapped guideway below the block. The two sets of concrete beams end before the crossing."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/918467793",
+      "description": "Access to the platform inside the hedge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/956394251",
+      "description": "Parallel shared path north of the guideway."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. Buttercup Road, south tower and Orchard Park West stop. The pitched wing with dormers gives way to a stair tower, a recessed upper floor and a balcony wrapping the white corner. Along the path across from the hedge the Orchard Park West shelter follows the roof trace and the western platform plan.",
+    "Balcony depths, upper colours, glazing at the back and the shelter furniture are estimates. The tower is private. The guideway retains its access restriction and both parallel paths stay open."
+  ]
+}

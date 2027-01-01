@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e3b07350-8de4-43a9-89f8-9a61923d653c",
+      "description": "2 Buttercup Road, Cambridge via Rightmove. Photograph undated. Coral upper floor over a carport. The opposite row of garages and rear of Chariot Way are visible behind."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/l-r5cJzGAEGwnHiGkQdLhw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris. Undated particulars for 2 Buttercup Road confirm the covered parking and address."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cf69ea27-711b-485b-9ce7-e8aa8b8dd57e",
+      "description": "26 Buttercup Road, Cambridge via Rightmove. Photograph undated. Four open parking slots built into the lower floor with the pink projection of no. 2 beyond."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262226518",
+      "description": "Mapped footprint of w262226518. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868477868",
+      "description": "Paved approach shared with the carports opposite."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 2 Buttercup Road. A strip window spans the pink projection above an open carport. The white door faces across the splayed corner. The cream frame next to the hedge encloses a much taller opening.",
+    "The rear wall inside the carport and the valley behind the hip are estimated. The house and garden stay private."
+  ]
+}

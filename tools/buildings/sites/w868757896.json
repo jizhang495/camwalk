@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/485e9164-677a-45fb-8be7-f09ccc791a94",
+      "description": "15 Iceni Way, Cambridge via Rightmove. Photograph undated. Paired blue bays and plain brick around the recessed doors. West corner tree and marked parking."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757896",
+      "description": "Mapped footprint of w868757896. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 13 Iceni Way. Exposed buff brick between the tall gable and the blue pair. Small upstairs casements follow the right-hand door and a corbel projects at the party wall.",
+    "The photo shows the upper openings and the shadow behind the jamb. Exact porch depth and the rear elevation are estimated. The door stays closed."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ae314bb-76e1-411d-970a-272144b488fe",
+      "description": "16 Buttercup Road, Cambridge via Rightmove. Photograph undated. Upper view back along the guided busway. Shows the tower and the projecting gables in sequence."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f6a5b2ba-9b2d-47f6-a953-552adda370f5",
+      "description": "23 Iceni Way, Cambridge via Rightmove. Photograph undated. Middle of the southern terrace. Pale timber frames, blue doors and short front hedges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/485e9164-677a-45fb-8be7-f09ccc791a94",
+      "description": "15 Iceni Way, Cambridge via Rightmove. Photograph undated. Paired blue bays and plain brick around the recessed doors. West corner tree and marked parking."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757903",
+      "description": "Mapped footprint of w868757903. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B053. 27 Iceni Way. The high eastern gable faces the path beside the busway. A pale vertical band breaks the end wall. The stepped coping above the brick front follows the other tall end of the terrace.",
+    "Only the gable and roof show clearly at this distance. The front door position and window pattern follow no. 11 in reverse. The house is closed."
+  ]
+}

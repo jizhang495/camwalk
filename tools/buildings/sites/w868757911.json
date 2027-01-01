@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/72848909-965b-48ad-91f7-ec7fe43f1fc0",
+      "description": "28 Iceni Way, Cambridge via Rightmove. Undated view along the numbered terrace, tree beds, arrow markings, street lighting and paving."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757911",
+      "description": "Mapped footprint of w868757911. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 32 Iceni Way. The left edge of the view catches the full-width casements and return pier of the taller end house. The survey puts its ridge about a metre above the lower run.",
+    "The far gable and entry are outside the frame. The other end at No. 16 informs the openings and coping. House closed beyond its recess."
+  ]
+}
