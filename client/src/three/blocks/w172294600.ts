@@ -182,7 +182,7 @@ function house(k: Kit) {
 export default {
   id: 'w172294600',
   name: 'Grantham, 6 Cavendish Avenue',
-  view: [1598.227, 2141.122, 1602.1, 2162.8, 3.42],
+  view: [1598.424, 2142.221, 1602.1, 2162.8, 3.42],
   wall: brick,
   roof: tile,
   eaves,
