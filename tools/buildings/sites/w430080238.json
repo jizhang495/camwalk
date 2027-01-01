@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "26 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c418a0f2-4838-4fd1-a05c-4adb8fc4c311",
+      "windows": "White door and low tiled roof around a brick projection. Its deeper canopy ends just short of the shallow hood over 24."
+    },
+    {
+      "name": "26 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6926f5e2-532e-4e57-bfc9-5ec0aff07dbc",
+      "windows": "The view at the other end of the row shows the shared canopy and extension in relation to the upper finish at 28."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two photographs of the row are from 2014 adverts. The low apron and upper glazing are clearer than the hidden side wall."
+  ]
+}

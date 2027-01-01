@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "42 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f4e5fab0-fd90-4d78-8f88-9a93801199b6",
+      "windows": "Part of the upper front appears beyond the central stack. A pair of tall conifers masks most of the lower elevation."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The July 2022 image of 40 supports only the roof and upper windows. The lower front is estimated from the paired outline and the other broad semis."
+  ]
+}

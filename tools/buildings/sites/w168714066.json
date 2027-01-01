@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "3 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f1f5c0e9-bc63-4520-827b-c1378f005bd3",
+      "windows": "The left door is under a slab hood, partly masked by a low ivy-covered hedge at the division with 4. The first-floor casements, end brickwork and painted lower sill belong to the same pair."
+    },
+    {
+      "name": "3 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/57cae1cb-1fad-4d09-b6ff-77b2caf1cf9f",
+      "windows": "A wider angle in a June 2007 advert shows the narrow bedroom casement, short side range and low picket fence."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The June 2007 advert confirms the broad door and low side return. The November 2025 advert for 4 takes priority for visible vegetation and paving. Its camera clock reads 13 June 2023 at 02:27 in daylight, so the exposure date is uncertain. Side doors and the internal split are unconfirmed."
+  ]
+}

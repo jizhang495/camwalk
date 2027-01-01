@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "24 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c418a0f2-4838-4fd1-a05c-4adb8fc4c311",
+      "windows": "Dark recessed door beside a broad window and shallow flat canopy. The roof finish changes near the dividing wall. The gravel patch and low brick side door frame the drive."
+    },
+    {
+      "name": "24 Thorleye Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6926f5e2-532e-4e57-bfc9-5ec0aff07dbc",
+      "windows": "The view at the other end of the row shows the shared canopy and extension in relation to the upper finish at 28."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The February 2014 gallery is the nearer reference, supplemented by the October 2014 view of the same row. The survey supports a single pitch. The low wall and driveway details may have changed."
+  ]
+}

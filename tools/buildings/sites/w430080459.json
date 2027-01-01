@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "6 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/43c0fce8-eca6-4b00-9354-a2b593c042e4",
+      "windows": "The blue door and shallow white hood sit behind a low picket fence. Two narrow upper lights flank the dark covered passage beside 7. The green and curving kerb occupy the foreground."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2026 advert for 6a reuses a view dated 19 June 2020 in the image metadata. The exact allocation of front, rear and side entries between upper and lower maisonettes is uncertain. The photographed car establishes scale. Its livery is temporary."
+  ]
+}

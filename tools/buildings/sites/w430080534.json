@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "8 Gerard Close",
+      "source": "https://street.co.uk/platform/properties/bdc28b79-218c-400c-8e16-509c9fcd289b",
+      "windows": "The frontage continues the ridge and eaves of 7 with another bay and low white porch. The change in the tiled surface and seam in the brickwork are visible beyond the second set of upper windows."
+    },
+    {
+      "name": "8 Gerard Close",
+      "source": "https://democracy.cambridge.gov.uk/documents/s38761/170347FUL%20-%20report.pdf#page=2",
+      "windows": "The 2017 report describes a proposed 3.2 m side addition and two levels of roofs at the back. The report does not establish completion."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The council described proposed works in application 17/0347/FUL. The 2019 survey independently resolves a taller side bay about 3 m wide, a second rear ridge near 6.6 m and lower roof to the rear. The exterior gallery at 7 confirms a wider frontage. The interior layout and present use are unverified."
+  ]
+}

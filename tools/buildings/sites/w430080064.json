@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "12 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/28aca4a3-c7e3-41cd-b340-d10b2a5f7042",
+      "windows": "The two photographs agree on low red steps, a painted slab and end cheek, thin white frames and a flat brick return. The outbuilding has a blue door. A narrow timber gate closes the gap."
+    },
+    {
+      "name": "12 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2ff73637-ce4d-44f5-800a-f82518f9ac45",
+      "windows": "The wider view in the April 2026 listing shows the shape of the end cheek and the red step, with white framing around the narrow door light."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The October 2026 listing shows the side return and partly obscures the glazing. An April 2026 advert supports the narrow oval entrance light and ridge line. Neither view reliably assigns particular doors to the maisonettes."
+  ]
+}

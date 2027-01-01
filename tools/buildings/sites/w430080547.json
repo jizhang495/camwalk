@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "8 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/43c0fce8-eca6-4b00-9354-a2b593c042e4",
+      "windows": "The right end has a deep blue front door below a flat open hood, one thin upper light and a wider light to the left. The lower utility rooms and the grass strip continue round the corner."
+    },
+    {
+      "name": "8 Whitehill Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9852b16d-0806-4708-abd5-6b55cf4a8f3f",
+      "windows": "The elevated view in the January 2024 advert shows the green and blue doors at 7 and 8 and the left edge of 9 behind the brown picket fence."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 19 June 2020 view in the October 2026 advert for 6a and the January 2024 listing for 8a agree on the low hood, windows and colour of this entrance. The layouts of the flats remain unverified."
+  ]
+}
