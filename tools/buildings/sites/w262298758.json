@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a172321f-fb3e-44c4-8ad7-ed6805c7c095",
+      "description": "18 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Turning the corner on Circus Drive."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ed1074bd-e178-48b6-a2b3-24419d37fe85",
+      "description": "32 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Tinted boarding and curved balconies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dfd8339f-01b5-4231-95d0-fd0b563db9f5",
+      "description": "haart Cambridge via Rightmove. Photograph undated. Garage doors under the rear flats."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262298758",
+      "description": "Mapped footprint of w262298758. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/44221366",
+      "description": "Street facing the west return."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. North end of the Sweetpea Way flats. The end of the block turns into Chariot Way on a diagonal. Three narrow pairs of dark windows across each floor face Circus Drive. The short return has an open square balcony stack with steel legs over the foot of the wall. The slate ridge turns with the brickwork.",
+    "The rear service wall, the roof junction above the shared wall and the height of the narrow passage beside the white terrace are estimates. The flats remain private."
+  ]
+}

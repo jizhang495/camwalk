@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ee63d02-73e6-478c-96c4-5aaae2611603",
+      "description": "45 Central Avenue, Cambridge via Rightmove. 2013-03-05 from EXIF. Render band beside the corner lamp."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/068ef555-cd91-4615-8bfc-5cb508729f50",
+      "description": "53 Circus Drive, Cambridge via Rightmove. Photograph undated. Corner flats and return to the crescent."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262520964",
+      "description": "Mapped footprint of w262520964. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596850",
+      "description": "Short access lane alongside the house."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 51 Central Avenue. A lower two-storey house meets the much taller brick apartment block at the angle with Circus Drive. The short pitched roof, narrow frontage and plain door fit between the service lane and the apartment return.",
+    "Only the edge of this building is visible from the archive positions. The survey gives the approximate height. Door, windows, finish and roof pitch are inferred. No private interior."
+  ]
+}

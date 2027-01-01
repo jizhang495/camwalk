@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81fe7933-aa81-4680-b8c6-717584d603c0",
+      "description": "65 Circus Drive, Cambridge via Rightmove. 2016-04-05 from EXIF. The white arc below the slate roofs."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial across Sweetpea Way. The white rear wall and slate roof curve away behind the flats."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/12669d8e-e862-4620-9841-bcbeb455ff59",
+      "description": "59 Circus Drive, Cambridge via Rightmove. Photograph undated. Black doors under shallow steel canopies."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269413",
+      "description": "Mapped footprint of w262269413. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 67 Circus Drive. The slope sweeps past another chimney behind the high white wall. The second black entrance to the right of the tree has its light on the left, with the small stair casements stacked above.",
+    "The nearby no. 59 archive confirms the repeated doorway finish, but the position of individual vents, the tree canopy and private rear details are estimates."
+  ]
+}

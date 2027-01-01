@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/12669d8e-e862-4620-9841-bcbeb455ff59",
+      "description": "59 Circus Drive, Cambridge via Rightmove. Photograph undated. Black doors under shallow steel canopies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd2d1920-f58f-4148-8255-e47181da49f8",
+      "description": "57 Circus Drive, Cambridge via Rightmove. Undated. The change from pale brick and railed balconies at left to the continuous white render behind the hedges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial across Sweetpea Way. The white rear wall and slate roof curve away behind the flats."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/068ef555-cd91-4615-8bfc-5cb508729f50",
+      "description": "53 Circus Drive, Cambridge via Rightmove. Photograph undated. Corner flats and return to the crescent."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269416",
+      "description": "Mapped footprint of w262269416. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 61 Circus Drive. Third of the narrower houses. The slate roof, chimney and stone lintels follow the curve past a dark entrance on the left. Box lights above are much shorter than the paired windows on their right.",
+    "The terrace is seen obliquely. Precise frame depths, the location of the utilities cabinet and rear windows are estimated. The house is private."
+  ]
+}

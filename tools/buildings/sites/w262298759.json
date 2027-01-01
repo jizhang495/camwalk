@@ -1,0 +1,46 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ed1074bd-e178-48b6-a2b3-24419d37fe85",
+      "description": "32 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Tinted boarding and curved balconies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dfd8339f-01b5-4231-95d0-fd0b563db9f5",
+      "description": "haart Cambridge via Rightmove. Photograph undated. Garage doors under the rear flats."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8dfe1b30-5410-4c75-aed2-6d085dd2c1f5",
+      "description": "70 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Overhanging penthouse and paved verge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a172321f-fb3e-44c4-8ad7-ed6805c7c095",
+      "description": "18 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Turning the corner on Circus Drive."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262298759",
+      "description": "Mapped footprint of w262298759. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/44221366",
+      "description": "Chariot Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/886314987",
+      "description": "Drive serving the rear court."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. West wing of the Sweetpea Way flats. The Chariot Way wall has dark boarded stair bays, a red letter box, double doors, shallow curved balconies and cream dormers. Over the southern half the roof changes from slate to a set-back upper storey. On the court side the canopy over the entrance, the small stair windows, two garage doors and narrow pipes break up the brickwork.",
+    "The dark storage bay is shown closed. Its depth is unclear in the view from the parking court. The house at no. 36 frames only a fragment of the rear wall through its drive. The lane stays clear to the court."
+  ]
+}

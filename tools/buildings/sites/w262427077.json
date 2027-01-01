@@ -1,0 +1,42 @@
+{
+  "references": [
+    {
+      "url": "https://www.sharmanquinney.co.uk/properties/22114950/sales/ORP102426",
+      "description": "Sharman Quinney, Orchard Park. Current sale listing, exposure date unknown. Cycle shelter below the south front."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Photograph undated. South front and cycle stand."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/baeaeaae-62b2-43c1-bbc0-c5e23396e350",
+      "description": "44 Sweetpea Way, Cambridge via Rightmove. 3 December 2020 from EXIF. Sheltered entrance under the red gable."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262427077",
+      "description": "Mapped footprint of w262427077. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/42582139",
+      "description": "Guided busway cycle route."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928292",
+      "description": "Public path along the frontage."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/929923074",
+      "description": "Cross path beyond the shelter."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. South wing of the Sweetpea Way flats. The south-facing brick wing steps down east of the dark stair. Paired balcony stacks, dormers, stepped brick fins and two bowed rails alternate along the front. The path between the clipped hedges leads to the private door. The separate open cycle shelter has a translucent rear screen, blue fascia, sloped roof and steel hoops.",
+    "The number of hoops, roof pitch and exact separation of the two upper units are estimates. Repeated court windows are based on the part visible from the red gable at no. 44. No access to the flats."
+  ]
+}

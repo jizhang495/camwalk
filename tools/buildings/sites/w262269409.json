@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/068ef555-cd91-4615-8bfc-5cb508729f50",
+      "description": "53 Circus Drive, Cambridge via Rightmove. Photograph undated. Corner flats and return to the crescent."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cd2d1920-f58f-4148-8255-e47181da49f8",
+      "description": "57 Circus Drive, Cambridge via Rightmove. Undated. The change from pale brick and railed balconies at left to the continuous white render behind the hedges."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262269409",
+      "description": "Mapped footprint of w262269409. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/140358722",
+      "description": "Orchard Park parking court off Circus Drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/929923070",
+      "description": "Short link into the parking court."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Flats at 53 Circus Drive. Four storeys of pale brick at the head of the crescent. A white bay carries stacked balconies on steel legs. The adjacent dark glazed entrance, canopies, short rails and buff paved court distinguish this corner from the lower rendered houses.",
+    "The observed change from brick to white render falls slightly beyond the mapped boundary with no. 57. Roof hips, the eastern return and rear openings are estimates. The private doors remain shut."
+  ]
+}

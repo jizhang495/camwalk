@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4ee63d02-73e6-478c-96c4-5aaae2611603",
+      "description": "45 Central Avenue, Cambridge via Rightmove. 2013-03-05 from EXIF. Render band beside the corner lamp."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262520958",
+      "description": "Mapped footprint of w262520958. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Garage court behind 45 Central Avenue. A separate low roof opposite the end of the court. The long edge and available turning room suggest two metal doors facing the rear of no. 45.",
+    "The photo shows the adjoining houses only. Ridge direction comes from the height surface. Door orientation and finish remain estimates, with no access inside the garage."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/54a45e7a-6993-49b8-abe2-4c5878c3275b",
+      "description": "33 Central Avenue, Cambridge via Rightmove. Photograph undated. Paired dormers and red bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/669ffd2c-3d72-44fb-ac14-90472e70bd4c",
+      "description": "43 Central Avenue, Cambridge via Rightmove. Photograph undated. Pale projecting bay and twin dormers."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928371",
+      "description": "Mapped footprint of w869928371. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 37 Central Avenue. The row ends by an open drive to the twin garages. The continuous ridge over the neighbouring houses and the line of iron rails carry through to the end.",
+    "Only a small section of the façade behind the coloured bay is visible in the view from no. 33. The end-house door, dark frames and slate roof follow the better documented house at no. 43. This is a private home."
+  ]
+}

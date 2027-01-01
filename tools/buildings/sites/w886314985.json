@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/baeaeaae-62b2-43c1-bbc0-c5e23396e350",
+      "description": "44 Sweetpea Way, Cambridge via Rightmove. 3 December 2020 from EXIF. Sheltered entrance under the red gable."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Photograph undated. South front and cycle stand."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/886314985",
+      "description": "Mapped footprint of w886314985. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 44 Sweetpea Way and adjoining entrance. The small red brick link has a raised end gable, a cream band across the upper windows, two separate dark timber doors and a bowed balcony above the two small low windows. The entrance court carries low planting and block paving.",
+    "The 2020 photograph shows the eastern face and the adjoining end of the taller buff wing. The court-facing openings and roof depth are less certain. Private entries stay closed."
+  ]
+}
