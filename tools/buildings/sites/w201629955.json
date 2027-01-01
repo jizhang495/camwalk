@@ -9,23 +9,40 @@
       "name": "12 Bridle Way, Grantchester",
       "source": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
       "windows": "The west half of the pair has a white front under a grey tiled roof, sage boarding and a shallow dormer spanning the party line. A glazed door opens onto the gravel drive between purple hanging baskets."
+    },
+    {
+      "name": "Garden side at No. 12",
+      "source": "https://www.rightmove.co.uk/house-prices/details/67ea93ec-2603-49f1-92c8-bbaa0d09dd04",
+      "windows": "A first-floor white casement appears in the near brick gable. A second, matching pitch rises above the shrubs beside it."
+    },
+    {
+      "name": "Paddock side at No. 12",
+      "source": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
+      "windows": "The sitting room has two sets of French doors, one facing the paddock and one opening towards the back garden. A narrow bedroom casement faces west. Two smaller windows light the kitchen."
     }
   ],
   "issues": [
-    "The painted porch, fence, gravel apron and clipped dividing hedge follow the undated sales photograph. The road end of the apron and the rear wall are estimates. The yellow grass behind the rail represents the seasonal flowers in the southeast corner of the field.",
+    "The painted porch, fence, gravel apron and clipped dividing hedge follow the undated sales photograph. The yellow grass behind the rail represents seasonal flowers in the southeast corner of the field. The 2021 views from No. 10 show two brick gables and the taller tree crossing the dividing fence. Their junction with the old roof and the slope above the utility door are estimates from the plan and 1 m height survey.",
     "Private home. The exterior is modelled with the entrance shut."
   ],
   "references": [
     {
       "url": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
-      "description": "Savills particulars for 12 Bridle Way. Front cover, PDF dated May 2016. The date of photography is not stated."
+      "description": "Savills particulars for 12 Bridle Way. The cover shows the frontage. Pages 2 and 3 show the side lights, sitting room doors and garden rail. The floor plan on page 4 places the utility and wet room behind the eastern gable. PDF dated May 2016. The dates of photography are not stated."
     },
     {
       "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
       "description": "Environment Agency TL4055, 1 m composite. The ridge of the pair is about 7.6 m high with higher returns at the stacks. The roof and the footprint are offset. The shared pitch is aligned to the mapped houses."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/67ea93ec-2603-49f1-92c8-bbaa0d09dd04",
+      "description": "The neighbouring sale record also shows the two brick gables above the fence."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/4a721934e/116728052/4a721934eaacf4ababa677dd0fcdbf4e_max_656x437.jpg",
+      "date": "2021-11-18",
+      "description": "Raised glazed entrance at the rear beside broad sliding doors. Both brick gables at No. 12 can be seen over the dividing fence."
     }
   ],
-  "photoViews": [
-    "ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"
-  ]
+  "photoViews": ["ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"]
 }

@@ -1,21 +1,50 @@
 {
   "assessment": {
-    "exterior": "basic",
+    "exterior": "detailed",
     "interior": "none",
     "materials": "customised"
   },
   "frontages": [
     {
       "name": "10 Bridle Way, Grantchester",
-      "source": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
-      "windows": "The first part of the neighbouring facade visible in the No. 12 photograph has an ochre finish and darker window frames. The upper lights continue beneath the shared dormer roof."
+      "source": "https://www.rightmove.co.uk/house-prices/details/67ea93ec-2603-49f1-92c8-bbaa0d09dd04",
+      "windows": "A tiled lean-to extends across the full frontage, with a rooflight above the left casement. Two glazed panels and a brass slot are set in the closed timber door. Narrow opening lights flank a wide middle pane in each of the two bedroom windows."
+    },
+    {
+      "name": "Garden side at No. 10",
+      "source": "https://www.rightmove.co.uk/house-prices/details/67ea93ec-2603-49f1-92c8-bbaa0d09dd04",
+      "windows": "A full first floor under a low pitch, with two groups of brown-framed casements. A raised brick and glass porch stands beside the broad white sliding doors."
     }
   ],
   "issues": [
-    "Only the west part appears in the photograph. The lower openings, porch and garden addition are less certain. Their approximate extent follows the footprint and height survey. The individual frontage has not yet been matched against a newer photograph.",
-    "Private home. The exterior is modelled with the entrance shut."
+    "The sales photographs were taken on 18 November 2021. No subsequent alteration is confirmed here. As the 1 m survey is slightly offset from the footprint, the roof is aligned with No. 12. The garden extension follows the mapped depth, so the distance to the projecting porch is approximate.",
+    "The chairs, bench, timber storage, tank and planted edges are estimates from the wider garden views. The fence follows the edge of the drive shown from upstairs and leaves the paved approach clear. The side gate and doors stay closed. The rooms remain private."
   ],
   "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/67ea93ec-2603-49f1-92c8-bbaa0d09dd04",
+      "description": "The April 2022 sale record includes both elevations, close views of the entrance, a floor plan and garden views. The dated photographs retain their original capture metadata."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/307e68d9c/116728052/307e68d9cb8a0df2c1827f0ec9960200_max_656x437.jpg",
+      "date": "2021-11-18",
+      "description": "View up the drive. The single front pitch, cream upper wall and two red-brown window surrounds distinguish the eastern half of this pair."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/45d7831ba/116728052/45d7831ba9c4928ddc79a0389f9a2c9d_max_656x437.jpg",
+      "date": "2021-11-18",
+      "description": "The close view resolves a rooflight, leaded door panels, small number plate, fanlights and reddish timber frames."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/4a721934e/116728052/4a721934eaacf4ababa677dd0fcdbf4e_max_656x437.jpg",
+      "date": "2021-11-18",
+      "description": "Raised glazed entrance at the rear beside broad sliding doors. Both brick gables at No. 12 can be seen over the dividing fence."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/1414a6002/116728052/1414a6002a12dc265957daa17e9c898d_max_656x437.jpg",
+      "date": "2021-11-18",
+      "description": "The longer garden view shows the oil tank, timber shed and bench. A lattice tops the dividing fence."
+    },
     {
       "url": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
       "description": "Savills particulars for 12 Bridle Way. Front cover, PDF dated May 2016. The date of photography is not stated."
@@ -25,7 +54,5 @@
       "description": "Environment Agency TL4055, 1 m composite. The ridge of the pair is about 7.6 m high with higher returns at the stacks. The roof and the footprint are offset. The shared pitch is aligned to the mapped houses."
     }
   ],
-  "photoViews": [
-    "ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"
-  ]
+  "photoViews": ["ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"]
 }
