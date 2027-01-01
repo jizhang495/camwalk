@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Rugby Union Football Club",
+      "address": "Grantchester Road, Newnham",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2015/P6073529m.html",
+      "windows": "Wide, dark gallery lights behind raked seating. Pale-framed office windows turn the corner below a smaller gable. The changing wing has two broad pairs of sliding doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2015/P6073529m.html",
+      "date": "2015-06-07",
+      "photographer": "Cambridge 2000 Project",
+      "description": "Clubhouse and stand across the pitch. The metal roof, inset upper gallery, red seating banks, stair and lower bar inform the main building. The low extension was subsequently rebuilt."
+    },
+    {
+      "url": "https://millcam.co.uk/case-studies/crufc-changing-rooms/",
+      "description": "Contractor’s photograph 20180831_182657 shows vertical boards, paired sliding doors, black wall lights, dark brick plinth, flags and the ramp rail. Posted September 2018. Capture date inferred from the file name."
+    },
+    {
+      "url": "https://cambridgerugby.co.uk/matchday-hospitality/",
+      "description": "Club pitch and parking plan, uploaded February 2025. Main pitch and changing wing locations, end parking and ticketed access. Match days and private bookings vary."
+    },
+    {
+      "url": "https://cambridgerugby.co.uk/club-history/",
+      "description": "Club history records the two-storey rebuild, the 200-seat grandstand and later changing facilities."
+    },
+    {
+      "url": "https://appeal-planning-decision.service.gov.uk/comment-planning-appeal/appeals/6007602",
+      "description": "Planning Inspectorate, appeals 6007602 and 6007605, 10 November 2026, paragraphs 12 and 25. The inspector confirmed the new gym, grandstand, hoardings, floodlights and goalposts. No evidence of the proposed padel courts being built yet."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20030709/Agenda/C030143FP%20Cambridge%20Rugby%20Union%20Club%2C%20Grantchester%20Rd.pdf#page=1",
+      "description": "Cambridge City Council report C/03/0143/FP, section 2.2. Heights of 9.5 and 8.2 m and powder-coated profiled metal. Checked against the later photograph and survey."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2848695",
+      "date": "2012-03-12",
+      "photographer": "Marathon",
+      "description": "Public view from Grantchester Road, TL 4366 5726. Distant stand and pitch rail only. The sponsor board and match notice were time-specific. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://passport.world.rugby/laws-of-the-game/laws-by-number/1-the-ground",
+      "description": "World Rugby Law 1. Pitch lines, post spacing and crossbar height. Field dimensions fitted to the mapped pitch."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 TL4055 roof profile puts the ridge near 9.4 m and the changing room roof near 5.3 m. The surveyed ridge ends sit roughly 2 m south of the mapped breaks. The model retains the map alignment. First returns give the heights of the trees behind the stand. Trunk positions and crown shapes are estimated.",
+    "The sightline from Grantchester Road and the view from the field address different distances. The 2015 low block is superseded by the later changing rooms. Surface colours, seat spacing, rear service windows, changing ramp gradient and rail breaks are estimates. Sponsor lettering and temporary merchandise are omitted.",
+    "The main pitch is w1420380996 in w148829597. The panel gaps leave the existing walks and drive w3997841 clear. The public approach from Grantchester Road and permissive path w24990614 retain their existing access. The pitch view is a comparison position only. The bar, gallery, changing rooms and member facilities remain closed."
+  ]
+}
