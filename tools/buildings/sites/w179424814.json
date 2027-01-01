@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The western row at Tabrum Close",
+      "address": "Tabrum Close, Grantchester",
+      "source": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "windows": "Pale brick bungalows, narrow glazed entrance recesses, integral stores and painted casements under a continuous line of concrete tiles."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://housingcare.org/downloads/facilities/photos/7790.jpg",
+      "description": "HousingCare, Crome Ditch Close, Tabrum Close and Stulpfield Road. The undated view looks along the western row towards the small parking area. Lamps stand at the back of a narrow pavement. A tree and low brick wall screen the hall."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nw",
+      "description": "The public address points fall in a run of nine stepped in groups of four, three and two, a run of eight beside the road and a further four at the north. The positions support the unit counts. They do not label each entrance."
+    },
+    {
+      "url": "https://fs-02.apex27.co.uk/data_7641/listing_206980_0011_9286a3a8.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7 Tabrum Close, January 2023 sales brochure. The cover and measured plan show a narrow ventilated store, a recessed glazed entrance and a taller sitting-room window. The garden photograph shows the adjoining gable step. Exposure dates unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. The low ridge runs for 61 m parallel to the lane. It stands about 4.6 m above the gardens."
+    }
+  ],
+  "issues": [
+    "The previous model had three storeys, extended too far west and showed only one entrance. The replacement gives eight homes their own paths and keeps the turn and the public footpath clear. Colours, garden rear elevations, movable bins and the positions of the columns are estimates. The homes remain private."
+  ]
+}
