@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The inner corner of Gilbert Close has a low buff elevation behind the sign and trees. A two-storey block with a narrow connection to the wing replaces the taller mass. Glazing on the opposite side is inferred."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5223124",
+      "date": "2016-06-18",
+      "photographer": "N Chadwick",
+      "description": "Gilbert Close mouth, front trees, a low gable with a broad window and the timber screen."
+    }
+  ]
+}

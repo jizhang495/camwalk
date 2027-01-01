@@ -278,18 +278,19 @@ const northCorner: HomeRow = {
 export default {
   homes: [gables, villa, northCorner, corner, whiteBay, hips, southHips],
   // Positions estimated from the three street views. Offsets include
-  // the cycle strip added to the mapped carriageway by histonRoadside.
+  // the cycle strip and inbound bus lane. Stand behind the separate
+  // eastern walk where the verge is too narrow for a column.
   posts: [
-    [0, -1, 16.2, 'lamp', 2.65, 8.1],
+    [0, -1, 16.2, 'lamp', 4.4, 8.1],
     [1, 1, 9.1, 'pole', 3.27, 8.2],
-    [1, -1, 5.45, 'lamp', 2.85, 8.15],
-    [2, -1, 8.5, 'lamp', 2.32, 7.9],
+    [1, -1, 3.2, 'lamp', 4.14, 8.15],
+    [2, -1, 12.3, 'lamp', 8.17, 7.9],
     [2, 1, 23.6, 'pole', 3.84, 8.4],
     [2, -1, 47.1, 'lamp', 3.75, 7.92],
     [3, 1, 24.8, 'pole', 3.02, 8.6],
     [3, -1, 35.1, 'lamp', 3.57, 8.45],
-    [4, -1, 25.6, 'pole', 2.54, 8.1],
-    [4, -1, 34.3, 'lamp', 2.54, 8.24],
+    [4, -1, 24.1, 'pole', 5.84, 8.1],
+    [4, -1, 34.3, 'lamp', 6.23, 8.24],
     [4, 1, 65.4, 'lamp', 2.93, 7.75],
   ],
 } satisfies StreetStudy

@@ -6,121 +6,11 @@ import { blockPlans } from '../homeBlockPlan'
 import { coat } from '../homeFinish'
 import { basket } from '../mitreParts'
 import { dish } from '../matthewsVillaParts'
-import { roadStencil } from '../../roadStencil'
-import { paintPosts } from '../kerbPosts'
+import { histonLanes } from '../histonLanes'
 import type { Place } from '../placePainters'
-import { strip } from '../ruralParts'
 import { paintYard, stand } from '../yardParts'
 import { lampColumn } from '../placeParts'
-import { bike, lane, lantern, piers, roadside } from './plans/histonRoadside'
-
-// Roseford Road to Carisbrooke Road, following the October 2021 scheme.
-// https://www.greatercambridge.org.uk/sustainable-transport-programme/active-travel-projects/histon-road
-// Hugh Venables, 9 April 2022, https://www.geograph.org.uk/photo/7188249
-// Keep the red cycle surface past the side streets. The older views show
-// the same garden fronts but ordinary white lines on the carriageway.
-// Stations in metres along the two southbound ways. The exact extents
-// of the paint, the dropped aprons and the approach tapers are estimates.
-const west = [
-  [51.55, 57.9],
-  [243.4, 252.94],
-  [266.4, 275.22],
-]
-const east = [[67.55, 76.3]]
-const white = 'marking:#d9d7ce'
-const joined = 249.7655
-
-const lanes: NonNullable<Place['ribbon']> = (k, f, i, section) => {
-  const { d, half } = section
-  const a = f.points[i],
-    b = f.points[i + 1]
-  const north = f.id === 'w993329351'
-  const start = f.points
-    .slice(1, i + 1)
-    .reduce((s, [x, z], j) => s + Math.hypot(x - f.points[j][0], z - f.points[j][1]), north ? 0 : joined)
-  const end = start + d
-  // Share one normal where the two ways meet in the Aingers Lane turn.
-  const road = (north ? i === 4 : i === 0)
-    ? {
-        ...section,
-        point(t: number, r: number, h: number) {
-          const p = section.point(t, r, h)
-          const q = section.point(north ? 1 : 0, r, h)
-          const [x, z] = north ? b : a
-          const pull = north ? t : 1 - t
-          p[0] += pull * (x - 0.99695 * r - q[0])
-          p[2] += pull * (z + 0.07837 * r - q[2])
-          return p
-        },
-      }
-    : section
-  function band(l: number, r: number, finish: string, y: number, from: number, to: number) {
-    const s = Math.max(start, from),
-      t = Math.min(end, to)
-    if (t > s) strip(k, road, l, r, finish, y, (s - start) / d, (t - start) / d)
-  }
-  strip(k, road, -half, half, 'asphalt:#969699', -0.006)
-  for (let s = Math.floor(start / 6) * 6; s < end; s += 6) band(-0.048, 0.048, white, 0.003, s, s + 2.22)
-  for (const side of [-1, 1]) {
-    const inner = side * half,
-      outer = side * (half + lane)
-    // The separately mapped asphalt footways overlie the outer edge of
-    // the verge. Bring the drive crossings out to the cycle strips.
-    const s = Math.max(start, 9.5),
-      t = Math.min(end, 302)
-    const red = side > 0 ? 'asphalt:#cca397' : 'asphalt:#b9786f'
-    band(inner, outer, red, -0.004, s, t)
-    if (s > start) strip(k, road, inner, [inner, outer], red, -0.004, 0, (s - start) / d)
-    if (t < end) strip(k, road, inner, [outer, inner], red, -0.004, (t - start) / d)
-    function kerb(from: number, to: number) {
-      band(outer, outer + side * 0.16, 'stone:#b8b4aa', 0.004, from, to)
-      band(outer, outer - side * 0.056, 'asphalt:#655f5d', 0, from, to)
-      band(outer + side * 0.16, outer + side * 1.18, 'asphalt:#b4aca5', -0.03, from, to)
-      band(inner - 0.052, inner + 0.052, white, 0.004, from, to)
-      for (const offset of [0.15, 0.27])
-        band(inner - side * offset, inner - side * (offset + 0.048), 'marking:#c1a15f', 0.002, from, to)
-    }
-    let cursor = s
-    for (const [l, r] of side > 0 ? west : east) {
-      if (r <= s || l >= t) continue
-      kerb(cursor, Math.min(t, l))
-      // Aingers Lane has a flush asphalt crossing, unlike the gravel
-      // beyond the footway. Keep the through line of the walk clear.
-      const aingers = l === 243.4
-      if (aingers) {
-        band(outer, side * 9.2, 'asphalt:#b1aca5', -0.002, l, r)
-        band(side * 9.2, side * 10.58, 'herringbone:#b98976', 0.002, l + 0.4, r - 0.4)
-        band(inner - 0.052, inner + 0.052, 'marking:#c8c5b6', 0.004, l, r)
-        for (const delta of [0.15, 0.27])
-          band(inner - delta, inner - delta - 0.048, 'marking:#bca669', 0.002, l, r)
-      }
-      for (let p = l; p < r; p += 1.04)
-        band(outer - side * 0.045, outer + side * 0.055, 'marking:#cecac1', 0.006, p, Math.min(r, p + 0.65))
-      cursor = Math.max(cursor, r)
-    }
-    kerb(cursor, t)
-    for (const pos of side > 0 ? [41, 166, 224, 283] : [90, 147, 212, 286]) {
-      if (pos < start || pos >= end) continue
-      const [x, , z] = road.point((pos - start) / d, side * (half + lane / 2), 0)
-      const yaw = Math.atan2(a[1] - b[1], b[0] - a[0])
-      k.at(x, 0, z, yaw + (side > 0 ? Math.PI : 0), () => roadStencil(k, true, 0.003))
-    }
-  }
-  if (north && i === 4) {
-    for (const [pos, back] of [
-      [176.4, 6.56],
-      [190, 7.15],
-      [200.2, 8.08],
-      [211.9, 9.53],
-      [221, 9.73],
-      [233.8, 9.68],
-      [242.1, 9.85],
-    ]) {
-      band(-5.29, -back, 'asphalt:#b3a9a1', -0.027, pos - 1.45, pos + 1.45)
-    }
-  }
-  paintPosts(k, f.id, i)
-}
+import { bike, lantern, piers, roadside } from './plans/histonRoadside'
 
 // The old enamel plate and separate dead-end symbol face the corner,
 // with the wrought-iron gate just to their east.
@@ -209,7 +99,7 @@ function galleries(k: Kit, id: string) {
 }
 
 export default {
-  ribbon: lanes,
+  ribbon: histonLanes,
   *paint(k) {
     yield* paintYard(k, roadside)
     stand(k, bike, 0.045, () => bicycle(k, '#303d4a', false))

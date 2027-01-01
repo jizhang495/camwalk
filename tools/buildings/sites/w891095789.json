@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The second staggered block behind the incoming cycle strip rises to about 7 m in the EA surface. The upper lights and stair glazing follow the local two-storey pattern."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5936239",
+      "photographer": "N Chadwick",
+      "date": "2018-05-28",
+      "description": "Looking across the green to two recessed stair entrances. Top-hung window lights, white mullions, planting and a lamp beside the path."
+    }
+  ]
+}
