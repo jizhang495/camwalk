@@ -37,6 +37,7 @@ import { homePlans } from './regional/homePlan'
 import { footWidth } from './regional/roadSection'
 import { packsFor, painters } from './regional/placePainters'
 import { placeHomes, places, placeTrees, placeWays } from './regional/places'
+import { bridgeRails } from './regional/places/plans/chestertonRailBridge'
 import { oldFieldPaint } from './regional/places/plans/grangeRefuge'
 import { collegeGrounds, collegeSpan, collegeTile, collegeWays } from './regional/stEdmundsGrounds'
 import { collegeTrees } from './regional/stEdmundsPlan'
@@ -47,10 +48,19 @@ import { camWater, dryGrass } from './terrainMesh'
 import { lammasSpan, length, nearest, occupies, roadWidth } from './streetPlan'
 
 type Span = { f: Feature; index: number; start: number; rail: boolean }
+
+// Retain the standard track until its raised replacement is loaded. The
+// railway continues well past the bridge at both ends of these ways.
+function spanPlace({ f, index, rail }: Span) {
+  if (rail) return bridgeRails[f.id] === index ? 'chestertonRailBridge' : undefined
+  return placeWays.get(f.id)
+}
+
 // Quayside follows the Cam bank for 51 m. A road-width outline would
 // project half the paving over the water.
 const quayside = 'w128363757'
-function ribbon(k: Kit, { f, index, rail, start }: Span) {
+function ribbon(k: Kit, span: Span) {
+  const { f, index, rail, start } = span
   // Ground already paves Anchor Terrace and the Trinity Hall court all
   // the way to the bank. A second 5 m path around either boundary would
   // float above the Cam. Keep the original ways for names and navigation.
@@ -60,7 +70,7 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
   // The boardwalk and alley apron already cover this short link.
   if (f.id === 'w1421108252') return
   if (onHillsApproach(f, index) || f.id === quayside) return
-  const place = !rail && painters.get(placeWays.get(f.id) ?? '')
+  const place = painters.get(spanPlace(span) ?? '')
   if (place) return place.ribbon?.(k, f, index, roadSection(f, index))
   const { points, tags } = f,
     a = points[index],
@@ -443,7 +453,7 @@ function chunks() {
       packsFor([
         ...c.places,
         ...c.buildings.flatMap((b) => placeHomes.get(b.id) ?? []),
-        ...c.spans.flatMap(({ f, rail }) => (!rail && placeWays.get(f.id)) || []),
+        ...c.spans.flatMap((span) => spanPlace(span) ?? []),
       ])
     ),
     // The neighbourhood centre moves in 45 m increments. Keep one extra
