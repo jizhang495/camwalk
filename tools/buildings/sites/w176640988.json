@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "White semi-detached pair south of Birch Close, south-west half",
+      "address": "Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5562428.jpg",
+      "windows": "Four white casements over a low canted bay with a short tiled hip. The entrance sits back under a second, lower tiled roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_6835256.jpg",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. Second view of the rendered pair and the high hedge beyond the trellis."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. A main hip rising from roughly 5.3 to 7.7 m, two shared chimney stacks and lower returns."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-july-2024",
+      "description": "The western walking and cycling surfaces were renewed after the photographs. Retain the mapped track and omit temporary works."
+    }
+  ],
+  "issues": [
+    "The grey wall and neighbouring red brick made two separate houses with tall repeated grid windows. The two dated views support matching render and one unbroken hip. Dense shrubs and a timber divider shelter this drive.",
+    "The positions of garden boundaries and hidden entrances, rear wings, window depths and planting sizes are estimated. The house stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
