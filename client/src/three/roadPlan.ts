@@ -12,6 +12,9 @@ export function roadWidth({ id, tags }: Feature) {
   // Estimate from the five windows at the bend by Grantchester Village Hall.
   // https://www.geograph.org.uk/photo/6816807
   if (id === 'w4159700') return 3.6
+  // The single shared drive at 1 Symonds Lane, between the hedge and
+  // the cottage entrances. https://fs-03.apex27.co.uk/data_ab80/listing_68380_0076_13cdab4a.pdf#page=1
+  if (id === 'w4159762') return 3.6
   // Bridle Way, Grantchester. Estimate the single lane between grass
   // verges from the signs and bend in https://www.geograph.org.uk/photo/3424005.
   if (id === 'w4159734') return 3.85

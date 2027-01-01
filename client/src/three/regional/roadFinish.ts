@@ -45,6 +45,20 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
     return walkFinish('w52614856', 4, 1)
   // Staff path on ballast between Mill Road and Coldham's Lane.
   if (id === 'w1183464763') return 'aggregate:#a89f92'
+  // Gravel outside the cottages. Retain the mapped finish at the junction.
+  if (id === 'w4159762' && index === 1) return 'aggregate:#b59977'
+  // Block paving continues around the Hereward Road corner and stops
+  // short of the long southern leg in the Cooke Curtis view of No. 2.
+  // https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg
+  if (id === 'w389554555' && index <= 2) return 'herringbone:#a59e92'
+  // Cranesbill Close. The road changes from asphalt beside the playing
+  // field to red block paving opposite Nos. 40 and 44. The timber corner
+  // at No. 20 has paler blocks. Keep the mixed sections as mapped.
+  if (id === 'w364131020') {
+    if (index === 2 || index === 4) return 'asphalt:#aaa7a3'
+    if (index === 5) return 'herringbone:#b47861'
+    if (index === 7) return 'herringbone:#aa7862'
+  }
   // Keep the distant surface continuous with the gravel lane at Clare Road.
   if (id === 'w3997876') return 'aggregate:#969288'
   // Horse Chestnut Avenue. Estimate the same trodden grass on the short
