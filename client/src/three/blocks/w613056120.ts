@@ -116,7 +116,9 @@ export default {
   id: 'w613056120',
   name: 'East Barnwell Scout Centre',
   aliases: ['29th Cambridge (East Barnwell)'],
-  view: [2875.48, -606.11, 2885.47, -619.07, 1.79],
+  // Arrive on Thorleye Road before the private drive. The reference
+  // photograph was taken from inside the enclosed Scout lawn.
+  view: [2910.2, -610.05, 2889.9, -620.1, 2.89],
   eaves: 3.21,
   roofRise: 0.97,
   wall: 'brick:#975648',
