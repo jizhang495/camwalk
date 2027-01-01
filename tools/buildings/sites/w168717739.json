@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Holyoake Court",
+      "address": "Whitehill Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/160835864#/media?id=media0&ref=photoCollage&channel=RES_BUY",
+      "windows": "The projecting block on the falling road has six white casements, a low tiled skirt, steps to a recessed entrance, narrow paved approaches and a lamp on the lawn side of the footway."
+    },
+    {
+      "name": "Holyoake Court",
+      "address": "Whitehill Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/160835864#/media?id=media10&ref=photoCollage&channel=RES_BUY",
+      "windows": "The high end on Elfleda Road has eleven narrow first-floor lights and deep red frames under a broad grey band. A low course of shrubs turns towards the pale side wall. The street sign and motor vehicle restriction stand just around the corner."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two photographs are from a haart listing with a price change in August 2026. The original capture dates are unknown. The doors are private. The visible rise in the path and height of the steps follow the terrain.",
+    "The Environment Agency 1 m survey of 11 December 2019 shows the higher northern roof, hipped south end and a lower level at the back. The unphotographed court, upper storey setback, return openings and roof finishes are inferred.",
+    "The species and size of the trees, lettering on the street plate and parked vehicles are approximate. The sign is visual detail. Access rules and the through footway are retained."
+  ],
+  "lastVerified": "2027-01-01"
+}

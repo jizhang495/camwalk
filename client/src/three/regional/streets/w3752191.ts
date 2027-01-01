@@ -83,13 +83,17 @@ export default {
     [2, -1, 53.2, 54.78],
     [2, -1, 60.7, 71.9, 7.46, 67.94],
     [2, -1, 76.7, 80.7],
+    // A narrow verge and a young tree at the Elfleda Road corner.
+    // https://www.rightmove.co.uk/properties/160835864
+    [2, 1, 35.46, 44.37, 3.58, 37.41],
     [2, 1, 90.7, 91.88],
     [2, 1, 99.4, 104.5],
   ],
   posts: [
     [0, -1, 18.93, 'lamp', 0.32, 5.38],
     [0, 1, 52, 'lamp'],
-    [2, 1, 40.5, 'lamp'],
+    // At Holyoake Court the lamp is on the lawn side of the path.
+    [2, 1, 71.7, 'lamp', 3.78, 4.73],
     [2, -1, 92.6, 'pole'],
     [3, 1, 8.1, 'lamp'],
   ],
@@ -99,6 +103,11 @@ export default {
     [0, 37.63, -1.92, 6],
     [0, 43.24, 1.92, 3, true],
     [0, 54.42, 1.92, 4],
+    [2, 53.58, 1.93, 4],
+    [2, 58.53, 1.91, 7],
+    [2, 63.49, 1.91, 6, true],
+    [2, 68.47, 1.92, 2],
+    [2, 73.44, 1.92, 1],
   ],
   homes: [
     // Both houses face Newmarket Road. The university's directory

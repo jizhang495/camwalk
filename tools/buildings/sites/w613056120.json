@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "East Barnwell Scout Centre",
+      "address": "41 Thorleye Road, Cambridge",
+      "source": "https://vioperso.wixsite.com/29thcambridgescouts/site",
+      "windows": "The group dates its opening to November 2015. The two undated photographs show a cream strip above the red brick, two sets of emergency doors, two smaller windows, a recessed entrance and a thin silver canopy carried on seven steel posts."
+    },
+    {
+      "name": "29th Cambridge (East Barnwell)",
+      "source": "https://www.scouts.org.uk/groups/10010000?loc=CB8&page=8&slug=29th-Cambridge-%28East-Barnwell%29",
+      "windows": "The Scouts list this group at Thorleye Road. The enclosed grounds and booked hall are kept private."
+    },
+    {
+      "name": "East Barnwell Scout Centre",
+      "source": "https://democracy.cambridge.gov.uk/documents/s20339/130649FUL%20-%20Report.pdf#page=2",
+      "windows": "The council report describes a proposed single-storey replacement. The entrance, posts, small windows and eaves follow the built hall in the group's photographs. The roof finish cannot be seen."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The 1 m Environment Agency last-return DSM less DTM, flight P_10771 on 11 December 2019, supports the roof falling from 4.2 m to about 3.2 m. The map and survey are slightly offset. The unseen rear and surface above the metal trim are estimates.",
+    "The open framing, rails, roundel and planting follow the two undated views. The white lily is simplified. The tree species, outer fence line, surfaces by the drive and exact parking positions are uncertain. The road and entrance stay open."
+  ],
+  "lastVerified": "2027-01-01"
+}
