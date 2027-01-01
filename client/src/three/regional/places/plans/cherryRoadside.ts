@@ -41,7 +41,7 @@ export const postBox = at(38.72, 7.88)
 export const cars = [
   { centre: at(26.82, 8.96), yaw: yaw + 0.025, scale: 0.91, height: 1, paint: 3 },
   { centre: at(30.97, 8.99), yaw: yaw + Math.PI, scale: 0.87, height: 0.95, paint: 1 },
-  { centre: at(34.45, 8.92), yaw: yaw - 0.036, scale: 0.96, height: 1.09, paint: 6 },
+  { centre: at(35.35, 8.83), yaw: yaw - 0.036, scale: 0.92, height: 1.09, paint: 6 },
 ]
 export const racks: [at: Vec2, bikes: number][] = [
   [at(40.92, 8.17), 0],

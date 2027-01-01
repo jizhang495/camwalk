@@ -22,7 +22,7 @@ export default {
       split: 2.763,
       upper: 'tile:#97432c',
       stack: 'door',
-      stackHigh: 0.342,
+      stackHigh: 0.65,
       stackWall: 'brick:#87432f',
       pots: 4,
       potColour: '#a45e43',
