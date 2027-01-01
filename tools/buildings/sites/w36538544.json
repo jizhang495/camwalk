@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/news/pragmatic-semiconductor-doubles-footprint-at-cambridge-science-park-to-25000-sq.-ft",
+      "description": "Bidwells, 14 February 2024, Pragmatic Semiconductor at Building 400. The photograph dates to 10 August 2022 in EXIF. It shows the six bays facing the car park, white shades, small central gable, staircase behind the right return, double lamps and planting."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/contentassets/f03fdef917bb45daba566c41a30d1a24/building-400-csp.jpg",
+      "description": "Full photograph published with the Bidwells release. The original 28 mm equivalent focal length and the roof corners inform the viewpoint."
+    },
+    {
+      "url": "https://www.pragmaticsemi.com/contact/",
+      "description": "Pragmatic Semiconductor lists 400 Cambridge Science Park as its head office."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/07423954",
+      "description": "Companies House lists the same address for Pragmatic Semiconductor Limited."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two rows of offices follow the mapped footprint. Environment Agency TL4560 samples show roofs around 8 to 10.5 m and a higher section at the right end. The smaller roof details, connecting wing and distant elevations are estimates.",
+    "The stair is visible through the corner glass. The landing, side lobby and furniture are inferred. The brown panel has been kept and the entrance remains private.",
+    "The 2022 photograph predates the latest lease. The vehicle bays remain empty in this view. The paving, yellow hatching, shrubs and paired lamps are positioned approximately around the existing service aisles. No visitor assignments or old signs are assumed."
+  ]
+}
