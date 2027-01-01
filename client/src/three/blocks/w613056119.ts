@@ -8,7 +8,7 @@ export default {
   id: 'w613056119',
   partOf: 'w613056120',
   name: 'East Barnwell Scout Centre outbuilding',
-  view: [2902, -616, 2901.7, -624.5, 1.16],
+  view: [2904.9, -619.54, 2901.7, -624.5, 1.16],
   eaves: 2.11,
   roofRise: 0.13,
   wall: 'ribbedMetal:#858a87',
