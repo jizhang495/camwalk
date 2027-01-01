@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a0b269d3-80b9-4d13-a535-f4169de29804",
+      "description": "71 Cranesbill Close, Cambridge via Rightmove. Undated. The yellow brick gable, hipped side window and trellis fix the corner. The two white shutters belong to Nos. 69 and 71. The next dormer row recedes sharply at right."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ee599629-fa4d-4e58-aa2b-2ac5eadbdf98",
+      "description": "67 Cranesbill Close, Cambridge via Rightmove. Undated. The open drive at left and shutter at right stand below two transomed windows. The projecting cream face continues to No. 69. The camera remains at the road edge, so the corrected verticals and cropped roofline are approximate."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/18834960/",
+      "description": "Sharman Quinney, Orchard Park. Brochure ORP102142, available in 2026. The cover repeats the No. 71 exposure, showing the white garages and side window. This is the same photograph as the Rightmove view, with no separate exposure date."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721089015",
+      "description": "Mapped footprint of w721089015. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 69 Cranesbill Close. The white door and shutter sit below the lower roof and adjoin the trellis house. No. 67’s view resolves the pale planks and transom in the left cream projection.",
+    "The garden enclosure and rear glazing are inferred. The garage and home remain shut."
+  ]
+}

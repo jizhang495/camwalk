@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b78d08e7-8955-4420-9bf2-ced3ab60118b",
+      "description": "61 Cranesbill Close, Cambridge via Rightmove. EXIF 6 November 2019. The side bay, upper landing window and cream projection locate No. 61 from the opposite corner. The paired drives and No. 59 at left recede sharply, with a parked car hiding the central threshold. Vertical correction and the wide lens make the far roofline approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721089011",
+      "description": "Mapped footprint of w721089011. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696681",
+      "description": "Service drive behind this row. The opening from the bend stays clear."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 61 Cranesbill Close. The end gable, small high landing window, low hipped side bay and cream front projection are clear in the November 2019 view. The first covered drive begins behind the parked car. The roof follows the measured lower end of the terrace.",
+    "The brick garden wall and hedge hide the rear. Door colour and back gate depth are estimates. Vehicle omitted for clearance. The private gate stays shut."
+  ]
+}

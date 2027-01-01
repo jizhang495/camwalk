@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a0b269d3-80b9-4d13-a535-f4169de29804",
+      "description": "71 Cranesbill Close, Cambridge via Rightmove. Undated. The yellow brick gable, hipped side window and trellis fix the corner. The two white shutters belong to Nos. 69 and 71. The next dormer row recedes sharply at right."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/18834960/",
+      "description": "Sharman Quinney, Orchard Park. Brochure ORP102142, available in 2026. The cover repeats the No. 71 exposure, showing the white garages and side window. This is the same photograph as the Rightmove view, with no separate exposure date."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/04903432-23d2-4843-a814-0f9ba16ab0b1",
+      "description": "77 Cranesbill Close, Cambridge via Rightmove. Undated. The fit follows four doors, their shared wall and the cropped gable at right. Low light affects the colour of the blue doors. The solar array at the corner belongs to No. 71."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a602d7af-afe4-4e19-a2e7-e786eb197058",
+      "description": "79 Cranesbill Close, Cambridge via Rightmove. EXIF 21 June 2021. The lintels, four dormers and gap beside No. 81 locate this wide photograph. The exterior now has a different door at No. 73 according to the December 2026 letting. The upper-right dormer is cropped."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/641607144",
+      "description": "Mapped footprint of w641607144. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 71 Cranesbill Close. A timber trellis rises around the cream bay above the weathered boards. A white shutter, projecting hipped side window and landing light face the two streets. The June 2021 view across No. 79 confirms the rear solar panels and low boundary shrubs.",
+    "The trellis and seasonal planting are simplified. Rear glazing and the exact depth of the wall towards No. 73 are estimates. The garden remains enclosed."
+  ]
+}

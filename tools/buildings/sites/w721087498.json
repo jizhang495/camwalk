@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/de5c1d2a-3861-4741-b36a-ce86da7a5e08",
+      "description": "85 Cranesbill Close, Cambridge via Rightmove. Undated. The lamp and red coping line lead to the white door of No. 85. The left pair is green and the rightmost entrance is cropped. The estate board is temporary and the roof is only partly shown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7d5694e4-4458-4aba-9b86-2e981d5d42b8",
+      "description": "87 Cranesbill Close, Cambridge via Rightmove. Undated. The two white doors, dark window band and detached cream return at far right align the end wall. The path to the service court appears narrow from this angle. The square edge of the flats is cropped."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721087498",
+      "description": "Mapped footprint of w721087498. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 85 Cranesbill Close. Two small dark-framed lights align above and below the timber panel. The white door and one half of the low brick return stand beside the lamp. The neighbouring view fixes the dormer and hood.",
+    "The temporary sales board is omitted. Fence lines and rear parking are estimates."
+  ]
+}

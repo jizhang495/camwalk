@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ee599629-fa4d-4e58-aa2b-2ac5eadbdf98",
+      "description": "67 Cranesbill Close, Cambridge via Rightmove. Undated. The open drive at left and shutter at right stand below two transomed windows. The projecting cream face continues to No. 69. The camera remains at the road edge, so the corrected verticals and cropped roofline are approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721089014",
+      "description": "Mapped footprint of w721089014. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 67 Cranesbill Close. The white ribbed garage is shut beside the open bay at No. 65. A green door and the first half of a shared cream projection stand behind a lamp. The upper windows have four lights.",
+    "The rear elevation follows the neighbouring pairs. No access through the garage or garden."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/04903432-23d2-4843-a814-0f9ba16ab0b1",
+      "description": "77 Cranesbill Close, Cambridge via Rightmove. Undated. The fit follows four doors, their shared wall and the cropped gable at right. Low light affects the colour of the blue doors. The solar array at the corner belongs to No. 71."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a602d7af-afe4-4e19-a2e7-e786eb197058",
+      "description": "79 Cranesbill Close, Cambridge via Rightmove. EXIF 21 June 2021. The lintels, four dormers and gap beside No. 81 locate this wide photograph. The exterior now has a different door at No. 73 according to the December 2026 letting. The upper-right dormer is cropped."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/96151092",
+      "description": "Lets Rent Cambridge, 73 Cranesbill Close via Rightmove. Undated. The lamp, stepped dormers and two door hoods align No. 73 and No. 75. The parked silver car hides the thresholds. The letting was advertised in December 2026 and the exposure date is unknown."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/721087501",
+      "description": "Mapped footprint of w721087501. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B037. 77 Cranesbill Close. The June 2021 exposure resolves a blue door and lighter weathered panel beneath a single dark-framed dormer. Both are in shadow in the low sun. The neighbouring letting photograph confirms the panel.",
+    "Rear glazing and paving depths are estimated. The small garden stays closed."
+  ]
+}
