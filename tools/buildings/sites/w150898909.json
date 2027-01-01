@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cooke Curtis & Co",
+      "address": "40 High Street, Trumpington",
+      "source": "https://www.cookecurtis.co.uk/",
+      "windows": "Two white display bays flank a recessed, glazed door. Portrait listing screens, framed certificates, a round meeting table, yellow chairs and shelves are visible behind the glass."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cookecurtis.co.uk/",
+      "description": "Current trading name and registered address. The agency dates its opening to 2015."
+    },
+    {
+      "url": "https://lid.zoocdn.com/1024/768/846332a260bd3666af3ca396f69825ba9019af90.jpg",
+      "description": "Undated exterior of Nos. 40 and 40a. The original Zoopla letting advert has expired. The photograph shows the two display windows, arch, mews gable and lettering, with the cottages behind."
+    },
+    {
+      "url": "https://www.cookecurtis.co.uk/media/fonlf3zp/office_4_web.jpg",
+      "description": "Cooke Curtis & Co, Our Offering. Undated interior photograph showing the table beside the window, lettering, wood sideboard and shallow shelves."
+    },
+    {
+      "url": "https://st.zoocdn.com/zpg_agent_static_agent_profile_images_%2815020241%29.jpg",
+      "description": "Undated Cooke Curtis & Co branch photograph on Zoopla showing a green armchair and shelves, yellow rug, desks and a darker partition beyond the front table."
+    }
+  ],
+  "issues": [
+    "The former model showed a domestic door and a single window. The meeting area and displays can now be seen through glass from High Street. The shop is still shut and has no playable floor.",
+    "The photographed shop is wider than the mapped southern half. Its frontage ends at the brick arch. The two frontages share a ridge. The precise internal division and the depth of the private return are estimates.",
+    "Furnishings follow two views taken from inside. Their spacing, screen graphics, rear lighting, colour and exact positions are estimates. No live property details or customer information appear."
+  ]
+}

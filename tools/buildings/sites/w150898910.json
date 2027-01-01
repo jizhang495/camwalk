@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "High Street flats",
+      "address": "40a High Street, Trumpington",
+      "source": "https://www.ukpostcodecheck.com/postcode/cb2-9ls",
+      "windows": "The recessed arch beside No. 40, three narrow lights above and a half-round gable window on Trumpington Mews."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/1024/768/846332a260bd3666af3ca396f69825ba9019af90.jpg",
+      "description": "Undated exterior of Nos. 40 and 40a. The original Zoopla letting advert has expired. The photograph shows the two display windows, arch, mews gable and lettering, with the cottages behind."
+    },
+    {
+      "url": "https://www.ukpostcodecheck.com/postcode/cb2-9ls",
+      "description": "The CB2 9LS address list distinguishes the flats at No. 40a from the estate agent at No. 40."
+    }
+  ],
+  "issues": [
+    "The former model put the door in the side wall. A shallow arch now faces High Street. The exact form and colour of the door inside the recess are uncertain. The private entrance stays shut.",
+    "The photographed shop is wider than the mapped southern half. Its frontage ends at the brick arch. The two frontages share a ridge. The precise internal division and the depth of the private return are estimates.",
+    "The mapped mews meets High Street about five metres north of the position suggested by the Environment Agency surface grid. Heights and roof profiles use the grid and photograph. The street and its opening stay in their mapped positions.",
+    "The photograph shows an unkerbed lane between buildings. The flush finish keeps the full mapped carriageway. The small return signs and bins are approximate."
+  ]
+}
