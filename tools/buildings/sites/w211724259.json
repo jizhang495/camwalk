@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "19 Green End",
+      "address": "19 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724259",
+      "windows": "Dark upper windows break the light painted elevation below a wide, shallow gable. A hedge and the detached garage with a red door screen the lower floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006, page 19, paragraphs 7.66–7.67. An undated photograph identifies Nos. 19 and 21. The text notes the gault frontage and pantiles on the cottage and the low roof pitch of the modern house to the south."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6169491",
+      "photographer": "John Sutton",
+      "date": "2019-06-01",
+      "description": "The nearer view shows a dark boarded gable, a green door below a tiled hood, two unequal upper windows, exposed gault brickwork on the lane and a half-hipped pantile roof. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2460635",
+      "photographer": "John Sutton",
+      "date": "2011-06-14",
+      "description": "View north from The Plough. Hedges and trees screen the approach to the cottage. The white upper window above the entrance and tall chimney show through. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original brown hipped shell dominated the corner by the track. The appraisal photograph and the 2022 Environment Agency 1 m surface show a long ridge, a narrow separate roof over a garage and screening along the approach.",
+    "The council photograph is small and undated. The later views mainly show the hedge, garage roof and neighbouring cottage. Lower openings, roof colours, rear windows and the precise outline of the garage are estimates.",
+    "The garage is a separate obstacle within the garden. The estimated entrance is on the open side of the garage. The approach still shows more of the red door than the 2011 summer photograph. Keep the track to the south and the public footway east of Green End clear. The property remains private."
+  ]
+}
