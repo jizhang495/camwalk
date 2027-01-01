@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Sala Thong",
+      "address": "37 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.salathong.co.uk/cambridge",
+      "windows": "The operator now gives No. 37. Its move announcement on 16 June 2026 confirms the change from the adjoining premises. https://www.foodyas.com/GB/Cambridge/107002080934337/Salathong-Cambridge"
+    },
+    {
+      "name": "Flat-roofed restaurant from Newnham Road",
+      "source": "https://www.geograph.org.uk/photo/5011499",
+      "windows": "N Chadwick, 30 April 2016. The old Rice Boat had a dark fascia below the brick parapet, pale transoms across two low windows, an inset central door and glazed side returns. The older undated photograph at https://www.cambridgeonline.co.uk/listings/60833/ shows the single step clearly."
+    }
+  ],
+  "issues": [
+    "The former Rice Boat appears in the council report on neighbouring No. 31 in 2021. The 2022 EA roof returns cluster around 3.8 to 4 m. The parapet projects above the deck. The doorway and plinth dimensions are fitted to the photograph. https://democracy.cambridge.gov.uk/documents/s56284/2100437FUL%20-%20Report.pdf#page=1",
+    "Current lettering and lighting are estimates. No dated view of the refitted windows was found. The restaurant's undated illustration suggests warm brick, brass lamps, upholstery and pale tabletops. Its view of water does not match this address. The layout is approximate and the existing closed entrance remains. https://www.salathong.co.uk/images/dishes/interior-cambridge.jpg"
+  ]
+}

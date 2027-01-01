@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Upper dining room",
+      "address": "35 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.geograph.org.uk/photo/6524198",
+      "windows": "John Sutton, 1 July 2020. The four tall white lights, low curved braces, timber cheeks, black verge and striped gable project over a large display window and a separate dark side door. The lamps continue along the eaves from the adjoining pyramid at w143469302."
+    },
+    {
+      "name": "Roof and ground floor from the bend",
+      "source": "https://www.geograph.org.uk/photo/2972578",
+      "windows": "Stephen McKay, 27 May 2012. The view down the road shows a twin-pot brick chimney rising above the step between the tiled pyramid and the upper dining room. The window, narrow sidelight and recessed side door can also be seen at https://www.cambridgeonline.co.uk/listings/8441/ ."
+    }
+  ],
+  "issues": [
+    "Sala Thong moved from the corner premises at No. 35 to No. 37 on 16 June 2026. No later tenant at No. 35 has been confirmed. https://www.foodyas.com/GB/Cambridge/107002080934337/Salathong-Cambridge https://www.salathong.co.uk/cambridge",
+    "EA 2022 heights guide the cross ridge at about 7.7 m and the gable over the lights at about 6.5 m. The dormer return, chimney projection, stained transoms, rear openings and low service wing are estimates.",
+    "The withdrawn Carter Jonas particulars for No. 35 described two dining floors, ceiling fans and a small bar. The plain tables and fan are estimates behind the closed shopfront. The upper floor and rear are private. https://www.proplist.com/listing/carter-jonas-cambridge/35-newnham-rd"
+  ]
+}

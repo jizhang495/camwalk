@@ -446,6 +446,16 @@ export function number28(k: Kit, site: Feature) {
   eaves(k, [side, far], lower - 0.04, 0.12)
 }
 
+// Brass lamps on swan necks along both eaves of No. 35.
+export function brassLamps(k: Kit, eave: number, positions: number[]) {
+  const gold = 'metal:#d9ae4a'
+  for (const x of positions) {
+    k.rod(x, eave + 0.02, 0.32, x, eave + 0.14, 0.45, 0.014, gold, 6)
+    k.rod(x, eave + 0.14, 0.45, x, eave + 0.07, 0.62, 0.014, gold, 6)
+    k.cyl(x, eave - 0.01, 0.65, 0.05, 0.12, 0.13, gold, 10)
+  }
+}
+
 /** One-storey corner of the restaurant at no. 35: brick piers, plate glass and a tiled pyramid. */
 export function number35(k: Kit, site: Feature) {
   const [yard, notch, wall, joint, party, corner, inner, left, right, end] = site.points as Vec2[],
@@ -523,12 +533,7 @@ export function number35(k: Kit, site: Feature) {
     }
     k.box(window.x, window.sill - 0.03, 0.0, window.w + 0.1, 0.07, 0.24, timber)
     k.box(0, eave - 0.2, 0.03, w + 0.06, 0.34, 0.08, timber)
-    // Brass lamps on swan necks along the eaves.
-    for (const x of [-1.15, 0.05, 1.25]) {
-      k.rod(x, eave + 0.02, 0.32, x, eave + 0.14, 0.45, 0.014, gold, 6)
-      k.rod(x, eave + 0.14, 0.45, x, eave + 0.07, 0.62, 0.014, gold, 6)
-      k.cyl(x, eave - 0.01, 0.65, 0.05, 0.12, 0.13, gold, 10)
-    }
+    brassLamps(k, eave, [-1.15, 0.05, 1.25])
   })
   for (const [a, b] of [
     [yard, notch],
@@ -544,7 +549,7 @@ export function number35(k: Kit, site: Feature) {
     )
   upright(k, end, yard, (w) => face(k, [[-w / 2, -0.3], [w / 2, -0.3], [w / 2, flatTop], [-w / 2, flatTop]], brown)) // prettier-ignore
 
-  // Pyramid over the shop. Its ridge runs back into the gable of no. 37.
+  // Pyramid over the shop. Its ridge runs back to the adjoining half-timbered gable.
   const half = mix(end, yard, 0.27),
     foot = mix(end, yard, 0.54),
     over = 0.26,
