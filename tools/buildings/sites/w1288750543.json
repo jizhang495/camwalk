@@ -1,16 +1,50 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "11 and 12 Bridge Street",
       "address": "11–12 Bridge Street, Cambridge",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
-      "windows": "Three wide sashes with narrow side lights under cornices on consoles, a jetty on small brackets and a dark shopfront with arched lights. Photographed in 2010, on 14 August 2022 and on 28 December 2022. https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg"
+      "windows": "Three wide sashes with narrow side lights under cornices on consoles, a jetty on small brackets and a dark shopfront with arched lights. The May 2024 close view and June 2025 approach locate the doors and menu under the central first-floor window."
     }
   ],
   "issues": [
     "The front was green until 2016 and grey-blue in 2022 and 2023. The model shows the later colour.",
-    "The order of doors and lights in the shopfront is partly an estimate.",
+    "Keep the grey oversailing storey, tripartite timber sashes, deep cornices, lead parapet and tiled roof. The local May 2024 view of the entrance and June 2025 approach place the doors left of a narrow menu light, between two broad arched pairs. Preserve closed access and use the newer photograph for the pavement board and clear footway.",
+    "The window lettering, projecting sign, menu and orange booth are directly visible. The booth count, rear counter, menu graphics, pendant positions and fit within the shallow footprint are estimates. Loose exterior seating from the 2024 view is absent in the later approach.",
     "The back slope of the roof lies on the outline of Bridge House, w1288750541, and is drawn there."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. The timbering, school sign, frosted tailor’s windows, empty adjoining premises, neighbouring Byron sign and pavement boards. The white shopfront was repainted for PizzaExpress later that year."
+    },
+    {
+      "url": "https://www.byron.co.uk/cambridge",
+      "description": "Byron lists 12 Bridge Street as its Cambridge restaurant."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/2024/05/22/build-your-own-burger-byron-burger-bridge-street/",
+      "description": "Simon Tompkins, The Cambridge Foodies, published 22 May 2024. The writer describes returning to the same layout and chairs by the window at Byron on Bridge Street."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/05/Messenger_creation_babbc4cf-8255-4f60-8519-678faf049d52.jpeg",
+      "description": "Simon Tompkins, The Cambridge Foodies, published 22 May 2024. Close view of the sign, double doors and menu, through which the orange window booth is visible."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/05/img-20240521-wa00197571348430813749515-576x1024.jpg",
+      "description": "The return face of the projecting board and the window lettering viewed from inside Byron, The Cambridge Foodies, May 2024."
+    },
+    {
+      "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2024/05/img-20240521-wa00053735635020727169201-771x1024.jpg",
+      "description": "Table card, cutlery and paper sleeve at the Cambridge branch, The Cambridge Foodies, May 2024."
+    }
+  ]
 }

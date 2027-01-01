@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { pizzaPaint, pizzaEntrance } from '../regional/bridgePizzeria'
 import {
   boxDormer,
   fillet,
@@ -21,13 +22,14 @@ import type { BuildingDetail } from './types'
 // 13 and 14 Bridge Street: cream render with sunk panels, two sashes and a tile
 // mansard with two white dormers.
 // https://historicengland.org.uk/listing/the-list/list-entry/1121992
-// https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg (28 December 2022)
+// https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg
 const cream = 'matte:#ead9b2'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 
 const model: BuildingDetail = {
   id: 'w1288750540',
   name: '13 and 14 Bridge Street',
+  aliases: ['PizzaExpress, Bridge Street', '14–16 Bridge Street'],
   view: [50.2, -517.6, 55.95, -522.55, 4],
   wall: cream,
   roof: tile,
@@ -58,17 +60,24 @@ const model: BuildingDetail = {
         k,
         [
           { l: 0, r: 0.38, kind: 'brick' },
-          { l: 0.38, r: 1.6, kind: 'door' },
+          { l: 0.38, r: 1.6, kind: 'door', plain: true },
           { l: 1.6, r: 5.05, kind: 'glass', lights: 3 },
           { l: 5.05, r: w, kind: 'brick' },
         ],
-        { base, foot, head: 2.45, top: 2.82, paint: 'enamel:#8fbfd0' }
+        { base, foot, head: 2.45, top: 2.82, paint: pizzaPaint, clear: true }
       )
+      pizzaEntrance(k, foot(0.99) + 0.022)
       for (const x of [1.6, 3.85]) {
         framedSash(k, x, 4.18, 1.0, 1.55, joinery)
         // Little iron rails for window boxes.
         for (const y of [3.52, 3.78]) k.box(x, y, 0.2, 1.24, 0.02, 0.02, joinery)
-        for (let i = 0; i <= 10; i++) k.box(x - 0.6 + i * 0.12, 3.66, 0.2, 0.014, 0.3, 0.014, joinery)
+        for (let i = 0; i <= 10; i++) {
+          const u = x - 0.6 + i * 0.12
+          k.box(u, 3.66, 0.218, 0.014, 0.3, 0.014, joinery)
+          // Each wire returns in a little loop above the top rail.
+          k.box(u, 3.829, 0.211, 0.014, 0.095, 0.013, joinery, -0.53)
+          k.box(u, 3.829, 0.163, 0.014, 0.095, 0.013, joinery, 0.53)
+        }
         for (const s of [-0.61, 0.61]) k.box(x + s, 3.53, 0.11, 0.02, 0.02, 0.2, joinery)
       }
       fillet(k, 0.2, 3.3, 0.85, 5.1, cream)

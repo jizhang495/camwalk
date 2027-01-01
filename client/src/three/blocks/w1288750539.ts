@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { alterations, bridgeHouseBoard, jordanDoors } from '../regional/bridgeAlterations'
+import { pizzaPaint, pizzaWindow } from '../regional/bridgePizzeria'
 import {
   buff,
   footOf,
@@ -22,12 +24,11 @@ import type { BuildingDetail } from './types'
 // 15 and 16 Bridge Street, an early sixteenth-century house with two jetties and
 // close studding. Jordan’s Yard opens in the middle of its shopfront.
 // https://historicengland.org.uk/listing/the-list/list-entry/1331841
-// https://commons.wikimedia.org/wiki/File:Goodbye_Valerie,_Hello_GastronoME.jpg (28 December 2022)
+// https://commons.wikimedia.org/wiki/File:1331841_II_15_AND_16,_BRIDGE_STREET_Cambridge_20250614_0004.jpg
 // Heights follow the lidar survey. The yard side is an estimate.
 const plaster = 'matte:#efeae0',
   oak = 'matte:#4a3f36',
-  mauve = 'enamel:#8f8088',
-  blue = 'enamel:#8fbfd0'
+  mauve = 'enamel:#8f8088'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
 // Studs are hewn, so neither their widths nor their gaps repeat.
 const uneven = (i: number) => ((i * 7 + 3) % 5) / 4 - 0.5
@@ -54,6 +55,7 @@ function studs(
 const model: BuildingDetail = {
   id: 'w1288750539',
   name: '15 and 16 Bridge Street',
+  aliases: ['The Clothing Alteration Company', 'Stitch Express', '16A Bridge Street', 'Arts Club Cambridge'],
   view: [43.6, -523.6, 51.3, -528.5, 4.6],
   wall: plaster,
   roof: tile,
@@ -86,7 +88,7 @@ const model: BuildingDetail = {
             { l: 1.7, r: 3.95, kind: 'glass', lights: 2 },
             { l: 3.95, r: 4.25, kind: 'post' },
           ],
-          { base, foot, head, top: 2.55, paint: 'enamel:#25282a' }
+          { base, foot, head, top: 2.55, paint: 'enamel:#302d30', clear: true }
         )
         shopRow(
           k,
@@ -95,8 +97,10 @@ const model: BuildingDetail = {
             { l: 6.38, r: 9.1, kind: 'glass', lights: 2 },
             { l: 9.1, r: w, kind: 'post' },
           ],
-          { base, foot, head, top: 2.55, paint: blue }
+          { base, foot, head, top: 2.55, paint: pizzaPaint, clear: true }
         )
+        alterations(k, foot(2.31) + 0.023)
+        pizzaWindow(k, foot(7.725) + 0.021)
         // Brick end of the wall shared with No. 14, below the jetty.
         k.box(w - 0.06, (base + 2.86) / 2, 0.3, 0.1, 2.86 - base, 0.62, buff)
         // The way to Jordan’s Yard: a dark passage with glazed doors at its end.
@@ -113,11 +117,12 @@ const model: BuildingDetail = {
         k.box(5.175, g - 0.02, -deep / 2, 1.85, 0.06, deep, 'flags:#a89f92')
         k.box(5.175, head, -deep / 2, 1.85, 0.06, deep, '#d8d1c2')
         k.box(5.175, head - 0.05, -1.1, 0.24, 0.05, 0.24, 'light:#ffe2ae')
-        k.box(5.175, (g + head) / 2, -deep, 1.85, head - g, 0.05, 'glass:#2a3036')
+        jordanDoors(k, 5.175, g, deep, head)
         for (const x of [4.32, 5.175, 6.03])
           k.box(x, (g + head) / 2, -deep + 0.05, 0.1, head - g, 0.08, 'enamel:#25282a')
         for (const y of [g + 0.12, g + 2.02]) k.box(5.175, y, -deep + 0.05, 1.7, 0.1, 0.08, 'enamel:#25282a')
       })
+      bridgeHouseBoard(k)
       // First floor.
       k.at(0, 0, -0.33, 0, () => {
         plate(k, rect(0, 2.9, w, 5.02), [], plaster)
@@ -167,7 +172,8 @@ const model: BuildingDetail = {
         for (const x of [0.1, 3.95, 6.55, w - 0.1]) bracket(k, x, y - 0.12, z - 0.33, z - 0.02, 0.42, 0.14, oak)
       }
       // Second floor under the eaves.
-      plate(k, rect(0, 5, w, eaves + 0.1), [], plaster)
+      // Stop short of the underside of the dipped roof between the two stacks.
+      plate(k, rect(0, 5, w, eaves + 0.026), [], plaster)
       const lights: [number, number, number][] = [
         [0.75, 0.75, 2],
         [2.55, 1.2, 3],
