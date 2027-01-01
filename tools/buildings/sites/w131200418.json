@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Sherbourne Lodge",
+      "address": "25 Sherbourne Close, Cambridge CB4 1RT",
+      "source": "https://sherbournelodge.co.uk/",
+      "windows": "The care home’s garden photographs from 24 December 2024 show pale brick under low pantiles. The dark box windows have narrow glazed returns and deep aprons below the sills. Circular lights hang between them. A small glazed lantern tops the roof valley."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://sherbournelodge.co.uk/wp-content/uploads/Sherbourne_Lodge_Care_Home-53.jpg",
+      "date": "2024-12-24",
+      "description": "Sherbourne Lodge operator gallery. A second garden has paired projecting windows, a recessed high light, three rooflights, a bench and a timber cabin. Date taken from the original EXIF."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey block obscured the garden. The crossed roofs and two-storey section near the drive follow the Environment Agency 1 m survey. The positions of hip ends, rooflights and the lantern vane are estimated. https://www.carehome.co.uk/carehome.cfm/searchazref/65432255792",
+    "The fitted courtyard follows the lengths of the two low wings. Furniture spacing and planter dimensions are estimates. The second garden photograph confirms window details only. The location of the cabin is uncertain.",
+    "The street entrance, canopy, lettering and window layout towards w1546992509 are inferred. The Care Quality Commission registered the current service at this address on 18 December 2024. https://www.cqc.org.uk/location/1-19897233017",
+    "Private accommodation stays closed. The garden camera records exterior details without opening a route into the building."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
