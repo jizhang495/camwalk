@@ -461,7 +461,7 @@ const model: BuildingDetail = {
   id: 'w169994348',
   name: 'Chartwell House',
   aliases: ['Like It Beauty Salon', '618 Newmarket Road', '620–622 Newmarket Road'],
-  view: [3009.285, -940.213, 2983.404, -921.781, 4.57],
+  view: [3009.6, -938.4, 2983.404, -921.781, 4.57],
   wall: brick.tint,
   roof: slate,
   eaves,

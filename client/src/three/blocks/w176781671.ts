@@ -16,7 +16,7 @@ export default {
   id: 'w176781671',
   name: '201A Milton Road, east wing',
   partOf: 'w176781676',
-  view: [1277.245, -2045.487, 1268.468, -2050.582, 2.82],
+  view: [1274.4, -2040.35, 1268.468, -2050.582, 2.82],
   wall: guestWall,
   roof: 'matte:#5c5958',
   eaves,
