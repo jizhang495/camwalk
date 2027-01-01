@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Pair above the Nutters Close turning head",
+      "address": "13 Nutters Close, Grantchester",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The western house looks across the end of the close. Its south-facing slope carries the solar array. A side casement faces the older terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. A ridge about 14 m long runs east from the older terrace. Its crest is about 17.4 m above datum. The measured roof puts this bungalow about 2.5 m east and 3.4 m south of its mapped centre."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39ns",
+      "description": "The seven address points align with the four low roofs around the turning head and footpath. The numbers follow the catalogue."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/g5349/Public%20reports%20pack%20Wednesday%2030-Mar-2011%2012.00%20Weekly%20Bulletin.pdf?Info=1&T=10#page=64",
+      "description": "South Cambridgeshire District Council, 30 March 2011 bulletin. The schedule identifies sheltered homes in Nutters Close and in nearby Crome Ditch Close."
+    },
+    {
+      "url": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "description": "Pocock & Shaw, Cambridge, October 2026 particulars for 7 Crome Ditch Close. The photograph of a nearby bungalow informs the stock brick, white frames and pantiles. Its porch and layout differ."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property",
+      "description": "The parish property list records a solar roof lease on No. 13 on 7 September 2016. The panel count and layout are estimates."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "Colin Bass, Stulp Field Road archive, undated view down Nutters Close. The low roofs appear beyond the first row. Later buildings now obscure the view."
+    }
+  ],
+  "issues": [
+    "The old two-storey model stood too far northwest. The roof and walls now follow the height survey. The individual openings, planting and materials are estimates from nearby bungalows.",
+    "Private bungalow with closed entrances."
+  ]
+}
