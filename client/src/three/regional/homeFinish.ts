@@ -15,9 +15,11 @@ type Scan = {
   turn?: number
   drop?: number
 }
+const gault: Scan = { name: 'stock', mean: bonds.stock.mean, colour: '#cdb98c', scale: 1 }
 const scans: Record<string, Scan> = {
   brick: { name: 'brick', mean: bonds.brick.mean, colour: '#8d6351', scale: 1 },
-  gault: { name: 'stock', mean: bonds.stock.mean, colour: '#cdb98c', scale: 1 },
+  gault,
+  uprightGault: { ...gault, turn: Math.PI / 2 },
   portland: { name: 'portland', mean: ashlarMeans.portland, colour: '#c5bbaa', scale: 1 },
   // Clean render keeps the plaster grain without the stained colour map.
   render: { name: 'render', mean: [1, 1, 1], colour: '#e6e5d5', scale: 1 },

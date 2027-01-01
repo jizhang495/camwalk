@@ -15,6 +15,7 @@ type Hex = `#${string}`
 type Walling =
   | 'brick'
   | 'gault'
+  | 'uprightGault'
   | 'portland'
   | 'flint'
   | 'render'

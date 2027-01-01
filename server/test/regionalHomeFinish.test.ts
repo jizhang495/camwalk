@@ -224,6 +224,26 @@ test('Home rows keep full-scale masonry and fine pebbledash distinct', () => {
   assert.ok(dash > 8 && dash < 18, String(dash))
 })
 
+test('Upright stock turns the brick courses without stretching them or changing the pointing', () => {
+  const texture = (wall: 'uprightGault' | 'gault') => {
+    const finish = `${wall}:#cdb98c:#baaa8a:0.35` as const
+    const { tint } = coat(finish)
+    const offsets = home({ wall: finish, upper: finish })
+      .pieces.filter((p) => p.tint === tint && p.uv?.length === 3)
+      .flatMap(({ uv }) => uv!.slice(1).map(([u, v]) => [u - uv![0][0], v - uv![0][1]]))
+    return { tint, offsets }
+  }
+  const horizontal = texture('gault')
+  const upright = texture('uprightGault')
+  assert.equal(upright.tint, horizontal.tint)
+  assert.ok(upright.offsets.length)
+  assert.equal(upright.offsets.length, horizontal.offsets.length)
+  for (const [i, [u, v]] of horizontal.offsets.entries()) {
+    const [x, y] = upright.offsets[i]
+    assert.ok(Math.hypot(x + v, y - u) < 1e-6)
+  }
+})
+
 test('A low gutter ends at the wing which stands beside it', () => {
   // 1 Suez Road and its twin: a taller wing covers a part of the low range and ends a little behind it.
   const low = { eaves: 2.3, ridge: 3.2 }
