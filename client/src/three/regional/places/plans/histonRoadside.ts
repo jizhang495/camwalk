@@ -74,6 +74,33 @@ const cottage: Yard = {
 // https://www.geograph.org.uk/photo/5936239
 export const bike: Vec2 = [-365.93, -2383.02]
 export const lantern: Vec2 = [-330.45, -2194.98]
+// Beyond the cycle strip and bus lane on the level section of Histon
+// Road. The columns stand behind the separate walk where the verge
+// narrows. Estimate the positions from the views at Aingers Lane and
+// Chancellors Walk. Keep the pole at 313 behind its hedge.
+// https://www.geograph.org.uk/photo/7188249
+// https://www.geograph.org.uk/photo/5223118
+type Support = { at: Vec2; yaw: number; height: number }
+export const lamps: (Support & { side: -1 | 1 })[] = [
+  { at: [-380.01, -2595.61], yaw: -1.596, height: 8.1, side: -1 },
+  { at: [-381.27, -2553.57], yaw: -1.575, height: 8.15, side: -1 },
+  { at: [-377.11, -2518.61], yaw: -1.553, height: 7.9, side: -1 },
+  { at: [-380.91, -2483.74], yaw: -1.553, height: 7.92, side: -1 },
+  { at: [-379.36, -2445.58], yaw: -1.523, height: 8.45, side: -1 },
+  { at: [-373.96, -2404.88], yaw: -1.5, height: 8.24, side: -1 },
+  { at: [-387.87, -2372.71], yaw: -1.5, height: 7.75, side: 1 },
+]
+export const poles: (Support & { homes: string[] })[] = [
+  { at: [-395.7, -2547.73], yaw: -1.575, height: 8.2, homes: ['w176166327', 'w176165648', 'w176165649'] },
+  {
+    at: [-396.58, -2506.97],
+    yaw: -1.553,
+    height: 8.4,
+    homes: ['w170089167', 'w176165643', 'w176165650', 'w176165644', 'w170089182', 'w176165645'],
+  },
+  { at: [-394.04, -2453.34], yaw: -1.523, height: 8.6, homes: ['w170089147', 'w176165647'] },
+  { at: [-375.07, -2415.02], yaw: -1.5, height: 8.1, homes: ['w176175835', 'w176175839', 'w176175836'] },
+]
 const gardens: Yard = {
   edges: [
     {
@@ -254,7 +281,7 @@ export const roadside = merge(gardens, cottage)
 const { walls, solids } = guards(roadside)
 
 export default {
-  bounds: [-406, -2567, -306, -2180],
+  bounds: [-407, -2597, -306, -2180],
   ways,
   unraised: ways,
   mouths: { w4072398: lane, w4076125: lane, w4076111: lane, w4076110: lane },
@@ -263,6 +290,11 @@ export default {
     ...solids,
     ...bushes(roadside),
     ['lamp', plot(lantern, 0, 0.17, 0.17), 4.87],
+    ...[...lamps, ...poles].map(({ at, yaw, height }, i): NonNullable<PlacePlan['solids']>[number] => [
+      'post-' + i,
+      plot(at, yaw, 0.3, 0.3),
+      height,
+    ]),
     ...piers.map((p, i): NonNullable<PlacePlan['solids']>[number] => [
       'pier-' + i,
       plot(p, 0.05, 0.42, 0.42),

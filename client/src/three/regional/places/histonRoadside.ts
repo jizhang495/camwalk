@@ -1,5 +1,5 @@
 import { bicycle } from '../../furniture'
-import { rigid, type Kit } from '../../kit'
+import { absolute, rigid, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
 import { homePlans, longest, toWorld } from '../homePlan'
 import { blockPlans } from '../homeBlockPlan'
@@ -7,10 +7,11 @@ import { coat } from '../homeFinish'
 import { basket } from '../mitreParts'
 import { dish } from '../matthewsVillaParts'
 import { histonLanes } from '../histonLanes'
+import { lamp, serviceWire, timberPole } from '../kerbPosts'
 import type { Place } from '../placePainters'
 import { paintYard, stand } from '../yardParts'
 import { lampColumn } from '../placeParts'
-import { bike, lantern, piers, roadside } from './plans/histonRoadside'
+import { bike, lamps, lantern, piers, poles, roadside } from './plans/histonRoadside'
 
 // The old enamel plate and separate dead-end symbol face the corner,
 // with the wrought-iron gate just to their east.
@@ -106,6 +107,21 @@ export default {
     chancellors(k)
     lampColumn(k, ...lantern, -1.57, 4.81)
     yield
+    for (const { at, yaw, height, side } of lamps)
+      stand(k, at, yaw, () => lamp(k, { kind: 'lamp', height, side }))
+    for (const [i, pole] of poles.entries()) {
+      stand(k, pole.at, pole.yaw, () => timberPole(k, i, pole.height))
+      absolute(k, () => {
+        const next = poles[i + 1]
+        if (next) serviceWire(k, pole, next.at, k.ground(...next.at) + next.height - 0.33)
+        for (const id of pole.homes) {
+          const [home] = homePlans.get(id)!
+          const corner = toWorld(home.frame, [home.side > 0 ? home.wide - 0.3 : 0.3, -0.04])
+          serviceWire(k, pole, corner, home.datum + home.eaves - 0.16)
+        }
+      })
+      yield
+    }
     cottage(k)
     yield
     for (const id of ['w175730290', 'w175730277']) galleries(k, id)
