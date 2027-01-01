@@ -1,7 +1,6 @@
-import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { frameAt } from '../../solidSpans'
-import { plot } from '../../yardPlan'
+import { plot, type Quad } from '../../yardPlan'
 
 // Hills Road to the main hall. The two private footways follow
 // w1418029863 and w463106230 outside the piers. Keep the entrance
@@ -19,7 +18,7 @@ export const leaves = gateSides.map((v) => {
 })
 export const chain = Array.from({ length: 7 }, (_, i) => drive(5.241 + i * 2.345, 2.416))
 export const lamp = drive(12.276, 2.652)
-function pier(v: number): Vec2[] {
+function pier(v: number): Quad {
   const u = v * 0.163,
     d = width / 2
   return [drive(u - d, v - d), drive(u - d, v + d), drive(u + d, v + d), drive(u + d, v - d)]

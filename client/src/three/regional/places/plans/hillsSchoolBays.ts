@@ -1,6 +1,6 @@
-import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { frameAt } from '../../solidSpans'
+import type { Quad } from '../../yardPlan'
 
 // Two neighbouring pairs. The shared edges are between 254 and
 // 252, then 250 and 248. Each dwelling keeps the survey orientation.
@@ -17,7 +17,7 @@ export const boxHedge = [fronts[2](13.836, 1.779), fronts[2](13.827, 9.986)]
 export const shrub = [fronts[2](5.231, 1.771), fronts[2](6.91, 1.824)]
 export const garage = [-4.066, 0.044, 0.789, 8.96]
 export const small = [9.661, 11.766, 1.833, 5.903]
-function rectangle(i: number, left: number, right: number, face: number, depth: number): Vec2[] {
+function rectangle(i: number, left: number, right: number, face: number, depth: number): Quad {
   const at = fronts[i]
   return [at(left, face - depth), at(left, face), at(right, face), at(right, face - depth)]
 }

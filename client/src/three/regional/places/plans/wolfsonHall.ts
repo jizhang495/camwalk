@@ -1,4 +1,4 @@
-import type { Vec2 } from '../../../geo'
+import type { Vec2 } from '../../../../geo'
 import { boxAt, ruler } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
 import { hallFront, recess } from '../../wolfsonHallPlan'
