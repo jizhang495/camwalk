@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "44 Church Street",
+      "address": "44 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.zoopla.co.uk/house-prices/fen-ditton/church-street/cb5-8su/?pn=2",
+      "windows": "The wider side of a hipped pair stands behind the short drive. A low rear range follows the map."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.zoopla.co.uk/house-prices/fen-ditton/church-street/cb5-8su/?pn=2",
+      "description": "The street directory records homes on the even-numbered side between the older cottages and the small terrace at Stanbury Close."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19215839/",
+      "description": "Cooke Curtis & Co’s street photograph shows a lower house at the northern end, a single triangular upper window head, dark porches, upper brick sills and planting around the birch. A buff brick upper floor and two rainwater pipes of the next pair are visible on the right."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The previous hipped block had a central green door facing grass. The wider house shares the roof with No. 46 and the survey places a low range at the back.",
+    "The roof and footprint follow the survey. The brick colour is based on the visible northern end. The front windows, doorway and the planting are inferred. The house lacks a direct street photograph.",
+    "The house remains private."
+  ]
+}

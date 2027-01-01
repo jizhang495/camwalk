@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "46 Church Street",
+      "address": "46 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.onthemarket.com/details/19215839/",
+      "windows": "Buff brick rises behind the dark board fence beside No. 48. An upper window divided into three and a low rear addition break up the wall facing the terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19215839/",
+      "description": "Cooke Curtis & Co’s street photograph shows a lower house at the northern end, a single triangular upper window head, dark porches, upper brick sills and planting around the birch. A buff brick upper floor and two rainwater pipes of the next pair are visible on the right."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19215839/1656601583/image-16-1024x1024.webp",
+      "description": "The two rear elevations in the same sale gallery show buff brick, three-light windows, patio doors with soldier courses and the small shed by the fence. Another angle shows the hipped roof and divided upper light of No. 46."
+    },
+    {
+      "url": "https://www.zoopla.co.uk/house-prices/fen-ditton/church-street/cb5-8su/?pn=2",
+      "description": "The street directory records homes on the even-numbered side between the older cottages and the small terrace at Stanbury Close."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The old roof ended in a separate hip beside the broader house. The long shared pitch and pale brick return can be seen from the neighbouring garden.",
+    "Only part of the northern elevation is in the photograph. The front and back, window spacing and position of the entrance are estimates.",
+    "The house remains private."
+  ]
+}

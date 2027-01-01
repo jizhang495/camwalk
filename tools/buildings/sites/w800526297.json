@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "50 Church Street",
+      "address": "50 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.onthemarket.com/details/19215839/",
+      "windows": "The central porch projects below a pale upper storey, with a three-light casement above a soldier course and dark rainwater pipe to the left. A birch and low shrubs stand by the path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19215839/",
+      "description": "Cooke Curtis & Co’s street photograph shows a lower house at the northern end, a single triangular upper window head, dark porches, upper brick sills and planting around the birch. A buff brick upper floor and two rainwater pipes of the next pair are visible on the right."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19215839/1656601583/image-16-1024x1024.webp",
+      "description": "The two rear elevations in the same sale gallery show buff brick, three-light windows, patio doors with soldier courses and the small shed by the fence. Another angle shows the hipped roof and divided upper light of No. 46."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/88162917",
+      "description": "The agent describes one of the three as a 1993 terraced home with a silver birch by the footway, a front kitchen, an enclosed back garden and parking behind. This is a second publication of the same sale particulars."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The former single-storey house had a green door with no upper light or porch. A narrow rear window occupied the position of the sliding doors and the back lawn lacked the hedge and shed.",
+    "The narrow pavement steps are represented by a walkable incline. The rear doors and dishes follow the second exterior view. The gate setback, shed depth and tree crowns are estimates.",
+    "The house remains private."
+  ]
+}
