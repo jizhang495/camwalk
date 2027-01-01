@@ -210,7 +210,7 @@ function studios(k: Kit, s: Site) {
 export default {
   id: 'w135077622',
   name: 'Ruskin Building, south entrance',
-  view: [1190.557, 164.219, 1194.919, 156.11, 2.73],
+  view: [1190.557, 164.219, 1197.57, 151.182, 3.3681],
   mass(k, site) {
     return facultyBlock(k, site, 3, [3], (s) => {
       studios(k, s)

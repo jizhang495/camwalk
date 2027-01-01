@@ -261,7 +261,7 @@ function doorTower(k: Kit, s: Site) {
 export default {
   id: 'w135077613',
   name: 'Swinhoe House',
-  view: [1139.194, 98.271, 1146.339, 108.605, 3.119],
+  view: [1139.194, 98.271, 1149.593, 113.311, 3.7743],
   mass(k, site) {
     return facultyBlock(k, site, 7, [5, 7], (s) => {
       wings(k, s)

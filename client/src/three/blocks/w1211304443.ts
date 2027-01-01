@@ -83,7 +83,7 @@ function arcade(k: Kit, s: Site) {
 export default {
   id: 'w1211304443',
   name: 'Mumford Building',
-  view: [1186.585, 46.241, 1192.54, 53.238, 4.476],
+  view: [1186.585, 46.241, 1194.442, 55.472, 5.3688],
   mass(k, site) {
     return facultyBlock(k, site, 4, [4], (s) => arcade(k, s))
   },
