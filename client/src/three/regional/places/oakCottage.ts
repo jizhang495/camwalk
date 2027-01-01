@@ -1,7 +1,7 @@
 import type { Feature } from '../../../geo'
 import { foundationLevel } from '../../foundations'
 import { rigid, type Kit } from '../../kit'
-import { foliage, leafyShrub } from '../../plants'
+import { climber, creeper } from '../defrevilleParts'
 import { casement, paintWall, type Hole } from '../homeFronts'
 import { coat, sheet as panel, type Point } from '../homeFinish'
 import type { Place } from '../placePainters'
@@ -144,10 +144,58 @@ function entrance(k: Kit) {
   )
   for (const s of [-1, 1]) {
     k.box(u + s * 0.68, 3.56, 4.043, 1.559, 0.173, 0.181, weathered, 0, 0, -s * 0.471)
-    k.rod(u, 3.098, 4.058, u + 0.681 * s, 3.37, 4.058, 0.064, weathered, 6)
+    // Bent oak brace meets the underside of both rafters.
+    for (let i = 0; i < 5; i++) {
+      const a = i * 0.143,
+        b = a + 0.143
+      const bottom = 3.068 + a * a * 0.925,
+        rise = (b * b - a * a) * 0.925
+      k.box(
+        u + (s * (a + b)) / 2,
+        bottom + rise / 2,
+        3.973,
+        Math.hypot(0.143, rise) + 0.011,
+        0.097,
+        0.143,
+        weathered,
+        0,
+        0,
+        s * Math.atan2(rise, 0.143)
+      )
+    }
   }
   k.box(u, 3.967, 4.089, 0.156, 0.831, 0.18, weathered)
   k.cyl(u, 4.415, 4.089, 0.044, 0.129, 0.149, lead, 8)
+  const green = ['#536538', '#3b5526', '#647336']
+  climber(
+    k,
+    [
+      [4.761, 0.283],
+      [4.923, 0.872],
+      [5.071, 1.457],
+      [4.888, 2.074],
+      [4.921, 2.784],
+    ],
+    0.356,
+    53,
+    green,
+    0.323,
+    3.989
+  )
+  creeper(
+    k,
+    [
+      [4.794, 2.899],
+      [5.164, 2.943],
+      [5.627, 2.951],
+      [6.107, 2.984],
+    ],
+    0.163,
+    44,
+    green,
+    0.28,
+    3.951
+  )
 }
 
 function roof(k: Kit) {
@@ -239,26 +287,37 @@ function frontages(k: Kit) {
     casement(k, x, 1.176, 1.576, 1.013, 0.024, 3, 'bars', '#967150', 6)
     k.box(x, 1.122, 0.064, 1.681, 0.116, 0.159, buff.tint)
     // Pyracantha trained along the wall beneath the bathroom.
-    for (let i = 0; i < 3; i++) {
-      k.rod(3.007, 0.12, 0.146, 3.007 - i * 0.754, 1.515 - i * 0.305, 0.157, 0.031, weathered, 5)
-      leafyShrub(
-        k,
-        [2.587 - i * 0.646, 0.85 - Math.sin(i * 2) * 0.352, 0.267],
-        0.945,
-        0.623,
-        foliage('#445725'),
-        { cards: 13, seed: 93 + i }
-      )
-      for (let j = 0; j < 7; j++)
-        k.box(
-          2.503 - i * 0.64 + 0.324 * Math.sin(j * 41 + i),
-          1.188 - Math.sin(i * 2) * 0.341 + 0.224 * Math.sin(j * 3),
-          0.522,
-          0.052,
-          0.045,
-          0.047,
-          '#bf5620'
-        )
+    const greens = ['#506329', '#4d632b', '#5c7530']
+    const line: [number, number][] = [
+      [3.023, 0.053],
+      [2.847, 0.637],
+      [2.403, 1.095],
+      [1.534, 1.326],
+      [0.886, 1.393],
+    ]
+    for (let i = 1; i < line.length; i++) {
+      const a = line[i - 1],
+        b = line[i]
+      k.rod(a[0], a[1], 0.125, b[0], b[1], 0.125, 0.021, weathered, 5)
+    }
+    climber(k, line, 0.326, 65, greens, 0.291, 0.123)
+    creeper(
+      k,
+      [
+        [1.794, 1.274],
+        [2.509, 1.422],
+        [3.308, 2.102],
+      ],
+      0.317,
+      54,
+      greens,
+      0.267,
+      0.174
+    )
+    for (let j = 0; j < 31; j++) {
+      const x = 0.911 + 0.075 * j
+      const y = x < 2.284 ? 1.409 - 0.183 * (x - 0.886) : 1.113 + (x - 2.284) * 0.793
+      k.cyl(x, y + 0.108 * Math.sin(j * 13.84), 0.303, 0.013, 0.023, 0.044, '#bb5521', 6, 0.431)
     }
   })
   const c = 9.021
@@ -432,15 +491,18 @@ function gates(k: Kit) {
           if (y < 0.2 || y > 1) k.box(x, y, 0.041, 0.421, 0.049, 0.022, gray)
         }
       }
+      const join = (wicket + run) / 2
       for (const [a, b] of [
         [0, wicket],
-        [wicket, run],
-        [run, wicket],
+        [wicket, join],
+        [join, wicket],
+        [join, run],
+        [run, join],
       ]) {
         k.box(
           (a + b) / 2,
           0.652,
-          0.055,
+          b > a ? 0.045 : -0.045,
           Math.hypot(1.022, b - a),
           0.067,
           0.044,

@@ -1,7 +1,8 @@
+import { rng } from '../../../art/pixel'
 import type { Feature, Vec2 } from '../../../geo'
 import { foundationLevel } from '../../foundations'
 import { rigid, type Kit } from '../../kit'
-import { foliage, leafCard, leafyShrub } from '../../plants'
+import { foliage, leafSprays } from '../../plants'
 import { bar, casement, paintWall, type Hole } from '../homeFronts'
 import { coat, sheet as panel, type Point } from '../homeFinish'
 import type { Place } from '../placePainters'
@@ -246,32 +247,55 @@ function garden(k: Kit) {
     }
     for (const s of [-1, 1]) k.box(0, 0.902, s * 1.108, 0.061, 1.804, 0.07, 'wood:#736a57')
   })
+  const random = rng(179424785)
   upright(k, birch, () => {
-    k.rod(0, -0.133, 0, -0.087, 2.635, 0.084, 0.112, '#c6bbab', 7)
-    for (let i = 0; i < 4; i++) {
-      const x = 1.182 * Math.sin(i * 2.13),
-        z = 1.27 * Math.cos(i * 2.13)
-      k.rod(-0.087, 2.365, 0.084, x, 4.972, z, 0.041, '#a99987', 6)
-      leafyShrub(k, [x, 4.32, z], 2.31, 2.304, foliage('#779241'), { seed: 38 + i, cards: 14 })
-      k.box(-0.12, 1.116 + i * 0.373, 0.021, 0.023, 0.043, 0.13, '#74635b')
+    // The garden photograph shows the thin crown well above the fence.
+    const leaf = foliage('#91a453')
+    const bark = '#c1b8a8'
+    k.rod(0, -0.15, 0, -0.193, 2.679, 0.142, 0.122, bark, 8)
+    for (let i = 0; i < 5; i++) {
+      const turn = i * 2.394 + 0.063
+      const u = Math.cos(turn),
+        v = Math.sin(turn)
+      const x = -0.187 + u * (0.694 + random(0.34)),
+        z = 0.14 + v * 0.981
+      const y = 3.448 + random(0.674)
+      k.rod(-0.175, 2.372, 0.122, x, y, z, 0.058, '#ac9b8b', 6)
+      for (let j = 0; j < 4; j++) {
+        const a = turn + j * 1.163 - 1.741
+        const l = 0.484 + random(0.486)
+        const hi = y + 0.722 + random(1.136)
+        const X = x + l * Math.cos(a),
+          Z = z + l * Math.sin(a)
+        k.rod(x, y, z, X, hi, Z, 0.022, '#826f61', 5)
+        leafSprays(k, [X, hi, Z], 0.802 + random(0.436), leaf, random, 22)
+      }
+      const h = 0.893 + i * 0.364,
+        t = (h + 0.15) / 2.829
+      k.cyl(-0.193 * t, h, 0.142 * t, 0.124, 0.126, 0.021, '#716056', 8, 0.061)
     }
   })
   upright(k, rose, () => {
+    // The bush rises behind the opening on the right of the gate.
+    // Leave the lantern and the two tiers of casements in view.
+    const leaves = foliage('#647030')
     for (let i = 0; i < 9; i++) {
-      const u = 1.092 * Math.sin(i * 4.71 + 0.2),
-        v = 0.424 * Math.cos(i * 2.817),
-        h = 2.166 + 0.726 * Math.sin(i * 1.901)
-      k.rod(0.012, 0, 0, u, h, v, 0.034, 'wood:#644631', 5)
-      for (let j = 0; j < 3; j++) {
-        const p = u + 0.293 * Math.sin(i + j),
-          y = h + 0.743 - j * 0.317
-        k.rod(u, h - 0.515, v, p, y, v - 0.275, 0.019, '#66462e', 4)
-        leafCard(
-          k,
-          (a, b) => [p + a * 0.557, y - 0.377 + b * 0.693, v - 0.266 - a * 0.228],
-          j ? '#60722c' : '#766028'
-        )
-        k.box(p, y, v - 0.248, 0.062, 0.076, 0.071, '#ae4c30')
+      const a = i * 2.399
+      const u = 0.82 * Math.cos(a),
+        v = 0.448 * Math.sin(a) - 0.132
+      const h = 1.868 + random(0.852)
+      k.rod(0.076 * Math.sin(a), -0.06, 0, u, h, v, 0.028, 'wood:#5d4434', 5)
+      for (let j = 0; j < 4; j++) {
+        const t = j * 0.215 + 0.355
+        const x = u * t,
+          y = h * t,
+          z = v * t
+        const p = x + 0.633 * Math.cos(a + j * 1.465)
+        const r = z - 0.287 * Math.sin(j * 1.288)
+        const hi = y + 0.724 + random(0.712)
+        k.rod(x, y, z, p, hi, r, 0.012, '#684832', 4)
+        leafSprays(k, [p, hi - 0.146, r], 0.462, leaves, random, 17)
+        if (j % 2 || i % 3 === 0) k.cyl(p, hi, r, 0.018, 0.029, 0.042, '#a94833', 5, 0.389)
       }
     }
   })
