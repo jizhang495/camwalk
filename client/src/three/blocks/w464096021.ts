@@ -248,7 +248,8 @@ export default {
   id: 'w464096021',
   name: 'Cambridge North',
   aliases: ['Costa', 'BCA Fitness'],
-  view: [2717.87, -2225.52, 2740.93, -2216.91, 3.35],
+  // Keep the public arrival at n1993437425 and face the recessed doors.
+  view: [2716.5, -2226, 2740.93, -2216.91, 3.35],
   wall: metal,
   roof: 'metal:#858b8f',
   eaves: 10.58,

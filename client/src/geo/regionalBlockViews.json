@@ -2272,7 +2272,7 @@
   {"id":"w45867575","name":"Cambridge Regional College, Block A","pos":[1200.704,-3381.228],"view":[1220.671,-3439.345],"pitch":0.0572,"aliases":["The Park Gym and Sports Centre","Block A"],"connected":true},
   {"id":"w459594298","name":"Wildlife Trust Office","pos":[-799.409,3422.065],"view":[-805.606,3416.507],"pitch":-0.0106,"aliases":["Trumpington Meadows Wildlife Trust"],"connected":true},
   {"id":"w463106226","name":"South Block","pos":[1547.562,2653.128],"view":[1522.16,2656.67],"pitch":0.1222,"aliases":[],"connected":true,"partOf":"w648181527"},
-  {"id":"w464096021","name":"Cambridge North","pos":[2717.87,-2225.52],"view":[2740.93,-2216.91],"pitch":0.0677,"aliases":["Costa","BCA Fitness"],"connected":true},
+  {"id":"w464096021","name":"Cambridge North","pos":[2716.5,-2226],"view":[2740.93,-2216.91],"pitch":0.064,"aliases":["Costa","BCA Fitness"],"connected":true},
   {"id":"w46928888","name":"Inglis Building","pos":[178.7,734.4],"view":[175.8,724.8],"pitch":0.3197,"aliases":["Department of Engineering, Inglis Building"],"connected":true},
   {"id":"w474859746","name":"Gresham Court (Hughes Hall)","pos":[936,575],"view":[939,563],"pitch":0.336,"aliases":["Gresham Court"],"connected":true},
   {"id":"w479033673","name":"Heong Gallery","pos":[522.2,304.8],"view":[514.6,312.5],"pitch":0.048,"aliases":["The Heong Gallery at Downing College","Downing College art gallery"],"connected":true},
