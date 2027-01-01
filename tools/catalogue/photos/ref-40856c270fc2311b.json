@@ -1,0 +1,91 @@
+{
+  "id": "ref-40856c270fc2311b",
+  "url": "https://www.onthemarket.com/details/17955636/",
+  "date": "2025-09-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fd2725a3cd6fcb80dd250abead3f1eb462184fd52d1228487f71bac3711c73ec",
+  "width": 1024,
+  "height": 770,
+  "views": {
+    "streets-ak/tavpair": {
+      "name": "Tavistock Road, chalet frontages",
+      "targets": [
+        "w163036871",
+        "w190443593",
+        "w190443589"
+      ],
+      "context": [
+        "w4076114"
+      ],
+      "cameraBlock": "B209",
+      "fit": "estimated",
+      "note": "Listing image-0-1024x1024.jpg for 50 Tavistock Road confirmed by brochure page 1. Height of the door and west gable establish the scale and road bearing. Camera distance and lens estimated, local review only. The Redmayne Arnold and Harris image filename gives 30 September 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-695.012,-2220.823],
+        "view": [-689.7852008292411,-2230.5018723738126],
+        "heading": 28.37,
+        "pitch": -0.024,
+        "rollDeg": 0,
+        "vfov": 50.9,
+        "zoom": 1.6123540348781131,
+        "viewSize": [1024,770],
+        "eyeHeight": 1.5703564779758494,
+        "eyeY": 11.858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d66678ca4a038a98dde12391b2b22878735f97896cbed8485a89891716da81b5",
+          "elevation": 10.287643522024151,
+          "absoluteEye": 11.858
+        },
+        {
+          "version": "after",
+          "sha256": "d3bb06c11b48091cfec1c1bcabc8486811254eeea5fc0da6084ea3f7bf1ee3df",
+          "elevation": 10.287643522024151,
+          "absoluteEye": 11.858
+        }
+      ]
+    },
+    "streets-ak/tavpair-4x": {
+      "name": "Tavistock Road, tile-hung dormer",
+      "targets": [
+        "w163036871"
+      ],
+      "context": [
+        "w4076114"
+      ],
+      "cameraBlock": "B209",
+      "status": "Zoom control",
+      "note": "Listing image-0-1024x1024.jpg for 50 Tavistock Road confirmed by brochure page 1. Height of the door and west gable establish the scale and road bearing. Camera distance and lens estimated, local review only. The Redmayne Arnold and Harris image filename gives 30 September 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-695.012,-2220.823],
+        "view": [-689.7852008292411,-2230.5018723738126],
+        "heading": 28.37,
+        "pitch": 0.13,
+        "rollDeg": 0,
+        "vfov": 13.57,
+        "zoom": 6.449357988599336,
+        "viewSize": [1024,770],
+        "eyeHeight": 1.5703564779758494,
+        "eyeY": 11.858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e983d05e01b7616833658152ee55722fc2137fb45fd3206d60d83f1c792d6d3",
+          "elevation": 10.287643522024151,
+          "absoluteEye": 11.858
+        },
+        {
+          "version": "after",
+          "sha256": "4db5b583f8de1e05184249918b1212e0b44a0fa7bca7f2ebd813f56e1775807a",
+          "elevation": 10.287643522024151,
+          "absoluteEye": 11.858
+        }
+      ]
+    }
+  }
+}

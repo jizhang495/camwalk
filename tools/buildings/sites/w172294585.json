@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Recessed villa with a gabled dormer",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://homes.bidwells.co.uk/properties/cavendish-avenue-cambridge/rps_bid-CAM260319/",
+      "windows": "The 1 m surface behind the mapped projection rises steeply towards a ridge over 11 m high. The western edge remains close to 4 m. Set the higher front back about 5.4 m and use a low wing below the side slope. The brickwork and dressings are inferred from the red pair further west."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

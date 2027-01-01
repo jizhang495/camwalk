@@ -1,0 +1,90 @@
+{
+  "id": "commons-163161037",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_and_St_Andrew_-_geograph.org.uk_-_7512497.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7512497"
+  ],
+  "page": 163161037,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e4e49989e585c2481bdfaad462d5f6d67644dc81d7507c47fc97307c5a4a01c0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Church_of_St_Mary_and_St_Andrew_-_geograph.org.uk_-_7512497.jpg",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "grantchester/grantchurch": {
+      "name": "Grantchester Parish Church from the north-west churchyard",
+      "targets": [
+        "w34617230"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "South-east from the western lawn, matching the three parapet corners, porch threshold and gable, clock and east gable with the 1 m EA composite. The geotag falls on the church. Low afternoon sun and April foliage differ from the game. The foreground memorial position is estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1539.48,2779.725],
+        "view": [-1533.5562711929895,2788.993734380755],
+        "heading": 147.417,
+        "pitch": 0.18294,
+        "rollDeg": 0.525,
+        "vfov": 55.489,
+        "zoom": 1.4587885319975415,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.594878040075299,
+        "eyeY": 13.362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e79e5b1386308995f7486ed249a92f206b3d337bb6373d56517c4a79406b6b7",
+          "elevation": 11.767121959924701,
+          "absoluteEye": 13.362
+        },
+        {
+          "version": "after",
+          "sha256": "0d4a4a8f0347a6e23de607b3839dd3264c6cfd83721401afa7fd8f26efe11059",
+          "elevation": 11.76711957573891,
+          "absoluteEye": 13.362
+        }
+      ]
+    },
+    "grantchester/grantchurch-4x": {
+      "name": "Grantchester Parish Church from the north-west churchyard · 4×",
+      "targets": [
+        "w34617230"
+      ],
+      "cameraBlock": "B810",
+      "status": "Zoom control",
+      "note": "Study the clock and louvres on the north tower wall at 4×.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1539.48,2779.725],
+        "view": [-1533.8848415188834,2789.1957022744455],
+        "heading": 149.426,
+        "pitch": 0.42162,
+        "rollDeg": 0.525,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.594878040075299,
+        "eyeY": 13.362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa524db33ee877d2287fee81b5a73a8a0159521ab5a09f14e38c34db924c634f",
+          "elevation": 11.767121959924701,
+          "absoluteEye": 13.362
+        },
+        {
+          "version": "after",
+          "sha256": "babfed52418ae6387d66922dddd9c3c0b0c34a8faf30875ab3d31e1381f81462",
+          "elevation": 11.76711957573891,
+          "absoluteEye": 13.362
+        }
+      ]
+    }
+  }
+}

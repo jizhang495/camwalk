@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Copper gable on Sedley Taylor Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P62134736e.html",
+      "windows": "A narrow brick pier frames the recessed porch. Two individual lights step up from the porch, below the copper folds. The large ground and upper windows turn the south corner, with narrow transoms at the top of the street-facing lights. The timber boards start lower at this end and continue along the return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2009/P62134736e.html",
+      "description": "Cambridge 2000, 30 Sedley Taylor Road. This street photograph of the 2008–09 NRAP house shows the copper gable, pale brick, horizontal timber boards, recessed entrance and windows which wrap around the south corner.",
+      "date": "2009-06-21"
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=152",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The proposal on land beside No. 31 included timber facing, asymmetric copper pitches and a lower rear volume."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=160",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee, paragraph 8.14. The existing house at No. 29 had a northern gable with only obscure glass to the utility and garage. The proposed house at No. 30 showed a blank wall towards No. 31."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The existing footprint fits the narrow plot, but the old brick box with repeated sashes and a hip missed the swept roof and corner glass. The finished photograph supplies the permanent features. The 2022 surface heights suggest the high roof still ends before a lower garden range.",
+    "A 2007 application specified a blank wall towards No. 31. Retain that arrangement for privacy. The copper patina, timber weathering, south and rear openings, paving and fence are estimates. The porch stays shallow to match the mapped wall. The house and side gates remain closed."
+  ]
+}

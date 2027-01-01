@@ -76,6 +76,44 @@ export const church: { wall: [Vec2, Vec2][]; north: [Vec2, Vec2]; gate: [Vec2, V
   ],
 }
 
+// 58 Panton Street. Leave both gate leaves folded into the garden.
+export const churchLeaves: [Vec2, Vec2][] = [
+  [church.gate[0], [510.62, 919.52]],
+  [church.gate[1], [510.2, 917.15]],
+]
+export const board: [Vec2, Vec2] = [
+  [509.98, 921.4],
+  [509.76, 920.09],
+]
+export const stands: [Vec2, Vec2][] = [
+  [
+    [506.09, 915.83],
+    [505.97, 915.12],
+  ],
+  [
+    [506.93, 915.69],
+    [506.81, 914.98],
+  ],
+  [
+    [507.77, 915.54],
+    [507.65, 914.84],
+  ],
+]
+export const hedge: Vec2[] = [
+  [503.38, 915.08],
+  [505.75, 914.65],
+  [508.01, 914.29],
+  [509.38, 914.05],
+]
+
+/** East front of w172026946. U runs north along the surveyed 9.54 m
+ * frontage and D projects towards the gate. The narrow steps leave a
+ * strip of ground clear on either side of the handrails. */
+const apron = (half: number, back: number, front: number, centre = 0): Quad => {
+  const at = (u: number, d: number): Vec2 => [501.9 - 0.1678 * u + 0.9858 * d, 919.8 - 0.9858 * u - 0.1678 * d]
+  return [at(centre - half, back), at(centre - half, front), at(centre + half, front), at(centre + half, back)]
+}
+
 export default {
   homes: ['w151073510'],
   bounds: [488, 833, 549, 933],
@@ -89,22 +127,18 @@ export default {
     ]),
     ['yard-south', [gates.corner, [512.1, 856.4]], 0.24, 1.9],
     ['yard-east', [yard[4], yard[5], yard[6]], 0.12, 1.9],
-    ['church-south', church.wall[0], 0.24, 0.95],
-    ['church-north', church.wall[1], 0.24, 0.95],
+    ['church-south', church.wall[0], 0.24, 1.04],
+    ['church-north', church.wall[1], 0.24, 1.04],
     ['church-side', church.north, 0.24, 0.95],
+    ['church-board', board, 0.11, 2.05],
+    ['church-hedge', hedge, 1.04, 2.78],
+    ...churchLeaves.map((line, i): [string, Vec2[], number, number] => ['church-leaf-' + i, line, 0.07, 1.18]),
+    ...stands.map((line, i): [string, Vec2[], number, number] => ['church-stand-' + i, line, 0.05, 0.81]),
   ],
   solids: [
     ...tables.map((at, i): [string, Quad, number] => ['table-' + i, about(at, 1.8, 1.5), 0.75]),
-    // Porch of the church with its steps
-    [
-      'porch',
-      [
-        [502.18, 921.43],
-        [504.15, 921.1],
-        [503.59, 917.84],
-        [501.62, 918.17],
-      ],
-      4.5,
-    ],
+    ['church-porch', apron(1.54, 0, 1.21), 4.64],
+    ['church-steps', apron(0.94, 1.21, 2.01), 1.61],
+    ['church-cabinet', apron(0.33, 0, 0.36, 2.13), 1.49],
   ],
 } satisfies PlacePlan

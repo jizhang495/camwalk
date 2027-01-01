@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86f1eab6-70dd-4f77-884b-d947616fcc87",
+      "description": "Rightmove sale archive for 11 Leys Road, listed June 2011. Exposure date unstated. The right end at No. 11. Soft yellow stock and red string courses, a projecting square bay, pale green door, timber brackets and a gravel drive."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 samples give 6.2 m and 8.6 m. The formerly repetitive side wall is a quiet free gable. Rear roof junctions and the obscured door and planting of No. 9 are inferred. The reference predates any later alterations."
+  ],
+  "photoViews": [
+    "ref-1e0d7bc149b945d0#streets-au/leys-11"
+  ]
+}

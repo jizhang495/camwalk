@@ -1,0 +1,83 @@
+{
+  "id": "ref-77e3f8e747d39cd9",
+  "url": "https://taking-stock.org.uk/building/cambridge-st-laurence/",
+  "date": "2021-05-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "482605d96a2311f1ff7fc3abaaef08620399bf0b5c7d9bd9abde5c987bd25cb4",
+  "width": 1066,
+  "height": 800,
+  "views": {
+    "streets-v/stlaurence-close": {
+      "name": "St Laurence’s porch opening and rose window",
+      "targets": [
+        "w95211356"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The 2021 porch view shows the opening and rose window. Check later conditions against the 2025 approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [824.1254762857369,-1570.977802973476],
+        "view": [813.9377606391747,-1575.126350900738],
+        "heading": 292.1566843852428,
+        "pitch": 0.18167013443806956,
+        "rollDeg": 1.278149581165612,
+        "vfov": 51.31139118120358,
+        "zoom": 1.5975478544484785,
+        "viewSize": [1066,800],
+        "eyeHeight": 1.6199969053268433,
+        "eyeY": 7.128521351267403
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bebb53df0dcf0a6fc4e15539df13252c716ddac50feeb6402072df425e1fd2e",
+          "elevation": 5.50852444594056,
+          "absoluteEye": 7.128521351267403
+        },
+        {
+          "version": "after",
+          "sha256": "637c04e3ada509d005a37b24ea3e94d1d38ab745c66b13df1aba846f8806bd29",
+          "elevation": 5.50852444594056,
+          "absoluteEye": 7.128521351267403
+        }
+      ]
+    },
+    "streets-v/stlaurence-close-4x": {
+      "name": "St Laurence’s porch · 4x",
+      "targets": [
+        "w95211356"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The 2021 porch view shows the opening and rose window. Check later conditions against the 2025 approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [824.1254762857369,-1570.977802973476],
+        "view": [813.2967908337896,-1572.9116001145394],
+        "heading": 280.1252013890785,
+        "pitch": 0.07240410187551453,
+        "rollDeg": 1.278149581165612,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1066,800],
+        "eyeHeight": 1.6199969053268433,
+        "eyeY": 7.128521351267403
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc0d8807afe09e9af5fad2dbd03880771b107f5c9e41f7dddbd9ea59aac4cc4a",
+          "elevation": 5.50852444594056,
+          "absoluteEye": 7.128521351267403
+        },
+        {
+          "version": "after",
+          "sha256": "59fefeac12fce2e09104866abb0cca9732c6fb498ac09f2d8cfbfdea921fb724",
+          "elevation": 5.50852444594056,
+          "absoluteEye": 7.128521351267403
+        }
+      ]
+    }
+  }
+}

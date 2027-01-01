@@ -1,0 +1,47 @@
+{
+  "id": "ref-4f3533de880e84d0",
+  "url": "https://www.each.org.uk/our-shops/",
+  "aliases": [
+    "https://www.each.org.uk/app/uploads/2023/02/Featured-images-2.png"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5fab2e8c56727718c258005ab48d2a8c8edf87d26f907dc4268c4a3c18c9bbb0",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-af/milton-each": {
+      "name": "East Anglia’s Children’s Hospices, Milton Road display",
+      "targets": [
+        "w629906244"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "The February 2023 publication directory is a file date only. This branch photograph shows the left passage door and recessed shopfront. The temporary balloons are omitted. East Anglia’s Children’s Hospices, branch directory. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1088.916,-1800.09],
+        "view": [1079.3684816493333,-1805.5530479902413],
+        "heading": 299.778,
+        "pitch": 0.062,
+        "vfov": 46.077,
+        "zoom": 1.8043371924359781,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.58955758690834
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b347e6b1aa4b55cc447cb97e77d795c4fcf2a43a75350926043c958a96bef03a",
+          "elevation": 4.96955758690834
+        },
+        {
+          "version": "after",
+          "sha256": "c6ef36f3f0d808b793e07ca23fe3ec9d3cf336f78b49d8d94bb1357b47880913",
+          "elevation": 4.96955758690834,
+          "absoluteEye": 6.58955758690834
+        }
+      ]
+    }
+  }
+}

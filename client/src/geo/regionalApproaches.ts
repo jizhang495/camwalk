@@ -4,6 +4,64 @@ import { region } from './region'
 import { siteViews } from './glasshouseAndCintra'
 import regionalBlockViews from './regionalBlockViews.json'
 
+// The unqualified High Street retains its established Chesterton approach.
+function highStreetAliases(place: string) {
+  return [place + ' High Street', 'High Street, ' + place, 'High St, ' + place]
+}
+
+// Numbered public frontages from tools/buildings/sites. Use the same text
+// for search and the selected pin. An unnumbered road belongs to its own
+// waypoint, so keep those descriptions in mapLabels.
+export const regionalAddresses: Record<string, string> = {
+  'The Red Bull': '11 Barton Road, Newnham',
+  'Derby Stores': '26 Derby Street, Newnham',
+  'Clark & Son Butchers': '36 Grantchester Street, Newnham',
+  'The Green Man': '59 High Street, Grantchester',
+  'The Red Lion, Grantchester': '33 High Street, Grantchester',
+  'The Blue Ball Inn, Grantchester': '57 Broadway, Grantchester',
+  'The Rupert Brooke, Grantchester': '2–4 Broadway, Grantchester',
+  'The Orchard Tea Garden': '47 Mill Way, Grantchester',
+  'Cambridge Distillery, Grantchester': '20 High Street, Grantchester',
+  'The Meadow Lark': '22 Church Lane, Trumpington',
+  'Waitrose & Partners, Cambridge': '50 Hauxton Road, Trumpington',
+  'Kingsway Cambridge Lakes Golf Course': '19 Trumpington Road',
+  'First Church of Christ, Scientist': '58 Panton Street',
+  'Cambridge Central Mosque': '309–313 Mill Road',
+  Soleá: '5-7 Norfolk Street',
+  'Zhong Hua Snacks': '13 Norfolk Street',
+  'The Blue Moon': '2 Norfolk Street',
+  'All Seasons Food': '4 Norfolk Street',
+  'Eko Kitchen': '8 Norfolk Street',
+  Fu: '12 Norfolk Street',
+  'Prime Barbers': '16 Norfolk Street',
+  'Day 1': '20 Norfolk Street',
+  'Norfolk Street Dental Surgery': '24 Norfolk Street',
+  'Kings Head, Fen Ditton': '50 High Street, Fen Ditton',
+  'Fen Ditton Village Hall': '3 Church Street, Fen Ditton',
+  'Abbey Lounge': '530 Newmarket Road',
+  'The Warehouse Indoor Skatepark': '3 Coldham’s Lane',
+  'The Green Dragon': '5 Water Street, Chesterton',
+  "Chesterton Working Men's Club": '172 High Street, Chesterton',
+  'Bite Street India': '180 High Street, Chesterton',
+  'F J & F J Farrington': '2–4 Ferry Lane, Chesterton',
+  'Langdon House': '20 Union Lane, Chesterton',
+  'Trinity Centre': '24 Cambridge Science Park, Milton Road',
+  'St Laurence’s Catholic Church': '91 Milton Road',
+  'The Golden Hind': '355 Milton Road',
+  "Hickory's Smokehouse": '205 Milton Road',
+  'Arbury Road Baptist Church': '20 Arbury Road',
+  'Parish Church of the Good Shepherd': 'Mansel Way, Arbury',
+  'Cambridge Gurdwara': '150 Arbury Road',
+  'Leper Chapel of St Mary Magdalene': 'Newmarket Road',
+  'Revolution Fitness Co.': '24 Cambridge Science Park, Milton Road',
+  'Alex Wood Hall': '75 Norfolk Street',
+  'Cambridge Pianoforte Centre': '10–12 Kings Hedges Road',
+  'Hazelwood Stores': '1A Hazelwood Close',
+  Budgens: '50 Arbury Court',
+  'William Gates Building': '15 J J Thomson Avenue',
+  'Physics of Medicine': '19 J J Thomson Avenue',
+}
+
 // Address the public approach rather than e.g. a similarly named car park.
 // Preview cameras are selected in previews.ts.
 const regionAliases: Record<string, string[]> = {
@@ -13,6 +71,11 @@ const regionAliases: Record<string, string[]> = {
     'railway station',
     'train station',
     'station',
+  ],
+  'Cambridge North': [
+    'Cambridge North station',
+    'Cambridge North railway station',
+    'Cambridge North train station',
   ],
   'Cambridge University Library': ['University Library', 'Cambridge UL', 'UL'],
   'Homerton College': [
@@ -35,6 +98,31 @@ const regionAliases: Record<string, string[]> = {
   'The Centre for Computing History': ['Computer museum', 'Computing museum', 'Center for Computing History'],
   'The Grafton': ['Grafton Centre', 'Grafton shopping centre'],
   'West Hub': ['West Cambridge', 'West Cambridge Hub'],
+  'Coton Countryside Reserve': ['Coton Reserve', 'Coton Countryside Reserve east'],
+  'The Perse Sports Centre': ['Perse Sports Centre, Long Road', 'Perse swimming pool'],
+  Grantchester: ['Grantchester village', ...highStreetAliases('Grantchester')],
+  Trumpington: ['Trumpington village', ...highStreetAliases('Trumpington')],
+  // Fen Ditton High Street is already the full road name on w3702267.
+  'Fen Ditton': ['Fen Ditton village', 'High Street, Fen Ditton', 'High St, Fen Ditton'],
+  Barnwell: ['Barnwell, Cambridge'],
+  Chesterton: ['Chesterton, Cambridge'],
+  'Orchard Park': ['Orchard Park, Cambridge'],
+  'The Green Man': ['Green Man, Grantchester'],
+  'The Blue Ball Inn, Grantchester': ['Blue Ball, Grantchester'],
+  'The Red Bull': ['Newnham Red Bull'],
+  "St Mark's (Newnham Parish Church)": ['Newnham Church'],
+  'The Green Dragon': ['Green Dragon, Chesterton'],
+  'The Warehouse Indoor Skatepark': ['Cam Skate', 'Cam Skate Warehouse'],
+  'Waitrose & Partners, Cambridge': ['Waitrose Trumpington', 'Trumpington Waitrose'],
+  'The Golden Hind': ['Golden Hind, Milton Road', '355 Milton Road, Cambridge CB4 1SP'],
+  'Cambridge Pianoforte Centre': ['Cambridge Pianoforte LLP', '10–12 Kings Hedges Road, Cambridge CB4 2PA'],
+  'Hazelwood Stores': ['Hazelwood General Stores', 'Londis Hazelwood Close'],
+  Budgens: ['Budgens Arbury Court'],
+  // Both shops share the public approach to w126246147.
+  'Carlton Terrace': ['1 Carlton Terrace', '3–4 Carlton Terrace'],
+  // The avenue is mapped with both JJ and J J on different sections.
+  'William Gates Building': ['15 JJ Thomson Avenue'],
+  'Physics of Medicine': ['19 JJ Thomson Avenue'],
   // The laboratory moved here from the buildings south of it in 2025.
   'Ray Dolby Centre': ['Cavendish Laboratory', 'Cavendish Lab'],
   'University of Cambridge Sports Centre': ['University Sports Centre', 'Cambridge University Sports Centre'],
@@ -57,14 +145,16 @@ const regionalStops = new Map<string, Viewpoint>(
 for (const block of regionalBlockViews) {
   // Per-wing developer cameras still select the correct detail packs.
   if ('partOf' in block) continue
-  const { name, pos, view, pitch, aliases } = block
+  const { name, pos, view, pitch } = block
   const prior = regionalStops.get(name)?.aliases ?? regionAliases[name] ?? []
+  const aliases = new Set([...prior, ...block.aliases])
+  if (regionalAddresses[name]) aliases.add(regionalAddresses[name])
   regionalStops.set(name, {
     name,
     pos: [pos[0], pos[1]],
     view: [view[0], view[1]],
     pitch,
-    aliases: [...new Set([...prior, ...aliases])],
+    aliases: [...aliases],
   })
 }
 // The office lobby of w455715705 faces Station Road. These five doors
@@ -163,6 +253,17 @@ export const regionalCourtViews: WayView[] = [
 export const regionalCourtNames = new Set(regionalCourtViews.map(({ name }) => name))
 
 export const regionalStreetViews: WayView[] = [
+  // Face the field gates from the shared path w4159699. FP 1 continues
+  // south as The Footpath w1259660901. The bare name Grantchester Meadows
+  // still finds the residential street in Newnham.
+  {
+    name: 'Grantchester Meadows walk',
+    address: 'Grantchester Meadows cycleway · Public footpath 1',
+    pos: [-1217.75, 2054.95],
+    view: [-1210.12, 2047.02],
+    pitch: -0.0321,
+    aliases: ['Grantchester Meadows footpath', 'Grantchester Meadows path', 'Grantchester FP 1'],
+  },
   // The midpoint overlaps water w431162577 west of the tagged bridge.
   // Stand on the level Lammas Land footway w87285855, clear of the kerb.
   {
@@ -196,7 +297,8 @@ export const edgeApproaches = [
   roadside('Tavistock Road', [-620.23, -2170.51], [-606.6, -2166.2]), // w4076114
   roadside('Carisbrooke Road', [-525.34, -2090.04], [-519.3, -2082.5]), // w4076110
   roadside('Gilbert Road', [235.39, -1760.9], [304.8, -1702.1]), // w3994632
-  roadside('High Street', [1473.84, -1489.18], [1448.3, -1477.1], 'Chesterton High Street'), // w58535225
+  // Stay inside the near kerb of w58535225.
+  roadside('High Street', [1473.84, -1489.18], [1448.3, -1477.1], ...highStreetAliases('Chesterton')),
   roadside('Camside', [1695.79, -1425.27], [1683.4, -1446.2]), // w4008131
   roadside('Brooks Road', [2692.45, 495.04], [2691.4, 509.9]), // w3752135
   roadside('Perne Road', [2486.47, 1494.34], [2518.9, 1374.5]), // w4040907

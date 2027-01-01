@@ -1,0 +1,20 @@
+{
+  "batch": "grantchester",
+  "note": "Grantchester, the Meadows and Newnham Croft. Fitted daylight views, with later evidence for changed details in the site records. Orchard views give the historical layout. Zoom controls share the same eye position. No independent grades.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "f9644757e8a9d292716d099922b247973c30df06",
+      "snapshotHead": "d2cc66bd16fa3acd2e52758c9d68510e46b93d32",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the Grantchester pilot. The D04 import was committed separately as f9644757.",
+      "timestamp": "2026-12-31T14:31:56.797Z",
+      "round": "57c8727d528ca73bfd9288b129b9a8dc37f7b1470838144dfc8e6b611ac770b6"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:39:32.231Z",
+      "round": "6aeaa90e9f17b68008e54c4a1dd3610cc9804e5b09b55b4b72524c6f7c798086"
+    }
+  }
+}

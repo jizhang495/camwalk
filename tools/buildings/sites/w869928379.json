@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928379",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 21 Central Avenue. The first narrow plan adjoining no. 19 turns towards the arm of Central Avenue running to Circus Drive. TL4060 carries its ridge above the three-storey range at about 11.1 m.",
+    "Use the doorway proportions and dark metal guards from the row opposite. The photographed face at no. 42 is a material reference. Local door handing and frontage planting remain estimates."
+  ]
+}

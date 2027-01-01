@@ -1,0 +1,50 @@
+{
+  "id": "ref-eb8e1988c45c1697",
+  "url": "https://media.rightmove.co.uk/property-photo/3c853a293/100448168/3c853a29347c31160ea2d56567bc27ef.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/f4c9f000-79c8-4579-b599-29ca10da9aa1"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "77a2d61c20c9bad076f13e1151b5fe61861fb47131acee0a54917fe5fb8cbe9d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-al/hinton21": {
+      "name": "Hinton Avenue, paired gables and fanlights",
+      "targets": [
+        "w172667467",
+        "w173450846"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "Align the stone heads and the two doors between projecting gables. The red-brick pair beyond is a secondary check. Perspective correction in this undated estate photograph makes the eye position approximate. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2204.108,1973.644],
+        "view": [2214.7874935215646,1976.2799852281191],
+        "heading": 103.865,
+        "pitch": 0.10848,
+        "rollDeg": -0.039,
+        "vfov": 41.834,
+        "zoom": 2.007643148226698,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7069997901916505,
+        "eyeY": 5.357
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "894c00cbfce783209c4dbd74e2276cf9bdcd0362cd04ab2aff9294a76bc05c93",
+          "elevation": 3.6500002098083497,
+          "absoluteEye": 5.357
+        },
+        {
+          "version": "after",
+          "sha256": "fe5d6568a08e27b0076194f191b4e5fb0cf08a59cf1401dc52e152f9e62f1375",
+          "elevation": 3.6500002098083497,
+          "absoluteEye": 5.357
+        }
+      ]
+    }
+  }
+}

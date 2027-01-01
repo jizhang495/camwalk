@@ -1,0 +1,81 @@
+{
+  "id": "ref-a88d84420780de04",
+  "url": "https://www.cambridgesciencecentre.org/app/uploads/2024/05/Website-sub-pages-Trinity-Centre-2-837-x-866-px.png",
+  "aliases": [
+    "https://www.cambridgesciencecentre.org/directions/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad3ae41cb2a693db8a9ba61481ad2273abf1a4e401d377199482ea1765a3aa35",
+  "width": 837,
+  "height": 866,
+  "views": {
+    "streets-u/twotri": {
+      "name": "Trinity Centre and colonnade from the Science Park drive",
+      "targets": [
+        "w36539925"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Official directions photograph in the May 2024 media folder, shooting date unknown. Fit the five openings, end pier and high return against the TL4560 survey. The August 2024 Visit Cambridge photograph shows the coloured Science Centre window treatment after opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1986.15,-3143.28],
+        "view": [1975.1739300439683,-3142.554818422535],
+        "heading": 266.22,
+        "pitch": -0.0094,
+        "vfov": 47.99,
+        "zoom": 1.7238494753708828,
+        "viewSize": [1237,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.060615536421536
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1fa0c5351c61b964ec2be9f9c6b7a6f53103ca8506c2d981670313386c3fd93",
+          "elevation": 3.440615536421536
+        },
+        {
+          "version": "after",
+          "sha256": "1d22f6753e1ade7e3418e5eafaa34a25a1f25c9b02b59fc2dab361317ba40f45",
+          "elevation": 3.440615536421536,
+          "absoluteEye": 5.060615536421536
+        }
+      ]
+    },
+    "streets-u/twotri-4x": {
+      "name": "Trinity Centre and colonnade from the Science Park drive · 4×",
+      "targets": [
+        "w36539925"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Look west towards the entrance lettering, return wall and museum glazing. The visible circular graphics are from the later Visit Cambridge image, with the tenant confirmed by the current operator.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1986.15,-3143.28],
+        "view": [1975.2273794108282,-3144.5824436513717],
+        "heading": 276.8,
+        "pitch": 0.047,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1237,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 5.060615536421536
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2a22d1d8226dc713fd0effc0ca51c9dd8652ef45a2eb93c24a1da0056b638c6",
+          "elevation": 3.440615536421536
+        },
+        {
+          "version": "after",
+          "sha256": "664dd0af642561d80ae16722eae5a8f5a43a4438997940a2e7c49d93143212aa",
+          "elevation": 3.440615536421536,
+          "absoluteEye": 5.060615536421536
+        }
+      ]
+    }
+  }
+}

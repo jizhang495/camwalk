@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "21 Circus Drive",
+      "address": "21 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/223933a0-ebde-46a9-a274-4e7ae8dedf1c",
+      "windows": "Rightmove, No. 15 archive. The taller brick rhythm at the southern end follows the adjacent view from 15. The hedge breaks for the entrance before the service way."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "The end profile reaches about 11.7 m. Keep the gate and all planting clear of the lane to the south."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier model had three storeys but individual hipped roofs and repetitive sash windows. The archive view is undated. Door hand, bay assignment, hedge line and rear openings are estimates. Private doors remain closed."
+  ]
+}

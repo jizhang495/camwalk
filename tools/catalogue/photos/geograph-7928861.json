@@ -1,0 +1,94 @@
+{
+  "id": "geograph-7928861",
+  "url": "https://www.geograph.org.uk/photo/7928861",
+  "aliases": [
+    "https://s1.geograph.org.uk/geophotos/07/92/88/7928861_bc5ed5f4_1024x1024.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2024-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6ddb97b320f4e6fd1822707e03ac698d82336c1ef8f840b568d7ee0c844b93bd",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/ou04-henley-approach": {
+      "name": "Henley Way from Coldhams Lane",
+      "targets": [
+        "w171931910"
+      ],
+      "context": [
+        "w194616028"
+      ],
+      "cameraBlock": "B480",
+      "fit": "estimated",
+      "note": "Hugh Venables, Geograph 7928861. The August view shows the warehouse shutters, brick side entrance, metal fence and two cars before the skatepark opened. The current operator confirms the entrance location.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1782.375,-458.866],
+        "view": [1782.759853808589,-469.85926555423885],
+        "heading": 2.005,
+        "pitch": 0.02384,
+        "rollDeg": 0.16,
+        "vfov": 43.84,
+        "zoom": 1.9068622097735464,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.0305704617202283,
+        "eyeY": 7.907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c821c3627ade487077826116bbe574388f9982cfea00e0445948452a1c136c63",
+          "elevation": 5.876429538279772,
+          "absoluteEye": 7.907
+        },
+        {
+          "version": "after",
+          "sha256": "07b755c4857b5c27fc86e02a1ee50d7df1c0c387d1601a328982d73577bd6ea5",
+          "elevation": 5.876429538279772,
+          "absoluteEye": 7.907
+        }
+      ]
+    },
+    "streets-ay/ou04-henley-approach-4x": {
+      "name": "Henley Way from Coldhams Lane (4×)",
+      "targets": [
+        "w171931910"
+      ],
+      "context": [
+        "w194616028"
+      ],
+      "cameraBlock": "B480",
+      "status": "Zoom control",
+      "note": "Hugh Venables, Geograph 7928861. The August view shows the warehouse shutters, brick side entrance, metal fence and two cars before the skatepark opened. The current operator confirms the entrance location. Same eye with fourfold detail on the side of the office.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1782.375,-458.866],
+        "view": [1780.275535677065,-469.66378910503084],
+        "heading": 348.997,
+        "pitch": 0.02203,
+        "rollDeg": 0.16,
+        "vfov": 11.489,
+        "zoom": 7.627676231017338,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.0305704617202283,
+        "eyeY": 7.907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fe3a81e7d8b60013e6e72d4a982256c2c257bf42f8eed225a2d829be19c63e41",
+          "elevation": 5.876429538279772,
+          "absoluteEye": 7.907
+        },
+        {
+          "version": "after",
+          "sha256": "7ce0b4d4337de9203497e8903a016bc3825b196c2fae3ac18b22f5f6f9ef90c1",
+          "elevation": 5.876429538279772,
+          "absoluteEye": 7.907
+        }
+      ]
+    }
+  }
+}

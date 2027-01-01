@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Daisy Cottage",
+      "address": "7 Merton Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=7",
+      "windows": "White casements above a canted bay, a small front garden inside a pale picket fence and a side entrance path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "Looking west along the south side. Winter view of paired doorways, circular windows and a blue plaque, then the pale house with green dressings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6504484",
+      "photographer": "John Sutton",
+      "date": "2020-06-11",
+      "description": "Looking east from Hardwick Street. The footway runs up to the front doors. The chimneys step up beyond Stanley Terrace. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The previous wall stood on the garden boundary. Estimate a 1.47 m setback from the 2025 appraisal photograph and put the bay inside the fence. The exact projection and picket spacing are uncertain.",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ],
+  "photoViews": [
+    "commons-143008435#streets-ah/merton-west",
+    "commons-143008435#streets-ah/merton-west-4x",
+    "commons-150536783#streets-ah/merton-east",
+    "commons-150536783#streets-ah/merton-east-4x"
+  ]
+}

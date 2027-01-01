@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, right half of the No. 14 pair",
+      "source": "https://www.rightmove.co.uk/house-prices/details/63994740-c60b-478a-b99b-76d9b393dcbd",
+      "windows": "At right in the January 2026 photo, bright top lights and pale panels flank a brick division. The tall stack stands over the shared crest. Two doors face paths w1005437484 and w1005437483."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Two TL4060 sections give 7.6–7.7 m over this half. Retain one long roof across both outlines."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The pin is approximate. The location of the party wall, stack, entrance colours and rear windows rely on the matching plan."
+  ],
+  "photoViews": [
+    "ref-20257625f0c2e32b#streets-ap/chat14"
+  ]
+}

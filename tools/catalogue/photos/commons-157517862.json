@@ -1,0 +1,105 @@
+{
+  "id": "commons-157517862",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_the_Cyan_Building_-_geograph.org.uk_-_7171006.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7171006"
+  ],
+  "page": 157517862,
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [4032,3024],
+  "sha256": "67a6a616191854fc14acd7e997913fa3a4976708ae126334ba0b0c02cf99e18f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/View_of_the_Cyan_Building_-_geograph.org.uk_-_7171006.jpg/1280px-View_of_the_Cyan_Building_-_geograph.org.uk_-_7171006.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou08": {
+      "name": "View of the Cyan Building",
+      "targets": [
+        "w266126415",
+        "w326978970",
+        "w326978969",
+        "w311689660",
+        "w89356187",
+        "w457227627"
+      ],
+      "context": [
+        "w4678116",
+        "w53664089"
+      ],
+      "cameraBlock": "B784-08",
+      "fit": "estimated",
+      "archivePos": [1207.188,1515.826],
+      "note": "Southwest across the electrified tracks and guided busway from Hills Road. Cyan is the three receding projections on the left. The dominant green core belongs to Indigo, with Firebrick at the right. Keep the rail and bramble foreground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1210.46,1516.47],
+        "view": [1201.215847935026,1522.4320174940733],
+        "heading": 237.18,
+        "pitch": -0.0752,
+        "vfov": 38.48,
+        "zoom": 2.1985197593781205,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.994270284023177
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdf5b669469780eeab2a42d8ef316424dcf7639a3c74ebc747f7c1efd1c15ba1",
+          "elevation": 15.374270284023176
+        },
+        {
+          "version": "after",
+          "sha256": "8e94e3f45d67b978dd734f48ab262aa6b81b3848d70f11bcd216040259c27920",
+          "elevation": 15.374270284023176,
+          "absoluteEye": 16.994270284023177
+        }
+      ]
+    },
+    "streets-o/ou08-4x": {
+      "name": "View of the Cyan Building · 4×",
+      "targets": [
+        "w266126415",
+        "w326978970",
+        "w311689660"
+      ],
+      "context": [
+        "w326978969",
+        "w89356187",
+        "w457227627"
+      ],
+      "cameraBlock": "B784-08",
+      "status": "Zoom control",
+      "archivePos": [1207.188,1515.826],
+      "note": "From the same upper pavement, centre the railway-side stair glazing of Cyan and Indigo, with stepped roofs, podium and the rail gantry sightline.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1210.46,1516.47],
+        "view": [1201.8513102746235,1523.3176610030139],
+        "heading": 231.5,
+        "pitch": -0.0102,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.994270284023177
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4bb9af520c74dcc6ec7a75653e98d40dff3d6f87569b8b016017f39918f2bc2c",
+          "elevation": 15.374270284023176
+        },
+        {
+          "version": "after",
+          "sha256": "85f01ef89c1697a3349c73e7d61333bbde2dd8fbd4a03d19dfe6975bec87ddb0",
+          "elevation": 15.374270284023176,
+          "absoluteEye": 16.994270284023177
+        }
+      ]
+    }
+  }
+}

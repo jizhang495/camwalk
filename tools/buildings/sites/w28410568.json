@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Co-op Food, Milton Road",
+      "address": "129 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.coop.co.uk/store-finder/CB4-1XE/129-milton-road",
+      "windows": "Low frontage with paired doors at the right. A till, coffee machine and parcels visible through the glass reflect the current services listed by Co-op."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. At the far right, a low flat-roofed shop has a dark brick wall facing the service lane, a pale green fascia and shaded glazing."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/7143673480",
+      "description": "OpenStreetMap entrance on the right of the Milton Road frontage, recorded January 2020."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/5297717539",
+      "description": "OpenStreetMap Cashzone machine was checked 18 May 2025. The point lies just behind the front door."
+    }
+  ],
+  "issues": [
+    "The store is distant in the May 2021 photograph. Its height and long blank return agree with the outline and roof survey. The colour of the fascia is approximate. The name and services follow the operator’s current listing.",
+    "The glazed door aligns to the mapped entrance. The cash machine is inside, as mapped. The other fixtures and shelving, the door widths and the servicing arrangements are estimates. The shop is closed to players."
+  ],
+  "photoViews": [
+    "geograph-6835259#streets-ag/milton-coop-end"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Luard Close",
+      "source": "https://plota.co.uk/application/53630",
+      "windows": "The low east eaves rise to a broad gable on the west. A single upper window sits in the gable. The entrance faces the end of the close."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://plota.co.uk/application/53630",
+      "date": "2026-02-25",
+      "description": "Cambridge decision 26/00170/HFUL, recorded by Plota. A partly retrospective proposal included a porch, new cladding and front rooflights. Completion of the entire scheme has not been confirmed."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20050303/Agenda/Item%208.3%20-%20Land%20to%20the%20rear%20of%2042%20Sedley%20Taylor%20Road%2C%20Queen%20Edith%E2%80%99s.pdf#page=6",
+      "date": "2005-03-03",
+      "description": "Cambridge City Council, 05/0029/FUL, paragraph 8.5. The westernmost garden adjoins the private driveway to the former annex off Sedley Taylor Road."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency composite 1 m surface and terrain grids published in 2022. The TL4555 returns give approximate relative heights. They sit several metres south of the mapped walls and still show the smaller houses at Nos. 3 and 5."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s48066/190484FUL%20-%20Report.pdf#page=1",
+      "description": "Cambridge City Council, 19/0484/FUL. The original close dates to the early 1960s. Seven separately designed houses have deep gardens south of Luard Road.",
+      "date": "2019-11-06"
+    }
+  ],
+  "issues": [
+    "The model's high hip and regular sashes missed the long low slope beside a western gable. Keep a private approach from the east. The survey predates the 2026 consent, so the porch, cladding and casements are estimates. Leave the unconfirmed rooflights out."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Street, No. 18",
+      "address": "18 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=26",
+      "windows": "The northernmost of three roofs stepping back towards the entrance to Lammas Field. Its gable stands beside the access road. The garden has a low brick wall and a clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5054749",
+      "photographer": "John Sutton",
+      "date": "2016-07-30",
+      "description": "Looking south down Grantchester Street. The left edge shows the low buff wall, thick hedge, planted return, shade under the robinia and the partly obscured gable. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6458193",
+      "photographer": "John Sutton",
+      "date": "2020-04-30",
+      "description": "Looking north past the second terrace in spring. The robinia and the planted break beyond No. 24 frame the right side of the street. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=8",
+      "description": "South Newnham street appraisal, Area A, published in 2025, pages 8–9. Describes the development by Granta Housing Society, family homes and retained street walls."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/174752231",
+      "description": "OpenStreetMap contributors. The survey records No. 18 and the shared outline of the adjoining houses. The three addresses are on Grantchester Street."
+    }
+  ],
+  "issues": [
+    "The previous white render and grid of sashes did not carry through the brick gables and shared garden edge. The mapped corner follows the northern step in the survey. The footprint remains in place beside the entrance to Lammas Field. The previous road edge cut across its north gable.",
+    "The 2022 Environment Agency 1 m composite shows three roof peaks about 7.7 m high with a longer slope to the west. The front and back pitches rise about 0.46 m per metre. The measured ridge offsets between houses are about 3.4 m and 3.2 m.",
+    "The photographs show the garden edge more clearly than the windows. Casement divisions, exact brick colour, thresholds and garden entrances are estimates. The houses remain private."
+  ]
+}

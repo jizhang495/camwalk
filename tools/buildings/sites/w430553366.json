@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4 Grantchester Road",
+      "address": "4 Grantchester Road, Trumpington",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "windows": "Left of the paired forward gables. A two-leaf white casement sits above the broader three-leaf ground-floor window and shallow brick arch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6526407",
+      "photographer": "N Chadwick",
+      "date": "2019-02-16",
+      "description": "The pair from across the road, with central chimney, slate valleys, recessed doors, white casements and picket fence."
+    }
+  ],
+  "issues": [
+    "The council’s October 2025 appraisal §4.7.5 confirms two semi-detached pairs in gault with slate roofs set back behind short gardens.",
+    "Retain the recessed entrance and pale gault of the earlier model. The projecting gable now meets its neighbour at the photographed central valley above the downpipe.",
+    "The west face, rear casements and fence spacing are estimates. Both private doors of the pair stay closed."
+  ],
+  "photoViews": [
+    "geograph-6526407#streets-ae/grant2",
+    "geograph-6526407#streets-ae/grant2-4x"
+  ]
+}

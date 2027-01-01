@@ -1,0 +1,48 @@
+{
+  "id": "ref-83dfe56adae21847",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/2a96f9d8c/132457346/2a96f9d8ca6b8895518f450ec8d4725c_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "83dfe56adae21847e67642992441816270c437326225b9c4c0699eb241a4f47f",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aq/cavendish-76": {
+      "name": "Cavendish Avenue · No. 76 at the Hinton green",
+      "targets": [
+        "w177339375",
+        "w177339373"
+      ],
+      "cameraBlock": "B774",
+      "fit": "estimated",
+      "note": "Restricted link-only. View from the open green. Fit the change to white render at the party wall, the lower hip and unusually narrow gable above the pale green entrance. Exposure date unreported. Listed against the 19 May 2023 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2164.829,2051.833],
+        "view": [2156.725567411495,2059.271708240249],
+        "heading": 227.449,
+        "pitch": 0.07753,
+        "vfov": 32.754,
+        "zoom": 2.6110227186043455,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.319999923706055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20312fe5412a14ed57785f3a14ffd341048b875a7680a097d2c0426708e722a4",
+          "elevation": 3.699999923706055
+        },
+        {
+          "version": "after",
+          "sha256": "41247dda81ad170cf9306ae46a08b5c65554313acde9819f2eb2992f42f89568",
+          "elevation": 3.699999923706055,
+          "absoluteEye": 5.319999923706055
+        }
+      ]
+    }
+  }
+}

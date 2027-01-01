@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "7 Wavell Way",
+      "address": "7 Wavell Way, Cambridge CB4 2DH",
+      "source": "https://www.openstreetmap.org/way/1350943628",
+      "windows": "Mapped frontage about 7.5 m. Small paired casements sit beneath the tiled roof. A brick projection carries a narrow front window and a white side door. Alternate warm and pale square paving beneath it."
+    },
+    {
+      "name": "7 Wavell Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 45 last returns in the outline is 6.6 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9c9cc4366/173468609/9c9cc43666316b44747ffa3ba2e52766.jpeg",
+      "description": "Rightmove public archive, 7 Wavell Way. Photograph date unknown. Grey lean-to on an enclosed brick porch. A white door opens on the side. The forecourt alternates pale and red squared slabs against a tall hedge."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/f5a9e3cf4/90000071/f5a9e3cf481e850f1262d13e3f6642e9.jpg",
+      "description": "Rightmove public archive, 9 Wavell Way. Street comparison. Photograph date unknown. A pale entrance and narrow white hood stand beside the return of the neighbouring porch. Two lower windows face pale gravel. The right hedge hides the end gable."
+    }
+  ],
+  "issues": [
+    "The lean-to, porch depth and slab size follow the two oblique views. The western return and rooflights are uncertain. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-2a5ef33c9c86aaac#streets-ba/wavell9",
+    "ref-aa90540273966b84#streets-ba/wavell7"
+  ]
+}

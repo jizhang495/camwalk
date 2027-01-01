@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Recessed east wing of the deep pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The main front measures just under 7 m. The eastern return extends another 3 m along the frontage and starts about 3 m behind it. The main roof reaches around 7.9 m, while the rear drops towards 3.5 m."
+    },
+    {
+      "name": "Neighbour of No. 52",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 52 photograph shows part of the neighbouring house with a white door canopy and cream walls. Retain the shared tiled ridge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

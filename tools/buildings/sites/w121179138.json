@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Carlton Way, first west pair from Gilbert Road",
+      "address": "Carlton Way, Cambridge",
+      "source": "https://www.openstreetmap.org/way/121179138",
+      "windows": "The December 2026 outline spans about 13.2 m along the frontage. Two homes share the long tiled gable roof. The entrance doors stand at the outer ends of the white canopies. Low front boundaries turn back beside the separate pavement."
+    },
+    {
+      "name": "Carlton Way, first west pair from Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 106 last returns above terrain within the mapped outline is 6.9 m. The main ridge is estimated at 7.23 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2by.html",
+      "description": "Rightmove sale archive, 5 Carlton Way. Photograph date unknown. Pale brick, dark downpipes, a broad ground-floor canopy, long white casements and a brick wall beside the pavement."
+    }
+  ],
+  "issues": [
+    "The outline and roof survey support a pair. Window positions, materials and planting are estimated from the nearby street photographs. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

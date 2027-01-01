@@ -1,0 +1,96 @@
+{
+  "id": "commons-189232984",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_across_the_millpond_-_geograph.org.uk_-_8270647.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8270647"
+  ],
+  "page": 189232984,
+  "photographer": "John Sutton",
+  "date": "2026-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aa8dd87d17e32fc4f0de212531639bb6eddd37ee861d84c7eaf25b1571d85b21",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Grantchester%2C_across_the_millpond_-_geograph.org.uk_-_8270647.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-p/millpond": {
+      "name": "Grantchester Mill Pond, willows seen across the water from Mill Way",
+      "targets": [
+        "w5235326",
+        "w108883409"
+      ],
+      "context": [
+        "w178165853",
+        "w24992680"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "Northwest across w5235326. Camera on the Mill Way footway, about 10 m north of the rounded geotag. Estimate the lens from 4.281 mm EXIF and fit the east gable of Mill House, the west willow and the northern tree n11697797711. The EA first returns put the west crown over water. Its trunk is estimated on the dry bank. Seasonal leaf cover and water level differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1333.7,3162.28],
+        "view": [-1338.6339313542023,3152.448605318063],
+        "heading": 333.35,
+        "pitch": 0.006,
+        "vfov": 58.45,
+        "zoom": 1.3715643598873597,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.164294466424319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7019b6f37bf1bdaf743e0565f667d0d0af3183a4fcb516f6edfec96ce568077",
+          "elevation": 3.5442944664243186
+        },
+        {
+          "version": "after",
+          "sha256": "b5ee7ccf137211be77ceb510f545b0dacb7566e9b374eb5f3bdc18df83eea011",
+          "elevation": 3.5442944664243186,
+          "absoluteEye": 5.164294466424319
+        }
+      ]
+    },
+    "streets-p/millpond-4x": {
+      "name": "Grantchester Mill Pond, west willow and path · 4×",
+      "targets": [
+        "w5235326",
+        "w108883409"
+      ],
+      "context": [
+        "w178165853",
+        "w24992680"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same station. Check the western willow curtain over the pond, its setback from the footway and the hedge behind it.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1333.7,3162.28],
+        "view": [-1341.494448092476,3154.5181330252512],
+        "heading": 314.88,
+        "pitch": 0.056,
+        "vfov": 15.92,
+        "zoom": 5.487610430905246,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.164294466424319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9da3c7391962736f3b6f36888fd716687ef8581be4d00dc67f6096ea4ee8a67",
+          "elevation": 3.5442944664243186
+        },
+        {
+          "version": "after",
+          "sha256": "c448fccf62941458585129000995a190dcfcf962b3009142cead45af14d85016",
+          "elevation": 3.5442944664243186,
+          "absoluteEye": 5.164294466424319
+        }
+      ]
+    }
+  }
+}

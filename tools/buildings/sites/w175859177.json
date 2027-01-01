@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "52 Carlton Way",
+      "address": "52 Carlton Way, Cambridge CB4 2DE",
+      "source": "https://www.openstreetmap.org/way/175859177",
+      "windows": "Mapped frontage about 10.3 m. Broad gable beside No. 2 Brimley Road. A lower side room fills the corner beneath the upper horizontal window. Retain a clear walk past its front fence."
+    },
+    {
+      "name": "52 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 63 last returns in the outline is 6.4 m above the terrain."
+    },
+    {
+      "name": "Junction plan",
+      "source": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090702/Agenda/Item%206.2%20%20-%201%20Brimley%20Road%20Cambridge%20CB4%202DQ.pdf#page=15",
+      "windows": "The 2009 location plan for 09/0283/FUL identifies the terraces facing the junction. Check the side path between the two street groups."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7354a0065/59039374/7354a0065d9a0eb69582f41e15b88d95.jpg",
+      "description": "Rightmove public archive, 4 Brimley Road. Neighbouring frontage in view. Photograph date unknown. A freestanding white glazed porch, two front drives and a short red wall face the street below the shared tiled ridge. The Carlton Way gable rises at the west end."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/daf58a15a/23330478/daf58a15ad523e1eb85a8ae15ce5d362.jpg",
+      "description": "Rightmove public archive, 50 Carlton Way. Street comparison. Photograph date unknown. Pale end gable with a wide horizontal light on each floor. A gate and lower room stand by the drive beside the separate path."
+    }
+  ],
+  "issues": [
+    "The gable is visible from Brimley Road. The number of openings facing Carlton Way, side-room depth and garden boundary are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

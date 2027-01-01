@@ -4,9 +4,16 @@ import { region } from '../../client/src/geo/region'
 import type { Kit } from '../../client/src/three/kit'
 import { coat, type Point } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintWindow, type Hole } from '../../client/src/three/regional/homeFronts'
-import { frontBays, homeSolids, planHomes, toWorld } from '../../client/src/three/regional/homePlan'
+import {
+  endBays,
+  frontBays,
+  homePlans,
+  homeSolids,
+  planHomes,
+  toWorld,
+} from '../../client/src/three/regional/homePlan'
 import { homeTypes, type HomeChange } from '../../client/src/three/regional/homeTypes'
-import { paintRoof } from '../../client/src/three/regional/homeRoof'
+import { overhangs, paintRoof } from '../../client/src/three/regional/homeRoof'
 import { bayHeads, openings } from '../../client/src/three/regional/suburbanHome'
 import { occupies } from '../../client/src/three/streetPlan'
 
@@ -104,6 +111,41 @@ test('A garage door takes its own colour and leaves the front door alone', () =>
   ])
 })
 
+test('A front wing carries its own bay, with a solid under the glass and a clear approach beside it', () => {
+  const [home] = planHomes([
+    {
+      way: region.roads.find((f) => f.id === 'w37632869')!,
+      row: {
+        type: 'wingPair',
+        edge: [5, 1],
+        front: {
+          eaves: 5.3,
+          ridge: 7.2,
+          roof: 'hip',
+          walls: {
+            front: {
+              bay: { shape: 'bow', wide: 2.4, out: 0.6, storeys: 2, top: 'flat' },
+              lower: [[0.5, 1.2]],
+            },
+          },
+        },
+        garden: 'none',
+        homes: [['w165622092', 'R']],
+      },
+    },
+  ])
+  const [{ edge, bay }] = endBays(home)
+  const wing = home.wings.find((w) => w.edges.includes(edge))!
+  assert.deepEqual(openings(home, wing, edge), [])
+  const front = overhangs(home, wing)[wing.edges.indexOf(edge)]
+  assert.ok(Math.min(...front) > bay.out, 'both ends of the gutter clear the upper bay')
+  const solids = homeSolids(home)
+  const blocked = (u: number) =>
+    solids.some((s) => occupies(...toWorld(home.frame, [u, edge.p[1] - 0.31]), s, 0.01))
+  assert.ok(blocked(edge.p[0] + bay.centre))
+  assert.ok(!blocked(home.door))
+})
+
 test('A squared outline with a rear wing and an added part is guarded once a piece', () => {
   // The mapped outline of 8 Seymour Street has a step in its front.
   const [plan] = planHomes([
@@ -126,6 +168,15 @@ test('A squared outline with a rear wing and an added part is guarded once a pie
     ['main-1', 2.7],
     ['wing-0', 2.4],
   ])
+})
+
+test('The two porches on Midhurst Close leave both integral garage doors visible', () => {
+  for (const id of ['w430102373', 'w135752235']) {
+    const [house] = homePlans.get(id)!
+    const front = house.main.edges.find((edge) => edge.face === 'front')!
+    const doors = openings(house, house.main, front).filter((hole) => hole.style === 'garage')
+    assert.equal(doors.length, 1, id)
+  }
 })
 
 test('A free-standing wall has a coping of its own', () => {

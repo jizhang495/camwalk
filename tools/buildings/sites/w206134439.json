@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. The cover photograph shows the numbered entrance, the shared drive and the facing returns. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134439",
+      "description": "Mapped footprint in the Rosehip Road study w23255062."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=3",
+      "description": "The particulars describe the shared drive, paved court and front and rear lights in the upper room."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 7 Rosehip Road. The numbered red plank door has a pale bracketed hood. The shallow strip of brick under the window, square light beside the door, dark casements and continuous cream horizontal boarding belong to this front. Keep the higher dark tiled roof distinct from the lower link.",
+    "The first-floor opening in the bridge is part of this house. The photograph and plan support the small planting pocket and block-paved apron. Rear opening intervals are estimates. Keep the house private and the approach to w206134448 clear.",
+    "The cover is historical. The current mapped passage and the EA roof profile agree with the stepped silhouette. The red door and pale boarding are the last observed finishes and may have changed."
+  ],
+  "photoViews": [
+    "ref-7df17c7fd663aa40#streets-ar/rose7"
+  ]
+}

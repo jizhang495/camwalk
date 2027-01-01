@@ -1,0 +1,49 @@
+{
+  "id": "ref-0988fcd954a8d640",
+  "url": "https://media.rightmove.co.uk/property-photo/9ef18f1a0/165415508/9ef18f1a0461f695ee4c0257ac5ac2df.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/369cabb0-5e2a-49b6-816e-9da3e4428662"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0a9213ec88bd23a171cadbfabeed75065ad30587a17e098fa386f836601ddb77",
+  "width": 1024,
+  "height": 675,
+  "views": {
+    "streets-al/lilac21": {
+      "name": "Lilac Court, green panels on the middle block",
+      "targets": [
+        "w172667578"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Set the entrance behind the tall lights. The uninterrupted west-side path, cycle parking, small trees and white stair doors corroborate the pattern of the 2020 brochure at No. 31. Check the narrow grass strip, not transient bicycles. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2270.535,1988.019],
+        "view": [2280.510866887909,1983.3841235361967],
+        "heading": 65.08,
+        "pitch": 0.12105,
+        "rollDeg": 0.478,
+        "vfov": 47.786,
+        "zoom": 1.7321430650715075,
+        "viewSize": [1024,675],
+        "eyeHeight": 1.6350189170688392,
+        "eyeY": 5.243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "263d7e6262c0e51e38d1eadea2c0b3ed00aa36100b3c57793a26a3e4c0b6afbb",
+          "elevation": 3.607981082931161,
+          "absoluteEye": 5.243
+        },
+        {
+          "version": "after",
+          "sha256": "44a0a87fc1beedb8997f247ac5994058f6b3e22ad71571e4c0a502ee67fc5d73",
+          "elevation": 3.607981082931161,
+          "absoluteEye": 5.243
+        }
+      ]
+    }
+  }
+}

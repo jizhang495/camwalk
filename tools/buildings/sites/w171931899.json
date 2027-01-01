@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Majestic Wine",
+      "address": "228 Newmarket Road, Cambridge CB5 8JL",
+      "source": "https://www.majestic.co.uk/stores/cambridge",
+      "windows": "The operator shows a dark timber fascia over a wide glazed entrance. A separate wicket door and a circular plaque occupy the wall to the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+      "description": "Railpen, June 2024. The store faces its car park beyond No. 230. The white return, narrow profiled roof and side gable are visible from Newmarket Road."
+    }
+  ],
+  "issues": [
+    "The operator’s photograph crops both ends of the frontage. The side personnel door, store depth and mapped corners constrain the estimated camera.",
+    "The previous brick frontage had a single small opening. Set the glazing between the photographed staff door and the right-hand advertising panel. The wine racks, cases and poster designs are illustrative. The two glazed doors stay closed."
+  ],
+  "photoViews": [
+    "ref-a7bd749428a7a9c4#streets-ap/ou04-railpen",
+    "ref-a7bd749428a7a9c4#streets-ap/ou04-railpen-4x",
+    "ref-e7ae04c9d33493b4#streets-ap/ou04-majestic"
+  ]
+}

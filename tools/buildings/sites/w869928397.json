@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "description": "Radcliffe & Rust, 103 Chieftain Way, cover photograph. Reference for finishes and the upper railings farther west. This house is not individually visible."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928397",
+      "description": "Mapped address and outline on w8066452."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 81 Chieftain Way. The middle of the three broad plots. Its 10.5 m depth and 11 m ridge continue across the party walls, with no individual cross gable in the survey.",
+    "Infer the paired taller light with bars, clipped outer edge and dark door from the adjacent street treatment. Keep the entrance clear."
+  ]
+}

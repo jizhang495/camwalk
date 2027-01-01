@@ -16,6 +16,11 @@ const sheets = surveys.map((g, i) => ({
 }))
 const width = Math.max(...sheets.map((g) => g.left + g.width))
 const height = Math.max(...sheets.map((g) => g.top + g.height))
+// The south-eastern hills reach 70 m above the Cam. Store only the rise
+// above 32 m, in the spare columns beside the smaller surveys. Align the
+// last rows so both samples have identical linear filtering weights.
+const hillRows = height - sheets[0].height
+const hillRange = 40
 let levels: T.DataTexture | undefined
 
 function streetLevels() {
@@ -26,6 +31,8 @@ function streetLevels() {
       let index = (g.top + j) * width + g.left
       for (let i = 0; i < g.width; i++) {
         const y = terrainHeight(g.x + i * g.step, g.z + j * g.step)
+        if (g === sheets[0] && y > g.range)
+          data[index + hillRows * width] = Math.round(((y - g.range) * 255) / hillRange)
         data[index++] = Math.min(255, Math.round((y * 255) / g.range))
       }
     }
@@ -37,7 +44,7 @@ function streetLevels() {
   return levels
 }
 
-// Select the finest available sheet before the single vertex lookup.
+// Select the finest available sheet before the vertex lookup.
 // The half-texel inset keeps edge samples on the correct sheet.
 const lookup = sheets
   .map((g, i) => {
@@ -58,7 +65,13 @@ export function useStreetLevel(shader: T.WebGLProgramParametersWithUniforms, dra
     float levelAt(vec2 p) {
       vec3 address;
       ${lookup}
-      return texture2D(streetLevels,address.xy/vec2(${width},${height})).r*address.z;
+      vec2 size=vec2(${width},${height});
+      float y=texture2D(streetLevels,address.xy/size).r*address.z;
+      // Two grid-aligned corners of the spare area. Their first rows
+      // and columns are zero, including the edge of each filtered cell.
+      if ((p.x>=2688. && p.y>=2464.) || (p.x>=1440. && p.y>=4032.))
+        y+=texture2D(streetLevels,(address.xy+vec2(0.,${hillRows}.))/size).r*${hillRange}.;
+      return y;
     }
   ` +
     shader.vertexShader.replace(

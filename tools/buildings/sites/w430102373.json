@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "4 Midhurst Close, Chesterton",
+      "source": "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf#page=1",
+      "windows": "Two high white single casements separated from their bottom opening by a low bar. Tall window on the ground left and a narrow entrance porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf#page=1",
+      "description": "Tylers show the projecting dark boarding, deep white door light, wide paired garage doors and low transverse sash bars. The ridge position matches the EA scan."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s39060/App%20B%20Maps.pdf#page=52",
+      "description": "Cambridge City Council, Scotland Road play area map, page 52. Plot numbers and relative positions of the entrances."
+    }
+  ],
+  "issues": [
+    "The previous pair had chimneys, dark brick, narrow doors and no integral garages or boarded entrance projections. The rear window positions and drive edge are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-52cff3e9a6e21fe1#streets-ay/midhurst4"
+  ]
+}

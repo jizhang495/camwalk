@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Croft Cottage and West View return",
+      "address": "21 Merton Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=23",
+      "windows": "A long gabled return on West View. A round arch lights the attic above four tall openings with red heads, opposite the club."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/773763",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "The gable opposite the club has an attic arch, a row of tall first-floor lights and red brick heads. This is an older structural reference. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The mapped outline follows the stepped yard and rear projections. The 2008 elevation is older than the street appraisal. The lights along West View and rear access are inferred.",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "geograph-5033439",
+  "url": "https://www.geograph.org.uk/photo/5033439",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Kings_Head_-_geograph.org.uk_-_5033439.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3ec1ce3cd63cba9e46c605aa69922baa36da57b18221f9988deb12ba5730eb32",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Kings_Head_-_geograph.org.uk_-_5033439.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-y/ditton-kings-head": {
+      "name": "Kings Head, Fen Ditton, from the churchyard approach",
+      "targets": [
+        "w211724201",
+        "w1210612453",
+        "w3702285"
+      ],
+      "context": [
+        "w3702238",
+        "w211713396",
+        "w800526311"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Matched to the Church Street elevation, lean-to and south gable from beside the junction. The published heading is approximate. The June 2025 parish reopening pictures supersede older sign and paint details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3560.33,-1920.519],
+        "view": [3569.739603534451,-1926.2163117629673],
+        "heading": 58.806,
+        "pitch": 0.103,
+        "vfov": 28.815,
+        "zoom": 2.9869180684450196,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 7.167140637367973
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf87df3e8169a04f7cdcf5516fafed4bf71514453caaf73eecbf634e3be88dcc",
+          "elevation": 5.547140637367973
+        },
+        {
+          "version": "after",
+          "sha256": "25c9f040546612e25f5b79944659363be5180c05a6b8730e6139a916c2d78709",
+          "elevation": 5.547140637367973,
+          "absoluteEye": 7.167140637367973
+        }
+      ]
+    },
+    "streets-y/ditton-kings-head-4x": {
+      "name": "Kings Head, Fen Ditton, lettering and lamps · 4×",
+      "targets": [
+        "w211724201",
+        "w1210612453",
+        "w3702285"
+      ],
+      "context": [
+        "w3702238",
+        "w211713396",
+        "w800526311"
+      ],
+      "cameraBlock": "B284",
+      "status": "Zoom control",
+      "note": "Same position. Check the gold letters, gooseneck lamps, sash joinery and visible bar. Use the 2025 parish photograph for the hanging baskets, new trim and interior.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3560.33,-1920.519],
+        "view": [3569.2397825435824,-1926.9700289897098],
+        "heading": 54.094,
+        "pitch": 0.089,
+        "vfov": 7.349,
+        "zoom": 11.948375821844376,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 7.167140637367973
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab0c0fe9458906b369bf8a3854f3401bd779f6f39d739f8ad275fe586c44e066",
+          "elevation": 5.547140637367973
+        },
+        {
+          "version": "after",
+          "sha256": "1588c16b965a0febae90df14ae70c253f384d112deefa7adc3a844c44bbfc10f",
+          "elevation": 5.547140637367973,
+          "absoluteEye": 7.167140637367973
+        }
+      ]
+    }
+  }
+}

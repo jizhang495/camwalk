@@ -15,9 +15,9 @@ def project(p):
 
 
 def nearby(p):
-    # Include the 2.1 km map context south of Homerton and the start
-    # of ways which cross into it from Trumpington and Addenbrooke’s.
-    return -.003 < p.lon < .207 and 52.16 < p.lat < 52.261
+    # All 13 districts plus the 2.1 km atlas fade and at least a kilometre
+    # for ways starting outside the view. Reuse this cache between openings.
+    return -.003 < p.lon < .227 and 52.132 < p.lat < 52.267
 
 
 def read(path):

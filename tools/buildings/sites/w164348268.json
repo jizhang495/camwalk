@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Atlas Building",
+      "source": "https://www.geograph.org.uk/photo/6886230",
+      "windows": "Hugh Venables’s photograph of 25 June 2021 shows the pale east hall with grouped high lights, several blank panes, steel-framed lower windows, a narrow service door and a dark fascia below the corrugated roof. The flat-roofed link steps back from the south gable."
+    }
+  ],
+  "issues": [
+    "From the High Cross footpath the east ridge, eaves, door and downpipes align with the 2021 photograph. The Environment Agency 1 m survey suggests ridges at about 7 m and 7.5 m above the main floor and a flat west range at 3.9 m. The junction between the halls, rear openings and last bay behind the hedge are estimates.",
+    "The parking layout and verge planting are approximate. The two unmarked vans represent parked vehicles in the photograph. They do not identify a current occupant. The building remains closed.",
+    "The University announced plans to vacate Atlas ahead of demolition for the Cambourne to Cambridge busway. The Department for Transport approved the route on 8 September 2026. The December 2026 map still includes the footprint and demolition has not been confirmed. https://www.admin.cam.ac.uk/reporter/2023-24/weekly/6744/6744.pdf#page=4 https://www.gov.uk/government/publications/cambourne-to-cambridge-guided-busway-transport-and-works-act-order"
+  ],
+  "photoViews": [
+    "commons-154260375#streets-o/ou12",
+    "commons-154260375#streets-o/ou12-4x"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Western half beside the returning building line",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The pair moves closer to the avenue. Its 7.2 m western half shares an 8.3 m deep roof with its neighbour. The city site plan shows the two houses beside the deeper pair to their west."
+    },
+    {
+      "name": "No. 56 and its neighbour",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The photograph linked with the 31 July 2019 sale shows two rooflights and pale garage doors under a full-height hip. A small gabled porch reaches out into the gravel court between clipped hedges. The front extends beyond the mapped western edge, consistent with application 09/1170/FUL."
+    },
+    {
+      "name": "Projected garage and upper rooms",
+      "address": "56 Cavendish Avenue, Cambridge",
+      "source": "https://ukpropertylooker.com/uk/cb-1/cb1-7ut/56-cavendish-avenue-cambridge-cb1-7ut",
+      "windows": "The planning history records a two-storey side addition and loft works under 09/1170/FUL. The later garage conversion proposal does not establish whether the doors were retained. Use their photographed appearance without inferring the present use."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The side addition has an estimated width. The archive photograph is undated. Roof heights follow the December 2019 Environment Agency measurements. Other elevations and rear additions remain uncertain. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

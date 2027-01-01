@@ -1,4 +1,5 @@
 """Assemble a compact rendering and collision layer on top of the surveyed centre."""
+import argparse
 import json
 from collections import Counter
 import sys
@@ -6,10 +7,18 @@ from pathlib import Path
 
 import shapely as s
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'terrain'))
+from hydro import points
+
 geo = Path('client/src/geo')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('raw', type=Path)
+parser.add_argument('--stage', type=Path, help='Read a proposed boundary and write both map layers here')
+args = parser.parse_args()
+destination = args.stage or geo
 load = lambda path: json.loads(Path(path).read_text(encoding='utf8'))
 centre = load(geo / 'city.json') | load(geo / 'landscape.json')
-boundary = s.Polygon(load('shared/boundary.json'))
+boundary = s.Polygon(load((args.stage or Path('shared')) / 'boundary.json'))
 assert boundary.is_valid
 # Carry streets and buildings past the playable edge into the distance fog.
 extent = boundary.buffer(320, quad_segs=4)
@@ -43,6 +52,8 @@ w147488008 w166274631 w166274632 w172147515 w225277280 w269589749
 w501347128 w576816647 w1064052676 n573566827
 n3415747518 n12673949098 w28629451 w135859534 w143755559
 w674380818 w860708398 w626624817 w132852503
+n23721489 n3357906643 n18352150 n21139880 n1993437425 n21139878 n21449692
+w1112317383 w1320049449
 """.split())
 # Keep arrival and sightline separate. A footprint centroid can be in a
 # courtyard or behind the entrance. The Bridge of Sighs is viewed from
@@ -58,6 +69,44 @@ approaches = {
     'w166274632': ([164.08, 400.99], [152, 410.5]),
     'w576816647': ([-126.65, -450.8], [-114.45, -488.9]),
     'w674380818': ([2369, 801], [2377, 770]),
+    # D03/F020 Coton Countryside Reserve. Follow the grass path w27812050
+    # east of the motorway towards the junction with w1215537394.
+    'w1112317383': ([-2713.5, 144.3], [-2674.3, 164.4]),
+    # High Street east pavement, looking towards the Green Man junction.
+    'n23721489': ([-1531.6, 2731], [-1541, 2680]),
+    # D05/B812 Trumpington. West pavement of High Street w45132758 facing Whitlocks.
+    'n3357906643': ([-332.5, 3340.5], [-382.5, 3318.3]),
+    # D06/B784-01 The Perse Sports Centre. Use the public Long Road path
+    # w215386040 outside the school. See https://sportscentre.perse.co.uk/contact-us/
+    'w1320049449': ([1347, 2758.6], [1315.5, 2696.9]),
+    # D08/B237 Fen Ditton. Look along High Street from footway w98957831
+    # inside the crossroads. The opposite pavement is beyond the boundary.
+    'n18352150': ([3811.4, -1823.2], [3778.3, -1831.3]),
+    # D08/B335 Barnwell. Howard Road footway w3875358 by the Baptist church.
+    'n21139880': ([3113.4, -1380.4], [3106, -1359]),
+    # D09/B067-U10 Cambridge North. Stay on the station forecourt w556972942.
+    # The railway marker itself is beside the platforms.
+    'n1993437425': ([2716.5, -2226], [2737.6, -2218.3]),
+    # D10/B225 Chesterton. Green End Road pavement w49061987 by the Methodist church.
+    'n21139878': ([1952.3, -1847.5], [1928, -1847.6]),
+    # D11/B018 Orchard Park. Paved section of Chariot Way w26115693 at the Circus.
+    'n21449692': ([34.5, -3261.9], [35.5, -3220]),
+}
+
+# Estimated full widths, metres. Culverts stay covered.
+channels = {
+    # Vicar's Brook, Hobson's Brook and their open links.
+    'w503089919': 2.4, 'w784275647': 2.4, 'w1029356423': 2.4, 'w1029356424': 2.4,
+    # D04. Drains beneath mapped footbridges and the two Mill Way races.
+    'w875453633': 2.2, 'w519411703': 1.6, 'w384209892': 1.6, 'w1255256567': 1.6,
+    'w236045185': 2.3, 'w236045186': 2.3,
+}
+
+# Open ends that meet mapped river or mill pond polygons.
+mouths = {
+    'w875453633': ('w100538566',), 'w519411703': ('w100538566',), 'w384209892': ('w100538566',),
+    'w1255256567': ('w1255256564',),
+    'w236045185': ('w5235326', 'w165198943'), 'w236045186': ('w5235326', 'w165198943'),
 }
 
 
@@ -76,6 +125,10 @@ def encode(points):
                 n >>= 5
             out.append(alphabet[n])
     return ''.join(out)
+
+
+def polygon(shape):
+    return '.'.join(encode(r.coords[:-1]) for r in [shape.exterior, *shape.interiors])
 
 
 def context(layer, t, shape):
@@ -164,6 +217,39 @@ def add(layer, uid, t, shape, keys):
         return
     if layer == 'roads' and uid in ('w3875326', 'w3875506'):
         shape = riverside(uid, shape)
+    if layer == 'roads' and uid == 'w3997807':
+        # Lammas Field. Centre the drive between the corner of 22
+        # Grantchester Street and the fence w209786204 opposite it.
+        # Keep the junction and the footpath w209786206 fixed.
+        path = list(shape.coords)
+        if path[:3] != [(-496.3, 918.6), (-476, 919.7), (-469.8, 921)]:
+            raise ValueError('Recheck the Lammas Field drive against the garden walls')
+        path[1] = (-476, 918.9)
+        shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w4159734':
+        # Bridle Way, Grantchester. The straight chord passes 1.02 m from
+        # the corner of No 3. Follow the curve between the hedge lines
+        # (EA 1 m composite TL4055 and Geograph 3424005). Keep the Coton
+        # Road junction and the western approach to Nos 10 and 12.
+        path = list(shape.coords)
+        if path[1:4] != [(-1966.9, 2500), (-1986.6, 2508.3), (-2012.6, 2516.1)]:
+            raise ValueError('Recheck the Bridle Way bend and the corner of No 3')
+        path[1:4] = [(-1960.5, 2495.5), (-1965.7, 2499.8), (-1969.7, 2501.7),
+                     (-1986.6, 2505.8), (-2012.6, 2514.3)]
+        shape = s.LineString(path)
+    if layer == 'buildings' and uid == 'w131219856':
+        # At the service court in Chesterton (B125), nearest-decimetre
+        # rounding cuts into w128399150. Round the north corner of the
+        # garages inwards by one grid step to retain the surveyed gap.
+        shape = s.Polygon([(x, -2706.4 if (x, z) == (2112.1, -2706.5) else z)
+                           for x, z in shape.exterior.coords], shape.interiors)
+    if layer == 'water' and uid == 'w5235326':
+        # Continue the pond to the eastern abutment of Mill Way w4159691.
+        # Estimate contact from the brick wall in Geograph 6797797.
+        bank = list(shape.exterior.coords)
+        i = bank.index((-1336.2, 3160.3))
+        bank[i:i+1] = [(-1336.2, 3160.2), (-1331, 3162.2)]
+        shape = s.set_precision(s.Polygon(bank), .1)
     if layer == 'roads' and uid == 'w1564060112':
         # Continue the west verge of Queen's Road from the shared path
         # w80993449. Join the second node of w23659370, retaining its
@@ -185,9 +271,12 @@ def add(layer, uid, t, shape, keys):
         if (layer == 'roads' and t.get('access') != 'private' and t.get('foot') != 'no'
                 and t.get('highway') not in ('motorway', 'trunk', 'primary', 'secondary', 'motorway_link')):
             paths.append(shape)
+    elif layer == 'water':
+        # Wait until the receiving polygons have also been read.
+        coords = shape
     else:
-        coords = '.'.join(encode(r.coords[:-1]) for r in [shape.exterior, *shape.interiors])
-        if layer in ('buildings', 'water', 'railReserves'):
+        coords = polygon(shape)
+        if layer in ('buildings', 'railReserves'):
             solids.append(shape)
     props = tuple((k,t[k]) for k in keys.split() if k in t and not (k == 'bridge' and t[k] == 'no'))
     tags.setdefault(props, None)
@@ -196,7 +285,7 @@ def add(layer, uid, t, shape, keys):
     rows[layer].append((part_id, props, coords))
 
 
-for line in open(sys.argv[1], encoding='utf8'):
+for line in args.raw.open(encoding='utf8'):
     kind, uid, t, p, holes = json.loads(line)
     if kind == 'node':
         if t.get('natural') == 'tree' and s.contains_xy(extent, *p) and not s.contains_xy(core, *p):
@@ -207,20 +296,36 @@ for line in open(sys.argv[1], encoding='utf8'):
     if kind == 'line':
         if t.get('indoor') or t.get('tunnel') == 'yes':
             continue
+        # Grayling Close runs south-east in this extract. The raised walk
+        # is on the house side, opposite the flush apron of the garages.
+        # https://www.geograph.org.uk/photo/7391804 (January 2023)
+        if uid == 'w4008121' and t.get('sidewalk') == 'left' and p[-1][1] > p[0][1]:
+            t['sidewalk'] = 'right'
         if t.get('highway') and t['highway'] not in ('no','proposed','construction','corridor','platform','raceway'):
             collect('roads', uid, t, s.LineString(p),
-                'name highway width bridge surface access foot sidewalk oneway junction')
+                'name highway width bridge surface access foot sidewalk oneway junction lane_markings')
         elif t.get('railway') in ('rail','light_rail','narrow_gauge'):
             collect('railways', uid, t, s.LineString(p), 'railway bridge')
-        elif uid in ('w503089919', 'w784275647', 'w1029356423', 'w1029356424') and t.get('waterway') == 'stream':
-            # Vicar’s Brook, Hobson’s Brook and their two open links. These
-            # have only centrelines. Estimate a 2.4 m channel for the same
-            # water layer used by the atlas, collision and bridge openings.
-            channel = s.LineString(p).buffer(1.2, quad_segs=3, cap_style='flat')
+        elif uid in channels and t.get('waterway') in ('stream', 'ditch', 'drain'):
+            # These channels have mapped centrelines only. Use the same
+            # estimated widths for scenery, the atlas and bridge openings.
+            cap = 'square' if uid in mouths else 'flat'
+            channel = s.LineString(p).buffer(channels[uid]/2, quad_segs=3, cap_style=cap)
             collect('water', uid, t, channel, 'name waterway')
         continue
     if len(p) < 4:
         continue
+    # East Chesterton, 5 High Street. Greater Cambridge's 2026 Development
+    # Strategy, appendix 12 §2.3, records student use from 2024/25. Keep
+    # the building type and drop the former operator's label (25/00417/CL2PD).
+    if uid == 'w27925538' and t.get('name') == 'Apple Grove Care Home':
+        del t['name']
+    # Both Victoria Road shops (141 and 143) share the corner building
+    # w136626214. The council's Local Centres Appendix B, p.29, shows the
+    # house with a bay immediately west. See the two site records.
+    if uid == 'w136626213' and t.get('name') == 'Victoria Road Tattoo' and t.get('building') == 'commercial':
+        del t['name']
+        t['building'] = 'house'
     poly = s.Polygon(p, holes)
     if uid in targets:
         places[uid] = (poly, t)
@@ -229,10 +334,32 @@ for line in open(sys.argv[1], encoding='utf8'):
             collect('buildings', uid, t, poly, 'name building building:levels height building:material roof:shape')
     elif t.get('natural') == 'water' or t.get('waterway') == 'riverbank':
         collect('water', uid, t, poly, 'name water natural')
+    elif uid == 'w235466987' and t.get('waterway') == 'weir':
+        # Byron's Pool. Keep the mapped spillway in the channel so the
+        # sloping concrete sill has no walkable grass or bank beneath it.
+        collect('water', uid, t, poly, 'waterway')
     elif (t.get('landuse') in ('grass','meadow','farmland','forest','recreation_ground','allotments','village_green','cemetery','orchard')
           or t.get('leisure') in ('park','garden','pitch','nature_reserve','golf_course','common')
           or t.get('natural') in ('wood','grassland','scrub','heath','wetland') or t.get('amenity')=='grave_yard'):
         collect('grass', uid, t, poly, 'name landuse leisure natural')
+
+# Cut extended channel ends on the export grid. Give both polygons the
+# same edge vertices so no bank wall or overlapping surface spans a mouth.
+water = {uid: shape for uid, _, shape in rows['water']}
+for uid, pools in mouths.items():
+    if uid not in water:
+        continue
+    for pool in pools:
+        if pool not in water:
+            continue
+        stream = s.difference(water[uid], water[pool], grid_size=.1)
+        if uid == 'w875453633':
+            # Match the flared inlet at the FP11 timber bridge.
+            stream = s.snap(stream, water[pool], 1)
+        water[pool] = s.snap(water[pool], stream, .099)
+        water[uid] = stream
+rows['water'] = [(uid, props, polygon(water[uid])) for uid, props, _ in rows['water']]
+solids.extend(water.values())
 
 # The flat outer terrain represents overpasses as openings across the tracks.
 # Use the same polygons for rail fences, path finding and physical barriers.
@@ -271,10 +398,23 @@ for uid in sorted(places):
 # Keep existing tag indices stable when an extension adds new features early
 # in the extract. Reuse only the checked-in order, never tags or geometry.
 # Without a previous file, first appearance in the extract determines order.
-output = geo / 'region.json'
-if output.exists():
-    prior = {tuple(t.items()): i for i, t in enumerate(load(output)['properties'])}
-    tags = dict.fromkeys(sorted(tags, key=lambda t: prior.get(t, len(prior))))
+output = destination / 'region.json'
+if (geo / 'region.json').exists():
+    previous = load(geo / 'region.json')
+    # Reuse holes left by retired names and changed tags. Simply sorting
+    # by the old index renumbers every later row when a business closes.
+    slots = [None] * len(tags)
+    for i, old in enumerate(previous['properties'][:len(tags)]):
+        key = tuple(old.items())
+        if key in tags:
+            slots[i] = key
+    kept = set(slots)
+    additions = (t for t in tags if t not in kept)
+    tags = [next(additions) if t is None else t for t in slots]
+    # Tree IDs seed the shape and colour of each crown. Keep the old points
+    # in their original slots when new districts add earlier OSM nodes.
+    order = {tuple(p): i for i, p in enumerate(points(previous['trees']))}
+    trees.sort(key=lambda p: order.get(tuple(round(v*10)/10 for v in p), len(order)))
 indices = {t: i for i, t in enumerate(tags)}
 for layer in layers:
     rows[layer] = [f'{uid} {indices[t]} {coords}' for uid, t, coords in rows[layer]]
@@ -293,7 +433,7 @@ print('trees',len(trees))
 # Contours let the map fade into the page even on very wide displays.
 backdrop['contours'] = [encode(boundary.buffer(d, quad_segs=6).simplify(5).exterior.coords[:-1])
                         for d in range(400, 2101, 50)]
-with (geo / 'mapContext.json').open('w', encoding='utf8', newline='\n') as out:
+with (destination / 'mapContext.json').open('w', encoding='utf8', newline='\n') as out:
     json.dump(backdrop, out, indent=0)
     print(file=out)
 print('map context', {k: len(v) for k, v in backdrop.items()})

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Garden bungalow",
+      "address": "6a Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead thumbnail for the 29 January 2016 transaction. The elevated garden view shows horizontal dark-framed windows, low red brick walls, overlapping tiled roofs and the unbroken brick gable at the western end."
+    },
+    {
+      "name": "Position behind Grantham",
+      "address": "6A Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s38498/162041FUL%20-%20Report.pdf#page=15",
+      "windows": "Section 8.23 describes the bungalow beyond the garage, reached along its own drive behind No. 6. The surveyed roof is about 4.2 m above the ground."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale date does not date the photograph. The camera is elevated. The L-shaped outline and 2019 survey fix the two narrow roof spans. Estimate the doors and the far wall openings. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

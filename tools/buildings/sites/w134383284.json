@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "35–45 Norfolk Street",
+      "address": "35–45 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://www.geograph.org.uk/photo/7783909",
+      "windows": "John Sutton, 28 May 2024. No. 35 is pale blue with a white brick end gable and twin chimney shafts. Cream and white neighbours meet darker brick with paired upper window boxes, then the street turns beside the wide timber gates."
+    }
+  ],
+  "issues": [
+    "The closer photograph of 11 September 2020 at https://capturingcambridge.org/petersfield/norfolk-street/39-norfolk-street-royal-engineers/ supplies door types, heads and utility details. The light blue end house and narrow white neighbour follow the later view.",
+    "The former Royal Engineers is a historical address. Later residential sales appear at https://www.rightmove.co.uk/house-prices/cb1-2ld.html. The street doors, gates and curtains stay closed. No pub signs or rooms are inferred.",
+    "The 2019 survey gives 5.9 m at the eaves and 7.6 m at the ridge. Roof steps, divisions, linings, finishes, chimney heights and rear openings are estimates.",
+    "The lamp, blue bin and paving at the school hedge follow the May 2024 approach. Height and offsets are estimated. The sign faces away from the camera."
+  ],
+  "photoViews": [
+    "geograph-7783909#streets-z/ou04-royal-may",
+    "geograph-7783909#streets-z/ou04-royal-may-4x",
+    "ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal",
+    "ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal-4x"
+  ]
+}

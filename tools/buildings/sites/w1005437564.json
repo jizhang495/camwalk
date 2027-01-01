@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Western entrance wing on Carisbrooke Road",
+      "source": "https://www.onthemarket.com/details/15723103/",
+      "windows": "Counterpart of the eastern maisonette shown by Hockeys. The return off w1005437550 and w1005437551 repeats the short tiled porch and shared two-storey gable in reverse."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The adjoining eastern section reaches about 7.2 m above ground. The two mapped outlines meet on the same axis through the middle of the long roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The entrance wing follows its own mapped edges. The boarding, bay, joinery and rear arrangement follow the eastern half by analogy."
+  ]
+}

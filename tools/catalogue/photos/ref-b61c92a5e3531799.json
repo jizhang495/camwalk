@@ -1,0 +1,82 @@
+{
+  "id": "ref-b61c92a5e3531799",
+  "url": "https://media.onthemarket.com/properties/8321858/1288754533/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1155da9894117f5e20770822f247c76b4f367ff50ea9b55193f340516a72da99",
+  "width": 2432,
+  "height": 1844,
+  "views": {
+    "streets-ak/lilac31": {
+      "name": "Lilac Court, blue panels and the southern entrance",
+      "targets": [
+        "w172667516"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Embedded original in the sales brochure created on 12 February 2020. Match white fascia steps, tall lights over the blue panels and the stair recess. The garage site plan places 31–36 on the southern block. Parked cars can change. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2261.219,2014.892],
+        "view": [2272.12335868156,2016.3393982671973],
+        "heading": 97.561,
+        "pitch": 0.18071,
+        "rollDeg": -1.586,
+        "vfov": 52.55,
+        "zoom": 1.5542751837020845,
+        "viewSize": [900,682],
+        "eyeHeight": 1.6543082436472174,
+        "eyeY": 5.338
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cf229dfd220431957e798e5e043534999d76b28f0e55d9e7de33e557e76f3ab5",
+          "elevation": 3.6836917563527827,
+          "absoluteEye": 5.338
+        },
+        {
+          "version": "after",
+          "sha256": "22ab80ad3ed435e28a7f971c29534e3e146a2a27b897e4a52ca59b483ffdff51",
+          "elevation": 3.6836917563527827,
+          "absoluteEye": 5.338
+        }
+      ]
+    },
+    "streets-ak/lilac31-4x": {
+      "name": "Lilac Court, blue panels and the southern entrance · 4×",
+      "targets": [
+        "w172667516"
+      ],
+      "cameraBlock": "B776",
+      "status": "Zoom control",
+      "note": "Embedded original in the sales brochure created on 12 February 2020. Match white fascia steps, tall lights over the blue panels and the stair recess. The garage site plan places 31–36 on the southern block. Parked cars can change. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2261.219,2014.892],
+        "view": [2272.1967071266236,2015.5919616004353],
+        "heading": 93.64836,
+        "pitch": 0.12315,
+        "rollDeg": -1.586,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,682],
+        "eyeHeight": 1.6543082436472174,
+        "eyeY": 5.338
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93ccd6eee4f3d330a385ef796aedf0b41c37ee9863d2b4e76c6983bb98b6e304",
+          "elevation": 3.6836917563527827,
+          "absoluteEye": 5.338
+        },
+        {
+          "version": "after",
+          "sha256": "d63d2aac65fe71b774a3763f48e92c17329545de361632bdd7bf56f044c6753d",
+          "elevation": 3.6836917563527827,
+          "absoluteEye": 5.338
+        }
+      ]
+    }
+  }
+}

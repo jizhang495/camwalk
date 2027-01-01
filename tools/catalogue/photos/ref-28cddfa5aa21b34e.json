@@ -1,0 +1,49 @@
+{
+  "id": "ref-28cddfa5aa21b34e",
+  "url": "https://www.onthemarket.com/details/19367904/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19367904/1627991079/image-27-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "28cddfa5aa21b34e95a35757f4f3b510cb44060f8e0e0acf559deca8e0e77ad9",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/salt-aerial": {
+      "name": "Salt Hill · entrance court and roof",
+      "targets": [
+        "w179425609"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Oblique aerial comparison, approximately eleven metres above the gravel drive. Check the hip geometry, chimney, broad eaves and inset entrance. Camera estimate from the estate photograph, registered to the corners and heights of the 2022 EA composite. The capture date is not stated. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2183.75193,2576.96775],
+        "view": [-2177.4328251239117,2585.9715777174206],
+        "heading": 144.93789,
+        "pitch": -0.29412,
+        "rollDeg": 0.41777,
+        "vfov": 48.7953,
+        "zoom": 1.6917473918127295,
+        "viewSize": [1024,683],
+        "eyeHeight": 11.348177837982181,
+        "eyeY": 24.52992
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9266c48575e7496206ae71eb86983163c2a8731fcada9a251f430c5c7d982df9",
+          "elevation": 13.18174216201782,
+          "absoluteEye": 24.52992
+        },
+        {
+          "version": "after",
+          "sha256": "f8d5c1a9f6dfbf1b545fec68fce872867ab34fd1ab5c359907dbb105f8cc435d",
+          "elevation": 13.18174216201782,
+          "absoluteEye": 24.52992
+        }
+      ]
+    }
+  }
+}

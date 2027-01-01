@@ -1,0 +1,52 @@
+{
+  "id": "ref-9ff77f2f56516762",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/b5b2f4a75/83318474/b5b2f4a7547f7217b800ea37ce7e0408_max_656x437.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/fab6cfdf-6af7-49e3-9953-ae602dc9b551"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "863951562d29f0170a0f385d75ff7a94795ef65a1790f38699ae812eea508485",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ay/chesterton211": {
+      "name": "Chesterton High Street, No. 211 and the footpath to the north",
+      "targets": [
+        "w135752230",
+        "w135752224"
+      ],
+      "context": [
+        "w4678994"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The 2020 sale history shows the path between the two eaves heights. A raised or perspective-corrected camera fits both feet of the walls and the visible rooflights. The effective eye is 3.88 m above the surveyed terrain. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1842.293,-1604.55919],
+        "view": [1833.860704246145,-1611.6229275602097],
+        "heading": 309.952922,
+        "pitch": 0.00656,
+        "vfov": 44.020029,
+        "zoom": 1.8982456211591685,
+        "viewSize": [655,437],
+        "eyeHeight": 3.9139997901916503,
+        "eyeY": 6.314
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15aa3445beb0603f454d3ea7f7435e85aac63123ae5227646dab5fe7bd2681f1",
+          "elevation": 2.4000002098083497,
+          "absoluteEye": 6.314
+        },
+        {
+          "version": "after",
+          "sha256": "66972a2be6412b7271dfbcf84643b11cbc37b4b25d58dfd84100575c5507ec3d",
+          "elevation": 2.4000002098083497,
+          "absoluteEye": 6.314
+        }
+      ]
+    }
+  }
+}

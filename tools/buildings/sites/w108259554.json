@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "16 Scotland Road",
+      "address": "16 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6847cdeb-0e7e-4599-a4f6-2ba8c47b176c",
+      "windows": "Right end of the group in the 25 May 2022 listing photo of No. 18. White horizontal boarding and two wide bands of windows sit between brown brick fins. The original building presented a blank lower storey to the drive."
+    }
+  ],
+  "issues": [
+    "The two-storey model and its separate stack gave way to a three-storey end house. The EA TL4555 roof profile rises to about 10.6 m at the rear. The parked car hides the entrance, so its colour and division from the garage are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-ba922f13cac51612#streets-al/scotland-18"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-6f680f66a106d75c",
+  "url": "https://moviemakers.guide/wp-content/gallery/anstey-hall/hall_4.jpg",
+  "aliases": [
+    "https://moviemakers.guide/anstey-hall/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7d1107723e72b2442c4d059244ad54e282b8ab91f4ed649c39cd28a3c7f9b4e5",
+  "width": 800,
+  "height": 532,
+  "views": {
+    "streets-aw/ansteygarden": {
+      "name": "Anstey Hall south garden front",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "The garden elevation has a curved two-storey bow, balustrade, narrow sash lights and recessed doorway between the wings. Historic England corroborates the 1909 work. Exact date and photographer unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-520.495,3479.855],
+        "view": [-524.7866794925736,3469.7267480712107],
+        "heading": 337.036,
+        "pitch": 0.18401,
+        "rollDeg": 1.181,
+        "vfov": 48.849,
+        "zoom": 1.6896420989165675,
+        "viewSize": [800,532],
+        "eyeHeight": 1.5485461561679799,
+        "eyeY": 13.428
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f33b82a156b14168251714599f075eb55c09c47f91ff08ea7927831030a7cb9b",
+          "elevation": 11.879453843832021,
+          "absoluteEye": 13.428
+        },
+        {
+          "version": "after",
+          "sha256": "950e53ec5be780f2abd496ac5924d5ec92d4d53a8d983bd7327dc186c9a1aea8",
+          "elevation": 11.879453843832021,
+          "absoluteEye": 13.428
+        }
+      ]
+    }
+  }
+}

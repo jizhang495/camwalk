@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "79 Barton Road",
+      "address": "79 Barton Road, Cambridge",
+      "source": "https://capturingcambridge.org/newnham/barton-road/79-81-barton-road/",
+      "windows": "The local history places the construction of nos. 79 and 81 together. The adjoining house’s entrance is visible by the party wall in the north elevation for no. 81."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b15942/Drawing%20Pack%203%20Mar%2003rd-Mar-2021%2010.00%20Planning.pdf?T=9#page=6",
+      "description": "Greater Cambridge Planning Committee, 3 March 2021. The drawing labelled EX(400) shows the door and white double light over the entrance at 79 next to those at 81."
+    }
+  ],
+  "issues": [
+    "The study of no. 79 previously put its entrance at the east end. The corrected position follows the shared front elevation. The bay at the east end mirrors that of no. 81 and is an estimate. The earlier measured rear wing is retained.",
+    "The brick, joinery, paving and hedge are estimates. No public entry."
+  ],
+  "lastVerified": "2026-12-31"
+}

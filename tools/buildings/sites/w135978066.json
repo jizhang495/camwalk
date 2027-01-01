@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Green Dragon",
+      "address": "5 Water Street, Chesterton, Cambridge CB4 1NZ",
+      "source": "https://greendragoncambridge.co.uk/",
+      "windows": "Two canted sash bays flank the green entrance below the projecting upper floor. A third ground-floor window and another door face the bridge to the right of the sign. Three dormers face Water Street."
+    },
+    {
+      "name": "Adjoining houses",
+      "address": "7–11 Water Street, Chesterton",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126024",
+      "windows": "The same tiled roof and projecting upper floor continue east above paired carriage doors and dark-framed sashes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6754242",
+      "photographer": "N Chadwick",
+      "date": "2019-12-01",
+      "description": "The rendered west gable, external chimney and dark gate. The oblique view also shows the private houses and the closed red carriage doors. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://greendragoncambridge.co.uk/",
+      "description": "The operator’s page, updated on 29 October 2026, confirms the riverside garden and Lebanese food. The gallery shows the counter, inglenook, old timber framing, glazed entrance screen and leather benches. Images IMG_38581 and IMG_38651 show picnic tables, a low rail and the willow by the Cam. The photos are undated."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/green-dragon-cambridge-131498",
+      "description": "The gallery and 17 August 2026 entry confirm the two seating areas divided by the central fireplace. The riverside garden is across Water Street from the pub, separate from the walled rear garden."
+    }
+  ],
+  "issues": [
+    "The mapped commercial outline includes the private houses at 7–11. The original closed display repeated across both parts. The model retains green joinery, pendant lighting, framed pictures and soft seating in the pub only.",
+    "The kitchen banner appears in August 2024, after the September 2023 photograph. The operator still advertises the same food. The banner, flowering baskets and furniture may move, and their artwork is approximate.",
+    "The Environment Agency roof survey sits a few metres east of the mapped row. The model follows the mapped frontage. The central stack, gables and rear returns use estimated heights. The dwelling openings and rear elevations are less certain.",
+    "The bridge and street comparisons line up the bays, dormers and jettied upper floor. Tile colour and foliage vary. The parked car on w43666131 is illustrative. A second car would narrow the western approach.",
+    "The door between the bays is widened and the steps reduced to a low threshold for walking. The seating, hearth and counter positions are estimates. The second door, service areas and houses stay closed. The rear walled patio is omitted. The river garden follows w223417015, with tree stems set back from the bank and paths."
+  ],
+  "photoViews": [
+    "geograph-7658883#streets-u/greendragon-water",
+    "geograph-7853272#streets-u/greendragon",
+    "geograph-7853272#streets-u/greendragon-4x"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-f72f1c786e2b8ce9",
+  "url": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d2e648b06d4434d12734539b60972cf7b11adb929c4b7bd306145611be622bd5",
+  "width": 1508,
+  "height": 850,
+  "views": {
+    "streets-av/bridle-paddock": {
+      "name": "12 Bridle Way, Grantchester",
+      "targets": [
+        "w201629955",
+        "w201629952"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Front cover photograph of No. 12, PDF dated 24 May 2016. Estimated eye from the driveway, aligned on the left gable, shared stack, enclosed porch and dormer. The eastern neighbour is only partly visible. Camera and architecture reference only. The capture date is not recorded. Check heights against the 2022 EA composite.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2061.13664,2518.78044],
+        "view": [-2062.9676868726324,2507.933907496466],
+        "heading": 350.41801,
+        "pitch": 0.16073,
+        "rollDeg": 0.27064,
+        "vfov": 43.48012,
+        "zoom": 1.9242901748274237,
+        "viewSize": [754,425],
+        "eyeHeight": 1.440716632547371,
+        "eyeY": 13.52741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e89b5b21866f8b5f9c118f07fec182578ea7be98f40001faa87d42758438c10f",
+          "elevation": 12.086693367452629,
+          "absoluteEye": 13.52741
+        },
+        {
+          "version": "after",
+          "sha256": "6b3b30c139d7c062f4dcd452786b12614435b231afcfef3efcfb50d453edb13d",
+          "elevation": 12.038465235052112,
+          "absoluteEye": 13.52741
+        }
+      ]
+    }
+  }
+}

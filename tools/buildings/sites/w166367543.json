@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e6ac5dee-2f08-4ec9-a129-149db647bf81",
+      "date": "2020-01-21",
+      "description": "Rightmove sale archive for 2a Leys Road, listed January 2020. Capture date from EXIF. A long low garage gable with an inset round light and pale pierced screen. The offset porch and wider house behind share warm buff brick and dark tiles."
+    },
+    {
+      "url": "https://plota.co.uk/application/kb14jlxv",
+      "description": "Plota nearby applications list cites 20/04007/HFUL for side and front work at No. 2A, approved in November 2020. The photograph predates the application."
+    }
+  ],
+  "issues": [
+    "The former two-storey street wall occupied the garage. Its door faces the courtyard. The porch sits between two roof levels. There is no reliable survey height pair. The screen pattern, upper roof junction, side lights and hidden rear are approximate. Any work since the photograph remains unverified."
+  ],
+  "photoViews": [
+    "ref-48c119b8eba2a113#streets-au/leys-2a"
+  ]
+}

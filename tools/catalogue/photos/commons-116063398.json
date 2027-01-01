@@ -1,0 +1,90 @@
+{
+  "id": "commons-116063398",
+  "url": "https://commons.wikimedia.org/wiki/File:Christian_Science_Church,_Panton_Street,_Cambridge.jpg",
+  "page": 116063398,
+  "photographer": "Smb1001",
+  "date": "2022-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "originalSize": [4032,3024],
+  "sha256": "57e3d61725f69bd195b9138fc9c65c9262901e0269e9dc4749395f917dc97d48",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Christian_Science_Church%2C_Panton_Street%2C_Cambridge.jpg/1280px-Christian_Science_Church%2C_Panton_Street%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou07": {
+      "name": "Christian Science Church, Panton Street, Cambridge",
+      "targets": [
+        "w172026946",
+        "w172026893"
+      ],
+      "context": [
+        "w4040782"
+      ],
+      "cameraBlock": "B682",
+      "fit": "estimated",
+      "archivePos": [514.86,919.212],
+      "note": "East footway of Panton Street at the raised entrances. Looking west to the 1866 church at no. 58, with no. 60 on the left. Matched to the shoulders, gable, sills and projecting porch. Forecourt and lens less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [519.05,915.01],
+        "view": [508.42382276437274,917.8533004338336],
+        "heading": 255.02,
+        "pitch": 0.1826,
+        "vfov": 40.52,
+        "zoom": 2.078813418822249,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.815891041652328
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bd2797ad8b0b5c29171aeee5b323870c602d3b40ad8eb38bec1bc6fc75d5e86",
+          "elevation": 6.195891041652328
+        },
+        {
+          "version": "after",
+          "sha256": "0fb951d9b422c6426694695f0171fdfddb7bc848d30a54f5d8e3169db24fdf51",
+          "elevation": 6.195891041652328,
+          "absoluteEye": 7.815891041652328
+        }
+      ]
+    },
+    "streets-o/ou07-4x": {
+      "name": "Christian Science Church, Panton Street, Cambridge · 4×",
+      "targets": [
+        "w172026946"
+      ],
+      "cameraBlock": "B682",
+      "status": "Zoom control",
+      "archivePos": [514.86,919.212],
+      "note": "Same east pavement position. Aim at the dated stone, stepped triplet and porch arch of the church. This is the zoom control for page 116063398.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [519.05,915.01],
+        "view": [508.45572821558324,917.9699671210863],
+        "heading": 254.39,
+        "pitch": 0.2271,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.815891041652328
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "303023b89db9062ed5d322d06a69f158af0ba685966404c26660cf374686e198",
+          "elevation": 6.195891041652328
+        },
+        {
+          "version": "after",
+          "sha256": "422454fbc9744b91fc8ae8e51c73aae9862f5d0b1f7373f6ee095075cd866e92",
+          "elevation": 6.195891041652328,
+          "absoluteEye": 7.815891041652328
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Short western half beyond the gravel drive",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf#page=2",
+      "windows": "The 7.1 m front and shallow 7.7 m plan stand under one ridge with the adjoining wider house. The Environment Agency composite gives 5.6–7.5 m for this half. The first shoulder of the roof is visible beyond the lawn in the rear garden view at No. 38."
+    },
+    {
+      "name": "No. 40 and its neighbour",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 40 photograph linked with the 4 October 2011 transaction shows peach-coloured render, casements, a white door hood and a low brick wall. A long drive passes the free end of the house."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "38 Carisbrooke Road",
+      "address": "38 Carisbrooke Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5b614009-0f48-42f6-a0df-6e7d47d22642",
+      "windows": "The haart listing from November 2020 includes the street elevation beside the picket fence. A tiled slope runs down over the white living-room wall. The entrance steps back at the right under a high small light beside the brick return. The garden view shows a low glazed extension."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge is about 7.0 m above local ground. A lower return between 2 and 3 m beyond the principal outline is consistent with the conservatory."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Photo identification follows the archive address and mapped pair. The marker in the listing is approximate. Door recess, conservatory depth and roof edges are estimates. No private access is added."
+  ],
+  "photoViews": [
+    "ref-24394f2d86e002bf#streets-ao/caris38",
+    "ref-68da10862d48e9da#streets-ao/caris40"
+  ]
+}

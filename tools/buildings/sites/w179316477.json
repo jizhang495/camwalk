@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Granary, Anstey Hall Barns",
+      "source": "https://david-miller.co.uk/projects/anstey-hall-barns/",
+      "windows": "Two high windows and a taller third light face the east drive. A pair of rainwater pipes breaks up the weathered vertical boarding."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-5_01.jpg?fit=768%2C512&ssl=1",
+      "photographer": "Agnese Sanvito",
+      "description": "The low folded metal roof rises behind a straight gutter. The higher southern end, standing seams, three openings and board spacing are visible in the completed east elevation."
+    },
+    {
+      "url": "https://david-miller.co.uk/news/17th-century-barn-conversion-complete/",
+      "description": "David Miller Architects announced the completed barn conversions on 15 June 2017. The architect’s gallery records the built surfaces and openings."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=18",
+      "description": "The Granary sales plan, pp. 18–19, gives a 15.50 by 5.90 m main room with a curved ceiling. The earlier west and central ranges remain one storey high."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s25323/14-0159-FUL%20-%20layout%202.pdf",
+      "description": "The 2014 planning layout shows the turns in the former yard. Use this for orientation only. Completed photographs and the Environment Agency 1 m surface model take precedence."
+    }
+  ],
+  "issues": [
+    "A brick block three storeys high previously occupied the east drive. The new profile uses the architect’s straightened photograph for the sweep at the eaves and the Environment Agency surface model for the older ridges. The curve, return windows and raised end are estimates.",
+    "Keep the glass link and garden doors private. The drive on w958912013 remains open."
+  ],
+  "photoViews": [
+    "ref-b6ab59616950ae7c#streets-aq/granaryeast",
+    "ref-b6ab59616950ae7c#streets-aq/granaryeast-4x"
+  ]
+}

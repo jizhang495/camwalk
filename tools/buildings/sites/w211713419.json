@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Fen Ditton Village Hall",
+      "address": "3 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.geograph.org.uk/photo/6590356",
+      "windows": "John Sutton, 2 September 2020. Four openings with red segmental heads, white transoms and obscured lower panes. The gabled door faces the approach at an angle. The stone records the former Church of England Hall and the 1913 subscription."
+    },
+    {
+      "name": "Fen Ditton Village Hall",
+      "address": "Church Street, Fen Ditton",
+      "source": "https://fenditton-pc.gov.uk/the-parish/village-hall/",
+      "windows": "The parish still lists four forecourt spaces, cycle stands and a public noticeboard. The current hall has a large main room and a smaller meeting room upstairs."
+    }
+  ],
+  "issues": [
+    "The generic three-storey red building with sash windows obscured the low gault hall, dark tiled roof, angled gabled entrance and gravel forecourt on w3702285. The 2006 conservation appraisal and 2020 photograph agree on the four red arches. The roof height follows the Environment Agency 1 m TL4560 survey. Porch depth, rear elevation, planting and noticeboard contents are estimates. https://fenditton-pc.gov.uk/wp-content/uploads/simple-file-list/Other-Documents/Reports/Fen_Ditton_Conservation_Area.pdf#page=18",
+    "The venue lists a dance studio refurbishment in 2022. Preserve the closed doors and obscured lower glass. Curtains, beams and lights beyond the transoms are inferred. No later dated exterior view confirmed a change to the entrance or window pattern. https://www.hallshire.com/halls/view/7007/the-fen-ditton-church-hall-cb5-8su"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "geograph-6590356#streets-z/ditton-village-hall",
+    "geograph-6590356#streets-z/ditton-village-hall-4x"
+  ]
+}

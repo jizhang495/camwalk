@@ -1,0 +1,62 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Green End Road",
+      "source": "https://www.geograph.org.uk/photo/4958059",
+      "windows": "The standing seams on the copper roof converge at a small cross. Tall white openings wrap around the brick corners. There is lettering on the face between the first two openings from the left."
+    },
+    {
+      "name": "Entrance from the lawn",
+      "source": "https://www.eangliamethodist.org.uk/chesterton",
+      "windows": "The glazed foyer sits under a dark, narrow canopy. The adjoining flat-roofed hall has three large windows and two round wall lights. A second set of letters faces the Ashfield Road lawn."
+    },
+    {
+      "name": "The Octagon",
+      "source": "https://www.chestertonmethodist.org.uk/octagon.htm",
+      "windows": "A circle of blue chairs, timber roof ribs, pendant lights and a wooden cross are visible through the glazing. The organisation describes this space as approximately 12 m across."
+    },
+    {
+      "name": "Smaller rooms",
+      "source": "https://www.chestertonmethodist.org.uk/smallhall.htm",
+      "windows": "The official photographs show noticeboards, pale roller blinds, white walls and a dark resilient floor."
+    }
+  ],
+  "issues": [
+    "The 2016 photograph predates refurbishment. The contractor and Methodist District photographs guide the entrance, the small hall and the dark fascia. The estimate for the copper roof follows the measured height and mapped corners.",
+    "The lawn, low timber rail and path follow the district photograph. Later proposals for a gravel garden and seating have no confirmed completion date in the sources reviewed. They have been omitted.",
+    "The seating is one of several arrangements shown by the church. The rear windows, foyer, ancillary rooms and their fittings are estimated. Access to booked rooms is kept closed between services and activities."
+  ],
+  "references": [
+    {
+      "url": "https://3gcc.co.uk/project/chesterton-methodist-church/",
+      "description": "The contractor shows the canopy, the glazed door and steelwork with paving between the two main volumes."
+    },
+    {
+      "url": "https://www.chestertonmethodist.org.uk/roomhire.htm",
+      "description": "The church dates the major refurbishment to 2017 and describes the three bookable rooms."
+    },
+    {
+      "url": "https://www.chestertonmethodist.org.uk/chapel.htm",
+      "description": "The separate small chapel has light walls, seating and pendant fittings."
+    },
+    {
+      "url": "https://standrews-chesterton.org/wp-content/uploads/2025/02/Chesterton-News-March-2025-to-May-2025.pdf#page=6",
+      "description": "Chesterton News, spring 2025, reports the garden proposals and fundraising."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA 1 m composite, TL4560. The octagonal roof rises through 7.5 m, the entrance wing sits near 3.3 m and the chapel rises a little over 4 m."
+    }
+  ],
+  "photoViews": [
+    "geograph-4958059#streets-ap/chesterton-methodist-east",
+    "geograph-4958059#streets-ap/chesterton-methodist-east-4x",
+    "ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west"
+  ]
+}

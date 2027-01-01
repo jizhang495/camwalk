@@ -1,0 +1,49 @@
+{
+  "id": "ref-4ccfe3cd8107fce5",
+  "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ccfe3cd8107fce5e4ac3944aeade773e9c6ea185e54daf44154fb3f7c5c8e45",
+  "width": 3948,
+  "height": 2282,
+  "views": {
+    "streets-ap/ou04-giants": {
+      "name": "Newmarket Road at the 230 junction",
+      "targets": [
+        "w171931858"
+      ],
+      "context": [
+        "w171931899"
+      ],
+      "cameraBlock": "B414",
+      "fit": "estimated",
+      "note": "Railpen consultation display, June 2024 p. 3 lower left, original embedded JPEG. Alternate across the junction to the profiled metal return and the side entrance to No. 230. Former branding is unconfirmed. Camera and lens estimated. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1786.244,-612.832],
+        "view": [1797.1849985211097,-611.6942164700284],
+        "heading": 95.937,
+        "pitch": 0.09025,
+        "rollDeg": 0.508,
+        "vfov": 41.7,
+        "zoom": 2.0147045397506798,
+        "viewSize": [1200,694],
+        "eyeHeight": 1.4372267745733218,
+        "eyeY": 8.293
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab906914197a79dd21b007e6d9311846422ec2cfc3ffe90d50aed068dc0baa7d",
+          "elevation": 6.855773225426677,
+          "absoluteEye": 8.293
+        },
+        {
+          "version": "after",
+          "sha256": "abbfe333c18e9504849a0e836d02155c318b04f3616679caada806983018e185",
+          "elevation": 6.855773225426677,
+          "absoluteEye": 8.293
+        }
+      ]
+    }
+  }
+}

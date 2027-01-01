@@ -1,0 +1,54 @@
+{
+  "id": "ref-b9cd18ba343a3a4b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c4a0f75c-cc05-4a04-a136-a509f53c940a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/350835175/97763663/3508351755262481db124268172e5865.jpg"
+  ],
+  "photographer": "Duncan Andison",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0581408641a4306d17bb405befe80393a6da19242422a3ebdf95bf93edddd0b6",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-az/chief87": {
+      "name": "Chieftain Way · kink in the four roofs at 85–89A",
+      "targets": [
+        "w869928408",
+        "w869928407",
+        "w869928406",
+        "w869928405",
+        "w206161543",
+        "w869928409"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Unaltered property photograph from the public sales archive. EXIF credits Duncan Andison of takenfromthetop.com. Modification 26 September 2020. No exposure date. Fit to the four thresholds, gutter heights, rainwater pipes and central chimney. Small portions only of the neighbouring ends at 20 Central Avenue and 91 Chieftain Way. Later photograph of 89 takes precedence for planting and furniture. No redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [128.534766,-3408.771809],
+        "view": [129.24959067671298,-3397.7950596778387],
+        "heading": 176.274062,
+        "pitch": 0.184996,
+        "vfov": 47.245022,
+        "zoom": 1.7544628308888977,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6700022293463928,
+        "eyeY": 8.520741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5e1ac1773c0140ce64ebe661bf3eee52973fdc010ea001c20f32de88e1686464",
+          "elevation": 6.8507387706536065,
+          "absoluteEye": 8.520741
+        },
+        {
+          "version": "after",
+          "sha256": "15cb069e03f625cbb96a4373f7061af4a9c479ae885451c18a09a2c2e3ea71e4",
+          "elevation": 6.8507387706536065,
+          "absoluteEye": 8.520741
+        }
+      ]
+    }
+  }
+}

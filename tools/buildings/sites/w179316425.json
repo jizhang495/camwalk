@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garages at Merton House",
+      "source": "https://www.geograph.org.uk/photo/6413637",
+      "windows": "Light double doors with dark strap hinges beneath a weathered sheet roof. Number plaques on the corner identify the open drive to Nos. 17 and 19."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6413637",
+      "description": "John Sutton, 14 March 2020. Oblique view from Broadway along the gravel drive, past an open pair of iron gates and a short row of white garage doors. The two gables and the porch of No. 19 are visible."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s63183/2269%20-%20Grantchester.pdf#page=1",
+      "description": "The council report identifies Merton House Cottage as a purpose-built lodge within the grounds. Its proposed alterations concerned the western side."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=10",
+      "description": "South Cambridgeshire District Council, 1999. The street plan and sketch show three sets of garage doors beside the drive to the lodge."
+    }
+  ],
+  "issues": [
+    "The earlier control puts a large sash window in each face of the garage. The photograph and council drawing show a low sheet roof over three pairs of boarded doors.",
+    "The service track on the map runs farther south than the entrance in the photograph. Both gate leaves stand open against the sides, leaving the mapped track clear.",
+    "The reverse elevations and the wall beyond the gate are estimates. All private doors stay closed."
+  ],
+  "photoViews": [
+    "geograph-6413637#streets-av/grantlodgecourt",
+    "geograph-6413637#streets-av/grantlodgecourt-4x"
+  ]
+}

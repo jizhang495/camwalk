@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81fdd9ac-07be-49f7-87a4-f42528ed5788",
+      "description": "Rightmove, March to May 2026 listing. Although indexed as 63 Highworth Avenue, photograph 17 shows No. 65 on the wall. Photographs 15 and 16 show the side entrance, four mailboxes, plain buff gable, timber frames and a canopy down the west flank. Exposure date unstated."
+    },
+    {
+      "url": "https://www.streetlist.co.uk/cb/cb4/cb4-2/highworth-avenue",
+      "description": "Streetlist for Highworth Avenue includes the flat addresses at No. 65. The adjacent No. 63 remains a separate house."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g2992/Public%20reports%20pack%2005th-Apr-2017%2011.30%20Planning.pdf#page=92",
+      "description": "Cambridge City Council, 5 April 2017, application 16/1970/FUL. Sections 2 and 8 describe the replacement dwelling at 1 Leys Road, its separate four-flat building, 2.4 m step in the frontages, side entrance, roof heights and relationship to No. 63."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g2992/Public%20reports%20pack%2005th-Apr-2017%2011.30%20Planning.pdf#page=91",
+      "description": "Cambridge City Council, 5 April 2017, item 7. The Chantries site description and section 8 place a large detached house beside the end of Highworth Avenue. Section 8.19 identifies the windows of No. 63 across the boundary."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9f347661-2377-41af-9936-36c26638b86b",
+      "description": "Rightmove sale archive for 3 Leys Road, listed October 2009. Exposure date unstated. From the adjoining frontage only part of the boundary appears. The longer side elevations are hidden."
+    }
+  ],
+  "issues": [
+    "The old outline gave one continuous villa. The recent gable and side entry match the four-flat building, so two separate footprints replace it here. The flats use the 4.0 m and 8.4 m design heights with photo adjustments. The larger house uses its 5.2 m and 8.8 m design heights and the Environment Agency 2022 samples of 5.6 m and 8.3 m. Set-outs, rear returns, dormer placement and most details of the main house remain estimates. Both buildings are private."
+  ],
+  "photoViews": [
+    "ref-4100527ea2460cfd#streets-aw/highworth-65"
+  ]
+}

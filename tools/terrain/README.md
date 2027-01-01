@@ -41,7 +41,7 @@ the affected layers in the order shown above.
 ## Survey and river level
 
 The Environment Agency's 2022 bare-earth composite supplies 1 m cells in
-British National Grid tiles TL4055, TL4555, TL4060 and TL4560. The build
+British National Grid tiles TL4050, TL4550, TL4055, TL4555, TL4060 and TL4560. The build
 inverts the [CamWalk projection](../../client/src/geo/README.md) and uses
 [OSTN15](https://github.com/OrdnanceSurvey/os-transform) through PROJ to
 transform longitude and latitude to EPSG:27700. The game ships neither
@@ -86,7 +86,7 @@ We make two local compromises for the single water surface.
 
 | Area | NW corner (x, z) | SE corner (x, z) | Spacing | Samples |
 | --- | --- | --- | --- | --- |
-| Cambridge | −3344, −3632 | 3264, 2720 | 16 m | 414 × 398 |
+| Cambridge | West and north bounds less 416 m | East and south bounds plus 416 m | 16 m | Rounded out to the grid |
 | Centre | −512, −512 | 432, 400 | 4 m | 237 × 229 |
 | Mill Pond, Silver Street and Queens’ | −312, 108 | −36, 372 | 2 m | 139 × 133 |
 | Mill Lane station | −112, 264 | −96, 284 | 1 m | 17 × 21 |

@@ -1,0 +1,52 @@
+{
+  "id": "ref-3b54ef33605bf63b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7f47219f-fc8f-4fa2-a949-e5ccebda5795",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/27dd8ddf6/173190833/27dd8ddf67a2df2b892c65aca9e6c39a_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e0d8cab1849af4b22467520ef3505bf1c742148f43d965bdfb543770692cc089",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-al/scotland-24": {
+      "name": "24 Scotland Road, Chesterton",
+      "targets": [
+        "w880925896",
+        "w880925897"
+      ],
+      "context": [
+        "w43666130",
+        "w108259567"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Closer view of the blue door and face brick. Photography date unknown. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1542.0803,-1581.0902],
+        "view": [1544.679587741269,-1570.4017153909413],
+        "heading": 166.3318,
+        "pitch": 0.1775,
+        "vfov": 82.9479,
+        "zoom": 0.8681003734092394,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.569999923706055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15e2a13d9310543fedf6fa13efb9cf76b0477c476010d369c881153fe987c0bd",
+          "elevation": 2.949999923706055
+        },
+        {
+          "version": "after",
+          "sha256": "24d31d8f47ce3bf78ec694782607ded121bbeac6d21e09e8d1bdc23a6cba3b28",
+          "elevation": 2.949999923706055,
+          "absoluteEye": 4.569999923706055
+        }
+      ]
+    }
+  }
+}

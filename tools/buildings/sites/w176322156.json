@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, parking court",
+      "source": "https://www.onthemarket.com/details/20742895/",
+      "windows": "The open recess immediately beside No 32 is under the same tile slope. A short window and light door face the parking court. The 1 m surface shows a ridge near 7 m."
+    }
+  ],
+  "issues": [
+    "The photograph is undated. The depth of the open porch and position of the bin are estimates. The garden side is inferred from the council photographs. The private door remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=23",
+      "description": "Cambridge City Council tree report, December 2010. The green has low brick garden walls, short gates and roof windows set into the tiled slopes. The plan appears on page 21."
+    }
+  ],
+  "photoViews": [
+    "ref-0e3459fcea01418a#streets-aj/colwynclose",
+    "ref-0e3459fcea01418a#streets-aj/colwynclose-4x"
+  ]
+}

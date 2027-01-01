@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "286 Cherry Hinton Road",
+      "source": "https://www.onthemarket.com/details/9892326/",
+      "windows": "Pale roughcast, dark timbered gable over a bay, hipped tiled roof, green entrance and low garage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/9892326/1357210555/image-0-1024x1024.jpg",
+      "description": "Sales view from the garden of No 286, with the garage and the west return of Falconhurst on the left, and part of No 284 on the right."
+    }
+  ],
+  "issues": [
+    "The 2019 height survey supports the projecting gable and separate low garage missing in the baseline. The hipped roof, recessed entrance and garden are matched to the last photographed dwelling.",
+    "Replacement was approved under 22/05304/FUL. The July 2026 submission concerns pre-start conditions and does not confirm completion. See https://democracy.cambridge.gov.uk/documents/s63412/22-05304-FUL%20286%20Cherry%20Hinton%20Road.pdf and https://planning.org.uk/app/179/THJAQHDXK3M00.",
+    "Garage limits, lower windows behind the shrubs and rear rooms are estimated. House and garage remain closed."
+  ],
+  "photoViews": [
+    "ref-b2c3b9c0bc5bfd93#streets-al/hinton286"
+  ]
+}

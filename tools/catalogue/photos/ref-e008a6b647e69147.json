@@ -1,0 +1,47 @@
+{
+  "id": "ref-e008a6b647e69147",
+  "url": "https://opwildlife.wordpress.com/wp-content/uploads/2018/11/img_0739.jpg",
+  "date": "2018-11-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0c6e260b10af5511d29b130870c51db87879be289bbcf16c107c6378638887e2",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-ae/opbank": {
+      "name": "Ring Fort Road · Wildflower Bank and school railings",
+      "targets": [
+        "w8066472",
+        "w594643454"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Original from https://opwildlife.wordpress.com/2018/11/29/the-sign-has-been-installed-at-the-wildflower-bank-%F0%9F%8C%B8%F0%9F%A6%97%F0%9F%90%9C%F0%9F%8C%BC/ . iPhone 8 with 3.99 mm lens. View from the public verge towards the sign, gate and railings. Heights and sign location estimated from the post separation and path behind. The board carries original simplified wildlife illustrations.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-67.685,-3314.602],
+        "view": [-78.68348161700979,-3314.7847624696096],
+        "heading": 270.952,
+        "pitch": -0.07451,
+        "vfov": 49.359,
+        "zoom": 1.6698620471762071,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.109870154261591,
+        "eyeY": 8.368
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4d37dd20b4bcbcf398e463a1585bab9ce70e6368e29fe7ff785a207d9cc7a65d",
+          "elevation": 7.258129845738409,
+          "absoluteEye": 8.368
+        },
+        {
+          "version": "after",
+          "sha256": "2d54b7ecaf9b858a386c12a516bc2d82547d806ff93f0beb2ddc922d37b92b7a",
+          "elevation": 7.258129845738409,
+          "absoluteEye": 8.368
+        }
+      ]
+    }
+  }
+}

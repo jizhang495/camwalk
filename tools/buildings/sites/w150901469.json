@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Outbuilding beside Maris House",
+      "source": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=23",
+      "windows": "The photograph of Maris House shows a low tiled roof over buff brick just beyond the gate. The street wall is largely hidden."
+    }
+  ],
+  "issues": [
+    "The 2016 site plan shows this small range adjoining the longer Church Farm Offices. The taller Environment Agency returns continue into the courtyard beneath a tree crown. The lower roof returns near the gate support a single storey. The rear lights and roof covering are estimates. https://eprints.oxfordarchaeology.com/3143/1/CAMMLT16_Report_1919_LR_.pdf#page=19",
+    "The garage proposed for demolition in 2024 was in the north-east corner of the Maris House site. This mapped range is south-east of the house. No garage or replacement carport has been inferred. https://democracy.cambridge.gov.uk/documents/s66240/24-01362-LBC%201%20Maris%20Lane.pdf#page=2"
+  ]
+}

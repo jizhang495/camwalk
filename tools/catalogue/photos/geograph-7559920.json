@@ -1,0 +1,96 @@
+{
+  "id": "geograph-7559920",
+  "url": "https://www.geograph.org.uk/photo/7559920",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/07/55/99/7559920_a91e4dbb_1024x1024.jpg"
+  ],
+  "photographer": "Mr Addlepated",
+  "date": "2023-08-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f0dc031f41ad0077e148b0ad7390ed30562adef30a542dc852627dd2e86fe510",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-t/leyslane": {
+      "name": "The Leys playing fields approach towards Latham Road",
+      "targets": [
+        "w4040838"
+      ],
+      "context": [
+        "w171231608",
+        "w4040837"
+      ],
+      "cameraBlock": "B750",
+      "fit": "estimated",
+      "note": "Looking north-northeast up the access towards Latham Road. Fit TL44855677 to the vanishing point, bay ends, fencing and lane width. The pavilion lies behind the camera. Foliage, parking and markings are date-dependent.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [15.49,1534.82],
+        "view": [20.552197632622367,1525.0540307634994],
+        "heading": 27.4,
+        "pitch": -0.0198,
+        "rollDeg": 0.18,
+        "vfov": 50.55,
+        "zoom": 1.625127706403149,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6431861340999614,
+        "eyeY": 7.44
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63922e04488273aac5b4841395f32ee7aa2ac698ed7c5b7d393bef0bcfc335d1",
+          "elevation": 5.796813865900039,
+          "absoluteEye": 7.44
+        },
+        {
+          "version": "after",
+          "sha256": "20ff4f35e2149e0a88a15b1408b55738c3e8291a05cedba5071ac23744216a54",
+          "elevation": 5.796813865900039,
+          "absoluteEye": 7.44
+        }
+      ]
+    },
+    "streets-t/leyslane-4x": {
+      "name": "The Leys playing fields approach towards Latham Road · 4×",
+      "targets": [
+        "w4040838"
+      ],
+      "context": [
+        "w171231608",
+        "w4040837"
+      ],
+      "cameraBlock": "B750",
+      "status": "Zoom control",
+      "note": "Check lapped fences, contiguous parking line, hump and shaded canopy. The service way remains clear.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [15.49,1534.82],
+        "view": [19.664017754819056,1524.6426930977564],
+        "heading": 22.3,
+        "pitch": -0.021,
+        "rollDeg": 0.18,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6431861340999614,
+        "eyeY": 7.44
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dee99599acc9201a67d9a98c35fb1d0a729a6ccc1dd72e3a2ea054e931879f40",
+          "elevation": 5.796813865900039,
+          "absoluteEye": 7.44
+        },
+        {
+          "version": "after",
+          "sha256": "6a5ce81a8b70c9f74d56a32bb8073b432bae6f50144f0f537e3b93384a233048",
+          "elevation": 5.796813865900039,
+          "absoluteEye": 7.44
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 73 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319543",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 73 Oak Tree Avenue. Keep the porch paired with no. 75 and the broader lower lights beside it. The roof extends the whole length of the shorter-fronted group.",
+    "The wall position and crest are supported by the map and TL4555. The concrete approach, low planting and blue-grey door are estimates."
+  ]
+}

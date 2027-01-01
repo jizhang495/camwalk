@@ -1,0 +1,101 @@
+{
+  "id": "geograph-2533157",
+  "url": "https://www.geograph.org.uk/photo/2533157",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton,_St_Mary_-_the_north_side_-_geograph.org.uk_-_2533157.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2011-06-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c3125d731c9d119bb013e9ff17e2ef721189d11327899c57145671bd9f3a58bd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Fen_Ditton%2C_St_Mary_-_the_north_side_-_geograph.org.uk_-_2533157.jpg",
+  "width": 1024,
+  "height": 772,
+  "views": {
+    "streets-ah/ditton-mary-north": {
+      "name": "St Mary’s north gate from Bakery Close",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w67191286",
+        "w3702285",
+        "w367700634",
+        "w211724202",
+        "w211724246"
+      ],
+      "cameraBlock": "B237",
+      "fit": "historical",
+      "note": "Historic north aspect. Use the 2024 photograph for the roof finish and the current footway alignment for the open gate. The eye is slightly closer to the church to stay on Bakery Close. Use the 2024 reference for the later roof finish.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3556.2095,-1984.6297],
+        "view": [3546.9996193668126,-1978.6148767505238],
+        "heading": 236.8521,
+        "pitch": 0.1191,
+        "vfov": 36.5984,
+        "zoom": 2.320291144590271,
+        "viewSize": [1024,772],
+        "eyeHeight": 1.62,
+        "eyeY": 8.845615093994141
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "192ab75962ce470e41ce2db45a646ce07207427e4b8b70c1c91d679598b645f3",
+          "elevation": 7.225615093994141
+        },
+        {
+          "version": "after",
+          "sha256": "c9f448960a2ad0431398a7a6395b4b571b9322aa6b2236262444dd882dced23c",
+          "elevation": 7.22561509399414,
+          "absoluteEye": 8.845615093994141
+        }
+      ]
+    },
+    "streets-ah/ditton-mary-north-4x": {
+      "name": "St Mary’s north clerestory and belfry · 4×",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w67191286",
+        "w3702285",
+        "w367700634",
+        "w211724202",
+        "w211724246"
+      ],
+      "cameraBlock": "B237",
+      "status": "Zoom control",
+      "note": "Historic north aspect. Use the 2024 photograph for the roof finish and the current footway alignment for the open gate. The eye is slightly closer to the church to stay on Bakery Close.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3556.2095,-1984.6297],
+        "view": [3547.0722181685796,-1978.5051526099317],
+        "heading": 236.1668,
+        "pitch": 0.2666,
+        "vfov": 9.4524,
+        "zoom": 9.281206379505079,
+        "viewSize": [1024,772],
+        "eyeHeight": 1.62,
+        "eyeY": 8.845615093994141
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88389db562d3565f39f3052ed371f6769e938d17016c0050e038bc25a804289a",
+          "elevation": 7.225615093994141
+        },
+        {
+          "version": "after",
+          "sha256": "c8de3fe1370a388159544acf5c995f91ec809faba25fa02bcd7699243953380b",
+          "elevation": 7.22561509399414,
+          "absoluteEye": 8.845615093994141
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "ref-2aa553a6ab9404c8",
+  "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-good-shepherd-chesterton.pdf#page=5",
+  "photographer": "Dr Timur Alexandrov",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2aa553a6ab9404c8f704b8a020234d6545ffa27ce495c4b7f16b356a77d909f3",
+  "width": 769,
+  "height": 576,
+  "views": {
+    "streets-ab/goodshepherd": {
+      "name": "Parish Church of the Good Shepherd, west gable and south aisle",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The west view appears on page 5 of the REACH Ely study published in 2020. The exposure date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.94017988591,-2384.4140722734683],
+        "view": [596.825965985025,-2382.833040646867],
+        "heading": 98.26375177932704,
+        "pitch": 0.22487016118768674,
+        "rollDeg": -0.48779677724633175,
+        "vfov": 44.23352524271679,
+        "zoom": 1.8881136252967354,
+        "viewSize": [769,576],
+        "eyeHeight": 1.6199979782104492,
+        "eyeY": 8.823881739296965
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4d74d9efb3a43aa393e053ed661fb6951e22117c126828aee7dc580e25ae2b3b",
+          "elevation": 7.203883761086516,
+          "absoluteEye": 8.823881739296965
+        },
+        {
+          "version": "after",
+          "sha256": "23b48fa6674989a7c947ccb82019dee9b1e039f32353bd177bd784a8f1618613",
+          "elevation": 7.203883761086516,
+          "absoluteEye": 8.823881739296965
+        }
+      ]
+    },
+    "streets-ab/goodshepherd-4x": {
+      "name": "Good Shepherd, recessed porch and clerestory · 4x",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The west view appears on page 5 of the REACH Ely study published in 2020. The exposure date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.94017988591,-2384.4140722734683],
+        "view": [596.9388022336256,-2384.588159758178],
+        "heading": 89.09319140311726,
+        "pitch": 0.12201076081692853,
+        "rollDeg": -0.48779677724633175,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [769,576],
+        "eyeHeight": 1.6199979782104492,
+        "eyeY": 8.823881739296965
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb77af88cf7782cd2953c624a484bd45c4ef5b2c230f60946e1d3158a6a43aee",
+          "elevation": 7.203883761086516,
+          "absoluteEye": 8.823881739296965
+        },
+        {
+          "version": "after",
+          "sha256": "a2281fa3bc2eec282ffa4877af900f8f87c1aa35fe8efbb5df593d77bbf60c34",
+          "elevation": 7.203883761086516,
+          "absoluteEye": 8.823881739296965
+        }
+      ]
+    }
+  }
+}

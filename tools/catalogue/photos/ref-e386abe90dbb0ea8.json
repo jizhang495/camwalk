@@ -1,0 +1,81 @@
+{
+  "id": "ref-e386abe90dbb0ea8",
+  "url": "https://cms.heartwoodcollection.com/meadowlarktrumpington/wp-content/uploads/sites/42/2026/12/the-meadow-lark-trumpington-exteriors-001-1920x1281.jpg",
+  "aliases": [
+    "https://meadowlarktrumpington.com/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c28251ffb04f9a4713593291166661281d98dc6064c4a5a152cd90b086fe01c3",
+  "width": 1920,
+  "height": 1281,
+  "views": {
+    "streets-s/meadowlark": {
+      "name": "Trumpington, The Meadow Lark at 22 Church Lane",
+      "targets": [
+        "w150907263"
+      ],
+      "cameraBlock": "B808-U3",
+      "fit": "estimated",
+      "note": "Heartwood Inns opening photograph published December 2026, capture date unknown. Looking west-southwest across the forecourt from Church Lane. Gable, east and north walls, sloping eaves and two ridges fit the game footprint. Position and lens estimated, the photo has upright verticals and the EA returns predate the refurbishment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-452.76,3278.96],
+        "view": [-462.7487709909348,3283.5670005524917],
+        "heading": 245.24,
+        "pitch": 0.0732,
+        "vfov": 28.77,
+        "zoom": 2.991792745065001,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 12.030499579906465
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a0fd67b0c38f8d9974c6864aa7c7e49c02e59692d7a789e8b78f375b7d19cef",
+          "elevation": 10.410499579906464
+        },
+        {
+          "version": "after",
+          "sha256": "451adbe80baf89ec76c76056d707cf348ffa28ff9d5f7d3362098731d3b59ce2",
+          "elevation": 10.410499579906464,
+          "absoluteEye": 12.030499579906465
+        }
+      ]
+    },
+    "streets-s/meadowlark-4x": {
+      "name": "Trumpington, The Meadow Lark at 22 Church Lane · 4×",
+      "targets": [
+        "w150907263"
+      ],
+      "cameraBlock": "B808-U3",
+      "status": "Zoom control",
+      "note": "Same station. December 2026 publication, capture date unknown. Inspect the three dormers, veranda planting, olive frames, two bay windows, curtains, lettering and inset door.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-452.76,3278.96],
+        "view": [-462.33769186340015,3284.369973989749],
+        "heading": 240.54,
+        "pitch": 0.0344,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 12.030499579906465
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7f0123f8c8ac21f29aa1340aa5d9a186b51d491ad5562dabb47c62f79d38b3ce",
+          "elevation": 10.410499579906464
+        },
+        {
+          "version": "after",
+          "sha256": "ed9f2c167d575897c4fb8ed2bf40728240eea0e2d929927c6c4eea65e5fdae80",
+          "elevation": 10.410499579906464,
+          "absoluteEye": 12.030499579906465
+        }
+      ]
+    }
+  }
+}

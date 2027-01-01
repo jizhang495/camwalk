@@ -19,6 +19,15 @@ import {
   type Light,
 } from './perneHouses'
 import type { Scenery } from './scenery'
+import {
+  annex,
+  villaBays,
+  posts,
+  postLine as line,
+  forecourt as edge,
+  piers,
+  sparePier,
+} from './places/plans/perneRoundabout'
 
 // A pair of villas in white roughcast, joined into one building. A tiled
 // veranda on dark posts runs the whole length of the front below two bays with
@@ -51,10 +60,7 @@ const white = coat('render:#e6e2d6'),
 // Veranda: front edge of the tiles, slope and the line of the posts.
 const lip = 1.78,
   low = 2.33,
-  rise = 0.61,
-  line = 1.55
-const posts = [1.05, 3.12, 4.7, 6.45, 9, 10.9, 13.5, 14.55]
-const annex = { from: -3.9, front: -1, high: 2.72 }
+  rise = 0.61
 
 function upperFloor(h: House) {
   const { k } = h
@@ -71,10 +77,7 @@ function upperFloor(h: House) {
   k.box(11.62, 1.5, 0.03, 0.17, 0.08, 0.03, '#26211e')
   const splay = 0.38,
     out = 0.55
-  for (const [a, b] of [
-    [3.6, 6.36],
-    [8.16, 10.92],
-  ]) {
+  for (const [a, b] of villaBays) {
     const outline: Vec2[] = [
       [a, 0],
       [a + splay, out],
@@ -261,7 +264,7 @@ function veranda(h: House) {
     [8.54, 10.54],
   ])
     k.box((a + b) / 2, low + slope * (lip - 0.55) + 0.06, 0.57, b - a + 0.05, 0.15, 0.05, '#83898f')
-  for (const x of [annex.from - 0.15, -2.2, -0.4, ...posts]) {
+  for (const x of posts) {
     k.box(x, low / 2 - 0.05, line, 0.13, low, 0.13, post)
   }
   const stops = [3.12, 4.7, 6.45, 9, 10.9, 13.5]
@@ -332,7 +335,7 @@ function extension(h: House) {
     deep: 0.07,
   }))
   const flatTop = level(top)
-  const end = 12.4
+  const end = annex.end
   wall(h, [from, front], [0, front], flatTop, white, lights.map(opening))
   k.at(from, 0, -front, 0, () => lights.forEach((o) => window(k, o)))
   wall(h, [0, end], [from, end], flatTop, white)
@@ -387,7 +390,6 @@ function forecourt(h: House) {
       0.012,
       tint
     )
-  const edge = 7.9
   terrain(k, () => {
     pave(annex.from - 0.4, long + 0.6, 1.92, edge - 0.15, 'asphalt:#7f7c79')
     pave(annex.from - 0.2, long + 0.4, 0, 1.92, 'flags:#b3aa98')
@@ -401,19 +403,18 @@ function forecourt(h: House) {
     k.box(x, 1.18, edge, 0.46, 0.08, 0.46, coping)
     k.cyl(x, 1.27, edge, 0.02, 0.3, 0.1, coping, 4, 0, Math.PI / 4)
   }
-  const stops = [2.8, 5.8, 8.8, 11.8, 14.8]
   const drop = k.scope === 'building' ? 0 : k.ground(8.8, edge) - k.ground(8.8, 0)
   k.at(0, Math.max(-0.5, Math.min(0.5, drop)), 0, 0, () => {
-    for (let i = 0; i < stops.length; i++) {
-      pier(stops[i])
+    for (let i = 0; i < piers.length; i++) {
+      pier(piers[i])
       if (!i) continue
-      const w = stops[i] - stops[i - 1] - 0.36,
-        x = (stops[i] + stops[i - 1]) / 2
+      const w = piers[i] - piers[i - 1] - 0.36,
+        x = (piers[i] + piers[i - 1]) / 2
       k.box(x, 0.38, edge, w, 0.9, 0.22, buff)
       k.box(x, 0.62, edge, w, 0.075, 0.23, coat('brick:#a9603f').tint)
       k.box(x, 0.86, edge, w, 0.075, 0.27, coping)
     }
-    pier(-3.6)
+    pier(sparePier)
   })
 }
 

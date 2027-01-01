@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "171 Arbury Road",
+      "address": "171 Arbury Road, Cambridge CB4 2YG",
+      "source": "https://democracy.cambridge.gov.uk/documents/s70770/Item%206.%20North%20Cambridge%20Cabinet%20Report.pdf#page=33",
+      "windows": "Long two-storey office beside the library. Brick gable towards Arbury Road, with a round opening and tall narrow lights behind the hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.camcycle.org.uk/magazine/magazine150/article17/",
+      "description": "Camcycle magazine 150, 2021. Margaret Winchcomb’s article includes the cycleway looking towards Campkin Road. The left edge shows part of the gable, mature trees and clipped hedge past the service drive. The surgery is opposite."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/shaping-north-cambridge",
+      "description": "Council consultation aerial, 2025–26. The office stands at the right edge of the annotated view, with a grey two-slope roof, parking, approach and trees. No exposure date given."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s64922/SR%20Jan%202024%20Civic%20Quarter%20proposals%20FINAL.pdf#page=1",
+      "description": "Strategy and Resources Scrutiny Committee, January 2024. The council vacated this office and let the premises to two charities."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/arbury-court-redevelopment",
+      "description": "The 2026 proposals concern longer-term redevelopment. No completed replacement was confirmed."
+    }
+  ],
+  "issues": [
+    "The map still names City Homes North. The later boundary report uses that name to identify the building. No current public sign was verified, so the frontage uses the address only.",
+    "The former hip cut back both gables. The continuous ridge around 7.9 m follows the consultation aerial, mapped roof type and EA TL4560. Fog limits the diagnostic high camera. The short street view and height data support the brick return and trees, while opening sizes and the use of the round feature are estimates.",
+    "The existing entrance, sheltered threshold, dark frames, opaque glazing and blinds are retained. No current interior photograph was verified. The office stays closed. The drive and footway approaches remain usable, with parking layout and planted edges estimated."
+  ]
+}

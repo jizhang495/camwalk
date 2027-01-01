@@ -1,0 +1,55 @@
+{
+  "id": "geograph-8210210",
+  "url": "https://www.geograph.org.uk/photo/8210210",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Across_the_Cam_from_Ditton_Meadows_-_geograph.org.uk_-_8210210.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-12-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9553a60be53fda0b257071121136a8b3405b85fe2164cdccef706ef93c7939fe",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/02/Across_the_Cam_from_Ditton_Meadows_-_geograph.org.uk_-_8210210.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ai/fen-view-white": {
+      "name": "Ditton Meadows · The White House",
+      "targets": [
+        "w131037276"
+      ],
+      "context": [
+        "w135226147",
+        "w147142340"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Look north-east across the Cam from the grass bank at Ditton Meadows. Position fitted to the surveyed gable, the eaves and the wide south elevation using the 9.754 mm EXIF lens. Check dark balcony, roof panels and pickets.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2787.24,-1795.12],
+        "view": [2794.4232656802988,-1803.4507079030677],
+        "heading": 40.77,
+        "pitch": 0.0529,
+        "vfov": 26.76,
+        "zoom": 3.22589607474776,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.590863400697712
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2936687ab029c79c3cb9797f95da6b0fbd93889db784c9d3be2fe30350b86f1b",
+          "elevation": 0.9708634006977119
+        },
+        {
+          "version": "after",
+          "sha256": "1ababa2b959940c0f6f41ac795b8221db94c08af6c5d0cf642b294b04b6fceaa",
+          "elevation": 0.9708634006977119,
+          "absoluteEye": 2.590863400697712
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "54 Carlton Way",
+      "address": "54 Carlton Way, Cambridge CB4 2DG",
+      "source": "https://www.openstreetmap.org/way/1350943635",
+      "windows": "Mapped frontage about 7.5 m. First of the four equally spaced openings towards the east-side walk. Leave a break at the road junction for the public path and a separate front entrance."
+    },
+    {
+      "name": "54 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 44 last returns in the outline is 6.5 m above the terrain."
+    },
+    {
+      "name": "Junction plan",
+      "source": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090702/Agenda/Item%206.2%20%20-%201%20Brimley%20Road%20Cambridge%20CB4%202DQ.pdf#page=15",
+      "windows": "The 2009 location plan for 09/0283/FUL identifies the terraces facing the junction. Check the side path between the two street groups."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9ed438ea1/152352926/9ed438ea18839bf2fc5c21fe225181c3.jpeg",
+      "description": "Rightmove public archive, 1 Brimley Road. Street comparison. Photograph date unknown. White gable, dark door, small upper projection, covered side access, two white single-storey entrances and the tall hedge below the camera."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/ccb8d0532/74396453/ccb8d0532c018dab2243a6cc77f83035.jpg",
+      "description": "Rightmove public archive, 79 Carlton Way. Street comparison. Photograph date unknown. Red brick and a patch of pale rendering down to an open brick drive. The passage lies to the left of a white door with a broad glazed sidelight."
+    }
+  ],
+  "issues": [
+    "The local plan and roof returns show a terrace of four. The front material, door and paving are inferred from nearby houses. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

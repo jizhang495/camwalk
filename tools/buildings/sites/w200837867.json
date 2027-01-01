@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Distillery workshop",
+      "address": "20–22 High Street, Grantchester",
+      "source": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+      "windows": "Two dark framed sectional doors with three glazed rows and solid bottom panels fill the low white gable. Short casements run down the east wall along the service lane."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-01-22",
+      "description": "View across the green. A tall boarded gable with three upper lights and a pale fascia stands beside a lower white workshop with glazed sectional doors. The east hedge ends short of the forecourt. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_The_Cambridge_Distillery_Showroom_-_geograph.org.uk_-_5681260.jpg",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Straight view of the three full-height panes with stock on low cases, lights, upper casements and workshop. Used for proportions and visible fittings. The long showroom inscription predates the later wordmark. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681489",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Along the east wall. A boarded bay projects under a small roof. Dark casements and the long corrugated roof rise above a tall clipped hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://visitsouthcambs.co.uk/activities/cambridge-distillery/",
+      "description": "Visit South Cambs lists the shop and distillery at 20–22 High Street, Grantchester."
+    }
+  ],
+  "issues": [
+    "The initial model showed a two-storey house with a chimney, sashes and a blue front door. Retain the light exterior finish, dark splash course and setback beside the drive. The single-storey workshop now has two glazed doors and a low corrugated roof.",
+    "The imported residential tag at No. 20 conflicts with the glazed workshop doors, consistent in both the 2018 and 2022 photographs. The current operator and local tourism listing identify this as part of the distillery site. Link to the shop in w179316467.",
+    "The doors stay shut and the drive to the rear remains clear. The vehicles obscure the foot of the right door. The lower panels and side window spacing are estimates. The workshop interior is unseen."
+  ],
+  "photoViews": [
+    "commons-140142972#streets-af/grantshowroom",
+    "commons-140142972#streets-af/grantshowroom-4x",
+    "commons-156593116#streets-af/grantdistillery",
+    "commons-156593116#streets-af/grantdistillery-4x",
+    "geograph-5681489#streets-af/grantside",
+    "geograph-5681489#streets-af/grantside-4x"
+  ]
+}

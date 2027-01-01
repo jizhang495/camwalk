@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "frontages": [
     {
       "name": "Our Lady and the English Martyrs, west front and tower",
@@ -23,15 +29,45 @@
       "address": "Hills Road",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1349061",
       "windows": "Grade I since November 2022. Dunn and Hansom, 1887 to 1890."
+    },
+    {
+      "name": "The two openings of the tower porch",
+      "address": "Hills Road",
+      "source": "https://www.patrickcomerford.com/2026/08/a-little-too-gorgeous-and-complete.html",
+      "windows": "Patrick Comerford, 2 August 2026. Both timber leaves open inward beside the sculpted stone pier. Paired handrails run out to the pavement. The photograph of the west front shows the iron gates shut."
+    },
+    {
+      "name": "Public opening and services",
+      "source": "https://olem.org.uk/services/",
+      "windows": "The parish publishes daily opening times for prayer. The Hills Road entrance serves the public nave."
+    },
+    {
+      "name": "Public route",
+      "address": "Hills Road",
+      "source": "https://www.accessable.co.uk/england/access-guides/the-church-of-our-lady-of-the-assumption-and-the-english-martyrs",
+      "windows": "The main entrance is on Hills Road with four steps and handrails. The survey distinguishes fixed pews from loose seating. The separate accessible route via the car park is outside the modelled entrance."
+    },
+    {
+      "name": "Nave and sanctuary",
+      "source": "https://taking-stock.org.uk/building/cambridge-our-lady-of-the-assumption-and-the-english-martyrs/",
+      "windows": "Five moulded bays, polished Purbeck shafts, ribbed vaults and an iron screen separate the nave from the west ante-chapel. The crossing has a curved rood beam. The organ stands in the south transept."
+    },
+    {
+      "name": "Interior dimensions",
+      "source": "https://olem.org.uk/our-history",
+      "windows": "The parish gives 48 m internal length, 16 m across the aisles, 22 m across the transepts and 15 m to the nave vault."
     }
   ],
   "issues": [
     "Roof heights follow the height survey of 11 December 2019. The spire reaches 65 m as published.",
     "The clock angle, grille spacing, stone weathering and tracery patterns are estimates. Statues and carving are simplified.",
     "The 13 November 2021 photograph is backlit. Its location tag is southeast of the apse, but the visible west front and tower correspond to the Regent Street approach.",
-    "The side towards the car park behind the church and the sacristies are estimates."
+    "The side towards the car park behind the church and the sacristies are estimates.",
+    "Before comparison, the silhouette, belfry and clock matched the close views well. The public porch was closed and the church had no finished interior. Regent Street is too distant to see the spire in the current long view.",
+    "Only the Hills Road entrance, narthex, nave and side aisles are open in the model. The ceremonial doors, tower stairs and screened side rooms stay shut. A low rail separates the altar steps from the public route.",
+    "Risers are shallow to meet the game terrain. The geometry of the ribbed vaults, spacing of furniture, carved figures, windows and ironwork are estimates. The fixed scene follows the open-door photograph, without temporary seating changes or a service in progress."
   ],
-  "lastVerified": "2026-12-29",
+  "lastVerified": "2026-12-31",
   "photoViews": [
     "commons-155681391#collegelanes/ix03",
     "commons-155681391#collegelanes/ix03-4x",

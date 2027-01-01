@@ -1,16 +1,42 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "First Church of Christ, Scientist",
       "address": "58 Panton Street, Cambridge",
       "source": "https://www.myprimitivemethodists.org.uk/content/chapels/cambridgeshire/a-g-cambridgeshire/cambridge-panton-street-primitive-methodist-chapel",
-      "windows": "October 2025: pairs of round-headed lights on both floors either side of a brick porch, a stepped group of three above a stone dated 1866, and a small round window in the gable."
+      "windows": "Pairs of round-headed sashes flank the brick porch. Three stepped lights rise above the date stone, with an oculus in the gable. The October 2025 views confirm the three gauged brick courses over the porch, repeated lettering on the glazed door, wall coping and services board seen in March 2022. The board now carries two pale sheets under a metal heading."
     }
   ],
   "issues": [
-    "The words on the date stone could not be read in full, so only the year is shown.",
-    "The windows of the north side and the rear wall are estimated.",
-    "The map puts the front about 10 m behind the pavement. The photograph suggests about half of that."
+    "Opening widths, cornice projections and the depth of the porch are estimated against the 9.54 m east front. The north windows and rear wall remain estimates.",
+    "The photographed fanlight shows a light wall and a darker inner opening. Only this shallow vestibule is modelled. Its depth and finishes are estimates. The glazed church door stays closed in the game.",
+    "The boundary wall follows the 2019 height survey roughly 9.8 m in front of the church. Both iron gates remain open in the walk. Planting, stand positions and pier heights are estimates. Changing notices are shown without readable small print."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-31",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Church_of_Christ,_Scientist,_Cambridge,_Panton_Street,_Cambridge_(October_2025)_(1).jpg",
+      "photographer": "Hassocks5489",
+      "date": "2025-10-10",
+      "description": "CC0 view from the south showing the projecting brick window surrounds, utility cabinet, gate handles, burgundy shrub over the south wall, blue SV plate and orange flowers near the cycle stands."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:First_Church_of_Christ,_Scientist,_Cambridge,_Panton_Street,_Cambridge_(October_2025)_(Datestone).jpg",
+      "photographer": "Hassocks5489",
+      "date": "2025-10-10",
+      "description": "CC0 close-up of the bevelled stone beneath the stepped lights. FIRST CHURCH OF CHRIST, SCIENTIST above CAMBRIDGE, with the year split as 18 and 66."
+    }
+  ],
+  "photoViews": [
+    "commons-116063398#streets-o/ou07",
+    "commons-116063398#streets-o/ou07-4x",
+    "commons-177141282#panton-details/ou07-2025",
+    "commons-177141282#panton-details/ou07-2025-4x"
+  ]
 }

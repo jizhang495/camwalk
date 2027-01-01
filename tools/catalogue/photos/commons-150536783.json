@@ -1,0 +1,108 @@
+{
+  "id": "commons-150536783",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_along_Merton_Street_-_geograph.org.uk_-_6504484.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6504484"
+  ],
+  "page": 150536783,
+  "photographer": "John Sutton",
+  "date": "2020-06-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "abcb90cd745bb4facf6d16959b5ea5429aa8cc082fdbe2816637f790e697dd48",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Newnham%2C_along_Merton_Street_-_geograph.org.uk_-_6504484.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-ah/merton-east": {
+      "name": "Merton Street from the Hardwick Street corner",
+      "targets": [
+        "w174759668",
+        "w174752223",
+        "w174752219",
+        "w175664018",
+        "w175664019",
+        "w175664014",
+        "w175664016"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "Facing east between the segmental red-brick arch of the infill pair and the Gothic doorways of Stanley Terrace. Estimated from the change to white cottages, the two eaves and the Derby Street junction. The camera tag is south of the street. Roof and colour changes follow the conservation appraisal and newer photographs where available.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-590.869,989.407],
+        "view": [-579.8931711267837,988.678178659841],
+        "heading": 86.201,
+        "pitch": 0.170218,
+        "rollDeg": 1.255,
+        "vfov": 51.895,
+        "zoom": 1.576919112919455,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.6960095415115353,
+        "eyeY": 5.855137586653232
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a444298e87405f952cd48d20cdd0112889ee9cb26129636dcd00bc14c044e369",
+          "elevation": 4.1591280451416965,
+          "absoluteEye": 5.855137586653232
+        },
+        {
+          "version": "after",
+          "sha256": "daa1599da10d83388f84052e3d44f118d0b20a4c59756844efbd3327825a3389",
+          "elevation": 4.1591280451416965,
+          "absoluteEye": 5.855137586653232
+        }
+      ]
+    },
+    "streets-ah/merton-east-4x": {
+      "name": "Merton Street from the Hardwick Street corner · 4×",
+      "targets": [
+        "w174759668",
+        "w174752223",
+        "w174752219",
+        "w175664018",
+        "w175664019",
+        "w175664014",
+        "w175664016"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "Same station, looking towards the paired pointed arches and flower boxes on Stanley Terrace. This supplementary detail shares the street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-590.869,989.407],
+        "view": [-579.8898703367332,990.0842826863101],
+        "heading": 93.53,
+        "pitch": -0.011,
+        "rollDeg": 1.255,
+        "vfov": 13.8719,
+        "zoom": 6.307662286991082,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.6960095415115353,
+        "eyeY": 5.855137586653232
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9cde5f28ca5423d37c563763a64fe70bfd2b81f6c7db853d2b8cf994400f0322",
+          "elevation": 4.1591280451416965,
+          "absoluteEye": 5.855137586653232
+        },
+        {
+          "version": "after",
+          "sha256": "0c820ac2dda2420442273bf2af15e4c617c9b47cfac056ef15e9fc0246df3792",
+          "elevation": 4.1591280451416965,
+          "absoluteEye": 5.855137586653232
+        }
+      ]
+    }
+  }
+}

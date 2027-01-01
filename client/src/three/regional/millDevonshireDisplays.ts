@@ -47,7 +47,7 @@ export function butcherWindow(k: Kit, width: number) {
   k.at(0, 1.007, -0.286, 0, () => meatTrays(k, width - 0.07, Math.round(width / 0.427)))
 }
 
-function butcherCase(k: Kit, w: number) {
+export function butcherCase(k: Kit, w: number) {
   k.box(0, 0.397, 0, w, 0.794, 0.73, '#27384a')
   k.box(0, 0.818, 0, w, 0.048, 0.825, steel)
   k.box(0, 0.89, -0.18, w - 0.03, 0.096, 0.318, cream)

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928390",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 13 Central Avenue. Keep the 8.3 m street frontage and deeper roof of this middle house. TL4060 puts the height close to no. 11. The roof starts to shorten again beyond it.",
+    "Match the dark-framed upper windows and pale brick rhythm of the adjoining fronts. Paint and front paving are estimates. Retain closed entrances."
+  ]
+}

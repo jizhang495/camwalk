@@ -1,0 +1,56 @@
+{
+  "frontages": [
+    {
+      "name": "VG Coffee",
+      "address": "Bio-Innovation Centre, 25 Cambridge Science Park, Cambridge CB4 0FW",
+      "source": "https://cambridgesciencepark.co.uk/amenities/vg-coffee/",
+      "windows": "A recessed pair of doors sits behind the concrete sign. The upper storeys have bands of blue glass and vertical fins."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/bio-innovation-centre-unit-25/",
+      "description": "Cambridge Science Park. Unit 25 is the TusPark building in this view. The adjacent glass building is separate."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Bio-Innovation-Centre-Unit-25.webp",
+      "description": "Operator’s photograph from the November 2025 media folder. Three storeys, central doors, raised forecourt, entrance sign and vehicle opening on the right."
+    },
+    {
+      "url": "https://www.tuspark.co.uk/get-in-touch/",
+      "description": "Operator TusPark gives the address at 25 Cambridge Science Park."
+    },
+    {
+      "url": "https://www.scottbrownrigg.com/work/projects/cambridge-science-park-bio-hub-plots-22-25/",
+      "description": "Scott Brownrigg. Three-storey buildings on plots 22 and 25. The second building is outside this study."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=24",
+      "description": "Place Marque, Cambridge Science Park Signage and Wayfinding. The November 2025 application shows the concrete sign at X005 and recommends keeping it. The small TusPark panel is under review."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/small-changes-big-difference-what-should-we-do-next/",
+      "description": "Park management reports new wayfinding across the estate in 2026. Avoid treating earlier directional signs as current."
+    },
+    {
+      "url": "https://www.camnexus.io/uploads/2/4/9/3/24938764/20210515-122924_orig.jpg",
+      "description": "Camnexus 5G Accelerator. The filename suggests May 2021. Recessed doorway, paving and fin depths. The old directory is omitted."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original three floors and horizontal glazing were useful. Replace the generic brick and pitched roof with the curtain wall, raised roof screen and dark door recess. Heights use the 2022 Environment Agency TL4560 composite. The rear and most of the equipment are estimates.",
+    "VG Coffee is listed by the park. The serving counter, display, tables and reception are estimated from the public use and views into the lobby. All doors stay closed. Do not open the upper workspaces.",
+    "The in-game slope is shallower than the entrance-road photograph. Keep the path w1434562855 around the concrete sign, the customer restriction on w940400960 and the service opening on w1254005607. Hedge heights and the location of planting on the edge of w53025330 are approximate."
+  ],
+  "photoViews": [
+    "ref-698326a6a6d4bb5f#streets-aq/bio-court",
+    "ref-8c61cec47ebdd88a#streets-aq/bio-25",
+    "ref-8c61cec47ebdd88a#streets-aq/bio-25-4x"
+  ]
+}

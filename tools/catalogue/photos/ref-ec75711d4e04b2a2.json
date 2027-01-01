@@ -1,0 +1,53 @@
+{
+  "id": "ref-ec75711d4e04b2a2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a4099cd7-f545-447a-a9fa-264cea13aa3c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e06c9d369/161610068/e06c9d36905db878638341f962d3f53f_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3987e98cf1187ed18ef9145a5c6b4437f1ff4262353bab7afa5c51787f3a422",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-ar/union-8": {
+      "name": "8 Union Lane, Chesterton",
+      "targets": [
+        "w879060147",
+        "w879060146",
+        "w879060148"
+      ],
+      "context": [
+        "w3708566",
+        "w879060149"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Three tall gables with cream entry arches. The taller hedge may conceal lower walls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1423.8926,-1581.3405],
+        "view": [1425.7744575914737,-1592.1783324403643],
+        "heading": 9.8505,
+        "pitch": 0.2133,
+        "vfov": 51.4464,
+        "zoom": 1.592736955270336,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.620335500702262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "24a6c04772236210d66053a45b0b6f9b86f6b0ac25066e310c3cff496e23a8a5",
+          "elevation": 3.0003355007022616
+        },
+        {
+          "version": "after",
+          "sha256": "509264053b5f54920a4b468feababd900ae2d818ffbe62439fd14e71b02c4925",
+          "elevation": 3.0003355007022616,
+          "absoluteEye": 4.620335500702262
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-f895ac6ad8bde050",
+  "url": "https://www.onthemarket.com/details/16132401/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/16132401/1544753231/image-0-1024x1024.jpg"
+  ],
+  "photographer": "Bush & Co",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bd14ee1fc8047d160622f9324f28690bdaf6702e4d53efb81110aabcec37594c",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ak/camside": {
+      "name": "Camside stepped row beside the path",
+      "targets": [
+        "w135697404",
+        "w135697410"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Front of the recessed eastern end house and its projecting neighbour across the path. The agency records replacement glazing in 2022. Mapped stagger, public address points, low roof and mature tree support this estimate. Fit the eaves, verge and canopy. Lens and capture date unavailable.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1724,-1446.85],
+        "view": [1718.1886453075304,-1456.1896015246],
+        "heading": 328.109,
+        "pitch": 0.032,
+        "vfov": 73.81,
+        "zoom": 1.0217978714497558,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.900306267440319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57ccb11188a9cda61994562a22b724d54a9f26d5a99e8c5cb7525aa7677f8209",
+          "elevation": 2.2803062674403187
+        },
+        {
+          "version": "after",
+          "sha256": "81df48c526465625246148dae9a548cb1d42befed54a706cee59f783860e4e68",
+          "elevation": 2.2803062674403187,
+          "absoluteEye": 3.900306267440319
+        }
+      ]
+    }
+  }
+}

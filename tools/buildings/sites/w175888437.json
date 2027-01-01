@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Lake House",
+      "address": "89 Barton Road, Cambridge",
+      "source": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "windows": "Grey casements under brick heads face the road. Tall folding lights open visually onto the rear garden from the kitchen and sitting room."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "date": "2017-07-02",
+      "description": "NP Architects. The project completed in 2015 replaced the earlier bungalow. Two street photographs dated from EXIF show the stepped brick elevation, arched entrance, flat dormer and garage. The garden views show rear glazing and the white kitchen."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s21643/131360FUL%20planning%20report.pdf",
+      "description": "Cambridge planning report 13/1360/FUL, sections 2, 6 and 8. Red clay tile, living space under the roof, a ground-floor extension, integrated garage, parking court and tree planting."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/1407131/doc_0_1.pdf",
+      "description": "The Lake House, sales particulars published in 2015. The glazed rear kitchen and sitting room face the garden. The upper floor extends into the roof."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/cugnpuhr/south-newnham-neighbourhood-plan-street-appraisal-area-b.pdf#page=9",
+      "description": "South Newnham street appraisal B records the red brick replacement. The photograph shows the iron gate absent from the 2017 photographs. The gate leaves are shown open inside the plot. Their widths and positions are estimates."
+    }
+  ],
+  "issues": [
+    "The mapped plan differs from the replacement house, particularly beside the integral garage. The low front wall sits farther back to keep the pavement clear. The side glazing, roof valleys and planting are estimates informed by the December 2019 Environment Agency survey.",
+    "Fittings visible from the garden illustrate the published rooms. The house and garage stay closed."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-0f65aef736c6c8a1#streets-ap/barton-89",
+    "ref-a23f62a8dff1ff17#streets-ap/barton-89-front",
+    "ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"
+  ]
+}

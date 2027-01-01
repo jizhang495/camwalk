@@ -1,0 +1,48 @@
+{
+  "id": "ref-6aea2f4035286268",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2943aca13/80452589/2943aca13e1099a24ea0009606344e3a.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "778b3e4af1935166c783bf0d873fe9fa1f41a0559aa3ac9d041939fae3cc6341",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ap/highworth-40": {
+      "name": "Elevated rear view of the hipped return at 40 Highworth Avenue",
+      "targets": [
+        "w166367549"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Elevated exterior control. Camera estimated at 9.45 m above the terrain using 18 points on the returned hip, extension and façades opposite. The image establishes the likely footprint. Listing date does not establish capture date. Height, pitch and concealed roofline are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [912.46,-1893.95],
+        "view": [903.3841745568893,-1887.734745176086],
+        "heading": 235.5961,
+        "pitch": -0.2202,
+        "vfov": 37.0783,
+        "zoom": 2.288101653531083,
+        "viewSize": [960,720],
+        "eyeHeight": 9.451295998513697,
+        "eyeY": 16.5395
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ded77732a116c295136eedea5b8117bdeab1ea820f84c69b6fdc5f321f460080",
+          "elevation": 7.088204001486304,
+          "absoluteEye": 16.5395
+        },
+        {
+          "version": "after",
+          "sha256": "a947c25245809e642710a8c2d28ee9c073dbe468a2ee6b76859c3f50fb8a7622",
+          "elevation": 7.088204001486304,
+          "absoluteEye": 16.5395
+        }
+      ]
+    }
+  }
+}

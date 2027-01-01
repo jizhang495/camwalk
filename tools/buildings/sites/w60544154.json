@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "Langdon House",
+      "address": "20 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://lottie.org/care-home/england/1-16124582904/langdon-house/",
+      "windows": "The entrance has four white-framed sliding and fixed lights, a dark boarded bay to the left and a small square window at the right. Three upper lights have unequal sills. A second pair of closed doors limits the view through the lobby."
+    }
+  ],
+  "issues": [
+    "The baseline had three storeys of broad dark-framed lights and grass across the entrance. The newer Athena view shows two floors, a stepped roof and a purple sign beside the door. Its March 2025 filename does not confirm when the picture was taken. https://www.athenacarehomes.co.uk/our-care-homes/langdon-house/",
+    "The entrance photograph dated 13 October 2023 fixes the green bench, potted sapling and gravel. Lobby depth and furniture are estimates. Access remains private and residents’ rooms are omitted. https://www.carehomeprofessional.com/double-care-home-acquisition-for-athena-care-home-group/",
+    "Environment Agency surface profiles show the roofs stepping up over both wings. The stepped ridges and eaves are fitted to the mapped twelve-corner footprint. The parked cars and cherry sit slightly farther left to preserve the mapped approach. Outer windows, rear returns and unobserved planting remain approximate."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-aaa532459a4539f5#streets-ay/langdon-court",
+    "ref-f88c21005ba81fd9#streets-ay/langdon-entry"
+  ]
+}

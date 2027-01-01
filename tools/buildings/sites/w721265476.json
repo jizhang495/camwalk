@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "28 Unwin Square",
+      "address": "28 Unwin Square, Cambridge",
+      "source": "https://street.co.uk/platform/properties/2a426272-44cf-4eb0-bd65-643357cc61f3",
+      "windows": "The door has three small separate lights, a light-coloured hood and corbel brackets. A cedar panel links the larger windows, and solar panels flank the box dormer. A low return wall preserves a clear approach."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The main pitch reaches approximately 9.3 m. Follow this crest into the next house."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. The wide-angle lens exaggerates some verticals. Pier position, rear window pattern and panel count are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-d5fe503f3ef2ee9d#streets-ax/unwin28"
+  ]
+}

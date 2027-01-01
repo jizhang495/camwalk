@@ -1,0 +1,132 @@
+{
+  "id": "geograph-6982577",
+  "url": "https://www.geograph.org.uk/photo/6982577",
+  "photographer": "John Sutton",
+  "date": "2021-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a34df7c7225dc8324a9c28fbc6d79046d0466316b5229dab3f965966d45712ff",
+  "download": "https://s0.geograph.org.uk/geophotos/06/98/25/6982577_ee302f65.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-as/lacies-return": {
+      "name": "Barn and farm gate from Coton Road",
+      "targets": [
+        "w179316456"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "The reverse elevation of the low working barn beside Coton Road. Camera estimated by the eaves and road centre. The April 2026 view is used for the current finishes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1912.12226,2505.34335],
+        "view": [-1920.7143574839556,2498.474881406041],
+        "heading": 308.63862,
+        "pitch": 0.01911,
+        "rollDeg": -0.49126,
+        "vfov": 45.12941,
+        "zoom": 1.8465901059601477,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6161472443512004,
+        "eyeY": 13.67671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38f8b1bcbda5056301154ea18a839154069ce53816d5507251d432005211273d",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        },
+        {
+          "version": "after",
+          "sha256": "abbe1e232dc9624112aa16ddbb15cf1fdc066e473be6e7d65a94010eb771db31",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        }
+      ]
+    },
+    "streets-as/lacies-return-4x": {
+      "name": "Barn and farm gate from Coton Road · 4×",
+      "targets": [
+        "w179316456"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "The weatherboarded road wall and doorway at the driveway end of the barn, from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1912.12226,2505.34335],
+        "view": [-1920.6462125316248,2498.3904920812297],
+        "heading": 309.2036,
+        "pitch": 0.001141,
+        "rollDeg": -0.49126,
+        "vfov": 11.86172,
+        "zoom": 7.386358724249749,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6161472443512004,
+        "eyeY": 13.67671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7cadccea63b1b09cade81860f65cce984aa7723f13ae4b79a5a783151e33d72",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        },
+        {
+          "version": "after",
+          "sha256": "ba5c788bed337d8c6ffbe6e430435d96dd80408ea36da32e54931dcaa15051bb",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        }
+      ]
+    },
+    "streets-ay/east-bridle-return": {
+      "name": "Bridle Way, upper window from Coton Road",
+      "targets": [
+        "w179316469"
+      ],
+      "role": "support",
+      "cameraBlock": "B800",
+      "status": "Detail control",
+      "note": "Reframed toward the upper light at the left of the reverse view of the barn, near x47 y231. Only the pale upper wall, trim and hedge clearance can be assessed. The remaining frontage is obscured.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1912.12226,
+          2505.34335
+        ],
+        "view": [
+          -1922.825703248277,
+          2502.8063630802635
+        ],
+        "heading": 283.33447,
+        "pitch": 0.03503,
+        "rollDeg": -0.49126,
+        "vfov": 11.86172,
+        "zoom": 7.386358724249749,
+        "viewSize": [
+          640,
+          480
+        ],
+        "eyeHeight": 1.6161472443512004,
+        "eyeY": 13.67671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0fb3010dba92d7086551efedfb1994f1cf059043555b8f0ddcbd77f776e40325",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        },
+        {
+          "version": "after",
+          "sha256": "5359bcc81c77a78d4fae5975c88521cfd1dd2ed134bffc98ce8742d8aa41fea8",
+          "elevation": 12.0605627556488,
+          "absoluteEye": 13.67671
+        }
+      ]
+    }
+  }
+}

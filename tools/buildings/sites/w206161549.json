@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/206161549",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980557",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4115591/doc_0_0.pdf#page=1",
+      "description": "Tylers, 45 Chieftain Way. A neighbouring garage appears in the gap west of the house. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. In the corner behind 47 and 49 Chieftain Way. The footprint turns through nearly a right angle relative to the Vales Place store. Its taller ridge continues down the 8 m wall.",
+    "TL4060 gives a high point close to 4.6 m. The three-bay arrangement towards w205980557, door colour and brick tint are estimated. Keep the doors closed and the turn clear. The side towards 45 Chieftain Way is a rear wall beside the two parked cars."
+  ]
+}

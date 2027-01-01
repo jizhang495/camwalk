@@ -1,0 +1,80 @@
+{
+  "id": "ref-2afc0f78bd955a1e",
+  "url": "https://homes.bidwells.co.uk/properties/cavendish-avenue-cambridge/rps_bid-CAM260319/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba088b6793c36d999662ffd9df759a9e672f2d91674ff1031c114a5c57a026f4",
+  "width": 1600,
+  "height": 1066,
+  "views": {
+    "streets-aj/cavendish-villas": {
+      "name": "Cavendish Avenue · paired Edwardian villas",
+      "targets": [
+        "w177325020",
+        "w177325031"
+      ],
+      "cameraBlock": "B780",
+      "fit": "estimated",
+      "note": "Restricted link-only. The agent's map pin falls inside the western half of this mapped pair. Fit on the shared ridge, timber dormers, bay returns, single-storey hip and gravel apron. Bidwells · CAM260319, lead photograph (photographer uncredited). 22 July 2026 listing, capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1608.727,2148.682],
+        "view": [1616.0872939952621,2156.85672154286],
+        "heading": 138.001,
+        "pitch": 0.02561,
+        "vfov": 62.547,
+        "zoom": 1.2633471102900602,
+        "viewSize": [1600,1066],
+        "eyeHeight": 1.62,
+        "eyeY": 9.928443669177138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca135572df83b64be689f8a699ecbe7801d87eed09ead2ddc41b557c95321e8d",
+          "elevation": 8.308443669177137
+        },
+        {
+          "version": "after",
+          "sha256": "fa20f20d14b528846ed227c0fbd71b3e2a6ea44e862324cbba9d203864071d2e",
+          "elevation": 8.308443669177137,
+          "absoluteEye": 9.928443669177138
+        }
+      ]
+    },
+    "streets-aj/cavendish-villas-4x": {
+      "name": "Cavendish Avenue · paired Edwardian villas · 4×",
+      "targets": [
+        "w177325020",
+        "w177325031"
+      ],
+      "cameraBlock": "B780",
+      "status": "Zoom control",
+      "note": "Restricted link-only, same stance, framed on the bay, lintels, eaves and eastern edge of the canopy. Bidwells · CAM260319, lead photograph (photographer uncredited). 22 July 2026 listing, capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1608.727,2148.682],
+        "view": [1616.639604437687,2156.3233801772126],
+        "heading": 134.001,
+        "pitch": 0.129,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1600,1066],
+        "eyeHeight": 1.62,
+        "eyeY": 9.928443669177138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb495613456f78076edec8029ccb33e1f8f64c6d104aa20dcdcbce6011669e25",
+          "elevation": 8.308443669177137
+        },
+        {
+          "version": "after",
+          "sha256": "e5d2dee382c0ae792b18fe14cfba63908c571e1db113e1c8c57c54c0680ea90f",
+          "elevation": 8.308443669177137,
+          "absoluteEye": 9.928443669177138
+        }
+      ]
+    }
+  }
+}

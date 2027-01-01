@@ -1,6 +1,13 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "photoViews": [
+    "ref-9bc1288b1445a0b1#streets-ai/regentworks-4x",
+    "ref-9bc1288b1445a0b1#streets-al/regentworks-drive",
     "ref-baa0cda12cb404b0#shop-windows-06/naked-kitchens-475"
   ],
   "frontages": [
@@ -8,9 +15,31 @@
       "name": "Naked Kitchens",
       "address": "39 Regent Street",
       "source": "https://www.nakedkitchens.com/blog/behind-the-build-cambridge-showroom"
+    },
+    {
+      "name": "Exposed north end of 37–39 Regent Street",
+      "source": "https://www.cambridge-news.co.uk/news/cambridge-news/former-cambridge-restaurant-put-good-34808482",
+      "windows": "The photograph from the University Arms shows a blank buff-brick party wall. Dark sheets with visible seams follow the outline of a lower gable. The blue hoarding, temporary canteen, tavern sign and yellow planters stand in the foreground."
     }
   ],
   "issues": [
-    "Naked Kitchens — One showroom behind both 37–39 bays, with contrasting fitted kitchens, islands, taps and colour samples inspired by the maker’s account. Display positions are estimated."
+    "Naked Kitchens — One showroom behind both 37–39 bays, with contrasting fitted kitchens, islands, taps and colour samples inspired by the maker’s account. Display positions are estimated.",
+    "The 2022 street photograph predates demolition at 19–35. The current works leave the party wall exposed. The model retains the showroom and Regent Hotel and omits the proposed future building.",
+    "The cabin and boards are set back to keep the mapped cycle links, hotel drive and Regent Terrace usable. The positions of the planters, extent of the cleared ground, noticeboards and concealed parts of the enclosure are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.dow.cam.ac.uk/sites/default/files/Downing-College-Annual-Report-and-Accounts-2026.pdf#page=18",
+      "description": "Downing College’s 2026 annual report records demolition at 19–35 in the spring and construction in progress. The works are on the neighbouring plot."
+    },
+    {
+      "url": "https://www.cambridge-news.co.uk/news/cambridge-news/former-cambridge-restaurant-put-good-34808482",
+      "date": "2026-10-25",
+      "description": "CambridgeshireLive, publication date. The view from the drive past Parker’s Tavern shows the cleared frontage. No separate capture date was supplied."
+    },
+    {
+      "url": "https://www.nakedkitchens.com/us/showrooms/cambridge",
+      "description": "The operator lists the Cambridge showroom at 39 Regent Street."
+    }
   ]
 }

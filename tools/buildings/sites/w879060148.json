@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "6 Union Lane",
+      "address": "6 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4099cd7-f545-447a-a9fa-264cea13aa3c",
+      "windows": "The right edge of the view shows the nearest cream-brick gable, the stone band over the door recess and two broad double casements."
+    }
+  ],
+  "issues": [
+    "The adjacent recessed window column and front hedge are cropped. The rest of the façade follows the build at No. 8. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-ec75711d4e04b2a2#streets-ar/union-8"
+  ]
+}

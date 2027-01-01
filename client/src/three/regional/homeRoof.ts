@@ -9,6 +9,7 @@ import {
   bayRing,
   bounds,
   clip,
+  endBays,
   heightAt,
   roofHeight,
   frontBays,
@@ -96,6 +97,12 @@ export function overhangs(plan: HomePlan, block: Block): Vec2[] {
     if (wing && edge.covers.some((c) => !c.joined && c.to - c.from > 0.4 && c.top > eaves - 0.3)) return even(0)
     if (!level(block.planes, edge)) return even(0.09)
     if (edge.covers.some((c) => c.joined && c.to - c.from > 0.4)) return even(0.04)
+    // A tall bow under the wing's hip sits behind one continuous gutter.
+    // Allow for the projecting cap over the glass on the free front only.
+    if (edge.face === 'front' && !edge.splay && !edge.covers.length && block.wing?.walls?.front?.bay) {
+      const bay = endBays(plan).find((b) => b.edge === edge)?.bay
+      if (bay?.storeys === 2 && bay.top === 'flat') return even(bay.out + 0.13)
+    }
     return even(wing ? Math.min(0.17, overhang) : overhang)
   })
 }

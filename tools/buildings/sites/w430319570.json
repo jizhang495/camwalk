@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "85 Union Lane",
+      "address": "85 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/09af8ee5-06e9-41e3-b555-cb314260af67",
+      "windows": "The pale first floor and white frame at the right edge of No. 83's photograph continue behind its high hedge. A separate garden photograph shows a low glazed addition at the back."
+    }
+  ],
+  "issues": [
+    "The immediate front is hidden. Its porch and ground-floor openings follow the group. The rear extension and measured roof are offset from the map line. Its exact extent is uncertain and access stays private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "geograph-7782422",
+  "url": "https://www.geograph.org.uk/photo/7782422",
+  "photographer": "John Sutton",
+  "date": "2024-05-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d1bd501ba2f7114d286d52424f013d59b5be12ddc9c90e983f413c19b9dcacd5",
+  "download": "https://s0.geograph.org.uk/geophotos/07/78/24/7782422_abb5b7ac.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-q/busway-long-road": {
+      "name": "From Long Road towards the station",
+      "targets": [
+        "w89333401",
+        "w457227627"
+      ],
+      "cameraBlock": "G012",
+      "fit": "estimated",
+      "note": "Look north along the west shared path. Match the new silver guard fence, yellow escape gate, line and low wildlife opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [813.06,2597.84],
+        "view": [817.1450461910525,2587.62665590431],
+        "heading": 21.8,
+        "pitch": -0.0034,
+        "vfov": 46.56,
+        "zoom": 1.7834266862103008,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 9.246492960453022
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7fa2145d20b9abd6c4ab5eeab81e4a350cd1d1a11e8cc3d2a8f335ac0282425f",
+          "elevation": 7.626492960453022
+        },
+        {
+          "version": "after",
+          "sha256": "8b74f8ba16b5a1cf0dc6414c498d9d37b07a2c7c72b6ec1131353bc50e448afa",
+          "elevation": 7.626501185894,
+          "absoluteEye": 9.246492960453022
+        }
+      ]
+    },
+    "streets-q/busway-long-road-4x": {
+      "name": "From Long Road towards the station · 4×",
+      "targets": [
+        "w89333401",
+        "w457227627"
+      ],
+      "cameraBlock": "G012",
+      "status": "Zoom control",
+      "note": "Look north along the west shared path. Match the new silver guard fence, yellow escape gate, line and low wildlife opening.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [813.06,2597.84],
+        "view": [818.2241871906448,2588.127576478552],
+        "heading": 28,
+        "pitch": -0.08,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 9.246492960453022
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "acc51a431d1475d133ca4c75d04ebe2474f7627e2d17dc1896f448c2e1e6b842",
+          "elevation": 7.626492960453022
+        },
+        {
+          "version": "after",
+          "sha256": "0de21d6554c75d7046acea3a005cf6f0f4372ce16eb9692510592a2abeeafd18",
+          "elevation": 7.626501185894,
+          "absoluteEye": 9.246492960453022
+        }
+      ]
+    }
+  }
+}

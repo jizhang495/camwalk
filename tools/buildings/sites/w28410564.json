@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/65529a11-1ba2-4243-aca7-45dfed6d214e",
+      "date": "2017-03-15",
+      "description": "Rightmove archive for 33 Highworth Avenue, listed March 2017 to September 2017. Capture date from EXIF. The pale house on the left has a tiled apron, light frames and a timbered gable."
+    }
+  ],
+  "issues": [
+    "The house beside the blue garage now has cream walls and a dark tile-hung bay. The upper gable has dark vertical boards. The Environment Agency 2022 samples are 5.8 m and 7.4 m. A tree obscures part of the front. The side door, garden and rear roof are estimates."
+  ],
+  "photoViews": [
+    "ref-94490dc04c8de9b6#streets-ao/highworth-33"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0eecb67e-69b3-4444-a7b0-6df00e345c2a",
+      "description": "Rightmove exterior of Flat 2 at 2 Highworth Avenue. Undated oblique from the gravel court shows the double gables, swept tiled bay skirts, white lobby and the flat roof of the side annexe."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-june-2024",
+      "description": "Greater Cambridge Partnership project update published 9 July 2024. Street and aerial views of the completed planting and the surrounding roofs. Exposure dates unstated."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/properties/highworth-avenue-cambridge/rps_bid-CAM250208/",
+      "description": "Bidwells CAM250208 sale particulars for 2 Highworth Avenue describe three apartments and a gravel court with eight parking spaces. The listing does not establish an exposure date."
+    }
+  ],
+  "issues": [
+    "Two pitched roofs run back from the bays into a lower hipped cross wing. White frames, coarse cream render, a black plinth and a glazed east lobby replace a uniform gridded frontage. The 2022 Environment Agency sample gives 6.1 m eaves and a 7.7 m ridge. Bay profiles, the lobby, the north returns and the rear windows are simplified. The flats remain private. The hedge is broken beside the western half. The extent of the drive and the separation between 2 and 4 are estimated."
+  ],
+  "photoViews": [
+    "ref-9a5ea9a26728ea43#streets-al/highworth-2"
+  ]
+}

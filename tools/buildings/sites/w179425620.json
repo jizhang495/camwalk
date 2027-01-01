@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "67 Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/2826783",
+      "windows": "The view past the cart shed shows a pale end gable, low eaves and a darker canopy over the entrance. The main stack stands close to that gable."
+    }
+  ],
+  "issues": [
+    "Gables and roof pitches are clearer than the garden fronts. The casement divisions, door colours and rear windows are estimates. The house is private and stays closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2826783",
+      "photographer": "John Sutton",
+      "date": "2012-03-01",
+      "description": "Bare branches reveal the rooflines of both pairs beyond the cart shed. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8306521",
+      "photographer": "John Sutton",
+      "date": "2026-04-28",
+      "description": "Same bend in late April. The taller planting screens much of the lower elevation. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The roof reaches about 7.7 m above ground. The stack position follows the higher return above the ridge."
+    }
+  ],
+  "photoViews": [
+    "commons-193105572#streets-at/lacies-houses-4x",
+    "geograph-2826783#streets-at/coton-hedges",
+    "geograph-2826783#streets-at/coton-hedges-4x"
+  ]
+}

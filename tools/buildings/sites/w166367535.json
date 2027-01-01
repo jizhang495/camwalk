@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/15853540/",
+      "description": "Cheffins sale photographs of 45 Highworth Avenue on OnTheMarket. The exposure dates are unstated. The oblique view along the avenue shows two parallel low pitched roofs and a taller house with a white bay at the turn. Colour outside the sale plot is unreliable."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s63415/23-01039-FUL%2045%20Highworth%20Avenue.pdf#page=3",
+      "description": "Cambridge City Council, report for application 23/01039/FUL, section 2. Site description identifies the bungalow and garages behind the front building line and neighbouring gardens at 43, 47 and 51."
+    }
+  ],
+  "issues": [
+    "The previous tall rectangular block obscured both long low roofs. The Environment Agency 2022 samples give 3.8 m and 7.5 m across this mixed-height footprint. The higher house is approximately two storeys. The obscured low openings, hipped end, driveway and colours are estimates."
+  ],
+  "photoViews": [
+    "ref-be8e0948d165205e#streets-at/highworth-45-side"
+  ]
+}

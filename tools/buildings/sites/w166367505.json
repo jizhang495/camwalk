@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b5707ffc-d0b0-4520-85fa-b0850f4f4f65",
+      "description": "Rightmove archive for 18 Highworth Avenue, listed March 2021 to July 2021. Exposure date unstated. The house beyond the drive is partly visible at left, with pale blockwork, a tiled side roof and dark upper cladding."
+    }
+  ],
+  "issues": [
+    "A setback and a taller pale wing replace the plain stepped mass beside the red pair. The Environment Agency 2022 samples are 6.8 m and 8.6 m. The eaves have been lowered relative to the lower sample where the return steps in. The entrance, far half and paving are estimates. The upper dormer and the small side garage still need a direct view."
+  ],
+  "photoViews": [
+    "ref-18112819655f1115#streets-an/highworth-18"
+  ]
+}

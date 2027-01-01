@@ -360,12 +360,20 @@ export function grating(k: Kit, x: number, y: number, w: number, h: number, arch
 }
 
 /** Folding awning in stripes with a scalloped edge, half out over a shop window. */
-export function stripedAwning(k: Kit, l: number, r: number, top: number, out: number, drop: number) {
+export function stripedAwning(
+  k: Kit,
+  l: number,
+  r: number,
+  top: number,
+  out: number,
+  drop: number,
+  stripe = 'matte:#8b9094'
+) {
   const n = Math.round((r - l) / 0.2),
     step = (r - l) / n
   for (let i = 0; i < n; i++) {
     const [a, b] = [l + i * step, l + (i + 1) * step],
-      tint = i % 2 ? 'matte:#f0eee8' : 'matte:#8b9094'
+      tint = i % 2 ? 'matte:#f0eee8' : stripe
     const q: Point[] = [
       [a, top - drop, out],
       [b, top - drop, out],

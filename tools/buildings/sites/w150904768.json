@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Rainbow Day Nursery, former Church School",
+      "address": "Grantchester Road, Trumpington",
+      "source": "https://reports.ofsted.gov.uk/provider/16/EY309816",
+      "windows": "Tall green-framed lights below two unequal western gables. A shorter divided opening and a notice board face Grantchester Road above the flint wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/GrantchesterRoad23_0808.jpg",
+      "date": "2008-08-01",
+      "photographer": "Andrew Roberts",
+      "description": "Two gables with tall green-painted lights, tiled M roof and a low flint wall. The October 2025 appraisal still records the white walls, tiled roof and nursery. The bin, notices and street sign in this earlier picture may have moved."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=23",
+      "description": "The 2010 conservation area appraisal repeats the western view. It confirms the unequal gables, two stacks at the west end and the arched entrance farther back. The taller pots behind the front ridge belong to the School House."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0239_0111-391x260-1.jpg",
+      "date": "2011-01-28",
+      "photographer": "Andrew Roberts",
+      "description": "A view past the eastern school gable to the tall traceried bay. Dated in the local history group's caption. The 2025 appraisal still shows the bay and patterned timberwork."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=25",
+      "description": "The 2025 council appraisal describes the old school's white brick and tiled M roof beside the school house. It confirms the building's present use as a day nursery."
+    },
+    {
+      "url": "https://reports.ofsted.gov.uk/provider/16/EY309816",
+      "description": "Registration EY309816 identifies Rainbow Day Nursery in the former village school on Grantchester Road."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6526407",
+      "photographer": "N Chadwick",
+      "date": "2019-02-16",
+      "description": "The Grantchester Road name plate appears on the picket fence by No. 2 in this later photograph. Its current model at w150902633 remains."
+    }
+  ],
+  "issues": [
+    "The former three-storey block retained the dark frame colour but put a door on Grantchester Road. The low painted walls, two gables and divided western windows now follow the school photographs.",
+    "The two west windows, valley and side entrance follow the 2008 view and the council photograph. The Environment Agency surface shows separate rear ranges. The exact pipe and flue positions, concealed openings and current notice board contents are uncertain.",
+    "Ofsted and the October 2025 appraisal confirm the nursery. Its exterior doors remain closed. The later Grantchester Road plate by No. 2 stays in place."
+  ],
+  "photoViews": [
+    "ref-9618cd3e0873a3f2#streets-ba/schoolmaris",
+    "ref-d85cacb0786902d0#streets-ba/oldschool"
+  ]
+}

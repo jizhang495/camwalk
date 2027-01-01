@@ -1,0 +1,55 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Water Street Boathouse",
+      "address": "10 Water Street, Chesterton, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=25",
+      "windows": "The white four-leaf opening and red balcony face the Cam above a green shutter. A high band of casements overlooks the former ferry landing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgeppf.org/wp-content/uploads/2025/04/chestertonferrylaneconservationareaphotosurvey.pdf#page=29",
+      "description": "Chesterton and Ferry Lane photographic survey, 2018, image 52. Shows the timber gable, moss on the lower roof beside the landing and the white abutments and raised lamp across the garden."
+    },
+    {
+      "url": "https://greendragoncambridge.co.uk/",
+      "description": "The pub gallery, IMG_38581 and IMG_38651, shows dark horizontal boards on the landing side, high white casements and a boarded porch. The photos are undated."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7125966",
+      "photographer": "John Sutton",
+      "date": "2022-03-23",
+      "description": "Looking across the river at the trees and timber boundary beside the boathouse. The west return of the building is visible at the right edge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8160316",
+      "photographer": "John Sutton",
+      "date": "2025-09-30",
+      "description": "Upstream from the bridge, showing the leafy banks beyond the building. The gable is outside the frame. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2014/P60819076.html",
+      "date": "2014-06-08",
+      "description": "The bridge was repainted from black to green following the winter repairs. The side view shows its top chords, transverse ties and lower beams above the boat door."
+    }
+  ],
+  "issues": [
+    "The initial model was a two-storey red-brick house with a hipped roof. The May 2022 appraisal identifies the dark-boarded boathouse beside the old ferry landing. It stays private.",
+    "The mapped bank leaves a gap of roughly 3.6 m at the shutter. A short paved slip bridges this gap. The inland end and service doors are estimates informed by the Environment Agency roof survey.",
+    "The older winter photograph of the gable predates the green repaint of w4008103. The bridge and banks use later colour and foliage evidence. The camera is fitted to the building, with some parallax in the foreground rail.",
+    "The bridge and common views confirm the gable, white joinery and relative position of the entrance below the balcony. The bank planting is sparser than in the photographs and neighbouring houses beyond the landing are still approximate."
+  ],
+  "photoViews": [
+    "geograph-2800056#streets-aa/dragonboathouse",
+    "geograph-2800056#streets-aa/dragonboathouse-4x",
+    "geograph-6071595#streets-aa/dragoncommon"
+  ]
+}

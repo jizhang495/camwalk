@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "King’s Cottage",
+      "address": "7 High Street, Grantchester",
+      "source": "https://capturingcambridge.org/places-in-south-cambridgeshire/grantchester-places-in-south-cambridgeshire/7-high-street-kings-cottage-grantchester/",
+      "windows": "Cream render, a low cross wing and three diagonal shafts on the red brick stack. A pair of separate small-pane casements sits below the long upper opening. The second bay has one light on each floor and a drainpipe beside the gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:King%27s_Cottage_(geograph_7512552).jpg",
+      "photographer": "Sandy Gerrard",
+      "date": "2023-04-03",
+      "description": "West elevation, the stepped clay roofs, glazing, two small circular wall details and pale railings on a low wall. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_thatch_and_magnolia_-_geograph.org.uk_-_7125292.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-03-22",
+      "description": "Looking north along the same railings towards the corner. The magnolia in flower, dark hedge and clay verge stand opposite the Wrights Row thatch. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://plota.co.uk/application/s085upuq",
+      "description": "The June 2026 application 24/03051/CONDA concerns finishes, framing, windows, doors and rails under the 2024 consent."
+    },
+    {
+      "url": "https://plota.co.uk/companies/cowper-griffith-architects",
+      "description": "The decision list records approval of conditions 24/03051/CONDA and 24/03050/CONDA on 29 October 2026. Completion and the present appearance of the garden remain unconfirmed."
+    }
+  ],
+  "issues": [
+    "The original view showed tall stonework, shallow hipped slate roofs and a door on the street gable. The 2023 photograph shows low plastered walls with two casements on that gable, a steep tile roof and iron railings. Retain the private glazing and the mapped recess.",
+    "The street model follows the 2023 frontage and the mapped walls. The 2022 surface survey gives about 7.5 m to the main roof, displaced by several metres from the outline. The cross wing is broader on the map than in the photograph. The back and the locations of the chimney, garden railings and tree are approximate.",
+    "Private rooms stay closed. The curtain positions and glazing behind the timber bars are illustrative. The magnolia depicts spring."
+  ],
+  "photoViews": [
+    "commons-138500265#streets-q/kingscottage",
+    "commons-138500265#streets-q/kingscottage-4x"
+  ]
+}

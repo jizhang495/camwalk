@@ -86,7 +86,9 @@ test('Jump guards and walkable surfaces', async (t) => {
       ...steps,
       [44.28, -460.66, 0.88885, 0.45822], // St John’s chapel lawn
       [-251.6005, 37.1565, 0.9722, 0.234], // Xu memorial garden
-      [1332.95, 1190.4, -0.9151, -0.4032], // railway reserve
+      // Same jump site projected onto the surveyed railway fence from
+      // [1365.3, 1116.5] to [1291.4, 1284.7], 11 cm west of the old line.
+      [1332.8506, 1190.3563, -0.91553, -0.40225],
       [1628.0569, 601.998, 0.904, 0.429], // fence join under Mill Road
     ]) {
       const path = jump(x + 2.9 * dx, z + 2.9 * dz, -7.3 * dx, -7.3 * dz)

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "221–227 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b28f96aa-7db1-4a2a-be1b-b919e8bfb3ec",
+      "windows": "A white paired casement in a dark timber gable, set over the pale two-light living room window and separate porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b28f96aa-7db1-4a2a-be1b-b919e8bfb3ec",
+      "description": "The 26 June 2020 photo at 223 looks into a deep notch between two higher gables. The measured lower ridge and projecting porch return in the EA profile. The opposite end of the same development at 215 informs colour and materials."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19397920/",
+      "description": "No. 215 and adjoining stepped fronts. Paired porch colours and active roof slopes."
+    }
+  ],
+  "issues": [
+    "The opening was missing entirely from the previous straight brick elevation. The adjoining tall fronts and rear openings are estimates. The EA survey supports the large change in roof height. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-e2fedc26a4ff13d4#streets-ay/chesterton223"
+  ]
+}

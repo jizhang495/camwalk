@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, east yard workshops",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "Two low ranges meet at the corner beneath hipped roofs. Seven bays and a later entrance face the interior of the yard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6807782",
+      "photographer": "John Sutton",
+      "date": "2021-04-15",
+      "description": "Geograph 6807782, CC BY-SA 2.0. The iron gate frames the open stable arch. The tower and long low building lie to the left. The road runs through the arch."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the two service courtyards, their contrasting brickwork, the clock stable, the coach house and 1888 water tower."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=64788578#page=1",
+      "description": "The Planning Inspectorate dismissed appeal APP/Q0505/W/25/3361632 on 17 December 2025. The proposal for retirement accommodation does not establish a new entrance."
+    }
+  ],
+  "issues": [
+    "The earlier outline extended towards the Maris Lane carriageway. Keep the mapped lane and raised pavement clear. The Environment Agency grid gives two low ridges. The 2021 photograph locates the end wall and boundary beside the drive. The courtyard panes and roof over the fifth bay are estimated from the outbuilding inventory.",
+    "The original function and present occupier are uncertain. Leave the commercial doors closed and avoid historic branding."
+  ],
+  "photoViews": [
+    "geograph-6807782#streets-aw/ansteyclock"
+  ]
+}

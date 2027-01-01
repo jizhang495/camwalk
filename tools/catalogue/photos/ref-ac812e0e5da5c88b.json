@@ -1,0 +1,52 @@
+{
+  "id": "ref-ac812e0e5da5c88b",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075669310-SW832XTFAP0HDWHOR79X/CGA_Anstey+Hall+Barns_IMG_5369-Pano.jpg?format=1000w",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/anstey"
+  ],
+  "photographer": "Matthew Smith",
+  "date": "2018-10-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7298c241429f6a71f61518cee15113ab9d6f7a0d10d1ac9f551eb7bfc6eec884",
+  "width": 1000,
+  "height": 870,
+  "views": {
+    "streets-au/farmgable": {
+      "name": "Louvred gable and the lower lean-to",
+      "targets": [
+        "w179316401",
+        "w179316448"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "The architect’s photograph shows the doorway, shutters, the first-floor lights and small weatherboarded lean-to below the louvred screen. Private viewpoint. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-713.972,3386.193],
+        "view": [-718.8647065396616,3376.3410244256925],
+        "heading": 333.59,
+        "pitch": 0.20862,
+        "rollDeg": 0.098,
+        "vfov": 51.227,
+        "zoom": 1.6005670514136772,
+        "viewSize": [1000,870],
+        "eyeHeight": 1.5385300622582445,
+        "eyeY": 13.219
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a68506a4f327978ef40bcef99e60a249bcfd96accad55080384a062f9717df7",
+          "elevation": 11.680469937741755,
+          "absoluteEye": 13.219
+        },
+        {
+          "version": "after",
+          "sha256": "65498e006495d88974b39bf6717a51e585d04b1093c4af170faa21afa8cfdeb9",
+          "elevation": 11.680469937741755,
+          "absoluteEye": 13.219
+        }
+      ]
+    }
+  }
+}

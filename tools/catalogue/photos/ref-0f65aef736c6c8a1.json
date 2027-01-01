@@ -1,0 +1,49 @@
+{
+  "id": "ref-0f65aef736c6c8a1",
+  "url": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+  "date": "2017-07-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f65aef736c6c8a1e27c1639facae893e46b7dfb0e5f59e623698004c8a82d40",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-ap/barton-89": {
+      "name": "89 Barton Road from the northwest",
+      "targets": [
+        "w175888437"
+      ],
+      "context": [
+        "w144936319",
+        "w175888457"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "EXIF 2 July 2017. The 2013–15 house by NP Architects replaced the demolished bungalow. From beyond its low wall the dormer, inset porch and garage of 89 are visible alongside part of the green garage of 89a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1268.423,674.128],
+        "view": [-1269.118294231136,685.1060037316513],
+        "heading": 183.624,
+        "pitch": 0.1194,
+        "vfov": 30.612,
+        "zoom": 2.80372147324338,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.924253111034627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c79cc39a137526e79226cc4214220970ecc8d2332788bd345b7f78af71e17bc",
+          "elevation": 5.304253111034627
+        },
+        {
+          "version": "after",
+          "sha256": "8b16b6a6c8354843e1d01b039cfdb0685e1648328c2ee9e5c932b93f2ee9dd60",
+          "elevation": 5.304253111034627,
+          "absoluteEye": 6.924253111034627
+        }
+      ]
+    }
+  }
+}

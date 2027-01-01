@@ -1,0 +1,102 @@
+{
+  "id": "commons-167242463",
+  "url": "https://commons.wikimedia.org/wiki/File:Shire_Hall,_Cambridge_(1)_-_geograph.org.uk_-_7796869.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7796869"
+  ],
+  "page": 167242463,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [2000,1500],
+  "sha256": "faf70cd83a680fc9d6735a2fefbc51733a231dc29b53229a75c2df68e2cab118",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Shire_Hall%2C_Cambridge_%281%29_-_geograph.org.uk_-_7796869.jpg/1280px-Shire_Hall%2C_Cambridge_%281%29_-_geograph.org.uk_-_7796869.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou03": {
+      "name": "Shire Hall, Cambridge (1)",
+      "targets": [
+        "r10402",
+        "w1065710027",
+        "w3994546",
+        "w378294934",
+        "w378294935"
+      ],
+      "context": [
+        "w127815624"
+      ],
+      "cameraBlock": "B400-01",
+      "fit": "estimated",
+      "archivePos": [-289.242,-1019.15],
+      "note": "South-east from the bend of w3994546. The later Octagon and north return are on the left, with the west side stair on the right. Align the near parapet, paired stair windows beside the setback, side steps and curved lane. The photo pin is about 12 m south-west.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-280.55,-1027.98],
+        "view": [-271.1290792976685,-1022.3014215581379],
+        "heading": 121.08,
+        "pitch": 0.145,
+        "vfov": 50.36,
+        "zoom": 1.6321314208269335,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.357760778665547
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0996ae63c5c52dc78117a76f9e537f5f069ba018eb4b52facb724864eeff063",
+          "elevation": 14.737760778665546
+        },
+        {
+          "version": "after",
+          "sha256": "694966362e1b81b096d7e762e2f534183b230fb3f163cb836baf72d53b251846",
+          "elevation": 14.737753864526752,
+          "absoluteEye": 16.357760778665547
+        }
+      ]
+    },
+    "streets-o/ou03-4x": {
+      "name": "Shire Hall, Cambridge (1) · 4×",
+      "targets": [
+        "r10402",
+        "w1065710027"
+      ],
+      "context": [
+        "w3994546",
+        "w378294934",
+        "w378294935"
+      ],
+      "cameraBlock": "B400-01",
+      "status": "Zoom control",
+      "archivePos": [-289.242,-1019.15],
+      "note": "Same car park stance and source. Inspect the return around the north-west corner, multi-pane sashes, stone surrounds, basement lights and west door with shield above the side steps. The top of the near roof is cropped.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-280.55,-1027.98],
+        "view": [-272.53134509836445,-1020.4499818347845],
+        "heading": 133.2,
+        "pitch": 0.1005,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 16.357760778665547
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "979b9f6680611b5fd7b9cbb68b4e95438e646c10ae04f8a7a7ee544fa1eb64cb",
+          "elevation": 14.737760778665546
+        },
+        {
+          "version": "after",
+          "sha256": "524fd6eed3e8a73faeef7a670dd39259485258abdfb90eaba3d3b9e04910ffb6",
+          "elevation": 14.737753864526752,
+          "absoluteEye": 16.357760778665547
+        }
+      ]
+    }
+  }
+}

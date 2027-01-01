@@ -2,7 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import * as T from 'three'
 import { rng } from '../../art/pixel'
 import type { Marker } from '../../geo'
-import { canopySizes, grantaTrees, regionalBranchRadius, trinityTrees } from '../../geo/trees'
+import { canopySizes, grantaTrees, regionalBranchRadius, trinityTrees, trunkRadius } from '../../geo/trees'
 import { formOf, type Form } from './forms'
 import { clearHeight, distanceToEdge, canopyLimits, type Limit } from './headroom'
 import { trunkFoot, willowClearance } from './planting'
@@ -182,6 +182,7 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
   // Young trees and narrow crowns have thin trunks.
   if (form)
     girth *= Math.max(0.5, Math.min(1, height / 14)) * Math.max(0.6, Math.min(1, (3.2 * radius) / height))
+  girth = trunkRadius(tags, girth)
   const angle = r(tau)
   const tint = form?.leaf
     ? new T.Color(form.leaf)

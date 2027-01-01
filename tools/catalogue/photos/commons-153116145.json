@@ -1,0 +1,116 @@
+{
+  "id": "commons-153116145",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_on_a_winter_morning_-_geograph.org.uk_-_6755407.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6755407"
+  ],
+  "page": 153116145,
+  "photographer": "John Sutton",
+  "date": "2021-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bcabd7fe83786f03ac79745af788044158c67c9dbd0138fc27f15a8a6b6f2d81",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Cambridge_Central_Mosque_on_a_winter_morning_-_geograph.org.uk_-_6755407.jpg",
+  "width": 1024,
+  "height": 731,
+  "views": {
+    "grantchester-and-streets/ou05-court": {
+      "name": "The Cam Foundry, western forecourt and mosque drive",
+      "targets": [
+        "w905010882",
+        "w905010884",
+        "w905010843",
+        "w905010844",
+        "n6316702203",
+        "n6316702204",
+        "n6316702205",
+        "w653141147"
+      ],
+      "context": [
+        "w674380818",
+        "w653141143",
+        "w653141149",
+        "w674380817",
+        "w905587741",
+        "w1366537298"
+      ],
+      "cameraBlock": "B652",
+      "fit": "estimated",
+      "note": "Looking northwest across the western grilles to both steel planters at the mosque drive. The 5 mm EXIF focal length, the nearest grille, both near bed corners and the dome constrain the fit. Expect dry paving and summer leaf cover in play. The green box is an estimate and temporary red barriers are omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2399.98,809.66],
+        "view": [2394.7548901907494,799.9802155250609],
+        "heading": 331.64,
+        "pitch": 0.04607,
+        "vfov": 47.23,
+        "zoom": 1.755089484482507,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.62,
+        "eyeY": 6.639942339062694
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c0d29aa5ae37076641eb237a63c43b50b40347af11f022f71f0efe99365b078",
+          "elevation": 5.019942339062694
+        },
+        {
+          "version": "after",
+          "sha256": "fd6148552e4617f9aef2b686e2fed186cad26f40808cee68b89e38bf331ddf32",
+          "elevation": 5.0199379283189804,
+          "absoluteEye": 6.639942339062694
+        }
+      ]
+    },
+    "grantchester-and-streets/ou05-court-4x": {
+      "name": "The Cam Foundry, western forecourt and mosque drive · 4×",
+      "targets": [
+        "w905010882",
+        "w905010884",
+        "w905010843",
+        "w905010844",
+        "n6316702203",
+        "n6316702204",
+        "n6316702205",
+        "w653141147"
+      ],
+      "context": [
+        "w674380818",
+        "w653141143",
+        "w653141149",
+        "w674380817",
+        "w905587741",
+        "w1366537298"
+      ],
+      "cameraBlock": "B652",
+      "status": "Zoom control",
+      "note": "Same station, centred on the steel planter, grille and green box beside the drive. The nearby tree has leaves in the game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2399.98,809.66],
+        "view": [2392.95946428357,801.1917015726691],
+        "heading": 320.34,
+        "pitch": -0.0525,
+        "vfov": 12.47,
+        "zoom": 7.023402854138885,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.62,
+        "eyeY": 6.639942339062694
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6542e8f6a5194cc8853c9238367165005cc0294d71be439651b09dca65f9cdd1",
+          "elevation": 5.019942339062694
+        },
+        {
+          "version": "after",
+          "sha256": "c99a01ba01bd4c98baaac6ea6ca09883a2b7e73034ffb9793b718de47f069d3a",
+          "elevation": 5.0199379283189804,
+          "absoluteEye": 6.639942339062694
+        }
+      ]
+    }
+  }
+}

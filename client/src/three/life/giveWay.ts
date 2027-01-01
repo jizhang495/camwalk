@@ -1,4 +1,4 @@
-import { allTrees } from '../../geo/trees'
+import { allTrees, trunkRadius } from '../../geo/trees'
 import { cafe, chairs, fountain, marketFurniture } from '../CitySurface'
 import { streetObstacles } from '../fixtures'
 import { sidneyFurniture } from '../SidneyPaving'
@@ -23,7 +23,7 @@ function surroundings() {
   }
   for (const group of [streetObstacles, sidneyFurniture, marketFurniture])
     for (const { pos, r } of group) add(pos[0], pos[1], r)
-  for (const { point } of allTrees) add(point[0], point[1], 0.22)
+  for (const { point, tags } of allTrees) add(point[0], point[1], trunkRadius(tags, 0.22))
   for (const pos of cafe) add(pos[0], pos[1], 0.53)
   for (const { x, z } of chairs) add(x, z, 0.29)
   add(fountain[0], fountain[1], 2.32)

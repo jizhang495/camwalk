@@ -1,0 +1,45 @@
+{
+  "id": "ref-a4b32d6b8a91eb7c",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0009/P9212577.html",
+  "date": "2000-09-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e7e27e85a87dac1c3a1d76b4977e1b0a573f4264203b1165f4baa7cb6f56d480",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "clare-details/ou09-honey": {
+      "name": "Robert Honeycombe Building from West Court lawn",
+      "targets": [
+        "w161481380"
+      ],
+      "role": "support",
+      "context": [
+        "w161481509",
+        "w161481501"
+      ],
+      "cameraBlock": "B520-01",
+      "fit": "historical",
+      "note": "From the south lawn, looking almost north. The six upper bays, five low windows and projecting lounge return are also shown in the college's later accommodation plans. The 2021 garden views show mature climbers and benches. This archival view is for comparison of the building before planting matured. Position and lens estimated from fifteen landmarks.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1265.113,-41.823],
+        "view": [-1267.8480308912108,-52.477557992902504],
+        "heading": 345.603,
+        "pitch": 0.07393,
+        "vfov": 41.595,
+        "zoom": 2.0202680923642298,
+        "viewSize": [800,600],
+        "eyeHeight": 1.619999880790707,
+        "eyeY": 5.215569038882852
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "45ff971cc7c523d66a4e0dd739575ba7f61b4381f012a072cc35cec424c11600",
+          "elevation": 3.595569158092145,
+          "absoluteEye": 5.215569038882852
+        }
+      ]
+    }
+  }
+}

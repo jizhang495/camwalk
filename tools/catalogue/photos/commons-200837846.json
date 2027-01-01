@@ -1,0 +1,88 @@
+{
+  "id": "commons-200837846",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Library_Entrance,_1936,_Cambridge.jpg",
+  "page": 200837846,
+  "photographer": "KylieTastic",
+  "date": "2026-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenceName": "CC BY-SA 4.0",
+  "originalSize": [3024,4032],
+  "sha256": "e9d0dbb15fe51ec6224a48094da6699937b3c6fc0069a53c389c1ad0a410821b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Milton_Road_Library_Entrance%2C_1936%2C_Cambridge.jpg/960px-Milton_Road_Library_Entrance%2C_1936%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "streets-q/miltondoor": {
+      "name": "Milton Road Library, the retained 1936 entrance",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [781.5169692227305,-1562.296033113211],
+        "view": [790.5229082548697,-1568.6121285961335],
+        "heading": 54.95703800209135,
+        "pitch": 0.1557696231114145,
+        "rollDeg": -0.8459675463952866,
+        "vfov": 67.21487518345405,
+        "zoom": 1.1545947693752026,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.6199923753738403,
+        "eyeY": 7.193246943468568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a5b4123bc228133f1393332e38232328a5f64e4c514e5761785b3859c684845",
+          "elevation": 5.573254568094728,
+          "absoluteEye": 7.193246943468568
+        },
+        {
+          "version": "after",
+          "sha256": "940c1630ffef69fc068f3351281d79e30b927446f679856b8e3bac1fe0647485",
+          "elevation": 5.573255283350465,
+          "absoluteEye": 7.193246943468568
+        }
+      ]
+    },
+    "streets-q/miltondoor-4x": {
+      "name": "Milton Road Library, the retained 1936 entrance · 4x",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [781.5169692227305,-1562.296033113211],
+        "view": [790.4407211034616,-1568.727724365996],
+        "heading": 54.218256947671534,
+        "pitch": 0.5921995975041008,
+        "rollDeg": -0.8459675463952866,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.6199923753738403,
+        "eyeY": 7.193246943468568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "efed8e9a628f1fd59f6f4d6b3e6f1f42e6ca1189bdfe87190a6d900719f9f090",
+          "elevation": 5.573254568094728,
+          "absoluteEye": 7.193246943468568
+        },
+        {
+          "version": "after",
+          "sha256": "4b46f60c7fc1d1c9eb4cd352156096664910e7676930a03fb26e7f5d9f5c6949",
+          "elevation": 5.573255283350465,
+          "absoluteEye": 7.193246943468568
+        }
+      ]
+    }
+  }
+}

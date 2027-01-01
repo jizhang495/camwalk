@@ -1,0 +1,50 @@
+{
+  "id": "ref-d1a4ff373d9a8b1e",
+  "url": "https://www.onthemarket.com/details/15853540/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15853540/1535750983/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d1a4ff373d9a8b1e90bc1477192d4e969a05bc780b734d43a468f8809159ffe7",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-at/highworth-45": {
+      "name": "Elevated front view of 43, 45 and 47 Highworth Avenue",
+      "targets": [
+        "w166367512",
+        "w166367513",
+        "w166367525"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Elevated diagnostic. Camera estimated at 21.25 m above the local ground from 14 weighted roof and wall corners. Cheffins source uses selective colour. Compare roof geometry. Capture date unknown. The listing names both garages. The entrance at No. 47 appears to have been rebuilt since the 2019 view of No. 47.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [862.2128,-1868.3417],
+        "view": [853.6503413600982,-1861.4363178932683],
+        "heading": 231.1148,
+        "pitch": -0.4587,
+        "vfov": 48.4486,
+        "zoom": 1.7054451188983628,
+        "viewSize": [960,720],
+        "eyeHeight": 21.24869018896222,
+        "eyeY": 28.8918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e53bded762f42c84ee329f3722987dccd29421560a41d0e2c7d2502e1f1c9e63",
+          "elevation": 7.64310981103778,
+          "absoluteEye": 28.8918
+        },
+        {
+          "version": "after",
+          "sha256": "cdaf8237bcbb668113b22f20eb42fb15e3ccef4db92438f0857514ef24f90bb4",
+          "elevation": 7.64310981103778,
+          "absoluteEye": 28.8918
+        }
+      ]
+    }
+  }
+}

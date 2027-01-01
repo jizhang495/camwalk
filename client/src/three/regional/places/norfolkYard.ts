@@ -1,6 +1,11 @@
 import { counter, lining } from '../../blocks/displayJoinery'
 import { clearPane, foodCase } from '../../blocks/norfolkJoinery'
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
+import type { Point } from '../homeFinish'
+import { planter } from '../millTenisonDisplays'
+import { studio, workspace } from '../norfolkWorkspace'
+import { pave } from '../placeParts'
+import { court, posts, tables, tubs, yaw } from './plans/norfolkYard'
 import { lights, sash, sill } from '../gwydirParts'
 import { paintWall } from '../homeFronts'
 import { homePlans } from '../homePlan'
@@ -33,8 +38,8 @@ function prints(k: Kit) {
   }
 }
 
-// The Box Cafe is in the yard, behind the street shops. The east bay is
-// inferred. Pale tables, mirror and pictures after the workshop photo.
+// The Box Cafe is across the yard in the flat-roofed wing of the centre.
+// Pale tables, mirror and pictures after the workshop photo.
 // https://boxcafe.co.uk/pages/about-us
 // https://www.cambridgecreativewritingcompany.com/events-1/new-year-workshopping-at-the-box-january-june
 function cafe(k: Kit, w: number) {
@@ -72,6 +77,8 @@ function cafe(k: Kit, w: number) {
   }
 }
 
+// Keep the clear glazing behind the street shops. The room now
+// shows an unlabelled workspace with a low light over its table.
 const yard: HomeWallPainter = (k, plan, edge, wall) => {
   if (edge.face !== 'rear' || plan.far) return false
   const entry = wall.holes.find((o) => o.low < 0.6)
@@ -88,12 +95,71 @@ const yard: HomeWallPainter = (k, plan, edge, wall) => {
       sill(k, o, plan.options.sill ?? '#ddd8ca', 0.07, 0.07, 0.06)
     } else terraceOpening(k, plan, o, wall.paint, false)
   }
-  k.at(wall.w / 2 - 0.13, entry.low, -entry.deep, 0, () => cafe(k, wall.w - 1.016))
+  k.at(wall.w / 2 - 0.13, entry.low, -entry.deep, 0, () => studio(k, wall.w - 1.016, 2.615, 4.476))
   return true
 }
 
+// The undated rental view has a shallow blue canopy with wooden
+// picnic tables and planted tubs. Keep a path to the double doors.
+function outside(k: Kit) {
+  const steel = '#4b4744',
+    cloth = '#747aa1'
+  for (const [x, z] of posts) k.cyl(x, 1.119, z, 0.024, 0.024, 2.384, steel, 6)
+  const ridge: Point = [4.931, 3.269, 1.092]
+  for (const [i, [x, z]] of posts.entries()) {
+    const [u, v] = posts[(i + 1) % 4]
+    const a: Point = [x, 2.359, z],
+      b: Point = [u, 2.359, v]
+    k.tri(a, ridge, b, cloth)
+    k.tri(a, b, ridge, '#585c72')
+    k.box((x + u) / 2, 2.261, (z + v) / 2, Math.abs(u - x) + 0.071, 0.203, Math.abs(v - z) + 0.071, cloth)
+    k.rod(x, 2.324, z, ...ridge, 0.019, steel, 5)
+  }
+}
+// Narrow end benches on crossed trestles, each on its own ground level.
+function picnic(k: Kit) {
+  const boards = 'matte:#846043'
+  for (let i = -2; i <= 2; i++) k.box(i * 0.106, 0.712, 0, 0.1, 0.064, 1.212, boards)
+  for (const s of [-1, 1]) {
+    k.box(0.517 * s, 0.423, 0, 0.181, 0.065, 1.211, boards)
+    k.box(0, 0.372, 0.408 * s, 1.192, 0.072, 0.074, 'matte:#745037')
+    for (const t of [-1, 1]) k.box(t * 0.239, 0.331, s * 0.398, 0.091, 0.778, 0.088, boards, 0, 0, 0.538 * t)
+  }
+}
+
 export default {
+  *paint(k: Kit) {
+    pave(
+      k,
+      [
+        court(0.068, -0.02),
+        court(5.433, -0.03),
+        court(10.902, -0.419),
+        court(10.906, 3.307),
+        court(8.698, 6.77),
+        court(0.063, 6.77),
+      ],
+      -0.042,
+      'asphalt:#a6a096'
+    )
+    const [x, z] = court(0, 0)
+    rigid(k, k.ground(...court(4.873, 1.013)), () => k.at(x, 0, z, yaw, () => outside(k)))
+    for (const p of tables) {
+      const [x, z] = court(...p)
+      rigid(k, k.ground(x, z), () => k.at(x, 0, z, yaw, () => picnic(k)))
+    }
+    for (const [i, p] of tubs.entries()) {
+      const [x, z] = court(...p)
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, yaw, () => planter(k, 0, 0, 0, 0.273, i === 1 ? 4 : 3, i === 2 ? 0.93 : 0.527))
+      )
+    }
+    yield
+  },
   homes: {
+    w225126949(k, site) {
+      workspace(k, site, cafe)
+    },
     w134383283(k, site) {
       for (const plan of homePlans.get(site.id)!)
         paintHome(k, plan, false, plan.id === 'w134383283-0' ? yard : undefined)

@@ -1,0 +1,48 @@
+{
+  "id": "ref-e5d9774a21545561",
+  "url": "https://www.radcliffeandrust.co.uk/property/house-detached-23-camside-cambridge-2/",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Photo/%5B3%5D/tH5ppeSJb0Wu3IRUUmD1rQ.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "024c1ccf4a0739beb3d5ba27f5528eb918a3fa9b05fe77e67f1342e5de2e6c7f",
+  "width": 1625,
+  "height": 1080,
+  "views": {
+    "streets-ao/camside-east": {
+      "name": "Camside shared drive at the end of the lane",
+      "targets": [
+        "w135697394",
+        "w135697414"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "The letting page was updated on 2 December 2025. Photo date unavailable. Fit the outer eaves, three upper openings and the neighbouring gable at left. The wide-angle lens and slight perspective correction are estimates. Car and seasonal growth are transient. The first exterior photograph is from Radcliffe & Rust.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1760.86,-1382.64],
+        "view": [1771.533902909782,-1379.9814671955114],
+        "heading": 103.986,
+        "pitch": 0.03314,
+        "vfov": 82.418,
+        "zoom": 0.8762328028274843,
+        "viewSize": [1040,691],
+        "eyeHeight": 1.62,
+        "eyeY": 2.7137414345145228
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4a15e89f5a04891726ab3a96d67b4aeaccf8802d6c142bb7f7b1a6d6e9195a0",
+          "elevation": 1.0937414345145227
+        },
+        {
+          "version": "after",
+          "sha256": "d9ec233539837323b14639623e5a673fe712e7eefe0d16ecf18ab82f1c1a1976",
+          "elevation": 1.0937414345145227,
+          "absoluteEye": 2.7137414345145228
+        }
+      ]
+    }
+  }
+}

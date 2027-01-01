@@ -12,9 +12,11 @@ const civic = new Set([
   'school',
   'college',
   'dormitory',
+  'hostel',
   'hall_of_residence',
   'church',
   'chapel',
+  'mosque',
   'pavilion',
   'amenity',
   'hospital',
@@ -23,6 +25,7 @@ const civic = new Set([
   'veterinary',
   'grandstand',
   'hall',
+  'church_hall',
   'sports_centre',
   'social_facility',
   'kindergarten',
@@ -79,6 +82,7 @@ function profile(b: Feature): keyof typeof masonry {
       return 'drum'
   }
   if (t === 'grandstand') return 'stadium'
+  if (t === 'mosque') return 'meeting'
   if (t === 'gatehouse' || /gatehouse|porters?'?s? lodge/i.test(name)) return 'kiosk'
   if (/telescope|observatory dome/i.test(name)) return 'instrument'
   if (/glasshouse|plant growth facility/i.test(name)) return 'glasshouse'
@@ -112,12 +116,12 @@ function profile(b: Feature): keyof typeof masonry {
     /sports|pools?|auditorium|theatre|^hall$|assembly hall|dining hall|gym|squash|concert hall|recital room|community centre|music centre/i.test(
       name
     ) ||
-    ['sports_centre', 'community_centre', 'hall'].includes(t)
+    ['sports_centre', 'community_centre', 'hall', 'church_hall'].includes(t)
   )
     return 'hall'
   if (
     /lodge|rectory|halls|cottage|burrell's field|villa/i.test(name) ||
-    ['dormitory', 'hall_of_residence'].includes(t)
+    ['dormitory', 'hostel', 'hall_of_residence'].includes(t)
   )
     return 'residence'
   if (
@@ -137,6 +141,10 @@ export function civicEaves(b: Feature) {
   if (b.id === 'w118943804') return 5.45
   if (b.id === 'w8115699') return 9.3
   if (b.id === 'w138142299') return 4.1
+  // EA 1 m composite. Ribston Way reaches about 7.8 m over the ground.
+  // The meeting room off Kirkwood Road rises only to 4.5 m at its crest.
+  if (b.id === 'w130887622') return 6.05
+  if (b.id === 'w212743071') return 3.22
 }
 
 export function civicPlan(b: Feature, h: number, floors: number, front?: Vec2) {
@@ -150,10 +158,18 @@ export function civicPlan(b: Feature, h: number, floors: number, front?: Vec2) {
     return
   const kind = profile(b)
   const flat = ['judge', 'stadium', 'glasshouse'].includes(kind)
-  const rise = flat ? 0 : kind === 'abbey' ? 3.2 : kind === 'polar' ? 2.24 : undefined
+  const rise = flat
+    ? 0
+    : kind === 'abbey'
+      ? 3.2
+      : kind === 'polar'
+        ? 2.24
+        : b.id === 'w212743071'
+          ? 1.25
+          : undefined
   return {
     kind,
-    floors: kind === 'polar' ? 2 : floors,
+    floors: kind === 'polar' ? 2 : b.id === 'w212743071' && !b.tags['building:levels'] ? 1 : floors,
     wall: b.tags['building:material'] === 'brick' ? brown : masonry[kind],
     roofRise: b.tags['roof:shape'] ? undefined : rise,
     roof: b.tags['roof:material']

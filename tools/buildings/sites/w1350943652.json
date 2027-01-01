@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "79 Carlton Way",
+      "address": "79 Carlton Way, Cambridge CB4 2DF",
+      "source": "https://www.openstreetmap.org/way/1350943652",
+      "windows": "The mapped street elevation is about 7.8 m wide. The white door stands between a long side light and the numbered panel. Place the small paired casements beside the open passage. The remaining frontage is paved."
+    },
+    {
+      "name": "79 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 46 last returns within the outline is 6.4 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/ccb8d0532/74396453/ccb8d0532c018dab2243a6cc77f83035.jpg",
+      "description": "Rightmove public archive, 79 Carlton Way. Photograph date unknown. A brick passage and narrow pair of windows stand left of the white fanlight door. A wider pair is set in the rendered panel on the right. White gutters hang under the concrete tiles."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7b5a5bebe/160596602/7b5a5bebe8314168ee9abb9ef747d60f.jpeg",
+      "description": "Rightmove public archive, 85 Carlton Way. Street comparison. Photograph date unknown. The white pickets frame paving in front of an almost central door. Solar panels stop beneath the chimney. Two timber posts with red bands stand in the verge."
+    }
+  ],
+  "issues": [
+    "The passage entrance and light brick return are visible. The private rear boundary beyond and width of the drive are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

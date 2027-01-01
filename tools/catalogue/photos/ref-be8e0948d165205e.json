@@ -1,0 +1,51 @@
+{
+  "id": "ref-be8e0948d165205e",
+  "url": "https://www.onthemarket.com/details/15853540/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15853540/1535750983/image-1-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be8e0948d165205e1993dca818a33b4c4915139e3b0cd6043a2a31c62da2c6b3",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-at/highworth-45-side": {
+      "name": "Oblique aerial over 45 Highworth Avenue and the bend",
+      "targets": [
+        "w166367512",
+        "w166367513",
+        "w166367525",
+        "w166367535"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Elevated diagnostic. Camera estimated at 38.23 m above the local ground from 14 weighted roof and wall corners. Cheffins source uses selective colour. Compare roof geometry. Capture date unknown. The listing names both garages. The entrance at No. 47 appears to have been rebuilt since the 2019 view of No. 47.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [863.2536,-1843.2279],
+        "view": [852.2746409031873,-1843.907942021138],
+        "heading": 273.5444,
+        "pitch": -0.7305,
+        "vfov": 50.401,
+        "zoom": 1.6306159175650792,
+        "viewSize": [960,720],
+        "eyeHeight": 38.233514034563306,
+        "eyeY": 45.7006
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a0bbf0409ec595536a6bfd16bb00a6efae40994c6cabe87d031b0a71774fc8a",
+          "elevation": 7.467085965436697,
+          "absoluteEye": 45.7006
+        },
+        {
+          "version": "after",
+          "sha256": "fe656e557c8b28b868c34453ea0059092c8e7d829d0559fdc51b5bae2d7a52da",
+          "elevation": 7.467085965436697,
+          "absoluteEye": 45.7006
+        }
+      ]
+    }
+  }
+}

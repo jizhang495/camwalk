@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81d39c4e-7b93-4ad5-a787-a252deb7ef33",
+      "description": "Rightmove archive for 34 Highworth Avenue, listed December 2022 to March 2023. Exposure date unstated. A light brick return rises behind the neighbouring bungalow. No clear view of the entrance."
+    }
+  ],
+  "issues": [
+    "The narrow house has light brickwork and a short flat-roofed return following the step in the footprint. The Environment Agency 2022 samples are 5.9 m and 8.0 m. The front openings, lower roof, paving and colour are tentative. A photograph from the avenue is still needed."
+  ]
+}

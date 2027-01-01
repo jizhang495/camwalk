@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold. Cover for the Vales Place auction on 12 July 2025, photograph undated. Front of the last two houses and the gable beyond the footpath."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928316",
+      "description": "Mapped address and outline for the Vales Place study at w869928319."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928315",
+      "description": "The service road passes under this house between the lane and the private parking area."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 5 Vales Place. The low end house has two pale boarded sections divided by a short tiled slope. The white garage door sits beside the entrance and the upper room projects over a drive at the far end.",
+    "The service opening at w869928315 remains clear. The 2.29 m lintel and pier widths are estimates based on the photograph and the mapped centre line. TL4060 gives the roof ridge near 7 m. Retain the closed garage and private court w206272768 beyond."
+  ],
+  "photoViews": [
+    "ref-125579dfb7548a34#streets-av/vales4"
+  ]
+}

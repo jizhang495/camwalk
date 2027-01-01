@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Tall barn, Anstey Hall Barns",
+      "source": "https://www.cowpergriffith.co.uk/anstey",
+      "windows": "Small dark rooflights in two rows punctuate the long south slope. The roof and west gable rise above the enclosing brick wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075458063-A2OUSBVP7ECKN4LLV7PM/CGA_Anstey+Hall+Barns_IMG_5337.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The 31 October 2018 view from the drive shows the stepped gable, a higher roof to the rear, three short raised sections, inset rooflights and a slatted fence. The tall orange roof on the left belongs to the older barn."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s25323/14-0159-FUL%20-%20layout%202.pdf",
+      "description": "The 2014 planning layout shows the turns in the former yard. Use this for orientation only. Completed photographs and the Environment Agency 1 m surface model take precedence."
+    },
+    {
+      "url": "https://david-miller.co.uk/projects/anstey-hall-barns/",
+      "description": "David Miller Architects documents the conversion of the attached older ranges. The overview illustration provides context for roof orientation only."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model places the taller ridge around 9.3 m above ground and the lower north return around 4.8 m. The original rectangle missed the return. Its walls and solid now share one footprint.",
+    "Only the south roof and part of the gable are clear in the completed photograph. Door positions, materials below the garden wall and other rooflights remain estimates. No private interior or through route."
+  ],
+  "photoViews": [
+    "ref-04ad9e47cd4ce7ea#streets-at/timbergable",
+    "ref-04ad9e47cd4ce7ea#streets-at/timbergable-4x"
+  ]
+}

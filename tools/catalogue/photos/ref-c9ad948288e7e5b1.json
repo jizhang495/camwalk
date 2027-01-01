@@ -1,0 +1,79 @@
+{
+  "id": "ref-c9ad948288e7e5b1",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2021/P53020219.html",
+  "date": "2021-05-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0ee9121c2d528919ac14fb8a85e7e0835d33bd1d34741d154942c3088ec425c5",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ap/fellows-house": {
+      "name": "The Fellows House, Gilbert Road",
+      "targets": [
+        "w694577791"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Across Milton Road on 30 May 2021, before opening. Fit to the white corner, its soffit, the five zinc fins and the far brick return. Allow for later copper columns, hotel sign and the rebuilt junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [613.53,-1389.07],
+        "view": [602.796593454446,-1391.4770695727084],
+        "heading": 282.64,
+        "pitch": 0.094,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.894075520038605
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b6ed6e2e4d37207b70f93a1d3e4960b191e712811bb14666ffddf982f37c287",
+          "elevation": 5.274075520038605
+        },
+        {
+          "version": "after",
+          "sha256": "a3bdddc6a576ff45637984a7e7cc16fea7ffc49b299b5ebfb8bf688486945556",
+          "elevation": 5.274075520038605,
+          "absoluteEye": 6.894075520038605
+        }
+      ]
+    },
+    "streets-ap/fellows-house-4x": {
+      "name": "The Fellows House · 4×",
+      "targets": [
+        "w694577791"
+      ],
+      "cameraBlock": "B349",
+      "status": "Zoom control",
+      "note": "Same station, aimed at the inset glazing and folded soffit.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [613.53,-1389.07],
+        "view": [602.6394694200415,-1390.6180128187414],
+        "heading": 278.09,
+        "pitch": 0.108,
+        "vfov": 13.9,
+        "zoom": 6.294785264767778,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.894075520038605
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b16177603a2752b98c741b2c2ce13527c4245ecdb140d950a9d7402a17388936",
+          "elevation": 5.274075520038605
+        },
+        {
+          "version": "after",
+          "sha256": "585efd8cac10b77ea168882f33b08083d8c4506bd8a1fb2a1179f735a72c8f4b",
+          "elevation": 5.274075520038605,
+          "absoluteEye": 6.894075520038605
+        }
+      ]
+    }
+  }
+}

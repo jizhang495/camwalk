@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall Farm, former stable and garage",
+      "address": "3 Grantchester Road, Trumpington",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=13",
+      "windows": "The brick range has three upper openings, a tall central shutter, short flanking casements and low garage doors with black hinge straps."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=13",
+      "description": "The October 2025 draft appraisal shows the pale double gates at No. 3, divided upper lights, shutter, slate garage roof, climbing stems and two black gables beyond."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trabarn.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "Earlier open drive and sightline to the long boarded barn. The divided loading door, lower barn posts and the larger barn’s high ridge also appear in the more recent council photograph."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "description": "The October 2025 draft appraisal §4.7.2 records the converted barns and the view from the west. Section 4.7.3 describes the farmhouse directly on the street."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4408449",
+      "photographer": "John Sutton",
+      "date": "2015-03-31",
+      "description": "The caption identifies the former stable and dates it to 1840. Use the later council photograph for its present shutters, doors and gates."
+    }
+  ],
+  "issues": [
+    "The previous two-storey frontage ran across the low garage and had no loading shutter or courtyard. Use the relative heights of the stable and garage in the October 2025 photograph with the 1 m Environment Agency surface model. Rear openings are estimates.",
+    "The mapped drive w802095455 stays clear through the rebuilt gate piers. The stable and garage remain closed."
+  ],
+  "photoViews": [
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn",
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn-4x",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt-4x"
+  ]
+}

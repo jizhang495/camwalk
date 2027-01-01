@@ -1,0 +1,94 @@
+{
+  "id": "commons-139117420",
+  "url": "https://commons.wikimedia.org/wiki/File:Government_offices_on_Chesterton_Road,_Cambridge_-_geograph.org.uk_-_5562446.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5562446"
+  ],
+  "page": 139117420,
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [2048,1536],
+  "sha256": "42a41024dfdb288d5257eb0ccb36d3f7fdc88980bd2f51e711d873eeab15be24",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Government_offices_on_Chesterton_Road%2C_Cambridge_-_geograph.org.uk_-_5562446.jpg/1280px-Government_offices_on_Chesterton_Road%2C_Cambridge_-_geograph.org.uk_-_5562446.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou01": {
+      "name": "Government offices on Chesterton Road, Cambridge",
+      "targets": [
+        "w96443894",
+        "w49062879"
+      ],
+      "context": [
+        "w166456157",
+        "w3994566"
+      ],
+      "cameraBlock": "G067",
+      "fit": "estimated",
+      "archivePos": [241.244,-1023.676],
+      "note": "New 2017 view of the P004 site, preserving the earlier judgement. From the riverside pavement, align the two surveyed ends of Henry Giles House, the east brick return, No. 81 eaves, north kerb and white road dashes. The near crown hides the west bays. The mapped office extends farther east than the roof survey.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.28,-1045.76],
+        "view": [264.0306992603594,-1049.7539747556043],
+        "heading": 291.29,
+        "pitch": 0.1852,
+        "vfov": 52.1,
+        "zoom": 1.569775166090739,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.426829166656016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53c9bddb63e6085bb2f7730718eee39db5fc0c980b862672a75213599ef8dfa2",
+          "elevation": 2.8068291666560157
+        },
+        {
+          "version": "after",
+          "sha256": "ed98b5f1ff9c373f374e2276bda7064ff37573b16bb8fab35ba38f346c66e09d",
+          "elevation": 2.8068291666560157,
+          "absoluteEye": 4.426829166656016
+        }
+      ]
+    },
+    "streets-o/ou01-4x": {
+      "name": "Government offices on Chesterton Road, Cambridge · 4×",
+      "targets": [
+        "w96443894"
+      ],
+      "cameraBlock": "G067",
+      "status": "Zoom control",
+      "archivePos": [241.244,-1023.676],
+      "note": "Same stance, turn to source pixel (762,493). Check the three-light bays beneath the recessed loggia, the eastern ground-floor entrance, white ramp rails and brick end. The Seetec sign is dated evidence only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.28,-1045.76],
+        "view": [264.6111801915895,-1051.0053716276818],
+        "heading": 298.48,
+        "pitch": 0.17064,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.426829166656016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6a05371f1a000af192829a87718e33c2e04d0794909accce57b95fb49759d1c",
+          "elevation": 2.8068291666560157
+        },
+        {
+          "version": "after",
+          "sha256": "b0b8652a287249e73d4e4beac180683ae986f42f25b6d08acaf6e13aa4a13194",
+          "elevation": 2.8068291666560157,
+          "absoluteEye": 4.426829166656016
+        }
+      ]
+    }
+  }
+}

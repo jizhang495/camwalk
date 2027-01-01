@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "West door and long glazed veranda",
+      "address": "8B Hills Avenue, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2002/P9268783.html",
+      "windows": "Cambridge 2000 P9268783, 26 September 2002. Two circular lights pierce a white door. The projecting beam ends and blue framing continue around the corner above a pale panel and a raised deck."
+    },
+    {
+      "name": "Later living room",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1/hills-avenue.html",
+      "windows": "Rightmove, 8B Hills Avenue. The public lead photograph associated with a 2021 transaction shows a light floor, low seating, shelves and a spherical lamp within the dark interior grid. The sale date does not date the photograph."
+    },
+    {
+      "name": "Furness house behind Keelson",
+      "source": "https://www.ukmoho.co.uk/html/town/Cambridge_Cambridgeshire.html",
+      "windows": "UK Modern House Index, Hills Avenue. The shorter western end and northern return on the 2019 Environment Agency profile identify this detached house at the end of the drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The exterior archive is older than the interior reference. The present window colour, framing along the hidden return and room layout beyond the windows are estimates. Keep private rooms closed and the exposed edges of the veranda clear."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-0535a651b05adc8e#streets-ay/furness-glass"
+  ]
+}

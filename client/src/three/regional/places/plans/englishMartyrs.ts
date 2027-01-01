@@ -67,8 +67,9 @@ const wide = (line: Vec2[], name: string, height: number, depth = 0.4): Wall => 
 /** Low walls round the church, open before the west door, the tower and the drive. */
 export const churchWalls: Vec2[][] = [
   [lensfield(52, 6.4), lensfield(36.8, 6.4)],
-  [lensfield(32.2, 6.4), lensfield(19.5, 6.4), hills(20, -8.7), hills(36.2, -8.7)],
-  [hills(40.4, -8.7), hills(48.03, -8.7), hills(87.26, -8.7), hills(92, -8.7)],
+  // Centre the opening on both ways through the tower porch of w33167535.
+  [lensfield(32.2, 6.4), lensfield(19.5, 6.4), hills(20, -8.7), hills(34.1, -8.7)],
+  [hills(38.3, -8.7), hills(48.03, -8.7), hills(87.26, -8.7), hills(92, -8.7)],
   [hills(98.6, -8.7), hills(121.5, -8.7)],
 ]
 export const gate: Vec2[] = [hills(92.3, -8.7), hills(98.3, -8.7)]

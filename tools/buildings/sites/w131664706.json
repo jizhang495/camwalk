@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "16 Union Lane",
+      "address": "16 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c1f1de59-9078-46de-b5f3-ea759f20c3a6",
+      "windows": "The last doorway on the left has a cream arch, side light and a slate roof descending from the continuous ridge, with a single small rooflight."
+    }
+  ],
+  "issues": [
+    "The left window bay is obscured by a tree. The measured roof and mirrored bay at No. 14 guide the estimated outer end. The painted door and rear openings are inferred. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-1a3a08fbf7138916#streets-ar/union-14"
+  ]
+}

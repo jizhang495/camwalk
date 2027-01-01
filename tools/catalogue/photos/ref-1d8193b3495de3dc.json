@@ -1,0 +1,52 @@
+{
+  "id": "ref-1d8193b3495de3dc",
+  "url": "https://www.zoopla.co.uk/to-rent/details/64577784/",
+  "aliases": [
+    "https://lid.zoocdn.com/1024/768/a86b64eeaae75a1a9cd45e0ede24a04d48fd987b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68167d6a6efe3ead131c79b5d2e9eac7998d76f5284746b826b316e2bf9cf32c",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-aw/union-84": {
+      "name": "84–86 Union Lane, Chesterton",
+      "targets": [
+        "w135703674",
+        "w430319573"
+      ],
+      "context": [
+        "w879060040",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. The number on the green bin and the side passage beside the rendered end of No. 82 locate the pair. Photograph undated. Align on the white heads, red string courses, two transoms and timber rails.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1264.4022,-1734.149],
+        "view": [1272.7719375202473,-1741.286751315517],
+        "heading": 49.5423,
+        "pitch": 0.02029,
+        "vfov": 63.1999,
+        "zoom": 1.2472746565231585,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 5.158436692208051
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e61e18412a7eab312ae32cbceac8d8f513d0a60b7f7997d0e8eebd82c77fcbc3",
+          "elevation": 3.538436692208051
+        },
+        {
+          "version": "after",
+          "sha256": "896d9449557da57723e777dbc9d994ff35b5d1f2d58b6c1265760887287ccae5",
+          "elevation": 3.538436692208051,
+          "absoluteEye": 5.158436692208051
+        }
+      ]
+    }
+  }
+}

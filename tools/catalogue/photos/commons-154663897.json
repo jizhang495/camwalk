@@ -1,0 +1,98 @@
+{
+  "id": "commons-154663897",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_Mosque_-_geograph.org.uk_-_6923018.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6923018"
+  ],
+  "page": 154663897,
+  "photographer": "N Chadwick",
+  "date": "2020-10-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b60211f74c59e04271199b090c56c27e96e4cf5dc4bd47eb5b41dd0873d0b65f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mill_Road_Mosque_-_geograph.org.uk_-_6923018.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "grantchester-and-streets/ou05-gatehouse": {
+      "name": "Cambridge Central Mosque · Mill Road gatehouse",
+      "targets": [
+        "w905010884",
+        "w674380818"
+      ],
+      "context": [
+        "w674380817",
+        "w1366537298",
+        "w905029971"
+      ],
+      "cameraBlock": "B652",
+      "fit": "estimated",
+      "note": "From Mill Road across the car park ramp. Fitted to the gatehouse corner, window, paired steel planters, portico crest and dome. The mapped booth appears narrower on the left. The ramp grade differs and the photographed temporary barrier is excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2390.44,807.76],
+        "view": [2388.092914308128,797.0133173139332],
+        "heading": 347.68,
+        "pitch": 0.1245,
+        "vfov": 50.24,
+        "zoom": 1.6365803268467738,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.713764333724971
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbdc05527ccec219a31f9a336686f09b351dc7a6ce69a71bbf83db5563f15462",
+          "elevation": 5.0937643337249705
+        },
+        {
+          "version": "after",
+          "sha256": "045f8eac0a0a5ea957386267b3d2ab0692d7f2ea3f642d7fac7c7d62884cc542",
+          "elevation": 5.093759326934809,
+          "absoluteEye": 6.713764333724971
+        }
+      ]
+    },
+    "grantchester-and-streets/ou05-gatehouse-4x": {
+      "name": "Cambridge Central Mosque · Mill Road gatehouse · 4×",
+      "targets": [
+        "w905010884",
+        "w674380818"
+      ],
+      "context": [
+        "w674380817",
+        "w1366537298",
+        "w905029971"
+      ],
+      "cameraBlock": "B652",
+      "status": "Zoom control",
+      "note": "From the same Mill Road position, detail of the dark ribbon window turning the drive corner and the projecting diamond bond.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2390.44,807.76],
+        "view": [2386.360302063136,797.5445183792469],
+        "heading": 338.23,
+        "pitch": 0.008,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 6.713764333724971
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db5ff8bd12bc738eb6334da339e6cbec05d15d5b189dc9f87cd1d064a3ac920d",
+          "elevation": 5.0937643337249705
+        },
+        {
+          "version": "after",
+          "sha256": "8bdbc1ab4fd25b03ca0639f64523406070f19f66ac5ba0a36bd6b9619d4a6117",
+          "elevation": 5.093759326934809,
+          "absoluteEye": 6.713764333724971
+        }
+      ]
+    }
+  }
+}

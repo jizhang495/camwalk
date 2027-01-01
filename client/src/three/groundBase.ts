@@ -5,7 +5,8 @@ import { absolute, type Kit } from './kit'
 import { surface } from './materials'
 import { StaticTiles } from './staticTiles'
 import { groundNormals } from './drapedSurface'
-import { infill, TerrainBuffer, terrainFaces } from './terrainMesh'
+import { camLevel } from './regional/upperCam'
+import { infill, shorelinePointKey, TerrainBuffer, terrainFaces } from './terrainMesh'
 
 type Layer = 'grass' | 'pavement'
 const [[west, north], [east, south]] = city.bounds
@@ -103,7 +104,7 @@ function bankWall(
 ) {
   const a = Math.max(terrainHeight(x, z) - 0.04, 0)
   const b = Math.max(terrainHeight(u, v) - 0.04, 0)
-  const stain = (x: number, z: number) => 0.076 + 0.027 * Math.sin(x * 3.2 - z * 1.43)
+  const stain = (x: number, z: number) => camLevel(z, x) + 0.076 + 0.027 * Math.sin(x * 3.2 - z * 1.43)
   const p = Math.min(a, stain(x, z)),
     q = Math.min(b, stain(u, v))
   function strip(y: number, h: number, top: number, far: number, tint: string) {
@@ -120,8 +121,14 @@ function bankWall(
         [t, top],
       ])
   }
-  strip(-0.16, -0.16, p, q, college ? '#49432e' : 'rubble:#818167')
-  strip(p, q, a, b, college ? 'rubble:#ae9f87' : 'rubble:#c1b79f')
+  if (camLevel(Math.min(z, v)) > 0) {
+    // Exposed earth beneath the grassy lip of the meadows.
+    strip(-0.16, -0.16, p, q, 'grass:#604f39')
+    strip(p, q, a, b, 'grass:#998159')
+  } else {
+    strip(-0.16, -0.16, p, q, college ? '#49432e' : 'rubble:#818167')
+    strip(p, q, a, b, college ? 'rubble:#ae9f87' : 'rubble:#c1b79f')
+  }
 }
 
 // The survey emits bank segments by cell, often in opposite directions.
@@ -133,7 +140,7 @@ export function bankWalls(k: Pick<Kit, 'tri'>) {
   function endpoint(x: number, z: number) {
     // Shore coordinates are integer millimetres. Only unmatched endpoints
     // stay in the map while the survey rows pass through.
-    const key = Math.round(x * 1000) * 8192000 + Math.round(z * 1000)
+    const key = shorelinePointKey(x, z)
     const other = ends.get(key)
     const i = points.length
     points.push({ x, z, next: other ?? -1, t: NaN })

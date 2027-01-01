@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Alcantara, Sedley Taylor Road",
+      "source": "https://www.theedkins.co.uk/jo/walks/listed/edith.htm",
+      "windows": "The entrance projects from a pale brick frontage in a shallow bow with a glazed canopy. Its clipped doorway has a tall three-light steel window directly above. There are four smaller hall windows to the sides and a pair of wider three-light windows in each adjoining wall. Dark blue brickwork picks out the heads and sills."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://gb.britishlistedbuildings.co.uk/101246641-alcantara-cambridge-queen-ediths-ward",
+      "description": "National Heritage List entry 1246641, reproduced by British Listed Buildings. White brick, dark blue bands, narrow metal lights, angled doorway and the projected upper bow are distinguishing features."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/edith.htm",
+      "description": "Jo Edkins, listed buildings near Hills Road. The 2019 page includes a street view of No. 23. Its curved brick entrance has a narrow canopy, clipped door corners and slender steel lights beneath projecting brick bands."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070590.html",
+      "date": "2000-04-07",
+      "description": "Cambridge 2000. The photograph records the main hip and bow before the later street photograph by Jo Edkins."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s36411/161300FUL%20-%20Report.pdf#page=2",
+      "description": "Cambridge City Council, report on 16/1300/FUL. The lane to the playing fields is between Nos. 23 and 23a. Keep the access as mapped."
+    }
+  ],
+  "issues": [
+    "The original wall faced the right way. The repeated eight windows omitted the front door, bow, blue bands and left ridge stack of the 1934 house. The updated volume follows the listed building description, the two photographs and the higher roof returns in the 2022 survey.",
+    "The bow projection, pane divisions, door paint, side elevation, rear doors, flat extension, boundary and private path are estimates. The public footway gives an oblique view past the hedge. No access through the house."
+  ]
+}

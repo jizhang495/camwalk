@@ -1,0 +1,81 @@
+{
+  "id": "ref-6011536843e34182",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/331796f04/123735992/331796f044abdf5cbd3b64981f95468b_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4/elizabeth-way.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a407bff6c01cc0ee4e9a1b9ad6a47f0872f6729083c6b449b61cec1a232a675c",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ak/elizabeth-82": {
+      "name": "Elizabeth Way · end terrace by Maple Close",
+      "targets": [
+        "w430319566"
+      ],
+      "cameraBlock": "B297",
+      "fit": "estimated",
+      "note": "Road-facing elevation at the hipped end of the terrace. Compare the red entrance, paired openings, canopy and timber fence. The public street gallery records a sale in October 2022. Photo date and address-to-outline match are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1048.77,-1624.21],
+        "view": [1058.4896246172452,-1629.3606210596238],
+        "heading": 62.08,
+        "pitch": 0.0231,
+        "vfov": 56.24,
+        "zoom": 1.4358692110849258,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 5.118252619504927
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3393c68c07fdea6ae8a0e7a95b99fd2a570a4f4e9ec55a876a1af4abe7fc38fb",
+          "elevation": 3.4982526195049273
+        },
+        {
+          "version": "after",
+          "sha256": "b9091daf93a43d40a38af95c621d7a24a5641f1bb3cd5910a13bc9ba3f872e37",
+          "elevation": 3.4982526195049273,
+          "absoluteEye": 5.118252619504927
+        }
+      ]
+    },
+    "streets-ak/elizabeth-82-4x": {
+      "name": "Elizabeth Way · end terrace by Maple Close at 4×",
+      "targets": [
+        "w430319566"
+      ],
+      "cameraBlock": "B297",
+      "status": "Zoom control",
+      "note": "Same position. Check detail of lower windows, door and front boundary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1048.77,-1624.21],
+        "view": [1058.4896246172452,-1629.3606210596238],
+        "heading": 62.08,
+        "pitch": 0.0231,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 5.118252619504927
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d50c95d4c021d664d244c53244c516bd99436f1b919f97bbe02cf31132e4f303",
+          "elevation": 3.4982526195049273
+        },
+        {
+          "version": "after",
+          "sha256": "e8fdbc8e9146f9455e5376b75d6cefe95451dfd3f88347ec26e54c26f150cbd6",
+          "elevation": 3.4982526195049273,
+          "absoluteEye": 5.118252619504927
+        }
+      ]
+    }
+  }
+}

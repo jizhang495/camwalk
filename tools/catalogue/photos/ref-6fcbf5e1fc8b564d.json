@@ -1,0 +1,84 @@
+{
+  "id": "ref-6fcbf5e1fc8b564d",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/the-bio-incubator-181-cambridge-science_340907/image-7.jpeg?height=900&width=1600",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/milton-road-cambridge-cb4-0gj/340907/",
+    "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0fa691b6968bf6d0f65c358293908aec-letting340907.pdf#page=1"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "37dbb8b450f104dfd8f35dd9f4b33a147115e7fec394e027627120f24ab9052a",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-ay/csp181": {
+      "name": "181 Cambridge Science Park · Bio Incubator",
+      "targets": [
+        "w36539928"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells gallery. The January 2024 brochure also shows the brick portal, numbered marker, roof and long dark window grid. Camera and placement on the park road side are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2092.83,-3339.04],
+        "view": [2090.004878970813,-3328.4089750649127],
+        "heading": 194.882,
+        "pitch": 0.0757,
+        "vfov": 44.13,
+        "zoom": 1.8930150415177147,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7839828601479564,
+        "eyeY": 6.12
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d6cb157d9621d856be2334b30e2f5f3a18dae7df39610c7ea6cff1956807ee1",
+          "elevation": 4.336017139852044,
+          "absoluteEye": 6.12
+        },
+        {
+          "version": "after",
+          "sha256": "6a6fd39ee35fc0e1b676d5b0a3ac54f26bf64497ee0bb2bf5d01a2b4f3db1305",
+          "elevation": 4.336017139852044,
+          "absoluteEye": 6.12
+        }
+      ]
+    },
+    "streets-ay/csp181-4x": {
+      "name": "181 Cambridge Science Park · reception at 4×",
+      "targets": [
+        "w36539928"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Same position angled towards the low brick portal. Fourfold detail from the agency view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2092.83,-3339.04],
+        "view": [2091.69928209534,-3328.098269011711],
+        "heading": 185.9,
+        "pitch": 0.018,
+        "vfov": 11.573,
+        "zoom": 7.5719383392461745,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7839828601479564,
+        "eyeY": 6.12
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec0013ceeb2c0b22f52af4919fff8c1e4ebe72a887c0b0920f3e60ec88532e10",
+          "elevation": 4.336017139852044,
+          "absoluteEye": 6.12
+        },
+        {
+          "version": "after",
+          "sha256": "2e77b096de381df93bc64c4d5f3a2d659f9b10b5f40cab43eeaa61d40a779d16",
+          "elevation": 4.336017139852044,
+          "absoluteEye": 6.12
+        }
+      ]
+    }
+  }
+}

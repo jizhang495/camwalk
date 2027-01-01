@@ -1,0 +1,92 @@
+{
+  "id": "commons-159145724",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey_Stadium_-_Home_of_Cambridge_United_-_geograph.org.uk_-_7345160.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7345160"
+  ],
+  "page": 159145724,
+  "photographer": "Anthony Parkes",
+  "date": "2022-10-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5e4fe28101b2506791571452e484394f88c64ea5459a181c3a669a80c889ec4f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Abbey_Stadium_-_Home_of_Cambridge_United_-_geograph.org.uk_-_7345160.jpg",
+  "width": 2366,
+  "height": 1151,
+  "views": {
+    "streets-t/abbey-entry": {
+      "name": "Cledara Abbey Stadium · Newmarket Road entrance",
+      "targets": [
+        "w226419710",
+        "w169998578",
+        "w226419708"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Anthony Parkes’s 2022 view down the drive. Matched to the four floodlights, Main Stand gable and shaped lounge front. The wide lens is cropped and the current club shop outline extends closer to the road than the ticket building in this view. The mapped outline includes the kiosk and forecourt. The wide lens and intervening queue barriers leave the crop uncertain. The fitted roll of 1.41° was retained across both captures. The roll sign may introduce about 20 pixels of error at the edges.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2522.91,-1038.68],
+        "view": [2520.1242340542644,-1028.038594637193],
+        "heading": 194.67,
+        "pitch": 0.04662,
+        "rollDeg": 1.41,
+        "vfov": 48.34,
+        "zoom": 1.7097737411107732,
+        "viewSize": [1166,567],
+        "eyeHeight": 1.62,
+        "eyeY": 4.862925839126104
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce57e14f90bdd98263b4e69d775e35a8f656e4026a78a8a2bf1bdb89644a756a",
+          "elevation": 3.242925839126104
+        },
+        {
+          "version": "after",
+          "sha256": "a82fdeba33886ed0a3a76d168cba227a5e1a72544e5d31b98fdacc269cb71ee3",
+          "elevation": 3.242925839126104,
+          "absoluteEye": 4.862925839126104
+        }
+      ]
+    },
+    "streets-t/abbey-entry-4x": {
+      "name": "Cledara Abbey Stadium · Newmarket Road entrance · 4×",
+      "targets": [
+        "w226419710",
+        "w169998578",
+        "w226419708"
+      ],
+      "cameraBlock": "B429",
+      "status": "Zoom control",
+      "note": "Along the same drive towards the shop and ticket office.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2522.91,-1038.68],
+        "view": [2522.5568060756004,-1027.685671732581],
+        "heading": 181.84,
+        "pitch": 0.02499,
+        "rollDeg": 1.41,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1166,567],
+        "eyeHeight": 1.62,
+        "eyeY": 4.862925839126104
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c514d6fe1aa3fa32381d050f631addd61da8e312893617fd0c8d714763bfcd9",
+          "elevation": 3.242925839126104
+        },
+        {
+          "version": "after",
+          "sha256": "d7ab3f08e3e8a8372b9a798df1bca0eee356cd9a8820e9d22d1191673521902d",
+          "elevation": 3.242925839126104,
+          "absoluteEye": 4.862925839126104
+        }
+      ]
+    }
+  }
+}

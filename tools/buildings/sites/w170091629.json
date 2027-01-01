@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "West end of Blackhall Road",
+      "address": "20 Blackhall Road, Cambridge",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/NQISgnKaYkOznnjDdj8dXg.pdf#page=4",
+      "windows": "Redmayne Arnold & Harris, bottom right photograph. White-framed glazed entrance with a sidelight to the left of a broad three-part window. White horizontal boarding runs below the sill. A low clipped hedge and side garage frame the approach."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/NQISgnKaYkOznnjDdj8dXg.pdf#page=1",
+      "description": "Redmayne Arnold & Harris date the bungalow to 1966. The photograph shows weathered grey tiles, a plain gable and a separate garage. The published plan gives the garage dimensions."
+    },
+    {
+      "url": "https://dgra.cam/blog/2026-11-09-planning-meeting/",
+      "date": "2026-11-04",
+      "description": "Darwin Green Residents Association records a request for a smoother transition at the walking and cycling link to Franklin Gardens."
+    }
+  ],
+  "issues": [
+    "The photographs are undated. The mapped cycleway w1301832094 and footway w1551797608 remain open to Franklin Gardens. The open field in the photograph predates the development.",
+    "The original bulk roof fit omits No. 20. The EA 1 m surface returns put the shared ridge of Nos. 18 and 20 just above 5 m. The model keeps the mapped outlines. The glazed entrance, garage roof, hedge positions and current exterior finishes are approximate. No interior access."
+  ],
+  "photoViews": [
+    "ref-da20d5d5c3ecd67a#streets-v/blackhall",
+    "ref-da20d5d5c3ecd67a#streets-v/blackhall-4x"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-f13d8009b049b34e",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_5537_0525.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/meetings/meetings_0525/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2025-05-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "48abac86eec3bc0e808f65d2efcec700167a2feae94adc3b5d28e15a3c745a1a",
+  "width": 567,
+  "height": 425,
+  "views": {
+    "streets-av/ansteyentry": {
+      "name": "Anstey Hall north entrance",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Andrew Roberts photographed an invited local history visit on 22 May 2025. Entrance and upper façade only. This private event does not establish everyday public access. Keep the original photo private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-515.396,3428.271],
+        "view": [-517.0462037539926,3439.1465150485074],
+        "heading": 188.628,
+        "pitch": -0.00485,
+        "rollDeg": 0.056,
+        "vfov": 45.433,
+        "zoom": 1.8328714198221936,
+        "viewSize": [567,425],
+        "eyeHeight": 2.2013944603800706,
+        "eyeY": 13.476
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f1767730ccc5df1f144d93acbeb563fe6790f975b54e397bee3def5ee602aa5",
+          "elevation": 11.27460553961993,
+          "absoluteEye": 13.476
+        },
+        {
+          "version": "after",
+          "sha256": "da490a04a73d2cce11abb0a965e9c228d05e1fee1ee28ea764892183464b5158",
+          "elevation": 11.27460553961993,
+          "absoluteEye": 13.476
+        }
+      ]
+    },
+    "streets-av/ansteyentry-4x": {
+      "name": "Anstey Hall north entrance · 4×",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Andrew Roberts photographed an invited local history visit on 22 May 2025. Entrance and upper façade only. This private event does not establish everyday public access. Keep the original photo private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-515.396,3428.271],
+        "view": [-517.1203818491892,3439.1350005172217],
+        "heading": 189.019,
+        "pitch": 0.08115,
+        "rollDeg": 0.056,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [567,425],
+        "eyeHeight": 2.2013944603800706,
+        "eyeY": 13.476
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a151e34c33412d8255789ad19a627c96901c29e20b89feda2398e0645c3f8d0",
+          "elevation": 11.27460553961993,
+          "absoluteEye": 13.476
+        },
+        {
+          "version": "after",
+          "sha256": "316defb1d64c138756092f643afe939528120981e18238cbfc80c4298a5801ef",
+          "elevation": 11.27460553961993,
+          "absoluteEye": 13.476
+        }
+      ]
+    }
+  }
+}

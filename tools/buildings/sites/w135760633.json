@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/water-street/8-10-12-ferry-lane-water-street/",
+      "description": "Capturing Cambridge, 8–12 Ferry Lane, © RGL 2023. The reverse view confirms the stepped eaves, the two chimneys over the painted houses, a lower return and the swept path past a brick garden wall. Capture date unknown."
+    },
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/water-street/6-ferry-lane-water-street-chesterton/",
+      "description": "Capturing Cambridge, 6 Ferry Lane, © RGL 2023. The oblique view looks towards the river past the black door and pale lintel. Four narrow sashes, a low wall with railings and pruned branches run along the next frontage. Exact photograph date unknown."
+    },
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/ferry-lane/2-4-ferry-lane-chesterton/",
+      "description": "Capturing Cambridge, 2–4 Ferry Lane, © RGL 2023. Undated photograph of the chamfered shopfront, covered corner doorway and white houses with pollarded shrubs to the left. Also includes an earlier junction view and the building history."
+    }
+  ],
+  "issues": [
+    "The previous brick house projected across the view to the end of the white terrace. The later reverse view reveals two pale upper sashes, blue-black sills and thick shrubs along the narrow return. Its front wall steps back behind the larger gable. The lower ridge runs along the lane about 7.4 m above the ground in the 1 m Environment Agency TL4555 survey.",
+    "Hedges and a brick wall hide the lower front. The door, ground-floor windows and garden divisions are estimates. The home remains private."
+  ],
+  "photoViews": [
+    "ref-31e6c95a908f8ef4#streets-ay/ferrygable",
+    "ref-511f1a28bb525007#streets-ax/ferrylane",
+    "ref-e6cd506107eda5f0#streets-ay/ferrycottages"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/205900166",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206272740",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive, 20 August 2023. Geograph 7579630, CC BY-SA 2.0. The row of five houses turns at the pale two-sided bay. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. The store behind 40 and 46 Central Avenue has a staggered back. The survey resolves a taller end with a perpendicular ridge. The court meets that end on edge five. The short strip behind no. 40 is too shallow for another vehicle entrance.",
+    "TL4060 gives a high point close to 4.2 m. The three-bay arrangement towards w206272740, door colour and brick tint are estimated. Keep the doors closed and the turn clear."
+  ]
+}

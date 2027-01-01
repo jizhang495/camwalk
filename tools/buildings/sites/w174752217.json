@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Last house before Newnham Croft Social and Sports Club",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "A tall canted bay faces the street under a small hipped slate roof. White window surrounds, red details and a light brick wall catch the light beside the club entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "The dark hipped roof and white upper bay are visible at the southern end of the houses. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7023369",
+      "photographer": "John Sutton",
+      "date": "2021-11-20",
+      "description": "The two-storey bay stands forward of the neighbouring narrow fronts. A red band crosses the apron beneath the upper sash. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4111493",
+      "photographer": "Hugh Venables",
+      "date": "2014-08-02",
+      "description": "From outside the club. A small buff return and low hipped roof appear above the entrance canopy. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The 2021 street and 4× views checked on 31 December 2026 show the roof and red apron in front of the club. The bay appears slightly farther from the camera than in the photograph. Its position follows the roof edge in the elevation survey.",
+    "The old front was flat with narrow rectangular windows and no roof over a bay. The two-storey projection now has three glazed faces. Kept the dark roof, painted door and the set-back return beside the club.",
+    "The lower bay is obscured by parked vehicles. Bay depth, the return and the boundary of the yard are estimates based on the 2022 Environment Agency 1 m survey. The house is private. The club entrance remains outside this outline."
+  ],
+  "photoViews": [
+    "commons-155819986#streets-ad/newnham-west-merton-4x"
+  ]
+}

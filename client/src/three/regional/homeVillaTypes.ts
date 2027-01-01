@@ -28,9 +28,11 @@ export type FrontGable = {
   window?: [wide: number, lights: number, high?: number, sill?: number]
   /**
    * One gable over the party wall at the far end, or at the door with `at: 0`. `wide` is its whole width.
-   * Name it for both homes: each draws its half with its own `wall` and `timber`, without a window.
+   * Name it for both homes. Each draws its half with its own `wall` and `timber`.
    */
   shared?: boolean
+  /** One opening on each straight slope of a shared gable, separated by a central pier. */
+  pairedWindow?: [wide: number, lights: number, pier: number, high?: number, sill?: number]
 }
 /** Small house front standing on the roof. */
 export type Dormer = {

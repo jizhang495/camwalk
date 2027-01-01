@@ -1,0 +1,99 @@
+{
+  "id": "commons-117263447",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Old_Mill,_Grantchester_-_geograph.org.uk_-_3423726.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3423726"
+  ],
+  "page": 117263447,
+  "photographer": "David P Howard",
+  "date": "2013-04-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a6d0ee5b10a578732ec1eda68ab87a9dff23e2fef1e9a19d479d3ad2fd7c8660",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Old_Mill%2C_Grantchester_-_geograph.org.uk_-_3423726.jpg",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-q/grantbarn": {
+      "name": "Grantchester, the boarded barn and Mill Way crossing",
+      "targets": [
+        "w108883412",
+        "w108883420"
+      ],
+      "context": [
+        "w4159691",
+        "w5235326",
+        "w236045185",
+        "w236045186"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "South from beyond the pond. Match the dark barn at left, the break in roof pitch of the mill and the two bridge arches. Position from the two roofs and a 1 m height crop. Trees and eastern gable are less certain. The 2021 east view confirms dark weatherboards and a small metal flue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1335.97,3122.21],
+        "view": [-1337.3010345091393,3133.129173372352],
+        "heading": 186.95,
+        "pitch": -0.1074,
+        "vfov": 45.99,
+        "zoom": 1.8081477934075385,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.00689794167877
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96a1413d405609869962a25d17770e8637b56fbe1d43b8e2604bad7a356326b7",
+          "elevation": 2.38689794167877
+        },
+        {
+          "version": "after",
+          "sha256": "70ddea7a41403ade190293b6a5f02736a2f1e03dead1f0cdfbf66fde2d6b997a",
+          "elevation": 2.3868961535394266,
+          "absoluteEye": 4.00689794167877
+        }
+      ]
+    },
+    "streets-q/grantbarn-4x": {
+      "name": "Grantchester, the boarded barn and Mill Way crossing · 4×",
+      "targets": [
+        "w108883412"
+      ],
+      "context": [
+        "w4159691",
+        "w5235326",
+        "w236045185",
+        "w236045186"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same station. Check the dark north gable, horizontal boarding, steep slate slopes and row of narrow lights along the west side.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1335.97,3122.21],
+        "view": [-1333.8240064578226,3132.9986380844357],
+        "heading": 168.75,
+        "pitch": 0.048,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.00689794167877
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "184d2f2f22cbe8425c4fcbe3dfbcc4399331ba620b92dc2b9c72c9ba1caa1856",
+          "elevation": 2.38689794167877
+        },
+        {
+          "version": "after",
+          "sha256": "7c9d7d9de25d047ed16caa331d9151b34969ab3082240d99ccc6629074edaf40",
+          "elevation": 2.3868961535394266,
+          "absoluteEye": 4.00689794167877
+        }
+      ]
+    }
+  }
+}

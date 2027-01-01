@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. View along the terrace from the corner at 24."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928336",
+      "description": "Mapped address and footprint on w909787845."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 32 Stanley Avenue. Follow the same nearly 11 m ridge as 30 across the change of road ID. This frontage is 5.4 m wide. Its tall pale panel and paired openings take their cue from the nearer end.",
+    "The front is distant in the street photograph. The entrance, panel width and colours remain estimates."
+  ]
+}

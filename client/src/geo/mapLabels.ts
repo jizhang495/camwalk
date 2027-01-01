@@ -25,6 +25,7 @@ import {
   type Waypoint,
 } from './walkingRoute'
 import {
+  regionalAddresses,
   regionalApproaches,
   regionalCourtNames,
   regionalCourtViews,
@@ -40,11 +41,30 @@ export const addressLabels: Record<string, string> = {
   ...frontageAddresses,
   ...andrewAddresses,
   ...southernAddresses,
+  ...regionalAddresses,
   'Premier Inn - Cambridge City Centre': 'Lion Yard · Guildhall Street entrance',
   [christsGate.name]: 'Great Gate · St Andrew’s Street',
   'Corpus Christi College': 'Main Gate · Trumpington Street',
   'St Catharine’s College': 'Porters’ Lodge · Trumpington Street',
   'Homerton College': 'Hills Road · Porters’ Lodge · Exterior only',
+  "St Mark's (Newnham Parish Church)": 'Barton Road, Newnham',
+  'Newnham Croft Social and Sports Club': 'Hardwick Street, Newnham · Members only',
+  'Grantchester Village Hall': 'High Street, Grantchester',
+  'St Andrew and St Mary (Grantchester Parish Church)': 'High Street, Grantchester',
+  'St Mary and St Michael (Trumpington Parish Church)': 'Grantchester Road, Trumpington',
+  'Cledara Abbey Stadium · Newmarket Road End': 'Newmarket Road',
+  'Cambridge United Club Shop and Ticket Office': 'Abbey Stadium · Newmarket Road',
+  'The Carlton Arms': 'Carlton Way',
+  'Carlton Terrace': 'Carlton Way · Cooper Trophies and One Stop',
+  'Milton Road Library': 'Ascham Road',
+  'The Orchard Community Centre': 'Central Avenue, Orchard Park',
+  'Orchard House': 'Unwin Square, Orchard Park',
+  'Orchard Park Sports Centre': 'Ring Fort Road, Orchard Park',
+  'Marfield Court': 'Arbury Road',
+  'Unit 11, Cambridge Retail Park': 'Coldham’s Lane',
+  'Centre for Mathematical Sciences': 'Wilberforce Road',
+  'Coton Countryside Reserve': 'Grass path east of the M11',
+  'The Perse Sports Centre': 'Long Road · Exterior only',
   'Downing Site': 'University of Cambridge · Downing Street entrance',
   'Social Anthropology': 'Main entrance · Free School Lane',
   'The Anchor': 'Silver Street · Riverside entrance',
@@ -142,6 +162,7 @@ const overrides: Record<string, Category> = {
   // of the walk, since one building can have shops and a separate office lobby.
   'The Museum of Cambridge': 'Sights',
   'Cheddars Lane chimney': 'Sights',
+  'Centre for Mathematical Sciences': 'Colleges',
   'William Gates Building': 'Colleges',
   'Physics of Medicine': 'Colleges',
   'Maxwell Centre': 'Colleges',
@@ -156,6 +177,53 @@ const overrides: Record<string, Category> = {
   'Restaurant 22': 'Food',
   'The Boathouse': 'Food',
   'The Tivoli': 'Food',
+  "St Mark's (Newnham Parish Church)": 'Sights',
+  'The Red Bull': 'Food',
+  'Derby Stores': 'Shops',
+  'Clark & Son Butchers': 'Shops',
+  'The Green Man': 'Food',
+  'The Red Lion, Grantchester': 'Food',
+  'The Blue Ball Inn, Grantchester': 'Food',
+  'The Rupert Brooke, Grantchester': 'Food',
+  'The Orchard Tea Garden': 'Food',
+  'Cambridge Distillery, Grantchester': 'Shops',
+  'The Meadow Lark': 'Food',
+  'Waitrose & Partners, Cambridge': 'Shops',
+  'St Andrew and St Mary (Grantchester Parish Church)': 'Sights',
+  'St Mary and St Michael (Trumpington Parish Church)': 'Sights',
+  'Grantchester Meadows walk': 'Sights',
+  'First Church of Christ, Scientist': 'Sights',
+  Soleá: 'Food',
+  'Zhong Hua Snacks': 'Food',
+  'The Blue Moon': 'Food',
+  'All Seasons Food': 'Shops',
+  'Eko Kitchen': 'Food',
+  Fu: 'Food',
+  'Day 1': 'Shops',
+  'Kings Head, Fen Ditton': 'Food',
+  'Cledara Abbey Stadium · Newmarket Road End': 'Sights',
+  'Cambridge United Club Shop and Ticket Office': 'Shops',
+  'The Green Dragon': 'Food',
+  'St Laurence’s Catholic Church': 'Sights',
+  'The Golden Hind': 'Food',
+  "Chesterton Working Men's Club": 'Food',
+  'Bite Street India': 'Food',
+  'F J & F J Farrington': 'Shops',
+  'Orchard House': 'Shops',
+  "Hickory's Smokehouse": 'Food',
+  'Arbury Road Baptist Church': 'Sights',
+  'Parish Church of the Good Shepherd': 'Sights',
+  'Cambridge Gurdwara': 'Sights',
+  'Leper Chapel of St Mary Magdalene': 'Sights',
+  'Cambridge Pianoforte Centre': 'Shops',
+  'The Carlton Arms': 'Food',
+  'Carlton Terrace': 'Shops',
+  'Hazelwood Stores': 'Shops',
+  'Arbury Court': 'Shops',
+  Budgens: 'Shops',
+  'Chesterton Tower': 'Sights',
+  'Girton College': 'Colleges',
+  'Fitzwilliam College': 'Colleges',
   "Fancett's": 'Food',
   'The Grafton': 'Shops',
   'Cambridge University Botanic Garden': 'Sights',
@@ -236,6 +304,7 @@ const overrides: Record<string, Category> = {
   'Old Cavendish Laboratory': 'Sights',
   'Lloyds Bank': 'Services',
   'Cambridge University Press Bookshop': 'Shops',
+  'Victoria Stores and Victoria Road Tattoo': 'Shops',
   'Sidney Sussex College': 'Colleges',
 }
 export function kind(name: string): Category {
@@ -296,13 +365,22 @@ export const regionalSites = sites.filter((s) => regionalNames.has(s.name))
 const floorSites = [...sites].sort(
   (a, b) => Number(arcadeDirectory.has(b.name)) - Number(arcadeDirectory.has(a.name))
 )
-// Reserve room for the rail station and entrances near the edges
-// before fitting the broader district labels around them.
+// Widely spaced landmarks remain visible when fitting the whole region
+// brings the map below the threshold for individual buildings.
 const overviewPins: Record<string, string> = {
   'Cambridge Central Mosque': 'Mosque',
   'Cambridge Railway Station': 'Station',
+  'Cambridge North': 'North station',
   'Cambridge Junction': 'Junction',
   'Homerton College': 'Homerton',
+  Grantchester: 'Grantchester',
+  Trumpington: 'Trumpington',
+  'Fen Ditton': 'Fen Ditton',
+  'Grantchester Meadows walk': 'Meadows walk',
+  'Coton Countryside Reserve': 'Coton reserve',
+  'Girton College': 'Girton College',
+  'Fitzwilliam College': 'Fitzwilliam College',
+  'Chesterton Tower': 'Chesterton Tower',
 }
 const byPriority = [...regionalSites].sort(
   (a, b) => Number(!!overviewPins[b.name]) - Number(!!overviewPins[a.name])
@@ -380,6 +458,11 @@ const shortNames: Record<string, string> = {
   'Cambridge University Botanic Garden': 'Botanic Garden',
   'Cambridge Railway Station': 'Cambridge station',
   'Cambridge Central Mosque': 'Central Mosque',
+  "St Mark's (Newnham Parish Church)": 'St Mark’s, Newnham',
+  'St Andrew and St Mary (Grantchester Parish Church)': 'Grantchester Church',
+  'St Mary and St Michael (Trumpington Parish Church)': 'Trumpington Church',
+  'Cledara Abbey Stadium · Newmarket Road End': 'Abbey Stadium',
+  'Cambridge United Club Shop and Ticket Office': 'United club shop',
   'The Centre for Computing History': 'Computing History',
   'Cambridge Museum of Technology': 'Museum of Technology',
   'Cambridge University Library': 'University Library',
@@ -545,11 +628,16 @@ export function annotations(
       const { name } = place
       // Authored buildings and shop entrances can have no named OSM point.
       const t = tags.get(name) ?? {}
-      const area = t.place === 'suburb' || name === 'Darwin Green'
-      const green = t.leisure === 'park' || t.leisure === 'garden' || name === 'Coe Fen'
+      const area = t.place === 'suburb' || t.place === 'village' || name === 'Darwin Green'
+      const green =
+        t.leisure === 'park' ||
+        t.leisure === 'garden' ||
+        t.leisure === 'nature_reserve' ||
+        name === 'Coe Fen' ||
+        name === 'Grantchester Meadows walk'
       const transit = t.railway === 'station'
       const marked = !!overviewPins[name]
-      // The full north-to-south span fits at about 0.172 px/m on a 1080p map.
+      // Keep room for settlements, parks and key pins at overview scale.
       if (!green && !area && !marked && v.scale < 0.17) continue
       const title = compact && marked ? overviewPins[name] : (shortNames[name] ?? name)
       const color = green
@@ -559,7 +647,7 @@ export function annotations(
           : area
             ? '#526379'
             : categories[place.category].color
-      const font = area && !compact ? '600 14px Arial,sans-serif' : '600 12px Arial,sans-serif'
+      const font = area && !compact && !marked ? '600 14px Arial,sans-serif' : '600 12px Arial,sans-serif'
       const [x, y] = mapPoint(v, physicalPosition(place))
       // Keep the visible dot (4 px radius plus outline) inside the boundary.
       // Its larger click target still reserves 14 px between markers.
@@ -577,6 +665,7 @@ export function annotations(
           text(title, x - d + 10, y - 18, font, color) ||
           text(title, x + d - 10, y - 18, font, color) ||
           text(overviewPins[name], x, y - 18, font, color) ||
+          (area && text(title, x - d / 2, y - 18, font, color)) ||
           text(title, x - d + 10, y + 18, font, color)
         : text(title, x, y, font, color, 0, 8) ||
           (area

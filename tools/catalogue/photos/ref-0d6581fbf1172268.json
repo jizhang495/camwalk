@@ -1,0 +1,89 @@
+{
+  "id": "ref-0d6581fbf1172268",
+  "url": "https://www.onthemarket.com/details/18105642/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/18105642/1587348587/image-0-1024x1024.jpg",
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/xDKffQvzz0y3gW_yK9v-KQ.pdf"
+  ],
+  "date": "2025-10-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d34fa3d4b3732dfaaa8f0799d91a5901f12cc02da5188f62689b7ac3f55b873a",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ax/birch15": {
+      "name": "15 Birch Close, shingle panels and brick porch",
+      "targets": [
+        "w877217062",
+        "w877217061",
+        "w28410584"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The brochure names No. 15. Use the paired houses for the roof line, shingle and porch relationship. The date comes from the agency filename 20251028 095138597. The exposure date is unverified. The eye and lens are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1214.7741011603616,-2078.9219718197937],
+        "view": [1207.6377016323038,-2087.292861962182],
+        "heading": 319.5515531436227,
+        "pitch": 0.13390579390118298,
+        "rollDeg": -1.7094837029411392,
+        "vfov": 60.59409817050962,
+        "zoom": 1.313278031108045,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 7.523831837017179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "58dc37cdd79aa12c912bff5b0abdcd51d9bb1a7f293ec5140463d0e27b08d4e6",
+          "elevation": 5.9038318370171785
+        },
+        {
+          "version": "after",
+          "sha256": "e06e15a8d3efb4b7d7763f3e6759ff4252de9dcc908d7bb689d3bca8119e115a",
+          "elevation": 5.9038318370171785,
+          "absoluteEye": 7.523831837017179
+        }
+      ]
+    },
+    "streets-ax/birch15-4x": {
+      "name": "15 Birch Close, shingle panels and brick porch · 4x",
+      "targets": [
+        "w877217062",
+        "w877217061",
+        "w28410584"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The brochure names No. 15. Use the paired houses for the roof line, shingle and porch relationship. The date comes from the agency filename 20251028 095138597. The exposure date is unverified. The eye and lens are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1214.7741011603616,-2078.9219718197937],
+        "view": [1208.8286982808108,-2088.1768183663244],
+        "heading": 327.2829187638109,
+        "pitch": 0.11927282949795087,
+        "rollDeg": -1.7094837029411392,
+        "vfov": 16.62094893914057,
+        "zoom": 5.253112124432177,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 7.523831837017179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a944235585888d89a89f9fe223a1a4b9af274c4c38c29e0c86e88c74d9a2791",
+          "elevation": 5.9038318370171785
+        },
+        {
+          "version": "after",
+          "sha256": "ca162d3e2ffe8b45fca7bd0bc7774e52605b64989fa535298fddf48eccc018e0",
+          "elevation": 5.9038318370171785,
+          "absoluteEye": 7.523831837017179
+        }
+      ]
+    }
+  }
+}

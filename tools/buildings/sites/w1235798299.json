@@ -1,0 +1,36 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Croft Gardens House",
+      "address": "Stephen Taylor Court, Barton Road, Cambridge",
+      "source": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "windows": "Four study windows in two pairs and a kitchen window on each floor of the red brick villa. The south gable has a blind banded panel with pierced brickwork above. An upper timber bay projects towards Barton Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P5213157o.html",
+      "date": "2023-05-21",
+      "description": "The south gable and long east face of the new graduate villa, with the planting bed and cycle stands in front."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+      "photographer": "James Newton",
+      "description": "June 2023 publication. The northern approach shows the crossed gables. The west window and bench are visible from the garden. The Building D plans show kitchens at the north end and the stair at the west."
+    },
+    {
+      "url": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "description": "King's lists twelve rooms over three levels, furnished with desks, lamps, wardrobes and double beds. The kitchen and bathroom facilities on each level are shared."
+    }
+  ],
+  "issues": [
+    "This villa belongs to the new Stephen Taylor Court development. Earlier photographs of the Croft Gardens flats show the previous use of the site.",
+    "The rear stair return, roof junctions and ground planting are estimates fitted to the mapped footprint. Two private study rooms have visible furnishings based on the plans and college description. The rooms are closed to players."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-f042833e28b0ef08#streets-aa/croft-house",
+    "ref-f042833e28b0ef08#streets-aa/croft-house-4x"
+  ]
+}

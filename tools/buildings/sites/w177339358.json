@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue, likely No. 62",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The eastern half of the short pair has an almost square plan, approximately 7.8 m both ways. Returns rise from just above 6 m to 8.1 m on a transverse ridge. Use the shallow end hip and pale wall treatment of council housing further along the same side."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Mapped frontage and Environment Agency 1 m profiles, December 2019. The nearest photos establish local roof, wall and window treatments. Exact openings, planting and garden finishes are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

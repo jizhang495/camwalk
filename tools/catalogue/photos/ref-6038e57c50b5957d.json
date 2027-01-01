@@ -1,0 +1,50 @@
+{
+  "id": "ref-6038e57c50b5957d",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/563599252/90172794/56359925283059b1ac50ef3f16a38e9f_max_656x437.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/0333c8aa-16e5-4f86-a9fa-ae5dc3bf1e6d"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cf9d00c33a008e9277848400aa2d9dad0f2aa0b4c4d37177429b340afd613765",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-aw/chesterton201": {
+      "name": "Chesterton High Street, No. 201, corner by the service lane",
+      "targets": [
+        "w135746507"
+      ],
+      "context": [
+        "w135746513"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Fit both ends of the terrace and align the sightline along w4008079 with the neighbouring gable. The 2021 sale history and later rental brochure show the asymmetry of the recessed doors. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1808.389,-1581.211065],
+        "view": [1799.7913260178461,-1588.0725518721433],
+        "heading": 308.592078,
+        "pitch": 0.122356,
+        "vfov": 58.415915,
+        "zoom": 1.3725223356550489,
+        "viewSize": [656,434],
+        "eyeHeight": 1.62,
+        "eyeY": 4.118784252181649
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a9424255664bc24cf8af86295057ccbcb9cd2df78f7c37e14001506c011fb50c",
+          "elevation": 2.4987842521816486
+        },
+        {
+          "version": "after",
+          "sha256": "f2505621cf636ecebc4aad2c5c7b4c3581b37b383792f442deb9d39724ee8909",
+          "elevation": 2.4987842521816486,
+          "absoluteEye": 4.118784252181649
+        }
+      ]
+    }
+  }
+}

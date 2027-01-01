@@ -1,0 +1,55 @@
+{
+  "id": "ref-df04a779fc8259a5",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a4f0313f-46a9-487c-ae30-5ad1a3b4e871",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a6a8a5d04/78499590/a6a8a5d04af9e52bd731c8b42fc7a987.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "30b106e4dd60ff4eee9d9a6c6c0e297f61377982ca3ce998bcdd0e36d700891d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ax/unwin9": {
+      "name": "Unwin Square, recess between the first dormer and stair",
+      "targets": [
+        "w721265458",
+        "w721265459",
+        "w721265460",
+        "w721265461"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The angle clarifies the recessed white door, solar panels, punched door lights, corbels, low brick walls and front shrubs. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [26.983,-3393.862],
+        "view": [17.378610096554386,-3399.2244336436543],
+        "heading": 299.176,
+        "pitch": 0.10195,
+        "rollDeg": 0,
+        "vfov": 32.249,
+        "zoom": 2.654206458667478,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5369890247285358,
+        "eyeY": 8.644
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ea50de331b75de3b4b3573f64c00505010115fcc69616c2b63165730ae7761a",
+          "elevation": 7.107010975271464,
+          "absoluteEye": 8.644
+        },
+        {
+          "version": "after",
+          "sha256": "759328766da4c4f811dbad1de6415abadc13e87bb12d6d970bda18509d18364a",
+          "elevation": 7.107010975271464,
+          "absoluteEye": 8.644
+        }
+      ]
+    }
+  }
+}

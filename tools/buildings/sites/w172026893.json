@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "No. 60 beside the Christian Science church",
+      "address": "60 Panton Street, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:First_Church_of_Christ,_Scientist,_Cambridge,_Panton_Street,_Cambridge_(October_2025)_(2).jpg",
+      "windows": "Hassocks5489, 10 October 2025 (CC0). The right sash has pale slatted blinds under a segmental brick arch. A second number plate sits to the left of the navy door. A ring knocker, 60 on the round fanlight and a narrow trellis are visible. The wider March 2022 view shows both upper sashes, a canted ground-floor bay and two roof lights."
+    }
+  ],
+  "issues": [
+    "Only the rightmost home at No. 60 has a matched frontage. The other seven fronts, all returns and the backs of the terrace remain estimates.",
+    "The 5.42 m frontage and observed head positions set the scale. The width and depth of the bay are estimated because the south side falls outside the photograph.",
+    "The blinds screen a private house. Its door remains closed in the game."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-116063398#streets-o/ou07"
+  ]
+}

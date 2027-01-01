@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6515631",
+  "url": "https://www.geograph.org.uk/photo/6515631",
+  "photographer": "N Chadwick",
+  "date": "2019-02-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "758ac10ba18886e8f1effbb7725b8661bd5e3ad361bb8f3ea97a8a62cf91d997",
+  "download": "https://s0.geograph.org.uk/geophotos/06/51/56/6515631_64595b00.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-az/orchardgreen": {
+      "name": "Orchard House, historic dusk roof study",
+      "targets": [
+        "w390229763"
+      ],
+      "context": [
+        "w23255060",
+        "w490876679",
+        "w490876680"
+      ],
+      "cameraBlock": "B018",
+      "fit": "historical",
+      "note": "2019 Geograph dusk view across the green. Use in daylight to check the roof profile, window rhythm and surviving planting only. The housing now obscures parts of both ends.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [42.34,-3377.393],
+        "view": [41.066156133199144,-3388.3189929435734],
+        "heading": 353.35,
+        "pitch": 0.04355,
+        "rollDeg": 0,
+        "vfov": 46.855,
+        "zoom": 1.7708556386217773,
+        "viewSize": [640,428],
+        "eyeHeight": 1.6193127710819244,
+        "eyeY": 8.737
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9900091600c4c171dd15e43b4e14c6a091c160eba3b8837492d736df660f25ee",
+          "elevation": 7.117687228918076,
+          "absoluteEye": 8.737
+        },
+        {
+          "version": "after",
+          "sha256": "0d7d7b85cb7253216af5296ba8a4625a69f924565753fa82f695dbbc3ac46a7f",
+          "elevation": 7.117687228918076,
+          "absoluteEye": 8.737
+        }
+      ]
+    }
+  }
+}

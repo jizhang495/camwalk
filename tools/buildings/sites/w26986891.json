@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 66 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26986891",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B271. 66 Oak Tree Avenue. Finish the row at the far end of no. 68. The connected roofs now reach the same ridge and the threshold has a shorter tiled porch.",
+    "The party wall follows the outline at no. 68. The return hip, forward parking and door finish follow the neighbouring houses."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Stephen Taylor Court, Building A",
+      "address": "Barton Road, Cambridge",
+      "source": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "windows": "A projecting two-storey timber bay faces Barton Road. Flat dormers alternate with the perforated stair panels on the east side of the western apartment crescent."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+      "photographer": "James Newton",
+      "description": "Published June 2023. The view across Barton Road shows Building A and the villa beyond. The sitting room photograph and FCBStudios' A and B plans show the furniture and the apartments facing the street."
+    },
+    {
+      "url": "https://cambridge2000.com/cambridge2000/html/2023/P5203136o.html",
+      "date": "2023-05-20",
+      "description": "The companion eastern building is identified as Building B. Its garden wall illustrates the shared arrangement of dark brick courses and stair panels."
+    },
+    {
+      "url": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "description": "King's currently identifies Building A as furnished one- and two-bedroom apartments on the Stephen Taylor Court site."
+    },
+    {
+      "url": "https://www.dreadnought-tiles.co.uk/Stephens-Taylor-Court-Kings-College-Cambridge1",
+      "description": "Supplier's photographs and specification for the blue plain roof tiles and the quarry tiles set into the gault brickwork."
+    }
+  ],
+  "issues": [
+    "The west position of Building A follows from the identification of Building B on the east. The rear rooflights and entrance widths are estimates, with the curve represented by the footprint's three facets.",
+    "A representative family sitting room is visible behind the ground-floor window. Its furnishing is approximate and access remains private."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-cf564fac38fee212#streets-ab/croft-west",
+    "ref-cf564fac38fee212#streets-ab/croft-west-4x"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "geograph-3353959",
+  "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Road_-_geograph.org.uk_-_3353959.jpg",
+  "photographer": "Hugh Venables",
+  "date": "2013-03-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ad84b577dc57b3716a154af31ea0fa5ff8feb2da9d907323ff7ff2a7fa60fd6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Gilbert_Road_-_geograph.org.uk_-_3353959.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-ak/ou04-gilbert-road": {
+      "name": "Gilbert Road, southeast along the north pavement",
+      "targets": [
+        "w1535194929",
+        "w165622087",
+        "w1535194928"
+      ],
+      "context": [
+        "w165739822",
+        "w165739835",
+        "w165622083",
+        "w1535194927"
+      ],
+      "cameraBlock": "B261",
+      "fit": "estimated",
+      "note": "Hugh Venables, Geograph 3353959. The distinctive red-tiled gable, brown frames and brick arch match the north-side listing for No.96 and its left neighbour No.98. Position estimated at the north kerb about 31 m southeast of the approximate geotag. Street architecture only. Planting, parked cars and present finishes may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [193.081,-1814.909],
+        "view": [199.75191105519593,-1806.1626324286215],
+        "heading": 142.667,
+        "pitch": -0.05056,
+        "rollDeg": -0.548,
+        "vfov": 55.192,
+        "zoom": 1.4680107621736218,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.196292232811452
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15b4c9b206a38332c879022be9da235775146dce1aece6de71564fbee41e545a",
+          "elevation": 8.57629223281145
+        },
+        {
+          "version": "after",
+          "sha256": "ea9caf8d41aa0b0412cf084f14dbf16978c9f746c4a8680d08125235a3efa597",
+          "elevation": 8.57629223281145,
+          "absoluteEye": 10.196292232811452
+        }
+      ]
+    },
+    "streets-ak/ou04-gilbert-road-4x": {
+      "name": "Gilbert Road, southeast along the north pavement · 4×",
+      "targets": [
+        "w1535194929",
+        "w165622087",
+        "w1535194928"
+      ],
+      "context": [
+        "w165739822",
+        "w165739835",
+        "w165622083",
+        "w1535194927"
+      ],
+      "cameraBlock": "B261",
+      "status": "Zoom control",
+      "note": "Hugh Venables, Geograph 3353959. The distinctive red-tiled gable, brown frames and brick arch match the north-side listing for No.96 and its left neighbour No.98. Position estimated at the north kerb about 31 m southeast of the approximate geotag. Street architecture only. Planting, parked cars and present finishes may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [193.081,-1814.909],
+        "view": [202.87701146989733,-1809.9051855268567],
+        "heading": 117.058,
+        "pitch": 0.10627,
+        "rollDeg": -0.548,
+        "vfov": 14.89,
+        "zoom": 5.87197866742891,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 10.196292232811452
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "134f46f6748d3c8c1cd14344b586d5b8d0885f9ce435ef1d29eb4de60a3307c1",
+          "elevation": 8.57629223281145
+        },
+        {
+          "version": "after",
+          "sha256": "285c32624ae5579ea495c15bddc36844e6ddd117c7c929e83769651fa6f7b48a",
+          "elevation": 8.57629223281145,
+          "absoluteEye": 10.196292232811452
+        }
+      ]
+    }
+  }
+}

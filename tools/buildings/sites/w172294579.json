@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Chalet bungalow by the corner gardens",
+      "address": "3 Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/CeConvert2PDF.aspx?A=1&F=Item+8.1+-+2+Cavendish+Avenue+Cambridge+CB1+4US.pdf&MID=2174&R=0#page=1",
+      "windows": "The 2009 committee report identifies No. 3 directly east of the houses on the Hills Road corner. The appeal report on p. 45 calls it a chalet bungalow. The long narrow stem and higher rear cross wing follow the mapped outline and the December 2019 laser profile."
+    },
+    {
+      "name": "Order of the rear gardens",
+      "address": "3 Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s62237/22.02657.FUL%20237%20Hills%20Road%20Cambridge%20Final.pdf#page=14",
+      "windows": "Section 9.35 places this house about 7 m further from the common boundary than No. 4A. The mapped back walls differ by about 6.7 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "No direct photograph identified. The entrance, materials, windows and boundary are estimates. Do not infer an original coach house from its narrow frontage. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

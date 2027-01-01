@@ -1,0 +1,99 @@
+{
+  "id": "commons-165781164",
+  "url": "https://commons.wikimedia.org/wiki/File:Howes_Close_sports_pavilion_-_geograph.org.uk_-_7700557.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7700557"
+  ],
+  "page": 165781164,
+  "photographer": "Hugh Venables",
+  "date": "2024-01-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [5472,3648],
+  "sha256": "91fe75d37193eeae52872d8e2ea9fe4437689efab26bac4b5248fb5a8c8c0b1f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Howes_Close_sports_pavilion_-_geograph.org.uk_-_7700557.jpg/1280px-Howes_Close_sports_pavilion_-_geograph.org.uk_-_7700557.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-o/ou02": {
+      "name": "Howes Close sports pavilion",
+      "targets": [
+        "w370695821",
+        "w370695829",
+        "w366403308"
+      ],
+      "context": [
+        "w777140727"
+      ],
+      "cameraBlock": "B199",
+      "fit": "estimated",
+      "archivePos": [-1494.205,-2264.77],
+      "note": "Face north-west from Whitehouse Lane across the private drive. Align the two ends of the pavilion fascia, the central gate latch and the outer green post. The tag is about 14 m west-south-west. Two EA last returns suggest the gate line but its width and the concrete stops are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1480.95,-2269.36],
+        "view": [-1487.0724421489372,-2278.498692583347],
+        "heading": 326.18,
+        "pitch": -0.0025,
+        "vfov": 41.65,
+        "zoom": 2.017350507442745,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 16.826733642220496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "128d5d2f9975f48965573c8fdc387e2b1c8517ffa428cb285f396054086361ad",
+          "elevation": 15.206733642220495
+        },
+        {
+          "version": "after",
+          "sha256": "2c3f8574801dff894cd94fbd0c967fef4a0bac1b0c594dd2a39ddc79dcace8fb",
+          "elevation": 15.206731615662573,
+          "absoluteEye": 16.826733642220496
+        }
+      ]
+    },
+    "streets-o/ou02-4x": {
+      "name": "Howes Close sports pavilion · 4×",
+      "targets": [
+        "w370695821",
+        "w370695829"
+      ],
+      "context": [
+        "w366403308",
+        "w777140727"
+      ],
+      "cameraBlock": "B199",
+      "status": "Zoom control",
+      "archivePos": [-1494.205,-2264.77],
+      "note": "Keep the same public stance and turn slightly left to centre the flat-roofed pavilion, high changing-room openings and floodlights above the gate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1480.95,-2269.36],
+        "view": [-1488.5981443309795,-2277.266066549967],
+        "heading": 315.95,
+        "pitch": -0.01,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 16.826733642220496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cd65525ef7b4a420cf8bceb7394590918165508c63fe192b56f445ca3a70e331",
+          "elevation": 15.206733642220495
+        },
+        {
+          "version": "after",
+          "sha256": "74441e8c8ac0ed5308983d50008e0cd640b59c179a7a33092d2161606f20e6af",
+          "elevation": 15.206731615662573,
+          "absoluteEye": 16.826733642220496
+        }
+      ]
+    }
+  }
+}

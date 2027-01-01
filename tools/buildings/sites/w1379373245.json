@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "29a High Street, Chesterton",
+      "source": "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-",
+      "windows": "One large ground-floor light, two dark-framed upper openings and a deep box dormer on the west side of the pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-",
+      "description": "PiP Architecture, completed development. The street photographs show a buff brick pair, vertical green tile panel, low front walls and pale doors beneath the matching canopy. The photographs are undated."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s57035/Committee%20Plans%2006.10.2021.pdf#page=42",
+      "description": "Cambridge City Council, 6 October 2021, drawing pack for 21/00537/FUL, pages 38–44. The section gives 5.3 m to the eaves and a 3.4 m rise. Finished photographs take precedence for side openings and dormers."
+    }
+  ],
+  "issues": [
+    "The Environment Agency surface predates the development. The original game wall was red brick with generic gridded windows. Both entrance courts and their shared canopy fit inside the mapped plots. The rear gable and concealed glazing are estimated. Access remains closed."
+  ],
+  "photoViews": [
+    "ref-096ae92fdb6bdcaa#streets-ao/greenstreet"
+  ]
+}

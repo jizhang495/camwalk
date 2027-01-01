@@ -1,3 +1,4 @@
+import type { HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // Elizabeth Way and the head of Hawthorn Way. Retain the levels and
@@ -11,8 +12,147 @@ import type { StreetStudy } from '../streetStudies'
 const red = 'brick:#995f48'
 const buff = 'gault:#b19a73'
 const shell = 'render:#e5dfce'
+
+// On the east side the rows have different pitches. Follow the 2022
+// Environment Agency TL4555 / TL4560 1 m sections to the fronts and
+// ridges. Retain the small rear wings only where the roof returns.
+// The council describes the end wall at 74 in 07/0422/FUL. Photographs
+// of the two runs further south are in the records for w430319566 and
+// w430319524. Other openings, finishes and garden divisions are estimates.
+const east = {
+  type: 'councilPlain',
+  edge: 3,
+  footway: 6.13,
+  drive: 'none',
+  screen: false,
+  cover: 'plain:#665148',
+  wall: 'dash:#dfd8c3',
+  stackWall: 'brick:#8c5747',
+  stack: 'far',
+  pots: 2,
+  stackLong: 1.05,
+  porch: 'hood',
+  glazing: 'top',
+  door: 1.33,
+  heads: [2.27, 4.88],
+  tall: [1.27, 1.13],
+  lower: [[0.69, 1.84, 3]],
+  upperWindows: [
+    [0.21, 0.76, 1],
+    [0.69, 1.84, 3],
+  ],
+  garden: 'hedge',
+  paving: 'flags',
+} satisfies Omit<HomeRow, 'homes'>
+
 export default {
+  // The timber pole stands to the side of the path to Maple Close.
+  posts: [[7, 1, 27.92, 'pole', 0.34]],
   homes: [
+    {
+      ...east,
+      eaves: 5.47,
+      ridge: 8.26,
+      depth: 7.62,
+      cover: 'plain:#574e46',
+      homes: [
+        [
+          'w1001491285',
+          'R',
+          { wall: 'render:#eee7d3', paint: '#554735', stack: 'none', garden: 'picket', flank: 'fence' },
+        ],
+      ],
+    },
+    {
+      ...east,
+      depth: 8.05,
+      eaves: 5.52,
+      ridge: 8.68,
+      ridgeAt: 4.42,
+      cover: 'plain:#705446',
+      homes: [
+        ['w430319587', 'L', { paint: '#f0eee4', garden: 'open' }],
+        ['w430319576', 'R', { wall: 'render:#ebdfc1', paint: '#536856', porch: 'glazed' }],
+        ['w430319572', 'L', { wall: 'dash:#ddd6c2', paint: '#763c32', garden: 'fence' }],
+        ['w26986871', 'R', { wall: 'dash:#ede7d4', paint: '#35454c', garden: 'picket', flank: 'hedge' }],
+      ],
+    },
+    {
+      ...east,
+      eaves: 5.48,
+      ridge: 8.67,
+      ridgeAt: 3.98,
+      depth: 8.56,
+      homes: [
+        [
+          'w430319566',
+          'L',
+          {
+            paint: '#aa2823',
+            doorStyle: 'half',
+            garden: 'fence',
+            flank: 'picket',
+            wall: 'dash:#e4d9bd',
+            bins: false,
+          },
+        ],
+        ['w430319561', 'R', { paint: '#405151', wall: 'dash:#e8e3d4', leaves: '#5e783c', divider: 'hedge' }],
+        ['w430319553', 'L', { paint: '#dfded5', garden: 'picket' }],
+        ['w430319549', 'R', { paint: '#7b4537', wall: 'dash:#c9bea6', porch: 'glazed', garden: 'open' }],
+        [
+          'w26986870',
+          'L',
+          { wall: 'dash:#ebe9df', paint: '#374548', stack: 'none', garden: 'wall', flank: 'hedge' },
+        ],
+      ],
+    },
+    {
+      ...east,
+      // The last five front walls project about one metre past the mapped
+      // outline. The hipped roof ends above the back windows before the
+      // lower additions, with the end clear of the Hawthorn cycle route.
+      stretch: [0, 0, 0.91],
+      depth: 7.56,
+      eaves: 5.54,
+      ridge: 8.21,
+      ridgeAt: 3.62,
+      door: 1.4,
+      glazing: 'plain',
+      cover: 'plain:#725543',
+      lower: [[0.65, 2.14, 3]],
+      upperWindows: [
+        [0.2, 0.74, 1],
+        [0.65, 2.14, 3],
+      ],
+      homes: [
+        [
+          'w430319539',
+          'R',
+          { paint: '#4f574e', wall: 'dash:#d4cbb7', rear: false, stack: 'none', garden: 'open' },
+        ],
+        ['w430319533', 'L', { paint: '#eeeee7', garden: 'fence', rear: [2.56, 3.52, 'lean'] }],
+        [
+          'w430319524',
+          'R',
+          {
+            paint: '#e6e5d8',
+            wall: 'dash:#d5cdb8',
+            garden: 'picket',
+            plot: 5.08,
+            crossing: 4.72,
+            divider: 'picket',
+            rear: false,
+            bins: false,
+          },
+        ],
+        ['w430319521', 'L', { paint: '#475b69', wall: 'dash:#dfdacd', leaves: '#445d33', rear: false }],
+        [
+          'w28410625',
+          'R',
+          { paint: '#753f36', wall: 'render:#efeee5', stack: 'none', garden: 'picket', rear: false },
+        ],
+      ],
+    },
     {
       type: 'postWarSemi',
       road: 'w3994607',

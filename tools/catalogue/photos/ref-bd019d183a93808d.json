@@ -1,0 +1,83 @@
+{
+  "id": "ref-bd019d183a93808d",
+  "url": "https://owarchitects.com/project/grantchester-meadows-house/",
+  "aliases": [
+    "https://owarchitects.com/app/uploads/2021/08/David-Valinsky-Photography-108-Grantchester-Meadows-69-scaled-1200x1052.jpg"
+  ],
+  "photographer": "David Valinsky",
+  "date": "2021-06-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd2a69188d7cb9f1cbbf823bc80ba04f97430eeb110f0fc9e48243157023de54",
+  "width": 1200,
+  "height": 1052,
+  "views": {
+    "streets-ai/meadow108": {
+      "name": "The stone fins at No. 108 Grantchester Meadows",
+      "targets": [
+        "w174761636"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "9 June 2021 EXIF. Match the western eave, end of the stone fins, door canopy and roof step from the opposite pavement. The architectural photograph corrects the verticals. The daylight view and a later evening close-up show the same trim. Check the west wing against Geograph 7077336 from January 2022. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-724.7277,1235.0183],
+        "view": [-729.948805386949,1244.700244977037],
+        "heading": 208.3363,
+        "pitch": 0.12008,
+        "vfov": 38.79446,
+        "zoom": 2.179279362970679,
+        "viewSize": [1200,1052],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656323629766641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "86b0960a679622a895f6a0a95833992cc731489c898471f80b64c36f46d338ce",
+          "elevation": 4.036323629766641
+        },
+        {
+          "version": "after",
+          "sha256": "4df5eb46fe118bc9a1c810ee938137bc9388af8a7aafebd3f6ac1e453e163e9a",
+          "elevation": 4.036323629766641,
+          "absoluteEye": 5.656323629766641
+        }
+      ]
+    },
+    "streets-ai/meadow108-4x": {
+      "name": "The stone fins at No. 108 Grantchester Meadows · 4×",
+      "targets": [
+        "w174761636"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "9 June 2021 EXIF. Match the western eave, end of the stone fins, door canopy and roof step from the opposite pavement. The architectural photograph corrects the verticals. The daylight view and a later evening close-up show the same trim. Check the west wing against Geograph 7077336 from January 2022. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-724.7277,1235.0183],
+        "view": [-729.8715342269347,1244.7415180601802],
+        "heading": 207.88,
+        "pitch": 0.137,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,1052],
+        "eyeHeight": 1.62,
+        "eyeY": 5.656323629766641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2902e926c7e3896017c8335b985e888578cc2c75752f0ebdc3694d07227915a",
+          "elevation": 4.036323629766641
+        },
+        {
+          "version": "after",
+          "sha256": "054ba2dcd33fccbb96d21fa57a0fd362192e82a0998c8d67d78e0b1564476ba7",
+          "elevation": 4.036323629766641,
+          "absoluteEye": 5.656323629766641
+        }
+      ]
+    }
+  }
+}

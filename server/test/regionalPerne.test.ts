@@ -295,10 +295,11 @@ test('Poles and lamps stand at the kerb, and their wires hang clear of lorries',
     assert.ok(behind > near && behind < far, way + ' ' + kind + ' at ' + at)
     assert.ok(!streetClear(...at, 0.05))
     if (walled) continue
-    // The raised footway keeps to the mapped kerb where a place draws the kerb elsewhere, so look there
-    // for a drive or a junction. Pearce Close is so short that its kerb is low from end to end.
-    const t = (kerb(road) + behind) / length(foot, at)
-    const [x, z] = [0, 1].map((i) => foot[i] + (at[i] - foot[i]) * t)
+    // Sample the raised footway at the post's setback from this section's
+    // kerb. The road centre can move and only some segments may be fitted.
+    // Pearce Close is so short that its kerb is low from end to end.
+    const section = roadSection(road, segment)
+    const [x, , z] = section.point(along / d, side * (section.half + behind), 0)
     if (way !== 'w3997778')
       assert.ok(pavementLift(x, z) > 0.03, `${way} ${kind} at ${at} stands on a dropped kerb`)
   }

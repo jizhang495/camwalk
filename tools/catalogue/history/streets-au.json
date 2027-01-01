@@ -1,0 +1,20 @@
+{
+  "batch": "streets-au",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "6a525487c47de123beff1d124cafb0508bda3cf6",
+      "snapshotHead": "6a525487c47de123beff1d124cafb0508bda3cf6",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T18:56:42.306Z",
+      "round": "3b0249a0c11e7fdd2594294bca83607087cca61200dc5c28484afb257145d61c"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "d12db521a0b6639b2f205d7e6a893fd629c5894a",
+      "timestamp": "2027-01-01T01:39:05.116Z",
+      "round": "7e459c21ca80031dda7a653ee89f3412a724cabcd92f237b767aead7adc28e57"
+    }
+  }
+}

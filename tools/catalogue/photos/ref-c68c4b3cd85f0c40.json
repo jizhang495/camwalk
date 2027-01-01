@@ -1,0 +1,53 @@
+{
+  "id": "ref-c68c4b3cd85f0c40",
+  "url": "https://www.rightmove.co.uk/house-prices/details/26ba5581-5cc4-4880-9800-db977f9b74b8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4731d3edd/58824483/4731d3eddd96eae5d6757944cd69c73f_max_296x197.jpg"
+  ],
+  "date": "2019-02-26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e72da3d2ea1870d313a0544e1d852e0b530ca0dd3703bc1685bc80c4f0946014",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-an/scotland-11": {
+      "name": "11 and 15 Scotland Road, Chesterton",
+      "targets": [
+        "w108259571",
+        "w879060109"
+      ],
+      "context": [
+        "w43666130",
+        "w879060159"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. EXIF DateTimeOriginal 26 February 2019. No.11 has the arched entrance on the left end as seen from the parking area. Two gables and the recessed lighter door returns are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1497.9478,-1607.9636],
+        "view": [1491.8628278331496,-1598.799915493828],
+        "heading": 213.5854,
+        "pitch": 0.1538,
+        "vfov": 59.97,
+        "zoom": 1.3298532366912224,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.594889010995627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e1694a2e25fa50ba3d44e932d98af9eaa62ceda6a4124c006c4bc4ad91629a0",
+          "elevation": 2.9748890109956267
+        },
+        {
+          "version": "after",
+          "sha256": "163f843b9b16c8da389b3f96656e700ab8e60de5b2e05e145e42b1cb75b730d0",
+          "elevation": 2.9748890109956267,
+          "absoluteEye": 4.594889010995627
+        }
+      ]
+    }
+  }
+}

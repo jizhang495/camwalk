@@ -1,0 +1,79 @@
+{
+  "id": "ref-f042833e28b0ef08",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P5213157o.html",
+  "date": "2023-05-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9be44088bfb9eaa4c5673920480b4a5f843098342e3356d54ae68b58b40fb393",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-aa/croft-house": {
+      "name": "Croft Gardens House from the southeast",
+      "targets": [
+        "w1235798299"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Red brick graduate house on the west side of Stephen Taylor Court. The gable and bicycle racks face the garden, with Barton Road on the right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-819.159,842.828],
+        "view": [-824.9703546924698,833.4883984754],
+        "heading": 328.109,
+        "pitch": 0.18805,
+        "vfov": 41.045,
+        "zoom": 2.049854919690565,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.729870024383069
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ae740d2b18700f173f86a3261ab2412dd3c91995ffe84beb50c62c69ffc1d78f",
+          "elevation": 5.109870024383069
+        },
+        {
+          "version": "after",
+          "sha256": "aed1b53d0ec9893484bd032044f5e348dd80c58cbd88a0f78477b9ab725b464d",
+          "elevation": 5.109870024383069,
+          "absoluteEye": 6.729870024383069
+        }
+      ]
+    },
+    "streets-aa/croft-house-4x": {
+      "name": "Croft Gardens House from the southeast · 4×",
+      "targets": [
+        "w1235798299"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Red brick graduate house on the west side of Stephen Taylor Court. The gable and bicycle racks face the garden, with Barton Road on the right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-819.159,842.828],
+        "view": [-824.349612164419,833.1296730639463],
+        "heading": 331.844,
+        "pitch": 0.14705,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.729870024383069
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00be060d38a8239d209fa790ae60446dea05273a8f8792431a8f43dba5a39341",
+          "elevation": 5.109870024383069
+        },
+        {
+          "version": "after",
+          "sha256": "fbedae2ad194c19cfa458c9616591dfae7deec1d55083dcb5fd1fa01345a2349",
+          "elevation": 5.109870024383069,
+          "absoluteEye": 6.729870024383069
+        }
+      ]
+    }
+  }
+}

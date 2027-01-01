@@ -1,0 +1,54 @@
+{
+  "id": "ref-a120b0e9bc69a588",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bacf8840-af7f-4f1f-b5e8-4e9f9193982f",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-1nl.html",
+    "https://media.rightmove.co.uk/dir/property-photo/432bd032b/72355031/432bd032b9ab76f9d77007b87fe09f2e_max_296x197.jpg"
+  ],
+  "date": "2018-03-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04cd162dc1cea504ca330c90da4ab7d165c6097ef0c5cbe315f77e9a7319075f",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-an/chesterton155": {
+      "name": "High Street painted terrace at No. 155, Chesterton",
+      "targets": [
+        "w135745815",
+        "w135745811"
+      ],
+      "context": [
+        "w944833469",
+        "w1131185572"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Available plate in CB4 1NL sale history. Align left edge of green paint, the two downpipes, cream neighbour and painted lintels. EXIF date. The green bay falls on the east return of the mixed commercial footprint. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1672.88157,-1530.39608],
+        "view": [1678.2542996368038,-1539.994714082504],
+        "heading": 29.23744,
+        "pitch": 0.14521,
+        "vfov": 35.78686,
+        "zoom": 2.37662181400836,
+        "viewSize": [885,591],
+        "eyeHeight": 1.62,
+        "eyeY": 4.217956412722752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5148e03ffddedee261ffcf3fbddb3f894e7910975c3739a13eff5a0485a1646b",
+          "elevation": 2.597956412722752
+        },
+        {
+          "version": "after",
+          "sha256": "65540d495dbc32e403582837b82b3014dd36f8cc489a18766608fb2ac35fd519",
+          "elevation": 2.597956412722752,
+          "absoluteEye": 4.217956412722752
+        }
+      ]
+    }
+  }
+}

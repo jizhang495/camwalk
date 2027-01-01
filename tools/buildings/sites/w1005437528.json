@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, garden bay near No. 28",
+      "source": "https://www.rightmove.co.uk/house-prices/details/42ca0829-d1a2-4544-8918-556ffaa74e35",
+      "windows": "The January 2026 archive shows a square two-storey bay with tiles under the upper glazing, horizontal boarding and a low entrance wing. Its short setback suggests the garden elevation. The opposite door and the visible return meet w1005437518 and w1005437519."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The interior section reaches 7.3 m. The low return carries a separate roof at about 3.5 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Identification follows the numbering and the close join between a garden bay and side wing. The front projection, garden boundaries and tile hue are estimates. The narrow passage stays clear."
+  ],
+  "photoViews": [
+    "ref-609b858648b7d64c#streets-ap/chat28",
+    "ref-ffb05b4f7efece94#streets-ap/chat22"
+  ]
+}

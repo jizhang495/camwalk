@@ -1,0 +1,48 @@
+{
+  "id": "ref-7fbced8cb26a7e07",
+  "url": "https://www.rightmove.co.uk/house-prices/details/26b21366-9d78-416f-97da-4e7284192901",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b010dd95c/112767794/b010dd95c4cd5c1e59f1d0f482b6d95b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "efb5d1784cf3f8077a085a6b6d7d7f656d57d4987a0af471292085fa713c8f8d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-an/highworth-17": {
+      "name": "The timber gables and hedge at the paired houses",
+      "targets": [
+        "w430531438",
+        "w28410546"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The estate listing date does not establish exposure. Photo metadata includes conflicting 2016 and 2021 dates. Use the surviving form only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [928.464,-1766.848],
+        "view": [922.4151245055268,-1757.660448353758],
+        "heading": 213.36,
+        "pitch": 0.165,
+        "vfov": 39,
+        "zoom": 2.166864568823037,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 7.926959572792054
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "61c3b59c2c329bcf4e38a20a383c3016602b747b3c409a401d612a0ae6477be9",
+          "elevation": 6.306959572792054
+        },
+        {
+          "version": "after",
+          "sha256": "d5737813a5fc71df928256ce510c1b7884787b03af6af50742426e3e0c926656",
+          "elevation": 6.306959572792054,
+          "absoluteEye": 7.926959572792054
+        }
+      ]
+    }
+  }
+}

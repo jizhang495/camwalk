@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, clock stable",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "Round-headed windows face the east yard below a row of paired panes. The west side has projecting end bays and a clipped gable above the clock."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6807782",
+      "photographer": "John Sutton",
+      "date": "2021-04-15",
+      "description": "Geograph 6807782, CC BY-SA 2.0. The iron gate frames the open stable arch. The tower and long low building lie to the left. The road runs through the arch."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the two service courtyards, their contrasting brickwork, the clock stable, the coach house and 1888 water tower."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=64788578#page=1",
+      "description": "The Planning Inspectorate dismissed appeal APP/Q0505/W/25/3361632 on 17 December 2025. The proposal for retirement accommodation does not establish a new entrance."
+    },
+    {
+      "url": "https://www.ultrasound-guided-injections.co.uk/clinics/cambridge-cb2-clinic/",
+      "description": "The current directions to the clinic identify the gate, then a second courtyard reached under the arch between bollards."
+    }
+  ],
+  "issues": [
+    "The mapped rectangular footprint crosses the service drive. Geograph 6807782 and Historic England both establish the open arch between the yards. The structural piers and ceiling retain w32861783 beneath the central bay. The rooms beside it remain closed. Two bollards stand outside the width of the mapped road.",
+    "The Environment Agency profile sets a 9.6 m ridge above the long wall. The clock, its hands and the western window spacing are estimated from the published description. Omit former hotel signage."
+  ],
+  "photoViews": [
+    "geograph-6807782#streets-aw/ansteyclock"
+  ]
+}

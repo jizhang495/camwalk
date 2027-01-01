@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "177 High Street and adjoining fronts, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bda0c35d-7711-49ff-87cf-cb3202f16dea",
+      "windows": "Large top lights, shallow white canted bays and contrasting panelled doors below a continuous tiled roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bda0c35d-7711-49ff-87cf-cb3202f16dea",
+      "description": "The sale photograph shows buff pebble dash, two chimney groups, the dark door, cropped hedge and a boarded entrance. The two stacks match the Environment Agency roof peaks."
+    }
+  ],
+  "issues": [
+    "The game row previously had no bays or front boundaries. The narrow return beside the shop, concealed openings, hedge height and exact party lines are estimates. These remain private homes.",
+    "The pair of cabinets and green bin follow the sale photograph. Their depths and distances from the clipped hedge are estimated to keep the pavement clear."
+  ],
+  "photoViews": [
+    "ref-7b55bfd1fd80748d#streets-al/chesterton177"
+  ]
+}

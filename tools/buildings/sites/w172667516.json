@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "25–36 Lilac Court",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Blue bands between large windows, white fascia, and two recessed entrance courts with white grilles."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/8321858/1288754533/document-0.pdf#page=1",
+      "description": "No 31. Redmayne Arnold & Harris sales brochure prepared in February 2020. Blue spandrel panels, white stair grilles and the tree beside the lamp."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7abba220d/170201573/7abba220dab1e23ddc14c1ea8da90358.jpeg",
+      "description": "No 26 in the sales archive. Buff brick, blue panels and the tree line by the footway."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    }
+  ],
+  "issues": [
+    "The former two-storey shell missed one floor and the paired stair recesses. The model follows the 2019 surface and the proportions of the northern block.",
+    "The pole and small trees are estimated from the foreground in the sales views. Back windows, landing doors and individual panes are simplified. The private interiors stay closed."
+  ],
+  "photoViews": [
+    "ref-b61c92a5e3531799#streets-ak/lilac31",
+    "ref-b61c92a5e3531799#streets-ak/lilac31-4x"
+  ]
+}

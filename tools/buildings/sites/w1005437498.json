@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, buff pair on the green",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cf2e26dd-6006-4e11-8bd8-b0af88facf33",
+      "windows": "The November 2022 archive at No. 22 shows golden brick with a pale panel between two wide lights and a clipped hedge beyond the shared lawn. The board fence stops before the side access at w1005437479 and w1005437480."
+    },
+    {
+      "name": "Cambridge City Council, tree works order 02225, page 32",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=32",
+      "windows": "The Chatsworth Avenue entry identifies a whitebeam on the green. Placement follows the foreground trunk in the photograph and the local first-return crown."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The crest reaches 7.5 m. A separate TL4060 first-return peak of 4.84 m matches the tree in the lawn. Its trunk at about −475.2, −2197.8 follows the camera and crown together."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The hedge depths, rear windows and timber boundary lengths are estimates. A 5.9 m broadleaf represents the recorded whitebeam. The present canopy and exact trunk position are estimates."
+  ],
+  "photoViews": [
+    "ref-ffb05b4f7efece94#streets-ap/chat22"
+  ]
+}

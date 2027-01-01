@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928377",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 25 Central Avenue. TL4060 shows an increase from the ridge over no. 23 to about 12 m here. Keep the continuous eaves and paired rails. Use the front hedge to separate this threshold from the footway.",
+    "The roof height is more certain than the chimney position. The material palette and proportions follow the photographed equivalent on the far side of the junction."
+  ]
+}

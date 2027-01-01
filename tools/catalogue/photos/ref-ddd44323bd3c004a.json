@@ -1,0 +1,47 @@
+{
+  "id": "ref-ddd44323bd3c004a",
+  "url": "https://www.turklist.co.uk/listing/antalya-barbers-cambridge",
+  "aliases": [
+    "https://www.turklist.co.uk/uploads/listings/1745/antalya-barbers-cambridge-a595f9-1600.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e3cc7d2c6c9ebb9e8caf85d29c6ea32f7ab34e5f66189e7f24c28bcc50797dfe",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-at/antalya": {
+      "name": "Antalya Barbers at the corner of Thrifts Walk",
+      "targets": [
+        "w135762179"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Direct current shop photograph. Camera date not stated. Fit the raised fascia, bottom of the upper sill and two windows. The camera points slightly down to the threshold. Do not reproduce faces or assume current opening times.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1759.88,-1552.419],
+        "view": [1764.3723360595734,-1542.3781376501888],
+        "heading": 155.896,
+        "pitch": -0.056,
+        "vfov": 48.79,
+        "zoom": 1.6919554126494107,
+        "viewSize": [1040,780],
+        "eyeHeight": 1.62,
+        "eyeY": 4.21299079249988
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af7fb6a0beb778ff139bb2e3e48939a92ba687e6688ed2400a2e17d7e6a51555",
+          "elevation": 2.5929907924998803
+        },
+        {
+          "version": "after",
+          "sha256": "799d020701e130d93d4ccd91fadbb52703a44174b6e49d269205154d4aad160c",
+          "elevation": 2.5929907924998803,
+          "absoluteEye": 4.21299079249988
+        }
+      ]
+    }
+  }
+}

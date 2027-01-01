@@ -1,0 +1,50 @@
+{
+  "id": "ref-a2d5fa06ee13bec7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6ab99819-b00f-41c9-999b-1f0102ba8efc",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/14bb6f0b5/133757408/14bb6f0b59c662cfa41960f0c52b3105.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea17cc9ad1a6ae34eb0f6bcf284117c93186362aed5df6c6fdfea62f174fcfce",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-au/leys-14": {
+      "name": "14 Leys Road",
+      "targets": [
+        "w166367509",
+        "w166367514",
+        "w166367508"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Elevated comparison. Estimated eye height 32.20 m above the ground. 20 weighted constraints on roof and wall corners, openings or adjoining buildings. Camera, scale and roof heights estimated. Listing date does not establish capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [905.6113,-2013.4685],
+        "view": [909.0987198350408,-2003.0359594228364],
+        "heading": 161.5161,
+        "pitch": -0.6721,
+        "vfov": 40.5212,
+        "zoom": 2.0787464087705065,
+        "viewSize": [960,640],
+        "eyeHeight": 32.195615942034124,
+        "eyeY": 39.8976
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8b1160a7e95820f3816460bcbf44ac38b53bd660de082fd410a59f611e92cf3",
+          "elevation": 7.70198405796587,
+          "absoluteEye": 39.8976
+        },
+        {
+          "version": "after",
+          "sha256": "2a0cdc05834bd7c2a20d0a4823d7a6999cc70e14a8b8ce9dc05558e11e09fc06",
+          "elevation": 7.70198405796587,
+          "absoluteEye": 39.8976
+        }
+      ]
+    }
+  }
+}

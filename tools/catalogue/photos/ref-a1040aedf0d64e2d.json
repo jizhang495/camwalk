@@ -1,0 +1,46 @@
+{
+  "id": "ref-a1040aedf0d64e2d",
+  "url": "https://www.viritopia.com/case-studies/nandos-cambridge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6e6abf0cb6c3870cbdf4bfc65e3b02cf1f516206ecea149cace56d86dec83eaa",
+  "width": 1200,
+  "height": 683,
+  "views": {
+    "streets-ar/ou04-nandos-wall": {
+      "name": "The planted corner at Nando’s",
+      "targets": [
+        "w449838883"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "Exterior photograph on the installer’s project page. Match the pergola, slatted wall and planting. Use the photo to judge form in daylight only. Corner alignment, lens and low camera height estimated. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1884.667,-508.996],
+        "view": [1873.779023759904,-507.43012216469293],
+        "heading": 261.816,
+        "pitch": 0.08978,
+        "rollDeg": -1.043,
+        "vfov": 44.809,
+        "zoom": 1.8612598848797708,
+        "viewSize": [1200,683],
+        "eyeHeight": 1.5465315594076978,
+        "eyeY": 6.206
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c4f7173ec1361b8e1d48196b1f0ee1919bae0be0cc1fe4070461ea88858f851",
+          "elevation": 4.659468440592303,
+          "absoluteEye": 6.206
+        },
+        {
+          "version": "after",
+          "sha256": "683aec61b1610518b4f3b6354a40b72e5635440ab694a879443b8c9d68dd2718",
+          "elevation": 4.659468440592303,
+          "absoluteEye": 6.206
+        }
+      ]
+    }
+  }
+}

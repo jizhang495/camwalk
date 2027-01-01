@@ -9,34 +9,51 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s2702/Item%206c%2010-0810-REM.pdf
 // Crick House has one entrance on Mill Park (2016–17 Community Safety, p.21):
 // https://cambridgeshireinsight.org.uk/wp-content/uploads/2017/08/CambridgeCityQ2_201617ASB_VulnerableGroups_v1.2.pdf
-// Railyard frontage reference (2024), brown brick with grey reveals:
-// https://ibeeuk.com/wordpress/wp-content/uploads/2023/12/Bell-Cambridge-The-Railyard-2024.pdf
+// The street photographs show buff brick with red accent courses at Crick:
+// https://www.geograph.org.uk/photo/7903451 (Mill Park, 19 October 2024)
+// https://www.geograph.org.uk/photo/8331486 (Station Place, 1 June 2026)
 // The map's name covers the full rail-side outline. No private names or
 // entrances added to search. Exact bays, recess use, colours, positions
 // of stair glazing, railway elevations and rooftop boxes are estimates.
 const student = {
   floors: 6,
   ground: 3.16,
-  wall: 'brick:#96634f',
-  base: 'brick:#754b3c',
+  wall: 'gault:#d8bf92',
   upper: 'zinc:#808587',
   overhang: 0.075,
-  piers: 0.108,
+  sheetFrames: true,
   trim: '#757a7d',
-  frame: '#555b5d',
-  sill: '#85888a',
+  frame: '#30343a',
+  sill: '#54565a',
   cover: 'felt:#898b86',
-  panel: 'zinc:#818687',
-  bands: [
-    [3.12, 0.18, 'brick:#af674f'],
-    [14.48, 0.15, 'brick:#844c38'],
-  ],
-  sizes: { P: [1.26, 1.89, 1], F: [1.64, 2.1, 2], g: [2.34, 2.64, 3] },
+  panel: 'zinc:#49484c',
+  sizes: { P: [1.26, 1.96, 1], F: [1.64, 2.1, 2], g: [2.34, 2.64, 3] },
   door: '#56565a',
   canopy: 'slab',
   slab: '#646869',
   usual: ['.'],
 } satisfies BlockOptions
+
+// The west wall has two projecting glazed stairs and the matching stack
+// above the centre door. The footway runs underneath the upper glazing.
+function landing(u: number): NonNullable<BlockOptions['add']>[number] {
+  return {
+    type: 'oriel',
+    at: [u - 1.58, u + 1.58, -1.18, 0],
+    above: 3.04,
+    eaves: 17.95,
+    parapet: 0.55,
+    floors: 5,
+    overhang: 0.08,
+    sheetFrames: true,
+    sizes: { g: [3, 2.64, 3] },
+    wall: 'zinc:#404349',
+    walls: { 0: ['g'], 1: ['g'], 3: ['g'] },
+  }
+}
+
+const reveal = { deep: 0.21, sill: 0 }
+const red = 'brick:#ac5942'
 
 export default {
   blocks: [
@@ -48,11 +65,22 @@ export default {
         front: 2,
         eaves: 17.56,
         parapet: 0.94,
+        add: [landing(22.71), landing(46.94), landing(71.16)],
+        recesses: { 0: reveal, 1: reveal, 2: reveal, 3: reveal },
+        bands: [
+          [0.46, 0.074, red],
+          [1.06, 0.074, red],
+          [1.66, 0.074, red],
+          [2.26, 0.074, red],
+          [2.86, 0.074, red],
+          [14.08, 0.074, red],
+          [14.25, 0.074, red],
+        ],
         // Mill Park paving already reaches the full west wall. Keep the
         // east face clear of paths to the guided busway.
         paths: false,
         walls: {
-          2: ['XPPPPPPgPPPPPPPgPPPPPPPgPPPPPPX', 'XPPPPPPgPPPPPPPDPPPPPPPgPPPPPPX'],
+          2: ['PPPPPPP.PPPPPPP.PPPPPPP.PPPPPPP', 'XPPPPPPgPPPPPPPDPPPPPPPgPPPPPPX'],
           0: ['XPPPPPPgPPPPPPPgPPPPPPPgPPPPPPX', 'XPPPLPPgPPPPFPPgPPPPLPPgPPPPPPX'],
           1: ['XPPPX', 'XP.PX'],
           3: ['XPPPX', 'XP.PL'],
@@ -72,8 +100,21 @@ export default {
         front: 34,
         eaves: 17.6,
         parapet: 0.5,
-        wall: 'brick:#905d4a',
-        upper: 'zinc:#757c7f',
+        wall: 'gault:#d6b888',
+        upper: 'zinc:#bec4c7',
+        panel: 'zinc:#717476',
+        frame: '#4f5558',
+        recesses: {
+          22: reveal,
+          23: reveal,
+          24: reveal,
+          25: reveal,
+          26: reveal,
+          30: reveal,
+          34: reveal,
+          38: reveal,
+          42: reveal,
+        },
         // Keep the surveyed curved ends and pick out each recessed stair
         // in the stack of narrow walls. The entrance faces Station Place.
         walls: {
@@ -90,19 +131,21 @@ export default {
           16: ['FPPPPPPPPF'],
           18: ['g'],
           20: ['PPPF'],
-          22: ['F'],
-          23: ['X'],
-          24: ['X'],
-          25: ['F'],
-          26: ['FPPF', 'XPPF'],
+          // Three panelled lights on the curve. Only the glazing below
+          // continues onto the short facet at the turn.
+          22: ['P', 'F'],
+          23: ['P', 'X'],
+          24: ['P', 'X'],
+          25: ['.', 'F'],
+          26: ['PPPP', 'XPPF'],
           28: ['g'],
-          30: ['FPPPPPPPPF', 'FPPPPLPPPF'],
+          30: ['PPPPPPPPPP', 'FPPPPLPPPF'],
           32: ['g', 'D'],
-          34: ['FPPPPPPPPF', 'FPPPPPPLPF'],
+          34: ['PPPPPPPPPP', 'FPPPPPPLPF'],
           36: ['g'],
-          38: ['FPPPPPPPPF'],
+          38: ['PPPPPPPPPP', 'FPPPPPPPPF'],
           40: ['g'],
-          42: ['FPPPPPPF', 'FPPPLPPF'],
+          42: ['PPPPPPPP', 'FPPPLPPF'],
           43: ['F'],
           44: ['X'],
         },

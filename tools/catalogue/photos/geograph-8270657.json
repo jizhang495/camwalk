@@ -1,0 +1,51 @@
+{
+  "id": "geograph-8270657",
+  "url": "https://www.geograph.org.uk/photo/8270657",
+  "photographer": "John Sutton",
+  "date": "2026-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a1e73501f131b151609e3f24a7aa4eae7bbb9eae2389f94aa67e5cbbac6467b2",
+  "download": "https://s0.geograph.org.uk/geophotos/08/27/06/8270657_93087bcf.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-s/trumpchurch-east": {
+      "name": "Trumpington Parish Church along Grantchester Road",
+      "targets": [
+        "w150907265",
+        "w150904765"
+      ],
+      "cameraBlock": "B808",
+      "fit": "estimated",
+      "note": "West past the east entrance to the churchyard. Fit the clerestory gable, bell stage, chancel cross, quatrefoil and chancel eaves. The 10 m geotag is approximate and the original has some perspective correction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-559.942,3330.185],
+        "view": [-570.9410272058146,3330.0387108146524],
+        "heading": 270.762,
+        "pitch": 0.11788,
+        "rollDeg": -0.945,
+        "vfov": 50.047,
+        "zoom": 1.643777489993563,
+        "viewSize": [640,427],
+        "eyeHeight": 1.8046212993860262,
+        "eyeY": 12.717
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "06235b4f8a2bb03b3281d370255f085ed90835ef18eeef3983db034f5c8121c7",
+          "elevation": 10.912378700613974,
+          "absoluteEye": 12.717
+        },
+        {
+          "version": "after",
+          "sha256": "9aea0a11923d3f859d27096a04ea2c2ad4702c528da2e97b185e1fb7c09b93bc",
+          "elevation": 10.912378700613974,
+          "absoluteEye": 12.717
+        }
+      ]
+    }
+  }
+}

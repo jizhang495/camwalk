@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "121 Café",
+      "address": "121 Milton Road, Cambridge CB4 1XE",
+      "source": "https://independentsonly.com/b/121-cafe-cambridge",
+      "windows": "The red awning and low counter face Milton Road. Tables and chairs by the window are representative."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The Wilco end shop steps down at the corner. Brick parapets, white piers and three long lights above each shop follow the bend."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-february-2024",
+      "description": "Greater Cambridge Partnership project update published 7 March 2024. The public works picture shows the first shops in the run, Wilco’s glazed end bay and the red café awning."
+    }
+  ],
+  "issues": [
+    "The old display showed the same room as the next shop. The café identity follows the 24 June 2026 map revision and a separate business listing. The awning is open as in the 2024 view. Its drop and the lettering are estimates.",
+    "Tables, menu panels and the coffee counter are visible through closed windows and doors. Their arrangement and the rear elevations are estimates. The temporary roadside barriers have been removed."
+  ],
+  "photoViews": [
+    "geograph-6835259#streets-ae/milton-wilco",
+    "geograph-6835259#streets-ae/milton-wilco-4x"
+  ]
+}

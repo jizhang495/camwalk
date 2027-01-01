@@ -1,0 +1,49 @@
+{
+  "id": "geograph-5377176",
+  "url": "https://www.geograph.org.uk/photo/5377176",
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c1b7b271a9424fe8a2a3dd989615c01c2b33fb4b85d93517f6a019a04cb7e1f5",
+  "download": "https://s0.geograph.org.uk/geophotos/05/37/71/5377176_1013fcb9.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ad-details/orchardtravelodge-west": {
+      "name": "Orchard Park Travelodge from the car park",
+      "targets": [
+        "w140358724"
+      ],
+      "role": "support",
+      "context": [
+        "w140358723",
+        "w490878050"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Earlier angle for the western return and upper room bays only. Use the current operator image for signage and ground-floor use. Parking occupancy is transient.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [169.95,-3487.431],
+        "view": [180.9430284093367,-3487.0394308598525],
+        "heading": 92.04,
+        "pitch": 0.21035,
+        "rollDeg": 0.162,
+        "vfov": 50.062,
+        "zoom": 1.6432162646915842,
+        "viewSize": [640,426],
+        "eyeHeight": 1.8131875885128963,
+        "eyeY": 9.151
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "f8ea6b942ad9a0e6840d6a8f6b74b01bb63f3d6ce5b700b24ad8764dff60fc1e",
+          "elevation": 7.3378124114871035,
+          "absoluteEye": 9.151
+        }
+      ]
+    }
+  }
+}

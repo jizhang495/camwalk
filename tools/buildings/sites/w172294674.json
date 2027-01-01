@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "No. 72, western villa",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The 8.5 m front shares a ridge with No. 74. Approximately 11 m of main roof span the two homes. At the rear the 4.4 m western wing continues another 3.3 m."
+    },
+    {
+      "name": "Stepped gables and shared porch",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The lead photographs for the 20 December 2022 transaction at No. 72 and the 31 March 2023 transaction at No. 74 show paired curved gables over tall canted bays. The entrance to No. 72 is red. A single narrow canopy runs between the bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photography dates are unreported. The No. 74 view is elevated and the camera fit is approximate. Rear heights are guided by the December 2019 Environment Agency profile. Garden boundaries and outbuilding dimensions are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-41a19137464616f3#streets-aq/cavendish-74"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The southern half of the pair shares its ridge height with the northern half in the 2019 survey. Its rear wing reaches about 12.7 m from the front.",
+    "The reference is a neighbouring pair only. Masonry colour, street openings and garden treatment are inferred. The private entrance remains closed."
+  ]
+}

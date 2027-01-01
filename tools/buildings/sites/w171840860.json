@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 shows a shallow roof climbing from about 2.3 m near the lane to about 3.1 m towards the houses behind."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/aYROQ-CF3kW8_oxv4DsZ-Q.pdf",
+      "description": "The brochure for 5 Birch Close places the garages behind its garden and describes one bay measuring about 4.8 by 2.4 m."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+      "description": "The nearby garages at the corner of Birch Close and Berrylands inform the brick and door finishes. There is no direct view into this service court in the photograph."
+    }
+  ],
+  "issues": [
+    "The old ventilated stock brick walls faced the court. The frontage of 5.12 m allows 2 doors facing the shared lane. The count, door colours and hardstanding are inferred. All bays remain closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

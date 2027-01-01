@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grayling Close footpath terrace, Chesterton",
+      "source": "https://www.onthemarket.com/details/17744355/",
+      "windows": "Low gabled roof, buff brick and white casements. The paired widths follow the public estate photograph. A short window sits over the store and landing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17744355/",
+      "description": "Bush & Co, undated exterior on Grayling Close. Buff brickwork, short and tall upper windows, flat canopy over a narrow store and recessed entrance. This establishes the house type. The exact property in the photograph is unconfirmed."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7391804",
+      "photographer": "John Sutton",
+      "date": "2023-01-28",
+      "description": "From the turning end of Grayling Close. The seven homes on the left have shallow roofs, broad white casements and short front gardens behind an asphalt footway. The garage bank has a broad apron. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The six footprints face the footpath at the end of the close. The Environment Agency composite shows a continuous roof with eaves around 5.8 metres. Preserve the two-storey shells and private entrances.",
+    "The exposed end wall and garden boundary are estimates. The agency view is representative of the repeated frontage. Individual door colours, garden treatments, porch orientation and rear openings are estimates. No interior access."
+  ]
+}

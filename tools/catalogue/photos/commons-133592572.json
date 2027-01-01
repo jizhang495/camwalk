@@ -1,0 +1,54 @@
+{
+  "id": "commons-133592572",
+  "url": "https://commons.wikimedia.org/wiki/File:Manor_Farm_Lodge_-_geograph.org.uk_-_5002367.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5002367"
+  ],
+  "page": 133592572,
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "de16bdf4813ee09e712bc1d26315477968baa0410a7dc1423251d29f08bd2d8a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Manor_Farm_Lodge_-_geograph.org.uk_-_5002367.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "grantchester/grantlodge": {
+      "name": "Manor Farm Lodge, Mill Way",
+      "targets": [
+        "w1236034509"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "South-west over High Street towards Manor Farm. Match both ridge ends, chimney cap, porch, right gable and the church behind. The lens is close to the 4× gameplay view. Compare roof, porch and window reveals away from the seasonal planting and bins.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1464.286,2809.671],
+        "view": [-1475.0431425059617,2811.9696702909364],
+        "heading": 257.938,
+        "pitch": 0.0476,
+        "rollDeg": 0.063,
+        "vfov": 23.921,
+        "zoom": 3.6222670983208998,
+        "viewSize": [640,426],
+        "eyeHeight": 1.2592410054212717,
+        "eyeY": 10.536
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71d9f8ea5305314aeab3258efef79b368e0c7c4fe2e6e65b71cd644d5bacf7f0",
+          "elevation": 9.276758994578728,
+          "absoluteEye": 10.536
+        },
+        {
+          "version": "after",
+          "sha256": "6806597431f669af3881faac80d34d6afb12afe8428c75dafab7dce8e3d5c349",
+          "elevation": 9.276758994578728,
+          "absoluteEye": 10.536
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Entrance court",
+      "address": "2a Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead thumbnail for the 10 July 2014 transaction. The houses step down the shared drive. Steep clay roofs and white casements stand above the brick bases. Two gables project above brick posts. The far southern end is partly outside the view."
+    },
+    {
+      "name": "House 3 from the north",
+      "address": "2B Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/CeConvert2PDF.aspx?A=1&F=Item+8.1+-+2+Cavendish+Avenue+Cambridge+CB1+4US.pdf&MID=2174&R=0#page=3",
+      "windows": "Cambridge South Area Committee, 09/0300/FUL sections 2.2 to 2.6. The southern house has a shorter plan. The end facing Hills Road has render above the ground floor lintels. The frontage steps back from the other two houses. The scheme has 4 m eaves and an 11 m ridge. The high returns at the ends of the 2019 laser profiles are on pitched roofs and do not establish the eaves."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale date does not date the photograph. The 2019 survey puts the ridge near 10.5 m. The entrance and side openings are estimates. The other two houses give the scale of the joinery. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-ea4cd5735791b9b1#streets-aw-recovery/cavendish-2a"
+  ]
+}

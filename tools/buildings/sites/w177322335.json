@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "7 Baldock Way",
+      "source": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "windows": "A hooded entrance with pairs of lights on either side. The low outer wing faces the gap to the next houses."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "description": "Cambridgeshire Collection via Capturing Cambridge, 1–11 Baldock Way in 1922. The photograph shows pale walls, low hipped wings, dark brick chimney stacks, paired windows and flat door hoods. Used to interpret the surviving roof forms."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The previous isolated hip broke the shared roof with No. 5. The measured ridge rises to about eight metres next to No. 5, above the lower outer roof.",
+    "The archival photograph predates modern alterations. The present glazing, roof tiles and planting are estimates."
+  ]
+}

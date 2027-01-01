@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road, adjoining 53",
+      "source": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+      "windows": "The left side of the August 2019 brochure photograph shows white-framed glazing in a tall canted bay with a pale roughcast apron. The ridge and central yellow stock chimney continue into w166075653."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The shared ridge is about 7.4 m above the two plots. Returns behind 8.2 m depth are much lower than the main roof."
+    }
+  ],
+  "issues": [
+    "The earlier model stepped up to a taller separate gable. Here the matching hipped roof and left apron follow the adjacent photograph. The door, outer garden boundary and private rear windows are beyond the photograph and remain estimates."
+  ],
+  "photoViews": [
+    "ref-664ee34c0a02873b#streets-aj/milton53",
+    "ref-664ee34c0a02873b#streets-aj/milton53-4x"
+  ]
+}

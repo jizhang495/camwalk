@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205900160",
+      "description": "Mapped address and footprint on w8066461."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/3TN9n1NsE0SSrC4W3t031Q.pdf#page=1",
+      "description": "Cheffins, Stanley Avenue sales particulars. The lower brick group behind the apartment range is distant in the cover photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 3 Stanley Avenue. The first lower roof along the odd side. A single 5.4 m frontage meets the higher corner behind the verge trees. The main rise in TL4060 peaks near 8.3 m.",
+    "The opening positions, pale stone sills and cool grey door follow the local row character. The entrance walk stays open."
+  ]
+}

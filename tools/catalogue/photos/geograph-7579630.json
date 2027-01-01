@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7579630",
+  "url": "https://www.geograph.org.uk/photo/7579630",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/07/57/96/7579630_56fc41f4.jpg"
+  ],
+  "photographer": "Jeff Gogarty",
+  "date": "2023-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aab8145263400c1cab3d7a50b046f337f8267529dadaf99d32d4ffeae53961ae",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-as/central42": {
+      "name": "Central Avenue · the return at no. 42",
+      "targets": [
+        "w869928380",
+        "w869928381",
+        "w869928382",
+        "w869928383",
+        "w205900159"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Central Avenue towards Circus Drive. Camera estimated from the two street axes, five Juliet railings, corner projection, chimney line and the cycle track. The published compass bearing and grid square are approximate. Original photograph unmodified, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [234.014638,-3305.122629],
+        "view": [223.57321555273413,-3301.6618924775626],
+        "heading": 251.662583,
+        "pitch": 0.111436,
+        "vfov": 59.607597,
+        "zoom": 1.3396225038607443,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7686588039938478,
+        "eyeY": 8.624239
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00603dd63e10c1ebd87d53e149cc4f9e55848a91c1ddcad6082d149d0b4249a2",
+          "elevation": 6.8555801960061515,
+          "absoluteEye": 8.624239
+        },
+        {
+          "version": "after",
+          "sha256": "fa4047dc0b723a3d80cc4e848ba521601e2288ac8531172223dde50c9f56dac5",
+          "elevation": 6.8555801960061515,
+          "absoluteEye": 8.624239
+        }
+      ]
+    }
+  }
+}

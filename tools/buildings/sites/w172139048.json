@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "22 Sedley Taylor Road",
+      "source": "https://media.onthemarket.com/properties/2734530/doc_1_0.pdf#page=4",
+      "windows": "The later Bidwells material describes large windows, one integral garage and a gravel drive across the front. The height returns confirm a low pitched roof over two floors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2734530/doc_1_0.pdf#page=4",
+      "description": "Bidwells, 22 Sedley Taylor Road after alterations. Glazing faces the street and garden. A single integral garage opens onto a gravel drive sheltered by hedging."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070589.html",
+      "date": "2000-04-07",
+      "description": "Cambridge 2000. This 1936 house had already acquired a pitched roof by 2000. The text records the later changes in 2004."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The repeated narrow sashes and end door obscured the broad later frontage. Use the later particulars for the windows and garage. The exact paint and division of the lights are estimates. One broad drive simplifies the original two openings."
+  ]
+}

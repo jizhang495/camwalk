@@ -45,10 +45,10 @@ function card(
 }
 
 /** Boughs arch out of a short trunk and hang in curtains almost to the ground. */
-export function weepingWillow(k: Kit) {
-  const [x, z] = willow.at,
+export function weepingWillow(k: Kit, tree = willow, clearance?: (x: number, z: number) => number) {
+  const [x, z] = tree.at,
     r = rng(1931),
-    { h, r: reach } = willow
+    { h, r: reach } = tree
   const tints = ['#dfe48e', '#cdd57e', '#edf0a2', '#b4c06c', '#d8de86'],
     bark = '#6d604e'
   // The crown is a flat dome with an uneven edge.
@@ -58,7 +58,7 @@ export function weepingWillow(k: Kit) {
       (0.25 + 0.5 * f) * Math.sin(4 * a + 6 * f)
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, 0, () => {
-      k.cyl(0, 1.5, 0, willow.girth * 0.8, willow.girth * 1.25, 3.3, bark, 10)
+      k.cyl(0, 1.5, 0, tree.girth * 0.8, tree.girth * 1.25, 3.3, bark, 10)
       for (let i = 0; i < 9; i++) {
         const a = (i / 9) * Math.PI * 2 + r(0.4),
           f = i % 3 ? 0.62 : 0.3,
@@ -78,9 +78,10 @@ export function weepingWillow(k: Kit) {
           d = f * edge(a),
           top = dome(f, a),
           // Curtains round the outside reach the grass. Those above lie on them.
-          end = f > 0.7 ? 0.35 + r(1.1) : top - 2.1 - r(1.2),
+          tip = f > 0.7 ? 0.35 + r(1.1) : top - 2.1 - r(1.2),
+          end = Math.max(tip, clearance?.(x + d * Math.cos(a), z + d * Math.sin(a)) ?? 0),
           n = Math.max(2, Math.round((top - end) / 0.95)),
-          wide = 0.62 + r(0.3)
+          wide = (0.62 + r(0.3)) * (reach / willow.r)
         for (let j = 0; j < n; j++) {
           const v = (j + 0.5) / n,
             out = d + 0.22 * Math.sin(Math.PI * Math.min(1, v * 1.4)) + r(0.12),

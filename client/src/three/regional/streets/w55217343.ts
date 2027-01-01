@@ -2,7 +2,7 @@ import type { BlockOptions } from '../homeBlocks'
 import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// Barton Road between Archway Court and 79, and the west side of Grantchester Road
+// Barton Road between Archway Court and 77, and the west side of Grantchester Road
 // down to 6. The street itself keeps its standard ribbon.
 //
 // Measured: eaves, ridges, front gables, wings and low parts, from the Environment
@@ -13,8 +13,9 @@ import type { StreetStudy } from '../streetStudies'
 // semi-detached houses of the early 20th century, 71 and 73 a red brick pair. No. 40
 // is of the 1930s, brick, with a swept copper roof over its porch. No. 77 is recent,
 // of red brick. West Cambridge Conservation Area Appraisal, 2011, on 38 to 42.
-// The houses of Wolfson College have two rooms on the ground floor and four above:
-// https://www.wolfson.cam.ac.uk/sites/default/files/2025-08/wolfson_accommodation_guide_2025-2026.pdf
+// Williams House has two bedrooms downstairs and four upstairs. The college guide
+// shows its garden elevation beside the fronts of Chadwick and Wei Wang Houses.
+// https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8
 //
 // Seen: the end gable of 40 with its red tiles, https://www.geograph.org.uk/photo/6829486
 // (no date noted). The white gables of 6 Grantchester Road, the flat roofs and pale frame of
@@ -127,6 +128,13 @@ export default {
       {
         ...college,
         front: 5,
+        wall: 'brick:#a06148',
+        cover: 'plain:#665044',
+        crest: '#675145',
+        trim: '#ebe4d7',
+        gutter: '#473631',
+        glazing: 'top',
+        displayWindows: { 3: 'clear' },
         eaves: 5.9,
         ridge: 8.4,
         bars: [
@@ -138,7 +146,7 @@ export default {
           0: ['.', '.'],
           1: ['W', 'W'],
           2: ['w.n.w', 'W...w'],
-          3: ['w.n.w', 'w.d.W'],
+          3: ['n.w.W', 'n.w.W'],
           4: ['w.w', 'W.w'],
         },
         stacks: [[2.6, 4.2, 4]],
@@ -493,6 +501,8 @@ export default {
           'L',
           {
             edge: 5,
+            road: 'w55216748',
+            drive: 'garage',
             main: [0, 10.8],
             door: 1.3,
             gables: [{ wide: 5.2, at: 0.57, top: 8.5, wall: red, window: [1.2, 2, 1] }],
@@ -510,32 +520,6 @@ export default {
               { at: [10.8, 13.8, 0, 6], wing: [5.6, 7.3, 'gable'] },
               { at: [2.2, 10.4, 7.2, 20.1], wing: [5.8, 8.9, 'gable'] },
               { at: [10.4, 13.9, 7.2, 15.5], wing: 3.6 },
-            ],
-          },
-        ],
-      ],
-    },
-    // 79, the east half of a pair of the 1920s.
-    {
-      type: 'baySemi',
-      upper: 'render:#dfd9c8',
-      wall: red,
-      roof: 'gable',
-      eaves: 5.6,
-      ridge: 7.9,
-      depth: 7.9,
-      flatBacks: true,
-      drive: 'front',
-      garden: 'hedge',
-      homes: [
-        [
-          'w192941361',
-          'L',
-          {
-            edge: 3,
-            rear: [
-              [5.4, [5.6, 7.1, 'gable']],
-              [9, 3.2],
             ],
           },
         ],

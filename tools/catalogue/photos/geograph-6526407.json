@@ -1,0 +1,91 @@
+{
+  "id": "geograph-6526407",
+  "url": "https://www.geograph.org.uk/photo/6526407",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:2_-_4,_Grantchester_Rd_-_geograph.org.uk_-_6526407.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f8ae47b932d200bff471e5dd0a953daf80cdc3841b0e6b2b49ebf295553cbc00",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/2_-_4%2C_Grantchester_Rd_-_geograph.org.uk_-_6526407.jpg",
+  "width": 1024,
+  "height": 635,
+  "views": {
+    "streets-ae/grant2": {
+      "name": "Twin gables of 2–4 Grantchester Road",
+      "targets": [
+        "w150902633",
+        "w430553366"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Fit the double street gable, recessed right-hand door and lower gable at the east end. Check against Environment Agency ridges and 2025 council appraisal §4.7.5.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-531.25,3350.474],
+        "view": [-534.2670594203095,3339.895845508109],
+        "heading": 344.081,
+        "pitch": 0.07522,
+        "rollDeg": 0.157,
+        "vfov": 30.822,
+        "zoom": 2.7836755183346393,
+        "viewSize": [1024,635],
+        "eyeHeight": 1.7040002670288068,
+        "eyeY": 12.354
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8cafa1602bf0b3ad40f376d70be2b9b414a19c332163d700093c92511748c4b",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.354
+        },
+        {
+          "version": "after",
+          "sha256": "fce7935b8b265d58609975facb0f5c507f12af914d006e4ac1336537e428f05f",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.354
+        }
+      ]
+    },
+    "streets-ae/grant2-4x": {
+      "name": "Twin gables of 2–4 Grantchester Road · 4×",
+      "targets": [
+        "w150902633",
+        "w430553366"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Fit the double street gable, recessed right-hand door and lower gable at the east end. Check against Environment Agency ridges and 2025 council appraisal §4.7.5.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-531.25,3350.474],
+        "view": [-534.1772248775044,3339.870634755111],
+        "heading": 344.567,
+        "pitch": 0.06198,
+        "rollDeg": 0.157,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,635],
+        "eyeHeight": 1.7040002670288068,
+        "eyeY": 12.354
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0aa9f2bdc8befd7a47292f9f0cf21a7fd7a109d3002b2e80b44606269caf4d5b",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.354
+        },
+        {
+          "version": "after",
+          "sha256": "cfb8e1e6dbc16a4a009e8ebf5109bf595e1a9c8f45c8834dbb61163354d40774",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.354
+        }
+      ]
+    }
+  }
+}

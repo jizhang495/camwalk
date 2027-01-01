@@ -1,0 +1,82 @@
+{
+  "id": "ref-6cd7aa6807eacbc9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5aa2255a-9239-4e60-b37a-703cfc04c334",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9738aaba7/59437122/9738aaba74c79b8b559d745e1594182a.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c206f4f89f323b25c38ee8b0aed815da0fecd07b77410b025882155a1ddec2df",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aw/court-rear": {
+      "name": "Rear court off High Street, Chesterton",
+      "targets": [
+        "w135762185",
+        "w223417014"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Listing added 10 January 2019, camera date unknown. Fit the five roof lights, two sides of the projecting stairwell and low eaves from the service approach. The 30 October 2026 High Street listing also shows the right-hand window beyond the arch, paving and a red car in the bay. Portal colours and car details may differ between dates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1800.226,-1545.617],
+        "view": [1806.640899034192,-1536.6811692954082],
+        "heading": 144.326,
+        "pitch": 0.07154,
+        "vfov": 63.539,
+        "zoom": 1.2390439917662837,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 4.074351086094975
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "246040dc28536edd81de0e99414197a4338e5bf38a061d30b05cf14f485d7382",
+          "elevation": 2.4543510860949747
+        },
+        {
+          "version": "after",
+          "sha256": "6cdf74754829c1ddf6d14f5bb6dd97239f2e6e8ba00815686570aac11cfdd5e2",
+          "elevation": 2.4543510860949747,
+          "absoluteEye": 4.074351086094975
+        }
+      ]
+    },
+    "streets-aw/court-rear-4x": {
+      "name": "Covered stair in the rear court at 4x",
+      "targets": [
+        "w135762185"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Listing added 10 January 2019, camera date unknown. Fit the five roof lights, two sides of the projecting stairwell and low eaves from the service approach. The 30 October 2026 High Street listing also shows the right-hand window beyond the arch, paving and a red car in the bay. Portal colours and car details may differ between dates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1800.226,-1545.617],
+        "view": [1806.640899034192,-1536.6811692954082],
+        "heading": 144.326,
+        "pitch": 0.07154,
+        "vfov": 17.602,
+        "zoom": 4.956058649876671,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 4.074351086094975
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "339fdeebf92ff6246f0d092885aefbfb0fd7a02654de4f8fee21ddbda0ebe5e9",
+          "elevation": 2.4543510860949747
+        },
+        {
+          "version": "after",
+          "sha256": "61a8aefa2360bd5832a1b7f73318b080bd7cc9b3345652e7f335b87a581bdbf0",
+          "elevation": 2.4543510860949747,
+          "absoluteEye": 4.074351086094975
+        }
+      ]
+    }
+  }
+}

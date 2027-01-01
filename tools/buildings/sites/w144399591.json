@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Unit 11, Cambridge Retail Park",
+      "address": "Coldham’s Lane, Cambridge CB5 8JG",
+      "source": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=9",
+      "windows": "A dark-framed window wall turns round the Coldham’s Lane corner beneath a deeper zinc fascia. The car park faces the opposite end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8157963",
+      "description": "Hugh Venables, Geograph 8157963, 25 August 2021, CC BY-SA 2.0. The distant furniture showroom at the right shows a pale ribbed upper fascia and broad paired openings at the west corner."
+    },
+    {
+      "url": "https://www.cambridgeretailpark.co.uk/wp-content/uploads/2023/11/B1055_CRP_Map.pdf",
+      "description": "Retail park map, November 2023. The vacant rectangular unit is the first building off Coldham’s Lane, next to the two smaller restaurant pavilions."
+    },
+    {
+      "url": "https://beehivecentreconsultation.co.uk/consultation/",
+      "description": "The former shop held a temporary exhibition for the Beehive Centre proposals in July 2024."
+    },
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=9",
+      "description": "Railpen, May 2025. The former furniture unit has been vacant since 2023 and the replacement scheme is a proposal."
+    }
+  ],
+  "issues": [
+    "The photo shows a glazed corner beneath a light metal band where the earlier model had three rows of small windows. Old tenant lettering is omitted.",
+    "The service side and the opposite frontage are less certain. The car park entrance stays in its original position. The empty display shell and support columns are visual estimates. Public access remains closed.",
+    "The Environment Agency 2022 1 m surface composite, TL4555, supports the existing 9.2 m eaves and 10.7 m ridge. The panel above the door and the service shutter are retained."
+  ],
+  "photoViews": [
+    "geograph-8157963#streets-aw/ou04-coldhams-hall",
+    "geograph-8157963#streets-aw/ou04-coldhams-hall-4x"
+  ]
+}

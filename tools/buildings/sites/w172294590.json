@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Detached neighbour west of No. 18",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.2%20-%2018%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The 2006 committee report identifies this neighbour as No. 16 and mentions a separate double garage. The survey puts the long 14.4 m front and 10 m high ridge to the west of the flat roof at No. 18. Retain a tall villa on the stepped footprint, with a detached double garage following the lower pitched return between the two houses. Its outline and finish are estimates."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -9,10 +9,10 @@ export function radialStock(
   inner: Vec2[],
   outer: Vec2[],
   tint: string,
-  { front, back, rim = front }: { front: number; back: number; rim?: number }
+  { front, back, rim = front, gain = 1 }: { front: number; back: number; rim?: number; gain?: number }
 ) {
-  const brick = { tint, gain: 1, scale: 1 }
-  const underside = { ...brick, gain: 0.76 }
+  const brick = { tint, gain, scale: 1 }
+  const underside = { ...brick, gain: gain * 0.76 }
   const at = ([x, y]: Vec2, z: number): Point => [x, y, z]
   const length = (p: Vec2, q: Vec2) => Math.hypot(p[0] - q[0], p[1] - q[1])
   let run = 0

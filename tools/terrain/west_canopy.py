@@ -24,29 +24,35 @@ FIRST = VEG / '.venv/TL4055.zip'
 FIRST_HASH = 'fdaa5b1a466417f6999f8b0c587ea1d6b2e395da857a74c78fda41f12318eb08'
 # British National Grid, including a margin around the complete street corridors.
 LEFT, TOP, WIDTH, HEIGHT = 543860, 259100, 780, 1280
+HALO = 14  # retain every neighbour needed by the local maximum and crown rays
 
 
-def checked(path):
+def checked(path, digest=None):
     if not path.is_file():
         raise FileNotFoundError(f'Missing {path}. See tools/terrain/README.md for the offline inputs.')
-    digest = FIRST_HASH if path == FIRST else survey.HASH[path.name]
+    if digest is None:
+        digest = FIRST_HASH if path == FIRST else survey.HASH[path.name]
     with path.open('rb') as stream:
         if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
             raise ValueError(f'Unexpected survey edition in {path}')
 
 
-def sample(path):
-    checked(path)
+def open_tile(path, digest=None):
+    checked(path, digest)
     with ZipFile(path) as archive:
         name, = [item for item in archive.namelist() if item.endswith('.tif')]
-    with rasterio.open(f'zip://{path.as_posix()}!{name}') as src:
+    return rasterio.open(f'zip://{path.as_posix()}!{name}')
+
+
+def sample(path):
+    with open_tile(path) as src:
         i, j = src.index(LEFT, TOP)
         if (src.crs.to_epsg() != 27700 or src.res != (1, 1)
                 or src.xy(i, j, offset='ul') != (LEFT, TOP)):
-            raise ValueError(f'Unaligned survey {name}')
+            raise ValueError(f'Unaligned survey {path}')
         data = src.read(1, window=Window(j, i, WIDTH, HEIGHT), masked=True)
         if data.shape != (HEIGHT, WIDTH) or np.ma.getmaskarray(data).any() or not np.isfinite(data.data).all():
-            raise ValueError(f'Incomplete survey {name}')
+            raise ValueError(f'Incomplete survey {path}')
         return data.data
 
 
@@ -70,7 +76,7 @@ def peaks(crown, gap):
         top = np.lib.stride_tricks.sliding_window_view(top, 11, axis=axis).max(axis=-1)
     high = (score > 6.8) & (density >= .61)
     high[5:-5, 5:-5] &= score[5:-5, 5:-5] == top
-    high[:14] = high[-14:] = high[:, :14] = high[:, -14:] = False
+    high[:HALO] = high[-HALO:] = high[:, :HALO] = high[:, -HALO:] = False
     # Use the same 16 radial cuts and height-dependent radius caps as
     # the central canopy survey. Stop after a second gap on each ray.
     angle, d = np.mgrid[0:2*np.pi:16j, 1:13]
@@ -92,32 +98,26 @@ def peaks(crown, gap):
             yield (-round(float(score[i, j]), 3), i, j, round(height, 1), radius)
 
 
-def select(geo, project, candidates):
-    # Check the centre against both layers of the map. Moving a rejected
-    # peak onto the verge would invent a stem position.
-    def polygons(key):
-        return [s.Polygon(shell, holes).buffer(0) for shell, holes in geo[key]]
+def measure(dtm, first, last):
+    crown = first - dtm
+    crown[(crown <= 3.2) | (crown >= 39)] = 0
+    return peaks(crown, first-last)
 
+
+def choose(ordered, inside, forbidden, buildings, trees):
+    """Keep the strongest clear crowns. Never move a rejected peak onto a verge."""
     def keep_away(shapes):
         tree = s.STRtree(shapes)
         return lambda pt, margin: not tree.query(pt, predicate='dwithin', distance=margin).size
 
-    corridor = s.MultiLineString(geo['corridors'])
-    buildings = keep_away(polygons('buildings'))
-    previous = keep_away([s.Point(p) for p in geo['trees']])
-    forbidden = [s.LineString(points).buffer(margin) for points, margin in geo['streets']]
-    forbidden += [s.LineString(points).buffer(1.6) for points in geo['walls']]
-    forbidden += [s.LineString(points).buffer(4) for points in geo['rivers']]
-    forbidden += [p.buffer(2.5) for p in polygons('water')]
-    forbidden += [p.buffer(1.7) for p in polygons('plazas')]
-    forbidden += [s.Point(p).buffer(2.5) for p in geo['objects']]
+    roofs = keep_away(buildings)
+    previous = keep_away([s.Point(p) for p in trees])
     clear = keep_away(forbidden)
     accepted = []
-    for _, i, j, height, radius in sorted(candidates):
-        x, z = project(LEFT+j+.5, TOP-i-.5)
+    for x, z, height, radius in ordered:
         p = s.Point(x, z)
-        if (p.distance(corridor) > 28 or not clear(p, 0)
-                or not buildings(p, max(3.8, radius))
+        if (not inside(p) or not clear(p, 0)
+                or not roofs(p, max(3.8, radius))
                 or not previous(p, max(6.5, 1.33*radius))):
             continue
         if any(math.hypot(x-u, z-v) < max(7, 1.33*max(radius, r)) for u, v, _, r in accepted):
@@ -126,23 +126,55 @@ def select(geo, project, candidates):
     return sorted([round(v*10) for v in row] for row in accepted)
 
 
-def generate(geo):
+def select(geo, project, candidates):
+    def polygons(key):
+        return [s.Polygon(shell, holes).buffer(0) for shell, holes in geo[key]]
+
+    corridor = s.MultiLineString(geo['corridors'])
+    forbidden = [s.LineString(points).buffer(margin) for points, margin in geo['streets']]
+    forbidden += [s.LineString(points).buffer(1.6) for points in geo['walls']]
+    forbidden += [s.LineString(points).buffer(4) for points in geo['rivers']]
+    forbidden += [p.buffer(2.5) for p in polygons('water')]
+    forbidden += [p.buffer(1.7) for p in polygons('plazas')]
+    forbidden += [s.Point(p).buffer(2.5) for p in geo['objects']]
+    ordered = ((*project(LEFT+j+.5, TOP-i-.5), h, r) for _, i, j, h, r in sorted(candidates))
+    return choose(ordered, lambda p: p.distance(corridor) <= 28, forbidden, polygons('buildings'), geo['trees'])
+
+
+def transforms(origin):
     checked(survey.CACHE / survey.OSTN)
     pyproj.datadir.append_data_dir(str(survey.CACHE))
     proj = pyproj.Transformer.from_crs(4326, 27700, always_xy=True, accuracy=1, allow_ballpark=False)
-    origin = geo['projection']
+
+    def grid(x, z):
+        return proj.transform(origin['lon'] + x/origin['east'], origin['lat'] - z/origin['north'])
 
     def world(east, north):
         lon, lat = proj.transform(east, north, direction='INVERSE')
         return round((lon-origin['lon'])*origin['east'], 1), round((origin['lat']-lat)*origin['north'], 1)
 
+    return grid, world
+
+
+def generate(geo):
+    _, world = transforms(geo['projection'])
     with rasterio.Env(GDAL_CACHEMAX=4*1024*1024):
         dtm = sample(survey.CACHE / 'dtm-TL4055.zip')
         first = sample(FIRST)
         last = sample(survey.CACHE / 'last_return_dsm-TL4055.zip')
-    crown = first - dtm
-    crown[(crown <= 3.2) | (crown >= 39)] = 0
-    return select(geo, world, peaks(crown, first-last))
+    return select(geo, world, measure(dtm, first, last))
+
+
+def save(rows, out, check):
+    if not rows:
+        raise ValueError('No crowns. Check projection and survey inputs.')
+    payload = json.dumps(rows, separators=(',', ':')) + '\n'
+    if check:
+        if out.read_text(encoding='ascii') != payload:
+            raise SystemExit(f'{out} is out of date')
+    else:
+        out.write_text(payload, encoding='ascii', newline='\n')
+    print(out, len(rows), 'crowns,', len(payload), 'bytes, gzip', len(gzip.compress(payload.encode(), 6)))
 
 
 if __name__ == '__main__':
@@ -151,13 +183,4 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true', help='compare with the existing output without writing')
     args = parser.parse_args()
     inputs = subprocess.check_output(['node', '--import', 'tsx', 'tools/terrain/west-mask.mts'], cwd=ROOT)
-    rows = generate(json.loads(inputs))
-    if not rows:
-        raise ValueError('No western crowns. Check projection and survey inputs.')
-    payload = json.dumps(rows, separators=(',', ':')) + '\n'
-    if args.check:
-        if args.out.read_text(encoding='ascii') != payload:
-            raise SystemExit(f'{args.out} is out of date')
-    else:
-        args.out.write_text(payload, encoding='ascii', newline='\n')
-    print(args.out, len(rows), 'crowns,', len(payload), 'bytes, gzip', len(gzip.compress(payload.encode(), 6)))
+    save(generate(json.loads(inputs)), args.out, args.check)

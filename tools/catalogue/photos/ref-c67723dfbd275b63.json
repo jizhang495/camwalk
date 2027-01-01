@@ -1,0 +1,55 @@
+{
+  "id": "ref-c67723dfbd275b63",
+  "url": "https://www.rightmove.co.uk/house-prices/details/541239f9-eb6b-473c-97d6-9e8a47e5a2df",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/46d9509ef/153981449/46d9509eff364ea5cd43d688def7ccfb.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9498db5c029fc4193d51a77abc1437e74c58bc8f1d63e30a72f8a0c348c1e039",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-au/circus1": {
+      "name": "Circus Drive, timber end and paired doors",
+      "targets": [
+        "w868757867",
+        "w868757868",
+        "w868757869",
+        "w868757870"
+      ],
+      "context": [
+        "w8066474"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "Archive at No. 1. Flat boarded return to the left, pitched brick houses with two levels of Juliet rails on the right. First returns support the end roof. Individual address alignment is approximate. No letting sign. Exposure date unknown. Approximate optics fitted using roof heights and frontage spacing. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [49.937,-3343.434],
+        "view": [60.83347307451462,-3344.939614338527],
+        "heading": 82.133,
+        "pitch": 0.20215,
+        "rollDeg": 0,
+        "vfov": 44.201,
+        "zoom": 1.889651187432699,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.571892669588328,
+        "eyeY": 8.434
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f4242dca140b5969dc6a47c8bf0866da7f5def712b079509811164e66773d3a0",
+          "elevation": 6.862107330411671,
+          "absoluteEye": 8.434
+        },
+        {
+          "version": "after",
+          "sha256": "43bb1c24c4cbb54308cad321f05f68d9e70f7e6b32362a505d7db3ea2f41bf47",
+          "elevation": 6.862107330411671,
+          "absoluteEye": 8.434
+        }
+      ]
+    }
+  }
+}

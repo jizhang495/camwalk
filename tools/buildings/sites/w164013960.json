@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, eastern entrance block",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=21",
+      "windows": "The council’s plan shows the block between the road and the path to the green. The 2010 photographs on pages 22 and 24 show a two-storey buff range with white windows beyond the gardens."
+    }
+  ],
+  "issues": [
+    "The front crown affects the height surface. The southern roof section supports an estimated 7.4 m ridge. Entrance spacing and the hedge are approximate."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "commons-166373660",
+  "url": "https://commons.wikimedia.org/wiki/File:Path_across_Grantchester_Meadows_-_geograph.org.uk_-_7753757.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7753757"
+  ],
+  "page": 166373660,
+  "photographer": "Mr Ignavy",
+  "date": "2024-02-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f22e2866c5020f865d902be7e87846490cde5f944d6e10894aae003296af963b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Path_across_Grantchester_Meadows_-_geograph.org.uk_-_7753757.jpg",
+  "width": 3959,
+  "height": 2969,
+  "views": {
+    "grantchester/meadowgrid": {
+      "name": "Grantchester Meadows, field gates on the path towards Newnham",
+      "targets": [
+        "w4159699"
+      ],
+      "context": [
+        "w375866505",
+        "w375866507",
+        "w375866511"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "Northeast through paired galvanised field gates. Match the narrow tarmac, hedge gap and rails against the bend of w4159699 and field corners in the 2022 EA canopy. Estimated 3 m southwest of camera EXIF, 30 m northeast of the Geograph pin. Lens from 26 mm equivalent. Winter floodwater and bare branches are seasonal. Gate position estimated from the hedge boundary, distinct from n11669056175 to the south.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1217.75,2054.95],
+        "view": [-1210.1225798889661,2047.023937771516],
+        "heading": 43.9,
+        "pitch": -0.0321,
+        "vfov": 53.06,
+        "zoom": 1.5370039453097044,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.039681383371351
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d44f1deae81f68900435eed063bd1dc9bb702362af717023c50535ffb5dc77f6",
+          "elevation": 3.4196813833713513
+        },
+        {
+          "version": "after",
+          "sha256": "4646d95c262ab78614376ad5a47e19710cc779b8540fdee20680edb8f12fbfa9",
+          "elevation": 3.419680191278456,
+          "absoluteEye": 5.039681383371351
+        }
+      ]
+    },
+    "grantchester/meadowgrid-4x": {
+      "name": "Grantchester Meadows, field gates on the path towards Newnham · 4×",
+      "targets": [
+        "w4159699"
+      ],
+      "context": [
+        "w375866505",
+        "w375866507",
+        "w375866511"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same position. Centre on the flanking gates and the shared path opening. Compare bar spacing, posts and the hedgerow returns. The width of the passage is an estimate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1217.75,2054.95],
+        "view": [-1211.7011245055269,2045.762448353758],
+        "heading": 33.36,
+        "pitch": -0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.039681383371351
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "590eb633afb66f50b43d2f031b3ed517092aaeccf267a867b5b86293a1c8c2e5",
+          "elevation": 3.4196813833713513
+        },
+        {
+          "version": "after",
+          "sha256": "0213f8903c76925039050823d0ef0da11d23ba1d9cb4befc780845b7f1f9689a",
+          "elevation": 3.419680191278456,
+          "absoluteEye": 5.039681383371351
+        }
+      ]
+    }
+  }
+}

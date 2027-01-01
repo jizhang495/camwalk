@@ -1,0 +1,52 @@
+{
+  "id": "ref-9618cd3e0873a3f2",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0239_0111-391x260-1.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/subjects_schoolhouse_taylor/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2011-01-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "237e09f6343b580c2cbcda5a2813c71093a43dd0f5d202661dcb774c2160241b",
+  "width": 391,
+  "height": 260,
+  "views": {
+    "streets-ba/schoolmaris": {
+      "name": "School and School House from Maris Lane",
+      "targets": [
+        "w150907261",
+        "w150904768"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "A view past the eastern school gable to the tall traceried bay. Dated in the local history group's caption. The 2025 appraisal still shows the bay and patterned timberwork. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-513.864,3358.083],
+        "view": [-509.7832323227733,3347.8679456602276],
+        "heading": 21.776,
+        "pitch": 0.05416,
+        "rollDeg": -0.138,
+        "vfov": 30.759,
+        "zoom": 2.789661256090418,
+        "viewSize": [391,260],
+        "eyeHeight": 1.3829914394021028,
+        "eyeY": 12.077
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7cfb5c2e972ead373b94c9ecdad229452f20d7d84ef68c916c3863db504aa94f",
+          "elevation": 10.694008560597897,
+          "absoluteEye": 12.077
+        },
+        {
+          "version": "after",
+          "sha256": "ccb28f14ee7f6c761526bca71b083badbf2e5c3ceb256e28282cd274901c6bf5",
+          "elevation": 10.694008560597897,
+          "absoluteEye": 12.077
+        }
+      ]
+    }
+  }
+}

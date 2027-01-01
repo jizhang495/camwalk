@@ -1,0 +1,52 @@
+{
+  "id": "ref-c08db1840e3f91ec",
+  "url": "https://static.wixstatic.com/media/e85023_7755caa746be48148c3a58209404c5ed~mv2.jpg/v1/fit/w_960,h_641,q_90,enc_avif,quality_auto/e85023_7755caa746be48148c3a58209404c5ed~mv2.jpg",
+  "aliases": [
+    "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c08db1840e3f91ecb01078670e1e8292db61a33c1c94898c1085fa17ad9aaeec",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-ao/greengarden": {
+      "name": "Nos. 1 and 2 Green Court from the gravel edge, Chesterton",
+      "targets": [
+        "w1379373246",
+        "w1379373247"
+      ],
+      "context": [
+        "w1379373249",
+        "w1379373250"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "View along the garden, from close to the road head. Match No. 1 corner, both door surrounds and the end-wall oriel. Built site photos in the architect’s project gallery. The council elevation set precedes material changes. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1401.10109,-1486.17611],
+        "view": [1390.8597191223535,-1490.1903748824523],
+        "heading": 291.40347,
+        "pitch": 0.03568,
+        "vfov": 30.34107,
+        "zoom": 2.82998369082173,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4700000190734865
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b99afc352b0dbb773e01825fa9f969d2acb4b50977a992e49ba2e9bfbb86e1c",
+          "elevation": 2.8500000190734864
+        },
+        {
+          "version": "after",
+          "sha256": "9eccf91eeae78de098e9c7633efb4efed428a8f7230335cf009a96e8f1d38046",
+          "elevation": 2.8500000190734864,
+          "absoluteEye": 4.4700000190734865
+        }
+      ]
+    }
+  }
+}

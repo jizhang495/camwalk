@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lacies Farmhouse",
+      "address": "34 Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/5019015",
+      "windows": "The front has red brick, tall sashes, small dormers and a flat canopy over the centre door. The lower kitchen has a white gable, a change of pitch and a small dormer. A timber porch joins the wing to the grey brick outbuildings."
+    }
+  ],
+  "issues": [
+    "The photograph shows only part of the house through the open drive. Window spacing and roof geometry on the right follow the statutory description and the measured ridge. The camera grid has been adjusted to recover the sightline through the entrance.",
+    "The 2016 garden view has a fuller evergreen screen. The 2021 approach and the 2022 survey support dense foliage at the barn end and an open view past the narrow tree east of the drive.",
+    "The house and side rooms are private. Doors remain shut. The rear elevation, additions and small bay are less certain than the road-facing group."
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1162806",
+      "description": "Historic England describes a three-bay front with a pair of dormers and shaped brackets on the door hood. The end walls are rendered and the kitchen wing has a mansard."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5019015",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Main elevation, kitchen and part of the paved yard. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6982577",
+      "photographer": "John Sutton",
+      "date": "2021-10-05",
+      "description": "View down the road towards the entrance posts. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The main ridge is close to 10 m high, the kitchen around 7.5 m and the lower attached buildings about 5.5 m."
+    }
+  ],
+  "photoViews": [
+    "geograph-5019015#streets-as/lacies-house",
+    "geograph-5019015#streets-as/lacies-house-4x"
+  ]
+}

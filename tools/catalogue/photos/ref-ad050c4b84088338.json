@@ -1,0 +1,44 @@
+{
+  "id": "ref-ad050c4b84088338",
+  "url": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad050c4b84088338ce68a3aba393403f3b5d5c04cd981e6e1bfa5b2d67b908d6",
+  "width": 1898,
+  "height": 1184,
+  "views": {
+    "streets-au/barton-97-rear": {
+      "name": "97 Barton Road, garden and dining room",
+      "targets": [
+        "w175888407"
+      ],
+      "cameraBlock": "B692",
+      "fit": "estimated",
+      "note": "Cheffins brochure cover, cropped just above the caption. The garden entrance has a narrow white frame between two double casements, with an almost continuous climbing plant canopy above. Listed in 2026. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1376.245,697.235],
+        "view": [-1372.4762844773227,686.9007470850994],
+        "heading": 20.036,
+        "pitch": 0.04679,
+        "vfov": 45.15,
+        "zoom": 1.8456541556973975,
+        "viewSize": [900,561],
+        "eyeHeight": 1.62,
+        "eyeY": 6.26227514907718
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eaee9a430f0c46551801b086d2aa3668d526fdac9fc4784690b80829fa3a8a79",
+          "elevation": 4.64227514907718
+        },
+        {
+          "version": "after",
+          "sha256": "4f0ef46a7d83691c745c940ea8da5d5b0076740184da635928de46eef4f0aabf",
+          "elevation": 4.64227514907718,
+          "absoluteEye": 6.26227514907718
+        }
+      ]
+    }
+  }
+}

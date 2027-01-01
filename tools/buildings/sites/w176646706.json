@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Barn Owl Beauty Salon",
+      "address": "1A Arbury Road, Cambridge CB4 2JB",
+      "source": "https://the-barn-owl.book.app/",
+      "windows": "The salon’s booking page lists this address and includes reviews dated November 2026. The reception counter and waiting seats face the window. Treatment areas remain private."
+    },
+    {
+      "name": "Cherry’s Corner",
+      "address": "1B Arbury Road, Cambridge CB4 2JB",
+      "source": "https://www.openstreetmap.org/node/307757415",
+      "windows": "The September 2026 map names the hairdresser. The glass shows mirrors, shelves, fittings and three salon chairs."
+    },
+    {
+      "name": "Al Noor Grocers",
+      "address": "1C–1E Arbury Road, Cambridge CB4 2JB",
+      "source": "https://ratings.food.gov.uk/business/1472762/al-noor-grocers-cambridge",
+      "windows": "The Food Standards Agency records an inspection here on 25 November 2025. Wide panes below a projecting canopy show the produce and grocery shelves."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4834532",
+      "description": "Hugh Venables, 9 July 2015, CC BY-SA 2.0. The roof, yellow brick, red bands, eight upper lights, projecting grocery canopy and pillar box are structural and street references."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5415668",
+      "description": "Hugh Venables, 25 May 2017, CC BY-SA 2.0. The angle shows the pier spacing, entrance and white joinery. The garden shop has moved to 127 Milton Road."
+    },
+    {
+      "url": "https://www.uktherapyrooms.co.uk/united-kingdom/cambridge/therapy-room/salon-floor-space",
+      "description": "Undated Barn Owl listing for a refurbished treatment room and waiting area at 1A."
+    },
+    {
+      "url": "https://nearme.me.uk/place/cherry-s-corner-cb4-2jb",
+      "description": "The directory also lists Cherry’s Corner at 1B. It may draw on the map. Older hairdresser listings and lettering for Elaine’s predate the current entry."
+    }
+  ],
+  "issues": [
+    "The apartment outline formerly had a single front door, a lawn and no shops. The three current ground-floor uses follow the December 2026 map and trade sources. The upstairs flats, shop doors and rear entrances remain closed.",
+    "The structural photographs predate the salon changes. Current lettering, colours, counter positions, roof heights and internal partitions are estimates. The pillar box is still mapped at n21449652. The former butcher was in the adjoining building."
+  ],
+  "photoViews": [
+    "geograph-4834532#streets-ai/arb-alnoor",
+    "geograph-4834532#streets-ai/arb-alnoor-4x",
+    "geograph-5415668#streets-ai/arb-barnowl"
+  ]
+}

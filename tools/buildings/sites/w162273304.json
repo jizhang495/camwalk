@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Victoria Homes, east row",
+      "address": "Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Backgrounds%2FPicture1.jpg",
+      "windows": "The pale gable behind the red bungalows and the line of roof and tall stacks are the clearest features from the lawn. The other windows, arch reveals and porch pattern follow the existing survey of the opposite row."
+    }
+  ],
+  "issues": [
+    "The property is partly hidden in the panorama. The location of the paths between the doors and w126946645 is estimated.",
+    "The charity’s undated panorama looks across the lawn from the pavilion. It shows the red row to the east, the pale row facing it and one pale end gable. The 2012 council appraisal on page 20 looks back towards the pavilion. https://cambridgevictoriahomes.chessck.co.uk/ https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "Retain the 11 December 2019 Environment Agency ridge survey. Rear walls, exact divisions and the depth of the porches are estimates. These homes remain private. The operator describes sixteen bungalows, a pavilion and allotments with separate activities. https://cambridgevictoriahomes.chessck.co.uk/Accommodation"
+  ],
+  "photoViews": [
+    "ref-9102350b2eff1808#streets-az/victoria-homes-lawn"
+  ]
+}

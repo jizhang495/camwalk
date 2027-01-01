@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "North End House",
+      "address": "87 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/6323408",
+      "windows": "Tall windows below the broad eaves of a hipped roof. Two stacks and a skylight stand out above the clipped hedges and pale garden wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6323408",
+      "description": "John Sutton, 18 November 2019. View south from the bend into Broadway in strong backlight. The garden wall turns in at a large pier with a round finial."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=10",
+      "description": "South Cambridgeshire District Council, 1999. The street plan indicates a rounded bay at the southern end of the main house and a long wing behind it, with a separate building at the back of the plot."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240606/179/SEC9LTDXJEV00/p02vf2gvvm8m2ak2.pdf#page=1",
+      "description": "Cameron Bosque Brookes Architects, May 2024. The proposed works for 24/02091/HFUL cover the coach house and tank store."
+    }
+  ],
+  "issues": [
+    "The earlier view has a red brick two-storey house with a short hipped roof and an open verge. Keep the roof direction, but replace the evenly spaced bays with taller sashes under broad eaves. The hedge, recessed wicket and gatepier run along the bend.",
+    "The Environment Agency surface has a hipped roof about 10.6 m above the garden, roughly 5 m south of the mapped roof. Wall and roof stay on the same mapped footprint to keep player collision consistent. The hedge and trees are aligned to the street.",
+    "The north side is in shadow and the street trees hide the lower windows. The colours and positions of these windows are estimates.",
+    "The main door stays closed. The rear garden and coach house are separate from this study."
+  ],
+  "photoViews": [
+    "geograph-6323408#streets-aw/grantnorthend"
+  ]
+}

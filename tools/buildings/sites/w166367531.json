@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d2e13ac4-3999-49ce-9211-e883bc266416",
+      "description": "Rightmove sale archive for 10 Leys Road, listed July 2018. Exposure date unstated. Nos. 10 and 8 have paired dark entrance doors, light stone heads, slim rust-coloured bands, gridded fanlights, slate and a timber board fence in front of mixed hedging."
+    }
+  ],
+  "issues": [
+    "The model now puts the two doors and independent paths where there was a single continuous elevation. The Environment Agency 2022 pair gives 6.2 m and 8.3 m. The upper garden-side windows and the partly obscured bay at No. 8 are estimates. The narrow street lamp in the photograph has no confirmed location."
+  ],
+  "photoViews": [
+    "ref-c8a40c2776beef08#streets-au/leys-10"
+  ]
+}

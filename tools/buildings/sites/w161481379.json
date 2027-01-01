@@ -1,0 +1,32 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Paul Mellon Building",
+      "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
+      "source": "https://www.clarehall.cam.ac.uk/residential/",
+      "windows": "The courtyard has two floors of white painted brick and a recessed metal storey above. Small square lights alternate with paired windows on the west range. A pale blue panel joins the two storeys of glazing by the turquoise door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0009/P9212578.html",
+      "date": "2000-09-21",
+      "description": "The courtyard shortly after completion. The low brick walls, steps, ramp, roof vents and entrance surrounds are visible before the shrubs filled out."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/Paul-Mellon-Building-gallery-and-floor-plans.pdf",
+      "description": "College gallery published in September 2022. The undated courtyard view confirms the lamp discs, trellises, metal seams, dark name plaque and established planting. The living room photographs and floor plans show the furnishings and glazed doors."
+    }
+  ],
+  "issues": [
+    "The outer walls and lower east end are estimates. The college currently lists ten flats. Its plan also shows a family guest room. The present arrangement takes precedence over the eleven flats in the original project description at https://www.e-architect.com/cambridge/clare-hall-west-court.",
+    "A representative living space is visible through one pair of doors. Room position and furnishing are approximate. This is a private home with no playable interior.",
+    "The steps on w161481411 and ramp on w161481409 follow the game terrain. Interruptions in the brick walls, the handrail, plant sizes and positions on lawns w161481511 and w161481517 are estimates."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-092566c2341b5d19#streets-r/ou09-mellon",
+    "ref-092566c2341b5d19#streets-r/ou09-mellon-4x"
+  ]
+}

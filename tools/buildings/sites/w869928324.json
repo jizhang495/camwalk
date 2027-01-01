@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4115591/doc_0_0.pdf#page=1",
+      "description": "Tylers, sales particulars for 45 Chieftain Way. The undated cover identifies the low coach house, the upper window arrangement and the taller adjoining gable."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928324",
+      "description": "Coach house footprint and street address."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205959042",
+      "description": "Approach to the rear parking from Chieftain Way."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 45 Chieftain Way. Retain the low pitched roof alongside the tall gable of 37–43. The cover shows buff stock over peach render, four white-framed lights upstairs, a small glass inset in the door and three blind window panels at ground level.",
+    "The opening through the clipped hedge and the pair of tree pits define the approach. Keep the side drive w205959042 clear. The photograph shows asphalt, while the map now records paving stones along w23255074. The photograph is undated so retain the mapped road surface.",
+    "The EA survey supports a ridge a little over 8 m. Garage doors, their number on the rear wall and the return of the parapet are estimates. Keep the house and garages closed."
+  ],
+  "photoViews": [
+    "ref-9ec4d9a3820a6a7d#streets-aw/chief45"
+  ]
+}

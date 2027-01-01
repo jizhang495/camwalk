@@ -1,0 +1,55 @@
+{
+  "id": "ref-d5fe503f3ef2ee9d",
+  "url": "https://street.co.uk/platform/properties/2a426272-44cf-4eb0-bd65-643357cc61f3",
+  "aliases": [
+    "https://apollo.street.co.uk/street-live/properties/general/23904135/9EA0E9BE-0ACB-474D-92F9-EE64829395FD_1_201_a.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c8736f50ee77d7cdf8f32426171a110df27a807432bdc1331a1ce1416b8a20c",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ax/unwin28": {
+      "name": "Unwin Square, Nos. 26, 28 and 30 in the paved return",
+      "targets": [
+        "w869928412",
+        "w721265476",
+        "w721265477"
+      ],
+      "context": [
+        "w869928411",
+        "w861099832"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "The Cambridge Property Lettings gallery and the public Rightmove archive for No. 28 show the same terraced front. Check the hoods, the horizontal boards, sill heights and small front walls. Wide-angle distortion limits the match. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [91.506,-3451.931],
+        "view": [102.49757959025338,-3452.361323263519],
+        "heading": 87.758,
+        "pitch": 0.24033,
+        "rollDeg": 0,
+        "vfov": 83.844,
+        "zoom": 0.8545395755802165,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6626749173402775,
+        "eyeY": 8.714
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e30f485d728e0bc81bd6be52e16416d430c1cc9cf345761aba4e6bb4d1deaf5f",
+          "elevation": 7.051325082659723,
+          "absoluteEye": 8.714
+        },
+        {
+          "version": "after",
+          "sha256": "871f2306f78cae6ae55fd694792fb3ca0d6a55e7c9a9ce7dc2bd59660d8f6750",
+          "elevation": 7.051325082659723,
+          "absoluteEye": 8.714
+        }
+      ]
+    }
+  }
+}

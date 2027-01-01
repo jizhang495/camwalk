@@ -1,0 +1,88 @@
+{
+  "id": "ref-9ad1cdcf2ab39d7e",
+  "url": "https://www.firstofficehub.com/office-space/united-kingdom/cambridge/cambridge-central/allia-future-business-centre/1259",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ad7cfb3873aa67d9d571de427dfd0ba9aa2f751c7e901d3b6f195d24fcd6a70",
+  "width": 1200,
+  "height": 600,
+  "views": {
+    "streets-ai/ou04-box": {
+      "name": "The Box Café, Allia office elevation",
+      "targets": [
+        "w225126949"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "fit": "estimated",
+      "note": "The newer photograph across No. 53 shows a tent and different signage. Match the flat roof, café opening and upstairs meeting room, not the previous occupier board. Listing image https://s3.eu-west-2.amazonaws.com/firstofficehub-resources/spaces/thumbs/1259/5110/slide/eu7r4VVMQVU9zjUsfMk7466wDnZF2hgytez35glw.png. Camera position and lens estimated from the building, for local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1261.941,-71.134],
+        "view": [1259.6466480879155,-60.37593561538534],
+        "heading": 192.039,
+        "pitch": 0.24236,
+        "rollDeg": 0.023,
+        "vfov": 27.58,
+        "zoom": 3.126351311209885,
+        "viewSize": [1200,600],
+        "eyeHeight": 1.5876912049353127,
+        "eyeY": 8.164
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02ebec7176a5a94c56bd6b8397ba22b1b6765f858eadf38bced65fea196bc52c",
+          "elevation": 6.576308795064687,
+          "absoluteEye": 8.164
+        },
+        {
+          "version": "after",
+          "sha256": "ea1d099ecfaf860e24794e1bb1f130330e133e0af53532010bd6c9401d517c63",
+          "elevation": 6.576308795064687,
+          "absoluteEye": 8.164
+        }
+      ]
+    },
+    "streets-ai/ou04-box-4x": {
+      "name": "The Box Café, Allia office elevation · 4×",
+      "targets": [
+        "w225126949"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "status": "Zoom control",
+      "note": "The newer photograph across No. 53 shows a tent and different signage. Match the flat roof, café opening and upstairs meeting room, not the previous occupier board. Listing image https://s3.eu-west-2.amazonaws.com/firstofficehub-resources/spaces/thumbs/1259/5110/slide/eu7r4VVMQVU9zjUsfMk7466wDnZF2hgytez35glw.png. Camera position and lens estimated from the building, for local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1261.941,-71.134],
+        "view": [1259.9856991806162,-60.30917673558979],
+        "heading": 190.239,
+        "pitch": 0.31755,
+        "rollDeg": 0.023,
+        "vfov": 7.023,
+        "zoom": 12.50449625939503,
+        "viewSize": [1200,600],
+        "eyeHeight": 1.5876912049353127,
+        "eyeY": 8.164
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "068f5a05988f60d2476589126b3d42257e7671a746774073c44f7f74950b9e63",
+          "elevation": 6.576308795064687,
+          "absoluteEye": 8.164
+        },
+        {
+          "version": "after",
+          "sha256": "25ce05baf3a22f33712697fcaa66d0c2deb6000fc42209de96cab9b7ff36cb50",
+          "elevation": 6.576308795064687,
+          "absoluteEye": 8.164
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "32 Unwin Square",
+      "source": "https://street.co.uk/platform/properties/2a426272-44cf-4eb0-bd65-643357cc61f3",
+      "windows": "The photograph at No. 28 shows the adjoining span and part of the last dormer beyond the sage door. Continue the measured roof to the southern end of the paved court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The end reaches 9.4 m. The lower pitch continues across the last mapped plot."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The end elevation, door finish, hand and rear openings are inferred from the other dormer plots. The service lane stays open. Private access remains unchanged."
+  ]
+}

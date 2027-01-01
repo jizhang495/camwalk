@@ -1,0 +1,88 @@
+{
+  "id": "geograph-6659019",
+  "url": "https://www.geograph.org.uk/photo/6659019",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/65/90/6659019_58c530ea_original.jpg?sign=5af405f5c4"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-09-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e3b2dfd9e2d86e2dfc5d535e4f09c1bf9bbd6b140a5efcb8099b0e0f383e06b2",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ad-details/orchardtravelodge": {
+      "name": "Orchard Park Travelodge along Chieftain Way",
+      "targets": [
+        "w140358724"
+      ],
+      "role": "support",
+      "context": [
+        "w23255074",
+        "w490878049",
+        "w8066452"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "The current operator photograph confirms the stair, silver roof trims and timber piers, now with a refitted bar at the west end. Geometry fitted to the two roof levels and Chieftain Way. The geotag falls well west of the street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [200.271,-3458.151],
+        "view": [207.2262974789198,-3466.6729620381534],
+        "heading": 39.22,
+        "pitch": 0.16937,
+        "rollDeg": -0.944,
+        "vfov": 49.471,
+        "zoom": 1.665569422340472,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.6951284155845645,
+        "eyeY": 8.926
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "469ea2665edc3d29aeeb33ba87c4f32b089dd64ab47448a33f79feb8241bd123",
+          "elevation": 7.230871584415436,
+          "absoluteEye": 8.926
+        }
+      ]
+    },
+    "streets-ad-details/orchardtravelodge-4x": {
+      "name": "Orchard Park Travelodge along Chieftain Way · 4×",
+      "targets": [
+        "w140358724"
+      ],
+      "role": "support",
+      "context": [
+        "w23255074",
+        "w490878049",
+        "w8066452"
+      ],
+      "cameraBlock": "B013",
+      "status": "Zoom control",
+      "note": "Lower stair glazing, quoins, buff plinth, dark frames and the first five window columns.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [200.271,-3458.151],
+        "view": [207.43971491875132,-3466.494232372029],
+        "heading": 40.67,
+        "pitch": 0.18356,
+        "rollDeg": -0.944,
+        "vfov": 20.473,
+        "zoom": 4.24909116447589,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.6951284155845645,
+        "eyeY": 8.926
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "b84cdd23da7adf027b122b9e5cc798ef1e6ff82ff56b574ef7dfb7e351cf5630",
+          "elevation": 7.230871584415436,
+          "absoluteEye": 8.926
+        }
+      ]
+    }
+  }
+}

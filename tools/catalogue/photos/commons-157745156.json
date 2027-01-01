@@ -1,0 +1,90 @@
+{
+  "id": "commons-157745156",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_trippers_arriving_on_Coton_Road_-_geograph.org.uk_-_7198899.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7198899"
+  ],
+  "page": 157745156,
+  "photographer": "John Sutton",
+  "date": "2022-06-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cb75e275e6ef040b4108316ecc485731f37039429dcc35ab497603cf12c3b6e1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Grantchester%2C_trippers_arriving_on_Coton_Road_-_geograph.org.uk_-_7198899.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "grantchester-details/crossways": {
+      "name": "Grantchester, Crossways on Coton Road",
+      "targets": [
+        "w179316417",
+        "w179316471"
+      ],
+      "role": "support",
+      "context": [
+        "w4159701",
+        "w797920384"
+      ],
+      "cameraBlock": "B797",
+      "status": "Supplementary view",
+      "note": "Looking WSW from The Broadway across the High Street junction. The rounded geotag is approximately 15 m further south. Fit the half hip, the front attic window, the tiled roof of the former shop and the next gable. Roof and wall surveys are displaced. The gap between the cottages is wider here than in the photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1652.17,2558.1],
+        "view": [-1662.3509455441933,2562.265134790877],
+        "heading": 247.75,
+        "pitch": 0.1118,
+        "rollDeg": -0.09,
+        "vfov": 43.2,
+        "zoom": 1.938046743166852,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.6200015497207652,
+        "eyeY": 13.044711062908167
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "50de49c7955ec4e461073e904a39c0b5ed5904598b1d4e36dc17865c7de872a0",
+          "elevation": 11.424709513187402,
+          "absoluteEye": 13.044711062908167
+        }
+      ]
+    },
+    "grantchester-details/crossways-4x": {
+      "name": "Grantchester, Crossways on Coton Road · 4×",
+      "targets": [
+        "w179316417",
+        "w179316471"
+      ],
+      "role": "support",
+      "context": [
+        "w4159701",
+        "w797920384"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "4× control on the edge of the thatch and the shop addition from the same position. No independent photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1652.17,2558.1],
+        "view": [-1661.6175756706032,2563.734120512398],
+        "heading": 239.19,
+        "pitch": 0.092,
+        "rollDeg": -0.09,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.6200015497207652,
+        "eyeY": 13.044711062908167
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "fd2f8b0c197977bed5a9d8fb12d3b4a36a1eaf9fbcf669930baa4446c988762b",
+          "elevation": 11.424709513187402,
+          "absoluteEye": 13.044711062908167
+        }
+      ]
+    }
+  }
+}

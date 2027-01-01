@@ -1,0 +1,82 @@
+{
+  "id": "geograph-4834532",
+  "url": "https://www.geograph.org.uk/photo/4834532",
+  "photographer": "Hugh Venables",
+  "date": "2015-07-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5f5fc701763028b55b3b6dc55d96548fa4440b37ac64565a1aab244d41110673",
+  "download": "https://s0.geograph.org.uk/geophotos/04/83/45/4834532_44b09c4d.jpg",
+  "width": 640,
+  "height": 431,
+  "views": {
+    "streets-ai/arb-alnoor": {
+      "name": "Grocer and first-floor flats looking south along Arbury Road",
+      "targets": [
+        "w176646706"
+      ],
+      "cameraBlock": "B246",
+      "fit": "historical",
+      "note": "Use the hipped roof, band courses, projecting lights and the grocery canopy. The December 2026 map and present operator and FSA listings take precedence over the former neighbouring businesses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1110.375,-1932.08],
+        "view": [1110.3510017418223,-1921.0800261780491],
+        "heading": 180.125,
+        "pitch": 0.0247,
+        "vfov": 32.136,
+        "zoom": 2.6640501715383618,
+        "viewSize": [960,647],
+        "eyeHeight": 1.62,
+        "eyeY": 7.708143599033356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "13c2e9fcb9b104fbd2cf1609ca7fbbe4d67980aaa4518082bcee22d1587260b9",
+          "elevation": 6.088143599033356
+        },
+        {
+          "version": "after",
+          "sha256": "8e5df18b47b0f8401035c7fae122dbb998fe62159d9abf266e941ec04cf752c9",
+          "elevation": 6.088143599033356,
+          "absoluteEye": 7.708143599033356
+        }
+      ]
+    },
+    "streets-ai/arb-alnoor-4x": {
+      "name": "Grocer and upper casements, 4×",
+      "targets": [
+        "w176646706"
+      ],
+      "cameraBlock": "B246",
+      "status": "Zoom control",
+      "note": "Use the hipped roof, band courses, projecting lights and the grocery canopy. The December 2026 map and present operator and FSA listings take precedence over the former neighbouring businesses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1110.375,-1932.08],
+        "view": [1110.3510017418223,-1921.0800261780491],
+        "heading": 180.125,
+        "pitch": 0.0247,
+        "vfov": 17,
+        "zoom": 5.134304762444728,
+        "viewSize": [960,647],
+        "eyeHeight": 1.62,
+        "eyeY": 7.708143599033356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de5ec647ad4703a5949951e6e31201f41bed484bf34e62b725769e5fa1534033",
+          "elevation": 6.088143599033356
+        },
+        {
+          "version": "after",
+          "sha256": "df41710d97d5aa11f8a6a336fac6e9b59d84fa70b2cda2bc97b3697c308d0ef5",
+          "elevation": 6.088143599033356,
+          "absoluteEye": 7.708143599033356
+        }
+      ]
+    }
+  }
+}

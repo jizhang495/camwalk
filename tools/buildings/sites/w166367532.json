@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3091c10-0126-41d9-b0cf-7fbc239170cd",
+      "description": "Rightmove archive for 41 Highworth Avenue, listed November 2020. Exposure date unstated. White roughcast, twin full-height canted bays, dark sills, end stacks, green door and projecting garage."
+    }
+  ],
+  "issues": [
+    "The white detached house has a central entrance flanked by two projecting bays. Its garage sits below an upper room. The Environment Agency 2022 samples are 5.4 m and 7.4 m. The garage projection and levels have been estimated from the oblique view. The side path, planting and rear wing are simplified."
+  ],
+  "photoViews": [
+    "ref-7743d480c6662dc3#streets-ao/highworth-41"
+  ]
+}

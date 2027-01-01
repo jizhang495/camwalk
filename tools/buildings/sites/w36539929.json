@@ -1,0 +1,69 @@
+{
+  "frontages": [
+    {
+      "name": "Lakeside Café",
+      "address": "The Bradfield Centre, 184 Cambridge Science Park, Milton Road, Cambridge CB4 0GA",
+      "source": "https://cambridgesciencepark.co.uk/amenities/lakeside-cafe/",
+      "windows": "Three storeys of glazing follow the curve of the water. Yellow blades line the façade and repeat at the open pavilion by the café."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bradfieldcentre.com/about-us/getting-here/",
+      "description": "The operator’s directions, including the visitor address for 184 Cambridge Science Park."
+    },
+    {
+      "url": "https://www.bradfieldcentre.com/memberships/facilities/",
+      "description": "Current operator facilities gallery showing the waterside pavilion and open meeting spaces."
+    },
+    {
+      "url": "https://www.aukettswanke.com/projects/bradfield-centre/",
+      "description": "Aukett Swanke. Relationship to the lake and role of the ground floor as meeting space."
+    },
+    {
+      "url": "https://www.sdc.co.uk/projects/bradfield-centre/",
+      "description": "SDC project gallery. Completion in May 2017. Use the building fabric, with newer photographs guiding the furniture and planting."
+    },
+    {
+      "url": "https://www.bradfieldcentre.com/assets/images/uploads/BradfieldCentre_Brochure_DIGITAL_wGt2fFN.pdf#page=4",
+      "description": "The Bradfield Centre brochure. Ground-floor plan with café next to the reception atrium. Upper floors are reserved for members."
+    },
+    {
+      "url": "https://www.ralphsmith.co/projects/the-bradfield-centre_reception",
+      "description": "Ralph and Smith. Revised reception with rounded furnishings, a new counter and several levels of lighting."
+    },
+    {
+      "url": "https://www.thegoodplantcompany.com/our-work/the-bradfield-centre-new-look",
+      "description": "The Good Plant Company. New reception planting built into the bright seating."
+    },
+    {
+      "url": "https://www.bradfieldcentre.com/assets/images/uploads/14.-The-Bradfield-Centre-2.jpg",
+      "description": "Bradfield Centre facilities gallery. The dark atrium divides two groups of yellow fins, above the stepped terrace and open yellow-framed pavilion. Capture date unknown."
+    },
+    {
+      "url": "https://www.bradfieldcentre.com/assets/images/uploads/about-the-bradfield-centre.webp",
+      "description": "Bradfield Centre, About Us. The lake approach, railings, planting and vertical panels at the foot of the glazed façade. Capture date unknown."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/05/183A8813.jpg",
+      "description": "Cambridge Science Park’s Lakeside Café listing. The image is in the May 2026 media folder. Its capture date is unconfirmed."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original building kept the correct footprint and three floors. The brick walls and pitched roof missed the curved glass wings, full-height atrium, metal blades and recessed roof plant. Heights use the 2022 Environment Agency TL4560 composite. Frame spacing and plant layout are estimates.",
+    "The café, reception and gallery are seen through the glazing. Furniture, service fittings and the stair are approximate. Leave the doors closed and the members’ offices private.",
+    "The stepped terrace and the yellow pavilion follow photographs. Their exact sizes are uncertain. The paving follows the game slope, with flush stair nosings. Keep w24368897 open and the tables and rail clear of the mapped water at w24369036.",
+    "Planting and tree heights are estimates along the edges of w53025336, w53025337, w53025338 and w53025329. Keep the existing walks to w1434565649."
+  ],
+  "photoViews": [
+    "ref-417056acc7575094#streets-aq/brad-lake",
+    "ref-417056acc7575094#streets-aq/brad-lake-4x",
+    "ref-7ecc15b041bbbc93#streets-aq/brad-steps"
+  ]
+}

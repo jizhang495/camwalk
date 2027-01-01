@@ -1,0 +1,48 @@
+{
+  "id": "geograph-6197686",
+  "url": "https://www.geograph.org.uk/photo/6197686",
+  "photographer": "Roger Cornfoot",
+  "date": "2019-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "703b0bed54be1e706a24601f669d1cbb2bd676253e9b7b8fc30a342593d8a297",
+  "download": "https://s0.geograph.org.uk/geophotos/06/19/76/6197686_4949b81e.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "grantchester-and-streets/rupert-front": {
+      "name": "The Rupert Brooke, entrance and glazed brasserie",
+      "targets": [
+        "w179316433"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "At the forecourt. Compare the offset terrace corners, timber posts, glazing width and the entrance. Historical geometry reference only. Planting, tables, doors and paint vary under later management.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1647.326,2556.251],
+        "view": [-1639.8182631574728,2548.2114796471833],
+        "heading": 43.041,
+        "pitch": 0.0517,
+        "vfov": 55.3492,
+        "zoom": 1.463118145683773,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 13.01779583585262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12bc84436bf5f03295ab1d8d2696ff142cfd4ebe11ae059ee7e973171db90d6e",
+          "elevation": 11.39779583585262
+        },
+        {
+          "version": "after",
+          "sha256": "2acc91e98feee9e078185b0db5a0650bb850054d17b9699a76d8adddebc49cd4",
+          "elevation": 11.397794166922566,
+          "absoluteEye": 13.01779583585262
+        }
+      ]
+    }
+  }
+}

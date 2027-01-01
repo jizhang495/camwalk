@@ -42,6 +42,7 @@ import { collegeGrounds, collegeSpan, collegeTile, collegeWays } from './regiona
 import { collegeTrees } from './regional/stEdmundsPlan'
 import { absolute, inSections, rigid, terrain, type Kit } from './kit'
 import { foundationLevel } from './foundations'
+import { camLevel } from './regional/upperCam'
 import { camWater, dryGrass } from './terrainMesh'
 import { lammasSpan, length, nearest, occupies, roadWidth } from './streetPlan'
 
@@ -170,12 +171,20 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
         const limit = side === 1 && index === points.length - 2 ? 1 - 2.45 / d : 1
         band(r - 0.025, r + 0.025, 0.001, 'marking:#d7b653', 0, limit)
       }
-  } else if (dashed) {
+  } else if (dashed && f.tags.lane_markings !== 'no') {
+    // The short worn runs on Broadway and by Lacies Farm are still
+    // visible in the 2026 views cited in their street studies.
+    const worn =
+      (f.id === 'w4159702' && index >= 2 && index <= 7) ||
+      (f.id === 'w4159701' && index >= 5 && index <= 8)
     repeat(6, 1.985, 1.86, (s, t) => {
       // The kerb island at Old Field has tapered lines instead of centre dashes.
       const at = start + s * d
       if (f.id === oldFieldPaint.road && at >= oldFieldPaint.from && at < oldFieldPaint.to) return
-      band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
+      // The parked row opposite Clare Road and the approach to its crossing.
+      if (f.id === 'w44960951' && ((index === 3 && s * d > d - 18) || (index === 4 && s * d < 87))) return
+      if (worn) band(-0.039, 0.039, y + 0.006, 'marking:#8d8c82', s, t)
+      else band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
     })
   }
   // Drop the pavement at junctions. Keep separately modelled approaches
@@ -461,13 +470,16 @@ function chunks() {
         yield
       }
       for (const f of c.water) {
-        const paint = () => {
-          if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
-          for (const part of hobsonWater(f))
-            plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
-        }
-        if (camWater(f)) absolute(k, paint)
-        else terrain(k, paint)
+        if (camWater(f)) {
+          // Match the central water plane at the upstream survey joint.
+          const offset = f.points[0][1] > 1310 ? 0.015 : 0.025
+          absolute(k, () => plane(k, f, (x, z) => camLevel(z, x) - offset, 'water:#365854'))
+        } else
+          terrain(k, () => {
+            if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
+            for (const part of hobsonWater(f))
+              plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
+          })
         if (f.id === lammasSpan) terrain(k, () => lammasDeck(k, f))
         yield
       }

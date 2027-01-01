@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "91 Barton Road",
+      "address": "91 Barton Road, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/cugnpuhr/south-newnham-neighbourhood-plan-street-appraisal-area-b.pdf#page=9",
+      "windows": "The South Newnham street appraisal describes this stretch between Gough Way and Bin Brook. The mapped plan of no. 91 has a deep projection towards the road on its western side."
+    }
+  ],
+  "issues": [
+    "The earlier house had two full storeys at the east end. The Environment Agency 1 m survey shows a low flat roof here. The forward return carries a ridge near 7.5 m, close in height to the main roof. The first returns show a broad 6–7 m crown beside the garage drive. The stem sits inside the garden, clear of the footway.",
+    "No straight photograph of this house was found. The appraisal is street context. Render, casements, the entrance, use of the east strip as a garage, the drive and planting are estimates. No public access."
+  ],
+  "lastVerified": "2026-12-31"
+}

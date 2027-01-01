@@ -1,23 +1,43 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Henry Giles House",
       "address": "73-79 Chesterton Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/4368648",
       "windows": "Hugh Venables’s photograph of 20 February 2015 shows nine white posts between brick ends, three lights per interval, shallow upper panes, an open railing and recessed top-floor glazing. The high east end appears solid. The 4 March 2000 view shows both fronts, the glazed link and the Carlyle Road wing. https://www.cambridge2000.com/cambridge2000/html/0003/P3040235.html"
+    },
+    {
+      "name": "Chesterton Road entrance and east return",
+      "source": "https://www.geograph.org.uk/photo/5562446",
+      "windows": "David Howard, 5 October 2017. The raised glazed door lies one bay back from the plain brick return, at the end of a ramp with white rails. Short lower lights, grey-green square spandrel panels and a deep shadow under the gallery distinguish this elevation. The tenant lettering records that date only."
+    },
+    {
+      "name": "Carlyle Road office wing",
+      "source": "https://www.geograph.org.uk/photo/7785754",
+      "windows": "Stephen Craven, 27 April 2024. Two pale window bands with low bars on alternate lights sit above covered parking behind white cross-braced gates. Single windows and a glazed exit mark the brick stair next to the link."
     }
   ],
   "issues": [
-    "The survey has no heights here. Storey heights, balcony depth, railing spacing and glazing colours are estimates. The pale second-floor windows could be blinds or reflections.",
+    "The Environment Agency 1 m surface model puts the main roof near 24 m ODN. Its eastern end lies about 2.6 m inside the mapped outline, clear of service lane w96443860. The model and collision boundary follow that edge. Roof and floor levels, gallery depth, glass colours and tree stems are fitted to the views. The pale second-floor panes may be blinds or reflections.",
     "The April 2026 housing report, C.33 and response 7a, describes future redevelopment after existing leases end. The model retains the standing building. https://democracy.cambridge.gov.uk/documents/s72635/Appendix%201%20GC%20HT%20HLS%20FINAL%20April%202026.pdf#page=223",
-    "The rear range, the workshop roof and the ramp are estimates.",
-    "The lobby in front of the link fills a corner of the mapped outline that no photograph shows."
+    "The proposed August 2026 plan still describes future redevelopment. Serco lists a first-floor assessment centre here when checked on 31 December 2026. Current sign wording is unknown, so the model uses the building name. https://consultations.greatercambridgeplanning.org/sites/gcp/files/2026-08/PSGCLP2026.pdf#page=95 https://haas-serco.co.uk/assessment_centre/cambridge/",
+    "The enclosed vestibule behind the glass, ramp rises, parking depth, far fence return, rear range and workshop roof are estimates. The lobby in front of the link fills a corner hidden in the available views. The offices and parking remain closed to players. The Chesterton Road gate stands open along the verge to keep the service lane clear."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2026-12-31",
   "photoViews": [
     "commons-128361007#landmarks/p004",
     "commons-128361007#landmarks/p004-1x",
     "commons-128361007#landmarks/p004-4x",
-    "commons-128361007#photo-first/p004"
+    "commons-128361007#photo-first/p004",
+    "commons-139117420#streets-o/ou01",
+    "commons-139117420#streets-o/ou01-4x",
+    "commons-167113172#streets-o-later/ou01-carlyle",
+    "commons-167113172#streets-o-later/ou01-carlyle-4x"
   ]
 }

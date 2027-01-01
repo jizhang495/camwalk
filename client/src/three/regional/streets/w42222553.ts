@@ -10,8 +10,73 @@ import type { StreetStudy } from '../streetStudies'
 // in the long terrace, boundaries and finishes are inferred.
 const slate = 'slate:#60666c'
 const buff = 'gault:#b9a37e'
+const bay = {
+  shape: 'canted',
+  storeys: 1,
+  wide: 2.29,
+  out: 0.66,
+  lights: 1,
+  paint: '#e6e0cf',
+  top: 'hip',
+  hipRise: 0.31,
+} as const
 export default {
   homes: [
+    // Nos. 87–95 beyond the court of Hill House. A single painted frontage
+    // interrupts the two brick courses. Only the three end bays retain roofs.
+    // https://www.rightmove.co.uk/house-prices/details/1f431e14-378a-490f-87de-3f373365d8ca
+    {
+      type: 'stoneBayRow',
+      edge: 0,
+      eaves: 5.64,
+      ridge: 7.13,
+      depth: 6.73,
+      rear: [4.68, 5.46, 'lean'],
+      outrigger: false,
+      wall: 'gault:#c4ad7f',
+      cover: 'slate:#595859',
+      band: 'brick:#ac6b49',
+      bandAt: [3.32, 5.16],
+      bandHigh: [0.093, 0.126],
+      bandOn: 'front',
+      heads: [2.54, 5.1],
+      tall: [1.71, 1.63],
+      upperWindows: [[0.65, 1.07, 1]],
+      porch: 'none',
+      keystone: false,
+      door: 0.64,
+      glazing: 'sash',
+      panes: [1, 1],
+      bay,
+      stackWall: 'gault:#ad9b76',
+      stackHigh: 1.09,
+      pots: 4,
+      stack: 'none',
+      bins: false,
+      divider: 'wall',
+      garden: 'privet',
+      homes: [
+        [
+          'w130141748',
+          'LRLRL',
+          {
+            each: {
+              0: { paint: '#303132', upperWindows: [[0.54, 1.67, 2]], stack: 'far' },
+              1: {
+                wall: 'painted:#ece8dd',
+                band: 'painted:#ece8dd',
+                paint: '#1d2526',
+                upperWindows: [[0.65, 1.29, 2]],
+                garden: 'wall',
+              },
+              2: { paint: '#232525', bay: { ...bay, top: 'parapet' }, stack: 'far' },
+              3: { paint: '#472f26', bay: { ...bay, top: 'hood' } },
+              4: { paint: '#6a9b8a', doorStyle: 'stained', stack: 'far', pots: 2 },
+            },
+          },
+        ],
+      ],
+    },
     {
       type: 'lowSemi',
       road: 'w4008114',
@@ -120,6 +185,124 @@ export default {
     },
   ],
   blocks: [
+    // No. 81, Hill House. Three bays behind a parapet and a projecting
+    // pedimented porch. The east wing has an open ground floor. Joinery,
+    // porch and hedge details are in places/hillHouse.
+    // https://historicengland.org.uk/listing/the-list/list-entry/1331847
+    [
+      'w108259577',
+      'councilFlats',
+      {
+        front: 0,
+        eaves: 6.64,
+        ridge: 8.25,
+        floors: 2,
+        ground: 3.29,
+        roof: 'hip',
+        ridges: 'along',
+        overhang: 0.045,
+        cover: slate,
+        wall: 'painted:#e9e4d9',
+        trim: '#d2ccbf',
+        frame: '#efede5',
+        sill: '#f0ece4',
+        gutter: '#393735',
+        head: 2.74,
+        glazing: 'plain',
+        walls: {
+          0: ['www', 'w.w'],
+          1: ['.'],
+          2: ['...', 'UUU'],
+          3: ['.'],
+          4: ['wn..', 'ww..'],
+          5: ['.'],
+          6: ['ww'],
+          7: ['..n.'],
+        },
+        widths: { 0: [4.27, 2.7, 4.27] },
+        sizes: { w: [1.14, 1.96, 3], U: [2.55, 2.32, 1] },
+        parking: 5.8,
+        bars: [
+          { at: [-0.01, 11.24, -0.02, 9.79] },
+          { at: [-0.01, 8.01, 7.49, 11.73], ridge: 7.05, eaves: 6.02 },
+          { at: [11.18, 19.15, 3.12, 9.77], roof: 'mansard', eaves: 3.58, ridge: 5.24, knee: [1.48, 0.47] },
+        ],
+        add: [
+          {
+            type: 'store',
+            at: [4.53, 6.71, -1.85, 0.04],
+            eaves: 3.12,
+            ridge: 3.76,
+            ridges: 'across',
+            roof: 'gable',
+            cover: 'plain:#4f4744',
+            wall: 'painted:#f2efe8',
+            door: '#222224',
+            frame: '#f4f3ea',
+            canopy: 'none',
+            overhang: 0.135,
+            walls: { 0: ['d'], 1: ['w'], 3: ['w'] },
+            sizes: { d: [1.19, 2.42, 1], w: [1.02, 1.19, 3] },
+          },
+        ],
+        paths: false,
+      },
+    ],
+    // Set well back from the road. The narrow return over the eastern
+    // half of the roof is clearest in the EA surface. Keep the drive clear.
+    [
+      'w130141747',
+      'councilFlats',
+      {
+        front: 0,
+        eaves: 5.66,
+        ridge: 7.27,
+        floors: 2,
+        roof: 'gable',
+        ridges: 'across',
+        cover: 'concrete:#6e5c52',
+        wall: 'gault:#bea980',
+        frame: '#ebe9df',
+        door: '#3c5155',
+        canopy: 'hood',
+        walls: { 0: ['WnW', 'WdW'], 1: ['.s.'], 2: ['WwW', 'WXW'], 3: ['.w.'] },
+        bars: [{ at: [-0.06, 4.29, -0.06, 9.8], ridge: 7.94 }, { at: [4.18, 9.23, -0.06, 9.8] }],
+        paths: false,
+      },
+    ],
+    // Offset wings farther east. Estimated entrance to the right of the
+    // step. No name or access assumptions from the neighbouring businesses.
+    [
+      'w130141754',
+      'courtFlats',
+      {
+        front: 7,
+        floors: 3,
+        eaves: 8.03,
+        ridge: 10.03,
+        roof: 'hip',
+        ridges: 'across',
+        cover: 'concrete:#695b56',
+        wall: 'gault:#c6ae86',
+        frame: '#ebe9df',
+        gutter: '#373638',
+        glazing: 'top',
+        canopy: 'slab',
+        door: '#3d4946',
+        walls: {
+          0: ['.'],
+          1: ['WwW', 'WDW'],
+          2: ['w.nw'],
+          3: ['Wnw'],
+          4: ['.'],
+          5: ['ww'],
+          6: ['.n.w'],
+          7: ['wWw'],
+        },
+        bars: [{ at: [-0.07, 7.63, -0.06, 13.18] }, { at: [7.48, 16.22, -2.37, 10.15], ridge: 11.07 }],
+        paths: false,
+      },
+    ],
     // No. 1 Chapel Street. Two windows either side of the hooded door
     // at ground level and five above on the long, nearly symmetrical face.
     // https://historicengland.org.uk/listing/the-list/list-entry/1126236

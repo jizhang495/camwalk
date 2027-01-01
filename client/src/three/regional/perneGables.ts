@@ -19,7 +19,6 @@ import {
   type Light,
 } from './perneHouses'
 import { gablesGarden } from './perneGardens'
-import { perneRoundabout, splitterIslands } from './perneRoundabout'
 import type { Scenery } from './scenery'
 
 // The Gables, on the corner of Cherry Hinton Road and Mowbray Road. White
@@ -425,10 +424,5 @@ export const gables: Scenery = {
       rest(h)
       if (k.scope === 'district') gablesGarden(k)
     })
-    // The islands lie in the same district, 20 m from this corner.
-    if (k.scope === 'district') {
-      perneRoundabout(k)
-      splitterIslands(k)
-    }
   },
 }

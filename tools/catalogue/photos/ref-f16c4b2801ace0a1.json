@@ -1,0 +1,79 @@
+{
+  "id": "ref-f16c4b2801ace0a1",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2010/P91718334.html",
+  "date": "2010-09-17",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "43c5fd81188a48564412351368a767804c1797cd4581a05dd7166fabbf0f1058",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-r/ou09-brook": {
+      "name": "Salje Building at the north-east corner",
+      "targets": [
+        "w161481381"
+      ],
+      "cameraBlock": "B520-01",
+      "fit": "estimated",
+      "note": "The angled zinc bay, timber balcony screens and glazed stair seen from the north-east. The kerb and temporary red construction barrier in the opening-year photograph are poor guides to present-day landscaping.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1183.113,-97.459],
+        "view": [-1193.3572736717388,-93.452148750138],
+        "heading": 248.638,
+        "pitch": 0.14946,
+        "vfov": 36.913,
+        "zoom": 2.2990980009437534,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 4.792793031692503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c470060cbfa8f7996a8bb5abf2ac12860e0482702160e80ba021efe3163f2cff",
+          "elevation": 3.1727930316925033
+        },
+        {
+          "version": "after",
+          "sha256": "ca6fc472e0c52314bf505a657a5cf0830c01a2c0e25650003619eb3f98aaf73d",
+          "elevation": 3.1727930316925033,
+          "absoluteEye": 4.792793031692503
+        }
+      ]
+    },
+    "streets-r/ou09-brook-4x": {
+      "name": "Salje Building at the north-east corner · 4×",
+      "targets": [
+        "w161481381"
+      ],
+      "cameraBlock": "B520-01",
+      "status": "Zoom control",
+      "note": "The angled zinc bay, timber balcony screens and glazed stair seen from the north-east. The kerb and temporary red construction barrier in the opening-year photograph are poor guides to present-day landscaping.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1183.113,-97.459],
+        "view": [-1193.4547963905827,-93.71103422964812],
+        "heading": 250.079,
+        "pitch": 0.11522,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 4.792793031692503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07bbc34b6f3660cbd4953c661102bbff6b68674d485558169f8cb361359ca604",
+          "elevation": 3.1727930316925033
+        },
+        {
+          "version": "after",
+          "sha256": "896c304d9753269b3dd0ba63598ca9d297a9dda5d33bce98510a48247e6fcb9a",
+          "elevation": 3.1727930316925033,
+          "absoluteEye": 4.792793031692503
+        }
+      ]
+    }
+  }
+}

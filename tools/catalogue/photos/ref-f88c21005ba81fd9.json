@@ -1,0 +1,51 @@
+{
+  "id": "ref-f88c21005ba81fd9",
+  "url": "https://www.carehomeprofessional.com/double-care-home-acquisition-for-athena-care-home-group/",
+  "aliases": [
+    "https://www.carehomeprofessional.com/cloud/2023/10/13/Langdon-House.jpg"
+  ],
+  "date": "2023-10-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6bad45aa556ba232a91b81905f412dfb7240c7523626cd64d4c8bc3aac1612fe",
+  "width": 1280,
+  "height": 880,
+  "views": {
+    "streets-ay/langdon-entry": {
+      "name": "Langdon House entrance and bench",
+      "targets": [
+        "w60544154"
+      ],
+      "context": [
+        "w4008119"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Published October 2023. The angled view shows the recessed lobby and dark boarding. The later photograph supersedes the sign over the entrance. EXIF 13 October 2023.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1419.8652,-1645.0915],
+        "view": [1409.21612415905,-1647.8477989195103],
+        "heading": 284.5114,
+        "pitch": -0.02729,
+        "vfov": 66.3813,
+        "zoom": 1.1730162901134447,
+        "viewSize": [1280,880],
+        "eyeHeight": 1.62,
+        "eyeY": 4.738171375147998
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ad038d72e33a8987494151dd6918d257c34fd6bfc011b91fd1ef44407f13670b",
+          "elevation": 3.1181713751479982
+        },
+        {
+          "version": "after",
+          "sha256": "129ba1c208a768667df24d230def8c0b042f4be6cafd4cda45eaf797ae4f85bb",
+          "elevation": 3.1181713751479982,
+          "absoluteEye": 4.738171375147998
+        }
+      ]
+    }
+  }
+}

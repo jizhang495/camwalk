@@ -1,0 +1,148 @@
+{
+  "id": "commons-198810466",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_a_drink_at_The_Green_Man_-_geograph.org.uk_-_8376621.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8376621"
+  ],
+  "page": 198810466,
+  "photographer": "John Sutton",
+  "date": "2026-08-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bb7e6f00a72ee92b34994f937df5767697e265b5c7eeb480e049358f6ee4b4e2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Grantchester%2C_a_drink_at_The_Green_Man_-_geograph.org.uk_-_8376621.jpg",
+  "width": 1280,
+  "height": 990,
+  "views": {
+    "grantchester/greenman": {
+      "name": "Grantchester, The Green Man at 59 High Street",
+      "targets": [
+        "w154730026",
+        "n3908795056",
+        "w200837805"
+      ],
+      "context": [
+        "w4159694",
+        "w4159697",
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "East-southeast from High Street. Match the north gable, entrance, dormer, south bay, No. 61 and island tree. Estimated beside the junction, 7.5 m northeast of the rounded geotag. OSM registration differs from the 2022 surface returns, especially the fork and outer wings. Foreground kerb and foliage more uncertain than the frontage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1560.3,2661.74],
+        "view": [-1549.8312820303781,2665.117268729686],
+        "heading": 107.88,
+        "pitch": 0.109,
+        "vfov": 63.88,
+        "zoom": 1.2308461516272848,
+        "viewSize": [1280,990],
+        "eyeHeight": 1.62,
+        "eyeY": 13.175362417407307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09834f2a1bfeae6f9d056d1faf58de06e051e821e4d007d952b160f3cfc4813a",
+          "elevation": 11.555362417407306
+        },
+        {
+          "version": "after",
+          "sha256": "c091a0f834fa4711c81a3737738f7b68a51908b1c5b65125ad41355dce171e45",
+          "elevation": 11.555362417407306,
+          "absoluteEye": 13.175362417407307
+        }
+      ]
+    },
+    "grantchester/greenman-4x": {
+      "name": "Grantchester, The Green Man at 59 High Street · 4×",
+      "targets": [
+        "w154730026"
+      ],
+      "context": [
+        "n3908795056",
+        "w4159694",
+        "w4159697",
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Same station. Check north gable lettering, pale bargeboards, clay tiles, paired arches, hanging sign and recessed doorway at 4×.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1560.3,2661.74],
+        "view": [-1549.3011265169134,2661.5825766756307],
+        "heading": 89.18,
+        "pitch": 0.069,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,990],
+        "eyeHeight": 1.62,
+        "eyeY": 13.175362417407307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1786c5ff8b011821020826612993e3463f91dd3747170164e7261bac9d65584",
+          "elevation": 11.555362417407306
+        },
+        {
+          "version": "after",
+          "sha256": "11cd2e223af3a4e541efaf3f8a6ae1604114f97fd7fbe193df36c2cf4ffd2dee",
+          "elevation": 11.555362417407306,
+          "absoluteEye": 13.175362417407307
+        }
+      ]
+    },
+    "grantchester-and-streets/greenman-61-4x": {
+      "name": "Grantchester, No. 61 High Street · 4×",
+      "targets": [
+        "w200837805"
+      ],
+      "context": [
+        "w154730026",
+        "n3908795056",
+        "w4159697",
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Same station looking right to the half-timbered gable, front thatch and recessed door of No. 61. The island tree overlaps the roof.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1560.3,
+          2661.74
+        ],
+        "view": [
+          -1551.812129582735,
+          2668.736860423055
+        ],
+        "heading": 129.5,
+        "pitch": 0.066,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [
+          1280,
+          990
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 13.175362417407307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fae46a3a84313dd4271f2add8300c4a2d465f191a10e2fc11b0975cec2309998",
+          "elevation": 11.555362417407306
+        },
+        {
+          "version": "after",
+          "sha256": "2cd0b171aa20a1e7ba1a2c674081009a148480ef0dac507e24bb47edc77f0a83",
+          "elevation": 11.555362417407306,
+          "absoluteEye": 13.175362417407307
+        }
+      ]
+    }
+  }
+}

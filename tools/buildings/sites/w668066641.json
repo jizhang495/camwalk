@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-05.jpg",
+      "description": "The junction view establishes the end of Topper Street and the ridge continuing east behind no. 62."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066641",
+      "description": "Mapped location of 64 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 64 Topper Street keep the shared ridge and introduce a pale wall between two warmer brick fronts. The garden doors face the Lane, opposite the fronts of the south row.",
+    "The end gable hides most of this house. Brick tone, door glazing and the rear dormer follow the adjacent houses."
+  ]
+}

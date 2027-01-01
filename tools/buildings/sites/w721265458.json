@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Unwin Square, west apartments",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ef8c744d-1047-46fd-a7b2-cd5ea5f2d478",
+      "windows": "The archive view back towards Chieftain Way shows the elevated brick stair, pale balcony face, glazed balustrades, refuge in the hedge and the lower roof against the first house. The nearer photograph for No. 9 shows the white entrance and fan lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. Last returns across the flat roof reach 11.5 m. Treat the step in the fourth floor as a setback."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a4f0313f-46a9-487c-ae30-5ad1a3b4e871",
+      "description": "Rightmove archive, No. 9. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The four levels were right, but the red-brick box lacked the recessed top floor, balconies and stepped stair. The southern return follows the opposite stair block. The glazing divisions, hedge line and back elevation are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-df04a779fc8259a5#streets-ax/unwin9",
+    "ref-f403bf4c121306a0#streets-ax/unwin7"
+  ]
+}

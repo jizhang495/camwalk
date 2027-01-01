@@ -1,0 +1,51 @@
+{
+  "id": "ref-f6190c349c34cb66",
+  "url": "https://cdn.yopa.co.uk/properties/348316/b6e9765d3652b488b9ece1b9191dabda5d35f05b_thmb_lg.JPG",
+  "aliases": [
+    "https://www.yopa.co.uk/properties/details/348316"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4133af59631304761d85ebf0389699c54885941d469c9c31a06ad7f68eaa3f1e",
+  "width": 2048,
+  "height": 1365,
+  "views": {
+    "streets-az/peterhouse-seven": {
+      "name": "Peterhouse Mews, No. 7 and the covered recess",
+      "targets": [
+        "w135756171"
+      ],
+      "context": [
+        "w4008102"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The numbered door, deep ground recess, dormer cheeks, western corner and leaning drain constrain this closer perspective. Preserve the private threshold and hedge. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1921.408137,-1691.871394],
+        "view": [1912.2822742934766,-1685.729844532505],
+        "heading": 236.06012099999998,
+        "pitch": 0.142618,
+        "vfov": 56.785907,
+        "zoom": 1.4195588321486048,
+        "viewSize": [960,640],
+        "eyeHeight": 1.5698990013493606,
+        "eyeY": 3.907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1fbd716a9347d1a2d4f48ad63a372addb4281c9b90d82193fac87decc57202e0",
+          "elevation": 2.3371009986506395,
+          "absoluteEye": 3.907
+        },
+        {
+          "version": "after",
+          "sha256": "e70957dd70239347132ecd05d5ef98a4ddabea1a4eb404436e26c676c2cb099b",
+          "elevation": 2.3371009986506395,
+          "absoluteEye": 3.907
+        }
+      ]
+    }
+  }
+}

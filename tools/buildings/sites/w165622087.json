@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Road_-_geograph.org.uk_-_3353959.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2013-03-02",
+      "description": "North side of Gilbert Road, looking towards the brick gable and pale bays."
+    }
+  ],
+  "issues": [
+    "The pale projected bay and hedge are visible beyond the darker tiled bay in the 2013 approach. The opening sizes and exact extent of the side wall are estimates.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ],
+  "photoViews": [
+    "geograph-3353959#streets-ak/ou04-gilbert-road",
+    "geograph-3353959#streets-ak/ou04-gilbert-road-4x"
+  ]
+}

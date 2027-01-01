@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "11 Coton Road",
+      "address": "11 Coton Road, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1309488",
+      "windows": "The central plot under the shared thatch. Two low attic hoods, white horizontal sashes and a dark boarded entrance between them."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835263",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "From the Burnt Close junction looking towards the High Street. Three shafts stand above the long thatch. The western gable, lower tiles and corner hedge are visible in silhouette. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6442061",
+      "photographer": "John Sutton",
+      "date": "2020-04-13",
+      "description": "Looking east. Cream stock brick exposed on the gable, a half-round light above the tiled addition, dark pickets, pale garden tree and tall corner hedge. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The initial model separated the rooflines and repeated tall sashes. The listing describes horizontal sashes and the photographs show the continuous ridge. Keep the closed door.",
+    "The exact addresses of the three historic doors and distribution of openings across the party lines are uncertain. The garden tree obscures the middle of the façade.",
+    "The listing treats the three original cottages as two homes. It describes two stacks along the ridge. Both street photographs also show a third on the gable. All three mapped plots remain private and closed."
+  ],
+  "photoViews": [
+    "geograph-6442061#streets-t/grantcottages",
+    "geograph-6442061#streets-t/grantcottages-4x"
+  ]
+}

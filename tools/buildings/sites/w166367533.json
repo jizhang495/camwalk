@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e6ac5dee-2f08-4ec9-a129-149db647bf81",
+      "date": "2020-01-21",
+      "description": "Rightmove sale archive for 2a Leys Road, listed January 2020. Capture date from EXIF. At the right of the garage a muted buff gable has a pale verge, a broad first-floor light and dark interlocking tiles."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency height pair is 6.0 m and 7.4 m. The neighbour turns towards the bend. Its side gable is clearer than the front. The entrance, bay, garden and rear windows remain estimates."
+  ]
+}

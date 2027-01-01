@@ -13,7 +13,7 @@ import { onStreet, type StreetObserver } from './streetObserver'
 // https://www.greatercambridge.org.uk/projects/comberton-greenway/sidgwick-avenue-1
 // Keep both directions on the same axes. The approaches and arms at the
 // Newnham roundabout use their own one-way geometry. Use the signed
-// through route via Barton Road (visible beyond the walkable boundary)
+// through route via Barton Road
 // instead of cutting through the bollards halfway along Sidgwick Avenue.
 const queens = ['w3792612', 'w862944906', 'w1215347038', 'w53601936']
 const madingley = ['w3373129', 'w1065951994', 'w169131674']
@@ -160,6 +160,9 @@ function lane(axis: Vec2[], bus: boolean) {
       if (x === -373.28) offset = 0.64
     } else if (z >= 598 && z <= 646 && x > -350 && z !== 640.8) offset = 0
     else if (x <= -749 && z < 796) offset = 1.43
+    // Both lanes pass north of the parked row on Barton Road from
+    // Clare Road to Hardwick Street. The Red Bull is on the south side.
+    else if (z > 817 && z < 830 && x >= -631 && x <= -518) offset = a > u ? 2.42 : 0.72
     // Intersect offset lines, so even the opposing turns at the north
     // end of Grange Road retain their separation.
     const miter = bus && (!i || i === axis.length - 1) ? 1 : 2 / left.lengthSq()

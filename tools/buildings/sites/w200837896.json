@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Millers Cottages, south wing",
+      "address": "69–75 High Street, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1162877",
+      "windows": "The south wing repeats the coupled lights. Segmental heads mark the upper casements in the recessed middle above the open porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4716706",
+      "photographer": "John Sutton",
+      "date": "2015-10-26",
+      "description": "Looking south towards the church. Coupled arched lights sit on the near buff brick gable. An open porch returns into the recessed middle and the southern gable repeats the slate verge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1162877",
+      "description": "Historic England describes the four Victorian cottages, three grey brick stacks, deep bracketed overhangs, coupled arches, iron casements, open slate porches and panelled doors."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=9",
+      "description": "The Grantchester appraisal identifies the row at 69–75 High Street. The half-H arrangement and garden setting survive in the 2015 view."
+    }
+  ],
+  "issues": [
+    "The former red brick house read as a separate villa. Its two storeys and projection are retained. The lower central roof connects to the north half and its near stack is shared.",
+    "The original four homes occupy two mapped outlines. The footprints stay intact and both porches have solid posts. The doors and garden gates remain closed. No private rooms are visible.",
+    "The camera uses the gables as landmarks. The church tower projects farther left than in the 2015 photograph. The 2022 Environment Agency roof returns confirm a lower centre. Hedge depths, colours, hidden openings and the arrangement of rear roofs are estimates."
+  ],
+  "photoViews": [
+    "geograph-4716706#streets-aj/grantmillers",
+    "geograph-4716706#streets-aj/grantmillers-4x"
+  ]
+}

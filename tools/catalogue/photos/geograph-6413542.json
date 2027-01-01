@@ -1,0 +1,97 @@
+{
+  "id": "geograph-6413542",
+  "url": "https://www.geograph.org.uk/photo/6413542",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_former_almshouses_-_geograph.org.uk_-_6413542.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6d0f15c934219f728aae2a17b729d1cf4ec66ac2bc9e36641d9af9f0316ee490",
+  "download": "https://s0.geograph.org.uk/geophotos/06/41/35/6413542_1dcd2c18.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-ap/grantalmshouses": {
+      "name": "Grantchester, the former Almshouses",
+      "targets": [
+        "w179316430"
+      ],
+      "context": [
+        "w797920384",
+        "w34617592"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking south from the footpath junction. Fit the near hip, stacks, front door, eaves and corner. The rounded map corner is offset from the surveyed ridge. The end of the range is partially screened. The front gardens and chimney heights are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1635.138,2489.529],
+        "view": [-1630.2308549730815,2499.373791906627],
+        "heading": 153.506,
+        "pitch": 0.04364,
+        "rollDeg": 1.702,
+        "vfov": 60.333,
+        "zoom": 1.3201746464329422,
+        "viewSize": [640,640],
+        "eyeHeight": 1.8812855927348089,
+        "eyeY": 13.058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96c81c220f64b4716ffe4a7ac5311f33f46ea78936e301d30b2fc35031a1961a",
+          "elevation": 11.176714407265191,
+          "absoluteEye": 13.058
+        },
+        {
+          "version": "after",
+          "sha256": "e7a587e5ccb977c780f704e1c393716d91a06f20fb88156801b0ea94ee3c92e5",
+          "elevation": 11.176714407265191,
+          "absoluteEye": 13.058
+        }
+      ]
+    },
+    "streets-ap/grantalmshouses-4x": {
+      "name": "Grantchester, the former Almshouses · 4×",
+      "targets": [
+        "w179316430"
+      ],
+      "context": [
+        "w797920384",
+        "w34617592"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1635.138,2489.529],
+        "view": [-1632.031507282051,2500.0812368715515],
+        "heading": 163.596,
+        "pitch": -0.00248,
+        "rollDeg": 1.702,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,640],
+        "eyeHeight": 1.8812855927348089,
+        "eyeY": 13.058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d93bb9767a30063b76d475b15f00499aab4c3e5af1cc47592cc744fef462d146",
+          "elevation": 11.176714407265191,
+          "absoluteEye": 13.058
+        },
+        {
+          "version": "after",
+          "sha256": "5cea27d2b10e73688c8f8618d1a6ca8487dca3412f46ae59b1dc49c355b89c5b",
+          "elevation": 11.176714407265191,
+          "absoluteEye": 13.058
+        }
+      ]
+    }
+  }
+}

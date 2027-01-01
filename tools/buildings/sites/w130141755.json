@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "123 High Street",
+      "address": "123 High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.rightmove.co.uk/properties/92202786",
+      "windows": "A pale sage door stands inside a deep brick arch. Two lights sit above the porch and three above the wider ground-floor casement. The cream-rendered storey ends in red quoins over the low hipped wing."
+    }
+  ],
+  "issues": [
+    "Redmayne Arnold & Harris listed the house on 20 August 2026. The photograph is undated. It corrects the previous central entrance and constrains the wing width. The main roof shares the 5.66 m eaves and 8.03 m ridge of No. 125. The garden and rear openings remain estimates. Access stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-795d7b0868dc356a#streets-as/chesterton-123"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Last gault cottage in the west terrace",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "The stone bay has a row of round recesses under a flat coping. White sashes, a panelled door and red brick bands face a shallow paved forecourt."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "The last buff bay in the row before the exposed white gable, with parked cars in front. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681769",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "The row of projecting bays beyond the apricot house. Darker stonework frames the southern sashes and small recesses run beneath the coping. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Checked from Newnham Croft Street at street scale and 4× on 31 December 2026. The row ends against the white return as in both photographs. The opening into the alley is still visible.",
+    "The existing block already had a painted panel door and pale window trim. Retained those details, joined the projecting bay to the row at w174752188 and lowered the ridge to about 7.7 m following the 2022 Environment Agency survey.",
+    "The boundary between the last two homes, the door colour and the rear addition are estimates. The private threshold remains closed."
+  ],
+  "photoViews": [
+    "commons-140152756#streets-ad/newnham-west-gault-4x"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "No. 1 The Maltings, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/cb4-1nq.html",
+      "windows": "Two storeys of white frames in a canted bay, a round attic light and a row of segmental heads beside the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-1nq.html",
+      "description": "Rightmove, CB4 1NQ, house price history for 1 The Maltings. Undated street photograph published with the 2012 transaction, used for the bay, trim and the long side wall."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=17",
+      "description": "Cambridge City Council, 2022, sections 4.4.8 and 4.4.10. The newer house has an extra half-storey, distinct from the adjacent industrial range."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface and mapped outline constrain the depth. The canted projection, concealed garden openings and roof lights are estimates. The entrance remains closed."
+  ],
+  "photoViews": [
+    "ref-cd42d0b6e76e9f87#streets-aq/maltingsone"
+  ]
+}

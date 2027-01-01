@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Unit 11A, Cambridge Retail Park",
+      "address": "Newmarket Road, Cambridge CB5 8WR",
+      "source": "https://applications.greatercambridgeplanning.org/online-applications/applicationDetails.do?activeTab=summary&keyVal=TFMSBLDXHZ900",
+      "windows": "Two long runs of dark-framed windows beneath low awnings flank the taller glazed entrance. The canopy continues along the return facing the gap between the restaurants."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7346502",
+      "description": "Hugh Venables, Geograph 7346502, 9 January 2022, CC BY-SA 2.0. The left pavilion, its canopy and the service road share this view with Nando’s. The foreground shows a paved parking court, a planted divider and a tall lamp."
+    },
+    {
+      "url": "https://www.cambridgeretailpark.co.uk/wp-content/uploads/2023/11/B1055_CRP_Map.pdf",
+      "description": "The November 2023 Cambridge Retail Park plan identifies the unit at the corner of the car park."
+    },
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2025/05/Cambridge-Retail-Park-Banners-May-2025.pdf#page=9",
+      "description": "Railpen consultation, May 2025. The neighbouring restaurant is described as the former Turkish unit. The replacement buildings shown here are indicative."
+    },
+    {
+      "url": "https://applications.greatercambridgeplanning.org/online-applications/applicationDetails.do?activeTab=summary&keyVal=TFMSBLDXHZ900",
+      "description": "Greater Cambridge Shared Planning, 26/01952/FUL. Permission for mixed restaurant and takeaway use, altered elevations and a rear extension granted 5 August 2026. The decision does not establish completion."
+    }
+  ],
+  "issues": [
+    "The earlier shell had opaque windows and only a short slab at the door. The model retains the door position, service windows and roof equipment. The envelope follows the existing restaurant with an overhanging canopy, and omits both the previous tenant’s signs and the unconfirmed extension.",
+    "No current opening or tenant confirmed. The interior seating and partitions are estimates visible through closed windows. The canopy corners, pole widths, awning depths, garden and parking bay locations are approximations.",
+    "The Environment Agency 2022 1 m surface composite for TL4555 gives a 6.15 m median roof above the model foundation and about 6.56 m at the lip, close to the earlier 6.1 m roof estimate. The curved edge follows the photograph."
+  ]
+}

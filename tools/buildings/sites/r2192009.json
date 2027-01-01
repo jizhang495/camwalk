@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "High Cross offices",
+      "address": "High Cross, Madingley Road, Cambridge CB3 0HB",
+      "source": "https://find-and-update.company-information.service.gov.uk/company/02937296",
+      "windows": "The southern range appears behind the Atlas car park. A low brown hip and dark fascia sit above the band of upper windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6886230",
+      "photographer": "Hugh Venables",
+      "date": "2021-06-25",
+      "description": "Only the upper part of the south range is visible at the far right."
+    }
+  ],
+  "issues": [
+    "The south pitch follows the Environment Agency 1 m height survey. The courtyard, north roof, glazing divisions and entrance details are estimates. The offices remain closed.",
+    "AVEVA Group Limited lists High Cross as its registered address. In May 2026 it announced a phased move to Cambridge Science Park ahead of a planned summer 2027 opening. Current signage is uncertain. https://www.aveva.com/en/about/news/press-releases/2026/aveva-to-invest-c-pound-30million-in-cambridge-research-and-development-hub-to-support-future-growth/"
+  ],
+  "photoViews": [
+    "commons-154260375#streets-o/ou12"
+  ]
+}

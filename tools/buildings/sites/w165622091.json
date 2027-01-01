@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/b970548e-5ef9-4257-81be-cdf442deca76/7cce9d80d191792ad8e3ece2e2f76e8d/BROCHURE_CAH260041.pdf#page=1",
+      "description": "Carter Jonas cover photograph of 66 Gilbert Road, in the brochure dated 19 March 2026."
+    }
+  ],
+  "issues": [
+    "OSM and the visible door number identify 66 Gilbert Road. Carter Jonas shows a left gable, cream render, arch, blue garage, timber fence and hedge. The projecting room has simplified glazing and the rear hip is inferred.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ],
+  "photoViews": [
+    "ref-a3d620436ffcde34#streets-aj/ou04-gilbert",
+    "ref-a3d620436ffcde34#streets-aj/ou04-gilbert-4x"
+  ]
+}

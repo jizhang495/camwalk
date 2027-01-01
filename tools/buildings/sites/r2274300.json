@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Magenta Building 278–332, north entrance",
+      "source": "https://www.geograph.org.uk/photo/7841783",
+      "windows": "Hugh Venables, 5 August 2024. The opening into the raised garden spans two storeys under a boarded fascia. Two pairs of casements sit between projecting timber balcony frames. A narrow glazed stair runs down to the ramp on the right."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The view east along Fitzwilliam Road on 14 March 2026 shows the hedge, guards and timber on the north front. https://www.geograph.org.uk/photo/8271503",
+    "The mapped outline includes the ramp. The Environment Agency 2022 composite for TL4555 puts the wall about 4.8 m behind the north edge. The garden opening, cross braces, planting and ramp slope are estimated from the street. The ramp and garden remain private.",
+    "Cambridge validated application 26/04438/FUL on 27 November 2026. The proposals include changes to cladding and balconies. Completion is unconfirmed. https://applications.greatercambridgeplanning.org/online-applications/applicationDetails.do?activeTab=documents&keyVal=TPB93IDXKJP00"
+  ],
+  "photoViews": [
+    "commons-168676072#streets-p/glenmagenta",
+    "commons-168676072#streets-p/glenmagenta-4x"
+  ]
+}

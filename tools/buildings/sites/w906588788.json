@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "23 Belmore Close",
+      "address": "23 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e65ae6e3-f079-4e47-9c2a-7bd08c74d59c",
+      "windows": "The left of the view of No. 22 shows white boarding, a brick ground floor and a wide street-facing casement. The shared roof continues behind a pale fascia."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The catalogue contains no fitted height for this end. TL4060 sections through its centre show a crest near 7.3 m, continuous with w906588790."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The entrance and hedge at the west end are outside the 2008 photograph. The small canopy and door colour are estimates."
+  ],
+  "photoViews": [
+    "ref-29416b50265e231e#streets-al/belmore22"
+  ]
+}

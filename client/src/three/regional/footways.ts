@@ -30,6 +30,15 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  // Barton Road. Level entrance to Newnham College sports ground
+  // w3997853, then the signal crossing n11420016212 on both sides.
+  w44960951: [
+    [2380, 2420, 3070, 3103],
+    [3070, 3103],
+  ],
+  // The Premier Inn apron and accessible bays w262264248 are flush
+  // with the customer aisle. Keep the kerb at Ring Fort Road.
+  w8066449: [[251, 672], []],
   // Walton Way crosses the first span of Milne between mapped vertices.
   // Lower both walks across its asphalt mouth up to the rounded return.
   w777140734: [
@@ -149,6 +158,10 @@ export function raisedFootway(
   emit?: Top
 ) {
   if (f.id === 'w947874751') return true
+  // Both inner edges at Fen Ditton wrap the memorial island. Its
+  // continuous apron replaces the overlapping strips over the grass.
+  if (side === 1 && ((f.id === 'w3702267' && index === 3) || (f.id === 'w1210612453' && index === 0)))
+    return true
   const profile = profiles.get(f)
   if (!profile || f.tags.sidewalk === (side < 0 ? 'right' : 'left') || onHillsApproach(f, index)) return false
   const { stations } = profile
@@ -274,12 +287,15 @@ export function raisedFootway(
       } else quad(capA, backA, backB, capB, asphalt)
     } else if (widening || finish.startsWith('asphalt:') || finish.startsWith('grass:')) {
       if (!widening) quad(capA, backA, backB, capB, finish)
-    } else if (finish.startsWith('flags:')) {
-      // Transverse concrete blocks. The procedural 450 mm courses become
-      // 100 mm courses with 150–247 mm lengths across the pavement.
-      const span = (width - 0.17) * 3
-      const u0 = a * 4.5
-      const u1 = b * 4.5
+    } else if (finish.startsWith('flags:') || finish.startsWith('herringbone:')) {
+      // Keep the bond aligned with the kerb. Shrink the 450 mm flag
+      // courses to narrow transverse blocks. Herringbone is already
+      // at paving brick scale and needs only the distance along the way.
+      const transverse = finish.startsWith('flags:')
+      const span = (width - 0.17) * (transverse ? 3 : 1)
+      const scale = transverse ? 4.5 : 1
+      const u0 = a * scale
+      const u1 = b * scale
       k.tri(capA, backA, backB, finish, [
         [0, u0],
         [span, u0],

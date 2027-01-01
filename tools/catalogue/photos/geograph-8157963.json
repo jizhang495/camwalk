@@ -1,0 +1,90 @@
+{
+  "id": "geograph-8157963",
+  "url": "https://www.geograph.org.uk/photo/8157963",
+  "photographer": "Hugh Venables",
+  "date": "2021-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1ce0bac5a90a7f3f54ab46b6b811a7778636a56d0f3e2958ffb32286eccefa2f",
+  "download": "https://s0.geograph.org.uk/geophotos/08/15/79/8157963_640f0c06.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aw/ou04-coldhams-hall": {
+      "name": "Coldham’s Lane warehouse and neighbouring retail hall",
+      "targets": [
+        "w171931910",
+        "w144399591"
+      ],
+      "cameraBlock": "B462",
+      "fit": "historical",
+      "note": "Hugh Venables, Geograph 8157963. Existing brick office on Coldhams Lane and distant western corner of the larger former furniture store. Source predates the skatepark and the closure of the retail hall. Signs provide former context only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1744.397,-514.211],
+        "view": [1755.259914911755,-512.4797924387965],
+        "heading": 99.055,
+        "pitch": 0.01439,
+        "rollDeg": 0.164,
+        "vfov": 50.026,
+        "zoom": 1.6445637344115902,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5581990766525244,
+        "eyeY": 8.302
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c726de1a1e97332aa048c1758ca8d5dea0105f3f9239dc849125eef5088ede02",
+          "elevation": 6.743800923347475,
+          "absoluteEye": 8.302
+        },
+        {
+          "version": "after",
+          "sha256": "93432ddfb5569f6b1633747d29f6d1b20f722f2ca75b945a149ea4832fdcdc77",
+          "elevation": 6.743800923347475,
+          "absoluteEye": 8.302
+        }
+      ]
+    },
+    "streets-aw/ou04-coldhams-hall-4x": {
+      "name": "Former Unit 11 from Coldham’s Lane (4×)",
+      "targets": [
+        "w144399591"
+      ],
+      "context": [
+        "w171931910"
+      ],
+      "cameraBlock": "B462",
+      "status": "Zoom control",
+      "note": "Hugh Venables, Geograph 8157963. Existing brick office on Coldhams Lane and distant western corner of the larger former furniture store. Source predates the skatepark and the closure of the retail hall. Signs provide former context only. Same eye, fourfold crop on Unit 11.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1744.397,-514.211],
+        "view": [1754.1096037796704,-509.04715184003896],
+        "heading": 117.998,
+        "pitch": 0.04451,
+        "rollDeg": 0.164,
+        "vfov": 13.306,
+        "zoom": 6.578510001912249,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5581990766525244,
+        "eyeY": 8.302
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8ee95ec37393641f8479c9bca0531b4889ff8bc94d8f0a2581beaa593f32459",
+          "elevation": 6.743800923347475,
+          "absoluteEye": 8.302
+        },
+        {
+          "version": "after",
+          "sha256": "9a76eda8a588dbbe74f981255d22961013e13a02b53c91c2c0caeb9edf0273d6",
+          "elevation": 6.743800923347475,
+          "absoluteEye": 8.302
+        }
+      ]
+    }
+  }
+}

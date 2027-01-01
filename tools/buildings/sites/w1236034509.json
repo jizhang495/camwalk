@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Manor Farm Lodge",
+      "address": "2 Mill Way, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331096",
+      "windows": "The listed lodge has two principal pointed Y-casements, a gabled entrance with a blank shield, dentils under the gable and a diagonal brick shaft above the ridge. N Chadwick’s 12 March 2016 views show the tiled roof, white glazing bars, deep porch and a lower return beside the churchyard. The east gable and its shield remain visible behind foliage in John Sutton’s 7 November 2025 view."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8188434",
+      "photographer": "John Sutton",
+      "date": "2025-11-07",
+      "description": "East gable, window, drainpipe, chimney, dark red trim and relationship to the churchyard wall."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5002394",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Dentilled cornice, white Y-casement and the second smaller pointed opening set farther back."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5408922",
+      "photographer": "Mat Fascione",
+      "date": "2017-05-28",
+      "description": "White lining to the deep porch, blank shields, reddish bargeboards and edge of the bank below the chancel."
+    }
+  ],
+  "issues": [
+    "The imported building had a low hipped roof, rectangular windows and an entrance facing the road. The model uses the mapped corners and fits the two gables, stack and drive-side porch to photographs and the 1 m Environment Agency composite for TL4055.",
+    "The near view of the drive predates the latest east view. The concealed rear, lower return and glazing depths are estimates. The shared weathered clay finish approximates the fish-scale tiles. Temporary notices and movable bins are omitted.",
+    "The door stays closed. No interior or additional route through the private drive w47439904 has been added. The field wall opposite follows the height survey. The end nearest Mill Way is estimated from the two sightlines in Geograph 5002367 and 6197941."
+  ],
+  "photoViews": [
+    "commons-133592572#grantchester/grantlodge",
+    "commons-144594726#grantchester/grantchurch-east"
+  ]
+}

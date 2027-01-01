@@ -1,0 +1,85 @@
+{
+  "id": "ref-37e357dde771bf0a",
+  "url": "https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/IMG_1622.JPG",
+  "aliases": [
+    "https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/"
+  ],
+  "photographer": "Chris Hadley",
+  "date": "2017-03-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a33a6676636ae10df0e7de61f7b9ca32e4b21ee9409beee0610066c8f5d109eb",
+  "width": 3456,
+  "height": 2304,
+  "views": {
+    "grantchester-and-streets/gatescafe": {
+      "name": "William Gates Building, south-west café corner",
+      "targets": [
+        "r8388"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Face the south-west corner of the William Gates Building. Fit the curtain wall, tiled western return and sight line to café furniture. The supports stay inside the mapped collision edge. Original photograph © University of Cambridge. No reuse licence identified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1799.229,-728.489],
+        "view": [-1789.231803017496,-733.0776874477364],
+        "heading": 65.345,
+        "pitch": 0.133299,
+        "rollDeg": 2.638,
+        "vfov": 46.419,
+        "zoom": 1.789488497544458,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.62,
+        "eyeY": 14.58069183248282
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2ac752362493f859528cc08623b77a8d27823c853df462ea523419598dab1092",
+          "elevation": 12.96069183248282
+        },
+        {
+          "version": "after",
+          "sha256": "cad26761d0ca348da49caaaf184ec65d9e3e956019822d23eba191deadc07bbc",
+          "elevation": 12.960689686715607,
+          "absoluteEye": 14.58069183248282
+        }
+      ]
+    },
+    "grantchester-and-streets/gatescafe-4x": {
+      "name": "William Gates Building, south-west café corner · 4×",
+      "targets": [
+        "r8388"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "Same stance, aim at the corner mullion and café seating (809,540 in the 1296 × 864 view). Original photograph © University of Cambridge. No reuse licence identified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1799.229,-728.489],
+        "view": [-1788.6214054361221,-731.4008615297416],
+        "heading": 74.65,
+        "pitch": 0.033451,
+        "rollDeg": 2.638,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.62,
+        "eyeY": 14.58069183248282
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2ec1fed31b01ff15045608ed1a7969f6f2d25dbb49a2386c40ca783751a74e55",
+          "elevation": 12.96069183248282
+        },
+        {
+          "version": "after",
+          "sha256": "5c7206d6b64f061214cf6d1c2dc0729b70221f84de56582c37c27cbd50d47b90",
+          "elevation": 12.960689686715607,
+          "absoluteEye": 14.58069183248282
+        }
+      ]
+    }
+  }
+}

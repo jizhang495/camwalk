@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4a Sedley Taylor Road",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030416/Agenda/C021207FP%20Land%20to%20rear%2C%204%20Sedley%20Taylor%20Road.pdf#page=1",
+      "windows": "The 2003 application distinguishes a habitable northern slope and lower southern wing. The measured pair sits back behind No. 4. Preserve the private approaches."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20030416/Agenda/C021207FP%20Land%20to%20rear%2C%204%20Sedley%20Taylor%20Road.pdf#page=1",
+      "date": "2003-04-16",
+      "description": "Cambridge City Council C/02/1207, the proposed development at the rear of No. 4. The report describes two wings of different heights in the back garden. Use the later mapped and surveyed building to establish the completed shape."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The rear house is largely screened by No. 4 from the public pavement. Two narrow gables follow the height returns. The small link, finishes, loft windows and doors are estimates. No new entrance or path through the private plot."
+  ]
+}

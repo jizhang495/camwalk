@@ -144,6 +144,7 @@ export function projectsOnGround(a: Vec, b: Vec, c: Vec) {
 // road, markings and lawn layers to the light's depth buffer creates moiré.
 const citySurfaces = new Set(['grass', 'pavement', 'stone', 'asphalt', 'marking', 'flags'])
 const receiverOnly = new Set([
+  'carShade',
   'xuMosaic',
   'xuGravel',
   'grass',

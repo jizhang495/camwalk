@@ -1,0 +1,86 @@
+{
+  "id": "commons-166339611",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Croft_Street_-_geograph.org.uk_-_7750946.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7750946"
+  ],
+  "page": 166339611,
+  "photographer": "Mr Ignavy",
+  "date": "2024-02-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "95b82eca1ac186dc0b1b83bd7fc3a10af433f5d3c4d9a795c1ab5e522a331a23",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/19/Newnham_Croft_Street_-_geograph.org.uk_-_7750946.jpg",
+  "width": 3995,
+  "height": 2996,
+  "views": {
+    "streets-p/derbycroft": {
+      "name": "Derby Stores · west along Newnham Croft Street",
+      "targets": [
+        "w504711992"
+      ],
+      "cameraBlock": "B687",
+      "fit": "estimated",
+      "note": "EXIF 26 mm equivalent. Match the mouth of the west street, right-hand flats and gable return. Position estimated in the road about 4 m northwest of the EXIF pin. Use the open corner of the shop to check the awning and outdoor displays. Temporary cones and baskets need not occupy the road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-523.44,884.88],
+        "view": [-534.4380095222729,885.0892523548201],
+        "heading": 268.91,
+        "pitch": 0.014,
+        "vfov": 53.06,
+        "zoom": 1.5370039453097044,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.789493277072905
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "91a53667e34b94cc25bf60e94b1e9641631f26e5cec1c70ffe691d07d448bf17",
+          "elevation": 4.169493277072905
+        },
+        {
+          "version": "after",
+          "sha256": "d1c3fc2b07ff1799caf09e366d0ee9f8cfb6cde98234ccdf0521ba1d12d42476",
+          "elevation": 4.169494826793669,
+          "absoluteEye": 5.789493277072905
+        }
+      ]
+    },
+    "streets-p/derbycroft-4x": {
+      "name": "Derby Stores · west along Newnham Croft Street · 4×",
+      "targets": [
+        "w504711992"
+      ],
+      "cameraBlock": "B687",
+      "status": "Zoom control",
+      "note": "Same point at the 4× gameplay lens. Inspect the striped canopies and wheeled vegetable stands along Newnham Croft Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-523.44,884.88],
+        "view": [-533.4093856574032,889.5288008791476],
+        "heading": 245,
+        "pitch": -0.023,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.789493277072905
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "381b895b94fcac24437fc33ffb41a93a9fc644130946f22f0c81125fbc890c20",
+          "elevation": 4.169493277072905
+        },
+        {
+          "version": "after",
+          "sha256": "dbf2ac24cc16e13c59e587165279226499d13428f987b5797e74c256cfb6bcdb",
+          "elevation": 4.169494826793669,
+          "absoluteEye": 5.789493277072905
+        }
+      ]
+    }
+  }
+}

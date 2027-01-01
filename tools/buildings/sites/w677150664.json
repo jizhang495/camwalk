@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "46 High Street",
+      "address": "46 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. A narrow barred light to the left of a pale recessed door distinguishes this wider frontage. A two-light window sits to its right. The dark base courses stop below a short projecting step."
+    }
+  ],
+  "issues": [
+    "The older model was a single storey at the pavement. The upper opening, step depth, and ownership of the narrower ground-floor light are estimated from the oblique view. The home remains closed. See w677150663 for the survey and conservation appraisal of the row."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "geograph-7349960#streets-ae/ditton-high",
+    "geograph-7349960#streets-ae/ditton-high-4x"
+  ]
+}

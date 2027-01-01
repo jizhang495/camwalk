@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "153 Alex Wood Road",
+      "address": "153 Alex Wood Road, Cambridge CB4 2EJ",
+      "source": "https://www.openstreetmap.org/way/1350943632",
+      "windows": "Mapped frontage about 6.1 m. Two square upper lights sit in pale roughcast above light stock brick. The white door and glazed sidelight stand under a short hood. A low wall crosses the edge of the paved forecourt."
+    },
+    {
+      "name": "153 Alex Wood Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 44 last returns in the outline is 6.9 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/b710f43f8/79210565/b710f43f8f9ef53fbc4491fffd2679e1.jpg",
+      "description": "Rightmove public archive, 153 Alex Wood Road. Photograph date unknown. Two square upper windows, a broad paired lower opening and a white sidelight. Red timber beside the left boundary. The next pair steps back behind the end gable."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7b1c210a0/74623495/7b1c210a0233ff07f8143c992e2e2d9e.jpg",
+      "description": "Rightmove public archive, 143 Alex Wood Road. Street comparison. Photograph date unknown. Pale lower brick, white upper render and wide casements beneath concrete tiles."
+    }
+  ],
+  "issues": [
+    "The door width, sill projections and position of the front boundary are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-960dbd020986e172#streets-ba/alexwood153"
+  ]
+}

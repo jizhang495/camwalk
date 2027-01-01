@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6829493",
+  "url": "https://www.geograph.org.uk/photo/6829493",
+  "aliases": [],
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5a03fb99aa472e0b755cd54535a950c680d540a689ef94fdad69c4d0b02aa1a7",
+  "download": "https://s0.geograph.org.uk/geophotos/06/82/94/6829493_526b31e0.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aw/grantbarnway": {
+      "name": "The house and boarded barn beside Mill Way",
+      "targets": [
+        "w108883383",
+        "w108883388"
+      ],
+      "context": [
+        "w4159692",
+        "w34616777",
+        "w201115576"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "Looking west across Mill Way from the east footway. The gable of the black barn and the outer corner of the ivy-covered house fix the view. Their surveyed separation and mapped positions differ slightly.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1494.92,3008.17],
+        "view": [-1505.3952997437198,3011.5267983673775],
+        "heading": 252.232,
+        "pitch": 0.069057,
+        "rollDeg": -0.2274,
+        "vfov": 49.1493,
+        "zoom": 1.6779485257684437,
+        "viewSize": [640,427],
+        "eyeHeight": 1.7348415908217412,
+        "eyeY": 7.2
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dfc65739c68bb6a151172f488523e2464dc403469cd9e0e810d781a2dea07042",
+          "elevation": 5.465158409178259,
+          "absoluteEye": 7.2
+        },
+        {
+          "version": "after",
+          "sha256": "5ee9b2155f36c39dc9361dfe40e8f2e00504b6147054ff5a0923ab284bc3b9b5",
+          "elevation": 5.465158409178259,
+          "absoluteEye": 7.2
+        }
+      ]
+    }
+  }
+}

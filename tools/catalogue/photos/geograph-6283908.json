@@ -1,0 +1,84 @@
+{
+  "id": "geograph-6283908",
+  "url": "https://www.geograph.org.uk/photo/6283908",
+  "photographer": "John Sutton",
+  "date": "2019-10-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "90f11d717a2733c8ce1f06336fee793558fee1e5d31c51a97c5e77a737459b57",
+  "download": "https://s0.geograph.org.uk/geophotos/06/28/39/6283908_d448bbdf.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "grantchester-and-streets/busway-bend": {
+      "name": "North along the path below The Belvedere",
+      "targets": [
+        "w135754544",
+        "w457227627"
+      ],
+      "cameraBlock": "B759-U3",
+      "fit": "estimated",
+      "note": "North along the shared path where it turns to the right. Use the older view for path, rail and guideway. The current silver pedestrian fence is shown by John Sutton, Geograph 7782422.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [979.58,1981.35],
+        "view": [985.3438449656709,1971.9810037244263],
+        "heading": 31.6,
+        "pitch": 0.066,
+        "vfov": 37.03,
+        "zoom": 2.2913049454658245,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 9.648181388676168
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e28ec43497a6b208b40fb677050aba6940d5483c73b3a0c37fd75c3476275921",
+          "elevation": 8.028181388676167
+        },
+        {
+          "version": "after",
+          "sha256": "e04a26083237d9f2e6166b0d536899e36bffa4cffbd25e89de041d59cc1dc415",
+          "elevation": 8.028187945187092,
+          "absoluteEye": 9.648181388676168
+        }
+      ]
+    },
+    "grantchester-and-streets/busway-bend-4x": {
+      "name": "North along the path below The Belvedere · 4×",
+      "targets": [
+        "w135754544",
+        "w457227627"
+      ],
+      "cameraBlock": "B759-U3",
+      "status": "Zoom control",
+      "note": "North along the shared path where it turns to the right. Use the older view for path, rail and guideway. The current silver pedestrian fence is shown by John Sutton, Geograph 7782422.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [979.58,1981.35],
+        "view": [984.0541030738339,1971.3009999659314],
+        "heading": 24,
+        "pitch": -0.008,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 9.648181388676168
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46b17dc184dc115ce957500551d2ec567873a4e8d1c5d310f230f5390a04d720",
+          "elevation": 8.028181388676167
+        },
+        {
+          "version": "after",
+          "sha256": "a7efbc8ff11ef6d567e3e989ca12c8857c4eaa1216116a00d5e63dcd6b9380cf",
+          "elevation": 8.028187945187092,
+          "absoluteEye": 9.648181388676168
+        }
+      ]
+    }
+  }
+}

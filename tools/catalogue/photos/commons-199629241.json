@@ -1,0 +1,101 @@
+{
+  "id": "commons-199629241",
+  "url": "https://commons.wikimedia.org/wiki/File:Weir_at_Byron%27s_Pool_-_geograph.org.uk_-_8385417.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8385417"
+  ],
+  "page": 199629241,
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [5712,4284],
+  "sha256": "f8e3a127d72235f93da0d94f612ea60e3a08f829e87a5bd39c2067be3df22b51",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Weir_at_Byron%27s_Pool_-_geograph.org.uk_-_8385417.jpg/1280px-Weir_at_Byron%27s_Pool_-_geograph.org.uk_-_8385417.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-r/byron-weir": {
+      "name": "Byron’s Pool from the southern bank",
+      "targets": [
+        "w235466987",
+        "w100625217"
+      ],
+      "context": [
+        "w27430552",
+        "w235592642",
+        "w937369711"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "15 August 2026. Face north from the permissive riverside footpath. Match the weir crest, concrete wall and both waterlines. EA 1 m returns place the upper pool near 7.89 m ODN and downstream channel near 6.83 m. Official Wikimedia 1280 px thumbnail.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1322.115,3654.449],
+        "view": [-1322.566846788946,3643.4582841689307],
+        "heading": 357.6458,
+        "pitch": -0.22708,
+        "rollDeg": -0.823,
+        "vfov": 48.6944,
+        "zoom": 1.6957149369552023,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5837291559130176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e927516b0f029cf6bc4ad823deeeeab78cd1f3e938a9a7700f96e219e0782ed8",
+          "elevation": 2.9637291559130174
+        },
+        {
+          "version": "after",
+          "sha256": "c67b6081c286106cbc334518d5ea80277d668fe6e78c85bb38e3b52eef8229ab",
+          "elevation": 3.0234295247048326,
+          "absoluteEye": 4.5837291559130176
+        }
+      ]
+    },
+    "streets-r/byron-weir-4x": {
+      "name": "Byron’s Pool sluice · 4×",
+      "targets": [
+        "w235466987",
+        "w100625217"
+      ],
+      "context": [
+        "w27430552",
+        "w235592642",
+        "w937369711"
+      ],
+      "cameraBlock": "B830",
+      "status": "Zoom control",
+      "note": "Same bank stance directed at the sluice rail, coping and west return. Keep the restricted deck inaccessible.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1322.115,3654.449],
+        "view": [-1320.3752612602007,3643.58744812574],
+        "heading": 9.1,
+        "pitch": -0.112,
+        "rollDeg": -0.823,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5837291559130176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84594ec4bb1c5bccbd60c32ffaeddd2bb6120e4828cb392c70cea602f39dfeca",
+          "elevation": 2.9637291559130174
+        },
+        {
+          "version": "after",
+          "sha256": "8c8e108ce6be625c2e5470518c4f9e1cae36a119a658f4b927c43d88b0f9998e",
+          "elevation": 3.0234295247048326,
+          "absoluteEye": 4.5837291559130176
+        }
+      ]
+    }
+  }
+}

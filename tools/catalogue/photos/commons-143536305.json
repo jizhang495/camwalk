@@ -1,0 +1,97 @@
+{
+  "id": "commons-143536305",
+  "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_the_chapel,_Churchill_College_Cambridge_-_geograph.org.uk_-_6067669.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6067669"
+  ],
+  "page": 143536305,
+  "photographer": "Jim Barton",
+  "date": "2019-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1066,1600],
+  "sha256": "df7b66f5f6ff4c55d654ec40c370c37c17430e898018bd79882ccb6a72e6b9cf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/45/Entrance_to_the_chapel%2C_Churchill_College_Cambridge_-_geograph.org.uk_-_6067669.jpg",
+  "width": 1066,
+  "height": 1600,
+  "views": {
+    "streets-o/ou10": {
+      "name": "Entrance to the chapel, Churchill College Cambridge",
+      "targets": [
+        "w148247831",
+        "w148248070"
+      ],
+      "context": [
+        "w1072261614"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "archivePos": [-1407.168,-1121.729],
+      "note": "Looking west-south-west from the private path north of The Chapel at Churchill College. Match the oak doorway, left slit, canopy and free-standing bell frame. The Commons tag falls south of the building. No change to the public arrival at the Porters’ Lodge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1395.18,-1146.84],
+        "view": [-1405.5611757672132,-1143.202529767788],
+        "heading": 250.69,
+        "pitch": 0.2365,
+        "vfov": 61.98,
+        "zoom": 1.2775515785843239,
+        "viewSize": [1066,1600],
+        "eyeHeight": 1.62,
+        "eyeY": 18.217556836605077
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3fcfded8e16fc211de36e9a5956262f46ef2c38bafd112a3538ab5eff3e88659",
+          "elevation": 16.597556836605076
+        },
+        {
+          "version": "after",
+          "sha256": "19040f266cf46377c818f883bb7c8401d4456f5348be31c3d5114082bfd83ad7",
+          "elevation": 16.597556598186497,
+          "absoluteEye": 18.217556836605077
+        }
+      ]
+    },
+    "streets-o/ou10-4x": {
+      "name": "Entrance to the chapel, Churchill College Cambridge · 4×",
+      "targets": [
+        "w148247831"
+      ],
+      "context": [
+        "w148248070",
+        "w1072261614"
+      ],
+      "cameraBlock": "B403",
+      "status": "Zoom control",
+      "archivePos": [-1407.168,-1121.729],
+      "note": "Same position on the private crossing path. Aim through the north portico at the boarded double door, inscription, side light and stepped threshold.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1395.18,-1146.84],
+        "view": [-1405.2980364705393,-1142.5242917173607],
+        "heading": 246.9,
+        "pitch": -0.041,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1066,1600],
+        "eyeHeight": 1.62,
+        "eyeY": 18.217556836605077
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0f0aacfdbd85d4a48ad86f323f9508d5661abf2b2cb3346bee5de3f7b623bcd",
+          "elevation": 16.597556836605076
+        },
+        {
+          "version": "after",
+          "sha256": "a8f14e68a32693315e0c88b61371f21f75dac955a8d21903e03f5fd3c3e3d8a9",
+          "elevation": 16.597556598186497,
+          "absoluteEye": 18.217556836605077
+        }
+      ]
+    }
+  }
+}

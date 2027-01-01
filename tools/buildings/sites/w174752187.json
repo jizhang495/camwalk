@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gabled cottages on Hardwick Street",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "A red front gable and pale window surrounds stand beyond the white pair. The adjoining cottage has buff brickwork, a projecting ground-floor bay and a dark slate roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "South towards the club. A small dark-edged gable rises above the red brick frontage, with lighter walls further south. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681769",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "The break between the painted side wall and the darker red fronts further south. The parked cars hide most of the lower openings. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Compared the 2018 and 2024 views on 31 December 2026. The short gable and pale return now separate the painted cottages from the lower banded fronts. The small details around the gable remain uncertain.",
+    "The earlier pair had sash glazing and panelled doors. Kept both and replaced the straight eaves and continuous brown brickwork with the change in finish, roof and projection visible from the junction.",
+    "The roof ridge, roughly 8.3 m, follows the 2022 Environment Agency 1 m composite. The exact division of the two homes, bay depth, arch, rear additions and door colours are estimates. Private doors stay closed."
+  ],
+  "photoViews": [
+    "commons-140152756#streets-ad/newnham-west-gault-4x"
+  ]
+}

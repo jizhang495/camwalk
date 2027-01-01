@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Yew Garth",
+      "address": "41 Mill Way, Grantchester, Cambridge CB3 9ND",
+      "source": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "windows": "Tall upper sashes with pale brick reveals, a deep boarded soffit and a blocked glazed doorway. A long steeper range continues behind the street wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "description": "Bidwells, undated marketing photograph. The three houses on Mill Way appear together. Ivy Dene has a blue door and the garden gate is black. The original Zoopla listing now redirects."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331095",
+      "description": "Historic England describes the rendered 1830 wing and the earlier timber and brick ranges behind it."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=6",
+      "description": "South Cambridgeshire District Council, 1999. The appraisal describes the phased construction of Yew Garth and square plan and slate roof of Ivy Dene."
+    }
+  ],
+  "issues": [
+    "The former model showed one low cream storey beside Ivy Dene and a white front door on the right. The tall garden hedge screens most of the actual ground floor. The second row of windows, warm walls and bracketed eaves show above it.",
+    "The marketing image has an elevated viewpoint and architectural perspective correction. Window heights and the return behind the gate are approximate.",
+    "The door and private yard remain closed. No internal circulation is inferred from the listing."
+  ],
+  "photoViews": [
+    "ref-f0229d9cd67cf9ed#streets-aw/grantivy"
+  ]
+}

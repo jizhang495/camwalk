@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "23 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f4c9f000-79c8-4579-b599-29ca10da9aa1",
+      "windows": "Red brick beyond No 21, white ground-floor bay and a pale band just below the slate roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3c853a293/100448168/3c853a29347c31160ea2d56567bc27ef.jpg",
+      "description": "Rightmove archive at No 21. Projecting gables, square bays, dark and pale doors and the red pair to the south."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The left side of the pair is visible at the edge of the photograph of No 21. Two roof lights and the low bay replace the generic roof and flat wall.",
+    "The paired entrance and centre gable are inferred from No 29. The rear steps follow the mapped wing. The private entrance remains closed."
+  ]
+}

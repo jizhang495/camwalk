@@ -1,0 +1,86 @@
+{
+  "id": "ref-b970c50ee1c09773",
+  "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-4_04.jpg?fit=768%2C512&ssl=1",
+  "aliases": [
+    "https://david-miller.co.uk/projects/anstey-hall-barns/"
+  ],
+  "photographer": "Agnese Sanvito",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "64a543c6fef54b1c251fd3e6b5e77dce70b694d97f79f0675ad7d8465b5195a6",
+  "width": 768,
+  "height": 512,
+  "views": {
+    "streets-aq/stablecourt": {
+      "name": "The Stables inner court",
+      "targets": [
+        "w133489276"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "David Miller Architects gallery for Anstey Hall Barns, completed May 2017. Private courtyard, looking across the glazing and rooflight row, south range to the right. Camera is a diagnostic in the enclosed garden. The conversion remains closed. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-702.073,3367.807],
+        "view": [-691.2288417412537,3369.6520560043705],
+        "heading": 99.656,
+        "pitch": 0.01597,
+        "rollDeg": -0.037,
+        "vfov": 59.963,
+        "zoom": 1.3300409200808703,
+        "viewSize": [768,512],
+        "eyeHeight": 1.6486271686553948,
+        "eyeY": 13.267
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b2511bb78984a193779042f129be2dce0a845eb06f52ce047f3a53d2701ae174",
+          "elevation": 11.618372831344605,
+          "absoluteEye": 13.267
+        },
+        {
+          "version": "after",
+          "sha256": "2af2bc74a8dabd0a79c9b580f7a6f5de3b450e05168eca326b227bb45babe7f7",
+          "elevation": 11.618372831344605,
+          "absoluteEye": 13.267
+        }
+      ]
+    },
+    "streets-aq/stablecourt-4x": {
+      "name": "The Stables inner court · 4×",
+      "targets": [
+        "w133489276"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "David Miller Architects gallery for Anstey Hall Barns, completed May 2017. Private courtyard, looking across the glazing and rooflight row, south range to the right. Camera is a diagnostic in the enclosed garden. The conversion remains closed. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-702.073,3367.807],
+        "view": [-691.5738665841634,3371.0884931839732],
+        "heading": 107.35658,
+        "pitch": 0.09916,
+        "rollDeg": -0.037,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [768,512],
+        "eyeHeight": 1.6486271686553948,
+        "eyeY": 13.267
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3889f3375e931e06677b7390afe0e03175144c71966ebe34f057017580c707f8",
+          "elevation": 11.618372831344605,
+          "absoluteEye": 13.267
+        },
+        {
+          "version": "after",
+          "sha256": "0fc82464a9190e283aa5aece82ce84eaa3182e8a329d6f2611dce01b9800457e",
+          "elevation": 11.618372831344605,
+          "absoluteEye": 13.267
+        }
+      ]
+    }
+  }
+}

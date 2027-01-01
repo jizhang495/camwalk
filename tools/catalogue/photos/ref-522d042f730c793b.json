@@ -1,0 +1,81 @@
+{
+  "id": "ref-522d042f730c793b",
+  "url": "https://camra.org.uk/pubs/chesterton-working-mens-club-cambridge-199050",
+  "aliases": [
+    "https://d2s8km3brsjp0y.cloudfront.net/eyJidWNrZXQiOiJ3aGF0cHViIiwia2V5IjoiQ0FNXC9DQU0rMzQyLTE2OTI4MS0yNDAwLTIzMTMuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAwLCJoZWlnaHQiOjE5MjcsImZpdCI6ImNvdmVyIn0sInJvdGF0ZSI6bnVsbH19"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "522d042f730c793b3844c54ef7faf691b0f4f1e99a787456db0c4977a80f65da",
+  "width": 2000,
+  "height": 1927,
+  "views": {
+    "streets-ap/chestertonwmc": {
+      "name": "Chesterton Working Men's Club from the High Street pavement",
+      "targets": [
+        "w135762171"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "CAMRA exterior published 9 June 2025, the listed survey date. Camera date and photographer unrecorded. Match the gable point, four blocked lancets and entrance across High Street. Small vertical perspective correction likely. Ignore the temporary reopening banner.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1795.914,-1577.448],
+        "view": [1801.6550987696485,-1568.0650481767655],
+        "heading": 148.539,
+        "pitch": 0.18104,
+        "vfov": 42.9985,
+        "zoom": 1.948047822838884,
+        "viewSize": [1100,1060],
+        "eyeHeight": 1.62,
+        "eyeY": 4.179056376218798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7895b276499ef1237b1179cc62ce64a76cc702f2d261e6cd3da5fef8d1c8cacc",
+          "elevation": 2.5590563762187983
+        },
+        {
+          "version": "after",
+          "sha256": "6b4e55c54730129500ada39c5db44eaba9736eab3613f3dc7c5f970c61d6c3e5",
+          "elevation": 2.5590563762187983,
+          "absoluteEye": 4.179056376218798
+        }
+      ]
+    },
+    "streets-ap/chestertonwmc-4x": {
+      "name": "Chesterton Working Men's Club chapel plaque and letters at 4x",
+      "targets": [
+        "w135762171"
+      ],
+      "cameraBlock": "B291",
+      "status": "Zoom control",
+      "note": "CAMRA exterior published 9 June 2025, the listed survey date. Camera date and photographer unrecorded. Match the gable point, four blocked lancets and entrance across High Street. Small vertical perspective correction likely. Ignore the temporary reopening banner.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1795.914,-1577.448],
+        "view": [1801.6550987696485,-1568.0650481767655],
+        "heading": 148.539,
+        "pitch": 0.18104,
+        "vfov": 11.248,
+        "zoom": 7.792195870174682,
+        "viewSize": [1100,1060],
+        "eyeHeight": 1.62,
+        "eyeY": 4.179056376218798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0cd454370733cd3952a085d5a3ed2779c014912db1353c316ac2ef93021d5d89",
+          "elevation": 2.5590563762187983
+        },
+        {
+          "version": "after",
+          "sha256": "bbd1786dec734283901778fed849d933960c0f5d0f73bba31da892ffb739a4d4",
+          "elevation": 2.5590563762187983,
+          "absoluteEye": 4.179056376218798
+        }
+      ]
+    }
+  }
+}

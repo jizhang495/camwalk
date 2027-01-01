@@ -1,0 +1,53 @@
+{
+  "id": "ref-1a3a08fbf7138916",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c1f1de59-9078-46de-b5f3-ea759f20c3a6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a93d7ff16/75882182/a93d7ff168d745693d8cfd64fb8add0a_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cb892531dbc93c2bcfdc93f78a1a9a5b501fbc879395f952af54412c2b4cce25",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ar/union-14": {
+      "name": "14 Union Lane, Chesterton",
+      "targets": [
+        "w879060156",
+        "w879060155",
+        "w131664706"
+      ],
+      "context": [
+        "w1576146005",
+        "w4008119"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Adjoining entrance arches, pair of rooflights and recessed dormer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1441.2156,-1632.2216],
+        "view": [1451.0766529933514,-1627.3472145143915],
+        "heading": 116.3035,
+        "pitch": 0.0875,
+        "vfov": 66.15,
+        "zoom": 1.1782006402419687,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.719304897129537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "149ce38e600c64ebd901088026d322c01de44669095a606adf35ca010b9c7ee2",
+          "elevation": 3.099304897129537
+        },
+        {
+          "version": "after",
+          "sha256": "c1fce7d523043bff294f67542f0f3c8d45ad17558b07f596f321d7f252eafeeb",
+          "elevation": 3.099304897129537,
+          "absoluteEye": 4.719304897129537
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "commons-163888402",
+  "url": "https://commons.wikimedia.org/wiki/File:Inside_Grantchester_Church_(5)_-_geograph.org.uk_-_7565229.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7565229"
+  ],
+  "page": 163888402,
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9a9f7767795502d4ecf131df8c3b42482c991a44b6d41d598d6de8d3d3d9080c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Inside_Grantchester_Church_%285%29_-_geograph.org.uk_-_7565229.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "grantchester-details/grantchurch-west-gallery": {
+      "name": "Grantchester gallery and organ",
+      "targets": [
+        "w34617230"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "Looking west from the nave aisle. Fit gallery corners, organ pipe ends and pews. Eye height and organ case depth estimated. The north porch is open and the western tower is restricted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1511.692,2803.109],
+        "view": [-1522.685157654144,2802.721076307585],
+        "heading": 272.021,
+        "pitch": 0.16563,
+        "rollDeg": -0.14,
+        "vfov": 48.14,
+        "zoom": 1.717793449207023,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.118013798236859,
+        "eyeY": 13.169
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "0a168acaf4d81dfec8cbad6ea4300d3a7a581209abff22c292d517f3a01c2e46",
+          "elevation": 11.050986201763141,
+          "absoluteEye": 13.169
+        }
+      ]
+    }
+  }
+}

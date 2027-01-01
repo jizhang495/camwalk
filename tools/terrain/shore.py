@@ -101,7 +101,10 @@ def generate():
         print(f'{step} m grid, {count} cells intersect the Cam')
     grass = clipped_grass(surface)
     print(f'{len(grass)} grass polygons trimmed at the river')
-    return dict(water=ids, islands=islands, grass=grass, cells=base64.b64encode(data).decode('ascii'))
+    # Retain the original polygon length so a mesh check can catch missing
+    # banks after another district opens, independently of the triangle cuts.
+    return dict(water=ids, islands=islands, bankLength=round(surface.length, 3),
+                grass=grass, cells=base64.b64encode(data).decode('ascii'))
 
 
 if __name__ == '__main__':

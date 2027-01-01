@@ -1,0 +1,90 @@
+{
+  "id": "ref-dc2d0b3f4a6fc2cd",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/39-norfolk-street-royal-engineers/",
+  "date": "2020-09-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9f551520a65c38b7ea99c7f270c00f3123358ba95d7d83a9369a87599dc432f6",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-z/ou04-royal": {
+      "name": "35–45 Norfolk Street, former Royal Engineers",
+      "targets": [
+        "w134383284"
+      ],
+      "role": "support",
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "status": "Supplementary view",
+      "note": "South terrace beyond the school. Fit to the two bends, end gable, doors and No. 39 paint changes. Photograph dated by original EXIF metadata and an 18 mm equivalent lens. The former public house has long been converted. The commercial signs on the adjoining row are historical only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1217.721,-100.761],
+        "view": [1222.868906627605,-91.03993743701538],
+        "heading": 152.096,
+        "pitch": 0.1531,
+        "rollDeg": 0.31,
+        "vfov": 72.618,
+        "zoom": 1.0442452822567618,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.838776873691323,
+        "eyeY": 8.29
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85724be1d4d916859d84e8ee07fbd07d57622daaa33c7b70c064569fa4170931",
+          "elevation": 6.451223126308676,
+          "absoluteEye": 8.29
+        },
+        {
+          "version": "after",
+          "sha256": "41cf3b3a3aeefa49c1b496c6b991f05b702fdb4c47ab34a5f7da0149e589e51c",
+          "elevation": 6.451223126308676,
+          "absoluteEye": 8.29
+        }
+      ]
+    },
+    "streets-z/ou04-royal-4x": {
+      "name": "35–45 Norfolk Street, former Royal Engineers · 4×",
+      "targets": [
+        "w134383284"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "South terrace beyond the school. Fit to the two bends, end gable, doors and No. 39 paint changes. Photograph dated by original EXIF metadata and an 18 mm equivalent lens. The former public house has long been converted. The commercial signs on the adjoining row are historical only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1217.721,-100.761],
+        "view": [1223.7881437542599,-91.58550183013776],
+        "heading": 146.526,
+        "pitch": 0.18169,
+        "rollDeg": 0.31,
+        "vfov": 20.819,
+        "zoom": 4.176935259518086,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.838776873691323,
+        "eyeY": 8.29
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70a9957fd36fcd1c271df953ec3e0ee3813eb52b7a11a32ea69c133690924edb",
+          "elevation": 6.451223126308676,
+          "absoluteEye": 8.29
+        },
+        {
+          "version": "after",
+          "sha256": "59b749a926b2e60b236e5578c483bf6a80c1a774a2009b75891a3d54d03ab9e4",
+          "elevation": 6.451223126308676,
+          "absoluteEye": 8.29
+        }
+      ]
+    }
+  }
+}

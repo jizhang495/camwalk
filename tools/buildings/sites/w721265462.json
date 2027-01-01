@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "15 Unwin Square",
+      "address": "15 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e009a099-f3cf-4f90-be5f-b3c128b26abd",
+      "windows": "One white door and a narrow window sit just south of the shared cream projection. The straight joint divides it into two halves, each with a column of smaller dark-framed windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The rise to about 9.9 m is consistent with the neighbouring hip above No. 17."
+    }
+  ],
+  "issues": [
+    "The flush two-storey brick row missed the raised hip shared by the middle pair. The point where the hip joins the main slope, porch depth and back elevation are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-8acbb57d4a87ff1d#streets-ax/unwin17",
+    "ref-d2bfd3b42dcf852b#streets-ax/unwin15"
+  ]
+}

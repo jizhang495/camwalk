@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205900168",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205959043",
+      "description": "Covered service drive and signed 2.1 m height limit."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134471",
+      "description": "Private court at the exit from this covered drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980565",
+      "description": "Second parking area beside the service road w205959045."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 3 Central Avenue. The narrow outline beside no. 3 is the upper floor over w205959043. The mapped 2.1 m physical clearance must remain open at both ends. TL4060 continues the 6.5 m ridge from w205959035.",
+    "Derive the soffit and solid masonry piers from the same opening. Leave both sides of the drive solid. Glazing, finishes and visible lintel details are estimated from local examples.",
+    "Carry the asphalt of the drive over the mapped private parking areas w206134471 and w205980565. Their precise finish is uncertain. Keep the existing entrances and public routes unchanged."
+  ]
+}

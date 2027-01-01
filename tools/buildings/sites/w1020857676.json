@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hardwick House Block A",
+      "address": "1–14 Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "windows": "Darwin College housing. Three storeys with five upper bays, a recessed entrance and white two-over-two sashes. Red brick heads and bands contrast with pale Cambridge stock. The door is closed to visitors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7733679",
+      "photographer": "John Sutton",
+      "date": "2024-03-24",
+      "description": "North across Newnham Croft Street. The stepped corner, blocked windows and grille in the chimney are clear. The cycle gate has a pale steel surround, with short railings further along the frontage. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=18",
+      "description": "Darwin College Accommodation Handbook 2023–24, page 18, upper photograph. Hardwick Street elevation with the recessed middle bay, lamp, paving and rainwater pipe. Capture date unknown."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7846398",
+      "photographer": "John Sutton",
+      "date": "2024-08-10",
+      "description": "Looking east on Barton Road. Between the pub and the trees are the pale gable of Block A, its upper windows, red string course and nearest chimney. The red flats beyond sit behind mature foliage. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The former ambulance depot in the 2009 Barton Road appraisal has gone. Darwin College opened two residential blocks in autumn 2017. Its current guide places 14 rooms in this block, with the shared kitchen on each floor kept private.",
+    "The generic two-storey house stood in the carriageway. The 2022 Environment Agency 1 m composite puts the roof several metres east of the mapped front. The three joined frontages now stand 5.2 m from the Hardwick Street axis. Heights, rear slope and the garden boundary are estimates.",
+    "Compared the five-bay front and its recessed door with the handbook at street scale and 4× on 31 December 2026. The more recent March 2024 photograph shows low railings along the plinth. In the August 2024 Barton Road view the north gable is about 40 pixels to the right at 1280 px and the chimney is within 12 pixels."
+  ],
+  "photoViews": [
+    "commons-166123079#streets-ab-details/newnham-hardwick-north",
+    "commons-166123079#streets-ab-details/newnham-hardwick-north-4x"
+  ]
+}

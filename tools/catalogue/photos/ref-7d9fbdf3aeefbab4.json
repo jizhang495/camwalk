@@ -1,0 +1,82 @@
+{
+  "id": "ref-7d9fbdf3aeefbab4",
+  "url": "https://www.brocktoneverlast.com/wp-content/uploads/2023/05/BE001_CPS_025-1024x674.jpg",
+  "aliases": [
+    "https://www.brocktoneverlast.com/portfolio/buildings-1-2-cambridge-science-park-copy/"
+  ],
+  "photographer": "Nick Rochowski",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc26dc5093f164658a553cc123b048d41354fe261f82720da7e75f152e57883c",
+  "width": 1024,
+  "height": 674,
+  "views": {
+    "streets-af/csp26": {
+      "name": "26 Cambridge Science Park from the ring road",
+      "targets": [
+        "w33831194"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Owner photograph, December 2022 file metadata and May 2023 media path. Exact capture date unconfirmed. Link only. Match the tall corner, angled return and double-height cut-out. The architectural image has corrected verticals.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1889.28,-3073.23],
+        "view": [1878.5140317644195,-3070.973026816625],
+        "heading": 258.16,
+        "pitch": 0.24757,
+        "vfov": 53.87,
+        "zoom": 1.5101969846215006,
+        "viewSize": [1280,843],
+        "eyeHeight": 1.62,
+        "eyeY": 6.476054710149773
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b68a985d7291bb903e134acbcb3c02e4ba5f53914d43cdc8d4b4c01885dd2acb",
+          "elevation": 4.856054710149773
+        },
+        {
+          "version": "after",
+          "sha256": "418bb46b0f0f7b1033e3b8adaa9597cac4bf5eb230ee55fa99bd459b63560f48",
+          "elevation": 4.856054710149773,
+          "absoluteEye": 6.476054710149773
+        }
+      ]
+    },
+    "streets-af/csp26-4x": {
+      "name": "26 Cambridge Science Park · entrance void at 4×",
+      "targets": [
+        "w33831194"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Check the columns, floor-to-floor changes in glazing and recessed entry from the same stretch of w48872631.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1889.28,-3073.23],
+        "view": [1878.6971717436363,-3070.2293757155703],
+        "heading": 254.17,
+        "pitch": 0.1134,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,843],
+        "eyeHeight": 1.62,
+        "eyeY": 6.476054710149773
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "572a6bd675602c5623b4027fb33b2866905897c1f77e0c71ece944d17c224265",
+          "elevation": 4.856054710149773
+        },
+        {
+          "version": "after",
+          "sha256": "f0acbeb45a9e96bfaa20cc51aab53c0f1fba0aad4fdaa93af83831710d77fb53",
+          "elevation": 4.856054710149773,
+          "absoluteEye": 6.476054710149773
+        }
+      ]
+    }
+  }
+}

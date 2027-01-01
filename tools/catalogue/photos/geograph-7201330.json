@@ -1,0 +1,99 @@
+{
+  "id": "geograph-7201330",
+  "url": "https://www.geograph.org.uk/photo/7201330",
+  "photographer": "John Sutton",
+  "date": "2022-06-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "60491b608b2a489e798245de097db73ee94d9315ad812378d06bce3e8423d53b",
+  "download": "https://s0.geograph.org.uk/geophotos/07/20/13/7201330_199d7e4a.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-aj/swallow-gardens": {
+      "name": "Swallow Gardens, Chesterton from the private lane",
+      "targets": [
+        "w323063715",
+        "w323063716",
+        "w323069627",
+        "w323063713",
+        "w323069635",
+        "w323063714",
+        "w323063709"
+      ],
+      "context": [
+        "w323069631",
+        "w306837101"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Look northwest from TL 4646 5991. Fitted to the first corners, white band and height of the two terminal blocks. No. 8 is mostly behind the right-hand homes. The apparently white and timber boxes sit over pale brick walls. Survey outlines align imperfectly to the staggered houses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1716.08,-1556.47],
+        "view": [1709.4523709164507,-1565.2492102566741],
+        "heading": 322.95,
+        "pitch": 0.1014,
+        "vfov": 51.41,
+        "zoom": 1.5940317125980363,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.27000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b4b61c854808cbd8edeb25e36d59490ea6cb7fe84475524b4222b02166204a81",
+          "elevation": 2.6500002098083497
+        },
+        {
+          "version": "after",
+          "sha256": "abda7098f3778933bc6ebc1356d3e792f07bdbcec9eed873f5ce9e7625fa74d1",
+          "elevation": 2.6500002098083497,
+          "absoluteEye": 4.27000020980835
+        }
+      ]
+    },
+    "streets-aj/swallow-gardens-4x": {
+      "name": "Swallow Gardens, Chesterton from the private lane · 4×",
+      "targets": [
+        "w323063715",
+        "w323063716",
+        "w323069627",
+        "w323063713"
+      ],
+      "context": [
+        "w323069631",
+        "w306837101"
+      ],
+      "cameraBlock": "B291",
+      "status": "Zoom control",
+      "note": "Same station. Check the lower brick and projecting timber surrounds and the stone pavers on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1716.08,-1556.47],
+        "view": [1708.0482149571717,-1563.9860115104889],
+        "heading": 313.1,
+        "pitch": 0.037,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.27000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ca099a35c190bb675cecc19525400fc7a491d6d615ef205eaf837bc0c1d2fca",
+          "elevation": 2.6500002098083497
+        },
+        {
+          "version": "after",
+          "sha256": "baab7d47646628452d10073f3ab9f5cca00f11532aa0bede5d9fd7c98c6f7811",
+          "elevation": 2.6500002098083497,
+          "absoluteEye": 4.27000020980835
+        }
+      ]
+    }
+  }
+}

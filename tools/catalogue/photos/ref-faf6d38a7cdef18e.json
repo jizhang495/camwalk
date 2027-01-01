@@ -1,0 +1,49 @@
+{
+  "id": "ref-faf6d38a7cdef18e",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4b393fe4d/86309750/4b393fe4d6f7872dbf97a246c1f7d7a0_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "faf6d38a7cdef18e3d39e2fa0da5723d8debddd3636b38b67901f8ca603152ec",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-aq/cavendish-68": {
+      "name": "Cavendish Avenue · Talmead and Southside, Nos. 68 and 66",
+      "targets": [
+        "w177339356",
+        "w172294649"
+      ],
+      "cameraBlock": "B774",
+      "fit": "estimated",
+      "note": "Restricted link-only. The two front gables, half-timbered apex of the small garage, canted bay, chimney and glazed front porches constrain the fit. An estimated 5.3 m above grade. Exposure date unreported. Listed against the 2 July 2020 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2084.872,2063.268],
+        "view": [2084.2575800717173,2074.2508269653913],
+        "heading": 183.202,
+        "pitch": -0.06673,
+        "vfov": 65.007,
+        "zoom": 1.2042997563734021,
+        "viewSize": [1184,788],
+        "eyeHeight": 5.299572497010231,
+        "eyeY": 9.045
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4f7e98ac35709bd6a97c0db07439c1d56b7d07c678eec86336654fab6d008fe",
+          "elevation": 3.7454275029897692,
+          "absoluteEye": 9.045
+        },
+        {
+          "version": "after",
+          "sha256": "b09eebc195e46ab7eff57bc25fac722ad777e308f131b0198df5a52d71e1ae8e",
+          "elevation": 3.7454275029897692,
+          "absoluteEye": 9.045
+        }
+      ]
+    }
+  }
+}

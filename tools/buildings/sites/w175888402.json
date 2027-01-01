@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "99 Barton Road",
+      "address": "99 Barton Road, Cambridge",
+      "source": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+      "windows": "The aerial photograph in the 2026 sale of no. 97 shows the next house to the west. Four wide white casements are set into the upper red-brick wall above a pair of glazed garden wings. The main roof has a long tiled ridge and a stack near each end."
+    },
+    {
+      "name": "99 Barton Road, plan",
+      "source": "https://www.onthemarket.com/details/19589601/",
+      "windows": "Bidwells’ 2026 sale plan for no. 107 confirms the second garden wing absent from the mapped outline."
+    },
+    {
+      "name": "99 Barton Road, energy survey",
+      "source": "https://www.homegrade.co.uk/grade/cb3-9ll/99-barton-road"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+      "description": "Cheffins, 2026 sale particulars for no. 97, aerial photograph on page 7. No. 99 is on the left. Exposure date unknown."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19589601/",
+      "description": "Bidwells, 2026 sale particulars for no. 107. The site plan shows the stepped outlines of nos. 97 and 99."
+    }
+  ],
+  "issues": [
+    "The first roof study placed the eaves too low. The aerial photograph confirms two storeys beneath the ridge around 7.5 m, with much lower garden wings. The fitted regional table has no reliable height here. The EA 1 m returns support the long ridge and the lower roofs around 3.9 m.",
+    "The road frontage, side lights, hedge, path and exact brick tint are estimates. The rooflights and gable glazing on the small garden returns are simplified. No public entrance."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-b0583b738d54a813#streets-au/barton-three"
+  ]
+}

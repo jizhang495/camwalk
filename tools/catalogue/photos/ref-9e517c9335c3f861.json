@@ -1,0 +1,48 @@
+{
+  "id": "ref-9e517c9335c3f861",
+  "url": "https://www.footprintsignsandgraphics.com/wp-content/uploads/2018/12/5-7-783x522.jpg",
+  "aliases": [
+    "https://www.footprintsignsandgraphics.com/case-studies/owlstone-medical/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fbc387ccfd3d3b55d41fca1d788813356600e484010b0e074aa53b2ec06f787f",
+  "width": 783,
+  "height": 522,
+  "views": {
+    "streets-ay/csp183": {
+      "name": "183 Cambridge Science Park · Owlstone Medical",
+      "targets": [
+        "w36539919"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Installer’s gallery in the December 2018 media directory. Match the revolving door at the join of the two wings, dark window grid and orange pillars. The current operator confirms the address. Camera, drum diameter and lettering dimensions are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2069.78,-3339.94],
+        "view": [2065.826663162071,-3350.2050439768113],
+        "heading": 338.937,
+        "pitch": 0.1425,
+        "vfov": 24.645,
+        "zoom": 3.5126514451526543,
+        "viewSize": [1278,852],
+        "eyeHeight": 1.4992501276731467,
+        "eyeY": 5.53
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1249b81634e1cb73aa132aaafc2ac6343a8f0a459f76a869a1abb9d87c451622",
+          "elevation": 4.0307498723268536,
+          "absoluteEye": 5.53
+        },
+        {
+          "version": "after",
+          "sha256": "940ea97278a5bd5d7e2afea6aa28519dd8e3bd512238e2da91fd6ef880c5ace1",
+          "elevation": 4.0307498723268536,
+          "absoluteEye": 5.53
+        }
+      ]
+    }
+  }
+}

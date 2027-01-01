@@ -180,7 +180,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
   }
   // Openings named in the street file take the place of the usual ones.
   const planned = (about: WallPlan, upper: number) => {
-    const bay = block === plan.main && endBays(plan).find((e) => e.edge === edge)?.bay
+    const bay = about.bay && endBays(plan).find((e) => e.edge === edge)?.bay
     const behind = (x: number, wd: number, floor: number) =>
       bay && bay.storeys >= floor && Math.abs(x - bay.centre) < (wd + bay.wide - 0.1) / 2
     if (about.door !== undefined) {
@@ -471,6 +471,8 @@ export type HomeWallPainter = (
   wall: Parameters<typeof paintWall>[1] & { holes: Hole[] }
 ) => boolean
 
+const fullPartyWall = (edge: Edge) => edge.covers.some((c) => c.joined && c.to - c.from > lengthOf(edge) - 0.12)
+
 function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, customWall?: HomeWallPainter) {
   const { options, far, datum } = plan
   const inStreet = k.scope === 'district'
@@ -505,7 +507,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, cust
       typeof other !== 'boolean' &&
       joinedEdge(edge) &&
       other.roof === plan.roof &&
-      edge.covers.some((c) => c.joined && c.to - c.from > w - 0.12)
+      fullPartyWall(edge)
     )
       continue
     const [a, b] = [toWorld(plan.frame, edge.p), toWorld(plan.frame, edge.q)]
@@ -845,9 +847,17 @@ function paintSeam(k: Kit, plan: HomePlan) {
     other = next.main.edges.find((e) => e.face === 'left' && joinedEdge(e))
   if (!mine || !other) return
   const here = (p: Vec2) => toLocal(plan.frame, toWorld(next.frame, p))
+  const rear = here(other.p),
+    front = here(other.q)
+  // Trim to the side wall at a step (Stanley Avenue). Where paintBlock
+  // omits that wall, the strip must close the whole step (Lilywhite Drive).
+  const end = (edge: Edge, p: Vec2, q: Vec2, v: number): Vec2 => {
+    if (fullPartyWall(edge) || (p[1] - v) * (q[1] - v) >= 0) return p
+    return [p[0] + ((v - p[1]) / (q[1] - p[1])) * (q[0] - p[0]), v]
+  }
   const strips: [face: 'front' | 'rear', a: Vec2, b: Vec2][] = [
-    ['front', mine.p, here(other.q)],
-    ['rear', here(other.p), mine.q],
+    ['front', end(mine, mine.p, mine.q, front[1]), end(other, front, rear, mine.p[1])],
+    ['rear', end(other, rear, front, mine.q[1]), end(mine, mine.q, mine.p, rear[1])],
   ]
   for (const [face, a, b] of strips) {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -965,11 +975,12 @@ function paintStacks(k: Kit, plan: HomePlan) {
   if (stack === 'middle') return paintStack(k, plan, wide / 2, v, top, pots)
   for (const end of stackEnds(plan)) {
     const next = joined[end]
-    // A stack on a party wall belongs to both homes. The left one builds it,
-    // unless its ridge stands lower or further back.
+    // A stack on a party wall belongs to both homes. Stepped and tapered
+    // terraces can meet at the front but have separate stacks at the ridge.
     if (k.scope === 'district' && typeof next !== 'boolean' && end === 0) {
-      const [, there] = toLocal(frame, toWorld(next.frame, [next.wide, ridgeLine(next)]))
-      const near = Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
+      const [across, there] = toLocal(frame, toWorld(next.frame, [next.wide, ridgeLine(next)]))
+      const near =
+        Math.abs(across) < 0.35 && Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
       if (near && stackEnds(next).includes(1)) continue
     }
     paintStack(k, plan, stackAt(plan, end), v, top, pots)
@@ -1075,11 +1086,12 @@ export function paintHome(k: Kit, plan: HomePlan, distant = false, customWall?: 
     for (const bay of frontBays(plan))
       if (!terraceBay(k, plan, bay, ground, bayHeads(plan, bay)))
         paintBay(k, plan, bay, ground, bayHeads(plan, bay))
-    for (const { edge, bay } of endBays(plan))
+    for (const { edge, bay, eaves: wingEaves } of endBays(plan))
       alongEdge(k, edge.p, edge.q, () => {
-        const heads = bayHeads(plan, bay)
-        if (edge.face !== 'rear' || !terraceBay(k, plan, bay, ground, heads))
-          paintBay(k, plan, bay, ground, heads)
+        const home = wingEaves === undefined ? plan : { ...plan, eaves: wingEaves }
+        const heads = bayHeads(home, bay)
+        if (edge.face !== 'rear' || !terraceBay(k, home, bay, ground, heads))
+          paintBay(k, home, bay, ground, heads)
       })
     paintStacks(k, plan)
     if (!far) paintPipes(k, plan, eaves)

@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "128 Gilbert Road",
+      "address": "128 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/906651777",
+      "windows": "The December 2026 outline spans about 6.7 m along the frontage. East half of the pair just before Carlton Way. A dark-edged gable frames a projecting white bay. The upper corner has a contrasting brick return above the hedge and gravel entrance."
+    },
+    {
+      "name": "128 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 54 last returns above terrain within the mapped outline is 7.0 m. The main ridge is estimated at 7.41 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+      "description": "Rightmove sale archive, 128 Gilbert Road. Photograph date unknown. Pale render, white projecting upper casement under a small gable, tall hedge, gravel and red corner bricks."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6559209",
+      "photographer": "John Sutton",
+      "date": "2020-08-04",
+      "description": "Street comparison farther west on the north side of Gilbert Road. Shared tiled hips, broad grass edges, drive cuts and a separate walk."
+    }
+  ],
+  "issues": [
+    "The hedge and van obscure much of the lower storey. The road junction limits the entrance width. The archive does not date the photograph. Opening dimensions, garden depth and later alterations are estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

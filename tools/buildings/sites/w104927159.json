@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Hickory's Smokehouse",
+      "address": "205 Milton Road, Cambridge CB4 1XG",
+      "source": "https://hickorys.co.uk/venue/cambridge/",
+      "windows": "Paired white gables, dark metal casements, a curved bay with a tile band between storeys, a central dormer and the red double doors under a timber porch follow the October 2026 views. The left dining room has a flat roof and pergola. CAMRA gallery images 1–4, published 4 November 2026. https://camra.org.uk/pubs/hickorys-smokehouse-cambridge-131220"
+    }
+  ],
+  "issues": [
+    "The Milton Arms closed on 25 June 2026 and reopened as Hickory's on 16 October. The earlier pub name is a search alias. The opening announcement and local CAMRA record agree. https://hickorys.co.uk/blog/cambridge-were-open-and-smokin/ https://pubs.cambridge-camra.org.uk/viewnode.php?id=1788",
+    "The 1 m Environment Agency returns show the two parallel tall ridges, their cross roof and the broad, low western wing. The roof data predates the refit. Porch depth, east return and stack positions are fitted to the photographs. The extent of the service rooms and unseen rear openings is estimated.",
+    "The operator's bar photograph shows dark beams, a bright timber counter, tall chairs and the glazed bay. The dining photographs show upholstered benches, timber wall boards, lamps and loose tables. The ground floor is an estimate seen through closed glazing. Upstairs and the kitchen are shells. https://hickorys.co.uk/app/uploads/2026/07/Hicks-CAM-Restaurant-19-1024x640.jpg https://hickorys.co.uk/app/uploads/2026/07/Hicks-CAM-Restaurant-5-1024x640.jpg https://hickorys.co.uk/app/uploads/2026/07/Hicks-CAM-Restaurant-7-1024x640.jpg",
+    "The pickets, low cycle rack, planted terrace and pergola follow the CAMRA views. The hanging star sign is visible in a separate portrait with little street context. Its exact position and the garden layout are uncertain. The operator's exterior has a pale patch below the middle windows which is absent from the CAMRA photographs. https://hickorys.co.uk/app/uploads/2026/07/Hicks-CAM-Restaurant-16-1024x640.jpg"
+  ],
+  "photoViews": [
+    "ref-b8e834ae3f0884b2#streets-ad/hickorys-front",
+    "ref-c7bf63450a3abd8f#streets-ad/hickorys",
+    "ref-c7bf63450a3abd8f#streets-ad/hickorys-4x"
+  ]
+}

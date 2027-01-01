@@ -1,0 +1,87 @@
+{
+  "id": "ref-4a095fd174bc2cf1",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075816829-7Z2NFCR32NLUMGI4RL5E/CGA_Anstey+Hall+Barns_IMG_5372.jpg?format=1000w",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/anstey"
+  ],
+  "photographer": "Matthew Smith",
+  "date": "2018-10-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5a758e3b9984e7b4357df9151525d19e3ed0e63e6455fc90d942a830f39696ea",
+  "width": 1000,
+  "height": 709,
+  "views": {
+    "streets-at/timberlane": {
+      "name": "The timber houses below the church tower",
+      "targets": [
+        "w694358216"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Matthew Smith’s photograph of the northern pair of entries, tall narrow lights, potted shrubs and bench. The church tower and curved Rectory Barn gable give the background bearing. Building and camera positions estimated from completed work. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-657.27,3426.452],
+        "view": [-650.9140362020016,3417.4741536993256],
+        "heading": 35.297,
+        "pitch": 0.17959,
+        "rollDeg": 0.001,
+        "vfov": 41.783,
+        "zoom": 2.010325592616764,
+        "viewSize": [1000,709],
+        "eyeHeight": 1.717645571112632,
+        "eyeY": 13.679
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "daf1827023b5d8a90e694dc0894d2be85fb7f78338930f1265bc5c9ed9e79937",
+          "elevation": 11.961354428887368,
+          "absoluteEye": 13.679
+        },
+        {
+          "version": "after",
+          "sha256": "33e31d2ca9762b718c818bdb7127ab335ec4def115ada38d4eacb58181bb0c0e",
+          "elevation": 11.961354428887368,
+          "absoluteEye": 13.679
+        }
+      ]
+    },
+    "streets-at/timberlane-4x": {
+      "name": "The timber houses below the church tower · 4×",
+      "targets": [
+        "w694358216"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Matthew Smith’s photograph of the northern pair of entries, tall narrow lights, potted shrubs and bench. The church tower and curved Rectory Barn gable give the background bearing. Building and camera positions estimated from completed work. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-657.27,3426.452],
+        "view": [-649.6395370618972,3418.5288670748096],
+        "heading": 43.922,
+        "pitch": 0.13359,
+        "rollDeg": 0.001,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,709],
+        "eyeHeight": 1.717645571112632,
+        "eyeY": 13.679
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d269da783210bf24b41c1fd2ea148ee7ca487f4997032dbf36273e829776881a",
+          "elevation": 11.961354428887368,
+          "absoluteEye": 13.679
+        },
+        {
+          "version": "after",
+          "sha256": "971687b32344139c5a90a36a1397d77b587ba0f609cdeb476999d0b0b69af695",
+          "elevation": 11.961354428887368,
+          "absoluteEye": 13.679
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "geograph-7350777",
+  "url": "https://www.geograph.org.uk/photo/7350777",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:High_Street,_Fen_Ditton_-_geograph.org.uk_-_7350777.jpg"
+  ],
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b0443c298b865310fa0c246f402b98d79152321008908e52cc94d72429373980",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/22/High_Street%2C_Fen_Ditton_-_geograph.org.uk_-_7350777.jpg",
+  "width": 4608,
+  "height": 3072,
+  "views": {
+    "streets-af/ditton-corner": {
+      "name": "48 High Street, red doorway and pantiled lean-to from Church Street",
+      "targets": [
+        "w677150663"
+      ],
+      "context": [
+        "w211724201",
+        "n2217004266",
+        "w3702238",
+        "w3702267",
+        "w211713408",
+        "w1210612453"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Align the memorial, chimney and outshut against the south door of the pub. The older pub sign is superseded by the June 2025 refit.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3563.329,-1931.146],
+        "view": [3570.919957546628,-1923.1850098903913],
+        "heading": 136.363,
+        "pitch": -0.046,
+        "vfov": 52.228,
+        "zoom": 1.56534101596678,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.587998007714739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1cb3fafcd0e5c8459e88913f1a2bf604de9e9690ecdd32363598b26589086f81",
+          "elevation": 5.967998007714739
+        },
+        {
+          "version": "after",
+          "sha256": "aeba8bc3f2e28f51e09d2c2cd475282a9d68d74d18d0817c80e65a6bc13ad094",
+          "elevation": 5.967998007714739,
+          "absoluteEye": 7.587998007714739
+        }
+      ]
+    },
+    "streets-af/ditton-corner-4x": {
+      "name": "48 High Street, pantile and chimney · 4×",
+      "targets": [
+        "w677150663"
+      ],
+      "context": [
+        "w211724201",
+        "n2217004266",
+        "w3702238",
+        "w3702267",
+        "w211713408",
+        "w1210612453"
+      ],
+      "cameraBlock": "B175",
+      "status": "Zoom control",
+      "note": "Same position. Check the gault gable, two dissimilar pots, red pantiles, eaves flashing and whitewashed return.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3563.329,-1931.146],
+        "view": [3573.126582981137,-1926.145263281501],
+        "heading": 117.04,
+        "pitch": 0.113,
+        "vfov": 13.974,
+        "zoom": 6.261120799785061,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.587998007714739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3062fbb90366804a1b6420487eaa7b4b6c4dacb1b88d0d0a58e6274356c920d9",
+          "elevation": 5.967998007714739
+        },
+        {
+          "version": "after",
+          "sha256": "8af12d0d9b1f682b2257a5a0655e3453d6dab001c1d605f92c346bed69077396",
+          "elevation": 5.967998007714739,
+          "absoluteEye": 7.587998007714739
+        }
+      ]
+    }
+  }
+}

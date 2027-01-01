@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/3TN9n1NsE0SSrC4W3t031Q.pdf#page=1",
+      "description": "Cheffins. Stanley Avenue, Orchard Park, Cambridge CB4 2EL. The two halves of the undated brochure cover show the principal gable and the return towards Chieftain Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928301",
+      "description": "Mapped address and footprint on w206266813."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 35 Stanley Avenue. The taller pale end beyond the low outbuilding in the Cheffins view. Its long face has an offset rear corner against 21 Chieftain Way. The principal ridge rises to about 9.5 m.",
+    "Keep the hedge and pale elevation facing the avenue. The partly obscured door, rear wing and upper casements are estimates."
+  ]
+}

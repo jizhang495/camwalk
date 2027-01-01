@@ -1,0 +1,52 @@
+{
+  "id": "ref-92b0a3a7410aa24c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/09e3d5c5-5b24-45e9-b8bc-561a71d498ad",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/22bec3f7e/149800205/22bec3f7e6f2e29cb312326cddda2ecf.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fb25ec1ad9bfd2cc5ea8ebe07a3f2ca50df4d6737a094c9b70d3d6e262ef1b43",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ao/tav54": {
+      "name": "Tavistock Road, low charcoal gable",
+      "targets": [
+        "w163036894"
+      ],
+      "context": [
+        "w4076114"
+      ],
+      "cameraBlock": "B209",
+      "fit": "estimated",
+      "note": "July 2024 listing of 54 Tavistock Road. Check the gable, pale spandrel, right-hand door and attached flat roof. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-644.363,-2190.079],
+        "view": [-637.9990473791414,-2199.0511851875376],
+        "heading": 35.348,
+        "pitch": 0.04799,
+        "rollDeg": 0,
+        "vfov": 45.247,
+        "zoom": 1.8412557308909874,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5798372611999465,
+        "eyeY": 11.098
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90011832974cca91b719e9b77a605aff54c2445d47cc612cdfc4f8a2450f7072",
+          "elevation": 9.518162738800054,
+          "absoluteEye": 11.098
+        },
+        {
+          "version": "after",
+          "sha256": "1bcb626abe8885ab4edd7229aa69e4b9be4e3544cfd605cf810ab3ede3212191",
+          "elevation": 9.518162738800054,
+          "absoluteEye": 11.098
+        }
+      ]
+    }
+  }
+}

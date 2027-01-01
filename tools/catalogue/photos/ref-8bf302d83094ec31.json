@@ -1,0 +1,91 @@
+{
+  "id": "ref-8bf302d83094ec31",
+  "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+  "aliases": [
+    "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8bf302d83094ec3197d8a89ae7650903bd1b96da8b6fdc3d0a5811429d59306c",
+  "width": 629,
+  "height": 472,
+  "views": {
+    "streets-az/ou04-henley-office": {
+      "name": "Former depot office beyond the Henley Way gate",
+      "targets": [
+        "w171931869"
+      ],
+      "context": [
+        "w171931881"
+      ],
+      "cameraBlock": "B444",
+      "fit": "historical",
+      "note": "Savills January 2019 warehouse particulars, p. 3. Embedded JPEG 34, office entrance. Customer-side office facing the retail car park. Historical geometry only. Occupation and vehicle positions may differ today. Estimated lens, eye and camera position. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1873.601,-524.025],
+        "view": [1870.3955615393663,-534.5476025428641],
+        "heading": 343.058,
+        "pitch": 0.0525,
+        "rollDeg": 0.622,
+        "vfov": 53.95,
+        "zoom": 1.50758984256445,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6483332670927213,
+        "eyeY": 6.403
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0043a3443146163c12e535ee03e87fa9ce0e8baf1ae054e039e3e3174816eeba",
+          "elevation": 4.754666732907278,
+          "absoluteEye": 6.403
+        },
+        {
+          "version": "after",
+          "sha256": "82842c11f3056cc3a01b9bf110f486a2f6be779ee5ffd3d6cbab41670e7c417f",
+          "elevation": 4.754666732907278,
+          "absoluteEye": 6.403
+        }
+      ]
+    },
+    "streets-az/ou04-henley-office-4x": {
+      "name": "Henley Way office and security windows",
+      "targets": [
+        "w171931869"
+      ],
+      "context": [
+        "w171931881"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "note": "Savills January 2019 warehouse particulars, p. 3. Embedded JPEG 34, office entrance. Customer-side office facing the retail car park. Historical geometry only. Occupation and vehicle positions may differ today. Estimated lens, eye and camera position, zoomed on the security windows. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1873.601,-524.025],
+        "view": [1874.1880068747769,-535.0093262391903],
+        "heading": 3.059,
+        "pitch": 0.05913,
+        "rollDeg": 0.622,
+        "vfov": 14.503,
+        "zoom": 6.030421851337081,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6483332670927213,
+        "eyeY": 6.403
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8e05ad768846a06590442885e16a218398f33f6fe7c065610fee27b7ba5820be",
+          "elevation": 4.754666732907278,
+          "absoluteEye": 6.403
+        },
+        {
+          "version": "after",
+          "sha256": "eb826c7f2a5993800cf31ba856283969e2453f80b547bb5271b57710b9594586",
+          "elevation": 4.754666732907278,
+          "absoluteEye": 6.403
+        }
+      ]
+    }
+  }
+}

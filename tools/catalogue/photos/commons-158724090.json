@@ -1,0 +1,86 @@
+{
+  "id": "commons-158724090",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_The_Red_Lion%27s_flowery_frontage_-_geograph.org.uk_-_7300907.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7300907"
+  ],
+  "page": 158724090,
+  "photographer": "John Sutton",
+  "date": "2022-10-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "40689b9711da0a181cba3b237d1efc4e0dccf52c87822ef0bf86ac52007a786a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/88/Grantchester%2C_The_Red_Lion%27s_flowery_frontage_-_geograph.org.uk_-_7300907.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "grantchester/redlion": {
+      "name": "The Red Lion, 33 High Street, Grantchester",
+      "targets": [
+        "w108883430"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "ENE from the lane off High Street. Fit the two left ridge ends, projecting porch posts and the circular attic window above the lettering. The photo tag is about 5.5 m SSW. The mapped outline and LiDAR ridge positions differ by a few metres. Standing eye height, full source frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1523.18,2642.53],
+        "view": [-1513.3033865135646,2637.6872212481303],
+        "heading": 63.88,
+        "pitch": 0.04747,
+        "vfov": 51.218,
+        "zoom": 1.6008895847457278,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 13.387841667532925
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca829ebc958ffcffdb8a894368a982b7585ae25e173f5cb60b289cd2dfb9d985",
+          "elevation": 11.767841667532924
+        },
+        {
+          "version": "after",
+          "sha256": "385e64654a80cc05d90498da6d1a90c5241c0c6e08603cb2442ebdfa22d2d30a",
+          "elevation": 11.76784250199795,
+          "absoluteEye": 13.387841667532925
+        }
+      ]
+    },
+    "grantchester/redlion-4x": {
+      "name": "The Red Lion, 33 High Street, Grantchester · 4×",
+      "targets": [
+        "w108883430"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Same footing. Face the central cross-gable, iron balconies, two door surrounds and flower baskets above the lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1523.18,2642.53],
+        "view": [-1512.8316128322583,2638.80027038158],
+        "heading": 70.18,
+        "pitch": 0.101,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 13.387841667532925
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c87ddb0b40b6432954b7126bda8e7742143ddac961e078d1d0b7b757b803befb",
+          "elevation": 11.767841667532924
+        },
+        {
+          "version": "after",
+          "sha256": "45c16051787e71898cb5066b8beb58d38666c9412fb2b5d3f46d58356edeec32",
+          "elevation": 11.76784250199795,
+          "absoluteEye": 13.387841667532925
+        }
+      ]
+    }
+  }
+}

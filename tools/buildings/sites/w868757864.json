@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "6 Circus Drive",
+      "address": "6 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/82077bf0-c194-475d-8e39-438187914781",
+      "windows": "Rightmove, No. 10 archive. The nearest complete gable on the right of the archive photograph carries long black French doors above a small paired casement and a recessed green entrance."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A section through the footprint peaks at 11.1 m. Retain the neighbouring ridge line and project the short front gable to meet its slope."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The original building height and passage alignment were useful, but private front doors, Juliet rails and the projecting gables needed correcting. The photograph is undated. Door colour, pier positions and rear openings are approximate. No public entrance."
+  ],
+  "photoViews": [
+    "ref-77335499d16ce17f#streets-au/circus10",
+    "ref-85ddaa42638172e2#streets-at/chief125"
+  ]
+}

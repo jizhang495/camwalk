@@ -1,0 +1,55 @@
+{
+  "id": "ref-8e7c41eed19ccfa8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/93d17ac5-23f8-45fc-b48d-7fdb1b1cc926",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7706a8a0f/142120892/7706a8a0fefb361a5bc46522e2d664d2.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8a191866e739cacc093b1c77468efcc602070a793a9c4f0f5dc628bf42256bfc",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ax/unwin12": {
+      "name": "Unwin Square, three dormers opposite the green",
+      "targets": [
+        "w721265467",
+        "w721265468",
+        "w721265470",
+        "w721265471"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The three colours of the east entrances, the hands of the paired windows, roof panels and hooded dormers are clear. The archive for No. 10 provides the reverse angle. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [57.288,-3411.771],
+        "view": [67.3345778406069,-3416.2505394509512],
+        "heading": 65.969,
+        "pitch": 0.20781,
+        "rollDeg": 0,
+        "vfov": 73.031,
+        "zoom": 1.0363964255530027,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6503979470431815,
+        "eyeY": 8.657
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "895b4ffc7ab00d610f90a952c5fa8c68f73159c635bd1d578747db4e095de93f",
+          "elevation": 7.0066020529568185,
+          "absoluteEye": 8.657
+        },
+        {
+          "version": "after",
+          "sha256": "1233602fe176ced5501d144dfebd58db76728927f82411b089bf411eee04b893",
+          "elevation": 7.0066020529568185,
+          "absoluteEye": 8.657
+        }
+      ]
+    }
+  }
+}

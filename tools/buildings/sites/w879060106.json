@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "21 Scotland Road",
+      "address": "21 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a54605c6-f1b0-4498-a7b0-205a9e22a4f7",
+      "windows": "A photograph of the gabled pair shows the front door under a pale round arch, brick banding and two rows of white openers above a panelled garage. The wall just above the garage sits behind the gable."
+    }
+  ],
+  "issues": [
+    "The former one-storey block failed to meet No. 19 at the paired gables. The exact arch depth and return behind the left-hand jamb are uncertain. The 29 April 2020 photograph of No. 19 corroborates this section of the row. https://www.rightmove.co.uk/house-prices/details/df1debb0-a94b-4dd9-b8ca-6c115a9ddc32"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-061aed866f17c3a9#streets-ao/scotland-19",
+    "ref-eae0ebde96e07d3f#streets-ao/scotland-23"
+  ]
+}

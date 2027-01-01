@@ -139,14 +139,18 @@
     "type": "Feature",
     "id": "B427-U2",
     "properties": {
+      "photoViews": ["commons-154260375#streets-o/ou12","commons-154260375#streets-o/ou12-4x"],
       "name": "Atlas Building",
       "category": "university",
       "description": "University buildings and service structures around the Atlas Building.",
       "buildings": {
         "w1187640412": [],
         "w1187640413": [],
-        "w164348268": ["office"],
+        "w164348268": [],
         "w164348291": []
+      },
+      "evidence": {
+        "w164348268": "Atlas was a store earmarked for clearance. Ongoing office use and completed demolition are both unconfirmed. https://www.admin.cam.ac.uk/reporter/2023-24/weekly/6744/6744.pdf#page=4"
       }
     },
     "geometry": {"type":"Polygon","coordinates":[[[0.0784211267058843,52.210551983096295],[0.07842112670690823,52.21055198309647],[0.07843378302513801,52.2105546302732],[0.07853703363400832,52.2105762260189],[0.07854573028436163,52.21057804499724],[0.07855759581158246,52.210580526773164],[0.07855855066234614,52.210580726488594],[0.0785585506630775,52.21058072648877],[0.07856591789714532,52.21057496166714],[0.07857166591524337,52.210570463873346],[0.07857166592167937,52.21057046386876],[0.07857166592548247,52.210570463866155],[0.07857166601938961,52.21057046379229],[0.07857257962165347,52.21056974595999],[0.07857511577754056,52.21056775326243],[0.0785935361668729,52.21055328006789],[0.07861187971864772,52.210538867246015],[0.07861187971908654,52.21053886724566],[0.0786088921650934,52.21052581435775],[0.07860796786136287,52.210521775993335],[0.07860790896972658,52.2105215186897],[0.0786077328813718,52.21052074934157],[0.07859874030996246,52.21048145999645],[0.078597166711662,52.21047253647394],[0.07862734705930917,52.21046748365237],[0.07871233062206912,52.2104532556267],[0.07871233062206912,52.210453255626255],[0.07871233062206912,52.21045325562581],[0.07930438456730339,52.21035413341085],[0.0794067048654568,52.21033700285259],[0.07942220722383425,52.21033440743345],[0.07944937120217915,52.21032985961522],[0.07945569529637204,52.2103319919983],[0.07946303695829199,52.21033446748913],[0.07947001057992115,52.21033681888212],[0.07948205035816375,52.21034087850145],[0.07948529386898855,52.21034197216155],[0.07948761994344604,52.21034275647662],[0.07948982177375996,52.21034349889857],[0.07949229115756196,52.210342993165845],[0.07950285745423655,52.210340829177376],[0.07950368433089944,52.21034065983216],[0.07951158048738177,52.210339042690904],[0.07951158048796686,52.21033904269081],[0.07952369679571636,52.21034317502167],[0.07953202899546047,52.21034601676244],[0.07954811896164402,52.21035150433027],[0.07956932340420832,52.210358736216975],[0.07957105035099654,52.21035932520096],[0.07957293250496142,52.2103599671192],[0.07957666789475229,52.21035935704684],[0.07958848510937315,52.21035742703162],[0.07959824998451445,52.21035583220925],[0.0796170941445254,52.21035275453632],[0.07965045085864791,52.21034730663859],[0.07968821318731074,52.210360751176175],[0.0796936378622924,52.210362682525435],[0.0796936378622924,52.21036268252552],[0.07969363786258495,52.21036268252561],[0.0796999774290792,52.21037728896286],[0.07971901958224037,52.210421162312656],[0.07972198501378411,52.210427994701654],[0.07972415177211482,52.21043298693783],[0.07972738838339641,52.210440444127705],[0.0797297428596497,52.21044586886977],[0.079731088875415,52.21044897010683],[0.0797341693973485,52.21045606766726],[0.0797376993103785,52.21046420062788],[0.0797416218347559,52.21047323817089],[0.0797696348720387,52.21046881518565],[0.07978266215864879,52.210466758304385],[0.07980595674344337,52.21046308031669],[0.07985520978850569,52.2104553037411],[0.0799952070377714,52.2104331995414],[0.08002909224967837,52.21051039899215],[0.08003284368106446,52.21051894574232],[0.08003870202208183,52.210532292589065],[0.08004204827348116,52.210539916233834],[0.08004581743766895,52.21054850338466],[0.08004677399909338,52.210557377877514],[0.08004816977687616,52.21057032718033],[0.08004851956348769,52.210573572322964],[0.08004963813845621,52.21058394988796],[0.08005015034759065,52.21058870190103],[0.08005020562263115,52.21058921471825],[0.08005027997457442,52.21058972662507],[0.08005114821061196,52.21059570437263],[0.0800516121880353,52.21059889882202],[0.08005199046128086,52.21060150320422],[0.08005517889892168,52.21062345537629],[0.07984405296207889,52.21070924071078],[0.07970312637671215,52.21073333548655],[0.07971497901817412,52.21076064411403],[0.07970626959893393,52.21076981630218],[0.07965809101646454,52.21077749902377],[0.07969894290759952,52.21086465017631],[0.0794306972614719,52.210910513195564],[0.0794265428594039,52.21090192758836],[0.07906737422520231,52.210960900906585],[0.07913615758018709,52.211111299323534],[0.0791210257965698,52.211127506867435],[0.07860993557879106,52.211210454346514],[0.07856565113733364,52.21119453306566],[0.07854309340061419,52.21114107481994],[0.07850310278834202,52.21112710680084],[0.07836818266381176,52.21081701677295],[0.07837649861571595,52.21080879601083],[0.07837144121411663,52.21079792051782],[0.07836638381237102,52.210787045024816],[0.07839376718855476,52.21075747187272],[0.0784442414404794,52.21070296132899],[0.07838982536508617,52.21058037215934],[0.07841554622707911,52.21055289740661],[0.0784211267058843,52.210551983096295]]]}
@@ -169,6 +173,7 @@
     "type": "Feature",
     "id": "B427-U4",
     "properties": {
+      "photoViews": ["commons-154260375#streets-o/ou12"],
       "name": "High Cross software offices",
       "category": "office",
       "description": "The AVEVA office on High Cross.",
@@ -314,7 +319,7 @@
     "type": "Feature",
     "id": "B440",
     "properties": {
-      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x"],
+      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x","commons-27639988#streets-s/cmsplaza","commons-27639988#streets-s/cmsplaza-4x","ref-edbecdce149c6a07#streets-s/cmsentry"],
       "name": "Centre for Mathematical Sciences (University of Cambridge)",
       "category": "university",
       "group": "Centre for Mathematical Sciences",
@@ -393,7 +398,7 @@
     "type": "Feature",
     "id": "B449",
     "properties": {
-      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
+      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-143542297#streets-o/ou11","commons-143542297#streets-o/ou11-4x","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe-4x","ref-60d7af67dab46431#streets-q/gatescycle","ref-60d7af67dab46431#streets-q/gatescycle-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The William Gates Building, Cavendish Laboratory buildings and engineering departments form the southern part of Cambridge West.",
@@ -649,6 +654,7 @@
     "type": "Feature",
     "id": "B520-01",
     "properties": {
+      "photoViews": ["commons-111151589#streets-o/ou09","commons-111151589#streets-o/ou09-4x","ref-092566c2341b5d19#streets-r/ou09-mellon","ref-092566c2341b5d19#streets-r/ou09-mellon-4x","ref-a4b32d6b8a91eb7c#clare-details/ou09-honey","ref-c1718fe4e41f9b99#streets-r/ou09-salje","ref-c1718fe4e41f9b99#streets-r/ou09-salje-4x","ref-f16c4b2801ace0a1#streets-r/ou09-brook","ref-f16c4b2801ace0a1#streets-r/ou09-brook-4x"],
       "name": "West Court (Clare Hall)",
       "category": "college",
       "group": "Clare Hall",
@@ -1283,7 +1289,7 @@
     "type": "Feature",
     "id": "B617-01",
     "properties": {
-      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x"],
+      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-8599e53466af3c6d#streets-ay/barton-williams","ref-8599e53466af3c6d#streets-ay/barton-williams-4x","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"],
       "name": "Wolfson College",
       "category": "college",
       "description": "Wolfson’s courts, family flats, Lee Seng Tee Library and hall.",
@@ -1414,6 +1420,7 @@
     "type": "Feature",
     "id": "B617-06",
     "properties": {
+      "photoViews": ["ref-37c31554acf5ac43#streets-ag/croft-ashworth-4x","ref-37c31554acf5ac43#streets-ag/croft-kings","ref-37c31554acf5ac43#streets-ag/croft-kings-4x"],
       "name": "Selwyn Gardens and Barton Close",
       "category": "residential",
       "description": "Detached and paired houses around Selwyn Gardens and Barton Close, Tyndale Court flats and the southern Grange Road frontage.",
@@ -1688,7 +1695,7 @@
     "type": "Feature",
     "id": "B628-R1",
     "properties": {
-      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f72ba956ee1ef445#heldout-100/r-w01"],
+      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01","ref-fc27f786c43f1c71#streets-au/barton-97-front"],
       "name": "Barton Road, Gough Way and Stukeley Close",
       "category": "residential",
       "description": "The houses on Barton Road, Gough Way and Stukeley Close sit east of the farmyard. Their block includes two garages and a service building.",
@@ -1843,7 +1850,7 @@
     "type": "Feature",
     "id": "B630-05",
     "properties": {
-      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x"],
+      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x","ref-3445d3e6d1350dde#streets-ao/darwin-10","ref-3445d3e6d1350dde#streets-ao/darwin-10-4x","ref-36f39048fcdb1b8b#streets-ao/darwin-10-approach","ref-cf564fac38fee212#streets-ab/croft-west","ref-cf564fac38fee212#streets-ab/croft-west-4x"],
       "name": "Champneys Walk and Clare Road",
       "category": "residential",
       "description": "Terraces and detached houses extending to Grange Road and Barton Road. Darwin College’s 10 Barton Road stays with the adjoining houses.",
@@ -2196,7 +2203,7 @@
     "type": "Feature",
     "id": "G016",
     "properties": {
-      "photoViews": ["commons-123610730#heldout-100/r-w05-support-1","commons-156559896#heldout-100/r-w05-support-2","ref-1af0ce1246fced3a#heldout-100/r-w05"],
+      "photoViews": ["commons-123610730#heldout-100/r-w05-support-1","commons-154260375#streets-o/ou12","commons-154260375#streets-o/ou12-4x","commons-156559896#heldout-100/r-w05-support-2","ref-1af0ce1246fced3a#heldout-100/r-w05"],
       "name": "Coton woodland strip",
       "category": "green",
       "description": "Mapped here as woodland, nature reserve and meadow. The area includes part of Coton Countryside Reserve. Nearby reference point is M11.",

@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "186 Gilbert Road",
+      "address": "186 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013966",
+      "windows": "The 16 December 2026 mapped outline spans about 7.9 m along the frontage. The roof is lower than the adjoining pair at 188–190. Interpret the west rear projection as a two-storey wing and use a low bay beside the glazed entrance."
+    },
+    {
+      "name": "186 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 90 last returns above terrain inside the footprint is 7.2 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 7.3 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7000157",
+      "photographer": "David Howard",
+      "date": "2021-10-24",
+      "description": "South-side comparison nearer Stretten Avenue. Pale gable with dark uprights, casements and low tiled porch above the entrance."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2855617",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Earlier view of Gilbert Road for comparison. White casements, dark hipped roofs, front walls and drive openings either side of the iron ventilator."
+    }
+  ],
+  "issues": [
+    "The photographs show nearby houses. Door positions, bay shape, wall finishes and garden boundaries are estimates. Rear openings and later alterations remain uncertain. Private interior remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

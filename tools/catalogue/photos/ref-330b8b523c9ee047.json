@@ -1,0 +1,55 @@
+{
+  "id": "ref-330b8b523c9ee047",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0ba4baec2/173323364/0ba4baec2f5257afc8ee3997ff855fa7.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3a467d3c90c7ff182861ef0bbf94cffc20c63888fd8852189e9eb6f8f1a1bdaf",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ax/unwin23": {
+      "name": "Unwin Square, timber end beside the northwest bend",
+      "targets": [
+        "w721265464",
+        "w721265465",
+        "w721265466"
+      ],
+      "context": [
+        "w23255060",
+        "w490876679"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "The end wall is timber over all three floors. The photo shows two earlier dormers, a hip over the white projection and entrances between short walls. The corner carries a graphic over the lower right. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [15.572,-3445.906],
+        "view": [8.544815463531641,-3437.443218099796],
+        "heading": 219.705,
+        "pitch": 0.22266,
+        "rollDeg": 0,
+        "vfov": 51.525,
+        "zoom": 1.5899469484649227,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.4826366078257553,
+        "eyeY": 8.438
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b206546b0cf1dcfc5c225f0e229bce77a299d91310abfd2ca4cf3ece7ed07b3",
+          "elevation": 6.955363392174245,
+          "absoluteEye": 8.438
+        },
+        {
+          "version": "after",
+          "sha256": "d0faf75283d62f6e851a010bcc6c5d9f8b91aaee7e29c9661ddc092716765428",
+          "elevation": 6.955363392174245,
+          "absoluteEye": 8.438
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "commons-101983612",
+  "url": "https://commons.wikimedia.org/wiki/File:Bridge_in_Grantchester_Meadow_-_geograph.org.uk_-_1824176.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1824176"
+  ],
+  "page": 101983612,
+  "photographer": "Andrew Abbott",
+  "date": "2010-04-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "813155c88cbca49a50a8f70d407503b853eec4e1677e1e2d7a486d5d9ab12fa9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Bridge_in_Grantchester_Meadow_-_geograph.org.uk_-_1824176.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "grantchester/fp11": {
+      "name": "Grantchester Meadows, FP 11 towards Cambridge",
+      "targets": [
+        "w103994052"
+      ],
+      "context": [
+        "w103994027",
+        "w103994031",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "Look north-east from the south landing. Four timber corner posts, the ditch mouth and the turn of the path constrain the fit, 3.3 m north-east of the tag. Rail height and width estimated. Bank growth has changed since spring 2010.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-998.9,1738.42],
+        "view": [-992.942500762594,1729.1729354475972],
+        "heading": 32.792,
+        "pitch": -0.1001,
+        "vfov": 44.596,
+        "zoom": 1.8711225575888366,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5346841709315786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9d09e044fd78e12728e9146bb26b5b8f50f012e38dc69c18393558b8e6b0fb1",
+          "elevation": 1.9146841709315785
+        },
+        {
+          "version": "after",
+          "sha256": "e7db618b8efe6d38f8a91fa0cec3b610fe6f1b699a5e0965bd92fcfc05357b05",
+          "elevation": 1.9321184356510646,
+          "absoluteEye": 3.5346841709315786
+        }
+      ]
+    },
+    "grantchester/fp11-4x": {
+      "name": "Grantchester Meadows, FP 11 towards Cambridge · 4×",
+      "targets": [
+        "w103994052"
+      ],
+      "context": [
+        "w103994027",
+        "w103994031",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "At the same stance turn to the front handrail, the board edges and the bolts.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-998.9,1738.42],
+        "view": [-995.5172503256017,1727.9530517990984],
+        "heading": 17.91,
+        "pitch": -0.14301,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 3.5346841709315786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "267d767974c228f6913a9a5dcb2193a1f6cfb2325e334c2193e9655c81eb4ff8",
+          "elevation": 1.9146841709315785
+        },
+        {
+          "version": "after",
+          "sha256": "9012ee14b025eba45137675b0c8cedd00d7f17bdf09808c035c772285b3d1a0c",
+          "elevation": 1.9321184356510646,
+          "absoluteEye": 3.5346841709315786
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928310",
+      "description": "Mapped address and footprint on w8066461."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 10 Stanley Avenue. The first narrow end of the 10–16 range. This 5.1 m frontage has a measured ridge around 8.2 m and no higher return above the adjoining roof.",
+    "Stock tint, entrance handing and broad outer casement are inferred. The door faces the avenue, leaving the side clear."
+  ]
+}

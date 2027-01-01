@@ -1,0 +1,53 @@
+{
+  "id": "ref-adf8e2a98b7bcffa",
+  "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "899803ff336b269495bc8fa17e6d4574f8d57447435ccbb9c7ef1ec438296c2a",
+  "width": 929,
+  "height": 717,
+  "views": {
+    "streets-al/grayling-corner": {
+      "name": "Nos. 122 and 120 from Grayling Close, Chesterton",
+      "targets": [
+        "w430102096",
+        "w135762747",
+        "w135762750"
+      ],
+      "context": [
+        "w4008121",
+        "w1131185572"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "The original photograph is split over two embedded JPEG tiles. Page 1, photo only, rendered at 1300-wide x371 y0 w929 h717. Match the gate, three upper downpipes and corner of the return, with the west premises in context. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1708.877,-1535.697],
+        "view": [1705.9412816418471,-1525.0959831751097],
+        "heading": 195.4789,
+        "pitch": 0.11054,
+        "vfov": 58.9324,
+        "zoom": 1.358114604616607,
+        "viewSize": [929,717],
+        "eyeHeight": 1.62,
+        "eyeY": 4.169999828338623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bf6d020bedbbe6161667bf41a3bad31b7d173735bc189865d19a103e8271261",
+          "elevation": 2.549999828338623
+        },
+        {
+          "version": "after",
+          "sha256": "a108d9bac620dffb9f710483734136991a65819ff7e6da8cde35df97a9bd1ad7",
+          "elevation": 2.549999828338623,
+          "absoluteEye": 4.169999828338623
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "geograph-2826783",
+  "url": "https://www.geograph.org.uk/photo/2826783",
+  "photographer": "John Sutton",
+  "date": "2012-03-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e5e8c6ee6c777470bd28dac81a8a7807bb7b126c17854ed92cf441a9bcf664c0",
+  "download": "https://s0.geograph.org.uk/geophotos/02/82/67/2826783_8c27a8f6.jpg",
+  "width": 640,
+  "height": 471,
+  "views": {
+    "streets-at/coton-hedges": {
+      "name": "Coton Road houses opposite Lacies Farm",
+      "targets": [
+        "w179425620",
+        "w201593315",
+        "w179425611",
+        "w201593332"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Older view, before leaf cover. Fitted to the corners of the roadside shed and the gables beyond the bend. Check the shared roof pitches and chimneys against the 2022 EA survey and the April 2026 view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1960.6881,2488.64493],
+        "view": [-1968.8035611016924,2481.219346446708],
+        "heading": 312.45827,
+        "pitch": 0.11394,
+        "rollDeg": -0.66267,
+        "vfov": 39.00164,
+        "zoom": 2.1667660172346137,
+        "viewSize": [640,471],
+        "eyeHeight": 1.6350552013254003,
+        "eyeY": 13.14069
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9cade4d23b6c632eb06d3cda3ceedfa078ba660764be3e1e1124360be5ac7a99",
+          "elevation": 11.505634798674599,
+          "absoluteEye": 13.14069
+        },
+        {
+          "version": "after",
+          "sha256": "a7edb867254a836afb077a194b2d6a471739bdab909d5b1d1f6c2aa0f515ff9b",
+          "elevation": 11.505634798674599,
+          "absoluteEye": 13.14069
+        }
+      ]
+    },
+    "streets-at/coton-hedges-4x": {
+      "name": "Coton Road houses opposite Lacies Farm · 4×",
+      "targets": [
+        "w179425620",
+        "w201593315",
+        "w179425611",
+        "w201593332"
+      ],
+      "cameraBlock": "B789",
+      "status": "Zoom control",
+      "note": "The two pairs of cottages beyond the bend. Historical geometry and colour reference only. The foreground planting has changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1960.6881,2488.64493],
+        "view": [-1970.2630826447128,2483.2301624746624],
+        "heading": 299.48868,
+        "pitch": 0.018984,
+        "rollDeg": -0.66267,
+        "vfov": 10.11883,
+        "zoom": 8.667062726554668,
+        "viewSize": [640,471],
+        "eyeHeight": 1.6350552013254003,
+        "eyeY": 13.14069
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6b97dbe4c4b714f94eec89b3b99cf54ec6d08e77ffc06ef96ca2de1dba85b3d",
+          "elevation": 11.505634798674599,
+          "absoluteEye": 13.14069
+        },
+        {
+          "version": "after",
+          "sha256": "6f0912d61f12ff67b2fa353b5315de2e8efa50e40f9e516802a0e1391c3eb5e4",
+          "elevation": 11.505634798674599,
+          "absoluteEye": 13.14069
+        }
+      ]
+    }
+  }
+}

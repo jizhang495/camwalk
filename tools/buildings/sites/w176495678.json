@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4 Victoria Homes",
+      "address": "4 Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://www.geograph.org.uk/photo/5504025",
+      "windows": "Retain the April 2017 street study’s concrete tiles, box bay with a small red gable and white joinery. The shared ridge runs to No. 2. The distant west view used for the wall cannot resolve individual doors at this end."
+    }
+  ],
+  "issues": [
+    "The western view is useful for the height and coping of the long red wall. The eastern return, extent of the hedge and route of the private path are estimates. https://www.geograph.org.uk/photo/4475240",
+    "The regional Environment Agency survey gives a ridge around 5.0 m. The existing roofline fits the survey and rear openings remain estimates. Preserve private entrances and the shared garden paths. The operator confirms independent housing and a garden for each bungalow. https://cambridgevictoriahomes.chessck.co.uk/Accommodation"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 65 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26987088",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 65 Oak Tree Avenue. The next row steps towards the street and narrows to a 5.8 m front. Continue the hip over the free end and align the stacks with the party walls.",
+    "Environment Agency TL4555 shows a ridge near 7.6 m. Entrance colour, larger ground window and picket layout are estimates."
+  ]
+}

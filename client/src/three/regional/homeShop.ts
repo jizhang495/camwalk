@@ -1,15 +1,18 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { bettingShop, hearingClinic, supplyShop, washHouse } from './chestertonRooms'
 import { coat, dim, face, panel, sheet, type Coat, type Point } from './homeFinish'
 import type { Hole } from './homeFronts'
 import { doorWidth, type Edge, type HomePlan } from './homePlan'
 import { cellarTop, stepsOf } from './homeTerracePlan'
 import { cambridgeOven, davies, maisonClement, pizzaCentral, studio30, tawaBites } from './hillsShopRooms'
+import { hollandMerchant } from './hollandMerchant'
 import { cutPriceCarpets, hilarys } from './millOddDisplays'
 import { novo } from './norfolkSalon'
 import { kimono } from './regentGableFittings'
 import { woodwindAndReed } from './russellMusic'
 import { arthurRank } from './romseyCharities'
+import { beautyRoom, salon21, salon29, stampRoom } from './victoriaRooms'
 
 // Shopfronts, front steps and cellar windows of the terraces.
 
@@ -22,6 +25,15 @@ const rooms: Record<string, ShopRoom> = {
   w133641317: cutPriceCarpets,
   w133641320: hilarys,
   'w134383283-2': novo,
+  w135746508: novo,
+  w135746510: bettingShop,
+  w135762748: hearingClinic,
+  w135762750: washHouse,
+  'w135745815-0': supplyShop,
+  w162211000: stampRoom,
+  w166456165: beautyRoom,
+  'w176494086-10': salon21,
+  'w176494086-14': salon29,
   'w225443049-0': davies,
   'w225443049-1': tawaBites,
   'w225443050-0': studio30,
@@ -86,9 +98,12 @@ export function splayOpenings(
  * Shopfront which fills its opening: a stall riser, plate glass between slender bars with small lights
  * above, a door, and the fascia with its cornice over all of it. Without a photograph the fascia is blank.
  */
-export function paintShop(k: Kit, plan: HomePlan, { x, w, low, top, deep }: Hole, { face, splay }: Edge) {
+export function paintShop(k: Kit, plan: HomePlan, opening: Hole, edge: Edge) {
   const { shop, paint: door = '#2a3a35' } = plan.options
   if (!shop) return
+  if (plan.id === 'w136615543' && !plan.far) return hollandMerchant(k, opening, edge, shop)
+  const { x, w, low, top, deep } = opening
+  const { face, splay } = edge
   const { paint = '#e4e0d4', fascia = paint, stall = 0.55, ink = '#e8e4d8', text, awning } = shop
   const [l, r] = [x - w / 2, x + w / 2]
   const head = top - 0.44,

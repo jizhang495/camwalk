@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Sheppard Flats, Churchill College",
+      "source": "https://docs.planning.org.uk/20250829/179/T1CL5TDXJ9A00/axh5gqzqc83n5acc.pdf#page=7",
+      "windows": "Purcell’s August 2025 Heritage Impact Assessment shows brown brick, concrete copings, timber courtyard gates, full-height terrace glazing, narrow clerestories and flat roofs edged in weathered copper."
+    },
+    {
+      "name": "Garden flats and terraces",
+      "source": "https://docs.planning.org.uk/20250829/179/T1CL5TDXJ9A00/axh5gqzqc83n5acc.pdf#page=11",
+      "windows": "The plans on pp. 11–12 show four groups of five homes. Each group has three ground-floor flats with walled gardens and two upper flats with terraces. Page 13 shows high internal windows, pale plaster, timber fittings and window seats."
+    },
+    {
+      "name": "College renovation programme",
+      "source": "https://www.chu.cam.ac.uk/news-and-events/churchill-college-appoints-college-architect-and-secures-approval-for-major-renovation-and-energy-transition-works/",
+      "windows": "The College’s 13 May 2026 announcement confirms recent refurbishment at the Sheppard Flats."
+    },
+    {
+      "name": "Refurbishment",
+      "source": "https://www.chu.cam.ac.uk/churchill-college-renovation-plan/",
+      "windows": "Churchill College’s 2026 update reports the first renovated homes coming back into use. Purcell describes retaining serviceable window frames and repairing the brickwork, copings and sills on pp. 51–52."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20250829/179/T1CL5TDXJ9A00/axh5gqzqc83n5acc.pdf#page=1",
+      "description": "Purcell, Sheppard Flats Heritage Impact Assessment, issue 02, published August 2025. The cover photograph shows the diagonal path, planting, low garden wall, recessed gate, roof terrace and upper corner window. Page 4 dates the site visit to May 2025. The photographer and exact capture date are unrecorded."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The repeating plan makes the cover viewpoint uncertain. The comparison uses the east approach on w148315424 beside w148315449. The side gardens retain the mapped recesses, which differ from the architectural plans.",
+    "The Environment Agency 1 m survey, TL4055, supports the main roof and terrace heights and nearby crowns. The stair sections, parapets, gate widths, window divisions, species and trunk positions are estimates.",
+    "Only the upper living-room corners are suggested behind glazing. The flats and their gardens remain private and the mapped approaches retain their restrictions. The current finish of individual refurbished flats is unconfirmed."
+  ],
+  "lastVerified": "2026-12-31"
+}

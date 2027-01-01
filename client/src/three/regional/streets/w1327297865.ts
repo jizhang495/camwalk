@@ -1,0 +1,126 @@
+import type { StreetStudy } from '../streetStudies'
+
+// 51–53 Milton Road. The EA TL4555 ridge and shared stack continue
+// across the plot boundary. The top of the right bay has a roughcast
+// apron between two tiers of white casements. See Redmayne Arnold &
+// Harris, cover photograph in the August 2019 brochure for 53.
+// https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1
+// The left doorway and garden outside that frame are inferred. Further
+// north the survey shows a long high rear wing behind the gabled house.
+export default {
+  homes: [
+    {
+      type: 'tallBaySemi',
+      edge: 0,
+      eaves: 5.361,
+      ridge: 7.412,
+      depth: 8.227,
+      ridgeAt: 3.919,
+      roof: 'hip',
+      cover: 'slate:#6b707a',
+      crest: '#464750',
+      overhang: 0.288,
+      trim: '#e0dfcf',
+      gutter: '#2a2a27',
+      pipe: '#292928',
+      wall: 'gault:#c7ad7e',
+      quoins: false,
+      stack: 'far',
+      pots: 3,
+      stackHigh: 1.235,
+      stackWall: 'gault:#b9a275',
+      stackBand: 'gault:#c6ae7c',
+      bay: { shape: 'canted', wide: 2.574, out: 0.647, top: 'roof', lights: 2, apron: 'dash:#e5dfca' },
+      porch: 'hood',
+      porchSize: [1.331, 0.559],
+      porchPaint: '#ecebe1',
+      hood: '#dedcd3',
+      doorStyle: 'panel',
+      sideLight: false,
+      tall: [1.392, 1.389],
+      heads: [2.529, 5.265],
+      upperWindows: [],
+      glazing: 'top',
+      frame: '#eeefe9',
+      sill: '#dbd9d0',
+      flatBacks: true,
+      rear: [2.593, 3.246, 'lean'],
+      homes: [
+        [
+          'w176773883',
+          'L',
+          {
+            door: 2.415,
+            bay: { at: 0.694, apron: 'dash:#ece9df' },
+            paint: '#343e43',
+            garden: 'hedge',
+            drive: 'front',
+            screen: true,
+          },
+        ],
+        [
+          'w166075653',
+          'R',
+          {
+            door: 2.678,
+            bay: { at: 0.706, lowerGlass: '#70837e' },
+            paint: '#e8e8df',
+            stepColour: '#a26043',
+            garden: 'open',
+            railFoot: 0.103,
+            drive: 'front',
+            paving: 'gravel',
+            screen: false,
+            bins: false,
+            fences: [
+              ['rail', [0.097, -7.023], [3.287, -7.413], 0.723, '#e1e0da'],
+              ['fence', [7.285, 0.321], [9.914, 0.361], 1.887, '#8a7358'],
+              ['fence', [9.923, 0.384], [9.934, -8.221], 1.897, '#8a7d6a'],
+            ],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'detached',
+      homes: [
+        [
+          'w166075657',
+          'R',
+          {
+            edge: 0,
+            eaves: 5.726,
+            ridge: 7.931,
+            ridgeAt: 3.426,
+            depth: 8.248,
+            roof: 'gable',
+            wall: 'render:#d6c8aa',
+            cover: 'slate:#655f59',
+            gutter: '#34332d',
+            stack: 'right',
+            stackWall: 'gault:#b19470',
+            pots: 2,
+            upperWindows: [
+              [0.153, 1.122, 2],
+              [0.411, 1.566, 2],
+              [0.774, 1.883, 3],
+            ],
+            lower: [[0.415, 1.671, 2]],
+            bay: { at: 0.775, top: 'hip', wide: 2.76, out: 0.616 },
+            door: 1.636,
+            porch: 'hood',
+            paint: '#344455',
+            glazing: 'top',
+            rear: { eaves: 5.691, ridge: 8.18, roof: 'gable', wall: 'render:#cabda1' },
+            garden: 'wall',
+            gardenWall: 'gault:#bfa177',
+            drive: 'front',
+            paving: 'block',
+            flank: 'hedge',
+            screen: false,
+          },
+        ],
+      ],
+    },
+  ],
+} satisfies StreetStudy

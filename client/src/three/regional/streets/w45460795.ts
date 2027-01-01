@@ -6,11 +6,15 @@ import type { StreetStudy } from '../streetStudies'
 // The 113 m terrace w1286884079 is interpreted as eleven pairs with shared stacks.
 // At w166075646 the third level is in the pitched roof given the survey eaves.
 //
-// The Fellows House w694577791 (Milton / Gilbert) has a brick base and recessed metal
-// top. The highest slope reaches 14.9 m. Bay rhythm, lobby and courtyard are estimates.
+// The Fellows House w694577791 (Milton / Gilbert). A white return and five zinc
+// fins interrupt the red brick range. The highest fin reaches 14.9 m. See the
+// fitted lobby, upper windows and folded roof in blocks/w694577791.ts.
 // https://www.cambridge2000.com/cambridge2000/html/2021/P53020219.html
 // https://studiomoren.co.uk/media/pages/about-us/334b373579-1692014183/dexter-moren-associates-annual-2020-2021.pdf#page=26
-// Cambridge Manor w96443924, three mapped levels. Roof breaks and finishes inferred.
+// Cambridge Manor w96443924, three levels and a flat roof. The darker boards
+// and projecting corner return follow the later operator photograph.
+// https://www.geograph.org.uk/photo/3104745
+// https://www.tlccare.co.uk/wp-content/uploads/2020/08/20220913_125626-2.jpg
 // https://www.tlccare.co.uk/homes/cambridge-manor/
 // https://www.carechoices.co.uk/wp-content/uploads/2014/11/Cambridgeshire-Care-Directory-2015.pdf#page=52
 // Footprints and mapped levels from the regional OSM extract (16 December 2026).
@@ -20,6 +24,218 @@ import type { StreetStudy } from '../streetStudies'
 
 export default {
   homes: [
+    // The guesthouse entrance, bow and timbered gable at 39. The image
+    // retained by the former operator of 39 also shows that same door.
+    // The present operator at 49 is further up the road. See the sites.
+    // https://www.booking.com/hotel/gb/cambridge-bed-and-breakfast.html
+    // EA TL4555 shows one hip over this pair and the taller shared stack
+    // above it. Use the surveyed roof, keeping the OSM line at each bay.
+    {
+      type: 'tallBaySemi',
+      fill: true,
+      roof: 'hip',
+      eaves: 5.633,
+      ridge: 8.912,
+      overhang: 0.218,
+      cover: 'plain:#ac654b',
+      crest: '#8d4e3a',
+      wall: 'gault:#b9a27c',
+      gutter: '#352e29',
+      pipe: '#322b25',
+      trim: '#eeeade',
+      quoins: false,
+      stack: 'both',
+      pots: 2,
+      stackWall: 'gault:#a5906f',
+      stackBand: 'gault:#aa926c',
+      stackHigh: 1.098,
+      stackIn: 0.432,
+      bay: { shape: 'bow', wide: 3.092, out: 0.753, top: 'flat', apron: 'dash:#e5dfca', lights: 4 },
+      gables: [{ wide: 4.031, top: 7.324, out: 0.827, wall: 'dash:#d6cfb4', timber: '#eeeadd' }],
+      porch: 'hood',
+      porchSize: [1.651, 0.622],
+      hood: '#dddacf',
+      doorStyle: 'fan',
+      sideLight: false,
+      glazing: 'top',
+      tall: [1.885, 1.66],
+      heads: [2.691, 5.505],
+      sill: '#ede9dd',
+      homes: [
+        [
+          'w176773878',
+          'R',
+          {
+            edge: [0, 2],
+            setBack: 0.924,
+            depth: 10.223,
+            ridgeAt: 5.494,
+            // Keep the path west of the adjusted stem in streetTrees.ts.
+            door: 1.668,
+            bay: { at: 0.612, moulded: true, paint: '#e8e6d1', lowerGlass: '#89948f' },
+            doorStyle: 'panel',
+            paint: '#89a49b',
+            upperWindows: [[0.25, 1.201, 2, 5.038, 1.465]],
+            loft: ['light'],
+            roofLights: [0.786],
+            garden: 'open',
+            drive: 'full',
+            paving: 'flags',
+            screen: true,
+            bins: false,
+            add: [{ at: [0.026, 4.396, 10.223, 13.276], wing: { eaves: 5.377, ridge: 6.94, roof: 'hip' } }],
+          },
+        ],
+        [
+          'w176773888',
+          'L',
+          {
+            edge: [0, 2],
+            setBack: 1.582,
+            depth: 10.282,
+            ridgeAt: 5.529,
+            door: 1.356,
+            bay: { at: 0.677, apron: 'dash:#dacbba' },
+            paint: '#334b4b',
+            upperWindows: [[0.171, 1.198, 2, 5.012, 1.461]],
+            garden: 'wall',
+            gardenWall: 'brick:#915441',
+            drive: 'front',
+            paving: 'block',
+            divider: 'hedge',
+            screen: true,
+            add: [{ at: [3.656, 7.438, 10.282, 14.911], wing: { eaves: 5.551, ridge: 6.877, roof: 'hip' } }],
+          },
+        ],
+      ],
+    },
+    // The next pair has gable ends and a central stack on a shallower
+    // plan. A lower roof follows the step at the back of each outline.
+    {
+      type: 'tallBaySemi',
+      roof: 'gable',
+      eaves: 5.845,
+      ridge: 8.791,
+      ridgeAt: 4.387,
+      depth: 9.16,
+      overhang: 0.188,
+      wall: 'gault:#b49d73',
+      cover: 'slate:#66676b',
+      sill: '#e1dbcc',
+      gutter: '#3c3732',
+      quoins: false,
+      stack: 'far',
+      stackWall: 'gault:#b49772',
+      stackBand: 'brick:#93674b',
+      pots: 4,
+      bay: { storeys: 1, shape: 'canted', wide: 2.444, out: 0.513, top: 'hood', lights: 3 },
+      doorStyle: 'panel',
+      porch: 'recess',
+      sideLight: false,
+      glazing: 'sash',
+      tall: [1.653, 1.472],
+      upperWindows: [
+        [0.195, 1.037, 1],
+        [0.684, 1.615, 2],
+      ],
+      flatBacks: true,
+      homes: [
+        [
+          'w176773877',
+          'R',
+          {
+            edge: 0,
+            door: 1.239,
+            bay: { at: 0.667 },
+            paint: '#324d47',
+            garden: 'privet',
+            drive: 'front',
+            paving: 'gravel',
+            rear: [4.661, 5.827, 'gable'],
+          },
+        ],
+        [
+          'w176773875',
+          'L',
+          {
+            edge: 2,
+            door: 1.451,
+            bay: { at: 0.683, wide: 2.684 },
+            paint: '#453637',
+            garden: 'wall',
+            drive: 'side',
+            paving: 'concrete',
+            rear: [
+              [2.847, [3.925, 5.635, 'gable']],
+              [2.489, 2.69],
+            ],
+          },
+        ],
+      ],
+    },
+    {
+      type: 'tallBaySemi',
+      roof: 'hip',
+      eaves: 5.874,
+      ridge: 9.193,
+      ridgeAt: 4.442,
+      depth: 9.285,
+      wall: 'gault:#bda77e',
+      cover: 'plain:#775549',
+      crest: '#694132',
+      trim: '#d6cfc1',
+      gutter: '#2d2d29',
+      quoins: false,
+      stack: 'far',
+      stackWall: 'gault:#af966b',
+      stackBand: 'brick:#926345',
+      stackHigh: 1.166,
+      pots: 3,
+      bay: { shape: 'canted', wide: 2.732, out: 0.577, top: 'hip', apron: 'dash:#d8c9b2' },
+      porch: 'arch',
+      doorStyle: 'stained',
+      sideLight: false,
+      tall: [1.632, 1.484],
+      upperWindows: [[0.186, 1.05, 2]],
+      glazing: 'top',
+      flatBacks: true,
+      homes: [
+        [
+          'w176773887',
+          'L',
+          {
+            edge: 0,
+            door: 1.165,
+            bay: { at: 0.655 },
+            paint: '#395646',
+            garden: 'hedge',
+            drive: 'side',
+            rear: [5.454, 7.039, 'gable'],
+          },
+        ],
+        [
+          'w176773881',
+          'R',
+          {
+            edge: 2,
+            door: 1.385,
+            bay: { at: 0.697 },
+            paint: '#594237',
+            frame: '#45372d',
+            garden: 'open',
+            drive: 'full',
+            paving: 'block',
+            screen: true,
+            bins: false,
+            rear: [
+              [4.639, [5.432, 6.938, 'gable']],
+              [1.247, 2.953],
+            ],
+          },
+        ],
+      ],
+    },
+
     {
       type: 'stoneBayRow',
       homes: [
@@ -348,38 +564,63 @@ export default {
         door: '#2a4540',
       },
     ],
+    // The entrance is in the recess just left of the glazed corner.
+    // Vertical zinc over the southern wing, horizontal boards to the north.
+    // EA 1 m DSM gives a single level deck at about 19.87 m AOD, even
+    // where the DTM drops by nearly three metres under the building.
     [
       'w96443924',
       'gardenCourt',
       {
         front: 6,
-        eaves: 9,
-        ridge: 12,
-        wall: 'gault:#bdab89',
-        cover: 'plain:#715647',
-        sill: '#e5e2dc',
-        bands: [
-          [3.02, 0.15, 'brick:#925746'],
-          [6.03, 0.15, 'brick:#925746'],
+        levels: [14.49, 14.49],
+        floors: 3,
+        ground: 2.864,
+        roof: 'flat',
+        cover: 'felt:#85837a',
+        overhang: 0.059,
+        parapet: 0.31,
+        plant: [
+          [38.04, 13.17, 5.18, 9.08, 1.36],
+          [2.19, 10.34, 3.21, 4.94, 0.69],
+          [31.03, 45.93, 5.37, 1.87, 0.89],
         ],
+        wall: 'render:#e8dcbd',
+        base: 'gault:#be9a66',
+        frame: '#eae9e4',
+        sill: '#dfddd2',
+        trim: '#4b4b4c',
+        canopy: 'none',
+        paths: false,
+        head: 2.51,
         pitch: 3.15,
         usual: ['wsw'],
-        walls: {
-          '1': ['wwwnwww', 'wwwdwww'],
-          '5': ['nwWwwn'],
-          '6': ['wwWwwwnwwwwWww', 'wwWwwwDwwwwWww'],
-          '7': ['wWwwwwgwwwwgwwwwW', 'wWwwwwgwwwwgwwwwW'],
-          '8': ['wwWwwn'],
+        sizes: {
+          w: [1.436, 1.471, 2],
+          n: [1.436, 1.471, 2],
+          W: [8, 2.482, 2],
+          s: [1.039, 1.037, 1],
+          F: [2.325, 2.13, 0],
         },
-        gablets: [
-          [6, 0.178, 5.8],
-          [6, 0.82, 5.8],
-          [7, 0.09, 5.7],
-          [7, 0.91, 5.7],
-        ],
-        gablePosts: true,
-        canopy: 'gable',
-        door: '#39433b',
+        walls: {
+          1: ['wwwnwww', 'wwwdwww'],
+          5: ['nwwwwn'],
+          6: ['wwwwwwwwwwsF', 'nnnnnnnnnnWW'],
+          7: ['Fwwwwwwwwwwwwww', 'WWnnnnnnnnnnnnn'],
+          8: ['wwwwwn'],
+        },
+        widths: {
+          6: [...Array(6).fill(3.775), 3.59, 3.49, 3.35, 3.51, 2.67, 2.89],
+          7: [2.07, 5.58, ...Array(13).fill(3.157)],
+        },
+        recesses: { 6: { deep: 0.121, sill: 0.027 }, 7: { deep: 0.111, sill: 0.024 } },
+        displayWindows: { 6: [0.248, 2.782], 7: [0.248, 2.782] },
+        finishes: { b: 'gault:#be9a66', c: 'render:#e8dcbd', d: 'board:#5e575c', z: 'zinc:#525b61' },
+        clad: {
+          6: ['zzzzzzdddddd', 'bbbbccdddddd', '....cccccccc'],
+          7: ['dd.............', 'dd.............', 'cc.............'],
+        },
+        door: '#4c4542',
       },
     ],
     [
@@ -390,38 +631,63 @@ export default {
         eaves: 10.4,
         ridge: 10.4,
         floors: 3,
-        ground: 4,
+        ground: 3.59,
+        head: 2.66,
+        paths: false,
         parapet: 0.45,
-        wall: 'brick:#905a45',
-        base: 'brick:#734839',
+        wall: 'brick:#ac684b',
+        base: 'brick:#a75f46',
         panel: 'zinc:#4c5054',
         frame: '#363d42',
         sill: '#57595a',
         slab: '#474849',
         trim: '#494c4e',
         door: '#393e43',
-        piers: 0.12,
+        piers: 0.075,
         pitch: 3.55,
         canopy: 'slab',
-        sizes: { F: [1.95, 2.25, 2], P: [1.45, 2.25, 2] },
+        sizes: {
+          F: [1.95, 2.25, 2],
+          P: [1.45, 2.25, 2],
+          W: [5.69, 2.33, 5],
+          n: [1.22, 2.56, 1],
+          s: [0.91, 1.61, 1],
+        },
+        // The closed, recessed café and hotel doors share a single soffit.
+        displayWindows: { '6': [0.024, 3.32] },
+        widths: {
+          '6': [1.98, 3.61, 4.93, 4.69],
+          '7': [6, 6.3, 3.14, 6.95, ...Array(13).fill(4.81), 1.6],
+        },
+        recesses: {
+          '6': { deep: 0.23, sill: 0.035 },
+          '7': {
+            deep: 0.19,
+            sill: 0.03,
+            screen: { deep: 0.22, frame: '#373b3d', glass: '#4a6165', fullHeight: true },
+          },
+        },
         usual: ['FFP', 'FFw'],
         walls: {
           '1': ['FFFPFFFFF', 'FFFPFFPFF'],
           '3': ['FFFFPFFF', 'XXXDPFFF'],
-          '6': ['FFFFF', 'XXDXX'],
-          '7': ['FFFFPFFFFFPFFFFFPFFFFFPF', 'XXXXXFFPFFPFFPFFPFFPFFPF'],
+          '6': ['.n.F', '....'],
+          '7': ['.Ws...............', '.WsFFFFFFFFFFFFFF.', '.X.XXXXXFFFFFFFFF.'],
           '8': ['FPFFPFFPFFF', 'wPwwgPwwPww'],
         },
-        finishes: { a: 'zinc:#45494b', b: 'brick:#64473a' },
-        clad: { '6': ['.aaa.', 'aaaaa'], '7': ['....a.....a.....a.....a.', 'aaaaab............b.....'] },
+        finishes: { a: 'render:#eeeae0', b: 'brick:#444349', z: 'zinc:#535d65' },
+        clad: {
+          '6': ['a', 'b'],
+          '7': ['aaazzzzzzzzzzzzzzz', 'aaa...............', 'bbb...............'],
+        },
         top: {
           back: 1.5,
           high: 3.05,
           wall: 'zinc:#55595b',
           usual: ['FFP'],
-          walls: { '6': ['FFF'], '7': ['FFFPFFFPFFFPFFFPFFFPFFF'] },
+          walls: { '6': ['XXX'], '7': ['FFFPFFFPFFFPFFFPFFFPFFF'] },
           roof: 'lean',
-          rise: 1.45,
+          rise: 0.48,
           overhang: 0.25,
         },
       },

@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "25 Scotland Road",
+      "address": "25 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9f9f2805-49f8-48b8-8e42-8f24b04abb50",
+      "windows": "The photograph of No. 23 includes the right-hand entrance gable, white casements and garden strip at the outer end of this group. Foliage conceals part of the door."
+    }
+  ],
+  "issues": [
+    "The original building was too low to continue the row. The door finish, final dark garage and garden are inferred from the matching houses to its left. The photograph is undated.",
+    "The 2005 planning report, section 2.2, shows a three-storey terrace with five integral garages alongside the office drive. This is consistent with Nos. 17–25. https://democracy.cambridge.gov.uk/Data/Planning/20050420/Agenda/Item%204.5%20-%20Land%20at%20Corner%20of%20Scotland%20Road.pdf#page=2"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-eae0ebde96e07d3f#streets-ao/scotland-23"
+  ]
+}

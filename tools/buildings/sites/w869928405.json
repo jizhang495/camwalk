@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dc2cd05c-4fa0-4527-b441-65585ee4109e",
+      "description": "89 Chieftain Way, exterior photograph in the Rightmove sales archive. The EXIF capture field gives 24 July 2023 and modification 3 January 2025. Bare trees make the original date uncertain."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c4a0f75c-cc05-4a04-a136-a509f53c940a",
+      "description": "87 Chieftain Way, exterior photograph in the Rightmove sales archive. EXIF credits Duncan Andison of takenfromthetop.com. Modified 26 September 2020, photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928405",
+      "description": "Mapped address and outline on w8066452."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 89A Chieftain Way. The last house has a wider street face before the offset at 91. A short railing encloses the low front yard. Two wheelie bins and a small shed stand beside the door in the later view.",
+    "The black-framed upper lights and white dormer band align with no. 89. Retain the grass behind the rails and leave the gate clear. Rear openings, dimensions of the shed and distances to the outer fence are inferred."
+  ],
+  "photoViews": [
+    "ref-07c4301534701533#streets-ay/chief89",
+    "ref-b9cd18ba343a3a4b#streets-az/chief87"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "geograph-6892937",
+  "url": "https://www.geograph.org.uk/photo/6892937",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Newnham,_cycling_to_Grantchester_-_geograph.org.uk_-_6892937.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-07-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "05f3c647d874c0d1b19c571ad785cfeca0bd769cbdafea3d81b53a5be0aa67e2",
+  "download": "https://s0.geograph.org.uk/geophotos/06/89/29/6892937_d9f8a94c.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-ac/newnham-canopy": {
+      "name": "Public track across Grantchester Meadows at Newnham",
+      "targets": [
+        "w3997870"
+      ],
+      "context": [
+        "w497478664"
+      ],
+      "cameraBlock": "B732",
+      "fit": "estimated",
+      "note": "Summer complement to the winter view. The 10 m geotag and WSW bearing place the camera near the eastern end of the track. Fit the lens to the track width and vanishing point. The restored vent and streetlight are not mapped, so the position is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-760.6,1258.2],
+        "view": [-770.3835801062042,1263.2280771976457],
+        "heading": 242.8,
+        "pitch": 0.174,
+        "vfov": 45.5,
+        "zoom": 1.8298671723914781,
+        "viewSize": [640,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.470588722229009
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "152073f3d73526b90b030602def25114e9c9e231f4898d71bfac7060a0a4c41b",
+          "elevation": 3.850588722229009
+        },
+        {
+          "version": "after",
+          "sha256": "7c09f266d14b9a664fbc1c47c0044e8ebf0524fcd33953824b251bda665840a4",
+          "elevation": 3.850588722229009,
+          "absoluteEye": 5.470588722229009
+        }
+      ]
+    }
+  }
+}

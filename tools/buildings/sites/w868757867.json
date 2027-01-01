@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "1 Circus Drive",
+      "address": "1 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/541239f9-eb6b-473c-97d6-9e8a47e5a2df",
+      "windows": "Rightmove, No. 1 archive. At the left end of the photograph the higher timber-faced house has a flat parapet, vertically paired railings, a narrow casement beside each and a white door hood."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "The end next to service way w262520976 has a broad shoulder at 9–10 m. Preserve the flat top and put the higher pitched roof on the next house."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The former hipped end and plain brick elevation differed from the flat timber frontage. The archive view is undated. Door hand, hedge line and rear openings are estimates. Private doors remain closed."
+  ],
+  "photoViews": [
+    "ref-9e149a9f066d5cb8#streets-at/chiefcorner",
+    "ref-c67723dfbd275b63#streets-au/circus1"
+  ]
+}

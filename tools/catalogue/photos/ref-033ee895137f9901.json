@@ -1,0 +1,82 @@
+{
+  "id": "ref-033ee895137f9901",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2024/11/B1836_N99_medium.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/richardson-building/"
+  ],
+  "date": "2019-05-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "198b09d63e840672dedcc4501cc66a4d57ca1d9fbaafc0e0bf19ecda9c42777a",
+  "width": 1500,
+  "height": 1001,
+  "views": {
+    "streets-af/richardson": {
+      "name": "Richardson Building from the lawn path",
+      "targets": [
+        "r19624845"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Exact date from EXIF. Match the corner of the double-height café, the far stair tower and brise soleil on the long flank. The contractor photograph has corrected verticals. Retain later site features and omit temporary barriers.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1860.44,-3109],
+        "view": [1859.1547151606985,-3119.9246529867937],
+        "heading": 353.29,
+        "pitch": 0.3228,
+        "vfov": 70.71,
+        "zoom": 1.0815318898550033,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 6.346508319377887
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2e4a8080feb4a2cbd946c2c9e60607f29585be8e85c2ab710dfc575d9aae91c",
+          "elevation": 4.726508319377887
+        },
+        {
+          "version": "after",
+          "sha256": "b7483f91e1fd29a95197ebb1be1e6db154173595928777e75a46fc28d4537680",
+          "elevation": 4.726508319377887,
+          "absoluteEye": 6.346508319377887
+        }
+      ]
+    },
+    "streets-af/richardson-4x": {
+      "name": "Richardson Building · café corner at 4×",
+      "targets": [
+        "r19624845"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Check the glazed café, long fins and seating from the same position near w1495891384.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1860.44,-3109],
+        "view": [1859.4774617752178,-3119.95780635738],
+        "heading": 354.98,
+        "pitch": 0.11059,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 6.346508319377887
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bce24902a78a712742dd12d206a72a7f838e06c7e32d3a52d118dc2c2345d30",
+          "elevation": 4.726508319377887
+        },
+        {
+          "version": "after",
+          "sha256": "42fd5da7ffa681bba71816de747f7daf303ab43d747eaf95b068eff008bf7cb1",
+          "elevation": 4.726508319377887,
+          "absoluteEye": 6.346508319377887
+        }
+      ]
+    }
+  }
+}

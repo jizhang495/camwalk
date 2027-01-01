@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Banded gault cottages towards Merton Street",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "Pale gault brickwork, red courses and white sashes with painted timber doors. A low bay projects beside the pavement."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "A short stretch of lighter brickwork with a projecting light-coloured bay is visible beyond the dark gable. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7023369",
+      "photographer": "John Sutton",
+      "date": "2021-11-20",
+      "description": "Looking south along the west frontage. The nearer homes have pale brick, red accents and strongly coloured doors. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Checked the approach towards Merton Street at street scale and 4× on 31 December 2026. Moved the blue and grey doors together and changed the solid red window heads to pale stone. The thin red string courses remain.",
+    "Retained the panelled doors and prominent red band of the earlier model. The near wall needed lighter brick, recessed sashes and a ground-floor bay. The 2022 Environment Agency survey gives a ridge close to 8 m.",
+    "Door colours, the position of the bay, the party line and the rear return are estimates. The public pavement continues past the closed doors."
+  ],
+  "photoViews": [
+    "commons-155819986#streets-ad/newnham-west-merton-4x"
+  ]
+}

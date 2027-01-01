@@ -1,5 +1,5 @@
 import { type Ray, Vector3 } from 'three'
-import { terrainHeight, type PipGaze, type Pose } from '@camwalk/shared'
+import { grantchesterPlace, terrainHeight, type PipGaze, type Pose } from '@camwalk/shared'
 import type { Feature } from '../geo'
 import blockViews from '../geo/blockViews.json'
 import regionalViews from '../geo/regionalBlockViews.json'
@@ -14,14 +14,18 @@ import { target, type Place } from './layout'
 import { collegeBase } from './pembrokeGround'
 import { onSidneyStreet } from './SidneyPaving'
 import { bridges, mappedSolids, mappedWater, marketRoofs, nearbyStreet, nearest, occupies } from './streetPlan'
+import { camLevel } from './regional/upperCam'
 import { inCam } from './terrainMesh'
 import { walkHeight } from './walkHeight'
 
 export const pipGazeRange = 120
 
 // The HUD and Pip use the same street, even inside broad voice zones.
-export const streetName = (p: Pose) =>
-  p.punt ? 'River Cam' : onSidneyStreet(p) ? 'Sidney Street' : nearbyStreet(p)
+export function streetName(p: Pose) {
+  if (p.punt) return 'River Cam'
+  if (onSidneyStreet(p)) return 'Sidney Street'
+  return nearbyStreet(p) || grantchesterPlace(p.x, p.z) || ''
+}
 
 // Plaques and a few distinct structures that have no solid footprint.
 // The passage beneath the gate remains open.
@@ -91,7 +95,7 @@ function subject(ray: Ray, interactions: readonly Place[], stop: number, player:
       const distanceSq = (f: Feature) => nearest(x, z, f.points[0], f.points.at(-1)!)
       return bridges.filter(raised).sort((a, b) => distanceSq(a) - distanceSq(b))[0]?.tags.name
     }
-    const floor = inCam(x, z) ? 0 : walkHeight(x, z, y)
+    const floor = inCam(x, z) ? camLevel(z, x) : walkHeight(x, z, y)
     if (y <= floor + 0.02) {
       const water = mappedWater(x, z)?.find((f) => occupies(x, z, f))
       if (water) return water.tags.name

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/206272728",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134451",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. The cover photograph shows the numbered entrance, the shared drive and the facing returns. Photograph undated. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. A particularly low 3 m end opening faces the turning space behind 7 Rosehip Road. The ridge rises to less than 3.5 m. Keep the forecourt and the turn from w206134448 clear.",
+    "The single bay towards w206134451, door colour and brick tint are estimated. Keep the doors closed and the turn clear."
+  ]
+}

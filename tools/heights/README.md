@@ -60,14 +60,10 @@ npm run buildings -- --all w860363254
 
 The separate [regional fitter](regional.py) uses the raw metre terrain mosaic
 from [the terrain generator](../terrain/generate.py) before smoothing, water
-conditioning and resampling. It reuses the two southern DSM archives, the
-four DTM archives and the OSTN15 grid. For TL4060 and TL4560 it requests
-eight integer-metre crops from the Environment Agency’s last-return DSM
-coverage service. The crop coordinates and elevation fingerprints are in
-`NORTH`. The fingerprint covers row-major little-endian float32 heights so
-TIFF container metadata can change. The service may change edition. Check
-the survey and its licence before updating a fingerprint. The complete
-regional cache uses about 408 MB. A warm rebuild works offline.
+conditioning and resampling. Both products use the same six 5 km squares,
+pixel centres and OSTN15 grid. The generator checks the 2022 archive hashes,
+grid origin and resolution. It subtracts terrain from the last-return surface
+one tile at a time, reusing the mosaic buffer. A warm rebuild works offline.
 
 The source outlines come from [region.json](../../client/src/geo/region.json).
 Project every outer ring and courtyard into EPSG:27700. Compare DSM and
@@ -80,10 +76,10 @@ the 75th percentile error to 44 cm or 24% of the rise, whichever is smaller.
 For the rest, record the 18th and 94th percentiles of the dominant volume,
 or use a single median for low relief.
 
-The `roofs` table in `client/src/geo/regionalHeights.json` contains 14,859
-of 19,872 full IDs. Keeping them together avoids a JavaScript binding per
+The `roofs` table in `client/src/geo/regionalHeights.json` is keyed by
+full ID. Keeping estimates together avoids a JavaScript binding per
 building. Each entry starts with eaves and ridge in integer decimetres above bare
-earth. There are 709 nearly level roofs, 1,320 two-slope fits and 12,830
+earth. There are 1,597 nearly level roofs, 2,747 two-slope fits and 20,763
 height ranges with no inferred direction. Only two-slope fits have a third
 integer. A 1 puts the eaves on edges 1 and 3 of the original outline, a 2
 on edges 2 and 4. Regenerate from the source after a footprint or vertex

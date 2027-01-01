@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "44 Scotland Road",
+      "address": "44 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.openstreetmap.org/way/880925902",
+      "windows": "The shorter pair beginning at No. 44 follows the next turn of Scotland Road. Both houses have their taller windows grouped near the party wall in the model, by analogy with Nos. 36 and 38."
+    }
+  ],
+  "issues": [
+    "EA TL4555 places this ridge just below that of Nos. 40 and 42. The exact eaves are uncertain at the sloping return. The brick frontage, arch, hedge and drive are estimates. No dated close view of this house was found."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

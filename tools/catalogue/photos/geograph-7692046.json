@@ -1,0 +1,103 @@
+{
+  "id": "geograph-7692046",
+  "url": "https://www.geograph.org.uk/photo/7692046",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton,_Church_Street_and_Parish_Church_-_geograph.org.uk_-_7692046.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-01-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3d9b183943a3db0ac63f34ef339f26d1c578d347c2bdb77be0c52a083d444e7c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Fen_Ditton%2C_Church_Street_and_Parish_Church_-_geograph.org.uk_-_7692046.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-ag/ditton-mary": {
+      "name": "St Mary the Virgin from Church Street, Fen Ditton",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w3702285",
+        "w800526309",
+        "w800526310",
+        "w800526311",
+        "w211713396",
+        "w367700634"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "From the pavement, fit the east window, three bays, porch and tower. The nearer walls opposite the church are outside the target site.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3574.049,-1939.7335],
+        "view": [3565.8094948791145,-1947.0211989072616],
+        "heading": 311.4922,
+        "pitch": 0.0869,
+        "vfov": 51.5249,
+        "zoom": 1.589950493052828,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 8.019008705705414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18c3836784b92af722ed4caa0e6af1ecc7e43b4715e39821a2c79cb2bd1b7147",
+          "elevation": 6.3990087057054135
+        },
+        {
+          "version": "after",
+          "sha256": "faa1f6432229450d60236e9ed8386d28e54d1ff2e2033b36d89758b8389417fa",
+          "elevation": 6.399008705705413,
+          "absoluteEye": 8.019008705705414
+        }
+      ]
+    },
+    "streets-ag/ditton-mary-4x": {
+      "name": "St Mary’s east window, chancel roof and clerestory · 4×",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w3702285",
+        "w800526309",
+        "w800526310",
+        "w800526311",
+        "w211713396",
+        "w367700634"
+      ],
+      "cameraBlock": "B237",
+      "status": "Zoom control",
+      "note": "From the pavement, fit the east window, three bays, porch and tower. The nearer walls opposite the church are outside the target site.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3574.049,-1939.7335],
+        "view": [3565.7873757412617,-1946.996114171731],
+        "heading": 311.318,
+        "pitch": 0.1434,
+        "vfov": 13.7593,
+        "zoom": 6.359787091361957,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 8.019008705705414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c8eb1e9cfb265e0551a747d7cf79c7fab39105235177010898b33cdf50dc471",
+          "elevation": 6.3990087057054135
+        },
+        {
+          "version": "after",
+          "sha256": "c046521e34523d9c61512eea2c8a9ff525aca14bb00cfd6fde3c1fb970c1becb",
+          "elevation": 6.399008705705413,
+          "absoluteEye": 8.019008705705414
+        }
+      ]
+    }
+  }
+}

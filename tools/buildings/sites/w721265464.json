@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "19 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d97d55a0-60d7-488c-b8a3-0b48d331f1ee",
+      "windows": "The 28 February 2020 photograph shows the green entrance, timber apron and first boxed dormer beyond the central white pair. The reverse angle for No. 23 confirms its relation to the blue door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The regular roof section returns to approximately 9.3 m."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+      "description": "Rightmove archive, No. 23. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. Exact planting and the shapes of the rear openings are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-330b8b523c9ee047#streets-ax/unwin23",
+    "ref-8acbb57d4a87ff1d#streets-ax/unwin17"
+  ]
+}

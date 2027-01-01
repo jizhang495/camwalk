@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Carlton Way, west pair by No. 5",
+      "address": "Carlton Way, Cambridge",
+      "source": "https://www.openstreetmap.org/way/121179188",
+      "windows": "The December 2026 outline spans about 13.4 m along the frontage. The west pavement passes a low wall and the mouth of the concrete drive. Outer doors, shallow canopies and broad upper casements sit below a single gabled roof."
+    },
+    {
+      "name": "Carlton Way, west pair by No. 5 roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 102 last returns above terrain within the mapped outline is 6.9 m. The main ridge is estimated at 7.23 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2by.html",
+      "description": "Rightmove sale archive, 5 Carlton Way. Photograph date unknown. Pale brick, dark downpipes, a broad ground-floor canopy, long white casements and a brick wall beside the pavement."
+    }
+  ],
+  "issues": [
+    "The outline and roof survey support a pair. No. 5 is the likely address of the southern half. The exact division is unconfirmed. The archive does not date the photograph. Opening dimensions, garden depth and later alterations are estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

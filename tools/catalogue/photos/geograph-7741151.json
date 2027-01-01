@@ -1,0 +1,84 @@
+{
+  "id": "geograph-7741151",
+  "url": "https://www.geograph.org.uk/photo/7741151",
+  "photographer": "Mr Ignavy",
+  "date": "2024-04-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "617a4cff33da6600ad27d614b1025ab99a246c63390bd1b5d179d3ee49c05e51",
+  "download": "https://s0.geograph.org.uk/geophotos/07/74/11/7741151_5193ee75.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-q/busway-field": {
+      "name": "Along the new railings from the meadow",
+      "targets": [
+        "w89333401",
+        "w457227627"
+      ],
+      "cameraBlock": "G012",
+      "fit": "estimated",
+      "note": "Look north-east from the west meadow. Early view after the 2024 safety fence was installed. Confirm detailing including the opening at the foot of the pales.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [839.68,2479.1],
+        "view": [845.8946370376742,2470.0237515189388],
+        "heading": 34.4,
+        "pitch": -0.022,
+        "vfov": 39.69,
+        "zoom": 2.12609191511833,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 9.159182693362244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4da00b597247c6972cb1a20b7d2570b5a9f84a3c64e872102ffb5179d06fa415",
+          "elevation": 7.5391826933622434
+        },
+        {
+          "version": "after",
+          "sha256": "cc18a3991f38d259360da92f4673197906200c9d553878dfa552faec1d8e3d7d",
+          "elevation": 7.539188415408143,
+          "absoluteEye": 9.159182693362244
+        }
+      ]
+    },
+    "streets-q/busway-field-4x": {
+      "name": "Along the new railings from the meadow · 4×",
+      "targets": [
+        "w89333401",
+        "w457227627"
+      ],
+      "cameraBlock": "G012",
+      "status": "Zoom control",
+      "note": "Look north-east from the west meadow. Early view after the 2024 safety fence was installed. Confirm detailing including the opening at the foot of the pales.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [839.68,2479.1],
+        "view": [847.4581745930519,2471.321825406948],
+        "heading": 45,
+        "pitch": -0.044,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 9.159182693362244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "05ddcb85be51c1e54aa35705439e7fb45ed596a2348c404559d5de4b8621481f",
+          "elevation": 7.5391826933622434
+        },
+        {
+          "version": "after",
+          "sha256": "118f04bb43f44f890fed2492b305d1010284f876102392c3db33e013aeba9392",
+          "elevation": 7.539188415408143,
+          "absoluteEye": 9.159182693362244
+        }
+      ]
+    }
+  }
+}

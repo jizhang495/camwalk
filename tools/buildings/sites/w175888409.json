@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "81 Barton Road",
+      "address": "81 Barton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s55021/2004188HFUL%20-%20Report.pdf",
+      "windows": "Cambridge City Council report 20/04188/HFUL records a two-storey semi-detached house, a protected tree on the street side and rear extensions of one and two storeys. The side and rear dormers are proposals in this report."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b15942/Drawing%20Pack%203%20Mar%2003rd-Mar-2021%2010.00%20Planning.pdf?T=9#page=6",
+      "description": "Greater Cambridge Planning Committee, 3 March 2021, drawing pack page 6. The existing EX(400) north elevation has an entrance by the party wall, a two-light window above and a two-storey square bay under a little white gable."
+    },
+    {
+      "url": "https://capturingcambridge.org/newnham/barton-road/79-81-barton-road/",
+      "description": "Capturing Cambridge records a pair built together in the 1920s. The displayed energy survey age band disagrees with that history."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/cugnpuhr/south-newnham-neighbourhood-plan-street-appraisal-area-b.pdf#page=10",
+      "description": "South Newnham street appraisal B describes redevelopment largely confined to the back of no. 81."
+    }
+  ],
+  "issues": [
+    "The 2019 Environment Agency survey confirms the shared ridge at 7.9 m and the rear outrigger at about 7 m. An approval for roof dormers and two rooflights in 2021 does not establish completion.",
+    "The materials, light spacing and garden are estimates. No public entry."
+  ],
+  "lastVerified": "2026-12-31"
+}

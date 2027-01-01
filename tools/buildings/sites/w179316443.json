@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Merton House",
+      "address": "17 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/5234104",
+      "windows": "Three attic dormers, a pair of end stacks and three sash windows on the upper floor. The lower frontage is mostly screened by the garden wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5234104",
+      "description": "John Sutton, 25 December 2016. View back from Grantchester Meadows towards the house and its boundary."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331091",
+      "description": "Historic England records the three gabled dormers in the tiled mansard, twelve-pane sashes, porch and angled bay on the right. There were later additions at the back."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5391637",
+      "description": "N Chadwick, 17 February 2017. Nearby outbuilding, pale painted doors and utility wing at the back. The exact outbuilding alignment is uncertain."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4717050",
+      "description": "John Sutton, 26 October 2015. An open meadow and mature trees beside the path. Canopy positions and heights are based on Environment Agency first returns."
+    }
+  ],
+  "issues": [
+    "The meadow view has a tree at the right bearing but shows an exposed six-window-wide frontage and a shallow hip. The actual tall roof rises above three shuttered bays, a hedge and a clipped arch over a gate.",
+    "The three dormers and hipped side extension follow the meadow view and the Environment Agency survey. The height of the ridge is estimated from the winter photograph.",
+    "The gardens and rear returns are partly screened. The house and grounds remain private."
+  ],
+  "photoViews": [
+    "geograph-5234104#streets-au/grantmerton",
+    "geograph-5234104#streets-au/grantmerton-4x"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/331796f04/123735992/331796f044abdf5cbd3b64981f95468b_max_296x197.jpg",
+      "description": "Rightmove public street gallery for Elizabeth Way CB4, undated exterior. The hipped end has a red door under a shallow canopy, pale roughcast, three-light casements, a narrow upper light, timber boards and a pole beside the path."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/CeConvert2PDF.aspx?A=1&F=Item+10.2+-+74+Elizabeth+Way%2C+East+Chesterton.pdf&MID=1992&R=0#page=1",
+      "description": "Cambridge City Council, 07/0422/FUL. The far end of this row had two storeys, a tiled roof and white pebbledash."
+    }
+  ],
+  "issues": [
+    "The initial model had the right door side and the passage to Maple Close. The entrance, garden and paired ridges now follow the street photograph and the 2022 Environment Agency surface survey. Address match, pole position and boundaries are estimates.",
+    "Keep w28263963 and the walk to the door open. No public access to the houses."
+  ],
+  "photoViews": [
+    "ref-6011536843e34182#streets-ak/elizabeth-82",
+    "ref-6011536843e34182#streets-ak/elizabeth-82-4x"
+  ]
+}

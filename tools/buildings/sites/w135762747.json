@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "120 High Street, Chesterton",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+      "windows": "Two narrow upper casements over a recessed entrance on the left and a wider ground-floor window on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+      "description": "The adjoining property is visible beyond the corner of No. 122 in the letting particulars. Coral paint, red door and dark gutter distinguish the house from its neighbour."
+    }
+  ],
+  "issues": [
+    "The shared eaves, stacks and front setback follow the street view and the Environment Agency height profile. The ground-floor glazing and rear openings are estimates."
+  ],
+  "photoViews": [
+    "ref-adf8e2a98b7bcffa#streets-al/grayling-corner"
+  ]
+}

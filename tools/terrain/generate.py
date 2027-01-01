@@ -7,6 +7,7 @@ import argparse
 from functools import cache
 import gzip
 import json
+from math import ceil, floor
 from pathlib import Path
 import sys
 from zipfile import ZipFile
@@ -26,8 +27,19 @@ import survey
 DATUM = 5.38  # m ODN, lower Cam by Queens' College
 DOWNSTREAM = 3.83  # m ODN, median below Jesus Lock
 SCALE = 40
+
+
+def outer_grid():
+    # Extend by whole cells. Old sampling positions, the centre grid and
+    # small insets stay fixed as neighbouring districts open.
+    x, z = np.asarray(json.loads((ROOT / 'shared/boundary.json').read_text())).T
+    step, margin = 16, 416
+    return (floor((x.min()-margin)/step)*step, floor((z.min()-margin)/step)*step,
+            ceil((x.max()+margin)/step)*step, ceil((z.max()+margin)/step)*step, step)
+
+
 GRIDS = (
-    (-3344, -3632, 3264, 2720, 16),
+    outer_grid(),
     (-512, -512, 432, 400, 4),
     (-312, 108, -36, 372, 2),
     # Individual metres distinguish the floating kiosk on Mill Lane
@@ -40,10 +52,18 @@ POND = (-1920, -528, -1840, -480, 1)  # Hauser Forum
 CASTLE = (-224, -928, -160, -864, 2)  # Castle Mound, n314662327
 CHURCHILL = (-1120, -896, -976, -832, 2)  # East and South Court lawn
 INSETS = (MOUND, POND, CASTLE, CHURCHILL)
-WEST, SOUTH, EAST, NORTH = 541250, 255350, 548350, 262200
-NORTH_TILES = {
+# British National Grid coverage for the 13 districts, scenery and bank fill.
+WEST, SOUTH, EAST, NORTH = 540900, 252750, 549950, 263000
+TILES = ('TL4050', 'TL4550', 'TL4055', 'TL4555', 'TL4060', 'TL4560')
+REGIONAL_TILES = {
+    'dtm-TL4050.zip': '4a3972a96a827e3c795a0107a8cabb952752060e032806b1e815ba6d587abdaa',
+    'dtm-TL4550.zip': 'dc9d9a3ab770c0f266ec82ea5bb262fdbd92eafdcf4a4608204754ae0e282d32',
     'dtm-TL4060.zip': 'f9d45670e93eef604c09cbb25cd2a0abbb44ecd6bec65094e773b34a12ba25f9',
     'dtm-TL4560.zip': 'e4a571ab50500fe3760778105b7218a4b00755dd7bf4d3ef01065063fc41483c',
+    'last_return_dsm-TL4050.zip': 'fd9ff90862ca5e7f807d84fa86f575716722c0440c3edec709be7adc90dd9ffe',
+    'last_return_dsm-TL4550.zip': '6464614d8d2f9d2a014a48d545a0efbf26371c70056d97e818b74f315cec654f',
+    'last_return_dsm-TL4060.zip': 'ec2b51f737c32c52da8515ee5fc4a123eacae75cc05889efc72ea04dcfd0bd71',
+    'last_return_dsm-TL4560.zip': '1c7b807ea95d90a8b9f9cb68bb26d62c4a9a96fbc7239f2e9be4216afc4aa5a7',
 }
 
 
@@ -62,20 +82,26 @@ def projection():
     return project
 
 
-def mosaic():
-    survey.HASH.update(NORTH_TILES)
-    dtm = np.full((NORTH - SOUTH, EAST - WEST), np.nan, dtype=np.float32)
-    for key in ('TL4055', 'TL4555', 'TL4060', 'TL4560'):
-        path = survey.fetch(f'dtm-{key}.zip', f'{survey.SURVEY}/lidar_composite_dtm/2022/1/{key}')
+def tiles(product):
+    survey.HASH.update(REGIONAL_TILES)
+    for key in TILES:
+        path = survey.fetch(f'{product}-{key}.zip', f'{survey.SURVEY}/lidar_composite_{product}/2022/1/{key}')
         with ZipFile(path) as archive:
             name, = [n for n in archive.namelist() if n.endswith('.tif')]
         with rasterio.open(f'zip://{path.as_posix()}!{name}') as ds:
             if ds.crs.to_epsg() != 27700 or ds.res != (1, 1):
-                raise ValueError(f'Unexpected ground survey grid for {key}')
+                raise ValueError(f'Unexpected {product} survey grid for {key}')
             l, b, r, t = map(int, ds.bounds)
             l, b, r, t = max(WEST, l), max(SOUTH, b), min(EAST, r), min(NORTH, t)
             window = from_bounds(l, b, r, t, ds.transform)
-            dtm[NORTH-t:NORTH-b, l-WEST:r-WEST] = ds.read(1, window=window, masked=True).filled(np.nan)
+            section = np.s_[NORTH-t:NORTH-b, l-WEST:r-WEST]
+            yield section, ds.read(1, window=window, masked=True).filled(np.nan)
+
+
+def mosaic():
+    dtm = np.full((NORTH - SOUTH, EAST - WEST), np.nan, dtype=np.float32)
+    for section, ground in tiles('dtm'):
+        dtm[section] = ground
     if not np.isfinite(dtm).all():
         raise ValueError('Survey coverage incomplete')
     return dtm

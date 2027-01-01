@@ -1,0 +1,47 @@
+{
+  "id": "ref-52e8d4c5aee65d49",
+  "url": "https://www.rightmove.co.uk/house-prices/details/eac163a3-5c64-413d-8e8d-b827e1cc3871",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f34ecd316/90803085/f34ecd3165f48635df9c4d5b45dcd374.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "abeac63da3df57969ac2e037a5e81a420f3b31ca505a4a66941cf1252d6934a2",
+  "width": 1024,
+  "height": 608,
+  "views": {
+    "streets-at/courtterrace": {
+      "name": "High Street cottages towards the courtyard oriel",
+      "targets": [
+        "w135762183"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Listing updated 30 July 2026, camera date unknown. Fit five High Street plot boundaries, sills, door and Prince Andrew Court at the left. Wide-angle rectification distorts edges.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1766.09,-1555.215],
+        "view": [1775.5238794625868,-1549.5579761989734],
+        "heading": 120.949,
+        "pitch": 0.03408,
+        "vfov": 66.589,
+        "zoom": 1.1683880995447233,
+        "viewSize": [1024,608],
+        "eyeHeight": 1.62,
+        "eyeY": 4.223160133969686
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c07406f6b53170d1720befabd025ab76d86f893b2cc672af2e5f70c9d5e46628",
+          "elevation": 2.603160133969686
+        },
+        {
+          "version": "after",
+          "sha256": "bd54d78d90ca93edf26c764f445c0a8e7d8399f8abb173e93c46d8e1dd04adc1",
+          "elevation": 2.603160133969686,
+          "absoluteEye": 4.223160133969686
+        }
+      ]
+    }
+  }
+}

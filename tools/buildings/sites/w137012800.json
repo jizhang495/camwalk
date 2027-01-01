@@ -1,0 +1,47 @@
+{
+  "frontages": [
+    {
+      "name": "26 and 28 Carlton Way",
+      "address": "Carlton Way, Cambridge CB4 2DE",
+      "source": "https://www.openstreetmap.org/way/137012800",
+      "windows": "The mapped street elevation is about 14.4 m wide. Common white apron under two wide upper windows. No. 28 has a narrow glazed entrance, lawn and concrete drive on its left. No. 26 has three rooflights and a lower extension beside its garage."
+    },
+    {
+      "name": "26 and 28 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 117 last returns within the outline is 7.5 m above the terrain."
+    },
+    {
+      "name": "Separate path",
+      "source": "https://www.openstreetmap.org/way/4075985",
+      "windows": "The two-way route passes between the driveways and road. Keep entrances clear across the verge."
+    },
+    {
+      "name": "Path turn at the lay-by",
+      "source": "https://hembrow.eu/cambridgecycling/cambridge.html",
+      "windows": "David Hembrow, 2005, Carlton Way. The two bends around the parking area remain on the current mapped route. That account leaves the current street furniture uncertain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+      "description": "Rightmove public archive, 26 Carlton Way. Photograph date unknown. The right half has three rooflights. A low tiled extension reaches the garage beside a gravel drive."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/b96142565/109803323/b961425658723487f2284ee299a46096.jpg",
+      "description": "Rightmove public archive, 28 Carlton Way. Photograph date unknown. Concrete drive on the left. A three-light window and the glazed porch stand under the shared white apron. Three rooflights identify the neighbouring half."
+    }
+  ],
+  "issues": [
+    "The rooflights identify the same roof on both views. The garage depth and exact garden layout remain uncertain. The street number is inferred from the neighbouring houses. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-32adfe4f584fa3f1#streets-aw-recovery/carlton28green"
+  ]
+}

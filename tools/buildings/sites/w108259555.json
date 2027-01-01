@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Mordell Court, Scotland Road end",
+      "address": "Mordell Court, High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://www.openstreetmap.org/way/108259555",
+      "windows": "This block has a square plan facing Scotland Road, with four sets of lights beside the short drive. The shared entrance on the end wall, stair glazing and sheltered path follow the earlier model."
+    }
+  ],
+  "issues": [
+    "The three-storey red brick model overshot the EA TL4555 roof profile. Two floors and a short hip now meet the eaves near 5.4 m and ridge near 7.5 m. Surface returns are sparse at the road edge. The previous brick and doorway colours are retained as estimates.",
+    "No dated exterior view was located. The Isaac Newton Institute records the court as flats in 1993–94. No common stair or private interior is accessible. https://api.newton.ac.uk/website/v0/annual-reports/1993/1994#page=25"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "72 Union Lane",
+      "address": "72 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/properties/164603351",
+      "windows": "The visible edge has pale stock brick, a pink door with vertical glazing and a flat red header beside the passage. The shorter right-hand wing stands behind the main front wall."
+    }
+  ],
+  "issues": [
+    "Only the door end is visible beside No. 74 in the Leaders photograph. The stepped outline and 1 m Environment Agency roof sections support the lower wing. Other openings, roof junction and private rear are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-35b424835e35736c#streets-ax/union-74"
+  ]
+}

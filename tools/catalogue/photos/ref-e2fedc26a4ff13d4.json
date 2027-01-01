@@ -1,0 +1,53 @@
+{
+  "id": "ref-e2fedc26a4ff13d4",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/ed8cfe947/94065851/ed8cfe947a4c13202ecce14ed967a716_max_656x437.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/b28f96aa-7db1-4a2a-be1b-b919e8bfb3ec"
+  ],
+  "date": "2020-06-26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eedb636bf5ff2f5f456a5f459c52e3f960d5a56a9b9752a99561cfb3e7599c62",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ay/chesterton223": {
+      "name": "Chesterton High Street, recessed dormer at No. 223",
+      "targets": [
+        "w135756163"
+      ],
+      "context": [
+        "w135756164",
+        "w42222556"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "EXIF dated. The angles of the side walls and low roof, the dormer and the lighter top flashing on the porch determine a close control of the recess. The rear roof and depth of the stepped wall remain estimates. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1866.617536,-1638.469074],
+        "view": [1860.0316944702495,-1647.2796750773962],
+        "heading": 323.222231,
+        "pitch": 0.129452,
+        "vfov": 50.583784,
+        "zoom": 1.6238875208821257,
+        "viewSize": [655,437],
+        "eyeHeight": 1.8803586983385072,
+        "eyeY": 4.264
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3cf700590c6079a76e5bb670032a107c3e0512dfb42a248aac21c332b3c16310",
+          "elevation": 2.383641301661493,
+          "absoluteEye": 4.264
+        },
+        {
+          "version": "after",
+          "sha256": "802197d82a143db96df654f6441e2ce048e3e93c9942262cb06262013d23b320",
+          "elevation": 2.383641301661493,
+          "absoluteEye": 4.264
+        }
+      ]
+    }
+  }
+}

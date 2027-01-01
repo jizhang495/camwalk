@@ -1,9 +1,15 @@
 import type { Feature } from '../../../geo'
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
+import { clump, foliage, leafyShrub } from '../../plants'
+import { box, on } from '../churchillCollegeGrids'
+import { archive } from '../girtonDuke'
+import { chair, table } from '../girtonReading'
+import { stanley } from '../girtonStanley'
 import { burnt, clay, hood, lights, ranges, red } from '../girtonWaterhouse'
-import { pitched, sheet, walls } from '../placeParts'
+import { pave, pitched, walls } from '../placeParts'
 import type { Place } from '../placePainters'
 import { hole, level, pierced, quad } from '../wychfieldParts'
+import { campbell, courtTables, laurels } from './plans/girtonCourts'
 
 // Girton College, Huntingdon Road. The early rooms, Stanley Library and
 // Old Wing form the group west of Tower Drive. Later ranges run in the other
@@ -50,62 +56,45 @@ function cloister(k: Kit, site: Feature) {
   })
 }
 
-// Allies and Morrison, library and archive, RIBA award 2006. The brick
-// archive faces the garden, at right angles to its lower glazed link.
-// https://www.alliesandmorrison.com/projects/girton-library-and-archive
-// The original library is w155223753. The north-east part of this new roof
-// climbs towards Campbell Court. The slope and screen spacing are estimated.
-function archive(k: Kit, site: Feature) {
-  const lead = 'metal:#7a7e7c',
-    frame = 'metal:#594f47',
-    terra = 'matte:#b06045'
-  const h = 3.3
-  walls(k, site, h, ({ w }, base, i) => {
-    const left = -w / 2,
-      right = w / 2
-    if (i === 8 || i === 2 || i === 0) {
-      quad(k, left, right, base, 0.28, 0, red)
-      quad(k, left, right, 0.28, 3.12, 0, 'glass:#53626c')
-      const n = Math.ceil(w / 1.46)
-      for (let j = 0; j <= n; j++) {
-        const x = left + (j * w) / n
-        k.box(x, 1.68, 0.046, 0.068, 2.9, 0.13, frame)
-        if (j < n && i === 0)
-          for (let row = 0; row < 7; row++)
-            k.box(x + w / (2 * n), 1.39 + row * 0.24, 0.15, w / n - 0.04, 0.193, 0.095, terra)
-      }
-      k.box(0, 3.2, 0.055, w, 0.22, 0.25, lead)
-    } else if (i === 10 || i === 11) {
-      const glass = hole(i === 11 ? -w * 0.21 : 0, i === 11 ? 5.48 : 3.77, 0.26, 2.65, 0.24)
-      pierced(k, [left, right], [base, h], [glass], red)
-      lights(k, glass, 2, frame, 'glass:#526064')
-    } else quad(k, left, right, base, h, 0, red)
+// The court was replanted in 2018. The College's July 2022 programme
+// shows the laurel bed flanked by dark metal folding chairs.
+function* campbellCourt(k: Kit) {
+  pave(k, box(campbell, -4.6, -24.39, 19.48, -9.38), 0.023, 'herringbone:#cab18b')
+  const stand = (u: number, v: number, draw: () => void) => {
+    const [x, z] = on(campbell, u, v)
+    rigid(k, k.ground(x, z), () => k.at(x, 0, z, campbell.yaw, draw))
+  }
+  const [l, back, r, front] = laurels
+  stand((l + r) / 2, (back + front) / 2, () => {
+    k.box(0, 0.063, 0, r - l, 0.13, front - back, 'matte:#624e3d')
+    for (let j = 0; j < 8; j++)
+      leafyShrub(
+        k,
+        [((j % 4) - 1.5) * 1.13, 0.096, j < 4 ? 0.54 : -0.54],
+        1.58,
+        1.17,
+        foliage(j % 3 ? '#8b9f4e' : '#738c42'),
+        { seed: j + 7, cards: 38 }
+      )
   })
-  level(k, site.points, h, 'matte:#787d56')
-  const [x, z] = site.points[11],
-    [u, v] = site.points[0],
-    w = Math.hypot(u - x, v - z),
-    d = 8.97
-  k.at(x, 0, z, Math.atan2(z - v, u - x), () => {
-    sheet(
-      k,
-      [
-        [0, h, 0],
-        [w, h, 0],
-        [w, 4.5, -d],
-        [0, 4.5, -d],
-      ],
-      lead
+  yield
+  for (const [u, v] of courtTables) {
+    stand(u, v, () => {
+      const metal = 'metal:#434140'
+      table(k, 1.54, 0.76, 'matte:#7c7771', metal, 0.71)
+      for (const s of [-1, 1])
+        for (const t of [-1, 1])
+          k.at(0.42 * s, 0, 0.584 * t, t > 0 ? Math.PI + s * 0.13 : -s * 0.16, () => chair(k, '#474545', metal))
+    })
+    yield
+  }
+  for (let i = 0; i < 16; i++)
+    stand(2.1 + 0.83 * i, -9.56, () =>
+      clump(k, [0, 0.03, 0], 0.34 + 0.046 * (i % 4), 0.77, i % 3 ? '#8da16c' : '#929187', {
+        seed: i,
+        cards: 10,
+      })
     )
-    for (const a of [0, w]) {
-      const p: [number, number, number] = [a, h, 0],
-        q: [number, number, number] = [a, h, -d],
-        r: [number, number, number] = [a, 4.5, -d]
-      sheet(k, a ? [p, q, r] : [r, q, p], red)
-    }
-    k.at(w / 2, 0, -d, Math.PI, () => quad(k, -w / 2, w / 2, h, 4.5, 0, red))
-    for (let j = 0; j < 34; j++) k.box(((j + 0.5) * w) / 34, 3.93, -d / 2, 0.038, 0.059, 9.03, lead, 0.133)
-  })
 }
 
 // Small service buildings around the turn of Orchard Drive. Use mapped
@@ -165,6 +154,7 @@ function service(
 }
 
 export default {
+  paint: campbellCourt,
   homes: {
     w155223718: cloister,
 
@@ -218,19 +208,7 @@ export default {
           [11, 7.14, 0, 0, 0, 2.74],
         ],
       }),
-    // Stanley Library. Canted end with dark leaded panes looking over the lawn.
-    w155223765: (k, b) =>
-      ranges(k, b, {
-        eaves: 11.5,
-        ridge: 15.2,
-        hall: true,
-        floors: 2,
-        bays: { 0: 1, 1: 1, 2: 1, 4: 'www.', 6: 4 },
-        roofs: [
-          [6, 9.15, 0, 0],
-          [1, 4, 0, 0, 0, 1.22],
-        ],
-      }),
+    w155223765: stanley,
 
     // Lower ranges on the service side of the cloister.
     w155223725: (k, b) =>

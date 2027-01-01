@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Wrights Row",
+      "address": "2, 4, 6, 8 and 10 High Street, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1162814",
+      "windows": "No. 2 has two dormers in a pantile roof and one small end window. Nos. 4 and 6 share three dormers under a high reed roof. The lower long straw roof at Nos. 8 and 10 has an arched hood, a red brick stack and a broad former shop window below it. A taller tiled mansard stands at the south end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_trippers_arriving_on_Coton_Road_-_geograph.org.uk_-_7198899.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-06-12",
+      "description": "White joinery, dark green door, plain tile verge and single upper light in the Coton Road gable. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_thatch,_plaster_and_pantiles_-_geograph.org.uk_-_6495029.jpg",
+      "photographer": "John Sutton",
+      "date": "2020-06-02",
+      "description": "The chimney positions, crossed spars, projecting eaves and cut ridge at Nos. 4 and 6. The green frames visible here are paler in the 2022 views. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Wrights_Row_-_geograph.org.uk_-_5394641.jpg",
+      "photographer": "N Chadwick",
+      "date": "2017-02-17",
+      "description": "Face-on view for the proportions of the two entrances, narrow sidelight, sliding sashes and three low attic hoods at Nos. 4 and 6. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Wright%27s_Row_-_geograph.org.uk_-_5967701.jpg",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "Surviving upper gable, window spacing and mansard at the south end. The March 2022 High Street photograph shows the later white finish. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The initial view from The Broadway showed three storeys of exposed brick and one low hip. Both street approaches show a row of whitewashed cottages on a black plinth. The windows and eaves vary with each section.",
+    "Roof heights use the 2022 Environment Agency first and last returns above the terrain. The roof survey and street footprint differ by up to 3 m at the ends. The walls keep the mapped line. Roof joints, the backs and the allocation of openings between houses are estimates.",
+    "The listing calls the broad window a former shop window. No current trading frontage or public access is evident. The private cottages stay closed."
+  ],
+  "photoViews": [
+    "commons-156138128#grantchester-2/wrightsrow",
+    "commons-156138128#grantchester-2/wrightsrow-4x",
+    "commons-156941111#grantchester-2/wrightssouth",
+    "commons-156941111#grantchester-2/wrightssouth-4x",
+    "commons-157745156#grantchester-details/crossways",
+    "commons-157745156#grantchester-details/crossways-4x"
+  ]
+}

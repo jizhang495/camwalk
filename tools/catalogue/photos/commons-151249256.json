@@ -1,0 +1,100 @@
+{
+  "id": "commons-151249256",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Gilbert_Road_-_geograph.org.uk_-_6559209.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6559209"
+  ],
+  "page": 151249256,
+  "photographer": "John Sutton",
+  "date": "2020-08-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "57c44c1d0b7778a6837812143939fce5eb7b243f6c4e84bd311e3ca928f88f12",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/On_Gilbert_Road_-_geograph.org.uk_-_6559209.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aj/gilbertwest": {
+      "name": "Gilbert Road towards Histon Road",
+      "targets": [
+        "w37632869",
+        "w164013957",
+        "w906651783",
+        "w164013970",
+        "w164013967",
+        "w906651784"
+      ],
+      "cameraBlock": "B260",
+      "fit": "estimated",
+      "note": "West along the north side from the opposite verge. Fit the road vanishing point and the two shared stacks in the 1 m EA composite, then the top and foot of the yellow cast iron vent. The original grid reference has 10 m precision. The vent position, garden boundaries and individual tints are estimates. The road is narrower in the map.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-105.412,-1937.483],
+        "view": [-115.36444353006179,-1942.1679618761448],
+        "heading": 295.208,
+        "pitch": 0.072954,
+        "rollDeg": -0.0706,
+        "vfov": 32.947,
+        "zoom": 2.5948590488374137,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.720038762450221,
+        "eyeY": 14.649
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f58b0895b3d2adc553ac713e949f7ec5a0b7515bc878535f1b06bd877b138a1",
+          "elevation": 12.928961237549778,
+          "absoluteEye": 14.649
+        },
+        {
+          "version": "after",
+          "sha256": "3dc3f56b765fb1f6a9ac7d378871808579123f855ace2a1baea80d7c4458db74",
+          "elevation": 12.928961237549778,
+          "absoluteEye": 14.649
+        }
+      ]
+    },
+    "streets-aj/gilbertwest-4x": {
+      "name": "Gilbert Road towards Histon Road · 4×",
+      "targets": [
+        "w37632869",
+        "w164013957",
+        "w906651783",
+        "w164013970",
+        "w164013967",
+        "w906651784"
+      ],
+      "cameraBlock": "B260",
+      "status": "Zoom control",
+      "note": "West along the north side from the opposite verge. Fit the road vanishing point and the two shared stacks in the 1 m EA composite, then the top and foot of the yellow cast iron vent. The original grid reference has 10 m precision. The vent position, garden boundaries and individual tints are estimates. The road is narrower in the map.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-105.412,-1937.483],
+        "view": [-114.07911350688765,-1944.2565620952882],
+        "heading": 308.0085,
+        "pitch": 0.105954,
+        "rollDeg": -0.0706,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.720038762450221,
+        "eyeY": 14.649
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26bc4ddef121425ae8d1f6280073729be072cd88c0d1b3304552fbc2290832ad",
+          "elevation": 12.928961237549778,
+          "absoluteEye": 14.649
+        },
+        {
+          "version": "after",
+          "sha256": "e0fb8883557a92cd4e90a30f6e849b4f1231b6eac67181e29274e6f6926e367f",
+          "elevation": 12.928961237549778,
+          "absoluteEye": 14.649
+        }
+      ]
+    }
+  }
+}

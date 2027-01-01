@@ -1,0 +1,31 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Ashworth Park",
+      "address": "Flats 1–13, Ashworth Park, Cambridge CB3 9JU",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+      "windows": "The northern block has paired slate gables over black French windows and Juliet balconies. Single casements flank the central downpipe. Red brick quoins and lintels contrast with buff stock."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+      "description": "Darwin College flats guide, updated August 2026. The view of 1 King's Road also shows Ashworth Park from Barton Road, including the band of paler slates, balcony rails and hedge. Exposure date unknown."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=21",
+      "description": "Darwin accommodation handbook 2023–24, pages 21–22. The plan of flat 11 illustrates the narrow bedroom and wider living room, with dining table and sofa beside the larger opening."
+    }
+  ],
+  "issues": [
+    "The old apartment model had the right number of floors but a red brick front and one large hip. The EA 1 m profile shows two north ridges, a transverse rear roof and lower eaves on the returns.",
+    "The south entrance, rear windows, rail patterns and side openings are estimates. The visible ground-floor interior follows a typical plan. It does not identify a particular flat. All accommodation remains closed."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-37c31554acf5ac43#streets-ag/croft-ashworth-4x",
+    "ref-37c31554acf5ac43#streets-ag/croft-kings",
+    "ref-37c31554acf5ac43#streets-ag/croft-kings-4x"
+  ]
+}

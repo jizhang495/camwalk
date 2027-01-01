@@ -1,0 +1,96 @@
+{
+  "id": "commons-143542297",
+  "url": "https://commons.wikimedia.org/wiki/File:Cavendish_Laboratory_Physics_of_Medicine,_West_Cambridge_-_geograph.org.uk_-_6069686.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6069686"
+  ],
+  "page": 143542297,
+  "photographer": "Jim Barton",
+  "date": "2019-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1600,1066],
+  "sha256": "be36ef57c722f5aa216c6da5b6545d2ffbc0db3a8023ba31d5ccc27c7f220b67",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Cavendish_Laboratory_Physics_of_Medicine%2C_West_Cambridge_-_geograph.org.uk_-_6069686.jpg/1280px-Cavendish_Laboratory_Physics_of_Medicine%2C_West_Cambridge_-_geograph.org.uk_-_6069686.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-o/ou11": {
+      "name": "Cavendish Laboratory Physics of Medicine, West Cambridge",
+      "targets": [
+        "w25644867",
+        "w164368499"
+      ],
+      "context": [
+        "w4195853",
+        "w265166590",
+        "w390253291"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "archivePos": [-1841.843,-623.94],
+      "note": "North-east along the east verge of J J Thomson Avenue towards the Physics of Medicine west entrance. Fit the foreground path and step returns, mapped limes, north eaves and Maxwell spectrum. The existing blue sign and lounge projection are estimates. Winter light and tree cover differ. The earlier forecourt model already used this photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1839.098,-629.573],
+        "view": [-1832.060776583216,-638.0274359115359],
+        "heading": 39.773,
+        "pitch": 0.13178,
+        "vfov": 43.388,
+        "zoom": 1.9287954883584952,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 14.172663274705407
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b12e6f3f21a8944793366a1662462f06904430238da7981e3fb107ebcbe223b7",
+          "elevation": 12.552663274705406
+        },
+        {
+          "version": "after",
+          "sha256": "130a701f4903e35a927f820088840d93df50b6185ead83d3e79d5db4cdd1db70",
+          "elevation": 12.552668519914146,
+          "absoluteEye": 14.172663274705407
+        }
+      ]
+    },
+    "streets-o/ou11-4x": {
+      "name": "Cavendish Laboratory Physics of Medicine, West Cambridge · 4×",
+      "targets": [
+        "w25644867",
+        "w164368499"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "archivePos": [-1841.843,-623.94],
+      "note": "Same grass verge, aimed at the projecting zinc lounge, screens, entrance piers and blue sign by the head of the steps. Check the projection and support locations against the hedge and sign.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1839.098,-629.573],
+        "view": [-1830.859487071321,-636.861820530373],
+        "heading": 48.5,
+        "pitch": 0.035,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 14.172663274705407
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "944bdbeb3c60404c98498b21d52d5ea11d22abacdf148360f834bde2b2d991f6",
+          "elevation": 12.552663274705406
+        },
+        {
+          "version": "after",
+          "sha256": "6d034e6ba5b5e878f44a47851827551dd5fed35ee38b787c16d76b0d9595b9d5",
+          "elevation": 12.552668519914146,
+          "absoluteEye": 14.172663274705407
+        }
+      ]
+    }
+  }
+}

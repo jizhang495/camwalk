@@ -1,0 +1,93 @@
+{
+  "id": "commons-111151589",
+  "url": "https://commons.wikimedia.org/wiki/File:West_Court,_Clare_Hall,_Cambridge.jpg",
+  "page": 111151589,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "originalSize": [4032,3024],
+  "sha256": "71ae32683bb349d2bd3ccab0d7ae18740fa8a2e76751f52b5f9dc5c1831218e3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/West_Court%2C_Clare_Hall%2C_Cambridge.jpg/1280px-West_Court%2C_Clare_Hall%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou09": {
+      "name": "West Court, Clare Hall, Cambridge",
+      "targets": [
+        "w161481380",
+        "w161481375",
+        "w161481509",
+        "w161481501"
+      ],
+      "cameraBlock": "B520-01",
+      "fit": "estimated",
+      "archivePos": [-1239.875,-59.975],
+      "note": "From the southwest lawn of West Court, looking northeast. The mint Robert Honeycombe Building is at left. Gillian Beer House across the court has the roof terrace, central white gable and far east return. The tag is near the terrace. October 2021 sky, canopy and lawn furniture differ by season and occasion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1278.1,-44.25],
+        "view": [-1271.5107404163284,-53.058045080436074],
+        "heading": 36.8,
+        "pitch": -0.026,
+        "vfov": 67.4,
+        "zoom": 1.1505582810073245,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.284689189642667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "40a726697d1eab6703581ddd2211595570fe0db6dd381e1cd062cd0e9d21aed9",
+          "elevation": 3.664689189642667
+        },
+        {
+          "version": "after",
+          "sha256": "b1bd822a35202841c3537736ff1eb809526c357b5ba303431721143bc0e309c7",
+          "elevation": 3.664689189642667,
+          "absoluteEye": 5.284689189642667
+        }
+      ]
+    },
+    "streets-o/ou09-4x": {
+      "name": "West Court, Clare Hall, Cambridge · 4×",
+      "targets": [
+        "w161481380",
+        "w161481375"
+      ],
+      "context": [
+        "w161481501"
+      ],
+      "cameraBlock": "B520-01",
+      "status": "Zoom control",
+      "archivePos": [-1239.875,-59.975],
+      "note": "Same lawn position. Inspect the eastern bays, mint boarding, planted piers and lantern of Robert Honeycombe, the gap beside the private path and the terrace corner of Gillian Beer House. The photograph uses a wider lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1278.1,-44.25],
+        "view": [-1271.8853629623256,-53.32624848106125],
+        "heading": 34.4,
+        "pitch": 0.094,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.284689189642667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "040886067164180cf5b9841f267fd7cf38cbf35af42668ce45562fdf584e9aa1",
+          "elevation": 3.664689189642667
+        },
+        {
+          "version": "after",
+          "sha256": "19788e937953c3a9c28f20fe57cd68f843d0d3c83fc44ce0de024e3d33425e5f",
+          "elevation": 3.664689189642667,
+          "absoluteEye": 5.284689189642667
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-061aed866f17c3a9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/df1debb0-a94b-4dd9-b8ca-6c115a9ddc32",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1ecb353d4/136729598/1ecb353d494145e81fb4ee45ba5376b2_max_296x197.jpg"
+  ],
+  "date": "2020-04-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0045f6ef5680a49fa0622d8b84dee707547f613782507d118e11f36e2c581f2",
+  "width": 233,
+  "height": 197,
+  "views": {
+    "streets-ao/scotland-19": {
+      "name": "17 to 21 Scotland Road, Chesterton",
+      "targets": [
+        "w879060108",
+        "w879060107",
+        "w879060106"
+      ],
+      "context": [
+        "w879060159",
+        "w879060160"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. 29 April 2020 EXIF. Lens constrained to the lane. Compare the paired projecting gables, pale brick, garage doors and arched entrances.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1492.1771,-1616.5429],
+        "view": [1483.044492072518,-1610.4113853059876],
+        "heading": 236.1231,
+        "pitch": 0.2324,
+        "vfov": 73.5407,
+        "zoom": 1.0268145313997834,
+        "viewSize": [932,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.621699178718031
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "940d970248213d616304b6f0accf1b868fcbcc07bd8e9c8a58fd8ae40007fe92",
+          "elevation": 3.001699178718031
+        },
+        {
+          "version": "after",
+          "sha256": "d75978cc1b358666b6f4b05a31fa2a3509c057349cd1d7027e1325dc6da550ed",
+          "elevation": 3.001699178718031,
+          "absoluteEye": 4.621699178718031
+        }
+      ]
+    }
+  }
+}

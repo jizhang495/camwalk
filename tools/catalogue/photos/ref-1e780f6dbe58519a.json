@@ -1,0 +1,51 @@
+{
+  "id": "ref-1e780f6dbe58519a",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0211_0111.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/subjects_schoolhouse_taylor/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2011-01-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d32cae9cf1e56386ca8e1e19fa52bd1184ec49e827ef03ed5348d4c083af4914",
+  "width": 461,
+  "height": 307,
+  "views": {
+    "streets-ba/schooleast": {
+      "name": "The School House east porch",
+      "targets": [
+        "w150907261"
+      ],
+      "cameraBlock": "B808-U5",
+      "fit": "estimated",
+      "note": "The east garden elevation shows the pointed timber porch and taller transverse wing. The individual EXIF date precedes the gallery's 28 January 2011 visit by one day. The lawn and home remain private. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-482.341,3315.292],
+        "view": [-493.2164286291329,3316.9427731923665],
+        "heading": 261.369,
+        "pitch": 0.19085,
+        "rollDeg": -0.387,
+        "vfov": 44.725,
+        "zoom": 1.8651387460831614,
+        "viewSize": [461,307],
+        "eyeHeight": 1.7968253342509328,
+        "eyeY": 12.235
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9071c85a02c410aff4d6b8c5862080e9dab92a4129542eed6c4384d9aa7e6e1c",
+          "elevation": 10.438174665749067,
+          "absoluteEye": 12.235
+        },
+        {
+          "version": "after",
+          "sha256": "681f7da3112598d8589727f08cb62c729db52d632f36b689729e932880e8e794",
+          "elevation": 10.438174665749067,
+          "absoluteEye": 12.235
+        }
+      ]
+    }
+  }
+}

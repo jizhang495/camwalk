@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, western terrace",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=21",
+      "windows": "The front narrows to 4.8 m and widens towards the green. A smaller covered entrance leaves the wider garden frontage open. The 1 m surface shows a ridge near 7 m."
+    }
+  ],
+  "issues": ["The exact porch form and extent of the paved strip are estimates."],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=23",
+      "description": "Cambridge City Council tree report, December 2010. The green has low brick garden walls, short gates and roof windows set into the tiled slopes. The plan appears on page 21."
+    }
+  ]
+}

@@ -27,7 +27,7 @@ function violin(k: Kit, x: number, y: number, z: number, wood: string) {
   }
 }
 
-function uprightPiano(k: Kit) {
+export function uprightPiano(k: Kit) {
   k.box(0, 0.622, 0, 1.588, 1.244, 0.348, ink)
   k.box(0, 1.265, 0, 1.632, 0.043, 0.397, '#473328')
   k.box(0, 0.68, 0.31, 1.58, 0.116, 0.324, ink)

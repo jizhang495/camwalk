@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/NQISgnKaYkOznnjDdj8dXg.pdf#page=1",
+      "description": "The edge of the photograph of No. 20 shows the adjacent red brick, continuous white fascia and low white panel under the next window."
+    }
+  ],
+  "issues": [
+    "The western pair shares a ridge just above 5 m in the EA surface model. Only part of the front window is visible beside No. 20 in the published photograph. The right-hand entrance, frames and drive are estimates."
+  ]
+}

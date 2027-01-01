@@ -1,0 +1,26 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "113 Grantchester Meadows",
+      "address": "113 Grantchester Meadows, Newnham",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=17",
+      "windows": "Two three-light canted bays with slender glazing bars. The mature wisteria grows from beside the dark front door and hangs across the bay roofs. A narrower central light sits between two pairs of upper casements."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/gallery2/html/2020/P42218729m.html",
+      "date": "2020-04-22",
+      "description": "Cambridge 2000 Gallery. Straight view of the flowering wisteria, bays, dark front door, side doors, low garden wall and red ridge tiles."
+    }
+  ],
+  "issues": [
+    "The original model showed a low cream hip with a single stack. The South Newnham appraisal confirms the yellow Gault brick, grey slates and refurbishment in 2017–18.",
+    "Flower density reflects the April view. The side room, garden wall, roof hips, stack depths and rear casements are estimated within the plot, clear of South Green Road. The private house stays closed."
+  ],
+  "photoViews": [
+    "ref-3e998ce3b8ab0b33#streets-ai/meadow113",
+    "ref-3e998ce3b8ab0b33#streets-ai/meadow113-4x"
+  ]
+}

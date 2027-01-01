@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "4 Union Lane",
+      "address": "4 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4099cd7-f545-447a-a9fa-264cea13aa3c",
+      "windows": "The Union Lane side of the corner terrace follows the repeated paired windows and narrow arch seen on the straight stretch to the west."
+    }
+  ],
+  "issues": [
+    "Only the adjacent run at Nos. 6–10 is clear in the photograph. Wall treatment, doorway and hedge at No. 4 are inferred from the continuous EA TL4555 roof and the adjacent plans. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-62628858fffea1ea",
+  "url": "https://cms.capturingcambridge.org/wp-content/uploads/2016/08/QE607.jpg",
+  "aliases": [
+    "https://capturingcambridge.org/coleridge/cherry-hinton-road/294-cherry-hinton-road-falconhurst/"
+  ],
+  "photographer": "RGL",
+  "date": "2016-08-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "45722291e3f8f99eaec70988b6162cd6a39b4f92cc62744afa77b4c677c37667",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-al/falconhurst": {
+      "name": "Falconhurst at 294 Cherry Hinton Road",
+      "targets": [
+        "w171778347"
+      ],
+      "cameraBlock": "B758",
+      "fit": "estimated",
+      "note": "EXIF date. Supplemental western elevation hidden on the far side of the birch in John Sutton’s 2025 eastern view, Geograph 8136031. Reference points are the central bargeboard, western gable, twin sashes and ridge stacks. The map footprint is broader than the apparent face. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2274.276,1874.421],
+        "view": [2278.7481737218823,1884.4708588149936],
+        "heading": 156.011,
+        "pitch": 0.1137,
+        "rollDeg": -2.949,
+        "vfov": 24.031,
+        "zoom": 3.6051936495992134,
+        "viewSize": [800,600],
+        "eyeHeight": 1.3994330157637584,
+        "eyeY": 5.257
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52250c033e3c3a7df88b07a675a21017607a7ed792d25e2d892e7fae83aec620",
+          "elevation": 3.8575669842362412,
+          "absoluteEye": 5.257
+        },
+        {
+          "version": "after",
+          "sha256": "58d6ec766b16ef1a9d48bd5e155a7e8d8a01121cea5424a37a21414fd714c6e4",
+          "elevation": 3.8575669842362412,
+          "absoluteEye": 5.257
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-04e4e052e03647ac",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a09d2194f/100448228/a09d2194f2f4889eac5a1576f54e74e0.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04e4e052e03647acdf35f60dfe6d0689682d8d71423072efcc944098b1524445",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ar/gilbert142front": {
+      "name": "Gilbert Road, paired dormers and upper bow at 142",
+      "targets": [
+        "w165622084",
+        "w906651778"
+      ],
+      "context": [
+        "w906651779"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "Looking towards 142 and 140. Matched the tall west bow, shared tiled slope, paired dormers and one-storey entrance. The door number fixes the west entrance. Public sales archive. Capture date unknown. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3.26,-1921.7358],
+        "view": [5.150671631151896,-1932.5720982970734],
+        "heading": 9.8971,
+        "pitch": 0.1086,
+        "rollDeg": 0.281,
+        "vfov": 44.0711,
+        "zoom": 1.8958134329841372,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.538377057790754,
+        "eyeY": 13.668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96c2e905d9970edbfff6a87f1716a35730af1b4dc63f73f459b683e19a0f1037",
+          "elevation": 12.129622942209245,
+          "absoluteEye": 13.668
+        },
+        {
+          "version": "after",
+          "sha256": "ac085420a0931f7212cd732aed46cdd4ee6908fc34292d18fa0a06a4cd28b5ad",
+          "elevation": 12.129622942209245,
+          "absoluteEye": 13.668
+        }
+      ]
+    }
+  }
+}

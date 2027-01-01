@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "37 and 39 High Street, Chesterton",
+      "source": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/37-39-high-street-chesterton/",
+      "windows": "Two dark canted domestic bays below paired sash windows. No. 39 retains a view through to the former café interior."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/37-39-high-street-chesterton/",
+      "description": "Capturing Cambridge, Museum of Cambridge. The street photograph is credited to RGL in 2023. The record notes the closure of the café in 2026."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20060329/Agenda/Item%204.4%20-%20060162FUL%2041%20High%20Street%20East%20Chesterton.pdf",
+      "description": "Cambridge City Council, 06/0162/FUL, March 2006, section 1.1. The commercial frontage and home above adjoin the former industrial yard."
+    }
+  ],
+  "issues": [
+    "The visible, unoccupied part of the former café is estimated. There is no active business or public interior. The roof heights use the Environment Agency 1 m surface. Concealed rear windows and partition positions are estimates."
+  ],
+  "photoViews": [
+    "ref-70a1e2cfb3ac9b16#streets-aq/barbarella39"
+  ]
+}

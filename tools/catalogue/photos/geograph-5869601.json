@@ -1,0 +1,86 @@
+{
+  "id": "geograph-5869601",
+  "url": "https://www.geograph.org.uk/photo/5869601",
+  "photographer": "N Chadwick",
+  "date": "2018-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e76b19576b0905ac950daed7d67b4b5cb727160557223b4d80d2f684b0bbbb48",
+  "download": "https://s0.geograph.org.uk/geophotos/05/86/96/5869601_4074c16e.jpg",
+  "width": 640,
+  "height": 425,
+  "views": {
+    "streets-as/ou04-pizzahut": {
+      "name": "The restaurant behind the Newmarket Road hedge",
+      "targets": [
+        "w1304923093"
+      ],
+      "cameraBlock": "B414",
+      "fit": "estimated",
+      "note": "N Chadwick, Geograph 5869601. The tight view shows one end of the north-facing awning. Railpen’s June 2024 photograph confirms the adjoining warehouse and existing hedge. Approximate camera on the far pavement. Use for the wall, fascia and awning only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1828.561,-648.536],
+        "view": [1836.0508982689614,-640.4798580002206],
+        "heading": 137.086,
+        "pitch": 0.02409,
+        "rollDeg": -0.015,
+        "vfov": 16.788,
+        "zoom": 5.200096249676397,
+        "viewSize": [1200,797],
+        "eyeHeight": 1.0546486251354201,
+        "eyeY": 7.858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbc31ddc99f6f1cbeed6458bcf69269d40bf8723ffa787a67f7e04143af14b82",
+          "elevation": 6.8033513748645795,
+          "absoluteEye": 7.858
+        },
+        {
+          "version": "after",
+          "sha256": "326793336613e2f89baf1b8103c3a0fe6badd39f53b257544a9429fc350a9fb4",
+          "elevation": 6.8033513748645795,
+          "absoluteEye": 7.858
+        }
+      ]
+    },
+    "streets-as/ou04-pizzahut-4x": {
+      "name": "The restaurant behind the Newmarket Road hedge (4×)",
+      "targets": [
+        "w1304923093"
+      ],
+      "cameraBlock": "B414",
+      "status": "Zoom control",
+      "note": "N Chadwick, Geograph 5869601. The tight view shows one end of the north-facing awning. Railpen’s June 2024 photograph confirms the adjoining warehouse and existing hedge. Approximate camera on the far pavement. Use for the wall, fascia and awning only. Same eye, fourfold detail crop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1828.561,-648.536],
+        "view": [1835.7031765253776,-640.1700383409709],
+        "heading": 139.512,
+        "pitch": 0.00986,
+        "rollDeg": -0.015,
+        "vfov": 4.225,
+        "zoom": 20.802212660677196,
+        "viewSize": [1200,797],
+        "eyeHeight": 1.0546486251354201,
+        "eyeY": 7.858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bba6bc6de4651b4abf5c4cf413e802dde1e2204fb2a1c6d58bf0aa61e8ce1ecf",
+          "elevation": 6.8033513748645795,
+          "absoluteEye": 7.858
+        },
+        {
+          "version": "after",
+          "sha256": "920fe19de544ae775673a9fbe04078f3a43d6ed271176b285de8d77d4e043414",
+          "elevation": 6.8033513748645795,
+          "absoluteEye": 7.858
+        }
+      ]
+    }
+  }
+}

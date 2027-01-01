@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "12 Bridle Way, Grantchester",
+      "source": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
+      "windows": "The west half of the pair has a white front under a grey tiled roof, sage boarding and a shallow dormer spanning the party line. A glazed door opens onto the gravel drive between purple hanging baskets."
+    }
+  ],
+  "issues": [
+    "The painted porch, fence, gravel apron and clipped dividing hedge follow the undated sales photograph. The road end of the apron and the rear wall are estimates. The yellow grass behind the rail represents the seasonal flowers in the southeast corner of the field.",
+    "Private home. The exterior is modelled with the entrance shut."
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
+      "description": "Savills particulars for 12 Bridle Way. Front cover, PDF dated May 2016. The date of photography is not stated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The ridge of the pair is about 7.6 m high with higher returns at the stacks. The roof and the footprint are offset. The shared pitch is aligned to the mapped houses."
+    }
+  ],
+  "photoViews": [
+    "ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"
+  ]
+}

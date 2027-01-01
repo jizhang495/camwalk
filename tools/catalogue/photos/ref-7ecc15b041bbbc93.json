@@ -1,0 +1,47 @@
+{
+  "id": "ref-7ecc15b041bbbc93",
+  "url": "https://www.bradfieldcentre.com/assets/images/uploads/about-the-bradfield-centre.webp",
+  "aliases": [
+    "https://www.bradfieldcentre.com/about-us/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c24bdf61b7d84f04f26ba104cb939b0277c0e27f75cf4371d863599ce9596601",
+  "width": 2010,
+  "height": 1090,
+  "views": {
+    "streets-aq/brad-steps": {
+      "name": "The Bradfield Centre · lake steps",
+      "targets": [
+        "w36539929"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Operator About Us photograph. Check the paving, steps, railings and changes in the screen. Fit to the curve and first floor line. Planting may have grown since the photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1932.42,-3310.95],
+        "view": [1942.7918091932374,-3314.6140925287273],
+        "heading": 70.543,
+        "pitch": 0.093,
+        "vfov": 41.953,
+        "zoom": 2.001408338267929,
+        "viewSize": [1280,694],
+        "eyeHeight": 1.62,
+        "eyeY": 5.110016791224489
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ac9ee6e29c7267248388e57e44ffd44bbacdb15783e2a0a92a9f260239b26c0",
+          "elevation": 3.4900167912244893
+        },
+        {
+          "version": "after",
+          "sha256": "0a47c900d3c26f8de9c6cff2ddec999da1597ca4e4e06bbde5207e6ee806f9e2",
+          "elevation": 3.4900167912244893,
+          "absoluteEye": 5.110016791224489
+        }
+      ]
+    }
+  }
+}

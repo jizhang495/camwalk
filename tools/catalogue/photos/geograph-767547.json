@@ -1,0 +1,100 @@
+{
+  "id": "geograph-767547",
+  "url": "https://www.geograph.org.uk/photo/767547",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/76/75/767547_1859f2db.jpg"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2008-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4f7ef4b9b4090e2fdd61573871cc2d8eb9f66c180af50545b9eb0acb30df8911",
+  "width": 640,
+  "height": 471,
+  "views": {
+    "streets-t/waitrose": {
+      "name": "Waitrose, Trumpington, from the car park crossing",
+      "targets": [
+        "w184443408",
+        "w4079903",
+        "w4079899"
+      ],
+      "context": [
+        "w218902601",
+        "w1149911287",
+        "w1149911285",
+        "w1149911286"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Looking south-southwest along the public path. Match the canopy corner and beam, entrance glazing, crossing and bollards. The 1 m surface survey corroborates the level front canopy. Treat the 2008 sign and individual displays as historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-400.13,3522.6],
+        "view": [-403.5401404569135,3533.058056323434],
+        "heading": 198.06,
+        "pitch": -0.033,
+        "vfov": 38.46,
+        "zoom": 2.1997537050992086,
+        "viewSize": [1280,942],
+        "eyeHeight": 1.62,
+        "eyeY": 13.635883563160892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b80240c7cef3704ac75029bfcfeea9987cda9654b2062aa3314a671df0c423e5",
+          "elevation": 12.015883563160891
+        },
+        {
+          "version": "after",
+          "sha256": "696924358bb3e60157397e3bc72d0fa5c6dcb8ec1e470c7313ac6ce5dbd630da",
+          "elevation": 12.015883563160891,
+          "absoluteEye": 13.635883563160892
+        }
+      ]
+    },
+    "streets-t/waitrose-4x": {
+      "name": "Waitrose, Trumpington, from the car park crossing · 4×",
+      "targets": [
+        "w184443408",
+        "w4079903",
+        "w4079899"
+      ],
+      "context": [
+        "w218902601",
+        "w1149911287",
+        "w1149911285",
+        "w1149911286"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Same position, centred on the entrance glazing, sign and displays beside the pedestrian path.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-400.13,3522.6],
+        "view": [-403.07702157053126,3533.1978801589194],
+        "heading": 195.54,
+        "pitch": 0.012,
+        "vfov": 9.968,
+        "zoom": 8.798886811745536,
+        "viewSize": [1280,942],
+        "eyeHeight": 1.62,
+        "eyeY": 13.635883563160892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b9ae15042d91e1c0ff14593070f7f1b5e77594076fb04ebfab5459a0dbb3b9a",
+          "elevation": 12.015883563160891
+        },
+        {
+          "version": "after",
+          "sha256": "78ed594d3119e931fae11182a9a8a2f78ec8a62aeb129fbf31fc6a92f7969460",
+          "elevation": 12.015883563160891,
+          "absoluteEye": 13.635883563160892
+        }
+      ]
+    }
+  }
+}

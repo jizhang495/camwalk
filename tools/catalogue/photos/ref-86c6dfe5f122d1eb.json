@@ -1,0 +1,52 @@
+{
+  "id": "ref-86c6dfe5f122d1eb",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9a0bd3d26/96192146/9a0bd3d26fc425a2750c7a26e439cdbf.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "86c6dfe5f122d1eb4f992ae3ec1e5e2ea14fa826fd59a6a0193202e4229fb20c",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-aw-recovery/carlton89gate": {
+      "name": "Carlton Way, No. 89, gravel drive and side gate",
+      "targets": [
+        "w1350943654"
+      ],
+      "context": [
+        "w1350943655",
+        "w1350943657"
+      ],
+      "cameraBlock": "B174",
+      "fit": "estimated",
+      "note": "Looking past the clipped hedge at the north end of the row. Camera on the walk, aligned to the gable edge, small window, green door and garage approach. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [213.566,-2235.043],
+        "view": [202.6929741295984,-2233.376474146142],
+        "heading": 261.286,
+        "pitch": 0.0294,
+        "rollDeg": 0,
+        "vfov": 70.8355,
+        "zoom": 1.0790258742848156,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.62,
+        "eyeY": 10.618094717204574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08a70945dd6341311f0d9a7d3943e50bdefc74f8a1245a7c3c576a41efab504d",
+          "elevation": 8.998094717204573
+        },
+        {
+          "version": "after",
+          "sha256": "afe1d44d23a3d609385fcd64851db409b7d69b6264d12c7ea4c1f83bcc68a921",
+          "elevation": 8.998094717204573,
+          "absoluteEye": 10.618094717204574
+        }
+      ]
+    }
+  }
+}

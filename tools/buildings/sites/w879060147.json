@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "8 Union Lane",
+      "address": "8 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4099cd7-f545-447a-a9fa-264cea13aa3c",
+      "windows": "The central gable stands forward of the two narrow window columns. A deep dark doorway sits in a tall pale arch with keystone and projecting impost blocks."
+    }
+  ],
+  "issues": [
+    "The lawn slopes and door finish are estimates. The current hedge may extend farther along the front than this undated view shows. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-ec75711d4e04b2a2#streets-ar/union-8"
+  ]
+}

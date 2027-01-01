@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.pocock.co.uk/property/highworth-avenue-cambridge-cambridgeshire/",
+      "description": "Pocock & Shaw view across 9 Highworth Avenue, listed in August 2026. The white upper storey, canted bays, brick lower storey and small tiled skirts at 11–13 appear on the right. Exposure date unstated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/24fd05c4-98f7-4b9b-8d59-f66acd13e248",
+      "description": "Rightmove archive for 7 Highworth Avenue, listed August 2023 to May 2024. Exposure date unstated. A white upper wall, red lower brick, bay roof, tile skirt and stack are visible just beyond the main pair."
+    }
+  ],
+  "issues": [
+    "11–13 Highworth Avenue continue the canted bays of 7–9 under warmer tiles. The long unequal rear extensions follow the split in the outline. The Environment Agency 2022 samples are 5.5 m and 7.7 m. The more distant half, side entries, garden edge and extension heights are inferred from the nearer neighbour."
+  ],
+  "photoViews": [
+    "ref-f117e145e7243d29#streets-an/highworth-7"
+  ]
+}

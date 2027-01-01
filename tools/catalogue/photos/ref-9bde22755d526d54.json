@@ -1,0 +1,47 @@
+{
+  "id": "ref-9bde22755d526d54",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fdc541b3-4cf3-4441-a245-369acef2a5df",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/76f39ad45/159398531/76f39ad45c2f124f1c7e5a087a5854ca.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44b02f356eb459065e6a9bf3e54b41207e55a799b7351cfe814918f471ec9308",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-as/highworth-46": {
+      "name": "Half-timbered gable and tile porch, 46 Highworth Avenue",
+      "targets": [
+        "w166367536"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Fourteen constraints on gable, bay, door, sills and roof corners. The depth of the bay and optical centre are estimates. No exposure date found. Listing date differs from the registered sale in December 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [841.2863,-1881.0284],
+        "view": [849.7655424272145,-1888.0357138834024],
+        "heading": 50.4294,
+        "pitch": 0.0851,
+        "vfov": 63.2031,
+        "zoom": 1.247196616007309,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.255452279600501
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "194461e5b1e7c23ef487e1504b0475416dc6e268addad28d0639391e483e5eb3",
+          "elevation": 7.635452279600501
+        },
+        {
+          "version": "after",
+          "sha256": "d53275db5a1850643e5f0eb43e5fa4c6021f6c0bb7145ec1980df1a5a9053e14",
+          "elevation": 7.6354522796005,
+          "absoluteEye": 9.255452279600501
+        }
+      ]
+    }
+  }
+}

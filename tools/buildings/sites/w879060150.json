@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "9 Scotland Road",
+      "address": "9 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7c5d01b1-d87a-4bc7-9d76-aba2da0e5e54",
+      "windows": "Two stacked paired lights above a deep arch, a shorter window under the eaves and a plain end gable facing the access lane. The pale green door can be seen through the hedge."
+    }
+  ],
+  "issues": [
+    "The 15 December 2025 EXIF date and the leafy summer view of No. 7 support the mature frontage hedge. Its height, gate width and seasonal colour are estimates. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0a12cff17c026bf4#streets-aq/scotland-9",
+    "ref-d2d842d90deed344#streets-aq/scotland-3",
+    "ref-d5b8d893d88102bf#streets-aq/scotland-5",
+    "ref-e97fb44160555b02#streets-aq/scotland-7"
+  ]
+}

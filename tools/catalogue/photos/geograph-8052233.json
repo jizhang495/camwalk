@@ -1,0 +1,136 @@
+{
+  "id": "geograph-8052233",
+  "url": "https://www.geograph.org.uk/photo/8052233",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Across_the_Cam_from_Ditton_Meadows_-_geograph.org.uk_-_8052233.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-05-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "904ccfba4ab917cc0b7f7c1528e624ae6318b75129e7d553c1e9dcddd01e8404",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/Across_the_Cam_from_Ditton_Meadows_-_geograph.org.uk_-_8052233.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ai/fen-view-court": {
+      "name": "Ditton Meadows · Fen View Court",
+      "targets": [
+        "w131037271",
+        "w131037289",
+        "w131037276",
+        "w147142349"
+      ],
+      "context": [
+        "w4008177",
+        "w147142338",
+        "w147142340"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Looking north from the higher track at Ditton Meadows. Match the near timber footbridge, the pair of riverside apartment roofs and the white house beyond the willows. Bearing and position fitted to the mapped corners and both bridge ends, refining the approximate grid reference.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2816.58,-1786.17],
+        "view": [2815.313784225044,-1797.0968795916883],
+        "heading": 353.39,
+        "pitch": 0.0739,
+        "vfov": 43.9,
+        "zoom": 1.903983012955623,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.225435849279165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d32d7c54fb03447a56a7d4ebc0637630805e23b4634911928be05065be2929f",
+          "elevation": 0.6054358492791647
+        },
+        {
+          "version": "after",
+          "sha256": "f0f5a11ab465649a51b10cc875ce119804d4d1ec7cc1f532a928a23f9083efb3",
+          "elevation": 0.6054358492791647,
+          "absoluteEye": 2.225435849279165
+        }
+      ]
+    },
+    "streets-ai/fen-view-court-4x": {
+      "name": "Fen View Court · brick gables and balconies · 4×",
+      "targets": [
+        "w131037271",
+        "w131037289"
+      ],
+      "context": [
+        "w4008177",
+        "w147142349"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "Same position. Check the two high gables, lower outer wings, dark balcony rails, narrow upper windows and clipped hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2816.58,-1786.17],
+        "view": [2813.2136959359264,-1796.6422488964024],
+        "heading": 342.18,
+        "pitch": 0.067,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.225435849279165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c4f0d37853b5800bc0f70c0603c4b4d67822bb459b73d6208029c33e75c7cebe",
+          "elevation": 0.6054358492791647
+        },
+        {
+          "version": "after",
+          "sha256": "3e71ff62b69e6fa3bfc36d9e9414e827390a2d218d52125593afc75e094150ab",
+          "elevation": 0.6054358492791647,
+          "absoluteEye": 2.225435849279165
+        }
+      ]
+    },
+    "streets-ai/fen-view-house": {
+      "name": "Fen Road · white house and riverside planting · 4×",
+      "targets": [
+        "w131037276"
+      ],
+      "context": [
+        "w131037289",
+        "w147142349"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Same position. The white house and its roof panels are at the right edge of the source photograph. The eastern garden is out of frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2816.58,-1786.17],
+        "view": [2820.273584283318,-1796.5313433077968],
+        "heading": 19.62,
+        "pitch": 0.037,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 2.225435849279165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3ac55dcc4cd9ad9f540ffdfc248e86fa2485bd15232d2ff0f9a59d1d6a27b7e",
+          "elevation": 0.6054358492791647
+        },
+        {
+          "version": "after",
+          "sha256": "fe61249c917a78dccfc020fb94e4893dbe57f0e672bdfda6a8f57fa14589f926",
+          "elevation": 0.6054358492791647,
+          "absoluteEye": 2.225435849279165
+        }
+      ]
+    }
+  }
+}

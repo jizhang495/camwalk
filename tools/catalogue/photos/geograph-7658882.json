@@ -1,0 +1,92 @@
+{
+  "id": "geograph-7658882",
+  "url": "https://www.geograph.org.uk/photo/7658882",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/07/65/88/7658882_58769f23_1024x1024.jpg"
+  ],
+  "photographer": "David Smith",
+  "date": "2023-09-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "269f046e4e41cca1eb27461fbf60770e4fbfc23a7e9920e599d195d898441d86",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ae/waterstreet": {
+      "name": "Water Street towards the Green Dragon",
+      "targets": [
+        "w135978064",
+        "w135978713",
+        "w430102212",
+        "w135978717",
+        "w430102241",
+        "w43666131"
+      ],
+      "cameraBlock": "B296",
+      "fit": "estimated",
+      "note": "Look west from the far side of Water Street. Align the two roof hips, stacks and openings. Perspective fit places the camera around 15 m west of the recorded grid point. Exclude temporary scaffolding next door.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1985.27,-1574.64],
+        "view": [1974.2703069042786,-1574.72216933699],
+        "heading": 270.428,
+        "pitch": 0.17913,
+        "vfov": 57.681,
+        "zoom": 1.3934285882587831,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.344876740202313
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3365725cf755dc7687a107785ff7dbe8741d37df5e306f9567d9e42e76775d1b",
+          "elevation": 1.7248767402023129
+        },
+        {
+          "version": "after",
+          "sha256": "bca9929be881ce20efcb9e1b3f42ce0d133b0bfe301f26b12b5a3b0af5b699d6",
+          "elevation": 1.7248767402023129,
+          "absoluteEye": 3.344876740202313
+        }
+      ]
+    },
+    "streets-ae/waterstreet-4x": {
+      "name": "Water Street towards the Green Dragon · 4×",
+      "targets": [
+        "w135978713",
+        "w430102212",
+        "w135978717",
+        "w430102241"
+      ],
+      "cameraBlock": "B296",
+      "status": "Zoom control",
+      "note": "Same standing position centred on the two semi-detached pairs. Compare window divisions, paired rooflines, lintels and low garden boundaries.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1985.27,-1574.64],
+        "view": [1974.270420523344,-1574.736183869375],
+        "heading": 270.501,
+        "pitch": 0.12362,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.344876740202313
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d06a8261f04f430b07b6a6a1f737e6bcbfdcf2d6a6c79f6bfa32c2434819d5fd",
+          "elevation": 1.7248767402023129
+        },
+        {
+          "version": "after",
+          "sha256": "29a837fc5a3b1cc6e1fa543d549feb41088f91f87124da4e20718a722304e89b",
+          "elevation": 1.7248767402023129,
+          "absoluteEye": 3.344876740202313
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "94 Union Lane",
+      "address": "94 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bb2a55e7-da02-4942-b161-ace1bd2ae9af",
+      "windows": "The pale upper walls and dark slate continue the terrace. A pair of white sashes and brick arches sit above a lower light and dark door."
+    }
+  ],
+  "issues": [
+    "The view from No. 92 includes the adjoining upper façade. A car conceals most of the entrance. The garden and private rear are estimates. The broad, level rear roof in the Environment Agency data suggests a dormer."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-61621e29be686aba#streets-aw/union-92"
+  ]
+}

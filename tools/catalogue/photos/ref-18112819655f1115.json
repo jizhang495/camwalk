@@ -1,0 +1,48 @@
+{
+  "id": "ref-18112819655f1115",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b5707ffc-d0b0-4520-85fa-b0850f4f4f65",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d73170638/79115466/d7317063873ca00ccde906751e5f4122.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5a1afef6816ce3c469a73a235870218f9d6cd33891efc331aa9f3dbe24b13b2b",
+  "width": 1024,
+  "height": 679,
+  "views": {
+    "streets-an/highworth-18": {
+      "name": "The hipped roof and staggered bays at Nos. 16–18",
+      "targets": [
+        "w166367521",
+        "w166367505"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The estate listing date does not establish exposure. Lens and field of view estimated from the receding roof line.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [921.216,-1772.883],
+        "view": [931.313129922925,-1777.2473977041025],
+        "heading": 66.624,
+        "pitch": 0.092,
+        "vfov": 49.851,
+        "zoom": 1.6511398738854755,
+        "viewSize": [960,636],
+        "eyeHeight": 1.62,
+        "eyeY": 8.096786899298422
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a7b6ec45938b04ac05d3ee3aa3c6866e556c74281282b1eb4e69ac319a396316",
+          "elevation": 6.476786899298422
+        },
+        {
+          "version": "after",
+          "sha256": "8c9e24642c35bd03f5466fd642350b1f5f59f8f598026308626ed629807044ad",
+          "elevation": 6.476786899298421,
+          "absoluteEye": 8.096786899298422
+        }
+      ]
+    }
+  }
+}

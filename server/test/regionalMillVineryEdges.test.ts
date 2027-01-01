@@ -18,6 +18,7 @@ import {
   terracePiers,
   vineryRoad,
 } from '../../client/src/three/regional/millVineryEdges'
+import mosqueGarden, { pavedAreas } from '../../client/src/three/regional/places/plans/mosqueGarden'
 import { regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
 
 test('Walls and lobbies outside the mapped outlines stop a walker and never close a mapped path', () => {
@@ -33,18 +34,26 @@ test('Walls and lobbies outside the mapped outlines stop a walker and never clos
   // No way through the neighbourhood is closed by them alone.
   const near = millVineryEdges.map((e) => e.points[0])
   for (const { id, points } of region.roads) {
+    if (pavedAreas.includes(id)) {
+      assert.deepEqual(points[0], points.at(-1), id)
+      continue
+    }
+    // Follow the actual paths through all three gates, across the paved
+    // aprons and around the fountain, even beyond the last Vinery wall.
+    const throughGarden = mosqueGarden.ways.includes(id)
     for (let i = 1; i < points.length; i++) {
       const [p, q] = [points[i - 1], points[i]]
       // Most roads of the town are too far away from all of them.
       const beside = near.filter((n) =>
         n.every((v, k) => v > Math.min(p[k], q[k]) - 40.01 && v < Math.max(p[k], q[k]) + 40.01)
       )
-      if (!beside.length) continue
+      if (!throughGarden && !beside.length) continue
       const steps = Math.ceil(distance(p, q) / 0.25)
       for (let j = 0; j <= steps; j++) {
         const x = p[0] + ((q[0] - p[0]) * j) / steps,
           z = p[1] + ((q[1] - p[1]) * j) / steps
-        if (!beside.some((n) => distance(n, [x, z]) < 40) || !streetClear(x, z, 0.33, true)) continue
+        if (!throughGarden && (!beside.some((n) => distance(n, [x, z]) < 40) || !streetClear(x, z, 0.33, true)))
+          continue
         assert.ok(streetClear(x, z, 0.33), `${id} ${x} ${z}`)
       }
     }

@@ -1,0 +1,54 @@
+{
+  "id": "ref-6a0001c6b166958c",
+  "url": "https://www.rightmove.co.uk/properties/96186195",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/db499ddd2/96186195/db499ddd256dfa913c7edbd82a0a7e42.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ca06f8a4256f4edad0f15f525ce0f499c8a86e4422567865f0c3bebe6e9c70a9",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ao/chatbay": {
+      "name": "Chatsworth Avenue, hung tiles above brick bays",
+      "targets": [
+        "w1005437534",
+        "w1005437535",
+        "w1005437532"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "OpenRent 6 December 2026 listing, photograph of the maisonette with 38 on the upper boarding. Location inferred from the map pin, paired return doors and adjoining gable. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-532.727,-2145.417],
+        "view": [-523.6570471891607,-2139.193178343722],
+        "heading": 124.458,
+        "pitch": 0.06798,
+        "rollDeg": 0,
+        "vfov": 46.504,
+        "zoom": 1.7858300577568331,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6471161867976196,
+        "eyeY": 10.287
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0471257805ed70a9389be6b0282c20f792b4d0533b57343c74e111139fb2e3bd",
+          "elevation": 8.639883813202381,
+          "absoluteEye": 10.287
+        },
+        {
+          "version": "after",
+          "sha256": "c7d53cd23364581e56ff0d15432330225f74701162db804d0d1f1b2db9409a77",
+          "elevation": 8.639883813202381,
+          "absoluteEye": 10.287
+        }
+      ]
+    }
+  }
+}

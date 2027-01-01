@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928304",
+      "description": "Mapped address and footprint on w8066461."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/3TN9n1NsE0SSrC4W3t031Q.pdf#page=1",
+      "description": "Cheffins, Stanley Avenue sales particulars. The lower brick group behind the apartment range is distant in the cover photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 9 Stanley Avenue. The first of three wider plans, about 6.4 m across. The red rise beyond the apartments in the Cheffins photograph supports the step down to two storeys and a simple tiled roof.",
+    "The measured ridge is near 8.2 m. Door height, first-floor lights and planting are estimates from the street family."
+  ]
+}

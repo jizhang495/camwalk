@@ -1,0 +1,68 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Rupert Brooke",
+      "address": "2–4 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://therupertbrooke.com/",
+      "windows": "The buff-brick pub has a three-part arched window facing Broadway. The entrance is in the weatherboarded addition facing the forecourt. A glazed dining bay projects farther towards the courtyard, with a glass balustrade around the upper deck. The 3 September 2026 inspection https://ratings.food.gov.uk/business/1754134 matches pub n23719278 at 2–4 Broadway. The former Rupert Brooke Museum is a separate site."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://therupertbrooke.com/about-us/",
+      "description": "The current team took over in August 2024. The team photograph shows replacement lettering over the entrance."
+    },
+    {
+      "url": "https://therupertbrooke.com/occasions-and-events/",
+      "description": "The operator describes the upstairs function room and adjoining balcony, with a separate garden terrace."
+    },
+    {
+      "url": "https://visitsouthcambs.co.uk/hospitality/the-rupert-brooke",
+      "description": "The council gallery shows green terrace seating, potted trees, upholstered dining seats and the beer pumps."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7029488",
+      "photographer": "John Sutton",
+      "date": "2021-11-27",
+      "description": "Reverse view of the two-sided pub sign on the verge, separate from the street lamp. The board carries the current name with an illustrative emblem in the game. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6975700",
+      "photographer": "John Sutton",
+      "date": "2021-09-27",
+      "description": "View across Broadway after the forecourt walls were built. The roof outline, entrance, corner glazing and planting guide the model. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6197686",
+      "photographer": "Roger Cornfoot",
+      "date": "2019-06-22",
+      "description": "Offset glazed bay, entrance proportions, terrace parapets and timber posts before the management change. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5716435",
+      "photographer": "John Sutton",
+      "date": "2018-03-25",
+      "description": "The arched window facing Broadway, hipped roof with two stacks and lower service range behind. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The imported building had three storeys of identical windows and a closed door facing Broadway. The dated views show a lower hipped house with a single upper floor, two chimneys and a glazed addition facing the forecourt. No pub interior had been drawn.",
+    "The footprint was fitted to the Environment Agency 1 m terrain and surface returns and three dated views. The terrace and glazed bay extend several metres south of the mapped building into the area marked as parking. The rear roofs, openings and wall heights remain estimates.",
+    "The original street photographs predate the 2024 takeover. The current name replaces the earlier entrance lettering. Cladding colour, courtyard walls, planting, movable shades and furnishings may have changed.",
+    "CAMRA records the 2014 rebuilding, island bar, upper dining room and roof terrace at https://pubs.cambridge-camra.org.uk/viewnode.php?id=1749. Ground-floor circulation, river prints and table positions are inferred. The bar island and seating have solid footprints. The service range and upper function room remain closed in the game. The furnished balcony is visible from the forecourt.",
+    "The approach follows parking area w179316405 and service lane w387622976. Two tree crowns on the east edge follow the Environment Agency first returns. Stem positions, signpost, bay divisions and parked vehicles are estimates. The street lamp stands closer to the camera than in the 2021 view to keep its footing clear of the crossing."
+  ],
+  "photoViews": [
+    "geograph-5716435#grantchester-and-streets/rupert-west",
+    "geograph-6197686#grantchester-and-streets/rupert-front",
+    "geograph-6975700#grantchester-and-streets/rupert",
+    "geograph-6975700#grantchester-and-streets/rupert-4x"
+  ]
+}

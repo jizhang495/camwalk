@@ -313,6 +313,7 @@ export interface ServerEvents {
 }
 export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 export { cityBoundary, cityBounds, mapEast, withinCity, insetCityPoint } from './region'
+export { grantchesterPlace } from './grantchester'
 
 export const cityStops = {
   parade: { name: "King's Parade", x: 5.45, z: -10, yaw: 0.16, pitch: -0.025 },

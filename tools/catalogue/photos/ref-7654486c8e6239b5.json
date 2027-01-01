@@ -1,0 +1,81 @@
+{
+  "id": "ref-7654486c8e6239b5",
+  "url": "https://www.cambridgesciencecentre.org/app/uploads/2024/02/WhatsApp-Image-2023-08-25-at-08.25.10-6-e1710238658804.jpeg",
+  "aliases": [
+    "https://www.cambridgesciencecentre.org/directions/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "332641583f79e50bf5f07db4e63bfbf78fa670915704b9dc8d6a83f9193efcfc",
+  "width": 700,
+  "height": 525,
+  "views": {
+    "streets-ac/rfdrive": {
+      "name": "Science Park drive towards the gym and Trinity Centre",
+      "targets": [
+        "w48205171"
+      ],
+      "cameraBlock": "B005",
+      "fit": "historical",
+      "note": "Archival view dated August 2023 by filename only. Fit on the colonnade and roof return of the Trinity Centre. Use the gym at left for massing and plant position only, with the September 2026 source for the refit.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2000.11,-3141.72],
+        "view": [1989.5250794918422,-3138.726764654094],
+        "heading": 254.21,
+        "pitch": 0.03659,
+        "vfov": 35.6,
+        "zoom": 2.38994373560051,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.337575591653569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb836da5970a8981ecc84319dfeb11b699e2eefd54c620a8bc762183689afcaa",
+          "elevation": 3.717575591653569
+        },
+        {
+          "version": "after",
+          "sha256": "d33623b8f53e2335396b8d6f8116326ff79a098898fed469c5a5a6747a293db3",
+          "elevation": 3.717575591653569,
+          "absoluteEye": 5.337575591653569
+        }
+      ]
+    },
+    "streets-ac/rfdrive-4x": {
+      "name": "Science Park gym · service end at 4×",
+      "targets": [
+        "w48205171"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Inspect the eaves and screened plant at the north end of the gym from the same position as the directions photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2000.11,-3141.72],
+        "view": [1991.9844026127498,-3134.3055096533667],
+        "heading": 227.62,
+        "pitch": 0.0024,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.337575591653569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6343173c56deda85bd3817fe7136734c88cb623a175e37620abbf161514a2882",
+          "elevation": 3.717575591653569
+        },
+        {
+          "version": "after",
+          "sha256": "edd5906a1d53320a04c4378dd9ff8cac19fe024369ee3ba7d6a2ff52f493285c",
+          "elevation": 3.717575591653569,
+          "absoluteEye": 5.337575591653569
+        }
+      ]
+    }
+  }
+}

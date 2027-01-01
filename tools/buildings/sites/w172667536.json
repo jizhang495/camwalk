@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "15 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4ac174c-ed54-4f61-aea7-5b32d812779d",
+      "windows": "White front next to No 13, narrow upper sashes and a crested parapet to the ground-floor bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/0f35e7766/86085690/0f35e77668783e46cedbca840f714431.jpg",
+      "description": "Rightmove archive at No 17. White painted brick, parapet bays, paired blue entrances and a warm pantiled roof."
+    },
+    {
+      "url": "https://www.bluesproperty.com/assets/files/downloads/project/Hinton-Avenue_1342023.pdf#page=1",
+      "description": "Hinton Avenue sales brochure prepared in March 2023. The cover shows Nos 11 and 13 with the white pair beyond."
+    }
+  ],
+  "issues": [
+    "The buff side wall and stepped stacks remain visible beside the white frontage. The model restores the lower bay and shared roof missing in the initial view.",
+    "The garden boundary and rear roof pitch are approximate. The private entrance remains closed."
+  ],
+  "photoViews": [
+    "ref-dd26de427da7b9f4#streets-ak/hinton17",
+    "ref-dd26de427da7b9f4#streets-ak/hinton17-4x"
+  ]
+}

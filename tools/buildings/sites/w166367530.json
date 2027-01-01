@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b5707ffc-d0b0-4520-85fa-b0850f4f4f65",
+      "description": "Rightmove archive for 18 Highworth Avenue, listed March 2021 to July 2021. Exposure date unstated. Local roof pitches and driveway finishes in the same row. This is contextual evidence and does not show the subject frontage."
+    }
+  ],
+  "issues": [
+    "The broad detached outline has a lower rear addition and a small garden that stops before the footway. The Environment Agency 2022 samples are 5.6 m and 8.2 m. The hipped roof, openings, brick and render are estimates from neighbouring houses. A direct view is needed before a finer treatment."
+  ]
+}

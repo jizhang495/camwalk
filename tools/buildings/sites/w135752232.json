@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "10 and 12 Midhurst Close, Chesterton",
+      "source": "https://www.radcliffeandrust.co.uk/property/house-semi-detached-12-midhurst-close-cambridge-2/",
+      "windows": "Broad white front windows, low opening bars in the upstairs windows, narrower lights against the end wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.radcliffeandrust.co.uk/property/house-semi-detached-12-midhurst-close-cambridge-2/",
+      "description": "Radcliffe & Rust show the photovoltaic arrays, extended tiled front roof, red panelled door, recessed narrow opening and contrasting brick repairs. The primary entrance is on the extension."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s39060/App%20B%20Maps.pdf#page=52",
+      "description": "Cambridge City Council, Scotland Road play area map, page 52. Plot numbers and relative positions of the entrances."
+    }
+  ],
+  "issues": [
+    "The earlier block had grid sashes and a hip above the entire front, with no doorway or solar panels. The narrow end return is inferred from the neighbouring ridge. Rear openings and garden margins are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-91fa1f2a4b39035a#streets-ay/midhurst12"
+  ]
+}

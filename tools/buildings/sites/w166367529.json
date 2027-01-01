@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0b72a1b4-2567-4933-8e0d-f1904e881888",
+      "date": "2014-07-02",
+      "description": "Rightmove sale archive for 55 Highworth Avenue, listed July 2014. Capture date from EXIF. The adjoining house to the left has cream render, a red tiled gable, horizontal side lights and a tall pale brick stack."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 samples give 5.7 m eaves and 7.5 m at the ridge. The side gable and stack come from the adjacent driveway view. The front door, bay, garden and rear wall are inferred."
+  ]
+}

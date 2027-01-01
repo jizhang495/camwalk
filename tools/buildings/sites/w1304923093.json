@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Pizza Hut",
+      "address": "Unit 21, Cambridge Retail Park, Newmarket Road, Cambridge CB5 8WR",
+      "source": "https://cambridgeretailpark.co.uk/stores/pizza-hut/",
+      "windows": "A low red awning shelters the road windows. Clear panes and timber slats turn along the patio to the double doors facing the raised path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5869601",
+      "description": "N Chadwick, 20 April 2018, Geograph 5869601. Approach from the north-west."
+    },
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+      "description": "The June 2024 photograph of the adjacent shop at 230 Newmarket Road shows a view of the restaurant behind hedges."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5600182",
+      "description": "N Chadwick, 29 June 2017. The corner, fascia bulbs, metal rail and red and blue chairs show the car park entrance."
+    },
+    {
+      "url": "https://www.joonsquare.co.uk/fast-food/pizza-hut-cambridge-eng",
+      "description": "Joonsquare listing, undated night photograph, photographer unknown. Backs up the return glazing, illuminated fascia, red blinds and warm dining colours."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1888748/pizza-hut-cambridge",
+      "description": "Food Standards Agency inspection, 17 November 2025, confirms the trading name at Unit 21."
+    }
+  ],
+  "issues": [
+    "The street study had the entrance on Newmarket Road and an opaque zinc finish. Both views show the red shade facing the road and the actual entrance on the return. The service door, louvre, rear elevations and plant retain their earlier positions.",
+    "The business listings support current use. Blind lettering, patio layout and hedge dimensions follow older photographs. The dining room is a visual estimate, including its service line, booth layout and lighting. Doors stay closed.",
+    "The Environment Agency 2022 1 m surface composite for TL4555 gives a 4.19 m median roof above the model foundation, ranging from about 4.0 to 4.4 m between the two ends."
+  ],
+  "photoViews": [
+    "geograph-5600182#streets-au/ou04-pizzahut-return",
+    "geograph-5869601#streets-as/ou04-pizzahut",
+    "geograph-5869601#streets-as/ou04-pizzahut-4x"
+  ]
+}

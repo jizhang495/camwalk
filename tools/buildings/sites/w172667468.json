@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "5 Hinton Avenue",
+      "source": "https://democracy.cambridge.gov.uk/documents/s63911/23-02094-FUL%20-%205%20Hinton%20Avenue.pdf",
+      "windows": "Detached house on the north side of the infill plots. Pale frontage and tiled hip with an estimated entrance bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8190926",
+      "photographer": "John Sutton",
+      "date": "2025-11-10",
+      "description": "Hinton Avenue changing. The 2025 construction is later than the mapped garden gap and the height survey."
+    }
+  ],
+  "issues": [
+    "The measured roof rises to about 7.4 m over the short main block. Existing and proposed works differ in application 23/02094/FUL. The new work at the side cannot be resolved from the earlier survey.",
+    "The garden interval between 5 and 11 has changed since the 2019 flight. No surveyed outlines for the new houses were available. Keep the private door closed and review the whole group together on the next map update."
+  ]
+}

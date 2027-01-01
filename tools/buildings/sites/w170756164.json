@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3926ec1-9d23-4d9a-9362-a3d49de1123a",
+      "description": "Rightmove archive for 6 Highworth Avenue, listed October 2013 to February 2014. Exposure date unstated. The frontal view shows the recessed white garage, rounded tile-hung bay and dark hipped roof."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-june-2024",
+      "description": "Greater Cambridge Partnership project update published 9 July 2024. Street and aerial views of the completed planting and the surrounding roofs. Exposure dates unstated."
+    }
+  ],
+  "issues": [
+    "The two floors of the curved bay are separated by a band of hanging tiles. A lower garage roof drops to the left of the broad hip. The 2022 Environment Agency samples are 5.7 m and 7.2 m. The garage roof, side entry and rear wings are estimates from an older photograph."
+  ]
+}

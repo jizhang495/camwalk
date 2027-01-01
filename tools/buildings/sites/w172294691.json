@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Western half of a short gabled pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
+      "windows": "A narrow frontage above an 8.8 m deep main range. Levels along the rear fall to under 5 m beyond the end of its neighbour. The roomier windows and pale upper storey are estimates based on the range of houses along this part of the estate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

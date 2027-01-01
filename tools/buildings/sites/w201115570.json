@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Audley Cottage",
+      "address": "35 Broadway, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127784",
+      "windows": "The white brick end has a narrow diamond pane below a short casement with a projecting top light. Two pairs of diamond lights face the road. The older range has a gabled porch, dormer and canted first-floor oriel."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_on_Broadway_-_geograph.org.uk_-_8320036.jpg",
+      "photographer": "John Sutton",
+      "date": "2026-05-17",
+      "description": "From the east verge looking south. The steep end gable, black skirting, window bars, tiled dormer, porch and the end of the thatched barn line the pavement. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The early game view showed two full floors of red brick with sashes and a shallow grey hip. The May 2026 photograph shows white walls, steep weathered tiles, black trim and a much lower eave facing the road.",
+    "The listing identifies the northern brick bay as a former shop. The current photograph shows domestic windows with no shopfront or trading sign. The private house stays closed.",
+    "The heights follow the Environment Agency 1 m returns and the end gable in the photograph. The roof joints, porch depth, rear openings and oriel support are estimates. A geographically close older photograph labelled Audley Cottage shows a different facade and was excluded."
+  ],
+  "photoViews": [
+    "commons-194053646#streets-ab/broadway-verge",
+    "commons-194053646#streets-ab/broadway-verge-4x"
+  ]
+}

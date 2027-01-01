@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Dated Cottage",
+      "address": "18 Grantchester Road, Trumpington",
+      "source": "https://homes.bidwells.co.uk/properties/grantchester-road-trumpington/rps_bid-CAM240284/",
+      "windows": "The restored street front has three groups of white upper casements and one narrow light. A climbing plant runs across the render above a dark entrance, behind a clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-03.jpg",
+      "description": "Elevated view in the Bidwells gallery CAM240284 showing the lighter roof, closed door and present white frames. The property also features in the spring/summer 2026 magazine."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-26.jpg",
+      "description": "Cottage, neighbouring ridge heights, side buildings, paths and short wall at the garden gate from above."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-28.jpg",
+      "description": "Current rear view of the gault and timber-framed wing, diagonal chimney shafts and boarded studio."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant16.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "Earlier dark frames and date plaque. Retain the scale of the hedge and original silhouette but follow the more recent joinery."
+    }
+  ],
+  "issues": [
+    "The 1654 house was once divided. Nos. 16 and 18 now form one private home with no visitor route. https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+    "The earlier garden setback and roof direction were plausible. The pale renovated front, rear gable, four diagonal chimney shafts and boarded studio follow the newer Bidwells photographs. The old date plaque is absent in that view.",
+    "The Environment Agency surface survey constrains the heights. The studio footprint, planting, wicket and concealed openings are estimated. The map alignment allows for the existing north pavement. The studio and private doors stay closed."
+  ],
+  "photoViews": [
+    "ref-366997b1633db87f#streets-ae/grant18",
+    "ref-366997b1633db87f#streets-ae/grant18-4x"
+  ]
+}

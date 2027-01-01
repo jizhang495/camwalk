@@ -1,0 +1,86 @@
+{
+  "id": "ref-a6b9233ea35c0f9b",
+  "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/86b53248-dfe8-4324-9e8b-f12861d84a02/1790277613067-hh-front-elevantion1.jpeg",
+  "aliases": [
+    "https://www.trumpingtongroup.com/property/commercial/hudson-house-maris-lane-trumpington-cb2-9ff-united-kingdom",
+    "https://eprints.oxfordarchaeology.com/3143/1/CAMMLT16_Report_1919_LR_.pdf#page=19"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a80bf1b2a733499a0339362f8842c91dc2e78b2fba8b639b4fad5bf5b4acf8d7",
+  "width": 2400,
+  "height": 1800,
+  "views": {
+    "streets-v/hudsonhouse": {
+      "name": "Maris Lane offices from the north-east court",
+      "targets": [
+        "w150901466"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "The OSM name is Enterprise House. Oxford Archaeology East’s 2016 court plan places Hudson House here. The 2026 Hudson House gallery shows the same hipped roof and a view across the service lane to Bidwells. Position inferred from the corner, eaves, seven bays, entrance portico and adjacent low farm range. No tenant signs inferred.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-364.899,3409.52],
+        "view": [-373.3498729698998,3416.5615016897405],
+        "heading": 230.198,
+        "pitch": 0.0452,
+        "rollDeg": 0.032,
+        "vfov": 45.498,
+        "zoom": 1.8299567300956465,
+        "viewSize": [1440,1080],
+        "eyeHeight": 1.5816393894553116,
+        "eyeY": 13.343
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1158510b9b0217e2918eb0b9f49f1166545d8803de3bb7421363996fdd591d41",
+          "elevation": 11.761360610544688,
+          "absoluteEye": 13.343
+        },
+        {
+          "version": "after",
+          "sha256": "2a4419353951a7dd17e49bbd84296081e76ce63d67150f438b55e8e7f6ef70a3",
+          "elevation": 11.761360610544688,
+          "absoluteEye": 13.343
+        }
+      ]
+    },
+    "streets-v/hudsonhouse-4x": {
+      "name": "Maris Lane offices from the north-east court · 4×",
+      "targets": [
+        "w150901466"
+      ],
+      "cameraBlock": "B812-U1",
+      "status": "Zoom control",
+      "note": "The OSM name is Enterprise House. Oxford Archaeology East’s 2016 court plan places Hudson House here. The 2026 Hudson House gallery shows the same hipped roof and a view across the service lane to Bidwells. Position inferred from the corner, eaves, seven bays, entrance portico and adjacent low farm range. No tenant signs inferred.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-364.899,3409.52],
+        "view": [-374.7924577672301,3414.32827343316],
+        "heading": 244.08,
+        "pitch": 0.0421,
+        "rollDeg": 0.032,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1440,1080],
+        "eyeHeight": 1.5816393894553116,
+        "eyeY": 13.343
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2fe5e46d4fd4ec040a0401eb160a6be88b4eb20fd00979d985ec507c7e89e48",
+          "elevation": 11.761360610544688,
+          "absoluteEye": 13.343
+        },
+        {
+          "version": "after",
+          "sha256": "ea730b72270860420ae793261f71c31bef967de7c740f462e7d661c57a0353ab",
+          "elevation": 11.761360610544688,
+          "absoluteEye": 13.343
+        }
+      ]
+    }
+  }
+}

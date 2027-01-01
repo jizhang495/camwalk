@@ -1,0 +1,88 @@
+{
+  "id": "geograph-7353944",
+  "url": "https://www.geograph.org.uk/photo/7353944",
+  "photographer": "John Sutton",
+  "date": "2022-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "33f69342fafa9816a48976fdeee7849182bb38152a3483063bd5a3882c4cbfd9",
+  "download": "https://s0.geograph.org.uk/geophotos/07/35/39/7353944_89434e7f.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ao/newnham-grantchester-cottages": {
+      "name": "Grantchester Street from Lammas Field",
+      "targets": [
+        "w174752197"
+      ],
+      "context": [
+        "w3997797"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "North toward Barton Road in winter. Use the end cottages and chimney positions. The roadworks in the foreground were temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-493.5,924.71],
+        "view": [-493.52438222968465,913.710027022448],
+        "heading": 359.873,
+        "pitch": 0.094603,
+        "vfov": 32.3273,
+        "zoom": 2.6474248454758507,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.575163870146284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e88814fca56507682b17a95401dae972fb1e50b6343034b6e8cc2543fb6c5dc",
+          "elevation": 3.9551638701462837
+        },
+        {
+          "version": "after",
+          "sha256": "ba1e36294f45fa596aa428fbce54d498e2a6bc72c86d39d50163b7ae388f6b9b",
+          "elevation": 3.9551638701462837,
+          "absoluteEye": 5.575163870146284
+        }
+      ]
+    },
+    "streets-ao/newnham-grantchester-cottages-4x": {
+      "name": "Grantchester Street from Lammas Field · 4×",
+      "targets": [
+        "w174752197"
+      ],
+      "context": [
+        "w3997797"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "North toward Barton Road in winter. Use the end cottages and chimney positions. The roadworks in the foreground were temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-493.5,924.71],
+        "view": [-496.06341841830687,914.0128561750024],
+        "heading": 346.524,
+        "pitch": 0.167698,
+        "vfov": 8.2888,
+        "zoom": 10.589686100898508,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.575163870146284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dcaa42e5ea897be8563cfb2877df4f2635079bc09fa3b9ebc3dcab1c6742f0ee",
+          "elevation": 3.9551638701462837
+        },
+        {
+          "version": "after",
+          "sha256": "2f038088ff9cd7b59d35e4dd7d3cb149852878a68cb82c1ac72572a05746b2d3",
+          "elevation": 3.9551638701462837,
+          "absoluteEye": 5.575163870146284
+        }
+      ]
+    }
+  }
+}

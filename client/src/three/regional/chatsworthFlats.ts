@@ -1,0 +1,79 @@
+import type { BlockOptions } from './homeBlocks'
+import type { Finish } from './homeTypes'
+
+// The maisonettes either side of Chatsworth and Carisbrooke have separate
+// front and back doors in a low wing. A square bay projects through both
+// storeys and carries a strip of hanging tiles below the upper window.
+// https://www.rightmove.co.uk/properties/96186195
+// https://www.rightmove.co.uk/house-prices/details/42ca0829-d1a2-4544-8918-556ffaa74e35
+// Two existing mapped paths meet the wing. Put the doors in
+// their actual edges, so the path to the back door stays beside the wing.
+type Projection = NonNullable<BlockOptions['add']>[number]
+
+function tiledBay(middle: number, tile: Finish, rear = false): Projection {
+  const face = rear ? 2 : 0
+  return {
+    at: [middle - 1.24, middle + 1.24, rear ? 10.8 : -0.39, rear ? 11.48 : 0.12],
+    eaves: 5.37,
+    ridge: 5.37,
+    floors: 2,
+    roof: 'flat',
+    overhang: 0.045,
+    cover: 'zinc:#6b6761',
+    head: 2.37,
+    street: ['.'],
+    walls: { [face]: ['W'] },
+    sizes: { W: [2.29, 1.31, 3] },
+    finishes: { t: tile },
+    clad: { [face]: ['t', '.'], 1: ['t', '.'], 3: ['t', '.'] },
+  }
+}
+
+export function bayedMaisonettes(
+  side: 'left' | 'right',
+  front: 6 | 7,
+  width: number,
+  board: Finish,
+  tile: Finish
+): BlockOptions {
+  const left = side === 'left'
+  const back = left ? front - 6 : front - 2
+  const wing = left ? front - 3 : front - 5
+  const near = left ? front - 1 : (front + 1) % 8
+  const bayAt = left ? width - 2.13 : 2.13
+  return {
+    front,
+    roof: 'gable',
+    ridges: 'along',
+    floors: 2,
+    eaves: 5.51,
+    ridge: 7.23,
+    overhang: 0.16,
+    wall: 'brick:#9c624a',
+    cover: 'concrete:#665a49',
+    frame: '#edece1',
+    glazing: 'top',
+    sill: '#cdc9b5',
+    door: '#e6e5db',
+    gutter: '#38373a',
+    canopy: 'none',
+    finishes: { b: board },
+    sizes: { w: [1.44, 1.35, 2], s: [1.11, 0.75, 2] },
+    bars: [
+      { at: [0, width, 0, 11.1] },
+      { at: [left ? -2.32 : width - 0.26, left ? 0.23 : width + 2.31, 5.56, 9.24], eaves: 2.33, ridge: 3.53 },
+    ],
+    usual: ['.'],
+    walls: {
+      [front]: [left ? 'w.' : '.w'],
+      [back]: [left ? '.w' : 'w.'],
+      [near]: left ? ['ss.', 's..'] : ['.ss', '..s'],
+      [wing - 1]: ['.', 'd'],
+      [wing + 1]: ['.', 'd'],
+    },
+    clad: { [front]: ['bb', '..'], [back]: ['bb', '..'] },
+    add: [tiledBay(bayAt, tile), tiledBay(bayAt, tile, true)],
+    stacks: left ? [[width - 1.08, 5.56, 1]] : [],
+    paths: false,
+  }
+}

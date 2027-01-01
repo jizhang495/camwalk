@@ -1,0 +1,101 @@
+{
+  "id": "geograph-7106564",
+  "url": "https://www.geograph.org.uk/photo/7106564",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton,_St_Mary_the_Virgin_-_geograph.org.uk_-_7106564.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-02-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6908c637ca58232f847d5bfaf07352210c0ef7423ec04cf7c99278e5b16213a6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/77/Fen_Ditton%2C_St_Mary_the_Virgin_-_geograph.org.uk_-_7106564.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "streets-ag/ditton-mary-south": {
+      "name": "St Mary the Virgin and the churchyard wall from the south",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w3702278",
+        "w51044676",
+        "w1210612454",
+        "w211713396",
+        "w367700634"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Align the tower, chancel end, southern tree group and coping, using the 2024 image for the roof covering.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3547.5284,-1909.5746],
+        "view": [3545.166648916038,-1920.318069263576],
+        "heading": 347.6018,
+        "pitch": 0.031,
+        "vfov": 46.8683,
+        "zoom": 1.7702923954879526,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.589318282812835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97c700ba02b2b55df5ecc70c7485ff27ff6b039deaf8c931fb4cd7d8c8e22dd9",
+          "elevation": 4.969318282812835
+        },
+        {
+          "version": "after",
+          "sha256": "09bf4de29e887be1f1e0974cd3aadf87bdd04417b7ff1fd661ad558a834739cf",
+          "elevation": 4.969318282812835,
+          "absoluteEye": 6.589318282812835
+        }
+      ]
+    },
+    "streets-ag/ditton-mary-south-4x": {
+      "name": "St Mary’s belfry, clock and rowing eight vane · 4×",
+      "targets": [
+        "w67191891",
+        "w211713408"
+      ],
+      "context": [
+        "w3702278",
+        "w51044676",
+        "w1210612454",
+        "w211713396",
+        "w367700634"
+      ],
+      "cameraBlock": "B284",
+      "status": "Zoom control",
+      "note": "Align the tower, chancel end, southern tree group and coping, using the 2024 image for the roof covering.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3547.5284,-1909.5746],
+        "view": [3541.833863947545,-1918.9858836078447],
+        "heading": 328.8229,
+        "pitch": 0.229,
+        "vfov": 12.3691,
+        "zoom": 7.081148710182467,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.589318282812835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8f2b8ab7a85cc36bf27fe5471f53324facfb2eca65027c10c2d86b7da98cb71",
+          "elevation": 4.969318282812835
+        },
+        {
+          "version": "after",
+          "sha256": "d6253e5f2f3be45c6526bc5d44979444d906f63a97d5bd36556e4b03d3179260",
+          "elevation": 4.969318282812835,
+          "absoluteEye": 6.589318282812835
+        }
+      ]
+    }
+  }
+}

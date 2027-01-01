@@ -1,0 +1,78 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "St Mary and St Michael (Trumpington Parish Church)",
+      "address": "Grantchester Road, Trumpington",
+      "source": "https://trumpington.church/",
+      "windows": "The parish lists daytime visiting hours. Walk from Grantchester Road via w1228738782 and w1228738781, then under the west tower from w1228738780. The stairs, vestry, roof, gallery and bell chamber remain closed."
+    },
+    {
+      "name": "Tower, aisles and east end",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1081526",
+      "windows": "The list entry identifies Bath stone refacing, five bays, two outer chapels, west tower with a south-west turret, a tiled chancel and lead over the nave. Its account of the clerestory repeats the south side. The Geograph views and the parish photographs put the round lights on the road side and the narrower lancets on the south."
+    },
+    {
+      "name": "Nave, chancel and Pemberton chapel",
+      "source": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2019-ccsi-reachely-casestudy-trumpington.pdf",
+      "windows": "The REACH Ely case study shows the clear five-light east window, polychrome screen, choir stalls, pews, font and organ over the west entrance on the cover and pages 4–7. The May 2026 interior views and the parish cross-aisle picture corroborate the main elements."
+    },
+    {
+      "name": "North porch and cross aisle",
+      "source": "https://trumpington.church/reimagining/",
+      "windows": "The parish’s September 2026 project plan and December fundraising report do not establish completion of the proposed changes. The pews and organ gallery remain in place. The 2019 study mentions a ramp at the north door. The in-game north porch stays closed while its use as the regular main entrance is still proposed."
+    },
+    {
+      "name": "West entrance and organ loft",
+      "source": "https://www.trumpingtonbellringers.org.uk/",
+      "windows": "The ringers describe a loft made from the old bell frame and a locked west door during evening practice. The model represents ordinary daylight visiting hours. The open door admits visitors to the ground floor only."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/church_history_0526_eb/",
+      "photographer": "Andrew Roberts",
+      "date": "2026-05-07",
+      "description": "Edmund Brookes’s talk includes photographs of the blue-grey canted ceiling and gilded ribs, medieval glass, screen fragments and a canopied tomb seen from the nave. The talk confirms the electronic lock at the west door and supervision for roof access."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8270657",
+      "photographer": "John Sutton",
+      "date": "2026-03-14",
+      "description": "Chancel roundel, five lights, two ridge crosses, foreground wall, pier caps and shade trees along Grantchester Road."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7679981",
+      "photographer": "Chris Morgan",
+      "date": "2023-12-27",
+      "description": "North-east view across w184443573 showing the two roof finishes, north clerestory, outer chapel, yew, wall and irregular group of small memorials. Seasonal additions omitted."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7512468",
+      "photographer": "Sandy Gerrard",
+      "date": "2023-04-03",
+      "description": "South-west corner with stepped buttresses, narrower clerestory lights, closed south porch, lead covering and oblique views of both aisles."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6197961",
+      "photographer": "Roger Cornfoot",
+      "date": "2019-06-22",
+      "description": "North wall scar, corbels, relative heights of vestry, tower and north chapel, and positions of downpipes. Compared with the newer parish view from the lawn."
+    }
+  ],
+  "issues": [
+    "The baseline was a closed shell with repeated pointed windows and no distinct tower, aisles, clerestory or chancel. The Environment Agency 1 m composite TL4050 places the tower roughly 2.5 m east and 4.8 m south of the OSM projection. The walls, playable footprint and final steps of w1228738779 and w1228738780 use the measured alignment. The catalogue and map retain the surveyed outline.",
+    "Approximate elements include pier sections, steps, roof ribs, organ pipes, individual pew positions, stained glass and carved panels. The walking floor follows the terrain and the altar rail has a central gap. The side doors are closed.",
+    "The anonymous monuments, tree crowns, noticeboard and road wall are estimates. Looking west along Grantchester Road from the viewpoint of Geograph 8270657, the realigned Bakehouse w150904765 now leaves the tracery and most of the east window visible. Its timber beam still crosses the lower left lights."
+  ],
+  "photoViews": [
+    "geograph-7679981#streets-s/trumpchurch",
+    "geograph-7679981#streets-s/trumpchurch-4x",
+    "geograph-8270657#streets-s/trumpchurch-east"
+  ]
+}

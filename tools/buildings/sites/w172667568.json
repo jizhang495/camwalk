@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1–12 Lilac Court",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Three floors, red spandrel panels and two stair recesses. The name board faces Cherry Hinton Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/1653567",
+      "date": "2010-01-08",
+      "description": "North end, name board and west front."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5916077",
+      "date": "2018-09-23",
+      "description": "Entrance with shallow canopy."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/a76467125/147403388/a7646712557b382a255b655091b08083.jpg",
+      "description": "No 11 in the Rightmove archive. Red infill bands below each tall light."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    }
+  ],
+  "issues": [
+    "The existing end board, stair recesses and sequence of tall and small windows were retained. The larger panes and coloured bands follow the newer sales view.",
+    "Backs, exact grille divisions and glazing tints are estimates. The shared entrances and flats stay closed."
+  ]
+}

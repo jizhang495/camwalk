@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 74 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319545",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B271. 74 Oak Tree Avenue. Between nos. 72 and 76, maintain the 6.9 m frontage, large shared canopy and windows repeated in the upper storey. A front path reaches the door through the hedge.",
+    "The roof height follows the shared TL4555 section. Exact doorway colour and the arrangement beyond the hedge at no. 72 are not visible in the photograph."
+  ]
+}

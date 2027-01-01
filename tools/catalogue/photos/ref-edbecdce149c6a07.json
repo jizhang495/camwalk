@@ -1,0 +1,50 @@
+{
+  "id": "ref-edbecdce149c6a07",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/275c8d91-bd93-a943-b560-c40874a03ba2",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-09-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dc5b9e239af36ee495448b8814db968837d0ab29399cdbfa905588e6ee3befed",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-s/cmsentry": {
+      "name": "Pavilion A, looking north into the glass vestibule",
+      "targets": [
+        "w12861748"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "Survey photograph, individual photographer and licence unstated. Pixel 7, 24 mm equivalent, taken at 12:45 on 2 September 2024. Estimate eye 1.30 m over the stone threshold and heading from both jambs of the 98 cm automatic side door and the continuation of the timber soffit. The modeled door is held open to retain the route to the sliding inner doors.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1048.965,-673.7937],
+        "view": [-1048.7780086714397,-684.7921105325744],
+        "heading": 0.97403,
+        "pitch": -0.045,
+        "vfov": 56.69979,
+        "zoom": 1.4221126547740774,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.3530681650042649,
+        "eyeY": 5.0523
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d20dd59ca75bf5658bcdbc65dded7eb640e3d21bd8f3496f7353f9f34eb931f6",
+          "elevation": 3.699231834995735,
+          "absoluteEye": 5.0523
+        },
+        {
+          "version": "after",
+          "sha256": "876e9078e3da04a26d39c324a509177fc6a9c6e54b7141804b8881ffba806938",
+          "elevation": 3.699231834995735,
+          "absoluteEye": 5.0523
+        }
+      ]
+    }
+  }
+}

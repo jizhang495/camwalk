@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "125 High Street",
+      "address": "125 High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.rightmove.co.uk/properties/92202786",
+      "windows": "The August 2026 listing for No. 123 shows the party line, cream upper wall and broad brown casement of No. 125 behind its garden hedge. The stack is red brick. The rest of this frontage is out of frame."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface suggests a pitched roof rising towards 8 m. Align the ridge, stack and eaves with No. 123. The photograph is undated. The far hip, door, red brick ground floor and smaller upper casement are inferred from the pair. No path through the adjoining private gardens is assumed."
+  ]
+}

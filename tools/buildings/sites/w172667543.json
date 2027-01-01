@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "27 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fbcfbfc7-a905-4ea8-a854-3608693d5c0a",
+      "windows": "Northern half of the red pair. Arched fanlight, dark timber door and central shared gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The upper sash, pale head and paired timber entrances are visible beside No 29. The low bay at the left is cropped and modelled to match its neighbour.",
+    "Rear wing geometry and the greenery at the garden boundary are estimates. The private entrance remains closed."
+  ]
+}

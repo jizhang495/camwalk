@@ -1,12 +1,33 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Robert Honeycombe Building",
       "address": "Clare Hall, Herschel Road, Cambridge CB3 9AL",
       "source": "https://www.cambridge2000.com/cambridge2000/html/0009/P9212577.html",
-      "windows": "Photographs of September 2000 and October 2021 show the garden front of white brick below dark roofs."
+      "windows": "The 2021 garden views show sliding lights between mint boards and slender white balcony piers. Curtains close most of the eastern bays. The September 2000 view shows both groups of three high windows above the slates, before the trees obscured the west end."
     }
   ],
-  "issues": ["The north and west walls are estimates."],
-  "lastVerified": "2026-12-25"
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Robert_Honeycombe_Building,_Clare_Hall.jpg",
+      "photographer": "Smb1001",
+      "date": "2021-10-16",
+      "description": "Nearly square view of the garden elevation, balcony wires, climbers and lantern. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/05/Robert-Honeycombe-Building-student-gallery-and-floor-plans.pdf",
+      "description": "Clare Hall's undated gallery and plans at https://www.clarehall.cam.ac.uk/student-rooms/ show five study windows and a projecting living room facing the garden, six bays above, room dimensions and sample furnishings."
+    }
+  ],
+  "issues": [
+    "The recorded roof span and six garden bays are shorter than the mapped front. Planting covers the difference at the west end. The west and north walls, the lantern overhang and the zinc roof of the living room are estimates.",
+    "Representative desks and beds can be seen behind partly drawn curtains. The eastern rooms remain screened. The student rooms and gallery cannot be entered. The design of the gallery is described at https://www.e-architect.com/cambridge/clare-hall-west-court."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-111151589#streets-o/ou09",
+    "commons-111151589#streets-o/ou09-4x",
+    "ref-a4b32d6b8a91eb7c#clare-details/ou09-honey"
+  ]
 }

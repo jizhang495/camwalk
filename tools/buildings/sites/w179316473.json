@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "16 High Street",
+      "address": "16 High Street, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/6816798",
+      "windows": "John Sutton’s view from High Street on 24 April 2021 shows a low white return, grey door and small casement to the left of the Reading Room. The porch and side window meet the lawn wall beneath the dark roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://grantchester.org.uk/wp/wp-content/uploads/2025/01/Grantchester-Reading-Room-User-Guide.pdf#page=1",
+      "description": "The parish photograph from Vicarage Drive reveals the projecting white gable, scalloped bargeboards and two narrow windows of the neighbouring house."
+    }
+  ],
+  "issues": [
+    "The imported brick shell lacked the lower entry wing and stepped gable. The shapes and heights are estimated from the mapped outline, the photographs and the offset TL4055 ridge returns. Rear roofs and windows are approximate. The guide does not date its photograph.",
+    "The house remains closed. The model appears as a private home alongside the hall with no additional visitor destination."
+  ],
+  "photoViews": [
+    "commons-153616677#grantchester-and-streets/readingroom"
+  ]
+}

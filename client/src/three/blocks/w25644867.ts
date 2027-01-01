@@ -13,13 +13,15 @@ import type { BuildingDetail } from './types'
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=Qi3J3U2_thZeFbRhvbt4Ug&heading=138.01&pitch=7
 // https://www.greatercambridgeplanning.org/media/uxaiooz3/matter-9-cambridge-city-council-and-south-cambridgeshire-district-council.pdf#page=60
 // https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-physics-centre-for-physics-of-medicine
+// https://www.geograph.org.uk/photo/6069686 (21 February 2019, looking north-east)
 const zinc = 'metal:#525257',
   dark = 'metal:#303338',
   frame = 'metal:#b4b7b9',
   pearl = 'metal:#d9dcda',
   glazing = 'glass:#5f7985',
   west = -18.28,
-  entry = 20.841
+  // The west path w164368490 reaches the glass 55.48 m along the wall.
+  entry = 23.91
 
 // The barrel is low at the north end and highest about 47 m along. Its curve
 // follows the Environment Agency's 1 m survey, less the depth of the verge.
@@ -116,40 +118,44 @@ function roof(k: Kit, w: number, h: number) {
   cowl(k, h + rise((2 * cowlX) / w) + 0.17)
 }
 
-// Four banks of silver blades stand clear of the glazing. The lower edge
-// of each slat tips out from the uprights, leaving daylight in the gaps.
-function screen(k: Kit, x: number, roofHeight: number, top: number) {
-  const width = 1.324,
-    low = 1.272
-  k.box(x, roofHeight / 2, 0.205, 0.183, roofHeight, 0.185, dark)
-  k.box(x, roofHeight - 0.157, 0.205, 0.261, 0.279, 0.289, frame)
+// The silver screen nearly closes the intervals between the high shafts.
+// Suspend the four banks above the walk. The ground at the north end
+// of the roof is almost a metre higher than the building's floor.
+function screen(k: Kit, x: number, roofHeight: number, width: number) {
+  const low = 2.88,
+    top = Math.min(12.16 - 0.034 * x, roofHeight - 0.38),
+    front = 1.5
+  k.cyl(x, (low + roofHeight) / 2, 1.25, 0.082, 0.082, roofHeight - low, pearl, 8)
+  k.box(x, roofHeight - 0.107, 1.25, 0.176, 0.211, 0.204, dark)
   for (const s of [-1, 1]) {
-    const a = x + s * 0.556
-    k.box(a, (low + top) / 2, 0.609, 0.042, top - low + 0.048, 0.033, frame)
-    for (let j = 0; j <= 4; j++) {
-      const y = low + 0.087 + (j * (top - low - 0.174)) / 4
-      k.box(a, y, 0.317, 0.045, 0.058, 0.61, dark)
-    }
+    const a = x + s * (width / 2 - 0.086)
+    k.box(a, (low + top) / 2, front - 0.045, 0.029, top - low, 0.05, frame)
   }
+  // Keep the head-on gaps narrow. A flatter slat seen from the verge
+  // would turn edge-on near the top of the screen and disappear.
+  const blades = 32,
+    pitch = (top - low) / (4 * blades),
+    half = pitch * 0.27
+  const blade = (y: number, z: number, tint: string) =>
+    sheet(
+      k,
+      [x - width / 2, y - half, z + 0.004],
+      [x + width / 2, y - half, z + 0.004],
+      [x + width / 2, y + half, z - 0.004],
+      [x - width / 2, y + half, z - 0.004],
+      tint
+    )
+  // The lowest blades sit back against the curtain wall, leaving the
+  // pavement below the overhang clear on both sides of the entrance.
+  for (const s of [-1, 1])
+    k.box(x + s * (width / 2 - 0.086), low - 10 * pitch, 0.118, 0.022, 20 * pitch, 0.19, dark)
+  for (let i = 0; i < 20; i++) blade(low - (i + 0.5) * pitch, 0.208, 'metal:#bdb8ae')
   for (let j = 0; j < 4; j++) {
-    const base = low + (j * (top - low)) / 4,
-      d = (top - low) / 4 - 0.064,
-      blades = 19,
-      pitch = d / blades,
-      half = (0.73 * pitch) / 2
-    for (let i = 0; i < blades; i++) {
-      const y = base + pitch * i
-      if (i === 0 || i === 10) k.box(x, y, 0.624, width, 2 * half, 0.117, pearl)
-      else
-        sheet(
-          k,
-          [x - width / 2, y - half, 0.646],
-          [x + width / 2, y - half, 0.646],
-          [x + width / 2, y + half, 0.622],
-          [x - width / 2, y + half, 0.622],
-          i % 4 === 0 ? 'metal:#ede0c8' : 'metal:#f6e7d0'
-        )
-    }
+    const base = low + j * blades * pitch
+    k.box(x, base, front / 2, 0.046, 0.047, front, dark)
+    k.box(x, base, front - 0.05, width, 0.05, 0.098, frame)
+    for (let i = 0; i < blades; i++)
+      blade(base + pitch * (i + 0.5), front, i % 4 === 0 ? 'metal:#dfd9cf' : 'metal:#fff0dc')
   }
 }
 
@@ -171,7 +177,7 @@ function corridor(k: Kit, w: number, h: number) {
     )
     sheet(k, [a, 0, 0.026], [a + 0.034, 0, 0.075], [a + 0.034, height(a), 0.075], [a, height(a), 0.026], dark)
   }
-  reveal(k, west - 3.18, 6.092, 0.085, 4.21, 1.017, 0.064, frame, glazing)
+  reveal(k, west - 3.18, 6.68, 0.085, 4.21, 1.017, 0.064, frame, glazing)
   reveal(k, west - 8.304, 1.996, 0.085, 2.088, 1.681, 0.064, frame, glazing)
 
   // Fine silver structural glazing, with narrow high-level opening lights
@@ -196,10 +202,10 @@ function corridor(k: Kit, w: number, h: number) {
     if (y === 4.608 || y === 9.739) panel(k, centre, y - 0.156, 0.034, right - west, 0.231, 'glass:#374349')
   }
   for (let i = 0; i < 17; i++) {
-    const x = i < 15 ? -16.214 + i * 2.257 : 27.197 + (i - 15) * 2.771
-    screen(k, x, height(x), Math.min(12.358 + 0.343 * Math.sin(x / 13.4), height(x) - 0.35))
+    const x = i < 15 ? -13.58 + i * 2.25 : 29.3 + (i - 15) * 1.49
+    screen(k, x, height(x), i < 15 ? 2.145 : 1.39)
     if (i === 14 || i === 16) continue
-    const a = x + (i === 15 ? 1.386 : 1.127)
+    const a = x + (i === 15 ? 0.745 : 1.125)
     for (const y of [6.708, 10.803]) {
       if (y === 6.708 && i % 4 !== 1 && i !== 15) continue
       panel(k, a, y, 0.162, 2.014, 0.82, y > 8 ? pearl : dark)
@@ -233,15 +239,41 @@ function corridor(k: Kit, w: number, h: number) {
   }
 }
 
+// The wide fixed light and its smaller opening pane look into the lounge.
+// From the path the return, a pale pier and a downlight show through the
+// glazing. Keep the far wall in shadow and the door below closed.
+function loungeWindow(k: Kit, x: number, y: number, front: number, w: number, h: number) {
+  panel(k, x, y, front - 0.455, w, h, 'glass:#2c5982')
+  for (const s of [-1, 1]) {
+    k.box(x + (s * w) / 2, y, front - 0.204, 0.078, h, 0.51, pearl)
+    k.box(x, y + (s * h) / 2, front - 0.204, w, 0.07, 0.51, frame)
+  }
+  k.cyl(x - 2.32, y, front - 0.27, 0.167, 0.167, h, '#d3d2c7', 12)
+  k.cyl(x - 0.46, y + h / 2 - 0.054, front - 0.27, 0.122, 0.122, 0.048, '#e8e6d1', 12)
+  k.box(x, y, front - 0.063, w - 0.06, h - 0.05, 0.012, 'plateGlass:#95bde8')
+  k.box(x + 1.34, y, front, 0.117, h, 0.155, pearl)
+  k.box(x, y - h / 2 - 0.026, front + 0.046, w + 0.087, 0.064, 0.084, pearl)
+  k.box(x + 1.985, y + h / 2 - 0.057, front + 0.014, 1.23, 0.09, 0.095, pearl)
+  panel(k, x + 1.985, y + h / 2 - 0.065, front + 0.068, 0.65, 0.029, dark)
+}
+
 function lounge(k: Kit, x: number) {
   // Continuous flat-lock zinc around the two radiused corners. Use the
   // same profile for the soffit, courses, top and parapet, including the
   // two short returns where the side windows face along the avenue.
-  const half = 4.131,
-    radius = 1.317,
-    front = 4.127,
-    bottom = 3.237,
-    top = 11.159
+  // Surface returns fall off within two metres of the west wall. Fit
+  // the two-light opening to the photograph from the verge opposite.
+  const half = 4.48,
+    radius = 1.02,
+    front = 2.1,
+    bottom = 3.31,
+    top = 11.159,
+    course = (top - bottom) / 27,
+    light = 5.38,
+    offset = 0.25,
+    span = 2 * (half - radius),
+    left = 0.5 + (offset - light / 2) / span,
+    right = 0.5 + (offset + light / 2) / span
   const edge: [number, number][] = [[-half, 0.16]]
   for (const s of [-1, 1])
     for (let i = 0; i <= 5; i++) {
@@ -259,20 +291,23 @@ function lounge(k: Kit, x: number) {
     ]
     k.tri([x, bottom, 0.159], p(0, bottom), p(1, bottom), '#636363')
     k.tri([x, top, 0.159], p(0, top), p(1, top), zinc)
-    sheet(k, p(0, bottom), p(1, bottom), p(1, top), p(0, top), dark)
+    const face = i === 6
     for (let j = 0; j < 27; j++) {
-      const y = bottom + (j * (top - bottom)) / 27
-      sheet(
-        k,
-        p(0, y + 0.017, 0.002),
-        p(1, y + 0.017, 0.002),
-        p(1, y + 0.293, 0.002),
-        p(0, y + 0.293, 0.002),
-        ['metal:#59575d', 'metal:#57565b', 'metal:#5c595e'][j % 3]
-      )
-      if (i === 6)
-        for (let u = 0; u < 3; u++) {
-          const t = (u + 0.25 + (j % 2) * 0.49) / 3
+      const y = bottom + j * course,
+        tint = ['metal:#8c8783', 'metal:#898684', 'metal:#928e89'][j % 3]
+      const plate = (l: number, r: number) => {
+        sheet(k, p(l, y), p(r, y), p(r, y + 0.016), p(l, y + 0.016), dark)
+        sheet(k, p(l, y + 0.016), p(r, y + 0.016), p(r, y + course), p(l, y + course), tint)
+      }
+      if (face && j >= 7 && j < 12) {
+        plate(0, left)
+        plate(right, 1)
+        continue
+      }
+      plate(0, 1)
+      if (face)
+        for (let u = 0; u < 5; u++) {
+          const t = (u + 0.25 + (j % 2) * 0.49) / 5
           sheet(
             k,
             p(t, y, 0.004),
@@ -292,27 +327,28 @@ function lounge(k: Kit, x: number) {
   k.box(x + half * 0.957, top + 0.42, 0.16, 0.042, 0.846, 0.043, frame)
   for (const a of [-1.272, 0, 1.272]) k.box(x + a, top + 0.409, front * 0.957, 0.034, 0.834, 0.041, frame)
 
-  // The wider front light and its smaller opening pane share the same
-  // silver subframe. The left return has a taller square picture window.
-  const y = 6.123
-  reveal(k, x, y, front + 0.03, 4.32, 1.541, 0.097, pearl, 'glass:#556e80')
-  k.box(x + 1.008, y, front + 0.106, 0.112, 1.542, 0.129, pearl)
-  k.box(x, y, front + 0.089, 4.218, 1.393, 0.012, 'plateGlass:#c1d4dc')
-  panel(k, x - 1.632, y - 0.029, front + 0.068, 0.148, 1.329, '#7c7b71')
-  panel(k, x - 0.321, y - 0.633, front + 0.069, 1.106, 0.098, '#7a5241')
+  loungeWindow(k, x + offset, bottom + 9.5 * course, front, light, 5 * course)
   for (const s of [-1, 1])
-    k.at(x + s * half, 0, 1.478, (s * Math.PI) / 2, () => {
-      reveal(k, 0, 6.117, 0.038, s === -1 ? 2.212 : 0.929, s === -1 ? 2.358 : 1.492, 0.067, frame, glazing)
+    k.at(x + s * half, 0, 0.62, (s * Math.PI) / 2, () => {
+      reveal(k, 0, 6.117, 0.038, s === -1 ? 0.822 : 0.709, s === -1 ? 2.358 : 1.492, 0.067, frame, glazing)
     })
 }
 
 function entrance(k: Kit, x: number) {
   lounge(k, x)
-  // The white circular piers and silver automatic doors remain on the
-  // original approach. The blue departmental sign is freestanding outside.
+  // Keep the foot of each pier against the wall, clear of w164368490.
+  for (const offset of [-4.21, -2.28, 4.21]) {
+    k.cyl(x + offset, 1.64, 0.206, 0.236, 0.236, 3.34, '#e4dfcf', 12)
+    k.cyl(x + offset, 3.265, 0.206, 0.263, 0.263, 0.095, '#c7c4b7', 12)
+  }
+  for (const s of [-1, 1]) k.box(x + s * 1.791, 3.293, 1.456, 0.254, 0.05, 0.181, '#e4e1cd')
+  // The surveyed west approach sits above the median of the four corners.
+  // Keep the sill at paving level and the head clear of lettering as in 2026.
+  k.at(0, 0.384, 0, 0, () => doors(k, x))
+}
+
+function doors(k: Kit, x: number) {
   for (const s of [-1, 1]) {
-    k.cyl(x + s * 3.37, 1.608, 0.206, 0.261, 0.261, 3.267, '#d9d5c9', 12)
-    k.cyl(x + s * 3.37, 3.201, 0.206, 0.299, 0.299, 0.084, '#c7c4b7', 12)
     k.box(x + s * 1.553, 1.226, 0.229, 0.118, 2.462, 0.178, frame)
     k.box(x + s * 0.766, 1.119, 0.259, 0.057, 2.234, 0.143, pearl)
     panel(k, x + s * 0.768, 1.095, 0.191, 1.487, 2.193, 'glass:#475f62')
@@ -325,17 +361,16 @@ function entrance(k: Kit, x: number) {
     k.box(x + s * 2.461, 1.587, 0.066, 1.641, 3.166, 0.012, 'plateGlass:#b9d2d5')
     for (const y of [0.986, 1.414])
       for (let j = 0; j < 11; j++) panel(k, x + s * (0.087 + 0.13 * j), y, 0.318, 0.043, 0.026, '#d7d6cd')
-    panel(k, x + s * 0.769, 2.767, 0.182, 1.479, 0.579, 'glass:#636e68')
+    panel(k, x + s * 0.769, 2.68, 0.182, 1.479, 0.459, 'glass:#354247')
     panel(k, x + s * 0.83, 2.334, 0.376, 1.056, 0.024, '#a9a79e')
-    k.box(x + s * 1.791, 3.218, 2.814, 0.326, 0.05, 0.207, '#e4e1cd')
   }
   k.box(x, 1.097, 0.296, 0.061, 2.21, 0.091, pearl)
   k.box(x, 1.099, 0.282, 2.998, 2.21, 0.013, 'plateGlass:#c1d6dd')
   k.box(x, 2.335, 0.279, 3.208, 0.296, 0.171, pearl)
   k.box(x, 2.371, 0.404, 0.198, 0.082, 0.083, dark)
-  k.box(x, 2.812, 0.218, 0.055, 0.707, 0.077, frame)
+  k.box(x, 2.68, 0.218, 0.055, 0.49, 0.077, frame)
   k.box(x, 0.037, 0.269, 3.199, 0.078, 0.167, frame)
-  k.box(x, -0.071, 5.39, 7.89, 0.079, 10.81, 'flags:#ccc9bf')
+  k.box(x, -0.034, 0.51, 3.24, 0.109, 0.48, 'honedStone:#ccc9bf')
 }
 
 // The east wall runs from south to north, against the roof's own parameter.

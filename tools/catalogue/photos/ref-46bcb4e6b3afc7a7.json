@@ -1,0 +1,47 @@
+{
+  "id": "ref-46bcb4e6b3afc7a7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/790db828-ee54-4de3-b45a-4a15c183e839",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/36de40d89/153703769/36de40d897b9d05c2c404e0d14963eff.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b621aca5cd125e17589fdab38c600984219b0a5693e256fdea032853f3af7515",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-au/leys-16": {
+      "name": "16 Leys Road",
+      "targets": [
+        "w166367508"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "13 weighted constraints on roof and wall corners, openings or adjoining buildings. Camera, scale and roof heights estimated. Listing date does not establish capture date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [921.5807,-1998.3301],
+        "view": [929.0951132972576,-1990.2968196738818],
+        "heading": 136.9114,
+        "pitch": 0.0251,
+        "vfov": 51.451,
+        "zoom": 1.5925734536045781,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.19527700318098
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc5b2ddfb820bb79a9ecd7531d14fafbe4291dba7be4c4849a1819766f93dc98",
+          "elevation": 7.57527700318098
+        },
+        {
+          "version": "after",
+          "sha256": "4b85d77682b995a4944041300378e6ab649f25aab8573e3d4e9405ddbeae33c4",
+          "elevation": 7.575277003180979,
+          "absoluteEye": 9.19527700318098
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ref-b3e2cacabc313aa4",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "photographer": "David Butler",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7f75d961d1e32994eca5309e2897d0c7e9caa4f116795911d6254b55554687d0",
+  "width": 680,
+  "height": 453,
+  "views": {
+    "streets-ag/mlplaza": {
+      "name": "Marmalade Lane · East along the pedestrian street",
+      "targets": [
+        "w668066637",
+        "w647065055",
+        "w668066608",
+        "w668066632",
+        "w668066634",
+        "w668066635",
+        "w668066644",
+        "w668066646",
+        "w668066648",
+        "w668066650",
+        "w668066652",
+        "w668066653",
+        "w668066655",
+        "w668066657"
+      ],
+      "cameraBlock": "B008",
+      "fit": "estimated",
+      "note": "Fit to the eaves of the two rows and the apartment corner. This view records the early planting. The residents report additional furniture and garden planting since completion. Original credited in metadata. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [644.667,-3485.546],
+        "view": [655.6079587983066,-3486.6841654421733],
+        "heading": 84.061,
+        "pitch": 0.11175,
+        "vfov": 59.809,
+        "zoom": 1.334180036185036,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6527996948242176,
+        "eyeY": 8.7028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2abfa80bcf526dde98f1d3f41a028a21bad161cffb44e5ec363abfdac3a93eff",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 8.7028
+        },
+        {
+          "version": "after",
+          "sha256": "2db299e5c49d061621e48624ae2e1205e8085a2b18d843046f768c9459720056",
+          "elevation": 7.050000305175782,
+          "absoluteEye": 8.7028
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "19 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f4c9f000-79c8-4579-b599-29ca10da9aa1",
+      "windows": "The northern of two projecting gables. Dark green door and a narrow sash beside a square bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3c853a293/100448168/3c853a29347c31160ea2d56567bc27ef.jpg",
+      "description": "Rightmove archive at No 21. Projecting gables, square bays, dark and pale doors and the red pair to the south."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/0f35e7766/86085690/0f35e77668783e46cedbca840f714431.jpg",
+      "description": "Rightmove archive at No 17. White painted brick, parapet bays, paired blue entrances and a warm pantiled roof."
+    }
+  ],
+  "issues": [
+    "The adjoining photograph supplies the shared roof, buff brickwork and square bay. The former shallow hip did not reproduce the projecting gable.",
+    "The north bay is partly cropped. Its outer lights follow the southern one. The private entrance remains closed."
+  ],
+  "photoViews": [
+    "ref-eb8e1988c45c1697#streets-al/hinton21"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ref-1bcb6c84206fa5f6",
+  "url": "https://www.rightmove.co.uk/properties/172028351",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d1911b9f9/172028351/d1911b9f9f0b792806d1f0dd399e70ce.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c88a815d061aca5f7a5ac293e42e7146da2ea9b55144eb5a2c451eb16262c43",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-as/clubcourt": {
+      "name": "Chesterton High Street flats over the courtyard passage",
+      "targets": [
+        "w135762174",
+        "w273502117"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Public listing revised 5 May 2026. Capture date unknown. Fit the two jambs, white oriel, outer eaves and upper windows. A vertical perspective correction is likely. The High Street tree and two cars are framing context.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1785.375,-1576.875],
+        "view": [1790.1494013767092,-1566.9651517925813],
+        "heading": 154.276,
+        "pitch": 0.145,
+        "vfov": 44.826,
+        "zoom": 1.8604765550847047,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 4.196178810447455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0180a8dc485dbcc888e4da0ca33f70a4e22edcc45ed5d9fdb3d5bdab1c810ae2",
+          "elevation": 2.5761788104474546
+        },
+        {
+          "version": "after",
+          "sha256": "4dc6feb5879bf703a9a7ce919788cceff169bdfbf0364e2b459d6c0d690d9583",
+          "elevation": 2.5761788104474546,
+          "absoluteEye": 4.196178810447455
+        }
+      ]
+    },
+    "streets-as/clubcourt-4x": {
+      "name": "Chesterton High Street oriel and brick soldier courses at 4x",
+      "targets": [
+        "w135762174"
+      ],
+      "cameraBlock": "B291",
+      "status": "Zoom control",
+      "note": "Public listing revised 5 May 2026. Capture date unknown. Fit the two jambs, white oriel, outer eaves and upper windows. A vertical perspective correction is likely. The High Street tree and two cars are framing context.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1785.375,-1576.875],
+        "view": [1790.1494013767092,-1566.9651517925813],
+        "heading": 154.276,
+        "pitch": 0.145,
+        "vfov": 11.774,
+        "zoom": 7.44178302817711,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 4.196178810447455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2050e94fe07fc2ad51e1d745f5454ea73acdf3a4870ee5ad77a1e9b6b0d4de07",
+          "elevation": 2.5761788104474546
+        },
+        {
+          "version": "after",
+          "sha256": "a770eef1360824de01b4268e1de2ebe6479c5cfe7b994ec0876fcd231a030289",
+          "elevation": 2.5761788104474546,
+          "absoluteEye": 4.196178810447455
+        }
+      ]
+    }
+  }
+}

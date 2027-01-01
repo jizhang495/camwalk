@@ -1,0 +1,101 @@
+{
+  "id": "geograph-6413637",
+  "url": "https://www.geograph.org.uk/photo/6413637",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_off_Broadway_-_geograph.org.uk_-_6413637.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4e3197422ae3e935746373e284476c16c355469bf02ddc80d57acf1ae32d6bc3",
+  "download": "https://s0.geograph.org.uk/geophotos/06/41/36/6413637_bc0e625d.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-av/grantlodgecourt": {
+      "name": "Merton House Cottage and gate",
+      "targets": [
+        "w179316449",
+        "w179316425"
+      ],
+      "context": [
+        "w201115582",
+        "w201115579",
+        "w4159702"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "From the west footway of Broadway along the private drive towards No. 19. The small eastern porch and two house gables line up beyond the tall brick corner of the garage. The measured approach on the map lies farther south than the visible drive, so gate positions are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1623.314,2432.512],
+        "view": [-1634.1690403339153,2434.2919155454897],
+        "heading": 260.688,
+        "pitch": 0.083815,
+        "rollDeg": 1.1913,
+        "vfov": 33.2031,
+        "zoom": 2.57369289335327,
+        "viewSize": [640,640],
+        "eyeHeight": 1.8844919270276854,
+        "eyeY": 12.043
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d819fe3b2855273b94fc6f5618275b62e3c1532813788932a7eb12935913ca7a",
+          "elevation": 10.158508072972314,
+          "absoluteEye": 12.043
+        },
+        {
+          "version": "after",
+          "sha256": "57c617a863dc1383788b85edb18ff7c3c50de37cb573f58b06b7cbc824166fa1",
+          "elevation": 10.158508072972314,
+          "absoluteEye": 12.043
+        }
+      ]
+    },
+    "streets-av/grantlodgecourt-4x": {
+      "name": "Merton House Cottage and gate · 4×",
+      "targets": [
+        "w179316449",
+        "w179316425"
+      ],
+      "context": [
+        "w201115582",
+        "w201115579",
+        "w4159702"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1623.314,2432.512],
+        "view": [-1634.126959252493,2434.5318792547896],
+        "heading": 259.419,
+        "pitch": 0.106425,
+        "rollDeg": 1.1913,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,640],
+        "eyeHeight": 1.8844919270276854,
+        "eyeY": 12.043
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f97515756b46c16f305fd24242ad2bffe082c71a6991da5ce9ac11d56c35faee",
+          "elevation": 10.158508072972314,
+          "absoluteEye": 12.043
+        },
+        {
+          "version": "after",
+          "sha256": "f621f246ed90ba99661ec40dace9c0df17fd959fa0ed6f2882bd9dd3b96e7a6b",
+          "elevation": 10.158508072972314,
+          "absoluteEye": 12.043
+        }
+      ]
+    }
+  }
+}

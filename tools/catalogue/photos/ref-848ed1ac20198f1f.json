@@ -1,0 +1,55 @@
+{
+  "id": "ref-848ed1ac20198f1f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f604c22b-3784-4dbd-9236-bdb129048261",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f76d26b98/140980562/f76d26b98870e0f162ad800d66474dea.jpeg"
+  ],
+  "date": "2023-10-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "556fbed71d13f1e70dde6ed8e38063a3c7a5caccc99c084ab75ad82e1d9f20f5",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/orchardhouse27": {
+      "name": "Orchard House, eastern shops below the flats",
+      "targets": [
+        "w390229763"
+      ],
+      "context": [
+        "w23255060",
+        "w490876679",
+        "w490876680"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal. Glazed cards, salon and takeaway beneath the canopy. Checked business names separately as the 2023 barber fascia has changed. Pose fitted to wall returns, openings and Environment Agency TL4060 profiles. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.835,-3449.294],
+        "view": [62.22409833411265,-3460.1754059671916],
+        "heading": 351.579,
+        "pitch": 0.3619,
+        "rollDeg": 0,
+        "vfov": 64.88,
+        "zoom": 1.207250092487488,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7439175999164593,
+        "eyeY": 8.752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "545fb5b894b919976a7e9bf3d8b550bc9f94ae92e55dfc5e2b0565a889354b51",
+          "elevation": 7.008082400083541,
+          "absoluteEye": 8.752
+        },
+        {
+          "version": "after",
+          "sha256": "2a5c03cbd5467461b8b0cf0d44fec73b5864f19d8dab1e4053c79f3124bace9c",
+          "elevation": 7.008082400083541,
+          "absoluteEye": 8.752
+        }
+      ]
+    }
+  }
+}

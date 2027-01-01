@@ -1,0 +1,46 @@
+{
+  "frontages": [
+    {
+      "name": "Carlton Court, north block",
+      "address": "Carlton Court, Carlton Way, Cambridge CB4 2BX",
+      "source": "https://www.openstreetmap.org/way/121179191",
+      "windows": "The December 2026 outline spans about 13.9 m along the frontage. The broad yellow gable faces Carlton Way. Three storeys of brown-framed windows overlook the lawn. The translucent lean-to over the entrance follows the short paved return."
+    },
+    {
+      "name": "Carlton Court, north block roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 160 last returns above terrain within the mapped outline is 11.2 m. The main ridge is estimated at 11.43 m."
+    },
+    {
+      "name": "Northern entrance return",
+      "source": "https://www.openstreetmap.org/way/137017631",
+      "windows": "The short return reaches the door about 5.6 m from the western corner. The canopy supports stand outside the path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+      "description": "Rightmove sale archive, Carlton Court, No. 10. Photograph date unknown. View along the entrance paths. The short building has a buff gable and darker frames. A glazed canopy shelters its recessed door."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+      "description": "Rightmove sale archive, Carlton Court, No. 7. Photograph date unknown. Street view. The shared entrance to Nos. 1–6 stands behind the name board. A broad white slab shelters the outer stair to the south."
+    },
+    {
+      "url": "https://www.grayandtoynbee.com/property/34580733/cb4/cambridge/carlton-way/flat/3-bedrooms",
+      "description": "Gray & Toynbee, Carlton Way. Communal hallway with controlled access, gardens, parking and garages."
+    }
+  ],
+  "issues": [
+    "The two stair positions and openings are estimated from the published views and approach paths. Side and rear elevations have incomplete coverage. Communal doors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-cc9da93039c03d10#streets-ar/carltonnorth"
+  ]
+}

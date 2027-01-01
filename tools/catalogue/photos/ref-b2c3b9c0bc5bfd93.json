@@ -1,0 +1,51 @@
+{
+  "id": "ref-b2c3b9c0bc5bfd93",
+  "url": "https://media.onthemarket.com/properties/9892326/1357210555/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/9892326/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "55f62ef74ec36d3ceec1bb55053cbe47e218c210ff1153086c1c05e31ac7f05e",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-al/hinton286": {
+      "name": "Detached homes at 284–286 Cherry Hinton Road",
+      "targets": [
+        "w171778352",
+        "w171778369",
+        "w171778347"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "The last confirmed photographed dwelling matches the EA gable crossing a hipped roof. Check the arched entrance, pale render, timbering and garage. The foreground garden may have changed. Planning application 22/05304/FUL approves a replacement and conditions were submitted in July 2026. No photograph confirms completion. Falconhurst’s west gable is also clear beyond the garage. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2267.489,1879.875],
+        "view": [2268.7967812950164,1890.7969827908857],
+        "heading": 173.172,
+        "pitch": 0.09668,
+        "rollDeg": 0.425,
+        "vfov": 53.215,
+        "zoom": 1.5318157266552432,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.7953890815377234,
+        "eyeY": 5.67
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "29b054500decafc0f85c98d3ed87ccbae360524926838713a7c1630607e4421c",
+          "elevation": 3.8746109184622766,
+          "absoluteEye": 5.67
+        },
+        {
+          "version": "after",
+          "sha256": "6c830afb4b29655259df2eaf360508f1bdb23d6a1b257c7127ef60ee451cd48c",
+          "elevation": 3.8746109184622766,
+          "absoluteEye": 5.67
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "44 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "Wide white casements sit below the main gable. A sheltered entrance and a broad dark garage opening sit under the low northern roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 44 Sedley Taylor Road. Undated archived lead image listed beside the 12 Jan 2010 transaction. A dark-trimmed gable rises above white render. A low garage, sheltered entrance and gravel forecourt fill the northern half."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8271500",
+      "date": "2026-03-14",
+      "description": "Mr Ignavy, looking north towards the junction with Luard Road. Location and direction supply context at the northern end of the street."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "The flat street facade hid the high white gable. The old photo supplies the reveal colours and dark trims. Window groups, reveal details and planting are approximate. The private garage stays closed."
+  ]
+}

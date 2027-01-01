@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "30 Unwin Square",
+      "source": "https://street.co.uk/platform/properties/2a426272-44cf-4eb0-bd65-643357cc61f3",
+      "windows": "At the right of the photograph the sage door and timber panel reverse the order at No. 28. A slatted green seat stands in the little garden behind the broken wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The ridge is about 9.1 m in the available section. Continue the roof through both neighbours."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The seat is a movable detail. Finish colours and the back elevation are estimated. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-d5fe503f3ef2ee9d#streets-ax/unwin28"
+  ]
+}

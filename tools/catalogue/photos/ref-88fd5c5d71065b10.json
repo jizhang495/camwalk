@@ -1,0 +1,52 @@
+{
+  "id": "ref-88fd5c5d71065b10",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4d81d619-dfa6-4886-80ab-508edaab2003",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/595e0bc53/104776325/595e0bc53b7702244c9c2daa70de3a30.jpg"
+  ],
+  "photographer": "Duncan Andison",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d226a5ce593cdca6378d7f93a9227158284613ea751ffac60d5cf93720fd253",
+  "width": 1024,
+  "height": 694,
+  "views": {
+    "streets-ba/chief51b": {
+      "name": "Chieftain Way · render and cedar at 47–53",
+      "targets": [
+        "w869928327",
+        "w869928326",
+        "w869928325",
+        "w869928330"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Unaltered property photograph from the public sales archive. EXIF credits Duncan Andison, takenfromthetop.com, modification 23 September 2020. No exposure date. Fit to the doors of 49 and 51, chimney positions and raised copings. The photographer corrected verticals. The unconstrained fit intersected the opposite building, so use the opposite public pavement, a wider field and an estimated eye height. The apparent position of the foreground tree will differ. No redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [264.434523,-3484.290893],
+        "view": [265.7202704063938,-3473.3662944441285],
+        "heading": 173.287574,
+        "pitch": 0.326887,
+        "vfov": 73.152372,
+        "zoom": 1.034104328454851,
+        "viewSize": [1024,694],
+        "eyeHeight": 1.6561883948769793,
+        "eyeY": 8.835789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31d16b1b5880486ee8ab712568b26d5f7d4bd93af29f560517edc98163c33b3a",
+          "elevation": 7.179600605123021,
+          "absoluteEye": 8.835789
+        },
+        {
+          "version": "after",
+          "sha256": "48696e7ff8a0fb699e6069b02053448be28f0b1c7ca8e6b6cca90ee03ab3dfc5",
+          "elevation": 7.179600605123021,
+          "absoluteEye": 8.835789
+        }
+      ]
+    }
+  }
+}

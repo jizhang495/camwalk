@@ -1,0 +1,52 @@
+{
+  "id": "ref-52cff3e9a6e21fe1",
+  "url": "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf#page=1",
+  "aliases": [
+    "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "06663d42e42b85c08680d0f136c7071bf18f453fc8963d2fd594eb4c875597bb",
+  "width": 1456,
+  "height": 883,
+  "views": {
+    "streets-ay/midhurst4": {
+      "name": "Midhurst Close, Nos. 4 and 2",
+      "targets": [
+        "w430102373",
+        "w135752235"
+      ],
+      "context": [
+        "w4008136"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Page 1 embedded JPEG. The left gable, eaves, garage piers, party pipe and overhanging porch constrain the central view. The effective eye is about 1.5 m above this pair. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1794.063136,-1621.858033],
+        "view": [1803.8425350814268,-1626.8942372855893],
+        "heading": 62.75239499999998,
+        "pitch": 0.121275,
+        "vfov": 43.270818,
+        "zoom": 1.9345528901736888,
+        "viewSize": [960,582],
+        "eyeHeight": 1.3608915883970245,
+        "eyeY": 3.948
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "73d6473b27413e6049ba87a66c0db2d5467378f986392bee42692d7a33e46c7f",
+          "elevation": 2.5871084116029754,
+          "absoluteEye": 3.948
+        },
+        {
+          "version": "after",
+          "sha256": "2011633d902814cfea81f3320460bf17627af123dfa7471aa11c83a9fa0c9ca1",
+          "elevation": 2.5871084116029754,
+          "absoluteEye": 3.948
+        }
+      ]
+    }
+  }
+}

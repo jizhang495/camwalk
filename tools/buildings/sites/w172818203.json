@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Keelson, entrance and carport",
+      "address": "8A Hills Avenue, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0008/P8292254.html",
+      "windows": "Cambridge 2000 P8292254, 29 August 2000. The entrance wall is white painted brick below clerestory glazing. A small square light and the post bases locate the door and narrow name lettering beneath the projecting dark beams. The covered carport opens to its left."
+    },
+    {
+      "name": "Keelson, courtyard",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2003/P1139861.html",
+      "windows": "Cambridge 2000 P1139861, 13 January 2003. The glass entrance wing looks into the garden. The bedrooms have timber shutters. Compare the low step in the court with the continuous floor line behind the columns."
+    },
+    {
+      "name": "Conservation views of the side passage and living room",
+      "source": "https://www.inclume.co.uk/creations/keelson-house-cambridge",
+      "windows": "Inclume Architects, undated. The side passage has dark timber columns on tapered shoes and a tall boarded screen. The garden windows have slender dark framing, light curtains and a full-height brick stack beside the overhang. The low seating, reading lamp and curtains are approximate glimpses through glass."
+    },
+    {
+      "name": "Timber frame and sloping living room roof",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1375672",
+      "windows": "Historic England list entry 1375672 identifies the 1960–61 house, clerestory band inside and out, quarry tile floor, exposed posts and the shallow double pitch over the four garden bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency surfaces distinguish a low roof and the open court from the trees. The line of the wall is estimated from the photographs beneath the canopy. The rooms remain closed. The entrance partition, hidden elevations, plants and current garden furniture are estimates."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-2a05f81980ac2158#streets-ay/keelson-court",
+    "ref-6906f0e2bee689ec#streets-ay/keelson-entrance"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "commons-170503400",
+  "url": "https://commons.wikimedia.org/wiki/File:Corner_Shop_-_geograph.org.uk_-_7937201.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7937201"
+  ],
+  "page": 170503400,
+  "photographer": "Mr Ignavy",
+  "date": "2024-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dace6f4fd0c49dbc033b72940cf9083adf8314248bf0a7a45eaaa34e3715c9de",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Corner_Shop_-_geograph.org.uk_-_7937201.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-p/derbystores": {
+      "name": "Derby Stores and Newnham Post Office · corner from Derby Street",
+      "targets": [
+        "w504711992"
+      ],
+      "cameraBlock": "B674",
+      "fit": "estimated",
+      "note": "EXIF 35 mm equivalent, approximate 126 degree image bearing. Fitted positions of the corner, gable, terrace seam and ridge place the camera roughly 4 m north of the EXIF pin in the game. Vehicles and exact produce differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-545.82,881.12],
+        "view": [-537.1059854504497,887.8331177876024],
+        "heading": 127.61,
+        "pitch": 0.095,
+        "vfov": 40.695,
+        "zoom": 2.0690811006406893,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.889245430231097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c1fa7838a3043bd07d60d604dd2f8f82166a714ffa3c5aed14c202cdd9eaa27",
+          "elevation": 4.269245430231097
+        },
+        {
+          "version": "after",
+          "sha256": "beca22f7b4a7733be328e6eb88b52b47ea7284ec51680fe6d08109dbe738e0d8",
+          "elevation": 4.269243165254595,
+          "absoluteEye": 5.889245430231097
+        }
+      ]
+    },
+    "streets-p/derbystores-4x": {
+      "name": "Derby Stores and Newnham Post Office · corner from Derby Street · 4×",
+      "targets": [
+        "w504711992"
+      ],
+      "cameraBlock": "B674",
+      "status": "Zoom control",
+      "note": "Same point at the 4× gameplay lens. Look at the cut corner, projecting signs, notice case and screened west window.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-545.82,881.12],
+        "view": [-537.023468756642,887.7246224785847],
+        "heading": 126.9,
+        "pitch": 0.054,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.889245430231097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9401e92c9cb46b5a0c0de9ef493a8284052791333515e958c832884a7a530a36",
+          "elevation": 4.269245430231097
+        },
+        {
+          "version": "after",
+          "sha256": "ae4035edc45fc31dd55b05966838669879692b6588883872f54959fda24cdb0b",
+          "elevation": 4.269243165254595,
+          "absoluteEye": 5.889245430231097
+        }
+      ]
+    }
+  }
+}

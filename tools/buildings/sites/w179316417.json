@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Crossways",
+      "address": "1 Coton Road, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127785",
+      "windows": "The reed roof ends in a half hip over a small attic window. The listed description identifies two dormers, horizontal sliding lights and a boarded door along the cottage. A single tiled lean-to faces Coton Road. The butcher’s shop there is a former use."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_trippers_arriving_on_Coton_Road_-_geograph.org.uk_-_7198899.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-06-12",
+      "description": "Half hip, rebuilt pale stack, white attic window, round plaques and the tiled lean-to. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_November_sunlight_-_geograph.org.uk_-_7029488.jpg",
+      "photographer": "John Sutton",
+      "date": "2021-11-27",
+      "description": "From The Broadway the thatch folds over the two attic lights facing Wrights Row. A single white window faces Coton Road below the tile roof. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original view from The Broadway showed a two-storey red-brick house with a low hip. Both street views show a white cottage with a much deeper roof, a low addition and a dark plinth.",
+    "The 2022 Environment Agency roof survey gives about 6.1 m to the ridge and 7.3 m to the stack. The outline and roof returns are displaced by several metres. The model follows the mapped solid and shares the public approach to Wrights Row.",
+    "The side door and openings behind the fence are estimates. The backs, projecting bread oven and small plaques lack clear modern views. The door stays closed and there is no shop display."
+  ],
+  "photoViews": [
+    "commons-156138128#grantchester-2/wrightsrow",
+    "commons-157745156#grantchester-details/crossways",
+    "commons-157745156#grantchester-details/crossways-4x"
+  ]
+}

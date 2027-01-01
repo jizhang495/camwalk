@@ -1,0 +1,55 @@
+{
+  "id": "commons-144594726",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew_and_St_Mary,_Grantchester_-_geograph.org.uk_-_6197941.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6197941"
+  ],
+  "page": 144594726,
+  "photographer": "Roger Cornfoot",
+  "date": "2019-06-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0a75803396aab6c33bd5caba3b249e4ace0b6a16859a15c2f5566a5e85d1ac30",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Church_of_St_Andrew_and_St_Mary%2C_Grantchester_-_geograph.org.uk_-_6197941.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "grantchester/grantchurch-east": {
+      "name": "Grantchester Parish Church over Manor Farm Lodge",
+      "targets": [
+        "w34617230",
+        "w1236034509"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "North-west from the bend in Mill Way. Align both chancel crosses, the east window, bell stage and lodge ridge. The original geotag is too close to fit both buildings. The telephoto lens already approximates the 4× gameplay view. Foreground field wall and seasonal foliage uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1443.409,2838.082],
+        "view": [-1453.1985406566146,2833.0655377273924],
+        "heading": 297.132,
+        "pitch": 0.07737,
+        "rollDeg": 0.994,
+        "vfov": 20.9,
+        "zoom": 4.1603846415206815,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7817964744567956,
+        "eyeY": 9.845
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0ba66e7fa3fe6cfcb82b8ca2381988aea5200d67af9f0f9b7a605b36f94306d",
+          "elevation": 8.063203525543205,
+          "absoluteEye": 9.845
+        },
+        {
+          "version": "after",
+          "sha256": "b403fc1912cfaffafc5cd2c7945014a45dac6d85872ff205c65d5fb1e4bb01cb",
+          "elevation": 8.063197326660148,
+          "absoluteEye": 9.845
+        }
+      ]
+    }
+  }
+}

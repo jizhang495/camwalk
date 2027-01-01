@@ -3,11 +3,13 @@ import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
+import { bendWarning } from '../bendWarning'
+import { buswayBarrier } from '../buswayBarrier'
 import { dim } from '../homeFinish'
 import { roundel } from '../madingleyFurniture'
 import { bend, project, stationsOf } from '../madingleyRoad'
 import type { Place } from '../placePainters'
-import { gardenWall, sheet, type P3 } from '../placeParts'
+import { gardenWall, type P3 } from '../placeParts'
 import { roadFinish } from '../roadFinish'
 import { localFootway, roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
@@ -112,45 +114,6 @@ function busway(k: Kit, s: Section, start: number) {
   })
 }
 
-// The steel crash barrier is corrugated across its height. Align each
-// fold with the post tops on the varying bank, including at the wing.
-function shoulder(k: Kit) {
-  const [a, b] = barrier
-  const iron = 'metal:#959a9b'
-  const yaw = Math.atan2(a[1] - b[1], b[0] - a[0])
-  const row = (i: number) => {
-    const x = a[0] + ((b[0] - a[0]) * i) / 6,
-      z = a[1] + ((b[1] - a[1]) * i) / 6
-    const y = k.ground(x, z)
-    // The rear flange sits behind the beam. Only the bolt head shows
-    // between the two folds, even looking obliquely along the guard.
-    k.at(x, y, z, yaw, () => {
-      k.box(0, 0.27, 0.064, 0.095, 0.81, 0.106, 'metal:#74756e')
-      k.box(0, 0.52, 0, 0.135, 0.082, 0.058, 'metal:#7f847e')
-      k.cyl(0, 0.52, -0.043, 0.016, 0.016, 0.036, 'metal:#585b55', 6, Math.PI / 2)
-    })
-    return [
-      [0.37, 0],
-      [0.415, -0.071],
-      [0.43, -0.082],
-      [0.444, -0.079],
-      [0.52, -0.027],
-      [0.606, -0.079],
-      [0.62, -0.082],
-      [0.635, -0.071],
-      [0.69, 0],
-    ].map(([h, r]): P3 => [x + (r * (a[1] - b[1])) / 15, y + h, z + (r * (b[0] - a[0])) / 15])
-  }
-  absolute(k, () => {
-    let p = row(0)
-    for (let i = 1; i <= 6; i++) {
-      const q = row(i)
-      for (let j = 1; j < q.length; j++) sheet(k, [p[j - 1], p[j], q[j], q[j - 1]], iron)
-      p = q
-    }
-  })
-}
-
 // Concrete posts and wire on the bank, separate from the railway fence.
 function wire(k: Kit) {
   const [a, b] = fence
@@ -184,19 +147,7 @@ function warning(k: Kit, [x, z]: Vec2) {
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, -0.53, () => {
       k.cyl(0, 1.11, 0, 0.037, 0.037, 2.48, 'metal:#939997', 8)
-      for (const [r, depth, finish] of [
-        [0.43, 0.04, 'enamel:#af2623'],
-        [0.309, 0.045, '#f1f0e8'],
-      ] as const)
-        k.tri([-0.866 * r, 2.12 - r / 2, depth], [0.866 * r, 2.12 - r / 2, depth], [0, 2.12 + r, depth], finish)
-      const line: Vec2[] = [
-        [-0.06, 1.997],
-        [-0.06, 2.055],
-        [0.061, 2.132],
-        [-0.021, 2.206],
-        [-0.021, 2.256],
-      ]
-      for (let i = 1; i < line.length; i++) k.rod(...line[i - 1], 0.051, ...line[i], 0.051, 0.018, '#1d2021', 5)
+      bendWarning(k, 2.12)
     })
   )
 }
@@ -210,7 +161,7 @@ export default {
       busway(k, roadSection(route, i), distance[i] - distance[joins[1]])
   },
   *paint(k) {
-    shoulder(k)
+    buswayBarrier(k, barrier)
     yield
     wire(k)
     yield

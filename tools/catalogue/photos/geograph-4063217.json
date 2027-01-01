@@ -1,0 +1,101 @@
+{
+  "id": "geograph-4063217",
+  "url": "https://www.geograph.org.uk/photo/4063217",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Terraced_row_-_geograph.org.uk_-_4063217.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0aee26e71e5deda9b73880fac2dff5dc48f6c59f8ecc9b8afa3e7e4aa3eb14e3",
+  "download": "https://s0.geograph.org.uk/geophotos/04/06/32/4063217_11a7f964.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-ab/grantterrace": {
+      "name": "Grantchester, 21–27 High Street from the green",
+      "targets": [
+        "w1098688876",
+        "w1098688877",
+        "w1098688878",
+        "w179316444"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Facing north past the verge towards two chimney stacks, hip, paired doors and first floor sashes. Camera adjusted 6.5 m north from rounded tag, on the grass west of the lane. The 2020 view from the island confirms the roof, buff brick and hedge. Garden growth and the lane have changed since this view. Shifted half a metre off the ring seat shown in the 2026 photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1547.34,2669.12],
+        "view": [-1547.567871339353,2658.122360496329],
+        "heading": 358.813,
+        "pitch": 0.0369,
+        "rollDeg": -0.4437,
+        "vfov": 38.177,
+        "zoom": 2.2173473703292013,
+        "viewSize": [640,430],
+        "eyeHeight": 1.6303068230152107,
+        "eyeY": 13.151
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea2dc6ad224d5e127397fabc2bbee973e3c18b8b51c2a3791d55990191d9e12f",
+          "elevation": 11.52069317698479,
+          "absoluteEye": 13.151
+        },
+        {
+          "version": "after",
+          "sha256": "02eef859e0d649b1b728b2edadf23369c9730c5985e911cb8ba41b7ed360854f",
+          "elevation": 11.52069317698479,
+          "absoluteEye": 13.151
+        }
+      ]
+    },
+    "streets-ab/grantterrace-4x": {
+      "name": "Grantchester, 21–27 High Street from the green · 4×",
+      "targets": [
+        "w1098688876",
+        "w1098688877",
+        "w1098688878",
+        "w179316444"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control from the matched position. No additional photographic match. Shifted half a metre off the ring seat shown in the 2026 photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1547.34,2669.12],
+        "view": [-1547.2401685372945,2658.120453023917],
+        "heading": 0.5200000000000387,
+        "pitch": 0.046,
+        "rollDeg": -0.4437,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,430],
+        "eyeHeight": 1.6303068230152107,
+        "eyeY": 13.151
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9709158bd1481159fc1afa3fa1004e807e0d74f5540717dfbca8d91d89b331be",
+          "elevation": 11.52069317698479,
+          "absoluteEye": 13.151
+        },
+        {
+          "version": "after",
+          "sha256": "b79134e9068785c2fef2bac00dfa9fbe8e6575a83c3fe8bb4b6cd3089c1373c9",
+          "elevation": 11.52069317698479,
+          "absoluteEye": 13.151
+        }
+      ]
+    }
+  }
+}

@@ -129,7 +129,7 @@ function sail(k: Kit, bay: number, row: number, sides: ReturnType<typeof profile
   k.cyl(0, base + 0.044, foot, 0.107, 0.107, 0.088, grey, 8)
   k.rod(0, neck + 0.012, -rim, 0, neck + 0.012, rim, 0.028, grey)
   k.box(0, 2.566, foot / 2, 0.219, 0.128, 0.247, grey)
-  k.box(0, 2.551, foot / 2 + 0.198, 0.211, 0.056, 0.176, '#ebe7d6')
+  k.box(0, 2.551, foot / 2 + 0.198, 0.211, 0.056, 0.176, 'light:#ebe7d6')
 }
 
 const tyre = '#282a2c'

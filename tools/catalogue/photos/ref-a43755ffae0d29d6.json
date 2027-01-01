@@ -1,0 +1,79 @@
+{
+  "id": "ref-a43755ffae0d29d6",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P5203136o.html",
+  "date": "2023-05-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be092eeb44802aaadddabd8e9081bb48e2f9f175c404b180e65a5e0bf3f6170d",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ab/croft-east": {
+      "name": "Stephen Taylor Court east crescent, garden elevation",
+      "targets": [
+        "w997797827"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Across the south lawn towards the eastern apartment building. The shared stair screens face inwards and there is only one light in the south gable.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-807.246,870.573],
+        "view": [-799.5111149975123,862.7517754156851],
+        "heading": 44.682,
+        "pitch": 0.12755,
+        "vfov": 44.495,
+        "zoom": 1.875830536053459,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.546737284123892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f50bf1936e5973dac861eb618e15fa9855f00e54b77ec00f2d1ecf7edfd25507",
+          "elevation": 4.926737284123892
+        },
+        {
+          "version": "after",
+          "sha256": "2209e553d7e7ac5dc8aaeff03a52e119621d644b8e73c8fd19921167a586cf9d",
+          "elevation": 4.926737284123892,
+          "absoluteEye": 6.546737284123892
+        }
+      ]
+    },
+    "streets-ab/croft-east-4x": {
+      "name": "Stephen Taylor Court east crescent, garden elevation · 4×",
+      "targets": [
+        "w997797827"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Across the south lawn towards the eastern apartment building. The shared stair screens face inwards and there is only one light in the south gable.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-807.246,870.573],
+        "view": [-800.3476739497004,862.0048556440873],
+        "heading": 38.838,
+        "pitch": 0.10367,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.546737284123892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "046cf81a0247dd4cdfd95f69388a12ab15f3f19ddbbb677e4324e8a6560fcfed",
+          "elevation": 4.926737284123892
+        },
+        {
+          "version": "after",
+          "sha256": "d96d67f58de7c1201cc120db5dcab166c6fe7f3a01dd82f37faebdb74688eb6b",
+          "elevation": 4.926737284123892,
+          "absoluteEye": 6.546737284123892
+        }
+      ]
+    }
+  }
+}

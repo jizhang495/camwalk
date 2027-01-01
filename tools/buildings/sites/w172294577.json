@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Detached villa west of the corner plot",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.4%20-%2032%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The report on No. 32 documents its former side garden. The roof reaches about 9 m over an outer frontage 13 m wide including the low side wing. The rear drops towards 3.5 m."
+    },
+    {
+      "name": "A single bay beside the central entrance",
+      "address": "32 Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead image associated with the 24 July 2013 transaction. A square stone bay runs through both storeys left of the dark front door. Two sashes break the other half. The low side wing has a brown garage door, a small window under the eaves and its own slate roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Archive transaction dates do not establish when the photographs were taken. The December 2019 survey informs heights. Rear openings, garden boundaries and exact colours are estimates. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

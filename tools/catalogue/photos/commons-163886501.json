@@ -1,0 +1,96 @@
+{
+  "id": "commons-163886501",
+  "url": "https://commons.wikimedia.org/wiki/File:Bike_ride_through_Grantchester_Meadows_(1)_-_geograph.org.uk_-_7565075.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7565075"
+  ],
+  "page": 163886501,
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3ec4ff615a660cf64abec908fd793f18c0f9dc55cebf2f564294dd131dea2d52",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Bike_ride_through_Grantchester_Meadows_%281%29_-_geograph.org.uk_-_7565075.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "grantchester-3/meadowwillow": {
+      "name": "Grantchester Meadows, the willow gate on Footpath 11",
+      "targets": [
+        "w25159819"
+      ],
+      "context": [
+        "w375866505",
+        "w375866507",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "Northeast along the river path towards Newnham. The gate is visible under the willow, at the field edge of w375866505. Fit the gate posts, grass edges and the 2022 EA canopy. Estimated 6 m from the Geograph pin. Height, leaf position and species are estimates. The visitor is walking a bicycle.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1201.8,2090],
+        "view": [-1193.5589432949546,2082.7140556971503],
+        "heading": 48.52,
+        "pitch": -0.0095,
+        "vfov": 43.33,
+        "zoom": 1.9316414472674506,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 4.2718424761295415
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "05d7b8b635b639f1c1fb47ff7c4dd722007e70d602edbfdbf71f1609f91ff903",
+          "elevation": 2.6518424761295414
+        },
+        {
+          "version": "after",
+          "sha256": "9204aac7887261cc9b7871a35e7079e2b6f8e84a2f6a4a54034cde998a70713d",
+          "elevation": 2.6518477213382816,
+          "absoluteEye": 4.2718424761295415
+        }
+      ]
+    },
+    "grantchester-3/meadowwillow-4x": {
+      "name": "Grantchester Meadows, the willow gate on Footpath 11 · 4×",
+      "targets": [
+        "w25159819"
+      ],
+      "context": [
+        "w375866505",
+        "w375866507",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same position. Inspect the gate opening, the willow trunk and the low wire fence. Keep the public path clear.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1201.8,2090],
+        "view": [-1193.5882572705427,2082.6810327678554],
+        "heading": 48.29,
+        "pitch": 0.039,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 4.2718424761295415
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26b3f9e72bd678cafe0d0401a25291993aa182d6fd506f5ecbda7abd7edc91a0",
+          "elevation": 2.6518424761295414
+        },
+        {
+          "version": "after",
+          "sha256": "fff040d7ebb375608a04401d221813c6102602e9939bea98eccab41414e78077",
+          "elevation": 2.6518477213382816,
+          "absoluteEye": 4.2718424761295415
+        }
+      ]
+    }
+  }
+}

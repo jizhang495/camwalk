@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Milton Road Pharmacy",
+      "address": "123 Milton Road, Cambridge CB4 1XE",
+      "source": "https://miltonroadpharmacy.co.uk/about-us/",
+      "windows": "Shop windows beneath a pale fascia with a projecting cross. Shelves of cartons line the wall behind the till."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The Wilco end shop steps down at the corner. Brick parapets, white piers and three long lights above each shop follow the bend."
+    },
+    {
+      "url": "https://www.nhs.uk/services/pharmacy/milton-road-pharmacy/FND78",
+      "description": "NHS pharmacy listing confirms the operator and address."
+    }
+  ],
+  "issues": [
+    "The former brick shell lacked a shop door. The model follows the pharmacy use recorded on 12 August 2026. The short left turn in the frontage is straightened below the shared sign.",
+    "The cross, window screening, carton colours and counter positions are estimates. The dispensary is represented by the front sales area only. Doors remain closed."
+  ],
+  "photoViews": [
+    "geograph-6835259#streets-ae/milton-wilco",
+    "geograph-6835259#streets-ae/milton-wilco-4x"
+  ]
+}

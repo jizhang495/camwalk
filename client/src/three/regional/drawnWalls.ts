@@ -5,6 +5,41 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
+import { arburyCourtWalls } from './arburyCourtPlan'
+import { blueBallWalls } from './blueBallPlan'
+import { cavendishMoleWalls } from './cavendishMole'
+import { chestertonWmcWalls } from './chestertonWmcPlan'
+import { greenDragonWalls } from './greenDragonPlan'
+import { hardwickWalls } from './hardwickPlan'
+import { furnessWalls, keelsonWalls } from './hillsPavilions'
+import { broadwayWalls } from './places/plans/broadwayCottages'
+import { centralPassage } from './places/plans/centralAvenue'
+import { chedworthWallRings } from './places/plans/chedworthWall'
+import {
+  clubCourtPassage,
+  clubCourtRear,
+  clubCourtShop,
+  clubCourtTerrace,
+} from './places/plans/chestertonClubCourt'
+import { ferryWalls } from './places/plans/ferryLane'
+import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
+import { grantchesterWestWalls } from './places/plans/grantchesterWest'
+import { gardenWalls } from './places/plans/grantchesterGardens'
+import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
+import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { lammasEndWall } from './places/plans/lammasEnd'
+import { marmaladePassage } from './places/plans/marmaladeLane'
+import { mertonNorthWalls } from './places/plans/mertonNorth'
+import { daisyWalls } from './places/plans/mertonSouth'
+import { coopWalls } from './places/plans/newnhamCoop'
+import { orchardRoom } from './places/plans/orchardTeaGarden'
+import { pearlPassage } from './places/plans/pearlClose'
+import { rosehipPassage } from './places/plans/rosehipRoad'
+import { valesPassage } from './places/plans/valesPlace'
+import { waitroseWalls } from './places/plans/waitrose'
+import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
+import { redLionWalls } from './redLionPlan'
+import { rupertBrookeWalls } from './rupertBrookePlan'
 
 /** Lists of numbers are X and Z in metres, by turns. */
 type Walls = {
@@ -19,12 +54,76 @@ type Walls = {
   /** Width of the columns, then the middle of each. */
   columns?: number[]
   /**
-   * Underside and top of the floors over open ground, in metres above it, and the number of the cut
-   * that leaves it open. Without one the floors cover the whole outline.
+   * Underside and top of the floors over open ground, in metres above it. Use a cut index
+   * or an explicit ring for a projecting bay. Otherwise the floor covers the whole outline.
    */
-  above?: [low: number, high: number, cut?: number][]
+  above?: [low: number, high: number, outline?: number | number[]][]
 }
+// St Mary's, Fen Ditton. End the soffit on the two jambs. Extending
+// the ring to the adjacent map corners folds it back over the sill.
+const southPorch = [
+  3527.936, -1948.831, 3527.813, -1949.392, 3526.858, -1949.187, 3525.986, -1953.152, 3529.923, -1954.018,
+  3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
+]
 const walls: Record<string, Walls> = {
+  ...hardwickWalls,
+  ...broadwayWalls,
+  ...chedworthWallRings,
+  ...ferryWalls,
+  ...grantchesterBaysWalls,
+  ...grantchesterWestWalls,
+  ...gardenWalls,
+  ...hardwickWestWalls,
+  w174759673: hardwickTerraceWalls,
+  w174759668: mertonNorthWalls,
+  w175664018: daisyWalls,
+  w174752196: coopWalls,
+  w174752184: lammasEndWall,
+  w172294727: cavendishMoleWalls,
+  w135762171: chestertonWmcWalls,
+  w135762174: clubCourtPassage,
+  w135762183: clubCourtTerrace,
+  w135762179: clubCourtShop,
+  w135762185: clubCourtRear,
+  w135700039: pearlPassage,
+  w206134441: rosehipPassage,
+  w205900168: centralPassage,
+  w869928316: valesPassage,
+  w668066608: marmaladePassage,
+  w172818203: keelsonWalls,
+  w213570710: furnessWalls,
+  w135978729: bankCornerWalls,
+  w135978718: bankGableWalls,
+  // The south porch of St Mary's in Fen Ditton ends at the inner oak door.
+  w67191891: {
+    corners: 12,
+    cuts: [[2, 3, ...southPorch]],
+    above: [[2.63, 5.81, southPorch]],
+  },
+  w160135092: arburyCourtWalls,
+  // The Old Master's House porch projects into the private drive.
+  w179316424: { corners: 6, cuts: [[0, 2, -1584, 2629.83, -1582.31, 2630.96, -1581.42, 2629.64]] },
+  // The angled gable of Fen Ditton village hall spans the corner of the map outline.
+  w211713419: { corners: 6, cuts: [[0, 2]] },
+  // Splayed end of the pantiled lean-to on Fen Ditton High Street.
+  w677150663: { corners: 9, cuts: [[7, 0, 3582.568, -1920.025, 3583.839, -1918.105]] },
+  w135978066: greenDragonWalls,
+  w184443408: waitroseWalls,
+  // Grant Cottages. The mapped west wall cuts through Burnt Close.
+  // Align the end gable to the surveyed roof and keep the pavement clear.
+  w179316483: { corners: 4, cuts: [[1, 0, -1710.776, 2567.168, -1711.505, 2575.542]] },
+  w201115621: blueBallWalls,
+  w82623473: { corners: 11, cuts: [orchardRoom], above: [[2.37, 3.75, 0]] },
+  w108883430: redLionWalls,
+  w179316433: rupertBrookeWalls,
+  // The Red Bull. The mapped Barton Road elevation reaches the kerb. The
+  // recessed pub front leaves a continuous footway between the two gables.
+  w174752202: {
+    corners: 8,
+    cuts: [[4, 7, -592.21, 828.05, -612.11, 826.85]],
+    // Wall and closed gates on the private service drive to the west.
+    parts: [[-612.11, 826.85, -618.1, 826.49, -618.11, 826.68, -612.12, 827.04]],
+  },
   // The Centre for Mathematical Sciences: the map has the eaves, the walls stand 1.1 to 1.4 metres inside
   // them.
   w12861641: {
@@ -584,7 +683,11 @@ const walls: Record<string, Walls> = {
     ],
   },
   w172026859: { corners: 29, cuts: [[12, 20, 551.2, 992.85, 564.28, 991.22, 564.11, 989.38, 572.95, 988.15]] },
-  w96443894: { corners: 19, cuts: [[8, 10, 231.65, -1083.8, 201.9, -1116.3]] },
+  // Henry Giles House. The east brick return is clear of the service lane.
+  w96443894: {
+    corners: 19,
+    cuts: [[6, 10, 247.27, -1066.95, 231.51, -1083.57, 231.8, -1083.84, 201.9, -1116.3]],
+  },
   r2201037: {
     corners: 61,
     cuts: [[31, 32, 1270.61, 1737.4, 1271.48, 1736.81, 1270.32, 1733.8, 1269.25, 1733.8]],
@@ -1282,6 +1385,97 @@ const walls: Record<string, Walls> = {
   },
   // The Maxwell Centre: the sunshades on its north side start near the ground.
   w390253291: { corners: 8, cuts: [[5, 6, -1757.35, -711.45, -1804.95, -723.85]] },
+  // Churchill College Chapel. The mapped projection is an open bell canopy.
+  // Keep the recessed doors shut, with a passage between the posts and pots.
+  w148247831: {
+    corners: 20,
+    cuts: [[14, 17, -1402.33, -1143.13, -1403.74, -1143.72]],
+    parts: [
+      [-1401.2, -1142.1, -1400.97, -1142.73, -1402.27, -1143.27, -1402.53, -1142.64],
+      [-1403.95, -1143.23, -1403.68, -1143.86, -1404.8, -1144.33, -1405.06, -1143.69],
+    ],
+    columns: [0.32, -1401.13, -1145.57, -1402.84, -1146.29, -1400.6, -1145.7, -1403.13, -1146.75],
+    above: [[4.1, 4.56, 0]],
+  },
+  // Norfolk Street, Nos 4–24. The common route turns between the
+  // recessed shopfronts and the brick pier at each outer corner. Keep
+  // the glazed doors closed, including the entrances to the flats.
+  w134385096: {
+    corners: 6,
+    cuts: [
+      [
+        1, 4, 1323.98, -81.83, 1326.14, -82.31, 1326.1, -82.46, 1326.96, -82.65, 1326.99, -82.5, 1330.28,
+        -83.23,
+      ],
+    ],
+    parts: [[1324.7, -78.6, 1325.5, -78.78, 1325.4, -79.25, 1324.59, -79.07]],
+    above: [[2.667, 3.077]],
+  },
+  w134385097: {
+    corners: 6,
+    cuts: [
+      [
+        5, 4, 1330.28, -83.23, 1331.59, -83.54, 1332.46, -79.9, 1332.84, -79.99, 1332.8, -80.13, 1334.58,
+        -80.55, 1334.54, -80.71, 1335.38, -80.91, 1335.41, -80.75, 1337.3, -81.2, 1337.33, -81.06, 1338.76,
+        -81.4,
+      ],
+    ],
+    parts: [[1333.1, -77.2, 1333.9, -77.39, 1333.79, -77.86, 1332.99, -77.67]],
+    above: [[2.679, 3.089]],
+  },
+  w134385098: {
+    corners: 6,
+    cuts: [
+      [
+        5, 4, 1338.76, -81.4, 1340.1, -81.72, 1340.87, -78.41, 1341.25, -78.5, 1341.22, -78.63, 1342.11, -78.84,
+        1342.08, -79, 1342.91, -79.19, 1342.95, -79.04, 1345.72, -79.68, 1345.75, -79.55, 1346.87, -79.81,
+      ],
+    ],
+    parts: [[1341.5, -75.7, 1342.3, -75.89, 1342.19, -76.36, 1341.39, -76.17]],
+    above: [[2.685, 3.095]],
+  },
+  w134385099: {
+    corners: 6,
+    cuts: [
+      [
+        5, 4, 1346.87, -79.81, 1348.44, -80.16, 1349.1, -77.21, 1349.48, -77.3, 1349.45, -77.43, 1350.85,
+        -77.75, 1350.82, -77.91, 1351.66, -78.09, 1351.69, -77.93, 1353.96, -78.44, 1353.99, -78.3, 1355.4,
+        -78.61,
+      ],
+    ],
+    parts: [[1349.7, -74.5, 1350.5, -74.68, 1350.4, -75.15, 1349.59, -74.97]],
+    above: [[2.713, 3.123]],
+  },
+  w134385100: {
+    corners: 6,
+    cuts: [
+      [
+        5, 4, 1355.4, -78.61, 1356.86, -78.93, 1357.61, -75.52, 1357.99, -75.6, 1357.96, -75.73, 1359.67,
+        -76.11, 1359.63, -76.27, 1360.47, -76.45, 1360.51, -76.29, 1362.47, -76.72, 1362.5, -76.59, 1364.01,
+        -76.92,
+      ],
+    ],
+    parts: [
+      [1358.2, -72.8, 1359, -72.98, 1358.9, -73.45, 1358.1, -73.27],
+      [1360.86, -76.23, 1360.98, -75.65, 1362.71, -76.03, 1362.59, -76.61],
+    ],
+    above: [[2.709, 3.119]],
+  },
+  w134385101: {
+    corners: 6,
+    cuts: [
+      [
+        5, 4, 1364.01, -76.92, 1365.29, -77.19, 1365.91, -74.32, 1366.29, -74.4, 1366.26, -74.54, 1367.77,
+        -74.86, 1367.73, -75.02, 1368.57, -75.2, 1368.61, -75.04, 1370.78, -75.51, 1370.81, -75.38, 1371.91,
+        -75.62,
+      ],
+    ],
+    parts: [
+      [1366.5, -71.6, 1367.3, -71.77, 1367.2, -72.25, 1366.4, -72.07],
+      [1372.36, -72.87, 1372.5, -72.9, 1371.91, -75.62, 1371.77, -75.59],
+    ],
+    above: [[2.686, 3.096]],
+  },
 }
 const pairs = (list: number[]) =>
   Array.from({ length: list.length / 2 }, (_, i): Vec2 => [list[2 * i], list[2 * i + 1]])
@@ -1325,8 +1519,12 @@ for (const site of region.buildings) {
   const rest = [...parts.map(pairs), ...pairs(columns).map((at) => column(at, width / 2))]
   if (rest.length) drawnFloors.set(site, { solid: [...main, ...rest], ceilings: [], walks: [] })
   else drawnRings.set(site.id, main[0])
-  for (const [low, high, cut] of above) {
-    const roof = cut === undefined || !cuts ? site.points : outside(site.points, cuts[cut])
+  for (const [low, high, outline] of above) {
+    const roof = Array.isArray(outline)
+      ? pairs(outline)
+      : outline !== undefined && cuts
+        ? outside(site.points, cuts[outline])
+        : site.points
     const floor = terrainHeight(...roof[0])
     drawnCeilings.push({ roof, low: floor + low, high: floor + high })
   }

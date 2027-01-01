@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Wingate House range",
+      "source": "https://eprints.oxfordarchaeology.com/3143/1/CAMMLT16_Report_1919_LR_.pdf#page=19",
+      "windows": "The single-storey link beside the Hudson House portico leads to a taller range along the north side of the court."
+    }
+  ],
+  "issues": [
+    "Only the lower facing brick and tiled hip are visible at the edge of the estate’s Hudson House photograph. The Environment Agency survey shows a rise from about 5 m beside the entrance to roughly 7.8 m along the main roof. Windows and concealed elevations are estimates. The range remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/86b53248-dfe8-4324-9e8b-f12861d84a02/1790277613067-hh-front-elevantion1.jpeg",
+      "description": "The near roof beside the portico, seen at the right edge of the Hudson House gallery image."
+    }
+  ]
+}

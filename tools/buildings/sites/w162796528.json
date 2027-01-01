@@ -1,0 +1,64 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Alluring Nails & Tanning",
+      "address": "109 Milton Road, Cambridge CB4 1XE",
+      "source": "https://alluringnailsandtanning.co.uk/index.html",
+      "windows": "Pale nail stations and colour shelves behind the western shop window."
+    },
+    {
+      "name": "Chesterton Carpets",
+      "address": "111 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.chesterton-carpetscambridge.co.uk/our-showroom/",
+      "windows": "The showroom photos show stepped displays of timber finishes, angled carpet sample racks and a timber floor."
+    },
+    {
+      "name": "Milton House Takeaway",
+      "address": "113 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.miltonhousetakeaway.co.uk/",
+      "windows": "Two wide panes beneath a dark fascia. The counter faces the entrance."
+    },
+    {
+      "name": "The Viking",
+      "address": "115A Milton Road, Cambridge CB4 1XE",
+      "source": "https://thevikingcambridge.co.uk/Contact",
+      "windows": "White frames, blue lettering and a second sign on the red brick return. The address is 115A on the operator’s site and 115 on the map."
+    },
+    {
+      "name": "Prentis & Co",
+      "address": "115C Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.prentis.co.uk/contact-us",
+      "windows": "A small sign at the covered side entrance identifies the office farther back."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835258",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The two sets of dark timber gables flank a narrow rear drive."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+      "description": "Greater Cambridge Partnership photo published 25 March 2024. The view looks along the return from the bus stop, showing the dark roof, high chimneys and blue Viking sign."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473115",
+      "description": "Food Standards Agency listing for Milton House Takeaway."
+    }
+  ],
+  "issues": [
+    "The former continuous block hid the two pairs of timbered gables and the entrance between them. The photographs establish the oriels, the white side entrance and the low sloping roof below the Viking’s chimney. The shop names follow the operators and the June to October 2026 map records.",
+    "The displays, counter layouts and the position of the small office sign are estimates. The glass is closed, the rooms behind it are partial and the rear roof heights are uncertain. The red barriers belonged to the March 2024 works."
+  ],
+  "photoViews": [
+    "geograph-6835258#streets-ae/milton-viking",
+    "geograph-6835258#streets-ae/milton-viking-4x",
+    "ref-d5121a7ea4eae67a#streets-af/milton-viking-return"
+  ]
+}

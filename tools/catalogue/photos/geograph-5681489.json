@@ -1,0 +1,97 @@
+{
+  "id": "geograph-5681489",
+  "url": "https://www.geograph.org.uk/photo/5681489",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:The_middle_of_Grantchester_-_geograph.org.uk_-_5681489.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2018-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7852d0744f8ad952d0fc5ca509da4e76958b9964e6e0ad2884bcb8c3b466ca1b",
+  "download": "https://s0.geograph.org.uk/geophotos/05/68/14/5681489_5c3f35f9.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-af/grantside": {
+      "name": "Grantchester, distillery length from the lane",
+      "targets": [
+        "w179316467",
+        "w200837867"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking along the hedge from the lane at the east side of the distillery. The white wall fills the left edge, with a dark projecting bay above the deep hedge. The two gabled ends and clear area between them are beyond it. Street furniture and planting are not current. The small former garage roof is partly screened by the verge tree.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1540.683,2659.448],
+        "view": [-1551.6088372326442,2658.172821280853],
+        "heading": 276.657,
+        "pitch": 0.04332,
+        "rollDeg": -0.93,
+        "vfov": 45.872,
+        "zoom": 1.8133380362418094,
+        "viewSize": [640,640],
+        "eyeHeight": 1.6194083006381987,
+        "eyeY": 13.244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1713a2e8d5eeefed23801a5f101b562218387fc73faa9f71b098b39067c72ead",
+          "elevation": 11.624591699361801,
+          "absoluteEye": 13.244
+        },
+        {
+          "version": "after",
+          "sha256": "1f197a7c8fb5948bd71b2d0b5d680e15db74b3d57bbcdc4b439ea1d2854b5329",
+          "elevation": 11.624591699361801,
+          "absoluteEye": 13.244
+        }
+      ]
+    },
+    "streets-af/grantside-4x": {
+      "name": "Grantchester, distillery length from the lane · 4×",
+      "targets": [
+        "w179316467",
+        "w200837867"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1540.683,2659.448],
+        "view": [-1551.6752563915818,2659.8606735050016],
+        "heading": 267.85,
+        "pitch": 0.053,
+        "rollDeg": -0.93,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,640],
+        "eyeHeight": 1.6194083006381987,
+        "eyeY": 13.244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a9fe3f320ba233025f9db47c08101d71f3b9a1356ff33b16c45b562b76957c90",
+          "elevation": 11.624591699361801,
+          "absoluteEye": 13.244
+        },
+        {
+          "version": "after",
+          "sha256": "6f2030929c4264a48a4974674ced62d4386aca86eef82601b6ac73c9326f6c4f",
+          "elevation": 11.624591699361801,
+          "absoluteEye": 13.244
+        }
+      ]
+    }
+  }
+}

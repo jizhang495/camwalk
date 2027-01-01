@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 75 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319547",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 75 Oak Tree Avenue. The short return hip closes the six narrow homes opposite the wider row. The entrance sits beside no. 73 below a paired tiled porch.",
+    "The vegetation over the outer corner makes the precise hip difficult to read. Use the measured depth and the neighbouring height, with the hedge and door colours estimated."
+  ]
+}

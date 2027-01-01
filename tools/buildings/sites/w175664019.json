@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Waymouth Cottage",
+      "address": "5 Merton Street, Newnham, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6013654",
+      "windows": "Five upper openings beneath a turquoise cornice. The white ground floor has turquoise heads and sills and a darker central door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "Looking west along the south side. Winter view of paired doorways, circular windows and a blue plaque, then the pale house with green dressings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6504484",
+      "photographer": "John Sutton",
+      "date": "2020-06-11",
+      "description": "Looking east from Hardwick Street. The footway runs up to the front doors. The chimneys step up beyond Stanley Terrace. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The 2013 conservation appraisal spells the name Weymouth. The newer street appraisal and local history index use Waymouth. The rear openings and the door colour are estimates. https://capturingcambridge.org/projects/newnham/merton-street/",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ],
+  "photoViews": [
+    "commons-143008435#streets-ah/merton-west",
+    "commons-143008435#streets-ah/merton-west-4x",
+    "commons-143031139#streets-ah/merton-entry",
+    "commons-150536783#streets-ah/merton-east",
+    "commons-150536783#streets-ah/merton-east-4x"
+  ]
+}

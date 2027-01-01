@@ -11,7 +11,7 @@ import type { Place } from '../placePainters'
 import { along, cycleStand, glazed, hedge, pave, sheet, shrub, threshold, walls, type P3 } from '../placeParts'
 import { localFootway, roadSection } from '../roadSection'
 import { strip, thicket } from '../ruralParts'
-import plan from './plans/babbage'
+import plan, { stepsSign } from './plans/babbage'
 
 // Charles Babbage Road at J J Thomson Avenue, the slab plaza, Physics of
 // Medicine's approach and yard, and the roads of the old Cavendish site.
@@ -476,6 +476,43 @@ function handrail(k: Kit, line: Vec2[], base = 0) {
   )
 }
 
+// The bright rail rises towards the pavement, then turns back over the
+// concrete cheek. Keep both the return and the posts inside the wall.
+function stepCheek(k: Kit, line: Vec2[]) {
+  along(k, line, 4, (d) => {
+    const low = -d / 2 + 0.14,
+      high = d / 2 - 0.48
+    k.box(0, 0.082, 0, d, 0.52, 0.24, 'castConcrete:#d7cbb4')
+    for (const [x, height] of [
+      [low, 0.68],
+      [0, 0.82],
+      [high, 0.94],
+    ]) {
+      k.cyl(x, (height + 0.32) / 2, 0, 0.019, 0.019, height - 0.32, galvanised, 8)
+      k.cyl(x, 0.35, 0, 0.045, 0.045, 0.02, steel, 8)
+    }
+    for (const h of [0.94, 0.877]) {
+      // A long box follows both ends of the terrain in addition to
+      // the rise of the rail. A rigid rod would float over the low post.
+      const span = high - low
+      k.box(
+        (low + high) / 2,
+        h - 0.13,
+        0,
+        Math.hypot(span, 0.26),
+        0.034,
+        0.034,
+        steel,
+        0,
+        0,
+        Math.atan2(0.26, span)
+      )
+      k.rod(high, h, 0, high + 0.31, h, 0, 0.018, steel)
+    }
+    k.cyl(high + 0.31, 0.908, 0, 0.018, 0.018, 0.064, steel, 8)
+  })
+}
+
 function* approach(k: Kit) {
   const y = -0.012
   pave(
@@ -495,31 +532,29 @@ function* approach(k: Kit) {
     blocks
   )
   treads(k, [-1829.7, -637.26], [-1834.4, -638.4], 1.22, 8)
-  for (const name of ['steps-left', 'steps-right']) {
-    const line = wall(name)[1]
-    along(k, line, 4, (size) => k.box(0, 0.14, 0, size, 0.62, 0.24, cast))
-    handrail(k, line)
-  }
+  for (const name of ['steps-left', 'steps-right']) stepCheek(k, wall(name)[1])
   // Clipped beech keeps its dry leaves in every winter view.
   for (const name of ['beech-north', 'beech-south']) {
     const [, line, depth, height] = wall(name)
     thicket(k, [...line].reverse(), depth, height, {
-      core: ['#e0b183', '#cfa173', '#ecc094'],
-      tints: ['#ffa066', '#ff9058', '#ffb780', '#e07f4a'],
-      rough: 0.05,
-      sprays: 13,
-      size: 0.42,
+      core: ['#f09c65', '#df8b57', '#ffb47c'],
+      tints: ['#ffc28b', '#ff9863', '#ffd696', '#eb7f47'],
+      rough: 0.024,
+      sprays: 15,
+      size: 0.34,
     })
     yield
   }
   monolith(k, [-1833.43, -628.89], [-1834.37, -625.21], 1.6, 'Physics of Medicine', 'enamel:#2b3033')
   hedge(k, wall('low-sign')[1], 0.4, 0.55, '#5b7045')
-  // Blue post sign at the head of the steps, facing the shared path.
+  // Blue sign at the head of the steps, just inside the hedge line.
+  // The two lines follow the photograph from the J J Thomson verge.
   terrain(k, () =>
-    k.at(-1832.75, 0, -634.7, -1.816, () => {
-      for (const s of [-1, 1]) k.box(s * 0.48, 1.02, 0, 0.09, 2.3, 0.09, 'enamel:#1f5fa8')
-      k.box(0, 1.72, 0, 0.88, 0.8, 0.06, 'enamel:#1d4f94')
-      k.sign(0, 1.9, 0.036, 0.8, 0.2, 'Physics of Medicine', '#1d4f94', '#f2f4f4', 0, plain(0.42))
+    k.at(stepsSign[0], 0, stepsSign[1], -1.816, () => {
+      for (const s of [-1, 1]) k.cyl(s * 0.56, 0.777, 0, 0.04, 0.04, 1.706, 'enamel:#247bce', 10)
+      k.box(0, 1.31, 0, 1.095, 0.638, 0.056, 'enamel:#245caa')
+      k.sign(0, 1.48, 0.035, 0.98, 0.17, 'Cavendish Laboratory', 'transparent', '#f3f5f6', 0, plain(0.64))
+      k.sign(-0.119, 1.293, 0.035, 0.74, 0.122, 'Physics of Medicine', 'transparent', '#f3f5f6', 0, plain(0.61))
     })
   )
   // Bamboo behind the sign, then evergreens along the south wall.

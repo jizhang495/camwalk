@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Porch",
+      "address": "33 Grantchester Street, Newnham, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6017269",
+      "windows": "The Merton Street side has a high white opening behind rails, a projecting brick band, red downpipes and a covered timber gate."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6017269",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "From Grantchester Street looking over the raised table. The long return has red pipes, a high white door behind a metal guard, and a timber side gate. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The 2025 street appraisal reports replacement of the mature creeper. Model young growth on the return. Openings facing Grantchester Street and the far roof are estimates. https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=7",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ],
+  "photoViews": [
+    "commons-143031139#streets-ah/merton-entry"
+  ]
+}

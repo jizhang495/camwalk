@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "High west-facing roof slope above the side wing",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://homes.bidwells.co.uk/properties/cavendish-avenue-cambridge/rps_bid-CAM260319/",
+      "windows": "The steepest roof near the junction rises beyond 11 m. The high ridge runs back from the avenue, above a gable with paired windows. The flat stretch at about 5 m toward the west supports a lower side roof. Materials and windows are based on the red villas further west."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

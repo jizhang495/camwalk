@@ -1,0 +1,40 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Stephen Taylor Court, Building B",
+      "address": "Barton Road, Cambridge",
+      "source": "https://cambridge2000.com/cambridge2000/html/2023/P5203136o.html",
+      "windows": "Two dark entrances below screens of perforated gault brick face the garden. A single attic light breaks the otherwise plain south gable. The street gable has a deep upper bay in timber."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridge2000.com/cambridge2000/html/2023/P5203136o.html",
+      "date": "2023-05-20",
+      "description": "The eastern apartment block seen from the southwest. The dormer rhythm, stair screens and small planted edge are clear."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+      "photographer": "James Newton",
+      "description": "June 2023 publication. A view along Barton Road shows the northern oriel and rooflights. The apartment interior photograph and FCBStudios' A and B floor plans inform the living space."
+    },
+    {
+      "url": "https://fcbstudios.com/projects/stephen-taylor-court-kings-cambridge",
+      "description": "The architects describe the completed college development and the three terraces surrounding the open garden."
+    },
+    {
+      "url": "https://www.dreadnought-tiles.co.uk/Stephens-Taylor-Court-Kings-College-Cambridge1",
+      "description": "Dreadnought's case study identifies the handmade blue roof tiles and the use of quarry tiles in the reveals and window panels."
+    }
+  ],
+  "issues": [
+    "The curve follows the three straight segments of the mapped footprint. The outer wall, rooflights and planting are estimates.",
+    "The sitting room is representative of the paired apartment buildings. Furnishings are seen only from outside and remain private."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-a43755ffae0d29d6#streets-ab/croft-east",
+    "ref-a43755ffae0d29d6#streets-ab/croft-east-4x"
+  ]
+}

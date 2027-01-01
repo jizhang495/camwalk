@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "42 Scotland Road",
+      "address": "42 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.openstreetmap.org/way/430251604",
+      "windows": "The left house shares its southwest wall with No. 40. The two-storey bay, small upper casement and outer entrance use the proportions of the group at Nos. 36 and 38."
+    }
+  ],
+  "issues": [
+    "A shallow recess leaves room for the approach at the free end of the pair. Its depth, exposed brick, driveway finish and door colour are estimates. The EA TL4555 ridge near 7.6 m is shared with No. 40. No dated close view of this house was found."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

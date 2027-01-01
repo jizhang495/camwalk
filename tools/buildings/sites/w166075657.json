@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road, detached house northeast of 53",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Heights in TL4555 show a ridge around 7.9 m across the main block and an 8.2 m return running along the deeper wing. The gable follows the mapped roof form. Retain the pale render, narrow upper divisions and dark door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+      "description": "This 2019 brochure photograph of the southwesterly neighbour shows the planted gap, timber fencing and gravel drive beside the house."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-february-2024",
+      "description": "The February 2024 works update provides street context towards Gilbert Road. It does not show this front door."
+    }
+  ],
+  "issues": [
+    "The previous single hip concealed the high rear wing. No current photograph of the full frontage was located. The small projecting bay, opening positions, low garden wall and dark slate finish are inferred from the footprint, local heights and nearby houses."
+  ]
+}

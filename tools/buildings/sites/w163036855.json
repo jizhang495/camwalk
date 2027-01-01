@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "44 Tavistock Road",
+      "address": "44 Tavistock Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/decc614f-0d23-4f00-9d20-e419b851c57e",
+      "windows": "The 2023 listing shows a low white frontage stepping up to dark vertical boarding at the right. A narrow letterbox-height light sits beside the pale front door. A single blue garage shutter closes the return and the long dormer stops before the brick gable."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main crest reaches 6.9 m. Returns over the right-hand part of the outline fall to about 2.5 m, consistent with the integral garage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Door openings and garage dimensions follow the skew survey. The front slope simplifies the small change of pitch at the end and the planting and rear finish are estimated."
+  ],
+  "photoViews": [
+    "ref-e9d09fdc37ab4f38#streets-al/tav44"
+  ]
+}

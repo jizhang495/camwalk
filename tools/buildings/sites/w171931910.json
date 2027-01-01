@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Warehouse Indoor Skatepark",
+      "address": "3 Coldham’s Lane, Cambridge CB1 3EP",
+      "source": "https://cam-skate.co.uk/visit/",
+      "windows": "Five pairs of office windows face the street. Each upper window has a high transom above an inset dark brick panel. The side door opens towards the route from Henley Way."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8157963",
+      "description": "Hugh Venables, Geograph 8157963, 25 August 2021, CC BY-SA 2.0. The brick street office, sill spacing, alternating inset panels, edge flashing and galvanized fence predate the skatepark."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7928861",
+      "description": "Hugh Venables, Geograph 7928861, 21 August 2024, CC BY-SA 2.0. The side of the office has paired shutters with short hoods. The light metal-clad shed has a blue-edged gable, small personnel door and side loading bay. Two cars, lamp columns and fence positions are estimated from this and the 2021 view."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB254CPA23366/3-5%20Coldhams%20Lane.pdf#page=2",
+      "description": "Savills particulars, January 2019. Two storeys of office space, about 76 m² at ground level, adjoining steel-framed sheds with 3.95 m minimum eaves and three roller shutters."
+    },
+    {
+      "url": "https://cam-skate.co.uk/visit/",
+      "description": "Cam Skate visitor information. The Henley Way approach, a ramp and a room with warm bulbs, long benches, blue doors and a wood-faced reception counter are shown or described."
+    },
+    {
+      "url": "https://cam-skate.co.uk/about/story/",
+      "description": "Operator history of the conversion of 3 Coldham’s Lane to an indoor skatepark."
+    },
+    {
+      "url": "https://www.railpencambridge.com/",
+      "description": "Railpen describes a future retail use at 3–5 Coldhams Lane. No completed conversion assumed."
+    }
+  ],
+  "issues": [
+    "The earlier one-storey street entrance contradicted the brick office photograph. The paired sheds are retained and the door is aligned with the mapped end of w1321885376 on the side.",
+    "The dark interior seen through the street windows is an estimate of reception. Door finish, sign, ramp, counter placement, hidden service bays and gaps in the fence are inferred. The skating sheds stay closed.",
+    "The Environment Agency 2022 1 m surface composite, TL4555, shows two low ridges at about 5.5 m and a flat office roof at 5.6 m over the model foundation. The office parapet is based on the street photograph."
+  ],
+  "photoViews": [
+    "geograph-7928861#streets-ay/ou04-henley-approach",
+    "geograph-7928861#streets-ay/ou04-henley-approach-4x",
+    "geograph-8157963#streets-aw/ou04-coldhams-hall"
+  ]
+}

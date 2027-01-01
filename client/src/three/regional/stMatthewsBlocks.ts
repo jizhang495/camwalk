@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import {
+  along,
   door as leaf,
   eavesBoard,
   lights,
@@ -15,7 +16,7 @@ import {
   type Opening,
   type Site,
 } from './gwydirParts'
-import { coat, dim, sheet, type Coat } from './homeFinish'
+import { coat, sheet, type Coat } from './homeFinish'
 import { carlowSteps } from './stMatthewsBlocksPlan'
 import { garageDoor } from './placeParts'
 import { lid } from './sturtonParts'
@@ -222,57 +223,127 @@ const pale: Bands = [
     [0.3, coat('gault:#a6937a')],
     [99, coat('gault:#c6b08a')],
   ],
-  tile = coat('concrete:#5a4b43'),
+  tile = coat('concrete:#5c5a59'),
   brown = '#4b382c'
 
-/** One of the homes north of Norfolk Street. `last` has its east side open to the garden. */
-export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
+// Mr Ignavy's April 2026 view across Norfolk Street shows a full-height
+// blank brick bay, with the balcony and upper windows grouped on the right.
+// The narrow stack of windows beside it is in the next outline's west strip.
+// https://www.geograph.org.uk/photo/8298170
+const paradeBrick: Bands = [[99, coat('gault:#8e754f:#8d7e66:0.96')]]
+const whiteFrame = '#ebe9e2'
+function balcony(k: Kit, s: Site, houseNumber: number, eaves: number) {
+  const [a, b] = [s.ring[2], s.ring[3]]
+  const x = 4.492,
+    w = 1.933,
+    l = x - w / 2
+  const lower = opening(x, w, 3.155, 5.129, 0.955, '#d7d2c3')
+  const upper = opening(x, w, 5.305, 7.29, 0.312, '#d7d2c3')
+  wall(k, s, a, b, { base: 3.08, tops: eaves, bands: paradeBrick, ops: [lower, upper] })
+  lights(k, lower, {
+    frame: whiteFrame,
+    parts: 2,
+    glass: houseNumber === 12 ? 'glass:#354147' : 'glass:#4e5354',
+  })
+  lights(k, upper, {
+    frame: whiteFrame,
+    parts: 2,
+    transom: 6.248,
+    glass: houseNumber === 8 ? 'glass:#848482' : 'glass:#66747a',
+  })
+  k.box(x, 5.215, -0.132, w + 0.024, 0.189, 0.369, whiteFrame)
+  k.box(x, 3.103, -0.361, w + 0.175, 0.166, 1.025, '#95887a')
+  k.box(x, 4.123, 0.055, w, 0.032, 0.042, whiteFrame)
+  k.box(x, 3.205, 0.055, w, 0.039, 0.042, black)
+  for (let j = 0; j <= 13; j++)
+    k.box(l + 0.025 + (j * (w - 0.05)) / 13, 3.66, 0.055, 0.019, 0.926, 0.021, whiteFrame)
+  // Rush screens, hanging pots and small dishes distinguish the first three homes.
+  if (houseNumber === 4 || houseNumber === 12) {
+    const y = houseNumber === 4 ? 3.71 : 3.61
+    k.box(x, y, -0.007, w - 0.062, 0.847, 0.035, '#756557')
+    for (let j = 0; j < 38; j++)
+      k.box(l + 0.063 + j * 0.049, y, 0.017, 0.014, 0.863, 0.014, j % 3 ? '#94816a' : '#aa9577')
+  }
+  if (houseNumber === 12)
+    for (let i = 0; i < 7; i++) {
+      const u = x + (i - 3) * 0.177
+      k.box(u, 4.083, 0.115, 0.014, 0.105, 0.124, whiteFrame)
+      k.cyl(u, 4.013, 0.154, 0.067, 0.048, 0.118, ['#a57078', '#46657c', '#7a9b97', '#cbba99'][i % 4], 7)
+    }
+  if (houseNumber === 8)
+    for (const u of [x - 0.636, x + 0.53]) {
+      k.box(u, 3.551, -0.28, 0.41, 0.74, 0.276, '#6c5546')
+      for (let i = 0; i < 5; i++)
+        k.box(
+          u + (i - 2) * 0.074,
+          3.987,
+          -0.28,
+          0.084,
+          0.292,
+          0.158,
+          i % 2 ? '#61734b' : '#7d8454',
+          0,
+          0,
+          (i - 2) * 0.25
+        )
+    }
+  pipe(k, l - 0.027, 3.166, eaves - 0.191, 0.066, black)
+  k.rod(l - 0.027, eaves - 0.2, 0.066, l - 0.027, eaves - 0.115, 0.197, 0.042, black, 6)
+  for (const [u, y] of houseNumber === 12
+    ? [
+        [1.09, 3.9],
+        [3.806, 5.48],
+      ]
+    : houseNumber === 16
+      ? [[0.67, 3.635]]
+      : []) {
+    k.rod(u, y, 0.018, u, y - 0.083, 0.247, 0.023, black, 5)
+    k.cyl(u, y, 0.262, 0.222, 0.204, 0.042, 'metal:#787574', 13, 1.118, -0.119)
+    k.rod(u, y - 0.121, 0.272, u - 0.054, y - 0.032, 0.504, 0.018, black, 5)
+    k.rod(u, y, 0.035, u + 0.044, y > 5 ? 5.245 : 3.061, 0.033, 0.009, black, 4)
+  }
+}
+
+/** Stepped shops and maisonettes on the north side of Norfolk Street. */
+export function steppedHome(k: Kit, site: Feature, houseNumber: number, shop: (k: Kit, s: Site) => void) {
   onFront(k, site, 2, (s) => {
     const [a, b, c, d, e, f] = [2, 3, 4, 5, 0, 1].map((i) => s.ring[i])
     const w = s.width,
       deep = -(c[1] + d[1]) / 2,
       main = 6.9,
-      eaves = 7.55,
-      top = 9.7,
+      eaves = 7.63,
+      // The ridge only just clears No. 12's gutter from the far pavement.
+      top = 9.09,
       low = 6.15,
       foot = 3.45
     const fall = (top - eaves) / (main / 2),
       back = (low - foot) / (deep - main)
     const y = (z: number) => (z > -main ? top - fall * Math.abs(-z - main / 2) : low + (z + main) * back)
-    const flip = n % 2 > 0
-    const at = (u: number) => (flip ? w - u : u)
-    const base = s.grade(w / 2, 0.5) + 0.05
-    // South front of three floors.
-    const [wide, narrow] = [at(2.15), at(5.05)]
-    const front = [
-      opening(wide, 2.3, 0.75, 2.2, 0.11),
-      opening(narrow, 0.95, base, base + 2.12, 0.18),
-      ...[3.35, 5.9].flatMap((v) => [
-        opening(wide, 1.75, v, v + 1.2, 0.11),
-        opening(narrow, 0.9, v, v + 1.2, 0.11),
-      ]),
-    ]
+    const free = houseNumber === 4,
+      last = houseNumber === 24
+    const raised = 3.08
     const dress = (o: Opening, i: number) => {
       lights(k, o, { frame: brown, parts: o.w > 1.5 ? 3 : 1 })
       sill(k, o, '#8a6a52', 0.05, 0.08)
       k.box(o.x, o.top + 0.11, 0.008, o.w + 0.3, 0.22, 0.02, i % 2 ? '#a98f68' : '#ab9069')
     }
-    wall(k, s, a, b, { tops: eaves, bands: pale, ops: front }, () => {
-      front.forEach((o, i) => {
-        if (i === 1) {
-          door(k, o, { paint: doors[(n + 1) % doors.length], frame: brown, kind: 'glazed' })
-          k.box(o.x, o.top + 0.2, 0.38, 1.5, 0.12, 0.8, dim(brown, 1.2))
-          for (const x of [-0.62, 0.62]) k.box(o.x + x, o.top + 0.05, 0.3, 0.07, 0.26, 0.6, brown)
-        } else dress(o, i)
+    shop(k, s)
+    balcony(k, s, houseNumber, eaves)
+    const strip = Math.hypot(f[0] - e[0], f[1] - e[1])
+    if (free) {
+      const o = opening(strip / 2, 0.55, 3.4, 4.5)
+      wall(k, s, e, f, { tops: y(e[1]) - 0.05, bands: pale, ops: [o] }, () => dress(o, 0))
+    } else {
+      const slot = [opening(strip / 2, strip - 0.34, 3.27, 5.13), opening(strip / 2, strip - 0.34, 5.305, 7.29)]
+      wall(k, s, e, f, { base: raised, tops: eaves, bands: paradeBrick, ops: slot }, () => {
+        for (const o of slot) {
+          lights(k, o, { frame: whiteFrame, parts: 1, transom: (o.top + o.low) / 2 })
+          sill(k, o, whiteFrame, 0.031, 0.092, 0.029)
+        }
       })
-      pipe(k, at(0.15), 0.05, eaves - 0.15, 0.07, black)
-    })
-    // The strip beside it stands farther back. At the west end it belongs to the low part alone.
-    const strip = Math.hypot(f[0] - e[0], f[1] - e[1]),
-      free = e[1] < 0.05 - main
-    const slot = (free ? [3.4] : [3.4, 5.95]).map((v) => opening(strip / 2, 0.55, v, v + 1.1, 0.11))
-    wall(k, s, e, f, { tops: y(e[1]) - 0.05, bands: pale, ops: slot }, () => slot.forEach(dress))
-    // Long sides follow both roofs.
+    }
+    // Follow the two roof planes. Leave a clear walk under each shoulder
+    // between the painted shop piers and the outer brick supports.
     const profile = (from: number, to: number): Vec2[] => {
       const zs = [from, -main / 2, -main + 0.001, -main - 0.001, to].filter(
         (z) => (z <= from && z >= to) || (z >= from && z <= to)
@@ -280,18 +351,27 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
       zs.sort((p, q) => (from > to ? q - p : p - q))
       return zs.map((z) => [Math.abs(z - from), y(z) - 0.04])
     }
-    wall(k, s, f, a, {
-      tops: free
-        ? profile(f[1], 0)
-        : [
-            [0, y(f[1]) - 0.04],
-            [-f[1], eaves - 0.02],
-          ],
-      bands: pale,
-    })
-    const lights2 = last ? [opening(2.3, 0.9, 3.4, 4.5), opening(9.6, 1.6, 1, 2.2)] : []
-    wall(k, s, b, c, { tops: profile(b[1], c[1]), bands: pale, ops: lights2 }, () => lights2.forEach(dress))
-    wall(k, s, d, e, { tops: profile(d[1], e[1]), bands: pale })
+    const valley = (e[1] - main) / 2
+    const west: Vec2 = free ? f : [-0.01, valley]
+    wall(k, s, west, a, { base: raised, tops: profile(west[1], 0), bands: paradeBrick })
+    const side = last ? [opening(2.3, 0.9, 3.4, 4.5), opening(9.6, 1.6, 1, 2.2)] : []
+    wall(
+      k,
+      s,
+      b,
+      c,
+      { base: last ? undefined : raised, tops: profile(b[1], c[1]), bands: pale, ops: side },
+      () => side.forEach(dress)
+    )
+    if (last) k.box(w - 0.077, 1.243, -1.391, 0.126, 2.856, 2.783, 'stock:#d8c29f')
+    else wall(k, s, along(b, c, free ? 3.31 : 2.78), c, { tops: raised, bands: pale })
+    if (free) wall(k, s, d, e, { tops: profile(d[1], e[1]), bands: pale })
+    else {
+      const line = profile(d[1], valley)
+      line.push([e[1] - d[1], eaves - 0.04])
+      wall(k, s, d, e, { base: raised, tops: line, bands: pale })
+      wall(k, s, d, along(e, d, houseNumber === 8 ? 3.31 : 2.78), { tops: raised, bands: pale })
+    }
     // North side under the long low roof.
     const wn = Math.hypot(d[0] - c[0], d[1] - c[1])
     const step = s.grade(d[0] + wn / 2, -deep - 0.5) + 0.05
@@ -313,38 +393,40 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
     wall(k, s, [right, -main], [end, -main], { base: low - 0.2, tops: eaves, bands: pale, ops: high }, () =>
       high.forEach(dress)
     )
+    // The narrow return has its own shorter slope, meeting the adjacent
+    // eaves instead of carrying a full-height ridge out to the street.
     const roof = (l: number, r: number, from: number, paint: Coat) => {
-      const m = -main / 2,
-        o = 0.28
-      if (from > m)
-        slope(
-          k,
-          s,
-          [
-            [l, y(from) - o * fall, from + o],
-            [r, y(from) - o * fall, from + o],
-            [r, top, m],
-            [l, top, m],
-          ],
-          paint,
-          eaves
-        )
+      const m = (from - main) / 2,
+        peak = top + (from * fall) / 2,
+        o = 0.172
+      slope(
+        k,
+        s,
+        [
+          [l, eaves - o * fall, from + o],
+          [r, eaves - o * fall, from + o],
+          [r, peak, m],
+          [l, peak, m],
+        ],
+        paint,
+        eaves
+      )
       slope(
         k,
         s,
         [
           [l, eaves - o * fall, -main - o],
           [r, eaves - o * fall, -main - o],
-          [r, top, m],
-          [l, top, m],
+          [r, peak, m],
+          [l, peak, m],
         ],
         paint,
         eaves
       )
+      ridge(k, [l, peak, m], [r, peak, m], '#575453', 0.079)
     }
     roof(-0.02, w + 0.02, 0, tile)
     if (!free) roof(e[0] - 0.02, -0.02, e[1], tile)
-    ridge(k, [free ? -0.02 : e[0], top, -main / 2], [w, top, -main / 2], '#51443d', 0.1)
     slope(
       k,
       s,
@@ -358,8 +440,9 @@ export function steppedHome(k: Kit, site: Feature, n: number, last = false) {
       foot
     )
     const trim = { trim: brown, gutter: black }
-    eavesBoard(k, a, b, eaves, { ...trim, out: 0.28, drop: 0.28 * fall })
-    eavesBoard(k, [right, -main], [end, -main], eaves, { ...trim, out: 0.28, drop: 0.28 * fall })
+    if (!free) eavesBoard(k, e, f, eaves, { ...trim, out: 0.172, drop: 0.172 * fall })
+    eavesBoard(k, a, b, eaves, { ...trim, out: 0.172, drop: 0.172 * fall })
+    eavesBoard(k, [right, -main], [end, -main], eaves, { ...trim, out: 0.172, drop: 0.172 * fall })
     eavesBoard(k, c, d, foot, { ...trim, out: 0.25, drop: 0.25 * back })
   })
 }

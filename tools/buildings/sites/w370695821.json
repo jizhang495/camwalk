@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Howes Close Sports Pavilion",
+      "address": "Whitehouse Lane, Girton",
+      "source": "https://www.geograph.org.uk/photo/7700557",
+      "windows": "Hugh Venables, 26 January 2024. Two long groups of high grilles, a narrow blue entrance and grey panels face the private gravel drive. A padlocked green gate and studded concrete blocks stand between the drive and Whitehouse Lane."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2022 Environment Agency TL4060 last-return composite supports the 3 m roof and a raised housing about 1.7 m higher near the rear left corner. The housing edges, materials, other elevations, lighting columns, gate details, path and planting are estimates.",
+    "The gate sign is simplified and the small wall notices are unreadable. The game arrival stays on the public path. No interior is visible from this angle.",
+    "The university describes a replacement proposal. The model retains the single-storey building in the photograph and mapped footprint. https://www.aru.ac.uk/about-us/new-spaces/cambridge-new-developments/howes-close",
+    "ARU's local plan representation 203968 (30 January 2026) still identifies its Howes Close pitches. It does not confirm the present state of the pavilion or the gate. https://oc2.greatercambridgeplanning.org/oc2connect/document/reps/142928/4"
+  ],
+  "photoViews": [
+    "commons-165781164#streets-o/ou02",
+    "commons-165781164#streets-o/ou02-4x"
+  ]
+}

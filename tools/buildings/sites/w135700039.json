@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Pearl Close",
+      "address": "Pearl Close, Chesterton, Cambridge CB4 1QD",
+      "source": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "windows": "A broad four-light window over the drive and two narrower units to its right. Each repeats in a grey dormer with flat coping. Black metal balconies shelter the doors of nos. 30 and 36."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "Redmayne Arnold & Harris, first-floor apartment listing. The first photograph shows no. 36 at left, the passage on metal piers, the return of no. 30 at right, the front hedges and the access path."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704671",
+      "description": "A drive through the building, tagged building_passage with a 2 m vehicle height limit. It joins w885704672 and the rear court w135700037."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. The earlier building closed the drive and missed an attic storey. The aerial roof returns in Environment Agency TL4555 combine the level dormer roofs with the sloping tiles. Set the eaves from the ground photograph, then use the higher survey ridge.",
+    "The adjoining rows are w885704674, w885704675, w885704676, w885704677, w885704678 and w885704657, w885704658, w885704659, w135700036. Retain the two mapped footways w135700034 and w135700040 across the court. The service route passes between the front and rear piers. Residential doors remain closed.",
+    "Only the visible court is closely constrained by the photograph. The rear openings, extent of the sheltered bay, pillar spacing and private railings farther along both rows are estimates. No photograph is redistributed."
+  ],
+  "photoViews": [
+    "ref-ea120b31aa212109#streets-an/pearlpassage"
+  ]
+}

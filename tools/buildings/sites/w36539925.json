@@ -1,0 +1,56 @@
+{
+  "frontages": [
+    {
+      "name": "Trinity Centre",
+      "address": "24 Cambridge Science Park, Milton Road, Cambridge CB4 0FN",
+      "source": "https://www.thetrinitycentre.uk.com/",
+      "windows": "The entrance turns around the end of a five-bay colonnade. Its metal fascia follows the roof slope. Across the lake, buff brick steps around two tiers of windows, balconies and an external spiral stair."
+    },
+    {
+      "name": "Cambridge Science Centre",
+      "source": "https://www.cambridgesciencecentre.org/directions/",
+      "windows": "The 2024 opening brought the science centre into the former conference suite. Visit Cambridge shows coloured discs on the angled entrance glass. COEL photographed the circular blue and orange exhibit and low worktops. https://coel.co.uk/cambridge-science-centres-new-home-on-the-cambridge-science-park/"
+    },
+    {
+      "name": "Trinity Baristas",
+      "source": "https://cambridgesciencepark.co.uk/amenities/trinity-baristas/",
+      "windows": "The Science Centre confirms the café faces the lake. The 2026 estate photograph shows paired glass doors under a transom, round tables, colourful chairs and dark upholstered seating. https://tickets.cambridgesciencecentre.org/faqs"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.visitcambridge.org/app/uploads/2024/08/CSC2024-0572-1024x0-c-default.jpg",
+      "description": "Visit Cambridge, August 2024 media directory. Glazed return, lettering, window graphics and parked scooters."
+    },
+    {
+      "url": "https://coel.co.uk/wp-content/uploads/2025/05/Meet-4-1350x759.jpg",
+      "description": "COEL fit-out photograph of Flight Lab in the science centre."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/05/183A8989-1-1.jpg",
+      "description": "Cambridge Science Park listing published 28 May 2026. Pale blue plaque beside the interior door. Its position relative to reception is an estimate."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/05/2026-Trinity-Cafe.webp",
+      "description": "Cambridge Science Park venue listing published 28 May 2026. Seating beside the lake-facing doors."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The map calls this a house. The current operators confirm the venue and café. Trinity announced initial masterplan consent on 19 November 2026. The estate’s 10 December notice gives reopening arrangements for January. https://www.trin.cam.ac.uk/news/cambridge-science-park-masterplan-receives-initial-planning-consent/ https://cambridgesciencepark.co.uk/christmas-opening-times-across-cambridge-science-park/",
+    "Approximate heights from the Environment Agency TL4560 composite (2022) are 4.1 m at the colonnade, 6.2 m at the rake and 8 m over the lake. Rear openings, plant screens, stairs and room depths are estimates. The photographs have publication context but no confirmed capture dates.",
+    "The café, reception and exhibits are visible through closed glazing. The walking limit follows the existing footprint. The museum checks visitors in at reception. The outside stair is decorative. The mapped junction of w1320103050 and w1320103049 stays clear.",
+    "Planting, lighting and paving on w373425468 are estimated. The shore of r1810252 and the visible woodland edges of w37479115, w53025330, w674265075 and w373425470 are approximate. Scooters and notices can change."
+  ],
+  "photoViews": [
+    "ref-a88d84420780de04#streets-u/twotri",
+    "ref-a88d84420780de04#streets-u/twotri-4x",
+    "ref-daec038d50a7a14a#streets-u/trinitylake",
+    "ref-daec038d50a7a14a#streets-u/trinitylake-4x"
+  ]
+}

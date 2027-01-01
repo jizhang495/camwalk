@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Flat-roof house between taller neighbours",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
+      "windows": "A narrow 6 m plot with low returns around 3.1–3.5 m from front to back. The plan continues behind a small step in the side wall. Keep one storey, a low parapet and one wide window beside the door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

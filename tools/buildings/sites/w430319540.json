@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "No. 72 appears at the edge of the sales photograph of no. 70, listed 31 March 2026. The photograph itself is undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319540",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B271. 72 Oak Tree Avenue. The left of the photograph shows the second half of the lean-to over the paired doors. An upper light, pale brick stack and satellite equipment are visible above the hedge.",
+    "The hedge screens most of the lower frontage. The mirrored windows and closed side gate are inferred from no. 70, with the shared ridge from TL4555."
+  ],
+  "photoViews": [
+    "ref-1315dbfa78c779d6#streets-ak/oak70"
+  ]
+}

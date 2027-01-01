@@ -1,0 +1,52 @@
+{
+  "id": "ref-a3315f92c2be668d",
+  "url": "https://www.zoopla.co.uk/for-sale/details/67100658/",
+  "aliases": [
+    "https://lid.zoocdn.com/1024/768/388c17ee93bdfb60ef1cc57bf8ce08c09a4bd1c4.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "00bbbeedc54de6ee36b16dae1f8474fd7c58b382b50e8cf2c001faf67e10731f",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ad/ou04-blossom-east": {
+      "name": "Blossom Street return and Norfolk Street",
+      "targets": [
+        "w134381467"
+      ],
+      "context": [
+        "w1188726879"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Estate photograph, perspective corrected. Principal evidence for Blossom Street's gable, return light and chamfered entrance. It also shows the two separate lower bays of No. 61.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1315.209,-80.218],
+        "view": [1306.6092812147335,-73.35907611834526],
+        "heading": 231.425,
+        "pitch": 0.1299,
+        "rollDeg": -0.621,
+        "vfov": 43.032,
+        "zoom": 1.946378929976944,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.2953916203975684,
+        "eyeY": 9.034
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "029fd1c94ab1b84afaa26496c7f1713cfafeb3087003cf8f62ada34fd50be777",
+          "elevation": 6.738608379602432,
+          "absoluteEye": 9.034
+        },
+        {
+          "version": "after",
+          "sha256": "b01000832da5aff8ba3562b05d5fcc7a2d8354b2243ff4f1792ea14ccca0c2fb",
+          "elevation": 6.738608379602432,
+          "absoluteEye": 9.034
+        }
+      ]
+    }
+  }
+}

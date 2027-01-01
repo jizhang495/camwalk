@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "18 Unwin Square",
+      "address": "18 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/365c5a16-290a-4e52-95dd-a7cb4aa4e3e4",
+      "windows": "A recessed white door sits to the left of the paired cream front. The two rows of small windows below the hip and the interrupted garden walls are visible from the north."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. A section close to the upper hip reaches about 9.8 m. The higher neighbouring return helps locate the crest."
+    }
+  ],
+  "issues": [
+    "The flush two-storey brick row missed the raised hip shared by the middle pair. Estimate the exact projection depth, planting and back elevation. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-2040d14d74296785#streets-ax/unwin18"
+  ]
+}

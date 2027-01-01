@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "196 Gilbert Road",
+      "address": "196 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013963",
+      "windows": "The 16 December 2026 mapped outline spans about 10.3 m along the frontage. The entrance and canted bay occupy the main front. Its west edge steps back 2.6 m to a lower side wing, interpreted as a garage. The ridge rises towards the rear."
+    },
+    {
+      "name": "196 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 107 last returns above terrain inside the footprint is 7.2 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 7.67 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7000157",
+      "photographer": "David Howard",
+      "date": "2021-10-24",
+      "description": "South-side comparison nearer Stretten Avenue. Pale gable with dark uprights, casements and low tiled porch above the entrance."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARSCAS230172/CAS230172_RPT23060931.PDF",
+      "description": "Savills particulars for 140 Gilbert Road, June 2023. Street comparison for the buff brick, leaded lights, tiled hip and driveway alongside the house."
+    }
+  ],
+  "issues": [
+    "The photographs show nearby houses. Door positions, bay shape, wall finishes and garden boundaries are estimates. Rear openings and later alterations remain uncertain. Private interior remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

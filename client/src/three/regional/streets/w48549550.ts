@@ -26,6 +26,9 @@ import type { StreetStudy } from '../streetStudies'
 //   https://www.geograph.org.uk/photo/3837686 (January 2014)
 //   26 Barton Road, the day nursery, December 2025:
 //   https://wigwamnurseries.co.uk/our-nurseries/barton-road-cambridge/
+//   10 Barton Road, Darwin College handbook, 2023–24, and street appraisal B:
+//   https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=17
+//   https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=8
 //   1 Grange Road: https://www.geograph.org.uk/photo/7029814 (October 2021)
 //   3 Grange Road: https://www.geograph.org.uk/photo/3837681 (January 2014)
 //   4 (M. H. Baillie Scott, 1898) and 6 Grange Road: Wikimedia Commons, 22 January 2022
@@ -34,12 +37,12 @@ import type { StreetStudy } from '../streetStudies'
 //   8 Grange Road: https://www.geograph.org.uk/photo/5011096 (April 2016)
 //
 // Written down only: 28 and 30 as a roughcast pair by Robert Bennett with leaded casements,
-// 22 and 24 as a pair with tall bays under a hipped roof with dormers, 10 and 12 as Old
+// 22 and 24 as a pair with tall bays under a hipped roof with dormers, 12 as one of the Old
 // English houses with timbered gables. See the conservation appraisal,
 // https://www.greatercambridgeplanning.org/media/1637/west-cambridge-conservation-area-appraisal-2011.pdf
 // and the county's study of Barton Road of March 2009.
 //
-// Estimates: the colours and openings of 10, 12, 22, 24, 28, 30 and of 2 Grange Road, all
+// Estimates: the colours and openings of 12, 22, 24, 28, 30 and of 2 Grange Road, all
 // backs and most side walls, and where hedges and fences stand along the pavements.
 
 type Add = NonNullable<BlockOptions['add']>[number]
@@ -116,7 +119,6 @@ const n26 = on([-833.2, 770.8], [-821.1, 771.9])
 const n24 = on([-807.3, 773], [-795.1, 774.3])
 const n22 = on([-795.1, 774.3], [-785.3, 775.4])
 const n12 = on([-720.3, 792.5], [-710.4, 793.1])
-const n10 = on([-707.8, 792.6], [-697.5, 793.4])
 const g1 = on([-884.3, 765.5], [-883.2, 755.5])
 const g2 = on([-855.2, 771.1], [-840.9, 772])
 const g3 = on([-880.7, 741.6], [-879.9, 731.1])
@@ -363,7 +365,8 @@ export default {
         fences: boundary(north, n22, ['hedge', 1.3], -794.8, -780.6, [-791.8, 3]),
       },
     ],
-    // Nos. 12 and 10, student houses with timbered gables behind fences.
+    // Nos. 12 and 10, Darwin College. The trees at No. 12 conceal all but
+    // the top of the gable in the photograph. Keep its estimated openings.
     [
       'w175103912',
       'store',
@@ -375,6 +378,8 @@ export default {
         ridge: 10.2,
         glazing: 'bars',
         upper: plaster,
+        trim: oak,
+        lintel: undefined,
         door: '#4a3428',
         bars: [
           { at: [0, 9.9, 2, 13.3], ridges: 'along' },
@@ -384,7 +389,8 @@ export default {
         walls: { 3: ['WW', 'dC'], 0: ['w.ww', 'w.ww'], 2: ['w.w.', 'ww.w'], 1: ['ww', 'WF'] },
         widths: { 3: [5.3, 4.6] },
         bay: [2.8, 0.7],
-        add: [...timbers(5.3, 9.9, 3.05, 5.9, 9.6), ...timbers(0.7, 5.3, 3.05, 5.6, 8.8)],
+        // Set the timber rails below the sills and stop the studs under the bargeboards.
+        add: [...timbers(5.3, 9.9, 2.83, 5.9, 9.31), ...timbers(0.7, 5.3, 2.83, 5.6, 8.54)],
         stacks: [
           [1.4, 8.2, 4],
           [8.6, 9.4, 4],
@@ -399,34 +405,86 @@ export default {
         ...house,
         front: 9,
         roof: 'gable',
-        eaves: 5.2,
+        eaves: 5.91,
         ridge: 10.4,
+        ground: 3.16,
+        wall: 'gault:#cfb994',
+        trim: '#292326',
+        sill: white,
+        lintel: undefined,
+        cover: 'plain:#674238',
         glazing: 'bars',
-        upper: plaster,
         door: '#2f4a42',
         bars: [
           { at: [-0.2, 10.3, 0.9, 13.7], ridges: 'along' },
-          { at: [5.7, 10.3, 0, 12], eaves: 5.9, ridge: 9.9, ridges: 'across' },
-          { at: [1.1, 5.7, 0, 8], eaves: 5.6, ridge: 9, ridges: 'across' },
+          { at: [5.55, 10.33, 0, 12], eaves: 6.24, ridge: 9.94, ridges: 'across' },
+          { at: [1.1, 5.55, 0, 8], eaves: 6.12, ridge: 9.03, ridges: 'across' },
           { at: [9.4, 14.9, 1.4, 16], roof: 'gable', eaves: 3.4, ridge: 7.6, ridges: 'across' },
           { at: [0, 3.9, 13, 17.4], roof: 'flat', eaves: 3.2 },
         ],
+        // The paired loft windows and broader ground lights are visible
+        // in both photographs. The model adds the braces and ground joinery.
+        displayWindows: { 9: [0.66, 2.75] },
+        sizes: {
+          s: [1.28, 1.25, 2],
+          n: [2.16, 1.39, 4],
+          w: [1.52, 1.42, 2],
+          W: [2.77, 1.45, 4],
+          d: [1.13, 2.43, 1],
+        },
         walls: {
-          9: ['WW', 'Cd'],
-          1: ['.', 'W'],
+          9: ['.sn', '.wW', '.dW'],
+          1: ['.'],
           2: ['....', 'w.ww'],
           8: ['..w.w', 'w.w.w'],
           5: ['w', 'F'],
-          3: ['w', 'W'],
+          3: ['w', 'F'],
         },
-        widths: { 9: [5.7, 4.6] },
-        bay: [2.8, 0.7],
-        add: [...timbers(5.7, 10.3, 3.05, 5.9, 9.9), ...timbers(1.1, 5.7, 3.05, 5.6, 9)],
-        stacks: [
-          [1.5, 8.2, 4],
-          [9, 9.6, 4],
+        widths: { 9: [1.32, 4.23, 4.78] },
+        add: [
+          {
+            at: [10.33, 14.94, 0, 1.41],
+            floors: 2,
+            ground: 3.09,
+            eaves: 5.28,
+            ridge: 6.12,
+            roof: 'hip',
+            ridges: 'across',
+            overhang: 0.21,
+            wall: red,
+            upper: plaster,
+            walls: { 0: ['w', 'W'] },
+            sizes: { w: [1.36, 0.97, 2], W: [3.72, 2.09, 5] },
+            displayWindows: { 0: [0.66, 2.75] },
+          },
+          // The boarded garage appears in the survey, outside the house outline.
+          {
+            at: [15.75, 20.55, -2.62, 3.51],
+            roof: 'gable',
+            ridges: 'across',
+            eaves: 2.47,
+            ridge: 4.17,
+            wall: 'board:#252428',
+            cover: 'plain:#423c37',
+            street: ['G'],
+            garageDoor: '#201f21',
+            sizes: { G: [3.07, 2.35, 0] },
+          },
         ],
-        fences: boundary(north, n10, ['fence', 1.5, boards], -709.5, -690, [-700.4]),
+        stacks: [[5.84, 8.11, 4]],
+        fences: [['hedge', [-1.13, -6.19], [15.58, -6.42], 1.34, '#5b6738']],
+        paths: [
+          [
+            [3.44, -0.3],
+            [3.44, -1.59],
+            [8.64, -2.71],
+            [13.21, -3.53],
+            [15.74, -4.53],
+            [17.35, -6.43],
+            [17.95, -8.18],
+          ],
+        ],
+        mitrePaths: true,
       },
     ],
 

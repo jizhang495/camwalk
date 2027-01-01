@@ -1,0 +1,89 @@
+{
+  "id": "ref-8eebff808358bc2f",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/57-norfolk-street-norfolk-house/",
+  "date": "2020-09-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ce61a8260729c9fea517c7e977c8cb74f823c8020201dce4268420dc7084cfd8",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-ac/ou04-norfolk-house": {
+      "name": "Norfolk House and Nos 53–59",
+      "targets": [
+        "w134381467"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "53–59 Norfolk Street from across the road, 11 September 2020 by EXIF. Approximate 21 mm equivalent. Fit to No. 57's stepped party walls, door line and return beside the service yard. The neighbouring shop signs are historical only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1282.418,-87.037],
+        "view": [1275.4543766119425,-78.52184003031655],
+        "heading": 219.276,
+        "pitch": 0.2511,
+        "rollDeg": -1.696,
+        "vfov": 62.536,
+        "zoom": 1.2636204779888072,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7594515865445128,
+        "eyeY": 8.539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a868ae40feffc955ee9c9536063c6dbdfa53fc648cce52c0f57e5c92bc80acd1",
+          "elevation": 6.779548413455487,
+          "absoluteEye": 8.539
+        },
+        {
+          "version": "after",
+          "sha256": "34a6f9b3a3a3e8e84405b91b7b5b6212d5f71b90c5840328e50cdb9ad1b9cb4c",
+          "elevation": 6.779548413455487,
+          "absoluteEye": 8.539
+        }
+      ]
+    },
+    "streets-ac/ou04-norfolk-house-4x": {
+      "name": "Norfolk House and Nos 53–59 · 4×",
+      "targets": [
+        "w134381467"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "53–59 Norfolk Street from across the road, 11 September 2020 by EXIF. Approximate 21 mm equivalent. Fit to No. 57's stepped party walls, door line and return beside the service yard. The neighbouring shop signs are historical only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1282.418,-87.037],
+        "view": [1278.7850597563402,-76.65423807525201],
+        "heading": 199.285,
+        "pitch": 0.10784,
+        "rollDeg": -1.696,
+        "vfov": 17.265,
+        "zoom": 5.054321037811963,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7594515865445128,
+        "eyeY": 8.539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fed65ad2be20c2de926bac68fd2f7ef9f0a92c0109bfc1553a1b8fd2be092109",
+          "elevation": 6.779548413455487,
+          "absoluteEye": 8.539
+        },
+        {
+          "version": "after",
+          "sha256": "6fa9fce05d30af0b3b3277dd2703b7f9fc75db4e606b3ed8685b18615b71eb50",
+          "elevation": 6.779548413455487,
+          "absoluteEye": 8.539
+        }
+      ]
+    }
+  }
+}

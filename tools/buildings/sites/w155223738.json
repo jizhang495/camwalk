@@ -1,0 +1,53 @@
+{
+  "frontages": [
+    {
+      "name": "Duke Building, Girton College",
+      "source": "https://www.alliesandmorrison.com/projects/girton-library-and-archive",
+      "windows": "Dennis Gilbert/VIEW for Allies and Morrison. The lead roof rises to the lawn. A large opening with vertical terracotta fins lights the reading room and the lower flat roof covers the glazed offices and IT link."
+    },
+    {
+      "name": "Littler Reading Room and IT suite",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2025-09/FloorPlanWholeLibrarySep2019.pdf",
+      "windows": "The College whole-library plan locates the long table against the garden opening and five computer stations beside Campbell Court. The archive store is behind a solid brick wall."
+    },
+    {
+      "name": "Campbell Court",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2022-07/End%20of%20%27A%20Great%20Campaign%27%20Celebration%20-%20Programme%20-%20Final%20Version_compressed%20%281%29.pdf#page=7",
+      "windows": "The July 2022 College programme shows the replanted study court, metal tables and small trees. The courtyard view supersedes the empty court in the architect’s completion photographs."
+    },
+    {
+      "name": "Court planting and Chapel Lawn",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2021-09/map%20A3%20garden%20140619%20FINAL%20for%20college.pdf#page=2",
+      "windows": "Section 6 of the 2019 garden tour describes Photinia standards, laurels, clematis, lavender and rosemary in the court and apricot along the Duke Building."
+    },
+    {
+      "name": "Study tables",
+      "source": "https://www.accessable.co.uk/girton-college/access-guides/library-main-and-duke-building",
+      "windows": "The access guide records 69 cm and 102 cm high tables in the courtyard."
+    },
+    {
+      "name": "History of the library extension",
+      "source": "https://www.girton.cam.ac.uk/pioneering-history/the-great-scheme",
+      "windows": "The College dates the library extension to 2005. The earlier opening of the new archive is recorded in the account of the 2004 ceremony at https://www.girton.cam.ac.uk/index.php/people/juliet-j-da-campbell"
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original archive opened in 2004. The College dates the wider extension to 2005. The architectural photographs are undated. Wall height, the lead gradient, tree size, seating positions and the extent of apricot growth are estimates.",
+    "The garden and courtyard comparisons use estimated lens positions. The repeated steel supports and brick openings constrain the views. Vertical edges differ from the architect’s corrected photographs.",
+    "The IT and reading desks are visible through the closed glazing. The offices and archive stacks are not modelled inside. No entrance or access restriction has changed. See https://www.girton.cam.ac.uk/about-girton/library-archive/who-can-use-library-archive"
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran",
+    "ref-bb9378655f4916d9#streets-ag/girton-duke",
+    "ref-bb9378655f4916d9#streets-ag/girton-duke-4x",
+    "ref-f4606f5f731b3405#streets-ag/girton-campbell",
+    "ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"
+  ]
+}

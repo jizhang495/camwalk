@@ -11,12 +11,31 @@
       "address": "The Cam Foundry, Mill Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/6923018",
       "windows": "N Chadwick, 3 October 2020, and John Sutton, 22 April 2019, show the west side past the mosque with its regular brick bays. https://www.geograph.org.uk/photo/6128781"
+    },
+    {
+      "name": "The Cam Foundry, Block B",
+      "address": "315–349 Mill Road, Cambridge CB1 3DL",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/the-cam-foundry/",
+      "windows": "The Museum of Cambridge identifies Kirsty Brooks’s cast concrete seats in the pocket park. Aparto’s 2026–27 listing confirms student housing at the site. The residential block stays closed in play. https://www.accommodationforstudents.com/student-hall/3131-the-cam-foundry-cambridge"
     }
   ],
   "issues": [
     "The bays follow the mapped outline. Windows and doors of the long sides and the north end are estimates based on the rhythm seen from Mill Road.",
     "The top storey follows the height survey of 11 December 2019. The number of its windows and timber panels is an estimate.",
-    "The raised bed nearest to Mill Road, its coping, planting and lamps follow the 2018 view. The other three beds fill the spaces between the mapped footways and are an estimate."
+    "The four grilles and near bed corners follow John Sutton’s August 2019 and February 2021 views. The summer view guides leaf cover on all four trees. Current growth is uncertain. The beds have straight inner corners and the cast seat has a simplified profile.",
+    "The green enclosure stands beside the east planter w905010843 in both the October 2020 and February 2021 photographs. The position is estimated. The west planter w905010844 is shortened and shifted about 0.5 m east to keep the route along w905029984 open. The rail and rear screen are approximate."
   ],
-  "lastVerified": "2026-12-25"
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-144805257#streets-o/ou05",
+    "commons-144805257#streets-o/ou05-4x",
+    "commons-153116145#grantchester-and-streets/ou05-court",
+    "commons-153116145#grantchester-and-streets/ou05-court-4x"
+  ]
 }

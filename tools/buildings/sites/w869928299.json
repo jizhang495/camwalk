@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold. The July 2025 auction cover shows the opposite gable of no. 25. The near corner of no. 23 is hidden by the trees at the right of the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928299",
+      "description": "Angled footprint beside the footpath from Vales Place."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206137481",
+      "description": "Paved footpath continuing from the end of the lane."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 23 Chieftain Way. Two short ridges change direction above this six-sided house between 21 and the paved path from Vales Place. The metre survey shows one peak slightly above 8 m towards each end. The valley and roof intersection are estimates.",
+    "Use the facing gable as a guide to masonry and the panel on the return. The entrance and light positions on the bend are inferred. Keep w206137481 open and the house private."
+  ]
+}

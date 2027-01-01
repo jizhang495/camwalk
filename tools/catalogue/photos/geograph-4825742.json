@@ -1,0 +1,84 @@
+{
+  "id": "geograph-4825742",
+  "url": "https://www.geograph.org.uk/photo/4825742",
+  "photographer": "Hugh Venables",
+  "date": "2015-12-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7a8707ea294cb27847e79b5e76374586fac00d45ce31085e695b31fd7d76f0c2",
+  "download": "https://s0.geograph.org.uk/geophotos/04/82/57/4825742_640f6abd.jpg",
+  "width": 640,
+  "height": 493,
+  "views": {
+    "streets-ae/milton-floral": {
+      "name": "White brick frontage of the florist and neighbouring units on Milton Road",
+      "targets": [
+        "w148819652",
+        "w176646707"
+      ],
+      "cameraBlock": "B271",
+      "fit": "estimated",
+      "note": "Archival scale and roof reference. The 2026 Art of Flooring publication and current civic and operator listings take precedence over earlier tenants, window signs and colours.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1129.008,-1831.686],
+        "view": [1121.989977187281,-1840.1563810894288],
+        "heading": 320.357,
+        "pitch": 0.08,
+        "vfov": 36.371,
+        "zoom": 2.335830429602167,
+        "viewSize": [960,740],
+        "eyeHeight": 1.62,
+        "eyeY": 6.677718641042704
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1069c25498a98ba0cb0dfc948de219e8e96782fc1f44f184a3e6637dae2d3683",
+          "elevation": 5.057718641042704
+        },
+        {
+          "version": "after",
+          "sha256": "ef3030d382bbc6b6567c1aacfae1fc733d5d8e4058f1553f5decdddefe377bc7",
+          "elevation": 5.057718641042704,
+          "absoluteEye": 6.677718641042704
+        }
+      ]
+    },
+    "streets-ae/milton-floral-4x": {
+      "name": "White brick frontage of the florist and neighbouring units on Milton Road · 4×",
+      "targets": [
+        "w148819652",
+        "w176646707"
+      ],
+      "cameraBlock": "B271",
+      "status": "Zoom control",
+      "note": "Detail from the same position. Historical signage superseded where the use has changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1129.008,-1831.686],
+        "view": [1121.989977187281,-1840.1563810894288],
+        "heading": 320.357,
+        "pitch": 0.058,
+        "vfov": 17,
+        "zoom": 5.134304762444728,
+        "viewSize": [960,740],
+        "eyeHeight": 1.62,
+        "eyeY": 6.677718641042704
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f898f52ff7c0e3803868bb216dd8568971f735264258fc13fb655c429f37c0ca",
+          "elevation": 5.057718641042704
+        },
+        {
+          "version": "after",
+          "sha256": "8a56ca7217ab281e5db63fe02101a89db384ed9041caf9dc0cd1ef9f4cf62f56",
+          "elevation": 5.057718641042704,
+          "absoluteEye": 6.677718641042704
+        }
+      ]
+    }
+  }
+}

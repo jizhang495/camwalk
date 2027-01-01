@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "38 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "A compact stair light between groups of white casements sits below the low eaves. Ground-floor lights are taller. A small gable marks the garden end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 38 Sedley Taylor Road. Undated archived lead image listed beside the 13 Feb 2001 transaction. The garden frontage shows low brick ranges, white-framed windows, tiled roof and a modest end gable."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "The first model stood too tall against the next house. The garden view and shallow survey ridges support the lower range. Southern roof returns, the street opening pattern and garden edge remain estimates."
+  ]
+}

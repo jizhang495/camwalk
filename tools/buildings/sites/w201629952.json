@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "10 Bridle Way, Grantchester",
+      "source": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
+      "windows": "The first part of the neighbouring facade visible in the No. 12 photograph has an ochre finish and darker window frames. The upper lights continue beneath the shared dormer roof."
+    }
+  ],
+  "issues": [
+    "Only the west part appears in the photograph. The lower openings, porch and garden addition are less certain. Their approximate extent follows the footprint and height survey. The individual frontage has not yet been matched against a newer photograph.",
+    "Private home. The exterior is modelled with the entrance shut."
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2785336/doc_1_0.pdf",
+      "description": "Savills particulars for 12 Bridle Way. Front cover, PDF dated May 2016. The date of photography is not stated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The ridge of the pair is about 7.6 m high with higher returns at the stacks. The roof and the footprint are offset. The shared pitch is aligned to the mapped houses."
+    }
+  ],
+  "photoViews": [
+    "ref-f72f1c786e2b8ce9#streets-av/bridle-paddock"
+  ]
+}

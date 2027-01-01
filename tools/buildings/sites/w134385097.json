@@ -1,13 +1,20 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
-      "name": "Stepped homes north of Norfolk Street, 2",
-      "address": "Norfolk Street, Cambridge",
-      "source": "https://www.openstreetmap.org/way/134385097",
-      "windows": "No photograph was found. The steps of the plan are mapped. The high front part and the long low roof follow the 2019 height survey."
+      "name": "Eko Kitchen",
+      "address": "8 Norfolk Street, Cambridge CB1 2LF",
+      "source": "https://new.ekokitchen.co.uk/contact-us/",
+      "windows": "The operator lists No. 8. Simon Tompkins photographed the red frontage on 12 February 2022 and described a counter, a few café tables and two wall screens. The banner, menu, white piers and grooved soffit still appear in the 9 April 2026 street view (https://www.geograph.org.uk/photo/8298170). The front balcony sits under tall white windows."
     }
   ],
   "issues": [
-    "Materials, colours, doors and all windows are estimates by the type of about 1980. The name describes the building and is not an address."
+    "The shop replaces an estimated residential entrance. The 2.78 m recess, table positions, back wall and displays are inferred from the pavement view. The older notices, prices and awards are omitted.",
+    "The covered walk is open. The restaurant, adjacent door to No. 14 and flats remain closed in play."
+  ],
+  "photoViews": [
+    "commons-192427260#grantchester-and-streets/ou04-parade",
+    "ref-e2b42077781365ef#grantchester-and-streets/ou04-eko",
+    "ref-e2b42077781365ef#grantchester-and-streets/ou04-eko-4x"
   ]
 }

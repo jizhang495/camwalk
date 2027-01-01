@@ -1,0 +1,45 @@
+{
+  "id": "ref-2a05f81980ac2158",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2003/P1139861.html",
+  "date": "2003-01-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c61644c07480c4d54487f88920b22309e49c5797c0adc4c403b1dcc40ce3694",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ay/keelson-court": {
+      "name": "Hills Avenue · 8A · Keelson, the glazed court",
+      "targets": [
+        "w172818203"
+      ],
+      "cameraBlock": "B785",
+      "fit": "estimated",
+      "note": "Restricted link-only. Private courtyard diagnostic looking back towards the entrance wing. Approximate fit on the glass mullions, raised paving and timber screen. The courtyard corners are clearer in the survey than on the original map. Exact column and roof depths are estimated. Original view https://www.cambridge2000.com/cambridge2000/images/2003/P1139861.jpg",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1670.447,2301.03],
+        "view": [1673.147428516531,2290.3666193996883],
+        "heading": 14.211,
+        "pitch": -0.08775,
+        "vfov": 45.107,
+        "zoom": 1.8476097074775368,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 8.588253098696466
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c51671a4424e4a664cbac295e7443481657a58bd6e0af892f907a0569252b268",
+          "elevation": 6.968253098696466
+        },
+        {
+          "version": "after",
+          "sha256": "05dcc4e8d4693ae40148102e43c9525754a4250bec087d11506a2daa0a53f3f2",
+          "elevation": 6.968253098696465,
+          "absoluteEye": 8.588253098696466
+        }
+      ]
+    }
+  }
+}

@@ -1,13 +1,20 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
-      "name": "Stepped homes north of Norfolk Street, 1",
-      "address": "Norfolk Street, Cambridge",
-      "source": "https://www.openstreetmap.org/way/134385096",
-      "windows": "No photograph was found. The steps of the plan are mapped. The high front part and the long low roof follow the 2019 height survey."
+      "name": "All Seasons Food",
+      "address": "4 Norfolk Street, Cambridge CB1 2LF",
+      "source": "https://ratings.food.gov.uk/business/1473650",
+      "windows": "The Cambridge City inspection of 13 July 2023 and the December 2026 map extract (https://www.openstreetmap.org/node/821018912) place All Seasons at No. 4. The 2017 photograph shows the glazed corner, tiled threshold and black post. The right bay has food posters in the February 2022 Eko Kitchen photograph. Mr Ignavy’s 9 April 2026 view shows the newer two-line sponsor panels, a small window sign and a single brick support under the flats."
     }
   ],
   "issues": [
-    "Materials, colours, doors and all windows are estimates by the type of about 1980. The name describes the building and is not an address."
+    "The 2017 cash machine header is absent from the visible part of the window in April 2026. The display now follows the later view. Parked cars hide the lower glazing, so the precise change and current equipment are uncertain.",
+    "The 3.31 m setback, stock, advertising, rush screen and rear fittings are estimates. The public walk turns around the shop. The store and flats remain closed in play."
+  ],
+  "photoViews": [
+    "commons-136241062#streets-o/ou04",
+    "commons-136241062#streets-o/ou04-4x",
+    "commons-192427260#grantchester-and-streets/ou04-parade"
   ]
 }

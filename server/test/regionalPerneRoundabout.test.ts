@@ -25,15 +25,16 @@ import {
   perneRoundabout,
   radius,
   splitterIslands,
-  splitters,
 } from '../../client/src/three/regional/perneRoundabout'
+import { splitters } from '../../client/src/three/regional/places/plans/perneRoundabout'
+import { crossesWall, streetClear, streetSurfaceClear } from '../../client/src/three/streetPlan'
 import { terrace } from '../../client/src/three/regional/perneTerrace'
 import { villas } from '../../client/src/three/regional/perneVillas'
 import { scenery, type Scenery } from '../../client/src/three/regional/scenery'
 
 const site = (id: string) => region.buildings.find((b) => b.id === id)!
-// Street-front endpoints and surveyed ridge height. These houses also
-// close views down the side roads that meet the edge of the walk.
+// Street-front endpoints and surveyed ridge heights. The west arc of
+// the roundabout now divides the playable frontage from The Gables.
 const models: [Scenery, number, number, number][] = [
   [terrace, 13, 14, 8.25],
   [gables, 1, 2, 8.25],
@@ -205,6 +206,7 @@ test('The island is one ring of blocks with 22 chevrons and a sign to each road'
     yellow = 0
   const near = (x: number, y: number, z: number, room: number) => {
     const p = new Vector3(x, y, z).applyMatrix4(base())
+    assert.ok(!withinCity(p.x, p.z), 'The planted centre is still beyond the walk')
     assert.ok(Math.hypot(p.x - centre[0], p.z - centre[1]) < radius + room)
   }
   k.tri = (a, b, c, finish) => {
@@ -220,55 +222,79 @@ test('The island is one ring of blocks with 22 chevrons and a sign to each road'
   assert.equal(yellow, 4)
 })
 
-test('The islands in the roads stand beyond the walk, clear of the roundabout and face upwards', () => {
+test('Approach islands clear the roundabout, face upwards and block exactly their raised parts', () => {
   const k = new Kit('district')
   const base = () => (k as unknown as { base: Matrix4 }).base
   let yellow = 0,
     flat = 0
   const place = (p: number[]) => new Vector3(...(p as [number, number, number])).applyMatrix4(base())
-  const beyond = (p: Vector3) => {
-    assert.ok(!withinCity(p.x, p.z), `${p.x.toFixed(2)}, ${p.z.toFixed(2)}`)
+  const check = (p: Vector3, raised = true) => {
+    // Every raised vertex in the playable part has a matching solid.
+    if (raised && withinCity(p.x, p.z))
+      assert.ok(!streetSurfaceClear(p.x, p.z, 0.01), `${p.x.toFixed(2)}, ${p.z.toFixed(2)}`)
     assert.ok(Math.hypot(p.x - centre[0], p.z - centre[1]) > radius + 5)
   }
   k.tri = (a, b, c) => {
     const [p, q, r] = [a, b, c].map((v) => place(v as number[]))
-    for (const v of [p, q, r]) beyond(v)
+    for (const v of [p, q, r]) check(v)
     const up = q.sub(p).cross(r.sub(p))
     if (Math.abs(a[1] - b[1]) + Math.abs(b[1] - c[1]) > 1e-6) return
     flat++
     assert.ok(up.y > 0)
   }
   k.convexGround = (ring, y) => {
-    for (const [x, z] of ring) beyond(place([x, y, z]))
+    for (const [x, z] of ring) check(place([x, y, z]), y > 0.1)
   }
   k.box = (x, y, z, _w, h, _d, finish) => {
-    beyond(place([x, y, z]))
+    check(place([x, y, z]))
     if (finish === '#f0b81c' && h > 0.5) yellow++
   }
   splitterIslands(k)
   assert.equal(yellow, 2 * splitters.length)
   assert.equal(flat, 6 * 8 * 2)
+  for (const [index, { at, parts, gap: crossing, signs }] of splitters.entries()) {
+    if (index === 1) {
+      // Only the eastern arm is wholly outside the playable area.
+      for (const { edge } of parts) for (const [u, v] of edge) assert.ok(!withinCity(...at(u, v)))
+      continue
+    }
+    for (const u of signs) assert.ok(!streetSurfaceClear(...at(u, 0), 0))
+    if (crossing) {
+      const mid = crossing[0] + crossing[1] / 2
+      for (let z = -2; z <= 2; z += 0.2)
+        assert.ok(streetClear(...at(mid, z), 0.4), 'Flush crossing at ' + at(mid, z))
+      assert.ok(!crossesWall(at(mid, -2), at(mid, 2)))
+      assert.ok(crossesWall(at(mid, 0), at(signs[0], 0)))
+    }
+  }
+  // The mapped west crossing is slightly off the middle of the gap.
+  const path = region.roads.find((f) => f.id === 'w1457467462')!.points
+  for (let i = 1; i < path.length; i++) {
+    const [x, z] = path[i - 1],
+      [u, v] = path[i]
+    for (let n = 0; n <= 32; n++) assert.ok(streetClear(x + ((u - x) * n) / 32, z + ((v - z) * n) / 32, 0.33))
+  }
 })
 
-test('Garden walls, hedges and islands stay beyond the walk, so none needs a collision outline', () => {
+test('The three western plots and their gardens are inside the walk and The Gables remains outside', () => {
   for (const [model] of models) {
     const k = new Kit('district')
     const base = () => (k as unknown as { base: Matrix4 }).base
-    const beyond = (x: number, y: number, z: number) => {
+    const side = (x: number, y: number, z: number) => {
       const p = new Vector3(x, y, z).applyMatrix4(base())
-      assert.ok(!withinCity(p.x, p.z), `${model.id} ${p.x.toFixed(2)}, ${p.z.toFixed(2)}`)
+      assert.equal(withinCity(p.x, p.z), model !== gables, `${model.id} ${p.x.toFixed(2)}, ${p.z.toFixed(2)}`)
     }
     let pieces = 0
     k.tri = (...corners) => {
       pieces++
-      for (const [x, y, z] of corners.slice(0, 3) as [number, number, number][]) beyond(x, y, z)
+      for (const [x, y, z] of corners.slice(0, 3) as [number, number, number][]) side(x, y, z)
     }
     // Glazing bars and other shapes which all streets share.
     k.stamp = ({ attributes: { position } }, place) => {
       pieces += position.count / 3
       for (let i = 0; i < position.count; i++) {
         const p = new Vector3().fromBufferAttribute(position, i).applyMatrix4(place)
-        beyond(p.x, p.y, p.z)
+        side(p.x, p.y, p.z)
       }
     }
     // Corners of the turned box.
@@ -278,7 +304,7 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
         for (const t of [-0.5, 0.5])
           for (const u of [-0.5, 0.5]) {
             const p = new Vector3(s * w, t * h, u * d).applyEuler(new Euler(rx, ry, rz))
-            beyond(x + p.x, y + p.y, z + p.z)
+            side(x + p.x, y + p.y, z + p.z)
           }
     }
     model.paint(k, site(model.id))
@@ -286,7 +312,85 @@ test('Garden walls, hedges and islands stay beyond the walk, so none needs a col
   }
 })
 
-test('The scenery stands beyond the walk and has no pin on the map', () => {
+test('The Lichfield Road view has a canted east bay and a flush western gable', () => {
+  const { front } = raised(lichfieldEnd, 3, 4)
+  assert.ok(front(2.66, 3.8) > 0.7)
+  assert.ok(Math.abs(front(10.07, 3.8)) < 0.1)
+  assert.ok(Math.abs(front(10.07, 7.14)) < 0.15)
+})
+
+test('Garden gaps and the veranda stay open around solid walls, posts, bays and trees', () => {
+  const cases: [Scenery, number, number, Vec2[], Vec2[]][] = [
+    [
+      terrace,
+      13,
+      14,
+      [
+        [3, 8.5],
+        [22, 8.1],
+        [-6.2, -7.2],
+        [6.6, 5],
+        [32, 5.6],
+        [9.3, 6.3],
+        [2, 0.32],
+      ],
+      [
+        [13.3, 8.5],
+        [19.8, 8.5],
+        [28.9, 8.5],
+      ],
+    ],
+    [
+      villas,
+      1,
+      2,
+      [
+        [8, 7.9],
+        [-3.6, 7.9],
+        [6.45, 1.55],
+        [2.08, 1.59],
+        [5, 0.49],
+        [-3, -7],
+        [6, -11],
+      ],
+      [
+        [0, 7.9],
+        [7.2, 0.8],
+        [12.65, 1.55],
+      ],
+    ],
+    [
+      lichfieldEnd,
+      3,
+      4,
+      [
+        [4.05, 4.37],
+        [2.66, 0.69],
+        [5.115, 1.49],
+        [-3.54, 3.22],
+      ],
+      [
+        [12.44, 4.42],
+        [10.07, 0.69],
+        [6.4, 1.49],
+      ],
+    ],
+  ]
+  for (const [model, left, right, blocked, open] of cases) {
+    house(new Kit('building'), site(model.id), left, right, ({ toMap }) => {
+      for (const [x, z] of blocked) {
+        const p = toMap([x, -z])
+        assert.ok(!streetClear(...p, 0), model.id + ' missing solid at ' + p)
+      }
+      for (const [x, z] of open) {
+        const p = toMap([x, -z])
+        assert.ok(streetClear(...p, 0.33), model.id + ' blocked at ' + p)
+      }
+    })
+  }
+})
+
+test('Only the surveyed plots and existing inner scenery are inside, and scenery has no map pin', () => {
   // Adkins Corner has a test of its own. So does the scenery inside the walk:
   // the marquee and the shrubs behind Jesus Lane, the private buildings on the library drive
   // the two garden buildings beside the Sidgwick Site, the railings at its south gate and
@@ -301,7 +405,8 @@ test('The scenery stands beyond the walk and has no pin on the map', () => {
   const rest = [...scenery.keys()].filter((id) => id !== 'r10326739' && !inner.includes(id))
   assert.deepEqual(rest.sort(), models.map(([model]) => model.id).sort())
   for (const id of scenery.keys()) {
-    if (!inner.includes(id)) for (const p of site(id).points) assert.ok(!withinCity(...p), id)
+    const western = [terrace.id, villas.id, lichfieldEnd.id].includes(id)
+    if (!inner.includes(id)) for (const p of site(id).points) assert.equal(withinCity(...p), western, id)
     assert.ok(!regionalBlockViews.some((view) => view.id === id), id)
   }
 })

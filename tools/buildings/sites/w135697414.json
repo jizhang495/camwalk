@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.radcliffeandrust.co.uk/property/house-detached-23-camside-cambridge-2/",
+      "description": "Radcliffe & Rust, property listing updated 2 December 2025. The first exterior photograph shows the end house, a glazed entrance beside the garage and the neighbouring gable. The capture date is unknown."
+    }
+  ],
+  "issues": [
+    "The large gable at the left edge of the end house photograph belongs to this neighbour. The visible face is pale brick with a small ground opening and dark verge. The survey shows an eaves drop from the 8.2 m ridge on each side.",
+    "Environment Agency 1 m returns for TL4555 support a slight shift behind the mapped building line. Porch, garage and front windows use the adjacent house as a guide. Access remains closed."
+  ],
+  "photoViews": [
+    "ref-e5d9774a21545561#streets-ao/camside-east"
+  ]
+}

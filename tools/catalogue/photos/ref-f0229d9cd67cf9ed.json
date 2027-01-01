@@ -1,0 +1,54 @@
+{
+  "id": "ref-f0229d9cd67cf9ed",
+  "url": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+  "aliases": [
+    "https://www.zoopla.co.uk/for-sale/details/62004146/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a061b02bd70e3254c92d3381cd9e97290b5414563f5b4f23db7d82a69a52a09f",
+  "width": 1600,
+  "height": 1068,
+  "views": {
+    "streets-aw/grantivy": {
+      "name": "Ivy Dene, Yew Garth and Orchard House",
+      "targets": [
+        "w179425601",
+        "w179425607",
+        "w179425610"
+      ],
+      "context": [
+        "w34616777"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "The agency exposure is undated. The original listing now redirects. Camera height estimated at about 2.05 m from the main door and the nearly vertical jambs. There is some architectural perspective correction. The later blue door and dark gate differ from the 2018 auction view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1501.884,2996.696],
+        "view": [-1490.9682300759234,2995.3373363313076],
+        "heading": 82.905,
+        "pitch": 0.020325,
+        "rollDeg": 0.0447,
+        "vfov": 53.7169,
+        "zoom": 1.5152064328432853,
+        "viewSize": [1600,1068],
+        "eyeHeight": 2.047219809055325,
+        "eyeY": 8.049
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7dbac6656c785c5c389f5730d8b8346952f5ff47c9a89012f3206ca7a3d4574",
+          "elevation": 6.001780190944674,
+          "absoluteEye": 8.049
+        },
+        {
+          "version": "after",
+          "sha256": "690423b30009967b0aa044c38a8c2e8f0a152b4d4f53ad1958057bee187e962f",
+          "elevation": 6.001780190944674,
+          "absoluteEye": 8.049
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "121 High Street",
+      "address": "121 High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.rightmove.co.uk/house-prices/details/347c72f6-5f14-4339-95b7-4a3c11748965",
+      "windows": "The shared ridge stack and return of the roof are visible in the undated view of No. 119. The trees and divider obscure most of the right-hand house."
+    }
+  ],
+  "issues": [
+    "The narrow separate hip in the earlier model broke the shared roof. The 1 m TL4555 returns on both houses support a common 7.8 m ridge. The bay, colour and doorway mirror the visible neighbour as estimates. The house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-bd134e525011bd8c#streets-al/chesterton-119"
+  ]
+}

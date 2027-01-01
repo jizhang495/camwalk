@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205900165",
+      "description": "Mapped address and footprint on w8066461."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 4 Stanley Avenue. Start of the first group of three facing the odd side. The ridge is just above 8.4 m and the mapped frontage is 5.3 m. Retain the break in massing before the high corner at no. 2.",
+    "The door handing and plain red brick are inferred. Keep the approach beside the tree open."
+  ]
+}

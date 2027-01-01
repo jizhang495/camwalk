@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "7 Scotland Road",
+      "address": "7 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0c64c818-ea82-4a70-a164-508ef0f9514d",
+      "windows": "The middle gable of three has a pale round arch facing a gap in the hedge, with a smaller pair of white frames below the dark gutter to the right."
+    }
+  ],
+  "issues": [
+    "The summer view is undated. Keep the path through the hedge, also visible in the 15 December 2025 view of No. 9. Porch joinery is estimated. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0a12cff17c026bf4#streets-aq/scotland-9",
+    "ref-d2d842d90deed344#streets-aq/scotland-3",
+    "ref-d5b8d893d88102bf#streets-aq/scotland-5",
+    "ref-e97fb44160555b02#streets-aq/scotland-7"
+  ]
+}

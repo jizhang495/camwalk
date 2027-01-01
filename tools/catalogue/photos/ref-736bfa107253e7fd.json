@@ -1,0 +1,81 @@
+{
+  "id": "ref-736bfa107253e7fd",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/a3e96325a/66251544/a3e96325a43e323f613f0139f4618653_max_656x437.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/1f431e14-378a-490f-87de-3f373365d8ca"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "077541be3519d893515019009550dfd64d40b7b4f0068358f971d53968d4d797",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-ak/chesterton-bays": {
+      "name": "93 High Street, Chesterton",
+      "targets": [
+        "w130141748"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "The eastern four of the five rendered and gault houses identified by the end wall, chimney and pairs of bays. The undated listing records fascia and sill positions. Door paint, garden walls and hedge heights may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1556.65,-1530.41],
+        "view": [1550.2794721342998,-1539.377517756455],
+        "heading": 324.61,
+        "pitch": 0.141,
+        "vfov": 50.45,
+        "zoom": 1.628807726516957,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.402534552067518
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c45d00cdf48217afc69f954a5f3fd3974407a4e61f3a37e211d80fb6cfa126f4",
+          "elevation": 2.782534552067518
+        },
+        {
+          "version": "after",
+          "sha256": "86e79785c17fa72454dc5578618dfa9ce2ea9ab1500bb3f025412cd779befedb",
+          "elevation": 2.782534552067518,
+          "absoluteEye": 4.402534552067518
+        }
+      ]
+    },
+    "streets-ak/chesterton-bays-4x": {
+      "name": "93 High Street, Chesterton · 4×",
+      "targets": [
+        "w130141748"
+      ],
+      "cameraBlock": "B314",
+      "status": "Zoom control",
+      "note": "Same station. Compare corner bays, heads and doors beside the central party wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1556.65,-1530.41],
+        "view": [1551.3170941772903,-1540.0308167785333],
+        "heading": 331,
+        "pitch": 0.048,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.402534552067518
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0c713383dcd60247e827833f5cd56617c02eef377c39adf0e79eeebd876f52fa",
+          "elevation": 2.782534552067518
+        },
+        {
+          "version": "after",
+          "sha256": "77be953521e813492d920d515796a172d2f6a3b0f88ee6708c09f8c7ccbfb874",
+          "elevation": 2.782534552067518,
+          "absoluteEye": 4.402534552067518
+        }
+      ]
+    }
+  }
+}

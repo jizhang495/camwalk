@@ -1,0 +1,48 @@
+{
+  "id": "ref-b557cae9089696c3",
+  "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-good-shepherd-chesterton.pdf#page=5",
+  "photographer": "Dr Timur Alexandrov",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b557cae9089696c3e9c9169035f91e818cae7a0dde2ffec7260c3a5b41ccf897",
+  "width": 769,
+  "height": 542,
+  "views": {
+    "streets-ab/goodshepherd-court": {
+      "name": "Good Shepherd, north aisle from the hall garden",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The north view appears on page 5 of the REACH Ely study published in 2020. The exposure date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [636.6254776736882,-2400.3154336450384],
+        "view": [628.3110835027151,-2393.1132916324364],
+        "heading": 229.10004781284056,
+        "pitch": 0.0875656885439657,
+        "rollDeg": -1.1861778329627197,
+        "vfov": 44.71132502923736,
+        "zoom": 1.8657715226872014,
+        "viewSize": [769,542],
+        "eyeHeight": 1.6199994087219238,
+        "eyeY": 9.110440311403842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d480e7f26caf360ca4e3406a53c6eba514e2fef52deae23d87c7ef331d1691a5",
+          "elevation": 7.490440902681918,
+          "absoluteEye": 9.110440311403842
+        },
+        {
+          "version": "after",
+          "sha256": "f5dd5fb6f15b396d3c639f3d3f10ada29a196312110627395f4afec49ad8d98c",
+          "elevation": 7.490440902681918,
+          "absoluteEye": 9.110440311403842
+        }
+      ]
+    }
+  }
+}

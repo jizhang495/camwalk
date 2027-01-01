@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, eastern pavilion",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331876",
+      "windows": "A short pitched wing with narrow upper panes joins a much lower flat-roofed addition beyond the eastern end of the Hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331876",
+      "description": "Historic England 1331876 describes the north entrance, earlier nine-bay range, later east bays and the south bow added in 1909."
+    },
+    {
+      "url": "https://s3.britishlistedbuildings.co.uk/lbimg/101/331/876/101331876-8956-800.jpg",
+      "description": "British Listed Buildings photograph 8956, undated. Three dormers sit above four bays. A low projection under two roof slopes covers the rightmost lower bay."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=15",
+      "description": "Greater Cambridge Shared Planning, October 2025 draft appraisal, p. 15. The caption says south. The Ionic columns, six-panelled door, nine plus four bays and dormer pattern identify this as the north entrance across the lawn. Capture date unknown."
+    }
+  ],
+  "issues": [
+    "The taller three-storey shell obscured the east end of the hall. The Environment Agency grid resolves a short eight-metre ridge, a lower link and a flat part just under four metres high. The British Listed Buildings view shows only the edge of the work. Window spacing on the hidden returns is estimated.",
+    "Retain the enclosed pavilion and private rooms. The service lane remains separate."
+  ]
+}

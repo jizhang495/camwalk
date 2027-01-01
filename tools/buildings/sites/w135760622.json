@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Bite Street India",
+      "address": "180 High Street, Chesterton, Cambridge, CB4 1NS",
+      "source": "https://www.bitestreetindia.uk/",
+      "windows": "A single window with pale vertical blinds and a counter behind. The red glazed door at the right has a shallow fanlight. Two dark-framed sashes stand above the fascia."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bitestreetindia.uk/",
+      "description": "Bite Street India names 180 High Street, Chesterton and shows the current takeaway identity. Its white lettering and dark background inform the fascia. The former operator in the street photograph has been replaced."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1816148",
+      "description": "The Food Standards Agency register places Bite Street India Ltd at 180 High Street."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/46f6a059-42b1-4e3c-a01c-08b7702da863",
+      "description": "Rightmove, listing 49420502 added 21 March 2015. The view shows two gault houses with red dressings, a white-painted takeaway and the line of blue trim turning into Ferry Lane. The date of the photograph is unknown."
+    }
+  ],
+  "issues": [
+    "The former generic frontage had a broad unmarked red fascia and the door on the opposite side. The older photograph establishes the sash layout, window and door proportions. Bite Street India has replaced the former occupant. The new fascia is an estimate from the operator's lettering and colours. No current street photograph confirmed the lower paintwork.",
+    "Environment Agency TL4555 first and last returns show a shared ridge and a shallower roof falling away behind. The visible room in the earlier street model is retained behind new blinds, counter and trays. This is an illustrative interior. The street door stays shut."
+  ],
+  "photoViews": [
+    "ref-d8bfe14bd8bc66ec#streets-ax/ferryhigh"
+  ]
+}

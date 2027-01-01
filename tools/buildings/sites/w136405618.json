@@ -1,0 +1,46 @@
+{
+  "frontages": [
+    {
+      "name": "Parish Church of the Good Shepherd",
+      "address": "Mansel Way, Cambridge CB4 2ET",
+      "source": "https://www.achurchnearyou.com/church/13788/",
+      "windows": "The church faces Mansel Way. A three-light window with pale tracery projects from the brick gable between narrow lancets. The oak entrance sits at the right end beneath the aisle roof. The long sides have groups of three low windows beneath pairs of taller pointed lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-good-shepherd-chesterton.pdf#page=5",
+      "description": "Dr Timur Alexandrov, REACH Ely, University of Cambridge, 2020. PDF pages 5–9 show the west gable, both aisles, hall garden, chancel, Lady Chapel, brick arcades, pendant lamps and movable chairs. No separate photo dates. The study distinguishes the 1958 chancel and 1963–64 nave. The planned steeple was never built."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/udedrovj/good-shepherd-church-hall-01-720.jpg",
+      "description": "Cambridge City Council polling station photograph. The hall view includes the narrow paired lights and planted bed in front of the north aisle. File metadata dated 21 March 2023."
+    },
+    {
+      "url": "https://camhct.uk/churches/cambridge-the-good-shepherd/",
+      "description": "Cambridgeshire Historic Churches Trust. Undated side view of the roof and grounds, including trees on the lawn."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0005/P5301024.html",
+      "date": "2000-05-30",
+      "description": "© Cambridge 2000. Older, unobstructed view of the paired oak doors, iron handles and ridge cross. The REACH Ely photographs confirm the surviving form."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/dkhny11b/city-delegation-minutes-31st-march-2026.pdf#page=4",
+      "description": "Greater Cambridge Shared Planning Service, 31 March 2026. Application 25/04092/FUL concerns a proposed extension between the church and community hall."
+    }
+  ],
+  "issues": [
+    "The earlier single volume with stone walls and a central rectangular door obscured the separate aisles and much lower chapel roofs. EA TL4560 first and last returns and photographed landmarks suggest an 11.4 m ridge, 8.2 m clerestory eaves and a 5.3 m east range. The chimney, rear plan and chapel windows are estimates.",
+    "The low windows give a partial view of the arcades, chairs and sanctuary. Seat count, lighting and fittings are representative. The model keeps the existing closed boundary. The temporary sandwich board and service notices are omitted.",
+    "The church and hall w136405611 retain separate entrances. No completed link was confirmed. The existing paths w310647201, w310647204, w310647205 and w723918744 remain open. Heights of trees use EA first returns, while trunk locations and crown widths are approximate."
+  ],
+  "photoViews": [
+    "ref-2aa553a6ab9404c8#streets-ab/goodshepherd",
+    "ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x",
+    "ref-437738171bda29e6#streets-ab/goodshepherd-door",
+    "ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall",
+    "ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x",
+    "ref-b557cae9089696c3#streets-ab/goodshepherd-court"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Cledara Abbey Stadium · Habbin Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2026-08/Search%20Policy.pdf#page=1",
+      "windows": "The club’s August 2026 policy confirms standing terraces on both sides of the divide. South Habbin also has a small section of seats for visiting supporters."
+    },
+    {
+      "name": "Cledara Abbey Stadium · Habbin Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://footballgroundguide.com/leagues/england/league-two/abbey-stadium-cambridge-united.html",
+      "windows": "The long west terrace dates to 1960. Columns support its roof inside the enclosure. The public path from Coldham’s Common leads to the southern turnstiles."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The 1 m Environment Agency surface model suggests a shallow roof rising from 5.3 m to 6.6 m. The side booth, stair positions, rails and rear openings are estimates. The Common view shows the rear wall below the floodlights, largely hidden by the fence and banks.",
+    "Gate names indicate the two stands reached from the crossing. Turnstile numbers and changeable signs are omitted. The fenced entrance leaves the public footpath and ramp open. Two side rails frame the four steps to w495004435. The mapped centre rail is omitted to keep the walk open. The second approach retains the bridge w495004437 and painted edges on the seven steps of w495004436."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-164941328#streets-t/abbey-common",
+    "commons-164941328#streets-t/abbey-common-4x"
+  ]
+}

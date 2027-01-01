@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Reading Room",
+      "address": "High Street, Grantchester",
+      "source": "https://grantchester.org.uk/activities/village-hall/reading-room/",
+      "windows": "The parish guide, updated 5 August 2026, identifies the small thatched building in front of the Village Hall. The Reading Room was refurbished in 2016. White diamond glazing bars sit inside dark casements on both sides of the porch and on the Vicarage Drive return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5967698",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "Close view of the high thatch, scalloped ridge, notice cases and small Grantchester Village Hall board. John Sutton’s April 2021 photograph still shows the board and the partitioned front windows."
+    },
+    {
+      "url": "https://grantchester.org.uk/wp/wp-content/uploads/2025/01/Grantchester-Reading-Room-User-Guide.pdf#page=2",
+      "description": "Parish plan and photographs on pages 1–3 show the lawn, porch, bookcases, large wooden table and chairs, curtains, radiator and stove opposite the entrance."
+    }
+  ],
+  "issues": [
+    "The imported shell was two storeys of stock brick with four large windows and no front entrance. The 2022 Environment Agency TL4055 survey supports a single high roof, approximately 5.8 m to the ridge. The eaves, straw depth, rear link and lawn edge are estimated.",
+    "The room requires a booking and the door remains shut. The main room is visible through the glazed openings. The furniture is representative and the pantry is omitted. The 2026 guide confirms the use, but does not date the photograph or establish the current contents of either notice case."
+  ],
+  "photoViews": [
+    "commons-153616677#grantchester-and-streets/readingroom",
+    "commons-153616677#grantchester-and-streets/readingroom-4x"
+  ]
+}

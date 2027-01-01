@@ -60,3 +60,35 @@ test('Both Orchid lobbies keep their original bays and the common terrain datum'
     for (const y of [sill + 0.02, 2.62]) assert.ok(Math.abs(depth(y) - 0.34) < 0.02)
   }
 })
+
+test('The five paths by the railway still lead to recessed, closed lobbies at walking level', () => {
+  // Approach the doors from the ends of the garden and service-road paving.
+  for (const [id, edge, ends] of [
+    [
+      'w266126415',
+      14,
+      [
+        [1094.41, 1610.66],
+        [1083.04, 1636.2],
+        [1071.67, 1661.73],
+      ],
+    ],
+    ['w326978970', 1, [[1119.8, 1554.9]]],
+    ['w326978969', 1, [[1123.04, 1529.43]]],
+  ] as const) {
+    const building = region.buildings.find((b) => b.id === id)!
+    const faces = new Faces()
+    glenalmond.homes[id](faces as unknown as Kit, building)
+    const [a, b] = building.points[edge]
+    const [u, v] = building.points[edge + 1]
+    const out = new Vector3(b - v, 0, u - a).normalize()
+    for (const [x, z] of ends) {
+      const floor = terrainHeight(x + out.x * 0.3, z + out.z * 0.3) - foundationLevel(building)
+      for (const height of [0.16, 1.62]) {
+        const p = new Vector3(x + 0.45 * out.z, floor + height, z - 0.45 * out.x).addScaledVector(out, 0.5)
+        const hit = look(faces, p, out.clone().negate())
+        assert.ok(hit.front && hit.distance > 0.7 && hit.distance < 1.3, id + ' path to ' + [x, z])
+      }
+    }
+  }
+})

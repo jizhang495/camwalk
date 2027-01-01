@@ -9,10 +9,17 @@ import { surveyHeight } from '../../client/src/geo/heights'
 import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import { destinations, walkingRoute, distance } from '../../client/src/geo/walkingRoute'
 import { occupies, streetAxes, streetClear } from '../../client/src/three/streetPlan'
+import { homePlans } from '../../client/src/three/regional/homePlan'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 
 const blocks = '../../client/src/three/blocks/'
 const models = (await readdir(new URL(blocks, import.meta.url))).filter(blockFile).sort()
+// The street planner reads the previous directory. A newly added model
+// would otherwise make the next launch fail only after writing the file.
+for (const file of models) {
+  const id = file.slice(0, -3)
+  if (homePlans.has(id)) throw Error('Remove ' + id + ' from its street homes before adding ' + file)
+}
 const central = new Set(city.buildings.map((b) => b.id))
 const args = process.argv.slice(2)
 if (args.includes('--core') && args.includes('--region')) throw Error('Choose --core or --region, or omit both')

@@ -1,0 +1,52 @@
+{
+  "id": "ref-32f2362dbaedc3dd",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7b5a5bebe/160596602/7b5a5bebe8314168ee9abb9ef747d60f.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "32f2362dbaedc3ddb56f4fef9faacf5380ca4f89e4e55eded40cf67537c1bfb2",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aw-recovery/carlton85verge": {
+      "name": "Carlton Way, No. 85, solar panels and verge posts",
+      "targets": [
+        "w1350943656"
+      ],
+      "context": [
+        "w137017665",
+        "w1350943655"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The number plate and the twin verge posts locate the entrance. Camera aligned to the white lower course, central stack, driveway and opening at the north end. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [216.669,-2212.076],
+        "view": [206.44287277510838,-2216.128939918174],
+        "heading": 291.62,
+        "pitch": 0.0687,
+        "rollDeg": 0,
+        "vfov": 35.6937,
+        "zoom": 2.3832466578355542,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 10.713249586462975
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "529330357398de6843657ba0b2ce0280a32b57c9ab210c43585fb418a0754456",
+          "elevation": 9.093249586462974
+        },
+        {
+          "version": "after",
+          "sha256": "e034e7a0313794aa03d1144b10d8d2f497a639a01eb6dd6f84aa99a29ebf5f0f",
+          "elevation": 9.093249586462974,
+          "absoluteEye": 10.713249586462975
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/205900161",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134450",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, May 2026, Stanley Avenue. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. The long store separating two parking areas behind Stanley Avenue reaches about 4.6 m. Its roof ridge runs with the 11.1 m walls. The division of doors between the two courts remains uncertain.",
+    "The four-bay arrangement towards w206134450, door colour and brick tint are estimated. Keep the doors closed and the turn clear."
+  ]
+}

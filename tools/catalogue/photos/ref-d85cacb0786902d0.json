@@ -1,0 +1,51 @@
+{
+  "id": "ref-d85cacb0786902d0",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/GrantchesterRoad23_0808.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/subjects_education/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2008-08-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e581ac528c8e4ce4be92987a11af67a9ecbc5ae9550fccf9ded10b04084d47f",
+  "width": 351,
+  "height": 235,
+  "views": {
+    "streets-ba/oldschool": {
+      "name": "Former Church School on Grantchester Road",
+      "targets": [
+        "w150904768"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Two gables with tall green-painted lights, tiled M roof and a low flint wall. The October 2025 appraisal still records the white walls, tiled roof and nursery. The bin, notices and street sign in this earlier picture may have moved. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-529.616,3345.87],
+        "view": [-522.6133636881689,3337.386894160496],
+        "heading": 39.539,
+        "pitch": 0.13575,
+        "rollDeg": 0.182,
+        "vfov": 34.336,
+        "zoom": 2.483742807833749,
+        "viewSize": [1053,705],
+        "eyeHeight": 1.4820002670288073,
+        "eyeY": 12.132
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c455970a049f48008ae3bcbab70f1cec88164b26ade19cd9d8bb52262b4ed8f1",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.132
+        },
+        {
+          "version": "after",
+          "sha256": "a1b1b6dfd1c56923444af7679258350d4e1b8b13384e9aa5021f16a9c48536ef",
+          "elevation": 10.649999732971192,
+          "absoluteEye": 12.132
+        }
+      ]
+    }
+  }
+}

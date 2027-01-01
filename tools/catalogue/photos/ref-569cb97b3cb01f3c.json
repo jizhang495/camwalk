@@ -1,0 +1,84 @@
+{
+  "id": "ref-569cb97b3cb01f3c",
+  "url": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b6e2912be85fa1399938136c8afbbca81baa060991706c0c8f71bbf914e8a2fd",
+  "width": 439,
+  "height": 327,
+  "views": {
+    "streets-ae/grant6": {
+      "name": "6 and 8 Grantchester Road, projecting gable and side canopy",
+      "targets": [
+        "w150902639",
+        "w430553437"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Original DCT photograph from the 2010 appraisal. Use the gabled eastern half and the flanking casements, checked against the 2019 adjacent views, Environment Agency ridges and the October 2025 draft appraisal. The fence was renewed by 2019. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-548.894,3338.47],
+        "view": [-551.1037883774367,3327.694247806907],
+        "heading": 348.411,
+        "pitch": 0.12129,
+        "rollDeg": -1.058,
+        "vfov": 44.974,
+        "zoom": 1.8536807085292366,
+        "viewSize": [878,654],
+        "eyeHeight": 1.659561151027674,
+        "eyeY": 12.39
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "82d3b73f6de495b774599127e0d2623b3c54b1940e98a9fee415d004e50c9f8c",
+          "elevation": 10.730438848972327,
+          "absoluteEye": 12.39
+        },
+        {
+          "version": "after",
+          "sha256": "d277eda963fb3543f344db5d03b6bb650bf3170fa71bf3c56ffed92c50348061",
+          "elevation": 10.730438848972327,
+          "absoluteEye": 12.39
+        }
+      ]
+    },
+    "streets-ae/grant6-4x": {
+      "name": "6 and 8 Grantchester Road, projecting gable and side canopy · 4×",
+      "targets": [
+        "w150902639",
+        "w430553437"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Original DCT photograph from the 2010 appraisal. Use the gabled eastern half and the flanking casements, checked against the 2019 adjacent views, Environment Agency ridges and the October 2025 draft appraisal. The fence was renewed by 2019. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-548.894,3338.47],
+        "view": [-551.6650908250621,3327.8247637114405],
+        "heading": 345.409,
+        "pitch": 0.08117,
+        "rollDeg": -1.058,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [878,654],
+        "eyeHeight": 1.659561151027674,
+        "eyeY": 12.39
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b35774b202e7c5d933706aa8dc40e8de499143a6c765e9cdd1415d2b8c43b50d",
+          "elevation": 10.730438848972327,
+          "absoluteEye": 12.39
+        },
+        {
+          "version": "after",
+          "sha256": "856e57888f6ae92cc594a025c5c03c5553e3fde677786de5721b31fbc96852cb",
+          "elevation": 10.730438848972327,
+          "absoluteEye": 12.39
+        }
+      ]
+    }
+  }
+}

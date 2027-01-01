@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "70 Oak Tree Avenue",
+      "address": "Oak Tree Avenue, Chesterton, Cambridge CB4 1BA",
+      "source": "https://www.rightmove.co.uk/properties/173941130",
+      "windows": "Three pale upper casements with horizontal transoms, including one over the front door. Two matching openings below, broad pale sills and gently arched brick heads."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Pocock+Shaw, Oak Tree Avenue particulars, front photograph on page 1. Listing dated 31 March 2026. The undated photograph shows a shared lean-to, a gated arch, a fanlight and the flat hood and dark blue door next door. Reference only."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/4008090",
+      "description": "Mapped roadway, footways on both sides and the three different groups of connected houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B271. The original had abruptly changing roof heights and door positions, repeated openings and grass in place of the forecourts. 66–76 comprise w26986891, w430319525, w430319535, w430319540, w430319545 and w430319550. A hedge, pale picket fence, paved paths and gravel parking frame the entrance to no. 70. The private gate stays shut.",
+    "D10 B309. The return of w4008090 has two shorter groups opposite. 57–63 comprise w26987087, w430319510, w430319516 and w430319518. 65–75 comprise w26987088, w430319523, w430319528, w430319537, w430319543 and w430319547.",
+    "Environment Agency TL4555 first and last returns give approximate ridges of 7.3 m on the shallow group, 7.7 m on the deeper ones. The roof slopes, end hips and stack heights follow that survey. Beyond nos. 68–72 the finishes, apertures and garden divisions are estimates from adjacent fabric. Private homes remain closed."
+  ],
+  "photoViews": [
+    "ref-1315dbfa78c779d6#streets-ak/oak70"
+  ]
+}

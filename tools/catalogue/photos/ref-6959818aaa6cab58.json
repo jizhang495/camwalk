@@ -1,0 +1,83 @@
+{
+  "id": "ref-6959818aaa6cab58",
+  "url": "https://www.cambridge.gov.uk/news/2025/10/13/80-million-investment-in-north-cambridge-could-see-400-new-homes-shops-community-facilities-and-public-spaces",
+  "aliases": [
+    "https://www.cambridge.gov.uk/media/ye1hruic/blob.png"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7dae65252207fec869a7dc756d491997a8521df486370d2ce87703578b9f375c",
+  "width": 728,
+  "height": 591,
+  "views": {
+    "streets-z/arburywest": {
+      "name": "Arbury Court, arrival from the car park",
+      "targets": [
+        "w160135092",
+        "w160135083"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Publication date is October 2025. The image may be older. A narrow upper floor recess spans the route into the square. The cycle stands and green information stele replace the older car park approach. Cambridge City Council, north Cambridge investment announcement, 13 October 2025. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.931,-2312.514],
+        "view": [689.9205136820628,-2312.9941968677053],
+        "heading": 87.498,
+        "pitch": 0.0851,
+        "vfov": 53.351,
+        "zoom": 1.5272865069576593,
+        "viewSize": [984,800],
+        "eyeHeight": 1.62,
+        "eyeY": 9.288445859193803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a323cbf225eb79fbbef838b1e347d7af00ed33b8f476c000efba4f949bc177e",
+          "elevation": 7.668445859193803
+        },
+        {
+          "version": "after",
+          "sha256": "e8a7793ee6ec580d23fd40c5677d301e1fc55b0e3914957484379edcc8691122",
+          "elevation": 7.6684458591938025,
+          "absoluteEye": 9.288445859193803
+        }
+      ]
+    },
+    "streets-z/arburywest-4x": {
+      "name": "Arbury Court, arrival from the car park · 4×",
+      "targets": [
+        "w160135092",
+        "w160135083"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Detail from the same viewpoint. Cambridge City Council, north Cambridge investment announcement, 13 October 2025. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.931,-2312.514],
+        "view": [689.8996321022786,-2311.683873621149],
+        "heading": 94.328,
+        "pitch": -0.002,
+        "vfov": 14.721,
+        "zoom": 5.9401506082933775,
+        "viewSize": [984,800],
+        "eyeHeight": 1.62,
+        "eyeY": 9.288445859193803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d2adf3d46b6ff1c5e16d72caadfa6bf6695aca466f08c82db9150dd9a3735f2e",
+          "elevation": 7.668445859193803
+        },
+        {
+          "version": "after",
+          "sha256": "62a13bf48cc47c9ab63b0b22111950ebd679fd1f93ff6a0d6165c27d4ef6c286",
+          "elevation": 7.6684458591938025,
+          "absoluteEye": 9.288445859193803
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Campbell House and adjoining range",
+      "source": "https://eprints.oxfordarchaeology.com/3143/1/CAMMLT16_Report_1919_LR_.pdf#page=19",
+      "windows": "The 2016 court plan places Campbell House on the eastern part of the bent range. The Environment Agency survey shows a shallow pitch along each leg with ridges about 5 m above the lane."
+    }
+  ],
+  "issues": [
+    "The October 2025 conservation appraisal describes converted farm buildings around the court. The 2010 appraisal describes low gault brick and slate beside the street under a different name. The nearest corner appears behind the 2026 Hudson House letting view. The model retains the low massing and estimates the casements. https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=23",
+    "The map combines two units. Neither the room layout nor the current occupant is established. The range remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/86b53248-dfe8-4324-9e8b-f12861d84a02/1790277613067-hh-front-elevantion1.jpeg",
+      "description": "A low range appears at the far left end of the drive in the Hudson House listing."
+    }
+  ]
+}

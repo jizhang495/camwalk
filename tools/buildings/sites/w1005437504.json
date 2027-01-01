@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, passage near No. 10",
+      "source": "https://www.rightmove.co.uk/house-prices/details/29b5468e-8dee-4f1b-9241-4533f0be8a8b",
+      "windows": "The July 2024 archive shows buff brick around the small outer light, a central white panel, a hedge under the larger light and two thin hoods facing another pair across the path. Door centres follow w1005437491 and w1005437492."
+    },
+    {
+      "name": "Published estate agent brochure",
+      "source": "https://media.onthemarket.com/properties/9750302/1334958911/document-0.pdf",
+      "windows": "An opposite handing of the panel and small service windows is visible on the rendered garden elevation of No. 11."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The inner ridge reaches about 7.8 m. Keep it on the same line as the crest on w1005437505."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Position inferred from numbering and repeated outlines. Planting extent, rear window sizes and canopy projections are estimated."
+  ],
+  "photoViews": [
+    "ref-e2035eac6065a9c4#streets-ap/chat10"
+  ]
+}

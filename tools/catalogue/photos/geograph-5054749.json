@@ -1,0 +1,90 @@
+{
+  "id": "geograph-5054749",
+  "url": "https://www.geograph.org.uk/photo/5054749",
+  "photographer": "John Sutton",
+  "date": "2016-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fcf8d9d2b0725907fe196964c86dbe0a63571ec2dc183d4957aa7e7888044423",
+  "download": "https://s0.geograph.org.uk/geophotos/05/05/47/5054749_85bbc3b6.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-ao/newnham-grantchester-gables": {
+      "name": "Grantchester Street south to Merton Street",
+      "targets": [
+        "w193317206",
+        "w174752197"
+      ],
+      "context": [
+        "w3997797"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "South along the western row in summer. The walls and stacks determine the fit. Cars obscure much of the ground floor.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-490.95,899.72],
+        "view": [-494.4640106752539,910.143614007349],
+        "heading": 198.63,
+        "pitch": 0.120308,
+        "vfov": 49.1359,
+        "zoom": 1.6784674582345305,
+        "viewSize": [640,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.529431181154609
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5211a835d0119f2e6fc7df22506d1c9e2fc9f8b28fcb5d2e672bf43340aa1aa4",
+          "elevation": 3.909431181154609
+        },
+        {
+          "version": "after",
+          "sha256": "209a738fa3f854174768dd3a4eae38553c41f3dfb4749a3a45d17f881d88a733",
+          "elevation": 3.909431181154609,
+          "absoluteEye": 5.529431181154609
+        }
+      ]
+    },
+    "streets-ao/newnham-grantchester-gables-4x": {
+      "name": "Grantchester Street south to Merton Street · 4×",
+      "targets": [
+        "w193317206",
+        "w174752197"
+      ],
+      "context": [
+        "w3997797"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "South along the western row in summer. The walls and stacks determine the fit. Cars obscure much of the ground floor.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-490.95,899.72],
+        "view": [-493.87981568098803,910.3226496723903],
+        "heading": 195.447,
+        "pitch": 0.074265,
+        "vfov": 13.0401,
+        "zoom": 6.713853287454939,
+        "viewSize": [640,640],
+        "eyeHeight": 1.62,
+        "eyeY": 5.529431181154609
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c4170c4dacd87283f8bd453d1d01a63b1a03b9e71e6c5274ec466ec437ccd36",
+          "elevation": 3.909431181154609
+        },
+        {
+          "version": "after",
+          "sha256": "e9e9945fcd96082e76385972087f5d96d8650afb762ab9457e7f0f276ff5b4b6",
+          "elevation": 3.909431181154609,
+          "absoluteEye": 5.529431181154609
+        }
+      ]
+    }
+  }
+}

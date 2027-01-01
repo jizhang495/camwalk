@@ -104,9 +104,15 @@ test('Raised roads, masonry and windows share one survey while draped streets sk
   const levels = road.uniforms.streetLevels.value
   assert.ok(levels instanceof T.DataTexture && levels.format === T.RedFormat)
   const data = levels.image.data
-  assert.ok(data instanceof Uint8Array && data.byteLength < 270000)
+  // 510 × 819 for the 13 districts. High ground must fit beside the
+  // fine grids without allocating another channel or texture.
+  assert.ok(data instanceof Uint8Array && data.byteLength < 420000)
+  assert.equal(data.byteLength, levels.image.width * levels.image.height)
   assert.equal(levels.minFilter, T.LinearFilter)
   const [region] = terrainGrids
+  const hillRows = levels.image.height - region.height
+  const hills = (x: number, z: number) => (x >= 2688 && z >= 2464) || (x >= 1440 && z >= 4032)
+  assert.ok(road.vertexShader.includes(`address.xy+vec2(0.,${hillRows}.)`))
   let next = 0
   // Small insets outside the centre keep the outer level.
   for (const grid of terrainGrids.filter((g, i) => g.parent === i - 1)) {
@@ -119,11 +125,22 @@ test('Raised roads, masonry and windows share one survey while draped streets sk
     assert.ok(left + grid.width <= levels.image.width && top + grid.height <= levels.image.height)
     const offset = `vec2(${left + 0.5 - grid.x / grid.step},${top + 0.5 - grid.z / grid.step})`
     assert.ok(road.vertexShader.includes(offset), `Overlapping or missing ${grid.step} m sheet`)
-    for (let j = 0; j < grid.height; j += 7) {
-      for (let i = 0; i < grid.width; i += 5) {
-        const y = terrainHeight(grid.x + i * grid.step, grid.z + j * grid.step)
-        const pixel = data[(top + j) * levels.image.width + left + i]
-        assert.ok(Math.abs((pixel * range) / 255 - y) <= range / 510 + 1e-6)
+    // Check every texel, including the zero border where the second
+    // filtered lookup starts. Its row offset leaves the fractions intact.
+    for (let j = 0; j < grid.height; j++) {
+      for (let i = 0; i < grid.width; i++) {
+        const x = grid.x + i * grid.step,
+          z = grid.z + j * grid.step
+        const y = terrainHeight(x, z)
+        const index = (top + j) * levels.image.width + left + i
+        let decoded = (data[index] * range) / 255
+        if (outer && hills(x, z)) {
+          const rise: number = data[index + hillRows * levels.image.width]
+          if (!hills(x - grid.step, z) || !hills(x, z - grid.step)) assert.equal(rise, 0)
+          decoded += (rise * 40) / 255
+        }
+        const tolerance = (y > 32 ? 40 : range) / 510 + 1e-6
+        assert.ok(Math.abs(decoded - y) <= tolerance)
       }
     }
   }

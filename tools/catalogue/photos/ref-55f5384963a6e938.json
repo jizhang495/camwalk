@@ -1,0 +1,45 @@
+{
+  "id": "ref-55f5384963a6e938",
+  "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/67xmswu1ilcdiujc.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "464883cc00099683c731e7b651d54e6a9f5d32130920cdf953673900043522fa",
+  "width": 599,
+  "height": 569,
+  "views": {
+    "streets-ay/csp181-east": {
+      "name": "181 Cambridge Science Park · east gable",
+      "targets": [
+        "w36539928"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Townscape assessment in the May 2026 submission, figure 9.3. Check the yellow brick gable, round louvre and corner glazing looking west from the park footway. Capture date, camera height and perspective correction unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2127.85,-3304.62],
+        "view": [2116.8645078301042,-3304.055232981523],
+        "heading": 267.057,
+        "pitch": 0.0101,
+        "vfov": 34.435,
+        "zoom": 2.476155411794176,
+        "viewSize": [1264,1200],
+        "eyeHeight": 1.2839363492727278,
+        "eyeY": 5.457
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "30ec51bceda800c5a4ca869df35730bbaa65aa2160ec7e1e5c12e96f039db518",
+          "elevation": 4.173063650727272,
+          "absoluteEye": 5.457
+        },
+        {
+          "version": "after",
+          "sha256": "c4c7254db1589b83aa886246b9caf7929406bd099bceb04bb741db64228d10f2",
+          "elevation": 4.173063650727272,
+          "absoluteEye": 5.457
+        }
+      ]
+    }
+  }
+}

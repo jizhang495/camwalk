@@ -1,0 +1,54 @@
+{
+  "id": "ref-f111322357ae8b93",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6fed6f25-0455-4be6-b17e-d5dec73bff7b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0fd97799f/74839120/0fd97799f153d9b4f1fb84066dda4727_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "74be403ce37579a659c08baaa04f41d7f2d93ce2fd1a860a5722cfb28b40f34a",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ax/union-66": {
+      "name": "64–68 Union Lane, Chesterton",
+      "targets": [
+        "w879060034",
+        "w879060033",
+        "w879060035"
+      ],
+      "context": [
+        "w879060036",
+        "w135703660",
+        "w3708566"
+      ],
+      "cameraBlock": "B287",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Match the glazed projection on the left and the shared entrance beneath the little roof. No. 64's sale photograph shows the picket fence and doors more clearly.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1280.2353,-1702.016],
+        "view": [1290.3991866902902,-1706.2225909412427],
+        "heading": 67.5165,
+        "pitch": 0.12641,
+        "vfov": 35.9794,
+        "zoom": 2.3630349807609425,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.0076061525344855
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "35975bb5b78cdb8f25064b78b668a76c6205f9b59459bb8225689e62ec6def30",
+          "elevation": 3.3876061525344854
+        },
+        {
+          "version": "after",
+          "sha256": "cea74900dbd35962e2af4b5286dcd828c55b942507a55a5b237537228e6dc399",
+          "elevation": 3.3876061525344854,
+          "absoluteEye": 5.0076061525344855
+        }
+      ]
+    }
+  }
+}

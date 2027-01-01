@@ -1,0 +1,88 @@
+{
+  "id": "commons-110635297",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Orchard_Tea_Gardens,_Grantchester_-_geograph.org.uk_-_2698662.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2698662"
+  ],
+  "page": 110635297,
+  "photographer": "Marathon",
+  "date": "2011-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7221860a7d3e6f3c38d429d005bad8307d96331a8ef58b84c55fce06b21f6939",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/The_Orchard_Tea_Gardens%2C_Grantchester_-_geograph.org.uk_-_2698662.jpg",
+  "width": 4000,
+  "height": 3000,
+  "views": {
+    "grantchester/orchardwalk": {
+      "name": "The Orchard Tea Gardens, Grantchester · north along the orchard walk",
+      "targets": [
+        "w82623474",
+        "w27430424"
+      ],
+      "cameraBlock": "B804",
+      "fit": "historical",
+      "note": "North along the gravel walk from the pavilion apron. The Geograph pin lies on the car park about 55 m south. Estimated position uses the gravel taper, bend to Spring Lane and tree lines either side. 28 mm equivalent EXIF. Check chair and orchard character only. Planting, sign, furniture and lens pitch are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1426.94,2946.07],
+        "view": [-1428.2233781080927,2935.145122855077],
+        "heading": 353.3,
+        "pitch": 0.018,
+        "vfov": 49.742,
+        "zoom": 1.6552577560037103,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.156742686927324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "25f0b36dacaadae040aa737a4d87dcd600e8f28830d94b2c90e5a758d3f2b79b",
+          "elevation": 4.536742686927324
+        },
+        {
+          "version": "after",
+          "sha256": "af0edae2b8cc01fada72b0c4328da2aba0ea0e5fdb528c7beda7356142679490",
+          "elevation": 4.53673315018416,
+          "absoluteEye": 6.156742686927324
+        }
+      ]
+    },
+    "grantchester/orchardwalk-4x": {
+      "name": "The Orchard Tea Gardens, Grantchester · north along the orchard walk · 4×",
+      "targets": [
+        "w82623474",
+        "w27430424"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same point at 4× looking towards deckchairs under the eastern fruit trees. Neither occupants nor exact furniture locations can be established.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1426.94,2946.07],
+        "view": [-1427.3622658999627,2935.0781079194835],
+        "heading": 357.8,
+        "pitch": -0.09,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.156742686927324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5b95d004f4db21cdaaccd799a7cf2192d949b0a483bc8ad9fd28a3e7d7a214d",
+          "elevation": 4.536742686927324
+        },
+        {
+          "version": "after",
+          "sha256": "23b4bf26a91144b9ca5500ad808ef6fb80a2c20b7764af38f94cf19b190e0937",
+          "elevation": 4.53673315018416,
+          "absoluteEye": 6.156742686927324
+        }
+      ]
+    }
+  }
+}

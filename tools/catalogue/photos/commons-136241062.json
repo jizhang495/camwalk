@@ -1,0 +1,94 @@
+{
+  "id": "commons-136241062",
+  "url": "https://commons.wikimedia.org/wiki/File:Afro_Caribbean_store,_Norfolk_Street_-_geograph.org.uk_-_5293466.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5293466"
+  ],
+  "page": 136241062,
+  "photographer": "Hugh Venables",
+  "date": "2017-02-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [4000,3000],
+  "sha256": "2342d5303587309eef40a5a8e1d1ce64d7b2995c3a4ab986d1ef66eea5ea5395",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Afro_Caribbean_store%2C_Norfolk_Street_-_geograph.org.uk_-_5293466.jpg/1280px-Afro_Caribbean_store%2C_Norfolk_Street_-_geograph.org.uk_-_5293466.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou04": {
+      "name": "Afro Caribbean store, Norfolk Street",
+      "targets": [
+        "w134385096"
+      ],
+      "context": [
+        "w1104657104",
+        "w54624704",
+        "n821018912"
+      ],
+      "cameraBlock": "B517",
+      "fit": "historical",
+      "archivePos": [1313.967,-71.833],
+      "note": "From the west pavement by the service lane, looking north-east at No. 4 beneath the stepped upper floors. Check the black corner post, return to the white doorway, two glazed front bays and tiled threshold. Diffuse light on 25 February 2017. The occupant shown is historical and the shop setback estimated. The cash machine belongs to the 2017 scene. The April 2026 parade view shows merchandise in this bay and no cash machine header.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1323.26,-79.31],
+        "view": [1328.654922718451,-88.89617801117538],
+        "heading": 29.37,
+        "pitch": -0.082,
+        "vfov": 56.12,
+        "zoom": 1.439493558332032,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.341281711161137
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4e2f1728c6ce656c54654583139e3c09b8a40a1804cd0a6e992bb3e69edb731",
+          "elevation": 6.721281711161137
+        },
+        {
+          "version": "after",
+          "sha256": "0fc2b546c7d6edfe56eca07a95ac91b67cb9ae8d44b77741f26c75d4257e61c5",
+          "elevation": 6.721281234323975,
+          "absoluteEye": 8.341281711161137
+        }
+      ]
+    },
+    "streets-o/ou04-4x": {
+      "name": "Afro Caribbean store, Norfolk Street · 4×",
+      "targets": [
+        "w134385096"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "archivePos": [1313.967,-71.833],
+      "note": "Same pavement. Inspect the left display bay, projecting cash machine and shelf depth beside the recessed white entrance. The source shows a 2017 fit-out only. The cash machine belongs to the 2017 scene. The April 2026 parade view shows merchandise in this bay and no cash machine header.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1323.26,-79.31],
+        "view": [1329.4904686061732,-88.37538807484218],
+        "heading": 34.5,
+        "pitch": -0.119,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.341281711161137
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b9763f9eba3f9c037161a49a83fe24058533375fe27d98cba1f2f9dcb1f6142",
+          "elevation": 6.721281711161137
+        },
+        {
+          "version": "after",
+          "sha256": "e570964c4f49423deeddd67d161f38805cb0b9dbecc8469f36dcfc4a2569317d",
+          "elevation": 6.721281234323975,
+          "absoluteEye": 8.341281711161137
+        }
+      ]
+    }
+  }
+}

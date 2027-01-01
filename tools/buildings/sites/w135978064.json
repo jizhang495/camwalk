@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1268351",
+      "description": "Historic England 1268351 locates the house at TL 46694 59932. The listing distinguishes the front gault facing from the earlier red west gable and confirms the eight-over-eight sashes, trellis and single hip."
+    },
+    {
+      "url": "https://cambridgeppf.org/wp-content/uploads/2025/04/chestertonferrylaneconservationareaphotosurvey.pdf#page=30",
+      "description": "Chesterton and Ferry Lane photographic survey, 2018, image 54. The central gate, steps, white porch, blue door and complete east hip are visible without the foreground car."
+    },
+    {
+      "url": "https://plota.co.uk/application/f0v50hka",
+      "description": "Listed building application 25/04147/LBC describes the pebbledash and brick plinth on the east side. The withdrawal was recorded on 4 February 2026. The proposed smooth render is omitted."
+    }
+  ],
+  "issues": [
+    "The original four-bay red facade put the doorway at the west end and the eaves too high. The listed house has a central trellis, two windows on each floor, a buff brick front and an east hip.",
+    "The west chimney and exposed gable are interpreted from the listing and survey. The public views leave the back uncertain. The private interior stays closed.",
+    "The British Listed Buildings photograph was uploaded on 28 April 2021. The dated 2023 view confirms the tiled silhouette, dark railings and mature planting. Seasonal growth over the trellis varies."
+  ],
+  "photoViews": [
+    "geograph-7658882#streets-ae/waterstreet",
+    "ref-fa61737994b7f00d#streets-ae/waterstreet-porch",
+    "ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"
+  ]
+}

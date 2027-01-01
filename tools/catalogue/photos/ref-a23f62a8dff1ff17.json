@@ -1,0 +1,86 @@
+{
+  "id": "ref-a23f62a8dff1ff17",
+  "url": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+  "date": "2017-07-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a23f62a8dff1ff177e88b76f7cc4ef59d4ad51dba48355fd04dafc393be950da",
+  "width": 3000,
+  "height": 1970,
+  "views": {
+    "streets-ap/barton-89-front": {
+      "name": "89 Barton Road, green verge and entrance",
+      "targets": [
+        "w175888437"
+      ],
+      "context": [
+        "w144936319",
+        "w175888457"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "NP Architects, 2 July 2017 from EXIF. The hip above the west front meets the main ridge near a flat dormer. The handmade brick wall and young trees are in the foreground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1257.511,676.87],
+        "view": [-1262.4348049178589,686.7064701560504],
+        "heading": 206.591,
+        "pitch": 0.09936,
+        "vfov": 28.754,
+        "zoom": 2.9935295626406373,
+        "viewSize": [900,591],
+        "eyeHeight": 1.62,
+        "eyeY": 6.900444141924381
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f28d47dbc5942c1cfb556ec852de95f03d94599278e9b08ed2a44be1ca6f6768",
+          "elevation": 5.280444141924381
+        },
+        {
+          "version": "after",
+          "sha256": "63efb61efe47bd978b2d9b6716810039b81fcc1b2e34f73f95779a68ccd609d3",
+          "elevation": 5.280444141924381,
+          "absoluteEye": 6.900444141924381
+        }
+      ]
+    },
+    "streets-ap/barton-89-front-4x": {
+      "name": "89 Barton Road, green verge and entrance · 4×",
+      "targets": [
+        "w175888437"
+      ],
+      "context": [
+        "w144936319"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "NP Architects, 2 July 2017 from EXIF. The hip above the west front meets the main ridge near a flat dormer. The handmade brick wall and young trees are in the foreground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1257.511,676.87],
+        "view": [-1262.064762762087,686.8831535844923],
+        "heading": 204.455,
+        "pitch": 0.0812,
+        "vfov": 7.3332,
+        "zoom": 11.974190256589067,
+        "viewSize": [900,591],
+        "eyeHeight": 1.62,
+        "eyeY": 6.900444141924381
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8de583ddf1f8e6dad265312860345f6812a159b4c50737aed28d988eb7e51bde",
+          "elevation": 5.280444141924381
+        },
+        {
+          "version": "after",
+          "sha256": "f7e5b36dbecf1ae972abc7006fead7dea93acdb640bc46130a03949322531ea4",
+          "elevation": 5.280444141924381,
+          "absoluteEye": 6.900444141924381
+        }
+      ]
+    }
+  }
+}

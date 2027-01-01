@@ -1,19 +1,21 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Zhong Hua Snacks",
       "address": "13 Norfolk Street, Cambridge",
-      "source": "https://capturingcambridge.org/petersfield/norfolk-street/13-norfolk-street/",
-      "windows": "Pale painted brick, one sash, the narrow dormer, the blue shopfront and the round sign on 11 September 2020."
+      "source": "https://cambridgefoodies.me.uk/2026/03/19/xiao-spots-zhong-hua-snacks-norfolk-street/",
+      "windows": "The review published on 19 March 2026 shows a blue rectangular box sign, three lamps over a cream and gold board, a lower blue sill, illustrated window menus and top-hung vents. The photograph supersedes the round sign in the 11 September 2020 view at https://capturingcambridge.org/petersfield/norfolk-street/13-norfolk-street/."
     }
   ],
   "issues": [
-    "OpenStreetMap confirms the tenant on 29 October 2026. The letters of the long board cannot be read in the photograph, so it is plain.",
+    "The food hygiene listing https://ratings.food.gov.uk/business/1472559 and the 29 October 2026 map support the current use. Photograph capture dates are unknown. The lettering, menu art, vent angles and sign projection are approximations.",
     "The front eaves are 6.3 m in the photographs. The 2019 height survey reads about 7 m there because of the dormer. The back is an estimate.",
-    "Zhong Hua Snacks — The pale blue frame, menu pictures and round projecting sign follow the 2020 frontage. Woven pendants, bamboo steamers and condiment trays furnish an estimated narrow dining room."
+    "The dining room photograph shows a red-bordered zodiac chart, dark tables and woven lamps. Their positions, the counter and the stacks of bamboo steamers are estimates. The glazed door remains closed and the upper room stays private."
   ],
   "photoViews": [
-    "ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367"
+    "ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367",
+    "ref-e8504ceea4db1fe9#streets-u/ou04-zhong",
+    "ref-e8504ceea4db1fe9#streets-u/ou04-zhong-4x"
   ]
 }

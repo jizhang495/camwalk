@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Barn at Anstey Hall Farm",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1081497",
+      "windows": "The main aisled barn rises behind the lower boarded range. Four bays, a ventilated gable, high slit lights and the glazed former cart opening sit over a brick plinth.",
+      "address": "Anstey Hall Barns, Trumpington"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "description": "The October 2025 draft appraisal §4.7.2 records the converted barns and the view from the west. Section 4.7.3 describes the farmhouse directly on the street."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=13",
+      "description": "The October 2025 draft appraisal shows the pale double gates at No. 3, divided upper lights, shutter, slate garage roof, climbing stems and two black gables beyond."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trabarn.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "Earlier open drive and sightline to the long boarded barn. The divided loading door, lower barn posts and the larger barn’s high ridge also appear in the more recent council photograph."
+    },
+    {
+      "url": "https://www.cowpergriffith.co.uk/anstey",
+      "description": "Cowper Griffith Architects, photographic gallery of the completed residential conversions. Views from the field and the inner courts show the different external wall finishes and retained pitched roofs."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=10",
+      "description": "The sale brochure describes the large glazed screen replacing the wagon entrance. The photographs and measured roof surfaces take precedence over marketing illustrations."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075669310-SW832XTFAP0HDWHOR79X/CGA_Anstey+Hall+Barns_IMG_5369-Pano.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The dated courtyard photograph shows the black lean-to with its own door, the brick base of the higher louvred gable, the slatted screen and the timber posts opposite."
+    }
+  ],
+  "issues": [
+    "The previous model had a single shallow roof. The Environment Agency 1 m surface model resolves the offset ridge over the aisled barn, its rear projection and the lower range to the north. Two courtyard photographs guide the rooflights, flue and screen. Obscured openings and post spacing are estimates.",
+    "The conversion is residential. The former cart opening remains closed behind the glazing.",
+    "Matthew Smith’s 2018 courtyard photograph also shows a small return under the south gable. The lower pent roof and new solid follow the additional Environment Agency points. The house number and service door appear on its east return."
+  ],
+  "photoViews": [
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn",
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn-4x",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt-4x",
+    "ref-ac812e0e5da5c88b#streets-au/farmgable"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Former chapel, Chapel House",
+      "address": "39 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/7270620",
+      "windows": "Two tall white sashes flank a recessed timber entrance. A small date stone sits above the architrave. Three more windows face the gravel drive beside the old chapel."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7270620",
+      "description": "John Sutton, 1 September 2022. The photographed gable is dated 1876. Rows of small square dentils outline its pediment. The brick garden wall and stepped posts stand clear of the gravel drive."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s8692/1321%20-%20Grantchester.pdf#page=1",
+      "description": "South Cambridgeshire District Council, 3 August 2005, S/1321/05/F. The planning report identifies the house and adjacent chapel as a linked dwelling with an access track to No. 43 beside the chapel."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=11",
+      "description": "The 1999 conservation appraisal shows the gable and its neighbour in an earlier photograph."
+    }
+  ],
+  "issues": [
+    "The matched wide and zoom captures show two storeys of brown brick with an off-centre door. The chapel has a much lower single order of tall sashes, a white pediment, a central timber door and a stone-walled yard.",
+    "The parcel label in the map index gives No. 43. The council report describes this building as the former chapel at No. 39. The access track leads to No. 43 beyond it.",
+    "The private front door stays closed. The back walls and screened connection to the neighbouring range are estimates."
+  ],
+  "photoViews": [
+    "geograph-7270620#streets-au/grantchapel",
+    "geograph-7270620#streets-au/grantchapel-4x"
+  ]
+}

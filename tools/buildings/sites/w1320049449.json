@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Perse Sports Centre · east entrance",
+      "source": "https://www.saundersboston.co.uk/our-work/view%2Cthe-perse-school-sports-centre_365.htm",
+      "windows": "A black-framed bank of glass under the canopy looks into the foyer. The upper screen turns a corner of the climbing hall. Narrow blue-grey panels alternate with the longer bays. High horizontal lights face Long Road over the buff brick of the swimming pool."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.saundersboston.co.uk/our-work/view%2Cthe-perse-school-sports-centre_365.htm",
+      "description": "Saunders Boston Architects, The Perse School Sports Centre. Willmott Dixon photographs 1817 and 1820 show the completed entrance from the east and the lobby with timber props, lockers, bench and acoustic discs. Images 1821 and 1824 show purple, ochre and cream climbing panels, the timber counter and a glazed roof strip."
+    },
+    {
+      "url": "https://sportscentre.perse.co.uk/",
+      "description": "The operator's website uses an October 2024 upload of the finished entrance. It confirms the oak canopy posts, freestanding lettering, matching timber planters, cycle hoops and dark return to the glazed tower."
+    },
+    {
+      "url": "https://www.perse.co.uk/news/special-guests-gather-for-perse-sports-centre-opening-ceremony/",
+      "date": "2024-10-03",
+      "description": "The school confirms the sports centre opened to the public in 2024, with a pool, sports hall and climbing wall."
+    },
+    {
+      "url": "https://sportscentre.perse.co.uk/contact-us/",
+      "description": "The current operator gives Long Road as the approach. There is no visitor route through the main entrance on Hills Road."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60523/22-00922-FUL%20Perse%20Upper%20School%20Hills%20Road.pdf#page=25",
+      "date": "2022-10-05",
+      "description": "Cambridge City Council, 22/00922/FUL, paragraphs 11.52–11.59. The pool, plant room, courts and climbing wall reach 6.8, 8.3, 9.6 and 12.2 m respectively. Patterned brick and a horizontal strip of glass face Long Road."
+    }
+  ],
+  "issues": [
+    "The east approach previously ended at a blank brick plinth under three identical rows of windows. Retain the mapped recess and footway. The completion views show a taller blue-grey climbing wall above the canopy and a much lower brick pool on the Long Road side.",
+    "Only the lobby and part of the climbing hall visible through the entrance glazing are fitted. The doors remain shut. Do not open the private school routes.",
+    "The canopy depth, exact tower mullion positions, internal roof joins and the side and rear openings are estimates. The central post and southern planter are offset from the photograph to preserve the mapped public path."
+  ]
+}

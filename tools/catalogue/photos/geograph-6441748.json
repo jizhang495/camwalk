@@ -1,0 +1,97 @@
+{
+  "id": "geograph-6441748",
+  "url": "https://www.geograph.org.uk/photo/6441748",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_Grape_House_and_Barn_Cottage,_Coton_Road_-_geograph.org.uk_-_6441748.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-04-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dfeaa9d8a15515830268e3ce0165798ce3aef9d384ca5df734253fe2174a0c07",
+  "download": "https://s0.geograph.org.uk/geophotos/06/44/17/6441748_c6e3510d.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-aq/grantgrape": {
+      "name": "Grantchester, Grape House and Barn Cottage",
+      "targets": [
+        "w179316410",
+        "w179316462"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "John Sutton, 13 April 2020. Coton Road looking north. Fit the shuttered sashes, the two stacks, the low hip and the projecting tiled gable across the drive. The hedge masks the lower wall at Grape House. Roofs behind the front range and side returns are uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1717.456,2562.924],
+        "view": [-1716.5150748605497,2551.964316615798],
+        "heading": 4.907,
+        "pitch": 0.15365,
+        "rollDeg": 0.452,
+        "vfov": 54.671,
+        "zoom": 1.4844114312631622,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6837662737369534,
+        "eyeY": 13.477
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6713152b39c70ae9804dae6f2c6123bf1a24cb30353374901a7b5faffca6cb92",
+          "elevation": 11.793233726263047,
+          "absoluteEye": 13.477
+        },
+        {
+          "version": "after",
+          "sha256": "87435b9e13688cfc59c8a264bc0d4ac5defd89819639922a2ec20a251745ae06",
+          "elevation": 11.793233726263047,
+          "absoluteEye": 13.477
+        }
+      ]
+    },
+    "streets-aq/grantgrape-4x": {
+      "name": "Grantchester, Grape House and Barn Cottage · 4×",
+      "targets": [
+        "w179316410",
+        "w179316462"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B799",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1717.456,2562.924],
+        "view": [-1711.3039231128232,2553.805230895879],
+        "heading": 34.006,
+        "pitch": 0.09254,
+        "rollDeg": 0.452,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6837662737369534,
+        "eyeY": 13.477
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "803aefafe33e3f6e69a309ac9e36eb06d0f4f41fcd8faa6142b2e6c89d3410f6",
+          "elevation": 11.793233726263047,
+          "absoluteEye": 13.477
+        },
+        {
+          "version": "after",
+          "sha256": "bc69b02d3352a35482d0af0ef204b544fe471c6a518845afe69669b0a9951ffa",
+          "elevation": 11.793233726263047,
+          "absoluteEye": 13.477
+        }
+      ]
+    }
+  }
+}

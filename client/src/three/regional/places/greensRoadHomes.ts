@@ -1,10 +1,25 @@
 import type { Vec2 } from '../../../geo'
-import { terrain, type Kit } from '../../kit'
+import { rigid, terrain, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { bench } from '../girtonGarden'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
-import { pave, shrub } from '../placeParts'
-import { beds, benches, benchYaw, cars, lot, lotYaw, plots, shed, sheds } from './plans/greensRoadHomes'
+import { along, pave, shrub } from '../placeParts'
+import { paintYard } from '../yardParts'
+import {
+  beds,
+  benches,
+  benchYaw,
+  cars,
+  garden,
+  jardinieres,
+  lot,
+  lotYaw,
+  plots,
+  ramp,
+  shed,
+  sheds,
+} from './plans/greensRoadHomes'
 
 // Grounds of the Cambridge Victoria Homes: the car park with pink cherries at
 // its corners, beds along the older bungalows, benches before the pavilion and
@@ -28,7 +43,7 @@ function* carPark(k: Kit) {
   })
   yield
   for (const [e, s, paint] of cars) {
-    parkedCar(k, { centre: lot(e + 0.2, s), yaw: lotYaw + (paint % 2) * Math.PI, paint, scale: 1, height: 1 })
+    parkedCar(k, { centre: lot(e, s), yaw: lotYaw + (paint % 2) * Math.PI, paint, scale: 1, height: 1 })
     yield
   }
 }
@@ -96,6 +111,12 @@ function* allotments(k: Kit) {
   }
 }
 
+const rail = 'metal:#aaa699'
+function handrail(k: Kit, w: number) {
+  k.box(0, 0.86, 0, w, 0.041, 0.044, rail)
+  for (const s of [-1, 1]) k.box(s * (w / 2 - 0.023), 0.384, 0, 0.045, 0.979, 0.046, rail)
+}
+
 const place: Place = {
   *paint(k) {
     yield* carPark(k)
@@ -112,7 +133,23 @@ const place: Place = {
       shrub(k, x, z, 0.5 + (i % 3) * 0.16, ['#5b7a48', '#8b7f93', '#6d8a4c'][i % 3])
       if (i % 3 === 2) yield
     }
-    for (const [x, z] of benches) terrain(k, () => k.at(x, 0, z, benchYaw, () => bench(k, 'matte:#7d5f45')))
+    // The long glass wall has two benches close to it and access rails
+    // at its recessed doors. A third bench faces the lawn from the bed.
+    // https://cambridgevictoriahomes.chessck.co.uk/Pavilion
+    yield* paintYard(k, garden)
+    for (const [[x, z], turn] of benches)
+      rigid(k, k.ground(x, z), () => k.at(x, 0, z, turn, () => bench(k, 'matte:#62493b')))
+    yield
+    for (const line of ramp) along(k, line, 3, (w) => handrail(k, w))
+    for (const [x, z] of jardinieres) {
+      rigid(k, k.ground(x, z), () =>
+        k.at(x, 0, z, benchYaw, () => {
+          k.box(0, 0.131, 0, 0.461, 0.412, 0.461, 'stone:#aead9f')
+          k.box(0, 0.331, 0, 0.392, 0.039, 0.392, '#574831')
+          leafyShrub(k, [0, 0.321, 0], 0.418, 0.473, foliage('#638344'), { cards: 20, seed: Math.round(x) })
+        })
+      )
+    }
     yield
     yield* allotments(k)
   },

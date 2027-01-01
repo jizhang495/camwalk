@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Clifton Cottage",
+      "address": "19 Merton Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=7",
+      "windows": "Late terrace cottage with replacement windows and a solid timber door. Small side gaps distinguish it from the four houses to the east."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/773763",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "The gable opposite the club has an attic arch, a row of tall first-floor lights and red brick heads. This is an older structural reference. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The Knight Frank particulars show a later loft conversion and a garden extension. The side and rear elevations are estimates. https://content.knightfrank.com/property/cmb012470501/brochures/en/cmb012470501-en-brochure-95b3bcef-1b9e-4515-902d-a4ea983713e9-1.pdf",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ]
+}

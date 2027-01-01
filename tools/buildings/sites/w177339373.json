@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue, middle of the diagonal row",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The middle home measures 9.8 m along the common building line. Returns between 7.8 and 8.1 m at the ridge continue through both party walls. The two-storey frontage faces the unbuilt triangle."
+    },
+    {
+      "name": "No. 76 beside the highway green",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The photograph associated with the 19 May 2023 sale of No. 76 shows the end house in white render with a black plinth, green door, a narrow forward gable, small panes and one roof light. Adjoining No. 78 keeps its exposed brick frontage."
+    },
+    {
+      "name": "Open approach",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/b16213/Second%20Circulation%20Agenda%2007th-Oct-2021%2017.30%20Environment%20and%20Community%20Scrutiny%20Committee.pdf?T=9#page=68",
+      "windows": "The 2021 council report on the triangle at the Hinton junction describes this green as highway land. Front garden depths are estimates. Keep the approach clear across the triangle."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The exposure date is unknown. The picture gives the front of No. 76 and part of its neighbour. Other elevations and planting are inferred from the December 2019 Environment Agency survey and the shared roof. Private interior."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-83dfe56adae21847#streets-aq/cavendish-76"
+  ]
+}

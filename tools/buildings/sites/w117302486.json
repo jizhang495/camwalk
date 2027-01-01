@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Morrison House, Wolfson College",
+      "address": "72 Barton Road, Cambridge",
+      "source": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "windows": "The college locates the clinic entrance at the side opposite the main car park and records a single 18 cm step."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8",
+      "description": "The current college accommodation map labels Morrison House next to Williams House. It is not one of the seven student houses highlighted in this guide."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=19",
+      "description": "The council’s architectural survey identifies the two 1930s properties at nos. 72 and 74."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/i-consider-person-rather-just-presenting-issue-meet-college-nurse-sally-maccallum",
+      "description": "The college nurse’s account puts the side entrance beside the bicycles, opposite the car park."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=3",
+      "description": "Thomas Davies, 2012 campus watercolour reproduced in the 2026–27 guide. It shows the white finish and warm red hip at Morrison House, retained from the previous survey."
+    }
+  ],
+  "issues": [
+    "The existing model shows white walls and a red hip, with the main entrance facing Barton Road. The added clinic entrance follows the college description. Its width, the bicycle stands and the window spacing are estimates. The clinic and other rooms remain private."
+  ],
+  "lastVerified": "2026-12-31"
+}

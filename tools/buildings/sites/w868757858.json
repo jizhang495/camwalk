@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "20 Circus Drive",
+      "address": "20 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f5e0acd9-4f34-43e9-a9ba-0fe30d1320d5",
+      "windows": "Rightmove, No. 20 archive. The end projection has a wider cross-gable, a light upper wall and paired openings over a recessed entrance. Preserve the path south of the garden."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The end section is lower than the interior samples. Use the paired return planes and wider visible end gable to infer the terminal roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The original building height and passage alignment were useful, but private front doors, Juliet rails and the projecting gables needed correcting. The photograph is undated. Door colour, pier positions and rear openings are approximate. No public entrance."
+  ],
+  "photoViews": [
+    "ref-77335499d16ce17f#streets-au/circus10"
+  ]
+}

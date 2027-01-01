@@ -1,0 +1,54 @@
+{
+  "lastVerified": "2026-12-31",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "St Laurence’s Catholic Church",
+      "address": "91 Milton Road, Cambridge CB4 1XB",
+      "source": "https://www.rcdea.org.uk/location/st-laurence-cambridge/",
+      "windows": "The entrance faces south-east across the drive. A dark rose window sits above a brick porch with a glazed roof and red gates. Clear rectangular lights face the parking aisle. The noticeboard stands beside the porch."
+    },
+    {
+      "name": "St Laurence’s parish room",
+      "source": "https://taking-stock.org.uk/building/cambridge-st-laurence/",
+      "windows": "The low link between church and presbytery has a timber entrance canopy. Taking Stock dates the church to 1958, the additional parish room to 1994 and the porch and gallery to 2006."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P61110385o.html",
+      "date": "2025-06-11",
+      "description": "© Cambridge 2000. Main approach, skew of both roof pitches, cross, rose window, yellow brickwork, parking markings, hedges and trees."
+    },
+    {
+      "url": "https://taking-stock.org.uk/building/cambridge-st-laurence/",
+      "date": "2021-05-11",
+      "description": "Taking Stock, Catholic Churches of England and Wales. The date comes from the first exterior photograph’s EXIF. The remaining gallery shows the timber frames, raised sanctuary, pews and full-width gallery beneath the rose window."
+    },
+    {
+      "url": "https://www.rcdea.org.uk/faith-fellowship-at-st-laurences-cambridge/",
+      "description": "Diocese of East Anglia, published 7 May 2026. View towards the altar, cross, candles and side lights. No separate capture date confirmed."
+    },
+    {
+      "url": "https://greatercambridgeplanning.org/media/1250/cultural-placemaking-strategy-2020.pdf#page=136",
+      "description": "View back from the adjoining Milton Road Library reading garden. Strategy published in 2020, photograph undated."
+    }
+  ],
+  "issues": [
+    "The previous generic stone church had three pointed lights across its entrance wall. The photographs show a single rose window, a projecting porch and a lower side range. Porch dimensions, rose tracery, brick colours, rear annex and roof junctions are estimates.",
+    "Environment Agency surface and terrain data over TL4555 suggest a nave ridge about 11.1 m above ground and a lower spine near 6.6 m. First returns place the tree by the library fence and a tall crown behind the sanctuary. Crown spread, trunk positions and hedge dimensions are approximate.",
+    "The three service drives w128216350, w128216352 and w128216369 remain open in the model. The entrance and nave keep their closed gameplay boundary. This makes no claim about real-world opening hours.",
+    "The interior is visible from the side drive. Pew spacing, gallery glazing and fittings are approximate. Taking Stock describes tapestries which cannot be confirmed in the newer diocesan view. They and temporary signs, cones and service decorations are omitted."
+  ],
+  "photoViews": [
+    "ref-77e3f8e747d39cd9#streets-v/stlaurence-close",
+    "ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x",
+    "ref-ea31876cee92a3f8#streets-v/stlaurence",
+    "ref-ea31876cee92a3f8#streets-v/stlaurence-4x"
+  ]
+}

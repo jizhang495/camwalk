@@ -1,0 +1,47 @@
+{
+  "frontages": [
+    {
+      "name": "85 Carlton Way",
+      "address": "85 Carlton Way, Cambridge CB4 2DF",
+      "source": "https://www.openstreetmap.org/way/1350943656",
+      "windows": "The mapped street elevation is about 8.9 m wide. The solar array slopes to the upper white windows. The lower wall has pale render under a short door canopy. Leave both the path and the covered passage accessible beside the low pickets."
+    },
+    {
+      "name": "85 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 55 last returns within the outline is 6.4 m above the terrain."
+    },
+    {
+      "name": "Separate path",
+      "source": "https://www.openstreetmap.org/way/928562991",
+      "windows": "Leave the asphalt path parallel to Carlton Way clear between driveways and the grass verge."
+    },
+    {
+      "name": "Timber verge posts",
+      "source": "https://democracy.cambridge.gov.uk/documents/b12400/Second%20Circulation%20Agenda%2021st-Mar-2019%2017.00%20Environment%20and%20Community%20Scrutiny%20Committee.pdf?T=9#page=33",
+      "windows": "Cambridge City Council, 21 March 2019, appendix C item 36. The council recorded works between Arbury Primary and Ferrars Way completed in winter 2018–19. The view at No. 85 gives the spacing either side of the approach."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+      "description": "Rightmove public archive, 85 Carlton Way. Photograph date unknown. The white pickets frame paving in front of an almost central door. Solar panels stop beneath the chimney. Two timber posts with red bands stand in the verge."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9a0bd3d26/96192146/9a0bd3d26fc425a2750c7a26e439cdbf.jpg",
+      "description": "Rightmove public archive, 89 Carlton Way. Street comparison. Photograph date unknown. The gravel drive, clipped hedge and white side panel beside a green door stand below an exposed brick gable. The adjacent chimney and ridge continue south."
+    }
+  ],
+  "issues": [
+    "The covered passage is shaded beyond its entrance. Its rear boundary and the post positions are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-32f2362dbaedc3dd#streets-aw-recovery/carlton85verge"
+  ]
+}

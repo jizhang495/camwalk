@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Wesley Court",
+      "address": "Wesley Court, Scotland Road, Chesterton, Cambridge CB4 1GE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f5751de3-9c21-4ca4-8e29-694cb4108aad",
+      "windows": "Three storeys of pale brick with a grey boarded upper band, paired casements, a narrow stair light and open metal balcony rails. The Scotland Road hedge ends at the driveway."
+    }
+  ],
+  "issues": [
+    "The second sale photograph shows the shared door, the lower roof over the drive and a black iron gate beneath the bridge. Keep the approach open but close the private car park at the rear of the passage. https://www.rightmove.co.uk/house-prices/details/4efe42ec-d478-4134-a487-9b9e53ea7158",
+    "The Environment Agency 1 m surface is flat around 8.6 m, stepping to about 5.7 m at the entry. The mapped end is angular in place of the curved brick wall in the photo. The setbacks, grey cladding, rail spacing, gate position and rear openings are approximate. The flat interiors remain private."
+  ],
+  "photoViews": [
+    "ref-5a5bb43b67605e9d#streets-an/wesley-court",
+    "ref-5a5bb43b67605e9d#streets-an/wesley-court-4x"
+  ]
+}

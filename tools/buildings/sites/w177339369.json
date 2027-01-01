@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Stepped western end behind the hedges",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The full outline has two street edges. The approximately 4.2 m end bay advances 2.6 m beyond its neighbour. There is no fitted bulk estimate here, but individual returns rise to around 8 m over the main range and reach 3–4 m over the rear."
+    },
+    {
+      "name": "No. 44 and its neighbour",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The photograph linked with the 20 July 2007 transaction shows a broad garage below a single two-part window in the projecting wing. A thin canopy covers the red door and the low plinth is left in red brick. The 1 m survey supports the tall projection."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

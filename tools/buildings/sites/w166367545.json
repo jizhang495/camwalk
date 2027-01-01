@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g2992/Public%20reports%20pack%2005th-Apr-2017%2011.30%20Planning.pdf?T=10#page=103",
+      "description": "Cambridge City Council, 5 April 2017, 16/1970/FUL. Sections 8.22–25 describe the two-storey house at No. 3 built following approval 10/0193/FUL, with broad bedroom windows to front and back and small side windows. Section 8.9 compares its ridge height with the proposal next door."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9f347661-2377-41af-9936-36c26638b86b",
+      "description": "Rightmove sale archive for 3 Leys Road, listed October 2009. White rendered frontage under a red hip behind a timber fence and clipped hedge. Historical context for the low roof at the front, before the two-storey house. Exposure date unstated."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency 1 m surface and terrain grids resolve a low roof about 5 m high near the road and a distinct hipped roof reaching 8.7 m, set back about 7 m on the right. Both volumes share one map feature. The current use of the lower building, the exterior finishes, the exact window spacing and the boundary treatments are estimates. Both remain private."
+  ]
+}

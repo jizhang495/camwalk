@@ -1,0 +1,96 @@
+{
+  "id": "geograph-2855610",
+  "url": "https://www.geograph.org.uk/photo/2855610",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/02/85/56/2855610_52ee4f95_1024x1024.jpg"
+  ],
+  "photographer": "David Purchase",
+  "date": "2012-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "da58a74f467dc76e81e4df30c3a707a8bc419611a2c5f06073d3a771123c38e8",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-aj/courtneyway": {
+      "name": "Courtney Way towards Castle School",
+      "targets": [
+        "w189216291",
+        "w168021464",
+        "w168021456",
+        "w189216295",
+        "w168021475"
+      ],
+      "cameraBlock": "B261",
+      "fit": "estimated",
+      "note": "Courtney Way looking north-east to the Castle School entrance. Historic reference for the paired hips, kerbside trees, drives and parking. Recent terrain measurements constrain surviving roof forms. The original is a telephoto view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [344.644,-1663.1992],
+        "view": [352.0631974734324,-1671.3204997020314],
+        "heading": 42.4132,
+        "pitch": 0.055591,
+        "rollDeg": -0.2397,
+        "vfov": 19.2112,
+        "zoom": 4.534014527796766,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4977264014720921,
+        "eyeY": 7.9462
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df842ad982bd43eed0dc0e8095261c81c08fb4584dd0b4a1bb5a69cd3ede4441",
+          "elevation": 6.448473598527908,
+          "absoluteEye": 7.9462
+        },
+        {
+          "version": "after",
+          "sha256": "5aa38054a87dec043c2267c721833f3e450f5ea203bb9667e84aacbfad9d1c9a",
+          "elevation": 6.448473598527908,
+          "absoluteEye": 7.9462
+        }
+      ]
+    },
+    "streets-aj/courtneyway-4x": {
+      "name": "Paired roofs on Courtney Way · 4×",
+      "targets": [
+        "w189216291",
+        "w168021464",
+        "w168021456",
+        "w189216295",
+        "w168021475"
+      ],
+      "cameraBlock": "B261",
+      "status": "Zoom control",
+      "note": "Courtney Way looking north-east to the Castle School entrance. Historic reference for the paired hips, kerbside trees, drives and parking. Recent terrain measurements constrain surviving roof forms. The original is a telephoto view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [344.644,-1663.1992],
+        "view": [350.7108394798822,-1672.3748993589231],
+        "heading": 33.4721,
+        "pitch": 0.037458,
+        "rollDeg": -0.2397,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4977264014720921,
+        "eyeY": 7.9462
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8b21e762f886b27d8d2b37d961f076ef0329869b23a11181515ae56dc16d208",
+          "elevation": 6.448473598527908,
+          "absoluteEye": 7.9462
+        },
+        {
+          "version": "after",
+          "sha256": "cf01ccb20345068e4df766e9d5b271585ee38db6b1066af78db4924cb8955e27",
+          "elevation": 6.448473598527908,
+          "absoluteEye": 7.9462
+        }
+      ]
+    }
+  }
+}

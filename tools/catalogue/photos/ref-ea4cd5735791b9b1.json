@@ -1,0 +1,49 @@
+{
+  "id": "ref-ea4cd5735791b9b1",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/2efb697f3/59614583/2efb697f31e138553165bf46cc32886f_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea4cd5735791b9b1e250320505eaa129f81e6232883488dd98c7b8089b81ee41",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aw-recovery/cavendish-2a": {
+      "name": "Cavendish Avenue · Gabled houses on the turn from Hills Road",
+      "targets": [
+        "w193515059",
+        "w193515060",
+        "w193515058"
+      ],
+      "cameraBlock": "B780",
+      "fit": "estimated",
+      "note": "Restricted link-only. The east side of No. 2A faces along the driveway. Fit on its raised outer gable, the front corners of the row, and the outlying red brick gable towards the avenue. The 2009 scheme and December 2019 surface show the central carport shifts the front wall well behind the forward gable. Small residuals remain at the roof peaks and along the open bay. Exposure date unreported. Listed against the 10 July 2014 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1524.319,2202.08],
+        "view": [1515.2591613674708,2195.8414645987596],
+        "heading": 304.551,
+        "pitch": 0.10949,
+        "vfov": 35.017,
+        "zoom": 2.4323919732546315,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 11.02601983624698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8f47f8d48b6395b154701bca6884d4a18d9acd2b4fde94c1f818bea729778e12",
+          "elevation": 9.40601983624698
+        },
+        {
+          "version": "after",
+          "sha256": "764f68ddbe54df680441337b2887028ff0477941a105f3fd4fe92a564c4fd19e",
+          "elevation": 9.40601983624698,
+          "absoluteEye": 11.02601983624698
+        }
+      ]
+    }
+  }
+}

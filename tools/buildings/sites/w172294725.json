@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "34 Cavendish Avenue",
+      "source": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf",
+      "windows": "A broad two-storey range faces the avenue beside a low flat-roofed return. Casement spacing and the entrance are estimated from the street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf",
+      "date": "2013-07-15",
+      "description": "Savills, 38 Cavendish Avenue. Part of the next tiled roof and the planting near the corner are visible beyond the nearer pair. This is a contextual view."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf",
+      "date": "2025-03-05",
+      "description": "The report for 48 Cavendish Avenue describes the varied scale and character of the other houses on this side of the street. Used for local context."
+    }
+  ],
+  "issues": [
+    "The former box had two storeys across the full frontage and an entrance on the side. The survey shows the sharp drop to a roof near 3 m at the west end.",
+    "The roof is only partly visible in the nearby photograph. Exact joinery, colour and the extent of the planting are uncertain."
+  ]
+}

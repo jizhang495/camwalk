@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "54 Tavistock Road",
+      "address": "54 Tavistock Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/09e3d5c5-5b24-45e9-b8bc-561a71d498ad",
+      "windows": "The July 2024 listing shows grey boarding high on the street gable, a pale panel around the twin windows and a flat-roofed right wing with its own dark door. A wide gravel forecourt leads to the step."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A transverse section reaches roughly 4.6 m at the narrow central ridge and falls to single-storey levels over the wing. Keep the stepped rear on the right."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The roof junction at the back of the entrance wing, small windows and exact forecourt width are estimates. The photo date is the marketing period."
+  ],
+  "photoViews": [
+    "ref-90976919b1739d75#streets-ao/tav56",
+    "ref-92b0a3a7410aa24c#streets-ao/tav54"
+  ]
+}

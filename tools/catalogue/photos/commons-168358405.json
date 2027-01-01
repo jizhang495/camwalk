@@ -1,0 +1,88 @@
+{
+  "id": "commons-168358405",
+  "url": "https://commons.wikimedia.org/wiki/File:Cowan_Court,_Churchill_College_-_geograph.org.uk_-_7818478.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818478"
+  ],
+  "page": 168358405,
+  "photographer": "Jim Barton",
+  "date": "2024-07-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "efc9d3e449a4ced5097d92e7186f3a591d568d502a0fd81d9860c5a4052c9a40",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Cowan_Court%2C_Churchill_College_-_geograph.org.uk_-_7818478.jpg",
+  "width": 1600,
+  "height": 1190,
+  "views": {
+    "grantchester-and-streets/cowan": {
+      "name": "Cowan Court, Churchill College",
+      "targets": [
+        "r6656412",
+        "w448517768"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "From the private college footway beside the east lawn. Match the near corner, stepped oak elevations, shutters, entrance, garden doors and lawn. The Commons camera tag falls beyond the service road. Pose fitted to the 37.25 m square and surveyed roof.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1110.642,-928.886],
+        "view": [-1121.49570146543,-927.0979383401797],
+        "heading": 260.645,
+        "pitch": 0.10192,
+        "vfov": 35.889,
+        "zoom": 2.3693966154276382,
+        "viewSize": [1600,1190],
+        "eyeHeight": 1.62,
+        "eyeY": 9.950074308753013
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a801c178457d20b38330adf93b56438d53a8c6e0a0fb6171756ee677ac22b540",
+          "elevation": 8.330074308753012
+        },
+        {
+          "version": "after",
+          "sha256": "e4443491b2608e778cda9e5e261373cab74319202282f90561ff162727686940",
+          "elevation": 8.330071447730063,
+          "absoluteEye": 9.950074308753013
+        }
+      ]
+    },
+    "grantchester-and-streets/cowan-4x": {
+      "name": "Cowan Court, Churchill College · 4×",
+      "targets": [
+        "r6656412",
+        "w448517768"
+      ],
+      "cameraBlock": "B403",
+      "status": "Zoom control",
+      "note": "Same stance. Turn towards the north entrance and garden doors, first floor windows, lettering and benches.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1110.642,-928.886],
+        "view": [-1121.6362664559974,-928.5308872087164],
+        "heading": 268.15,
+        "pitch": 0.049,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1600,1190],
+        "eyeHeight": 1.62,
+        "eyeY": 9.950074308753013
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9af4bde8a875411ce646f4330d642b38a2e417f12691526c6d8cf705209daa80",
+          "elevation": 8.330074308753012
+        },
+        {
+          "version": "after",
+          "sha256": "3f2b9ae9a3a9159861133571d46761911f9041102a3d290e1bd7d4695451c101",
+          "elevation": 8.330071447730063,
+          "absoluteEye": 9.950074308753013
+        }
+      ]
+    }
+  }
+}

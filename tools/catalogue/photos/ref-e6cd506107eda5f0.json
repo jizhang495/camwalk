@@ -1,0 +1,49 @@
+{
+  "id": "ref-e6cd506107eda5f0",
+  "url": "https://capturingcambridge.org/chesterton-2/water-street/6-ferry-lane-water-street-chesterton/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2021/05/Screenshot-2023-03-20-at-21.43.08.jpg"
+  ],
+  "photographer": "RGL",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "60836781c7952679b6118afc9edc3755e1203d53894cd4e2a402ed1270c7995f",
+  "width": 902,
+  "height": 708,
+  "views": {
+    "streets-ay/ferrycottages": {
+      "name": "White cottages looking down Ferry Lane",
+      "targets": [
+        "w135760631",
+        "w135760633"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "Photograph credited to RGL in 2023. The exact date is unknown. Match the shared eaves, black door, two flues and four tall sashes. The far gable and shop edge are context.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1834.421,-1583.951],
+        "view": [1833.043096323548,-1573.037642063122],
+        "heading": 187.196,
+        "pitch": 0.1836,
+        "vfov": 53.168,
+        "zoom": 1.5333859652119903,
+        "viewSize": [902,708],
+        "eyeHeight": 1.62,
+        "eyeY": 4.037435164228081
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15dfceb6bddc6fcf5be458d6f83956122cab3f3e61ec70cbe556a9acc3246ffa",
+          "elevation": 2.417435164228081
+        },
+        {
+          "version": "after",
+          "sha256": "32764d0051bf29d71b529314ca0e990582da8ac62aa7f142c89ea2330503c446",
+          "elevation": 2.417435164228081,
+          "absoluteEye": 4.037435164228081
+        }
+      ]
+    }
+  }
+}

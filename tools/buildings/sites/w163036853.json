@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "56 Tavistock Road",
+      "address": "56 Tavistock Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9eaec2e4-d996-4c4b-9621-bf3b44fed121",
+      "windows": "The May 2015 listing shows a red boarded gable, white inset around the windows, pale bargeboards and a flat-topped red brick wing. Its entrance is on the right return beside the drive."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "TL4060 shows the upper crest between 4.4 and 4.8 m and a distinct lower wing. The long ridge runs away from the street."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photo is historical. The two gables follow the visible offset, with estimated overlap and rear extents. Shrubs, paving, wing depth and window sizes are estimates."
+  ],
+  "photoViews": [
+    "ref-90976919b1739d75#streets-ao/tav56"
+  ]
+}

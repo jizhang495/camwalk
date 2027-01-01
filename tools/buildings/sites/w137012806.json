@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "34 and 36 Carlton Way",
+      "address": "Carlton Way, Cambridge CB4 2DE",
+      "source": "https://www.openstreetmap.org/way/137012806",
+      "windows": "The mapped street elevation is about 14.2 m wide. No. 34 stands on the right when viewed from the drive. The recessed central doors have broad white upper lights above. An apple-green garage stands beside the paved apron at No. 34."
+    },
+    {
+      "name": "34 and 36 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 119 last returns within the outline is 7.3 m above the terrain."
+    },
+    {
+      "name": "Separate path",
+      "source": "https://www.openstreetmap.org/way/4075985",
+      "windows": "The two-way route passes between the driveways and road. Keep entrances clear across the verge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+      "description": "Rightmove public archive, 34 Carlton Way. Photograph date unknown. The white entrance sits in the recess beside a projecting brick corner. A green garage stands back beyond the asphalt drive."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/b96142565/109803323/b961425658723487f2284ee299a46096.jpg",
+      "description": "Rightmove public archive, 28 Carlton Way. Street comparison. Photograph date unknown. Concrete drive on the left. A three-light window and the glazed porch stand under the shared white apron. Three rooflights identify the neighbouring half."
+    }
+  ],
+  "issues": [
+    "The marked bin supports the address. The garage depth, rear openings and neighbouring half are less certain. The street number is inferred from the neighbouring houses. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-4f8f76f4572ba0bd#streets-aw-recovery/carlton34drive"
+  ]
+}

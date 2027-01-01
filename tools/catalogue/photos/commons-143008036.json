@@ -1,0 +1,100 @@
+{
+  "id": "commons-143008036",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6013606"
+  ],
+  "page": 143008036,
+  "photographer": "John Sutton",
+  "date": "2019-01-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f0673b16a325787a39407e30f365eb2449238b5c6bf5bc2efd1785b96e1e4150",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Grantchester%2C_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-ab/grantmasters": {
+      "name": "Grantchester, Old Master’s House and former school",
+      "targets": [
+        "w179316424",
+        "w179316397",
+        "w200837878"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Looking north-west from the far pavement at three rooflines. Fit the school’s cut verge and tall east window, pair of casements on No. 17, then the small utility building. The 2019 viewpoint is estimated 12 m east and 4 m north of the rounded tag. The 2023 photograph corroborates the two gables and postbox during work to the house. DTM and mapped walls differ by several metres.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1575.079,2660.922],
+        "view": [-1579.9029806425642,2651.0361914463124],
+        "heading": 333.989,
+        "pitch": 0.1057,
+        "rollDeg": 0.13,
+        "vfov": 40.626,
+        "zoom": 2.0729088251284735,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.566706860817277,
+        "eyeY": 13.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e69be799e62e159b90c40fc9d27c1abd7f6c11197c4f5e1b6af21caf5acdbe7",
+          "elevation": 11.642293139182723,
+          "absoluteEye": 13.209
+        },
+        {
+          "version": "after",
+          "sha256": "7be7e77b227d064a8b81ba162cfb113f308bbff99098b25ac363a4138422d583",
+          "elevation": 11.642293139182723,
+          "absoluteEye": 13.209
+        }
+      ]
+    },
+    "streets-ab/grantmasters-4x": {
+      "name": "Grantchester, Old Master’s House and former school · 4×",
+      "targets": [
+        "w179316424",
+        "w179316397",
+        "w200837878"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B803",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1575.079,2660.922],
+        "view": [-1578.3427907817093,2650.4173500899255],
+        "heading": 342.74,
+        "pitch": 0.1057,
+        "rollDeg": 0.13,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.566706860817277,
+        "eyeY": 13.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d89ea72111d7c8a208af2be05a2a5c602de6f46d7481f07113c316c3330bac9",
+          "elevation": 11.642293139182723,
+          "absoluteEye": 13.209
+        },
+        {
+          "version": "after",
+          "sha256": "dee1bcabe37fa60101c2bfb4710a08dd4db8440a3e077ffbd03bd60766f03f96",
+          "elevation": 11.642293139182723,
+          "absoluteEye": 13.209
+        }
+      ]
+    }
+  }
+}

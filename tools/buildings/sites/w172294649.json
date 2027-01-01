@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "No. 66, west half of the tall pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The boundary beside No. 68 divides a long roof plan approximately 18 m wide. There are two distinct low points near the western passage and a high ridge running back along the house. Tree application 23/0361/TTPO describes a mature ash-leaf maple on this site."
+    },
+    {
+      "name": "Upper gables and sashes at Nos. 66 and 68",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 68 lead photograph accompanies the 2 July 2020 transaction. Each house has a pale gable with dark uprights above a canted brick bay. Two glazed porches meet at the centre. No. 68 has a smaller gabled garage with blue-green doors."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The date of the No. 68 photograph is unreported. The elevated viewpoint is approximate. The December 2019 Environment Agency survey gives heights and roof directions. Rear details and hedge positions are estimates. Private interior.",
+    "The western half of No. 66 falls outside the photograph. The tree permit records the species on the plot. The broadleaf proxies follow strong canopy returns and do not identify individual specimens."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-faf6d38a7cdef18e#streets-aq/cavendish-68"
+  ]
+}

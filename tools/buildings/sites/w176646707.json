@@ -1,0 +1,63 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Farthings",
+      "address": "143 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.drycleanerscambridge.co.uk/",
+      "windows": "The present tenant confirms the dry cleaner at this address. Clothing rails are visible through the glass."
+    },
+    {
+      "name": "Paddy Power",
+      "address": "143A Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.gamblingcommission.gov.uk/public-register/premises/detail/MjIyMTE",
+      "windows": "Green fascia and lower window screens. The current premises register confirms the address."
+    },
+    {
+      "name": "Admiral Estates",
+      "address": "147 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.openstreetmap.org/node/5506697420",
+      "windows": "At the corner, a separate narrow black door sits below a dark sign."
+    },
+    {
+      "name": "Camb IT Support",
+      "address": "147 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.openstreetmap.org/node/307757411",
+      "windows": "Black fascia above the glazed door and service desk at the corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/cSA0WCASHXpCOAF1VO9546krh68/Brochure/%5B0%5D/t8_hLn6L3kqk3QT4lxqDdg.pdf",
+      "description": "Redmayne Arnold & Harris sale particulars for the adjoining 59.78 m² side shop on Arbury Road describe the refrigerated display and storage fittings."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5415668",
+      "description": "Hugh Venables, 25 May 2017, CC BY-SA 2.0. Glazing and fascia of the former butcher to the left of the neighbouring parade."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4825742",
+      "description": "Hugh Venables, 13 December 2015, CC BY-SA 2.0. The paired casements, white brickwork and double chimney line predate the present tenants."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+      "description": "Greater Cambridge Partnership photo published 25 March 2024. The short blue-black shop signs on red-banded yellow brick and the projecting green corner are visible from the junction."
+    }
+  ],
+  "issues": [
+    "The side unit at 1A Arbury Road is shown fitted but unnamed. Its September 2026 address point n307757414 lacks a current trading name. The Barn Owl reception is in the next footprint.",
+    "The corner had regular windows and a single roof. The dark shop signs, red brick courses and the narrow office door follow the March 2024 view. The map identifies both offices at 147 and records Paddy Power at 143A in October 2026. The earlier bridal shop sign is omitted.",
+    "The balcony dimensions, rear roofs, decorative brick pattern and shop lettering are estimates. The clothing racks, screened betting shop and computer counter indicate their use through closed windows. No upper rooms or private entrances are open."
+  ],
+  "photoViews": [
+    "geograph-4825742#streets-ae/milton-floral",
+    "geograph-4825742#streets-ae/milton-floral-4x",
+    "ref-5a446a779ad22bba#streets-af/milton-admiral"
+  ]
+}

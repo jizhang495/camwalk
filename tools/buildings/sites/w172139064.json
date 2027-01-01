@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "23a Sedley Taylor Road",
+      "source": "https://streetscan.co.uk/property/23a-sedley-taylor-road-cambridge-cb2-8pw",
+      "windows": "The surveyed roofs are around 4.5 m over the bungalow with a much wider low range behind. A separate private lane runs beside the house."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://streetscan.co.uk/property/23a-sedley-taylor-road-cambridge-cb2-8pw",
+      "description": "Detached bungalow at No. 23a. The construction period and single-storey form in the EPC summary are consistent with the low roof surface in the 2022 survey."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s36411/161300FUL%20-%20Report.pdf#page=2",
+      "description": "Cambridge City Council, report on 16/1300/FUL. The lane to the playing fields is between Nos. 23 and 23a. Keep the access as mapped."
+    }
+  ],
+  "issues": [
+    "A much taller, two-storey building stood here in the model. The recessed entrance, finishes, openings and intersections of the low rear roofs are estimates. The neighbouring access lane remains separate."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-7b55bfd1fd80748d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bda0c35d-7711-49ff-87cf-cb3202f16dea",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c8377f090/159323450/c8377f090769c35ac9720d350461d619_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c4516a2a5685ce77ad5cb264ef83a353ccce4b43a3bd0d49dee5dbf85e1af9c8",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-al/chesterton177": {
+      "name": "Chesterton High Street, No. 177 and the blue shop fascia",
+      "targets": [
+        "w135746510",
+        "w135746512"
+      ],
+      "context": [
+        "w1131185572"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Match the long continuous eave, the two high chimneys, hedge and shopfront across the street from the south pavement. The map gives an inconsistent shop address, so use the fascia colour and entrance only. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1746.6742,-1545.8456],
+        "view": [1741.7483522107416,-1555.6810472982709],
+        "heading": 333.3971,
+        "pitch": 0.07336,
+        "vfov": 43.10654,
+        "zoom": 1.942674384565962,
+        "viewSize": [984,656],
+        "eyeHeight": 1.62,
+        "eyeY": 4.2797767903998425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deb70b86503ea7971ec384f7d5833d11843760a190afb5f8877d60bec8d0185d",
+          "elevation": 2.6597767903998424
+        },
+        {
+          "version": "after",
+          "sha256": "03f87d3d6b374a127d3a3ad3b493b61fba24755055361f3c386e1c96e3400586",
+          "elevation": 2.6597767903998424,
+          "absoluteEye": 4.2797767903998425
+        }
+      ]
+    }
+  }
+}

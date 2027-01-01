@@ -1,0 +1,96 @@
+{
+  "id": "commons-138500265",
+  "url": "https://commons.wikimedia.org/wiki/File:King%27s_Cottage_(geograph_7512552).jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7512552"
+  ],
+  "page": 138500265,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f6917df58941876a7fe6a9ca36f963dc617d4cb277394d14d636bc362a3595fe",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/King%27s_Cottage_%28geograph_7512552%29.jpg",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-q/kingscottage": {
+      "name": "Grantchester, King’s Cottage",
+      "targets": [
+        "w179316414"
+      ],
+      "context": [
+        "w48654407",
+        "w179316471"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Looking NNE from the west side of High Street. Match the near downpipe, diagonal brick stack, two gables and end of the ridge. Camera estimated 4.5 m east and 3.5 m north of the rounded geotag. The mapped projection at the left is broader than photographed. The 2022 reverse angle shows the southern gable, railings, hedge and magnolia.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1640.75,2609.46],
+        "view": [-1634.9747129505236,2600.0980525799305],
+        "heading": 31.67,
+        "pitch": 0.1725,
+        "rollDeg": 2.64,
+        "vfov": 38.21,
+        "zoom": 2.2152828933071858,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.62,
+        "eyeY": 13.448012444376946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d981af9e75ff3f09c9e54df30f288e359ea2d68c333b4ae4381ad0cea7d9599",
+          "elevation": 11.828012444376945
+        },
+        {
+          "version": "after",
+          "sha256": "459dd049f005d74575fca26529a910b9f4e56c8707b3bf74b35aa01589b468c1",
+          "elevation": 11.828009821772575,
+          "absoluteEye": 13.448012444376946
+        }
+      ]
+    },
+    "streets-q/kingscottage-4x": {
+      "name": "Grantchester, King’s Cottage · 4×",
+      "targets": [
+        "w179316414"
+      ],
+      "context": [
+        "w48654407",
+        "w179316471"
+      ],
+      "cameraBlock": "B803",
+      "status": "Zoom control",
+      "note": "Detail control on the ridge stack and the left casements from the same approach, no additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1640.75,2609.46],
+        "view": [-1634.9371783180543,2600.1213114360794],
+        "heading": 31.9,
+        "pitch": 0.292,
+        "rollDeg": 2.64,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1600,900],
+        "eyeHeight": 1.62,
+        "eyeY": 13.448012444376946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64981d0ae1c5b99d5618d1a7600828b5580abc8f6086587d3077aa5c0d9d0737",
+          "elevation": 11.828012444376945
+        },
+        {
+          "version": "after",
+          "sha256": "922cf876723bdbd791dde5d0cb8554a69c738410b496e91fd198d82975ddd4ee",
+          "elevation": 11.828009821772575,
+          "absoluteEye": 13.448012444376946
+        }
+      ]
+    }
+  }
+}

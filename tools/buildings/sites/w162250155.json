@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "5 Victoria Homes",
+      "address": "5 Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://www.geograph.org.uk/photo/4475240",
+      "windows": "The western gate cottage has a projecting white timbered gable on the left and a low porch towards the entrance drive. The 15 March 2015 view shows the white gable and broad tiles behind a low wall."
+    }
+  ],
+  "issues": [
+    "The city conservation appraisal dates the two gate cottages to 1927 and records a low gate at the entrance. The leaves are modelled open alongside w3994588. https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "The regional Environment Agency survey gives a ridge around 4.8 m. The existing roofline fits the survey and rear openings remain estimates. Preserve private entrances and the shared garden paths. The operator confirms independent housing and a garden for each bungalow. https://cambridgevictoriahomes.chessck.co.uk/Accommodation"
+  ],
+  "photoViews": [
+    "geograph-4475240#streets-aw/victoria-homes-west",
+    "geograph-4475240#streets-aw/victoria-homes-west-4x"
+  ]
+}

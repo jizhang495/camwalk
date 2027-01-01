@@ -1,0 +1,46 @@
+{
+  "id": "ref-479ddb2fc0ac4d59",
+  "url": "https://www.alliesandmorrison.com/projects/girton-library-and-archive",
+  "photographer": "Dennis Gilbert/VIEW",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "479ddb2fc0ac4d5940e510514b2ae8363b330d4fb7be0569c122f61a79a7b07f",
+  "width": 1000,
+  "height": 789,
+  "views": {
+    "streets-ag/girton-mcmorran": {
+      "name": "Girton College · foreground link and McMorran Library roof",
+      "targets": [
+        "w155223738",
+        "w155223753"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Link-only. Courtyard photograph on the architect’s project page. Architectural control for the roof and seven visible bays. Foreground landscaping was redesigned from 2018, shown in girton-campbell. Project completed 2004–05, capture date unreported. The shifted architectural lens leaves the position of the outer edges uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2264.588,-2673.793],
+        "view": [-2256.662603419668,-2666.164888238597],
+        "heading": 133.905,
+        "pitch": 0.19988,
+        "vfov": 41.42,
+        "zoom": 2.029600578912038,
+        "viewSize": [1000,789],
+        "eyeHeight": 1.62,
+        "eyeY": 20.414397027254104
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "818199c68bf5a75df6e0c37aa727204df1265a4acd4ea3af6e78aafbfc474c78",
+          "elevation": 18.794397027254103
+        },
+        {
+          "version": "after",
+          "sha256": "d300fa9b432afdd4e7923aa5683149c38e2fc3771a7ff7ac6e69a47f560b6684",
+          "elevation": 18.794397027254103,
+          "absoluteEye": 20.414397027254104
+        }
+      ]
+    }
+  }
+}

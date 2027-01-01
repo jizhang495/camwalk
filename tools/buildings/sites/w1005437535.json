@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, south return at the junction",
+      "source": "https://www.rightmove.co.uk/properties/96186195",
+      "windows": "The right half of the December 2026 OpenRent image repeats the tiled bay and broad white-framed windows. The side wing meets w1005437526 and w1005437527."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main section reaches 7.2 m. The low returns near the wing are consistent with the adjoining gable."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The far wing is outside the image. Side openings and rear bay are inferred from the adjoining maisonette and the garden elevation of No. 28."
+  ],
+  "photoViews": [
+    "ref-6a0001c6b166958c#streets-ao/chatbay"
+  ]
+}

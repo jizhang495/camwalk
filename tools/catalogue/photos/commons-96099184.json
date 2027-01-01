@@ -1,0 +1,91 @@
+{
+  "id": "commons-96099184",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_front.jpg",
+  "page": 96099184,
+  "photographer": "Alarichall",
+  "date": "2020-09-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "936d843c2b239fb24da2cfcbb46aa627331c844f9a943c4de60a1547481c6f4a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Cambridge_Central_Mosque_front.jpg",
+  "width": 4096,
+  "height": 3072,
+  "views": {
+    "grantchester-and-streets/ou05-garden": {
+      "name": "Cambridge Central Mosque · Islamic Garden",
+      "targets": [
+        "w674380818",
+        "w905010854",
+        "w905010858",
+        "w905010856"
+      ],
+      "cameraBlock": "B652",
+      "fit": "estimated",
+      "note": "From the west footpath inside the Islamic Garden towards the gold inscription, timber tree columns and octagonal pool. Fitted to the 3.851 mm focal length, four portal bays and path edges. The closer mapped tree and fountain positions and the slope remain approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2359.9,785.98],
+        "view": [2368.107909401703,778.6567341128815],
+        "heading": 48.26,
+        "pitch": 0.0495,
+        "rollDeg": -1.69,
+        "vfov": 53.27,
+        "zoom": 1.5299814754441892,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.864518270492553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af7b3506b77041c8d6e3d9b7e7a505a1e3a0561db0c77556811bb10e030ff532",
+          "elevation": 5.244518270492553
+        },
+        {
+          "version": "after",
+          "sha256": "734fc7ca027d9cac157a7e1f3020de4c99dec54e81576b36fe3200c5c1c0c485",
+          "elevation": 5.2445133829116815,
+          "absoluteEye": 6.864518270492553
+        }
+      ]
+    },
+    "grantchester-and-streets/ou05-garden-4x": {
+      "name": "Cambridge Central Mosque · Islamic Garden · 4×",
+      "targets": [
+        "w674380818",
+        "w905010854",
+        "w905010858",
+        "w905010856"
+      ],
+      "cameraBlock": "B652",
+      "status": "Zoom control",
+      "note": "From the same garden path, detail of the fountain, benches and planting along the eastern path.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2359.9,785.98],
+        "view": [2370.4193523155936,782.7639112480499],
+        "heading": 73,
+        "pitch": -0.101,
+        "rollDeg": -1.69,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.864518270492553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1da2b37125ed62d555228db19f7ef4d9664580c9b29c69bf7d4fd8cb3c9117d8",
+          "elevation": 5.244518270492553
+        },
+        {
+          "version": "after",
+          "sha256": "db05257a5fb21c8024e7aa504cd4b7ae05d8baca4ac7fbfc1683dd4fcd50dd0f",
+          "elevation": 5.2445133829116815,
+          "absoluteEye": 6.864518270492553
+        }
+      ]
+    }
+  }
+}

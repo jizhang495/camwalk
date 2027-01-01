@@ -1,0 +1,20 @@
+{
+  "batch": "streets-p",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "f9644757e8a9d292716d099922b247973c30df06",
+      "snapshotHead": "2314d87c35b51837ae2dad87da9ca8848282df1a",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the Grantchester pilot. The D04 import was committed separately as f9644757.",
+      "timestamp": "2026-12-31T14:55:09.194Z",
+      "round": "af93448a01a52feab45f2be3da3b4e76dd550bf79c694ebc8444aeceac01acb5"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:43:52.186Z",
+      "round": "d5f47e6da44482d85a7e8081f1c669e5df5584768a9de9c00e24efc4c8bf5ee1"
+    }
+  }
+}

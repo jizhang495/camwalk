@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "28 Scotland Road",
+      "address": "28 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a46dd219-97bd-420e-9d09-05c2ef548824",
+      "windows": "The listing photograph shows the end house on the left. Its white door, narrow stair window and square kitchen light are below the three-light upper casement. The eaves project over the buff brick. Gravel and a paved walk meet the drive."
+    }
+  ],
+  "issues": [
+    "The earlier plain elevation faced away from the drive. The stepped two-storey row rises towards the rear in the EA TL4555 survey. No dated listing photo was identified. The depth of the path and the rear elevation are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-f8db16397e83f52b#streets-al/scotland-28"
+  ]
+}

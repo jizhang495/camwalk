@@ -1,0 +1,49 @@
+{
+  "id": "ref-92500ccabccdffb7",
+  "url": "https://www.eangliamethodist.org.uk/chesterton",
+  "aliases": [
+    "https://www.eangliamethodist.org.uk/images/churches/chesterton.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1529ef9a247d674eda2b3fa8f95c673b043ab8210fb354adcf641296a7e36e2d",
+  "width": 788,
+  "height": 545,
+  "views": {
+    "streets-ao/chesterton-methodist-west": {
+      "name": "Chesterton Methodist Church after refurbishment",
+      "targets": [
+        "w135919631"
+      ],
+      "cameraBlock": "B242",
+      "fit": "estimated",
+      "note": "Entrance canopy, room wing and front lawn after the 2017 alterations. Local comparison only. Do not redistribute.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1895.1895,-1852.9343],
+        "view": [1905.936592166115,-1855.2795100061678],
+        "heading": 77.69,
+        "pitch": -0.017031,
+        "rollDeg": 0.5549,
+        "vfov": 46.2452,
+        "zoom": 1.797008474309994,
+        "viewSize": [788,545],
+        "eyeHeight": 0.6904779716297984,
+        "eyeY": 3.2309
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ad520b77475318d1c6caa1d99b24e0844133cb56f6628675f0a7668cae27a219",
+          "elevation": 2.5404220283702017,
+          "absoluteEye": 3.2309
+        },
+        {
+          "version": "after",
+          "sha256": "8cd0e794a072154392589c5646628f56c5f6f0b915143ac0fd80740ffb6bd92b",
+          "elevation": 2.5404220283702017,
+          "absoluteEye": 3.2309
+        }
+      ]
+    }
+  }
+}

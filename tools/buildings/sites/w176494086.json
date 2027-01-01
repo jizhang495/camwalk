@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Nos. 3 to 9 Victoria Road",
+      "address": "7 Victoria Road, Cambridge CB4 3BW",
+      "source": "https://media.rightmove.co.uk/property-photo/8c9ccb9a8/67487176/8c9ccb9a86d2a85122e5d3ae41baaa8f.jpg",
+      "windows": "The undated listing photograph shows the red entrance and paired dormers at No. 3, a tall pale bay at No. 5, a green door and dark hip over a shorter brick bay at No. 7 and a pale two-storey front with a dormer at No. 9. The eaves above the two upper floors at No. 7 have a contrasting red course."
+    },
+    {
+      "name": "Nos. 11 to 19 Victoria Road",
+      "address": "15 Victoria Road, Cambridge CB4 3BW",
+      "source": "https://media.rightmove.co.uk/property-photo/a0bef748d/151735940/a0bef748d345cf179d2500c3b02cd5c5.jpeg",
+      "windows": "The undated photograph faces the change in building line. The dark and blue doors at Nos. 11 and 13 are up steps. No. 15 stands on the pavement with pale blue shutters, a cellar light and two roof lights. No. 17 shows painted brick, a green door, two upper sashes and a dormer. Only the green door edge and a little brick show at No. 19."
+    },
+    {
+      "name": "Hairdresser at No. 21",
+      "address": "21 Victoria Road, Cambridge CB4 3BW",
+      "source": "https://www.openstreetmap.org/node/1870104038",
+      "windows": "The salon point projects inside the bay numbered 21, west of the former estimate. Retain a narrow glazed shop beside a separate domestic door. The sign and present shop paint have not been confirmed by a dated close photograph."
+    },
+    {
+      "name": "Hairdresser at No. 29",
+      "address": "29 Victoria Road, Cambridge CB4 3BW",
+      "source": "https://www.openstreetmap.org/node/1870104032",
+      "windows": "The second mapped salon is in the western end bay. The private entrance and glazed shop remain shut. Keep the existing pale upper frontage and dark shop surround."
+    }
+  ],
+  "issues": [
+    "The two link-only property photographs are indexed by address at https://www.rightmove.co.uk/house-prices/cb4-3bw.html. Their verticals appear corrected. The camera fit uses the visible change of building line and the road. No exact capture dates are known.",
+    "Keep the regional Environment Agency survey’s change in height and the main ridge heights. Party lines, the flanking eaves at Nos. 5 and 9, the position of the ridge at No. 15 and most dormer dimensions are estimates. The tall front at No. 7 has two upper floors. The council records two-over-two sashes and an unusually tall terrace opposite Victoria Homes. https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "The June 2016 source in the original street study informs the low western end. The two salons are seen only through their closed windows in the game. Room depth, furnishings, staircase positions and stock are estimates from the shop use. No customer access or private dwelling interior is included. https://www.geograph.org.uk/photo/5219885",
+    "A hairdresser reported working at No. 21 in March 2025. The two salon fascias are unlettered until a current sign can be checked against a dated photograph. https://www.beautynailhairsalons.com/GB/Cambridge/1638683092841323/To.Gi.-Hairdressing"
+  ],
+  "photoViews": [
+    "ref-6dbb344c87d4b949#streets-ay/victoria-7",
+    "ref-6dbb344c87d4b949#streets-ay/victoria-7-4x",
+    "ref-db7dbedd990ae3c9#streets-ay/victoria-15",
+    "ref-db7dbedd990ae3c9#streets-ay/victoria-15-4x"
+  ]
+}

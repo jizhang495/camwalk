@@ -1,0 +1,53 @@
+{
+  "frontages": [
+    {
+      "name": "150–155 Cambridge Science Park",
+      "address": "150–155 Cambridge Science Park, Milton Road, Cambridge CB4 0GN",
+      "source": "https://cambridgesciencepark.co.uk/property/unit-152-153/",
+      "windows": "Three pairs of dark aluminium doors below slate grey metal cladding. Continuous glazing turns the corners of the projecting pair. Vertical blinds and rolled white shades are visible behind the glass."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-152-153/",
+      "description": "Cambridge Science Park listing for 152 and 153. Single storey offices with individual entrances."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Unit-152-153-scaled-1-1.webp",
+      "description": "Operator aerial in the November 2025 media directory. Groups the three pairs of entrances and confirms the valleys of the T-shaped roof."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/152-153-cambridge-science-park/332257/",
+      "description": "Bidwells letting details for the front pair. The photograph filenames suggest August 2025. No precise capture date available."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/152-153-cambridge-science-park_332257/philmynott110825216.jpg",
+      "description": "Bidwells, Phil Mynott. East view of the projecting gable, the circular vent, paired lamps and the gravel beds."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/152-153-cambridge-science-park_332257/philmynott110825222.jpg",
+      "description": "Bidwells, Phil Mynott. Opposite view showing the side window divisions and the passage across to the adjoining units."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/152-153-cambridge-science-park_332257/philmynott100825202.jpg",
+      "description": "Bidwells, Phil Mynott. Aerial view of the corrugations, entrances and asphalt approaches."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The previous two storeys and domestic sashes missed the single low gable, buff stock and metal window bands. Keep the mapped footprint. Heights are estimates using Environment Agency TL4560 survey data from 2022. Rear windows and end treatments are inferred.",
+    "The front two units are shown as in the letting photographs. Only the visible rooms are modelled, with estimated partitions. All entrances remain closed. Use unit numbers without unverified tenant signs.",
+    "The court surfaces and planting are fitted to the photographs. Leave the drives w53024392, w53024401 and w237385184 open."
+  ],
+  "photoViews": [
+    "ref-2afb1cfbea4837d4#streets-ah/csp150-east",
+    "ref-2afb1cfbea4837d4#streets-ah/csp150-east-4x",
+    "ref-7141d7b1df610c64#streets-ah/csp150-west",
+    "ref-7141d7b1df610c64#streets-ah/csp150-west-4x"
+  ]
+}

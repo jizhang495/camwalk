@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lilac Court garages, north central bank",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Four closed shutters on either side of a shallow roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-0-1024x1024.jpg",
+      "description": "Stashbee listing. Green horizontal doors, buff piers and a shallow corrugated eaves line. The exact unit is uncertain."
+    }
+  ],
+  "issues": [
+    "The 2019 surface and mapped dimensions of 9.5 by 10.4 m fit the two back-to-back banks on the site plan. The asphalt courts remain open at either end of the bank.",
+    "The old shell had a blank wall. The door divisions and shade follow the nearby listing. Unit numbers and temporary notices are omitted. The garages stay closed."
+  ]
+}

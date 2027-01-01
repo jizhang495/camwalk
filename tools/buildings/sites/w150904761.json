@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall Farmhouse",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1081493",
+      "address": "3 Grantchester Road, Trumpington",
+      "windows": "The earlier main range has a pointed north light. The lower roadside wing has two small sliding sashes, a broad lower window and a shorter upper casement at the west gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "description": "The October 2025 draft appraisal §4.7.2 records the converted barns and the view from the west. Section 4.7.3 describes the farmhouse directly on the street."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trafarm.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "The cream finish, dark plinth, west gable, stacks, white pipes and short row of pots face the road. The tower of St Mary and St Michael rises beyond the lower courtyard wall."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331860",
+      "description": "The garden wall continues towards the church. Historic England identifies grey gault brick along the street."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=13",
+      "description": "The October 2025 draft appraisal shows the pale double gates at No. 3, divided upper lights, shutter, slate garage roof, climbing stems and two black gables beyond."
+    },
+    {
+      "url": "https://slatters.org.uk/Trumpington/Streets/Grantchester_Road.htm",
+      "description": "Trumpington Local History Group identifies Anstey Hall Farm at 3 Grantchester Road."
+    }
+  ],
+  "issues": [
+    "The previous single-storey roof hid the two returns and left almost no space between the road and the main range. The Environment Agency 1 m surface model and the church tower in the street view guide the new footprint and three ridges. Stack heads and smaller openings are estimates.",
+    "The gates on w802095455 stand open in the earlier photograph and shut in the later appraisal. Keep the later pale gates folded back at the piers to preserve the mapped drive. The house, garden wicket and private rooms remain closed."
+  ],
+  "photoViews": [
+    "ref-1570107e774f3b42#streets-ah/ansteyfarm",
+    "ref-1570107e774f3b42#streets-ah/ansteyfarm-4x"
+  ]
+}

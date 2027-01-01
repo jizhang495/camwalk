@@ -1,0 +1,29 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d81d619-dfa6-4886-80ab-508edaab2003",
+      "description": "51 Chieftain Way, public Rightmove sales archive. First photograph credited to Duncan Andison of takenfromthetop.com, modified 23 September 2020. No exposure date."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/802fc7dd-9c00-4240-a2b9-1c05fb8d7c37",
+      "description": "49 Chieftain Way, public Rightmove sales archive. Undated close view showing the door number, the three-storey projection and the weathered side of the neighbouring house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928326",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 49 Chieftain Way. Keep the small glazed square above the door distinct from the projecting peach strip at the left. The close view confirms the number on a white door with a glazed square and the upper casements. A slate roof rises behind the projection.",
+    "Both photographs show that the painted bay runs over three storeys. The metre survey supports a ridge near 11 m. The bay depth, exact chimney height and private rear are estimates. The clipped hedge parts for the front path."
+  ],
+  "photoViews": [
+    "ref-88fd5c5d71065b10#streets-ba/chief51b"
+  ]
+}

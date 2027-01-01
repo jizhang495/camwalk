@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "No. 70, detached villa",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The 2011 council survey numbers this house between the two larger pairs. There is a front projection at its west end. The 1 m roof profile rises toward 10.4 m roughly 7 m behind the line of the front."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Mapped frontage and Environment Agency 1 m profiles, December 2019. The nearest photos establish local roof, wall and window treatments. Exact openings, planting and garden finishes are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

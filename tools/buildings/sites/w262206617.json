@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Chieftain Way and Circus Drive, western stair",
+      "source": "https://www.rightmove.co.uk/house-prices/details/61f6369b-cd35-4ba8-a5f6-cf731c101fb4",
+      "windows": "The Rightmove archive for 121 shows a diagonally projected, peach-rendered stair gable with a white soffit, weathered timber panel between two stair lights and doors on both flanks. Retain the mature trees in this view."
+    },
+    {
+      "name": "The west side of Circus Drive",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7c4f5902-a19c-47a5-92fc-fbdc804d6fc1",
+      "windows": "The archive for 125 shows the two hipped wings meeting the corner stair, buff brick at ground level, grouped upper windows, black Juliet rails and a red panel on the return. A blue streetlight lines up with the right entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite. Two intersecting ridges are close to 11.6 m. The offset between the roof samples and the mapped outer walls makes the eaves height approximate."
+    }
+  ],
+  "issues": [
+    "The generic three-storey shell had an unbroken brick corner and omitted the stair and overhang. Both credited views are undated. The overhang, canopy shadows, forecourt planting, lamp position and rear arrangements are estimates.",
+    "The common stair is visible behind glazing. The internal flight is illustrative. Both entrances and all private rooms remain closed."
+  ],
+  "photoViews": [
+    "ref-85ddaa42638172e2#streets-at/chief125",
+    "ref-f6f2e66fad3de642#streets-at/chief121",
+    "ref-f6f2e66fad3de642#streets-at/chief121-4x"
+  ]
+}

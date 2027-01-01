@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "33 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "A white canted bay sits under the south gable. Smaller groups flank a reddish entrance and a small stair light. A white garage returns to the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 33 Sedley Taylor Road. Undated archived lead image listed beside the 30 May 2012 transaction. The front has a warm red brick finish with one ochre gable over a canted bay, white joinery and a pale surround to a brown door. A low white garage appears at the south end."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "Keep the broad crown suggested by the high surface returns. The local survey is ambiguous over the old garage, so its roof and depth are approximate. A small rectangular light stands in for the round one."
+  ]
+}

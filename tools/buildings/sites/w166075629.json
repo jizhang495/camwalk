@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "37 Milton Road",
+      "address": "37 Milton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s67225/Committee%2BPlans%2BPack%2B6th%2BNovember.pdf#page=44",
+      "windows": "The Milton Road elevation has a two-storey canted bay in a tall front gable, a lower cross wing with smaller paired windows and a set-back entrance. The existing gravel frontage and chimney remain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The TL4555 last returns support a pitched front at 7.8 m running back to the cross roof, about 5 m behind the bay. The rear roof returns are much lower."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s67203/23-03579-FUL%2035%20Milton%20Road.pdf#page=2",
+      "description": "November 2024 officer report for 35 and 37, including the existing detached houses and front parking."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s72635/Appendix%201%20GC%20HT%20HLS%20FINAL%20April%202026.pdf#page=412",
+      "description": "Council supply review in April 2026 had no further progress report for the redevelopment."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/23-03579-condb",
+      "description": "The 2026 application to agree details of the replacement scheme is distinct from evidence of completion."
+    }
+  ],
+  "issues": [
+    "The previous model missed the front gable and carried the full height through the rear. Retain the photographed and surveyed house pending evidence of replacement. The return beyond the two smaller windows, entrance position and precise brick and tile colours are estimates. The garage by the detached neighbour belongs to the study of w166075651."
+  ]
+}

@@ -1,4 +1,16 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4555. Main roof heights are generally near 7 m. The lower surfaces around 3 m run up to the next property at the centre of the pair. The garden boundary, entrance paths and planting positions are estimated from the survey and the 2014 street study."
+    }
+  ],
   "frontages": [
     {
       "name": "Luard Road western bay by the close",

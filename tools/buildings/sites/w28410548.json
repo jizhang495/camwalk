@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/55b79b1c-6f24-412d-9fd6-10ce5068c24a",
+      "description": "Rightmove archive for 25 Highworth Avenue, listed August 2012 to November 2012. Exposure date unstated. Two white-framed bays, plain aprons, brick stack and dense garden planting."
+    }
+  ],
+  "issues": [
+    "23–25 Highworth Avenue have matching two-storey bays in a red-brick pair. The hipped roof extends over the white bay heads. The Environment Agency 2022 samples are 5.7 m and 8.0 m. The gardens are simplified to hedges and narrow drives. Side entrances and the shape of the back are estimates."
+  ],
+  "photoViews": [
+    "ref-b9084bd97067d506#streets-an/highworth-25"
+  ]
+}

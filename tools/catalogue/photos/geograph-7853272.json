@@ -1,0 +1,84 @@
+{
+  "id": "geograph-7853272",
+  "url": "https://www.geograph.org.uk/photo/7853272",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/07/85/32/7853272_ab71e98b_1024x1024.jpg"
+  ],
+  "photographer": "Chris Heaton",
+  "date": "2024-08-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aead057ab6fc1f48a4c97c12da11b0476ba52bf3dad6a8a163f5217e040e7d77",
+  "width": 1024,
+  "height": 767,
+  "views": {
+    "streets-u/greendragon": {
+      "name": "The Green Dragon, 5 Water Street, Chesterton",
+      "targets": [
+        "w135978066"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "From the Green Dragon Bridge, looking NNW. Fit the western eaves, central stack and change in plaster at no. 7. The mapped frontage lies several metres west of the roof survey. The fitted standing camera is roughly 6 m west of the 10 m Geograph grid reference.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1928.24,-1521.22],
+        "view": [1921.9589981513868,-1530.25044936743],
+        "heading": 325.18,
+        "pitch": 0.07572,
+        "vfov": 29.1,
+        "zoom": 2.9563878219356403,
+        "viewSize": [1024,767],
+        "eyeHeight": 1.62,
+        "eyeY": 4.316917097499867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed3be21a042a2f211955475a9c7fbcf5d037ac6a29a4e1192aab315fce1756f1",
+          "elevation": 2.696917097499867
+        },
+        {
+          "version": "after",
+          "sha256": "534b958d8d995bc8a921a2bdd77495009e5b88f6c05e0e50e9a5fc684d072b14",
+          "elevation": 2.696917097499867,
+          "absoluteEye": 4.316917097499867
+        }
+      ]
+    },
+    "streets-u/greendragon-4x": {
+      "name": "The Green Dragon, 5 Water Street, Chesterton · 4×",
+      "targets": [
+        "w135978066"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Same bridge position. Check the two projecting bays and the panelled entrance below the line of the jettied upper floor, with the pub lettering and hanging sign.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1928.24,-1521.22],
+        "view": [1921.8067113424584,-1530.1426003524055],
+        "heading": 324.208,
+        "pitch": 0.05703,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,767],
+        "eyeHeight": 1.62,
+        "eyeY": 4.316917097499867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a6aa8fd1193901d96990000e60ff79082238c36f738ee2d68e1ffa8dd878201",
+          "elevation": 2.696917097499867
+        },
+        {
+          "version": "after",
+          "sha256": "39c40e85be7b3a3e186a1db86259196e23c1ef1ce67a1223128c3f17cb16a507",
+          "elevation": 2.696917097499867,
+          "absoluteEye": 4.316917097499867
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ref-8ff7b7ed69c9de43",
+  "url": "https://assets.savills.com/properties/GB0405L55992/cb900fc37963d734394cf06fa87f3373_230_Newmarket_Road.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b7b2c8ac0709ac881a84ba1ffe5418430b7bd2a228f6bac95890c5a2556c458",
+  "width": 2190,
+  "height": 1446,
+  "views": {
+    "streets-ap/ou04-giants-front": {
+      "name": "230 Newmarket Road from the forecourt",
+      "targets": [
+        "w171931858"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "Public letting particulars p. 1, photograph of the forecourt entrance and threshold ramp, original embedded JPEG. The unit is advertised to let and the shown tenant is unconfirmed. Use for geometry only. Camera and lens estimated. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1842.012,-632.012],
+        "view": [1838.0816053366032,-621.7381498069154],
+        "heading": 200.935,
+        "pitch": -0.02913,
+        "rollDeg": 0.776,
+        "vfov": 38.651,
+        "zoom": 2.188019685325107,
+        "viewSize": [1200,792],
+        "eyeHeight": 1.2248927647895531,
+        "eyeY": 7.91
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b0c658e5ce2c993a40d21369136fdaf410942f9e7db2a54f18a081d178ab1910",
+          "elevation": 6.685107235210447,
+          "absoluteEye": 7.91
+        },
+        {
+          "version": "after",
+          "sha256": "2ace6a85c5cdaa0c60d2ad5572d2feae3b330e7e7d96afddce3102e0f74a9704",
+          "elevation": 6.685107235210447,
+          "absoluteEye": 7.91
+        }
+      ]
+    },
+    "streets-ap/ou04-giants-front-4x": {
+      "name": "230 Newmarket Road from the forecourt · 4×",
+      "targets": [
+        "w171931858"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "note": "Public letting particulars p. 1, photograph of the forecourt entrance and threshold ramp, original embedded JPEG. The unit is advertised to let and the shown tenant is unconfirmed. Use for geometry only. Camera and lens estimated. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1842.012,-632.012],
+        "view": [1835.9301309493437,-622.8462556848517],
+        "heading": 213.566,
+        "pitch": -0.02014,
+        "rollDeg": 0.776,
+        "vfov": 10.021,
+        "zoom": 8.75211422534191,
+        "viewSize": [1200,792],
+        "eyeHeight": 1.2248927647895531,
+        "eyeY": 7.91
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "30aa59c57c5e976e9164eee50ce9c1d93460651449ff6cb170b827595aa7479a",
+          "elevation": 6.685107235210447,
+          "absoluteEye": 7.91
+        },
+        {
+          "version": "after",
+          "sha256": "3325fdb970c3611a123c0c79dfcd84c106ec5f7eb3c4d306f74dbdcadf6ac097",
+          "elevation": 6.685107235210447,
+          "absoluteEye": 7.91
+        }
+      ]
+    }
+  }
+}

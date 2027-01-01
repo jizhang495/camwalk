@@ -1,0 +1,53 @@
+{
+  "id": "ref-f8db16397e83f52b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a46dd219-97bd-420e-9d09-05c2ef548824",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/94b0d50fa/172929653/94b0d50faa7d7e56cdf18ef6a30c8c7b_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c0a7bbb60b245a1419a17e294d30d28ed84fa6dee8baee2bb734cc049cb4accf",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-al/scotland-28": {
+      "name": "28 Scotland Road, Chesterton",
+      "targets": [
+        "w108259570",
+        "w880925897",
+        "w880925896"
+      ],
+      "context": [
+        "w43666130",
+        "w108259567"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Confirm the continuous strip of paired lights and recessed ground entrances. The transaction date is not a photography date. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1549.606,-1589.1482],
+        "view": [1552.4679349591245,-1578.5270264165517],
+        "heading": 164.9195,
+        "pitch": 0.0687,
+        "vfov": 68.5771,
+        "zoom": 1.125342315683719,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.553909072235227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9f3bc0ba9fa7d5b9a543fb3108097e947836192109961f3ecfc360315a886e89",
+          "elevation": 2.9339090722352266
+        },
+        {
+          "version": "after",
+          "sha256": "10f42a7f027aaaf7618807936f78f2493a5c0bf85dcac2035c8087b16233ca8c",
+          "elevation": 2.9339090722352266,
+          "absoluteEye": 4.553909072235227
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-9ad3fe6b5092baab",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d0f88501-da2a-4f91-9e5d-9084f865db4b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3b816e9dc/94155359/3b816e9dce888c3273919ab80528ab06_max_296x197.jpg"
+  ],
+  "date": "2020-06-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bb094b990e05ccf70d657a607dcd311f5570dafd3f4afe44f06abddd1a889dbf",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ar/union-12": {
+      "name": "12 Union Lane, Chesterton",
+      "targets": [
+        "w879060155",
+        "w879060156"
+      ],
+      "context": [
+        "w1576146005",
+        "w4008119"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. EXIF 12 June 2020. Match the slate dormer, lower roof and arched door at the right end.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1436.2842,-1630.9185],
+        "view": [1445.746884955121,-1625.3097930687966],
+        "heading": 120.656,
+        "pitch": 0.1383,
+        "vfov": 50.4205,
+        "zoom": 1.6298959378488937,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.739847813506423
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc004a521296fddeb4fec3d4eed3a1bacf501d0c91a9dda46d3c0741cb35a36a",
+          "elevation": 3.119847813506423
+        },
+        {
+          "version": "after",
+          "sha256": "b5a0962734242d2bd82219d587ced5ecfb66146f29333002c53a48feb77a4886",
+          "elevation": 3.119847813506423,
+          "absoluteEye": 4.739847813506423
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Chesterfield Road",
+      "source": "https://www.geograph.org.uk/photo/4946813",
+      "windows": "One tall arched metal light with a pale panel between the glazing tiers. The tower has recessed louvres, a green copper cap and a short dark pinnacle. The lower door under the niche and the smaller narthex door face the road."
+    },
+    {
+      "name": "Standing near the parish noticeboard",
+      "source": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=5",
+      "windows": "The west front shows brown brick, contrasting pale stone on the gable and windows, a red door, a figure above the tower entrance and a free-standing parish sign."
+    },
+    {
+      "name": "Nave and gallery",
+      "source": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=7",
+      "windows": "The view down the nave shows a barrel vault over five bays, a central blue runner, an open wooden floor and circus rigging to one side. The reverse view shows an upper gallery and the wood-panelled rooms beneath it."
+    }
+  ],
+  "issues": [
+    "The tower top is absent from the Environment Agency composite. Its height, the louvre spacing, copper profile and small sculpted figure are estimated from two angles. The mapped corners take precedence over the offset survey.",
+    "The entrance faces roughly south on the map. The listing calls that end west. Chancel fittings, the rear ranges, lead divisions and the aisle straps are approximations.",
+    "The case study records that the church opens for services and organised activities. This scene is between events, with the doors closed and the interior visible through the windows. The offices and tower remain inaccessible."
+  ],
+  "references": [
+    {
+      "url": "https://gb.britishlistedbuildings.co.uk/101245573-church-of-st-george-cambridge-ward",
+      "description": "Historic England list entry 1245573, reproduced by British Listed Buildings. It describes the five and six aisle windows, paired doors, recessed belfry, aisles and vault."
+    },
+    {
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=6",
+      "description": "REACH Ely, 2020. The church opens during services and organised use. The former mission room and later church hall are separate."
+    },
+    {
+      "url": "https://www.achurchnearyou.com/church/13785/",
+      "description": "The parish gives service times and describes its community use."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6128576",
+      "description": "Reverse view of the cap, high chancel and lower gable beyond the houses.",
+      "date": "2019-04-22",
+      "photographer": "John Sutton"
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA 1 m composite, TL4560. The middle ridge reaches about 16.8 m above terrain and the long flanking roofs about 9 m."
+    }
+  ],
+  "photoViews": [
+    "geograph-4946813#streets-ao/chesterton-george",
+    "geograph-4946813#streets-ao/chesterton-george-4x",
+    "ref-904ea168d38d65a8#streets-ao/chesterton-drive"
+  ]
+}

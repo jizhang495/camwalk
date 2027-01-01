@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, panelled frontage near No. 14",
+      "source": "https://www.rightmove.co.uk/house-prices/details/63994740-c60b-478a-b99b-76d9b393dcbd",
+      "windows": "January 2026 archive. The left half has plain white framed lights, a white panel between the larger windows and a warm brick strip beside the smaller ones. Two gable doors meet w1005437488 and w1005437489."
+    },
+    {
+      "name": "Published estate agent brochure",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/e9P716enukqF0s4vsH6OeQ.pdf",
+      "windows": "The front and passage visible on the first page support the two canopy positions and brick return."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main section reaches 7.5 m. The neighbouring section continues the crest through the party wall at about 7.7 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Attribution follows the listing position and sequence of pairs. The board in the photograph is temporary. The rear openings and canopies follow the Cheffins and Pocock & Shaw examples."
+  ],
+  "photoViews": [
+    "ref-20257625f0c2e32b#streets-ap/chat14"
+  ]
+}

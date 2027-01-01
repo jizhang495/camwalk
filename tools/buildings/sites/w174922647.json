@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "frontages": [
     {
       "name": "St Mark’s Church, Newnham",
@@ -9,12 +15,23 @@
     {
       "name": "West narthex and south wing",
       "source": "https://d3hgrlq6yacptf.cloudfront.net/5f0f7281dadce/content/pages/documents/reach-ely-case-study---st-mark-newnham.pdf#page=5",
-      "windows": "The 2019 REACH Ely study shows the glazed entrance, curved foyer, brick parapet and pitched south wing. The parish dates the new west entrance to 2002. https://stmarksnewnham.org/history/"
+      "windows": "Timur Alexandrov’s photographs in the 2019 REACH Ely study show the glass doors under a flat canopy, a curved glazed bay, high west lights and a south gable with paired lancets and a stack. The courtyard door is on a lower return. The parish dates the narthex and gallery to 2002. https://stmarksnewnham.org/history/"
+    },
+    {
+      "name": "Glass doors and public access",
+      "source": "https://stmarksnewnham.org/wp-content/uploads/2026/01/01-january-seek-for-website.pdf#page=15",
+      "windows": "The January 2026 parish magazine records replacement glass doors with the original graphics copied. The marks on the open leaves are simplified. The parish welcomes visitors daily for quiet prayer. https://stmarksnewnham.org/ The walk from Barton Road uses the west drive and narthex. The old north door, vestry and stairs stay closed to visitors in the model."
+    },
+    {
+      "name": "Nave and chancel",
+      "source": "https://d3hgrlq6yacptf.cloudfront.net/5f0f7281dadce/content/pages/documents/reach-ely-case-study---st-mark-newnham.pdf#page=8",
+      "windows": "REACH Ely PDF pages 5, 7 and 8 show pale columns, red brick arches, fixed pews, a pipe organ in the north arcade, a low west gallery and a raised sanctuary below five stained lancets. The 2024 parish profile describes the organ and choir. https://stmarksnewnham.org/wp-content/uploads/2024/02/pp-updated-sat-3-feb-v2-compressed.pdf#page=4"
     }
   ],
   "issues": [
     "The Environment Agency 1 m composite resolves the nave, lean-to, projecting gables and low west range. The roof outline and the map differ. Heights follow the cross-sections while the ground plan follows w174922647.",
-    "The height of the slender spire and the positions of the lights, buttresses and west glazing are estimates. The south wall has less photographic coverage than the Barton Road side."
+    "The height of the slender spire and the positions of the lights, buttresses and west glazing are estimates. The south wall has less photographic coverage than the Barton Road side.",
+    "The earlier Barton Road model already aligned the spire, roof tiers and north porch closely with the matched Sutton view. The west entrance was opaque, the courtyard door faced the wrong way and the empty nave had a visible gap in the aisle roof. The 2019 photographs guide the hidden elevations and internal proportions. The exact seating count, gallery depth, fittings, stained glass colours and courtyard dimensions remain estimates."
   ],
   "photoViews": [
     "commons-13457014#finishes/f07",

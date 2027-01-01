@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10, 12 and 14 Grantchester Road",
+      "address": "10–14 Grantchester Road, Trumpington",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126220",
+      "windows": "Six first-floor sashes under four dormers. The carriage gate has a shallow brick arch, with a higher mansard over No. 10. The three later entrance doors have different glazed panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-26.jpg",
+      "description": "Bidwells CAM240284 aerial view accompanying the listing of No. 18. The warm lower pitches and paired entrances of Nos. 12 and 14 contrast with the darker slate and taller chimney of No. 10."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8270657",
+      "date": "2026-03-14",
+      "photographer": "John Sutton",
+      "description": "Western corner of the terrace and hedge by the church. The dark green window ledges are visible at the edge of the view."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant10.jpg",
+      "date": "2019-04-18",
+      "photographer": "Jo Edkins",
+      "description": "From the east, showing the party wall between pitches, recessed lights, slate and tile repairs, capped brick returns and closed carriage doors. The temporary poster is omitted."
+    }
+  ],
+  "issues": [
+    "The October 2025 appraisal §4.7.6 records replacement doors. The model follows the recent photographs and retains private access. https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+    "Retain the six upper windows and panelled entrances. The previous continuous slate roof missed both the step at No. 10 and the four dormers. The eastern end wall facing the side gate is blank.",
+    "Environment Agency heights and photographs determine the two profiles. The patches of tile, colours, back windows and garden returns are approximate. The doors across the arch close the former carriage route."
+  ],
+  "photoViews": [
+    "ref-6c50544fe6f719a5#streets-ae/grant10",
+    "ref-6c50544fe6f719a5#streets-ae/grant10-4x"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold. Cover for the Vales Place auction on 12 July 2025, photograph undated. Reference for the row only. This address is outside the image."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928320",
+      "description": "Mapped address and outline for the Vales Place study at w869928319."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 1 Vales Place. The first house faces the lane off Stanley Avenue. Retain the 6.2 m front and offset side extension between the houses. The metre survey puts its ridge near 8.1 m.",
+    "Infer the narrow boarded panel, windows and entrance from the rest of the row. Keep the gate-side approach and pavement clear."
+  ]
+}

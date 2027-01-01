@@ -1,4 +1,4 @@
-import type { Player } from '@camwalk/shared'
+import { grantchesterPlace, type Player } from '@camwalk/shared'
 
 // Pip uses the walker's location and a fixed set of local facts.
 // https://www.kings.cam.ac.uk/history-chapel
@@ -13,8 +13,14 @@ import type { Player } from '@camwalk/shared'
 // https://www.cambridgewine.com/our-stores/
 // https://www.copperkettlecambridge.co.uk/
 // https://www.fudgekitchen.co.uk/pages/cambridge-fudge-kitchen
+// https://www.theorchardteagarden.co.uk/our-history/
+// https://www.kings.cam.ac.uk/news/new-local-partnership-deliver-brighter-future-grantchester-meadows
 // https://www.corpus.cam.ac.uk/sites/default/files/files/Development%20Files/Pelicans%203/Pelican-Easter-08-v15.pdf
 const guide = {
+  Grantchester:
+    'In May 1897, Cambridge students asked Mrs Stevenson for tea under the fruit trees at Orchard House. That request started Grantchester’s Orchard Tea Garden.',
+  'Grantchester Meadows':
+    'Grantchester Meadows cover 50 acres beside the Cam. Sylvia Plath wrote about this stretch of river in her poem ‘Watercolor of Grantchester Meadows’.',
   west: 'West Cambridge is home to the University Library and West Hub.',
   northwest: 'Eddington and Darwin Green are two neighbourhoods in the northwest of Cambridge.',
   north: 'Jesus Green and Castle Mound both lie north of Cambridge’s historic centre.',
@@ -85,5 +91,5 @@ function nearby({ zone, x, z }: Pick<Player, 'zone' | 'x' | 'z'>): keyof typeof 
 }
 
 export function localStory(player: Pick<Player, 'zone' | 'x' | 'z'>) {
-  return guide[nearby(player)]
+  return guide[grantchesterPlace(player.x, player.z) ?? nearby(player)]
 }

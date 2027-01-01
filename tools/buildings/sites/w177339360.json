@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Low western wing of the deep pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The 3.5 m bulk eaves estimate is influenced by the low roof on the west side. Returns on the rest of the house are nearer 6–7.6 m. The change of roof level and the broad, shallow rear slope are visible in the survey."
+    },
+    {
+      "name": "No. 52 and its neighbour",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The photograph associated with the sale on 24 October 2025 shows two pale blue entrances, a broad gravel drive and a low outer wing under a tiled roof. A single skylight breaks the longer high slope."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The side wing width and trellis detail are estimates. The archive photograph is undated. Roof heights follow the December 2019 Environment Agency measurements. Rear additions and garden details remain uncertain. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

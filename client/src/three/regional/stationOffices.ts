@@ -174,8 +174,8 @@ export const row = ([l, r]: Span, count: number, wide: number) =>
     return [x - wide / 2, x + wide / 2]
   })
 
-/** Drum of a revolving door with its canopy, at ground level. */
-export function revolver(k: Kit, x: number, z: number, r: number, h: number, finish = steel) {
+/** Use clear glass where there is a lobby behind the drum. */
+export function revolver(k: Kit, x: number, z: number, r: number, h: number, finish = steel, glass?: string) {
   k.at(x, 0, z, 0, () => {
     k.cyl(0, h + 0.17, 0, r + 0.06, r + 0.06, 0.34, finish, 20)
     k.cyl(0, 0.015, 0, r, r, 0.03, 'metal:#6b6e70', 20)
@@ -187,8 +187,8 @@ export function revolver(k: Kit, x: number, z: number, r: number, h: number, fin
           return [s * r * Math.cos(turn), r * Math.sin(turn)]
         }
         const [[a, b], [c, d]] = [at(i), at(i + 1)]
-        k.tri([a, 0.05, b], [c, 0.05, d], [c, h, d], 'glass:#6b7f86')
-        k.tri([a, 0.05, b], [c, h, d], [a, h, b], 'glass:#6b7f86')
+        k.tri([a, 0.05, b], [c, 0.05, d], [c, h, d], glass ?? 'glass:#6b7f86')
+        k.tri([a, 0.05, b], [c, h, d], [a, h, b], glass ?? 'glass:#6b7f86')
         if (i === 0 || i === 4) {
           const [u, v] = i ? [c, d] : [a, b]
           k.rod(u, 0, v, u, h, v, 0.045, finish, 6)
@@ -196,7 +196,7 @@ export function revolver(k: Kit, x: number, z: number, r: number, h: number, fin
       }
     for (const turn of [0.5, 0.5 + Math.PI / 2])
       k.at(0, 0, 0, turn, () => {
-        k.box(0, h / 2, 0, 2 * r - 0.2, h - 0.1, 0.02, 'glass:#59696f')
+        k.box(0, h / 2, 0, 2 * r - 0.2, h - 0.1, 0.02, glass ?? 'glass:#59696f')
         for (const s of [-1, 1]) {
           k.box(s * (r - 0.12), h / 2, 0, 0.06, h - 0.08, 0.05, finish)
           k.box(s * r * 0.55, 1.05, 0.05, r * 0.6, 0.05, 0.04, finish)

@@ -1,0 +1,98 @@
+{
+  "id": "commons-154799887",
+  "url": "https://commons.wikimedia.org/wiki/File:Approaching_Brasley_Bridge,_River_Cam,_Grantchester,_near_Cambridge_-_geograph.org.uk_-_6939300.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6939300"
+  ],
+  "page": 154799887,
+  "photographer": "Ruth Sharville",
+  "date": "2021-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c63372f2d2babb5fe4725673340b468d029c1e5e2378d4859d8dccbbdaa802dd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Approaching_Brasley_Bridge%2C_River_Cam%2C_Grantchester%2C_near_Cambridge_-_geograph.org.uk_-_6939300.jpg",
+  "width": 4000,
+  "height": 3000,
+  "views": {
+    "grantchester/brasley": {
+      "name": "Brasley Bridge, eastbound from Grantchester",
+      "targets": [
+        "w4079962"
+      ],
+      "context": [
+        "w4079963",
+        "w24000262",
+        "w1021976867",
+        "w553635398"
+      ],
+      "cameraBlock": "G035",
+      "fit": "estimated",
+      "note": "From the north footway towards Trumpington. The bend, west ends of both parapets and eastern fence constrain the estimate about 27 m south-east of the tag. A 26 mm equivalent lens is recorded. The brickwork, concrete beam and abutments are also visible from the south in John Sutton’s February 2020 view (Geograph 6390793).",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1110.312,3301.93],
+        "view": [-1103.5013634940788,3310.568010788614],
+        "heading": 141.746,
+        "pitch": 0.0698,
+        "vfov": 54.721,
+        "zoom": 1.4828249768419566,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9729579587049715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4d3f143bde4fe1bb0c2c105e5fef11b43f4f2bee45bb5b5f82c217dba9d853b4",
+          "elevation": 3.3529579587049714
+        },
+        {
+          "version": "after",
+          "sha256": "6f42a5eef68256ff87f9ab7d45c2adc66e07bf7b46b20f8d78d11b8deae643c9",
+          "elevation": 3.3529579587049714,
+          "absoluteEye": 4.9729579587049715
+        }
+      ]
+    },
+    "grantchester/brasley-4x": {
+      "name": "Brasley Bridge, eastbound from Grantchester · 4×",
+      "targets": [
+        "w4079962"
+      ],
+      "context": [
+        "w4079963",
+        "w24000262",
+        "w1021976867",
+        "w553635398"
+      ],
+      "cameraBlock": "G035",
+      "status": "Zoom control",
+      "note": "Same stance towards the southern brick parapet, coping and raised kerb. Ignore the passing cyclist.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1110.312,3301.93],
+        "view": [-1105.8705426376193,3311.9934713940147],
+        "heading": 156.186,
+        "pitch": -0.03228,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.9729579587049715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a5f57983490b33ebe073285fab52e6d6432a7f3f7c97ff0c83692c8c1d399a6",
+          "elevation": 3.3529579587049714
+        },
+        {
+          "version": "after",
+          "sha256": "df6845b07c09440c6606f19fc700fcb82c2fe4720776f9d93a098e7fd13fb52b",
+          "elevation": 3.3529579587049714,
+          "absoluteEye": 4.9729579587049715
+        }
+      ]
+    }
+  }
+}

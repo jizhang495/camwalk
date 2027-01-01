@@ -6,6 +6,7 @@ import { curvedFront } from './homeGableProfile'
 import { clip, courseHigh, frontBays, roofHeight, type HomePlan, type PlacedBay, type Plane } from './homePlan'
 import { alongEdge, creases, tiles, type Slope } from './homeRoof'
 import { homeGables, openPorch, placeDormer, porchPosts, postThick, type CrossRoof } from './homeVillaPlan'
+import type { FrontGable } from './homeVillaTypes'
 
 // Front gables, dormers, turrets, balconies and the white joinery of the
 // Edwardian villas. Everything is cut to the slope of the main roof, so the
@@ -268,6 +269,26 @@ export function aroundGables(plan: HomePlan, parts: Slope[]): Slope[] {
   return result
 }
 
+/** Only the opening on this side of a shared attic belongs to this house. */
+export function sharedGableWindow(
+  { u0, u1, base, low, apex, cut }: CrossRoof,
+  gable: FrontGable
+): Hole | undefined {
+  if (cut === undefined || !gable.pairedWindow || gable.curve) return
+  const [wide, lights, pier, high = 1.05, sill = 0.42] = gable.pairedWindow
+  const half = (u1 - u0) / 2
+  // Leave room for the projecting sill and the post beside the party wall.
+  const inset = Math.max(0.2, pier / 2)
+  const w = Math.min(wide, half - inset - 0.25)
+  if (w < 0.35) return
+  const x = (u0 + u1) / 2 + (cut ? -1 : 1) * (inset + w / 2)
+  const from = base + Math.max(0.12, sill)
+  const slope = apex - ((inset + w + 0.2) / half) * (apex - low)
+  const top = Math.min(from + high, slope)
+  if (top - from <= 0.4) return
+  return { kind: 'window', x, w, low: from, top, deep: 0.045, lights, plain: true }
+}
+
 export function paintGables(k: Kit, plan: HomePlan) {
   const { options, far, seed } = plan
   const { frame = white, trim = white } = options
@@ -277,7 +298,8 @@ export function paintGables(k: Kit, plan: HomePlan) {
       half = (u1 - u0) / 2
     const wall = gable.wall ?? options.upper ?? options.wall ?? 'brick'
     const paint = hung(wall, base)
-    let hole: Hole | undefined
+    const paired = sharedGableWindow(about, gable)
+    let hole: Hole | undefined = far ? undefined : paired
     const { cut } = about
     if (gable.window && !far && cut === undefined) {
       const [wide, lights, high = 1.05, sill = 0.42] = gable.window
@@ -300,6 +322,9 @@ export function paintGables(k: Kit, plan: HomePlan) {
         const glazing = options.glazing === 'sash' ? 'plain' : (options.glazing ?? 'mixed')
         casement(k, x, a, w, b - a, -0.045, lights, glazing, frame, seed)
         k.box(x, a - 0.03, 0.03, w + 0.12, 0.055, 0.1, frame)
+      } else if (paired) {
+        const { x, w, low, top } = paired
+        k.box(x, (low + top) / 2, 0.01, w, top - low, 0.03, room(seed))
       } else if (gable.window && cut === undefined) {
         const [wide, , high = 1.05, sill = 0.42] = gable.window
         const top = Math.min(base + sill + high, apex - ((wide / 2 + 0.2) / half) * (apex - low))

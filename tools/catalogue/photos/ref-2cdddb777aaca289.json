@@ -1,0 +1,83 @@
+{
+  "id": "ref-2cdddb777aaca289",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2002/P3315696.html",
+  "date": "2002-03-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ae8edfc7560c7a01b5feff9101dd6adfd234b44c10e04fc59015c2edc277b45a",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ag/arbury-surgery": {
+      "name": "Arbury Road Surgery, glazed stair and entrance from the opposite footway",
+      "targets": [
+        "w185306649"
+      ],
+      "cameraBlock": "B245",
+      "fit": "historical",
+      "note": "The 2002 street view shows the glazed stair. A 2021 view corroborates the yellow finish and upper gallery. Later fittings remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.630256243237,-2414.1713483844965],
+        "view": [714.9571002090472,-2420.0031561348796],
+        "heading": 57.983440645038606,
+        "pitch": 0.06478629317273069,
+        "rollDeg": -0.8577498356893313,
+        "vfov": 46.70769298715961,
+        "zoom": 1.7771142008515186,
+        "viewSize": [800,600],
+        "eyeHeight": 1.5019972629547134,
+        "eyeY": 9.900759654548782
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "613260f31d749bdc6e41a2c03c827e565371e6433d70956f666cf77da4d98cf3",
+          "elevation": 8.398762391594069,
+          "absoluteEye": 9.900759654548782
+        },
+        {
+          "version": "after",
+          "sha256": "21df2b37729699b7c928769982a61dc3db3fa25b658c2ad915e9b114ea737e44",
+          "elevation": 8.398762391594069,
+          "absoluteEye": 9.900759654548782
+        }
+      ]
+    },
+    "streets-ag/arbury-surgery-4x": {
+      "name": "Arbury Road Surgery, staircase and curved porch · 4x",
+      "targets": [
+        "w185306649"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The 2002 street view shows the glazed stair. A 2021 view corroborates the yellow finish and upper gallery. Later fittings remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.630256243237,-2414.1713483844965],
+        "view": [714.0996834623113,-2421.1905223088843],
+        "heading": 50.349213153884946,
+        "pitch": 0.08188941436106645,
+        "rollDeg": -0.8577498356893313,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.5019972629547134,
+        "eyeY": 9.900759654548782
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "411db480ffc2f2a7b81380f51b8ad213f89919866d1889d750a7478789f093ab",
+          "elevation": 8.398762391594069,
+          "absoluteEye": 9.900759654548782
+        },
+        {
+          "version": "after",
+          "sha256": "1d0f514370337a82841e9c9cb336bc3ce1ea7fbb86e299ee5ff3e5a546b5c862",
+          "elevation": 8.398762391594069,
+          "absoluteEye": 9.900759654548782
+        }
+      ]
+    }
+  }
+}

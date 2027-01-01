@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-february-2024",
+      "description": "The February 2024 junction photograph shows the boundary hedge and the end of the roof."
+    }
+  ],
+  "issues": [
+    "OSM identifies 35 Milton Road. Existing elevations pp. 43–44 show the right gable, low left entrance, garage and enclosed corner. The council recorded approval of the replacement in April 2025. Building progress was unconfirmed in April 2026. https://democracy.cambridge.gov.uk/documents/s72635/Appendix%201%20GC%20HT%20HLS%20FINAL%20April%202026.pdf#page=412 https://democracy.cambridge.gov.uk/documents/s67225/Committee%2BPlans%2BPack%2B6th%2BNovember.pdf#page=44",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

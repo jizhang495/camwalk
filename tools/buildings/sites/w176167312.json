@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "At the eastern end the mapped frontage turns away from the bend in Blackhall Road. The EA 1 m survey puts the ridge near 5.4 m across Nos. 2 and 4. The planting, right-hand entrance and window replacements are estimates from the paired layout.",
+    "December 2026 mapping still shows a signed 20 mph limit, a separate footpath and nine trees along the opposite verge. The sign position, hedge return and pavement finishes are approximate. Franklin Gardens now occupies the field in the distance."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5223120",
+      "photographer": "N Chadwick",
+      "date": "2016-06-18",
+      "description": "View from Histon Road. The front garden at the bend is largely hidden by vegetation. Across the road there is a grass verge with trees and a speed limit sign beside the crossing."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return surface, 2022 composite, TL4060. Compare with bare earth on the same grid."
+    }
+  ]
+}

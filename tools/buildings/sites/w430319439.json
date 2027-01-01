@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.openrent.co.uk/property-to-rent/cambridge/6-bed-semi-detached-house-laburnum-close-cb4/2905669",
+      "description": "OpenRent listing 2905669, photograph 14 and exterior outline on the floor plan. Listing withdrawn 14 October 2026. The photograph is undated and the house number is inferred."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s776/09-1172-S73%20Report.pdf#page=2",
+      "description": "Cambridge City Council, 09/1172/S73. Sections 1.1–1.5 and the planning history describe the conifers, tall Norway spruce, boarded gates and earlier two-storey addition."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s26838/Enforcement%20Report-%204%20Laburnum%20Close.pdf#page=3",
+      "description": "Cambridge City Council, 5 November 2014. Sections 3.6 and 3.7 describe the four original semi-detached pairs and the separate approach at the side of no. 4."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. The broad brick wall of the corner pair needs a narrow landing light over the door, a shallow canted bay, a slate hip with one capped stack and a much lower roof line at the recessed side wing. Keep the cable, pale service pipe, darker horizontal brickwork of the addition and the gravel-to-concrete change across the court.",
+    "The listing identifies the street. The matching two-storey addition to the right, screened side gate and conifers indicate no. 4 but the photograph has no readable number. Use the picture for the visible face and TL4555 for both roof heights and the trees. Gate dimensions, rear walls, precise crown positions and species are estimates.",
+    "Preserve the closed timber gates and private houses. No public passage continues to Pearl Close. The street study on w4008108 also covers w131593093 in this pair, w131593105 with w430319380, w131593098 with w430319512, w131593101 with w430319559 and detached w131593102."
+  ],
+  "photoViews": [
+    "ref-e4e76e8a4accb5d3#streets-ao/lab4"
+  ]
+}

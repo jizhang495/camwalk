@@ -1,0 +1,84 @@
+{
+  "id": "ref-511f1a28bb525007",
+  "url": "https://capturingcambridge.org/chesterton-2/ferry-lane/2-4-ferry-lane-chesterton/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2021/03/Screenshot-2023-03-20-at-21.38.47.jpg"
+  ],
+  "photographer": "RGL",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f33504584183f2fb4a59df4fb79d0e41f6a0412b11e179146d8ad08672d7e2a2",
+  "width": 914,
+  "height": 577,
+  "views": {
+    "streets-ax/ferrylane": {
+      "name": "Farrington’s at the junction with Ferry Lane",
+      "targets": [
+        "w135760627",
+        "w135760631",
+        "w135760633"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The page credits RGL in 2023. The date of the photograph is unknown. Align the single street window, boarded corner and red brick piers with the pale cottages down the lane. The picture cuts off the far end of the painted advertising panel.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1830.242,-1593.48],
+        "view": [1829.3647874860187,-1582.5150331416226],
+        "heading": 184.574,
+        "pitch": 0.177,
+        "vfov": 37.872,
+        "zoom": 2.2365920833687163,
+        "viewSize": [914,577],
+        "eyeHeight": 1.62,
+        "eyeY": 4.050494288355112
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c032b6b2ef99b060bd083860fd2075b7bf5d6169d08598bdb0f413cceae78a46",
+          "elevation": 2.4304942883551117
+        },
+        {
+          "version": "after",
+          "sha256": "e6eecf374a5e660c1a52068268beabc022666e8418f44434b5bf0f771b9aaf2d",
+          "elevation": 2.4304942883551117,
+          "absoluteEye": 4.050494288355112
+        }
+      ]
+    },
+    "streets-ax/ferrylane-4x": {
+      "name": "Ferry Lane tackle window at 4×",
+      "targets": [
+        "w135760627"
+      ],
+      "cameraBlock": "B298",
+      "status": "Zoom control",
+      "note": "The page credits RGL in 2023. The date of the photograph is unknown. Align the single street window, boarded corner and red brick piers with the pale cottages down the lane. The picture cuts off the far end of the painted advertising panel.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1830.242,-1593.48],
+        "view": [1829.3647874860187,-1582.5150331416226],
+        "heading": 184.574,
+        "pitch": 0.177,
+        "vfov": 9.804,
+        "zoom": 8.946812386559431,
+        "viewSize": [914,577],
+        "eyeHeight": 1.62,
+        "eyeY": 4.050494288355112
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0de4d39561bdce3e366920b5c2a4bb47936c4659db6bf046489c7aae9d8d54bc",
+          "elevation": 2.4304942883551117
+        },
+        {
+          "version": "after",
+          "sha256": "118d4b5387aae9e71f353e09e007af68ef434b1f5ae0a271beecc75dcc93dff0",
+          "elevation": 2.4304942883551117,
+          "absoluteEye": 4.050494288355112
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+      "description": "The early photograph of the Lane records the long outer wall, clipped planting and small changes in brick colour.",
+      "photographer": "David Butler"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066648",
+      "description": "Mapped location of 72 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 72 Topper Street divide the former plain rear wall into dark framed doors, a smaller single opening and a dormer above the eaves. Leave the pavement in front of the threshold continuous.",
+    "The photo does not establish the exact railings or front door. Red brick and the entrance facing Topper Street follow the neighbouring homes."
+  ],
+  "photoViews": [
+    "ref-b3e2cacabc313aa4#streets-ag/mlplaza"
+  ]
+}

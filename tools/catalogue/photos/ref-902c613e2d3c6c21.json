@@ -1,0 +1,119 @@
+{
+  "id": "ref-902c613e2d3c6c21",
+  "url": "https://www.jesus.cam.ac.uk/sites/default/files/pavilion_dining_4.jpg",
+  "aliases": [
+    "https://www.jesus.cam.ac.uk/conferences-and-events/dining/cricket-pavilion-and-veranda"
+  ],
+  "date": "2010-08-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "839e59b52a11e4c301ee6e9a06e4ac2091f347bc0e8833dca8306a40e5b40f4b",
+  "width": 2000,
+  "height": 1328,
+  "views": {
+    "streets-o-later/jesusthatch": {
+      "name": "Cricket Pavilion at Jesus College from the field",
+      "targets": [
+        "w161063786"
+      ],
+      "cameraBlock": "B448",
+      "fit": "historical",
+      "note": "Estimate from EXIF 72 mm equivalent, approximately square to the front veranda. Match outer post centres, landing, ridge cut-outs and roof tip at left. Eaves and tree shadows differ. No republication licence confirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [478.48,-669.94],
+        "view": [478.8619757652412,-680.9333659319959],
+        "heading": 1.99,
+        "pitch": 0.0698,
+        "rollDeg": -0.68,
+        "vfov": 18.8501,
+        "zoom": 4.622503355707372,
+        "viewSize": [2000,1328],
+        "eyeHeight": 1.62,
+        "eyeY": 4.068313736617566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "099bd9415814be8600cbb20202249ceece548393728a923576d88ac4a5c1c7c1",
+          "elevation": 2.448313736617566
+        },
+        {
+          "version": "after",
+          "sha256": "b7c4ab59815cbe45c20fd5c899e593445dc51068296f5b25b4a73b137cbd813d",
+          "elevation": 2.4483125445246703,
+          "absoluteEye": 4.068313736617566
+        }
+      ]
+    },
+    "streets-o-later/jesusthatch-walk": {
+      "name": "Jesus College pavilion · closer from the field",
+      "targets": [
+        "w161063786"
+      ],
+      "cameraBlock": "B448",
+      "status": "Walking control",
+      "note": "Closer gameplay control, not the photographic lens.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [480.976,-745.36],
+        "view": [481.3579757652412,-756.3533659319959],
+        "heading": 1.99,
+        "pitch": 0.156,
+        "rollDeg": 0,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [1200,797],
+        "eyeHeight": 1.62,
+        "eyeY": 3.966950618028641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87fa97ba113c19176016f1e796772c11f102e5f9a004b3fff10accb1f1055dd8",
+          "elevation": 2.346950618028641
+        },
+        {
+          "version": "after",
+          "sha256": "fd4d5cb86edda160289c5f0b62abba2444f9b62282cef3297b12d1797b3ac654",
+          "elevation": 2.346949545145035,
+          "absoluteEye": 3.966950618028641
+        }
+      ]
+    },
+    "streets-o-later/jesusthatch-4x": {
+      "name": "Jesus College pavilion · 4× ridge",
+      "targets": [
+        "w161063786"
+      ],
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "4× gameplay control from the same close approach. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [480.976,-745.36],
+        "view": [481.3579757652412,-756.3533659319959],
+        "heading": 1.99,
+        "pitch": 0.216,
+        "rollDeg": 0,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,797],
+        "eyeHeight": 1.62,
+        "eyeY": 3.966950618028641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89d13b2b3fdcf29a9eb9dbc35dd52c35924241d7fbb40b6018500d0daa3a5c92",
+          "elevation": 2.346950618028641
+        },
+        {
+          "version": "after",
+          "sha256": "a544cfbda9f20f9535686dc1406cb5be0309de7ea4942c8a31654759afb11f41",
+          "elevation": 2.346949545145035,
+          "absoluteEye": 3.966950618028641
+        }
+      ]
+    }
+  }
+}

@@ -12,8 +12,8 @@ const oak = '#584032',
   board = '#695445',
   rail = '#866954',
   iron = 'metal:#8c887e'
-const thatch = 'plaster:#93826c',
-  cap = 'plaster:#b5a48a',
+const thatch = 'thatch:#524c42',
+  cap = 'thatch:#665f51',
   plinth = 'stock:#d9b38e'
 const floor = 0.97
 function part(a: Vec2, b: Vec2, t: number): Vec2 {
@@ -31,44 +31,94 @@ function roof(k: Kit, w: number, d: number, high: number, eave: number, taper: n
     right: Vec2 = [side, front]
   const backLeft: Vec2 = [taper - side, rear],
     backRight: Vec2 = [side, rear]
-  const l: Vec2 = [-side + taper / 2 + d * 0.255, middle],
-    r: Vec2 = [side - d * 0.255, middle]
+  const pavilion = high > 8
+  const hip = pavilion ? 1.5 : d * 0.255
+  const l: Vec2 = [-side + hip, middle],
+    r: Vec2 = [side - hip, middle]
   const rim = [left, right, backRight, backLeft]
   k.convexGround(rim, eave - 0.28, '#4d3d35')
   for (const [i, p] of rim.entries())
     elevation(k, p, rim[(i + 1) % 4], (span) => {
-      k.box(0, eave - 0.141, -0.044, span + 0.028, 0.295, 0.115, '#6a5541')
+      k.box(0, eave - 0.156, -0.044, span + 0.028, 0.268, 0.115, '#6a5541')
     })
   fall(k, left, right, r, l, eave, high, thatch)
-  fall(k, right, backRight, r, r, eave, high, 'plaster:#84735e')
+  fall(k, right, backRight, r, r, eave, high, 'thatch:#574d42')
   fall(k, backRight, backLeft, l, r, eave, high, thatch)
-  fall(k, backLeft, left, l, l, eave, high, 'plaster:#887962')
+  fall(k, backLeft, left, l, l, eave, high, 'thatch:#5c5245')
   const run = front - middle,
     rise = high - eave,
-    length = r[0] - l[0],
-    x = (r[0] + l[0]) / 2
+    length = r[0] - l[0]
   const angle = Math.atan2(rise, run)
+  // Viewed across the field, the straw hangs below the veranda beam.
+  // Continue the pitch past the posts without lowering the ceiling.
+  if (pavilion) {
+    const over = 1.18
+    const roll = 0.18
+    k.box(
+      0,
+      eave - (over / 2) * Math.sin(angle) - roll * Math.cos(angle),
+      front + (over / 2) * Math.cos(angle) - roll * Math.sin(angle),
+      side * 2,
+      roll * 2 - 0.02,
+      over,
+      '#524434',
+      angle
+    )
+    const edge = front + over * Math.cos(angle)
+    const low = eave - over * Math.sin(angle)
+    const a: [number, number, number] = [-side, low, edge]
+    const b: [number, number, number] = [side, eave, front]
+    k.tri(a, [side, low, edge], b, thatch, [
+      [0, -over],
+      [side * 2, -over],
+      [side * 2, 0],
+    ])
+    k.tri(a, b, [-side, eave, front], thatch, [
+      [0, -over],
+      [side * 2, 0],
+      [0, 0],
+    ])
+  }
   for (const s of [-1, 1])
-    k.at(x, high, middle, s === 1 ? 0 : Math.PI, () => {
-      k.box(0, -0.31 * Math.sin(angle), 0.31 * Math.cos(angle), length + 0.32, 0.152, 0.67, cap, angle)
-      const count = high > 8 ? 7 : 5
+    k.at(0, high, middle, s === 1 ? 0 : Math.PI, () => {
+      const depth = pavilion ? 1.15 : 0.65
+      const half = length / 2 + 0.16
+      const lip = (u: number, v: number, lift = 0.087): [number, number, number] => [
+        u,
+        -v * Math.sin(angle) + lift * Math.cos(angle),
+        v * Math.cos(angle) + lift * Math.sin(angle),
+      ]
+      const [x, y, z] = lip(0, depth / 2, 0)
+      k.box(x, y, z, half * 2, 0.15, depth, '#524434', angle)
+      const band = (a: Vec2, b: Vec2, c: Vec2) => k.tri(lip(...a), lip(...b), lip(...c), cap, [a, b, c])
+      band([-half, 0], [half, depth], [half, 0])
+      band([-half, 0], [-half, depth], [half, depth])
+      // Pale crossed spars bind the field-facing ridge.
+      if (s === 1 && pavilion) {
+        const pairs = Math.round(length / 0.45)
+        for (let j = 0; j < pairs; j++) {
+          const u = length * ((j + 0.5) / pairs - 0.5)
+          for (const sign of [-1, 1]) {
+            const lift = 0.106 + sign * 0.006
+            const a = u + sign * 0.243,
+              b = u - sign * 0.243
+            k.tri(lip(a, 0.14, lift), lip(b, 0.72, lift), lip(a + 0.027, 0.14, lift), '#b19b79')
+            k.tri(lip(b, 0.72, lift), lip(b + 0.027, 0.72, lift), lip(a + 0.027, 0.14, lift), '#b19b79')
+          }
+        }
+      }
+      const count = pavilion ? 7 : 5
       for (let j = 0; j < count; j++) {
         const a = length * ((j + 0.5) / count - 0.5)
-        const lip = (u: number, v: number): [number, number, number] => [
-          a + u,
-          -v * Math.sin(angle) + 0.087 * Math.cos(angle),
-          v * Math.cos(angle) + 0.087 * Math.sin(angle),
-        ]
-        const p = lip(-0.37, 0.58),
-          q = lip(0.37, 0.58)
-        if (j % 2) k.tri(p, lip(0, 0.915), q, cap)
+        const p: Vec2 = [a - 0.44, depth]
+        if (j % 2 === 0) band(p, [a, depth + 0.36], [a + 0.44, depth])
         else {
-          const center = lip(0, 0.59)
+          const center: Vec2 = [a, depth]
           let prev = p
           for (let i = 1; i <= 6; i++) {
             const t = (i * Math.PI) / 6
-            const next = lip(-0.37 * Math.cos(t), 0.58 + 0.255 * Math.sin(t))
-            k.tri(prev, next, center, cap)
+            const next: Vec2 = [a - 0.44 * Math.cos(t), depth + 0.31 * Math.sin(t)]
+            band(prev, next, center)
             prev = next
           }
         }

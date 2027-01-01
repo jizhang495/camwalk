@@ -1,11 +1,8 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
-    {
-      "name": "The Box Cafe",
-      "address": "47 Norfolk Street",
-      "source": "https://www.cambridgecreativewritingcompany.com/events-1/new-year-workshopping-at-the-box-january-june"
-    },
     {
       "name": "Novo Studios",
       "address": "47–51 Norfolk Street",
@@ -13,7 +10,7 @@
     }
   ],
   "issues": [
-    "The Box Cafe — The east bay faces the courtyard at 47. Its exact location is inferred. Existing yard lights frame a room with pale tables, art, a large mirror and a two-tier food counter inspired by the workshop photo.",
+    "The former estimate placed The Box Cafe in this rear bay. The plan at https://democracy.cambridge.gov.uk/documents/s8179/Appendix%20B%20-%20Box%20Cafe%20plan.pdf and the photograph of the loading court place the café across the yard in w225126949. The original rear glazing here now frames a simple workroom. Its use and furniture are estimates.",
     "Novo Studios — The western shop bay at this shared address is inferred. Its existing central door and red-brown framing look onto dark barber chairs, lit mirrors, a bench and rows of hair products based on the salon listing."
   ]
 }

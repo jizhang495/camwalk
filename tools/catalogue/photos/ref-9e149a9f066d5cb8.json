@@ -1,0 +1,95 @@
+{
+  "id": "ref-9e149a9f066d5cb8",
+  "url": "https://media.rightmove.co.uk/property-brochure/3d1baaab8/164954726/3d1baaab88b55a84631bf98bf663e70e.pdf#page=1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-brochure/3d1baaab8/164954726/3d1baaab88b55a84631bf98bf663e70e.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9e149a9f066d5cb8f51c93518baab906058135345594edc7ff6c23c422ec3377",
+  "width": 2000,
+  "height": 1333,
+  "views": {
+    "streets-at/chiefcorner": {
+      "name": "Chieftain Way, white four-storey corner on Circus Drive",
+      "targets": [
+        "w262226530",
+        "w262226531",
+        "w868757867"
+      ],
+      "context": [
+        "w1524866761",
+        "w8066474"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "Sharman Quinney brochure p. 1, PDF dated 9 January 2026. Corner cut, inset stair, Juliet balconies, timber screens and low hedge. Exposure date unknown. Fitted from EA roof heights and plotted street corners. Architectural perspective correction may affect the fit. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [50.851,-3384.225],
+        "view": [57.59995356471636,-3375.538710471018],
+        "heading": 142.154,
+        "pitch": 0.31274,
+        "rollDeg": 0,
+        "vfov": 68.677,
+        "zoom": 1.1232372529091155,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5806874704062928,
+        "eyeY": 8.741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "671d37ef3c1fcec3bbaef130d73d9e59d5a4cfcdb0219d720fd12473941eed98",
+          "elevation": 7.160312529593707,
+          "absoluteEye": 8.741
+        },
+        {
+          "version": "after",
+          "sha256": "d93933999361393d890b6cd4ccfd9e934861174efc7cf0f6a31c48053a182a1b",
+          "elevation": 7.160312529593707,
+          "absoluteEye": 8.741
+        }
+      ]
+    },
+    "streets-at/chiefcorner-4x": {
+      "name": "Chieftain Way, white four-storey corner on Circus Drive · 4×",
+      "targets": [
+        "w262226530"
+      ],
+      "context": [
+        "w1524866761",
+        "w8066474"
+      ],
+      "cameraBlock": "B028",
+      "status": "Detail control",
+      "note": "Faceted corner, dark Juliet railings and reveal checks. Recentered close inspection. Exposure date unknown. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [50.851,-3384.225],
+        "view": [59.41589264511954,-3377.3226370728876],
+        "heading": 128.865,
+        "pitch": 0.3644,
+        "rollDeg": 0,
+        "vfov": 20.473,
+        "zoom": 4.24909116447589,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5806874704062928,
+        "eyeY": 8.741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "82b5fc6032aa4f63157c59c223dbec6c6f9dd47ee378b1ac3efaab583d615148",
+          "elevation": 7.160312529593707,
+          "absoluteEye": 8.741
+        },
+        {
+          "version": "after",
+          "sha256": "98fbfd1553ee06cbf346d00a7c9bfae7fa3c01a6c065eb61640f5792ba8b1df5",
+          "elevation": 7.160312529593707,
+          "absoluteEye": 8.741
+        }
+      ]
+    }
+  }
+}

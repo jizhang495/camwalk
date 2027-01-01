@@ -1,0 +1,52 @@
+{
+  "id": "ref-61621e29be686aba",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bb2a55e7-da02-4942-b161-ace1bd2ae9af",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e2f44ea0f/85814919/e2f44ea0fdf1de751bf409aeaf034866_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6da241c04c9b4d1f1bdb49e88766ca762e207dd486fb887233b1e0ed1c83342c",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aw/union-92": {
+      "name": "92–94 Union Lane, Chesterton",
+      "targets": [
+        "w879060021",
+        "w879060022",
+        "w430319588"
+      ],
+      "context": [
+        "w3708566"
+      ],
+      "cameraBlock": "B287",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Match the red return quoins, the passage, pale upper sashes, the ridge stacks and the dark gault below the band. The foreground cars are temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1251.7859,-1742.655],
+        "view": [1258.0763708170136,-1751.6788559884508],
+        "heading": 34.8801,
+        "pitch": 0.13163,
+        "vfov": 50.6395,
+        "zoom": 1.621845605030584,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.294529177182858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b76ed91dbb464642769988197a1b49e711938629bef99a238a1c917cfd70bb8",
+          "elevation": 3.6745291771828583
+        },
+        {
+          "version": "after",
+          "sha256": "d6d0cfd6da065f197ed5373327d9d845772a148459d0129b2de0ca5dda000cf8",
+          "elevation": 3.6745291771828583,
+          "absoluteEye": 5.294529177182858
+        }
+      ]
+    }
+  }
+}

@@ -1,66 +1,116 @@
-import { fill, openWall, pale, plane, quad, ridged, seams, slab, slate, white } from './clareHallParts'
+import {
+  curtains,
+  fill,
+  glass,
+  openWall,
+  pale,
+  plane,
+  quad,
+  ridged,
+  seams,
+  slab,
+  slate,
+  white,
+} from './clareHallParts'
 import type { Feature } from '../../geo'
 import type { Kit } from '../kit'
 import { surveyFrame, type Plan } from './surveyFrame'
-import { hole } from './wychfieldParts'
+import { hole, type Hole } from './wychfieldParts'
 
 // Paul Mellon Building, West Court, Clare Hall. Nicholas Ray Associates, 1999 to 2000.
 //   Court side, September 2000: https://www.cambridge2000.com/cambridge2000/html/0009/P9212578.html
-//   11 flats for visiting fellows, four to a staircase: https://www.e-architect.com/cambridge/clare-hall-west-court
+//   Original development: https://www.e-architect.com/cambridge/clare-hall-west-court
+//   Current ten flats and photographs of the court, fittings and plans: https://www.clarehall.cam.ac.uk/residential/
 //   Roofs in the drawing of 2025: https://www.alliesandmorrison.com/projects/hinsley-lane
 // Seen: the court walls, their coloured doors and the metal storey set back above them.
 // Measured in the height survey of December 2019: ridges at 7.1 m and the lower east end.
 // Estimates: the outer walls and the east end.
 // People live in all of it, so it stays a home of the place and out of search.
-const metal = 'metal:#a3a7a8',
+const metal = 'metal:#b0b6bb',
   steel = 'metal:#7f868a',
   frame = '#7b8388'
 const lilac = 'matte:#cfc3dc',
   sky = 'matte:#b9cde4'
-type Bay = [at: number, kind: 'square' | 'pair' | 'blue' | 'door', paint?: string]
+type Bay = [at: number, kind: 'square' | 'pair' | 'blue' | 'living' | 'door', paint?: string]
+
+/** Representative living space behind the full-height doors to the court. */
+function living(k: Kit) {
+  const oak = 'wood:#ae804d'
+  const plaster = '#ab9e88'
+  k.box(0, 0.11, -2.15, 3.28, 0.08, 3.86, oak)
+  k.box(0, 2.39, -2.15, 3.28, 0.06, 3.86, plaster)
+  k.box(0, 1.32, -4.08, 3.28, 2.34, 0.06, plaster)
+  for (const sign of [-1, 1]) k.box(sign * 1.61, 1.32, -2.15, 0.06, 2.34, 3.86, plaster)
+  k.box(-1.18, 0.71, -1.42, 0.74, 1.12, 1.61, oak)
+  k.box(-1.18, 1.29, -1.42, 0.77, 0.04, 1.64, '#b78c59')
+  k.box(0.47, 0.89, -1.74, 1.33, 0.06, 0.83, oak)
+  for (const x of [-0.12, 1.06]) for (const z of [-2.09, -1.39]) k.box(x, 0.51, z, 0.06, 0.72, 0.06, oak)
+  for (const x of [0.16, 0.78]) {
+    k.box(x, 0.61, -2.38, 0.45, 0.07, 0.41, '#84666a')
+    k.box(x, 0.86, -2.56, 0.43, 0.47, 0.06, '#84666a')
+    for (const dx of [-0.17, 0.17])
+      for (const z of [-2.55, -2.2]) k.box(x + dx, 0.36, z, 0.043, 0.43, 0.045, oak)
+  }
+  k.box(0, 0.47, -3.5, 1.86, 0.41, 0.87, '#493d38')
+  k.box(0, 0.86, -3.89, 1.86, 0.55, 0.17, '#493d38')
+  k.box(1.23, 0.91, -3.49, 0.025, 1.51, 0.025, '#3c3634')
+  k.box(1.23, 1.65, -3.49, 0.23, 0.14, 0.16, '#79695d')
+}
 
 /** One side of the court: two floors of white brick, then sheet metal behind the eaves. */
 function court(k: Kit, w: number, base: number, bays: Bay[], attic: number[]) {
-  const holes = bays.flatMap(([x, kind]) => {
-    if (kind === 'square') return [hole(x, 0.6, 1.35, 0.6), hole(x, 0.6, 3.55, 0.6)]
-    if (kind === 'door') return [hole(x, 1.05, 0.15, 2.15)]
-    if (kind === 'blue') return [hole(x - 0.35, 1.45, 0.15, 2.15), hole(x - 0.35, 1.45, 3.1, 1.35)]
-    return [hole(x, 1.15, 0.95, 1.3), hole(x, 1.15, 3.1, 1.35)]
-  })
-  openWall(k, w, base, 4.85, holes, white)
-  const doors = bays.filter(([, kind]) => kind === 'door')
-  fill(
-    k,
-    holes.filter((h) => h.Y - h.y !== 2.15 || h.r - h.l > 1.2),
-    { frame, lights: 2, sill: steel }
-  )
-  for (const [x, , paint = '#625c98'] of doors) {
-    k.box(x, 1.22, -0.08, 1.05, 2.15, 0.06, paint)
-    k.box(x + 0.36, 1.2, -0.03, 0.06, 0.3, 0.05, '#c9ccca')
-    k.box(
-      x + (paint === '#625c98' ? -0.72 : -0.8),
-      1.2,
-      0.006,
-      0.36,
-      2.3,
-      0.012,
-      paint === '#625c98' ? lilac : sky
-    )
-    k.box(x, 2.42, 0.006, 1.9, 0.22, 0.012, paint === '#625c98' ? lilac : sky)
-    k.box(x, 2.6, 0.45, 1.8, 0.07, 0.9, steel)
+  const holes: Hole[] = []
+  for (const [i, [x, kind, paint]] of bays.entries()) {
+    if (kind === 'door') {
+      holes.push(hole(x, 1.05, 0.15, 2.15))
+      const panel = paint ? sky : lilac
+      k.box(x, 1.22, -0.08, 1.05, 2.15, 0.06, paint ?? '#3c5593')
+      for (const dx of [-0.49, 0.49]) k.box(x + dx, 1.22, -0.037, 0.05, 2.15, 0.04, frame)
+      k.box(x - 0.4, 1.2, -0.02, 0.055, 0.28, 0.076, '#b8b6a9')
+      quad(k, x - 1.3, x - 0.525, 0.08, 2.3, 0.008, panel)
+      quad(k, x - 1.3, x + 0.6, 2.3, 2.56, 0.008, panel)
+      k.box(x - 0.95, 1.32, 0.031, 0.14, 0.29, 0.044, '#7a7569')
+      for (const y of [1.26, 1.36]) k.box(x - 0.95, y, 0.056, 0.065, 0.035, 0.014, '#c3bcad')
+      k.cyl(x + (paint ? 0.93 : -0.95), 2.1, 0.093, 0.177, 0.177, 0.132, '#ece7d4', 12, Math.PI / 2)
+      continue
+    }
+    if (kind === 'square') {
+      const pair = [hole(x, 0.56, 1.17, 0.59), hole(x, 0.56, 3.67, 0.59)]
+      holes.push(...pair)
+      fill(k, pair, { frame, lights: 1, sill: steel })
+      continue
+    }
+    const tall = kind === 'blue' || kind === 'living'
+    const centre = tall ? x - 0.35 : x
+    const width = tall ? 1.45 : 1.08
+    // The game terrain reaches 0.39 m above the foundation in the
+    // living room corner. Allow for that rise under the glazed doors.
+    const floor = kind === 'living' ? 0.46 : 0.15
+    const head = kind === 'living' ? 2.5 : 2.3
+    if (tall) {
+      quad(k, x + 0.375, x + 0.95, 0.15, 4.7, 0.006, sky)
+      quad(k, x - 1.075, x + 0.375, head, 3.08, 0.006, sky)
+    }
+    for (const h of [
+      hole(centre, width, tall ? floor : 0.93, tall ? head - floor : 1.14),
+      hole(centre, width, 3.08, 1.26),
+    ]) {
+      holes.push(h)
+      const furnished = kind === 'living' && h.y === floor
+      glass(k, h, -0.1, { frame, lights: 2, tint: 'plateGlass:#a3adb7', bar: 0.045 })
+      k.box(centre, h.y - 0.02, 0.018, width + 0.035, 0.055, 0.1, steel)
+      curtains(k, h, furnished ? 0.35 : [0.78, 0.46, 0.92, 0.25][(i + (h.y > 3 ? 1 : 0)) % 4])
+      if (furnished) k.at(centre, floor - 0.15, 0, 0, () => living(k))
+      else quad(k, h.l, h.r, h.y, h.Y, -0.24, '#2a2928')
+    }
   }
-  for (const [x, kind] of bays) {
-    if (kind !== 'blue') continue
-    quad(k, x + 0.375, x + 0.95, 0.15, 4.5, 0.006, sky)
-    quad(k, x - 1.075, x + 0.375, 2.3, 3.1, 0.006, sky)
-  }
-  for (const x of [-w / 2 + 7, w / 2 - 6.4]) k.box(x, 2.4, 0.05, 0.08, 4.7, 0.08, '#c4c8c8')
+  openWall(k, w, base, 4.85, holes, white, [], 0.24)
   // Metal storey, 40 cm behind the wall, with its windows in line with the rooms.
   k.at(0, 0, -0.42, 0, () => {
-    const lights = attic.map((x) => hole(x, 1.6, 5.62, 0.78))
+    const lights = attic.map((x) => hole(x, 1.57, 5.29, 0.96))
     openWall(k, w, 5.1, 6.78, lights, metal, [], 0.08)
     fill(k, lights, { frame, lights: 2, deep: 0.06 })
-    seams(k, -w / 2, w / 2, 5.15, 6.75, 0, steel, 1.24)
+    seams(k, -w / 2, w / 2, 5.15, 6.75, 0, metal, 0.41, lights)
     k.box(0, 6.8, 0.06, w, 0.1, 0.16, '#c9cccb')
   })
 }
@@ -81,16 +131,28 @@ export function paulMellon(k: Kit, site: Feature) {
         base,
         [
           [x(1.5), 'door', '#2fa89b'],
-          [x(4.6), 'blue'],
+          [x(4.6), 'living'],
           [x(8.6), 'pair'],
-          [x(11.3), 'square'],
           [x(13.6), 'pair'],
           [x(17.4), 'blue'],
           [x(20.9), 'door', '#2fa89b'],
         ],
-        [x(5.2), x(10.4), x(16), x(20.6)]
+        [x(5.7), x(7.94), x(16.8), x(19.12)]
       )
-      k.box(x(2.75), 1.75, 0.03, 0.75, 0.5, 0.04, '#3b4045')
+      // The permanent dark plaque is still legible in the college gallery.
+      k.box(x(2.75), 1.58, 0.03, 0.78, 0.49, 0.04, '#3b4045')
+      for (const [i, title] of ['PAUL MELLON', 'BUILDING'].entries())
+        k.sign(x(2.75), 1.67 - i * 0.17, 0.055, 0.69, 0.16, title, 'transparent', '#e8e5d8', 0, {
+          border: false,
+          height: 0.76,
+        })
+      for (const u of [0.09, 10.2]) k.box(x(u), 2.36, 0.07, 0.082, 4.76, 0.082, '#c7cbca')
+      for (let i = 0; i < 10; i++) k.box(x(0.5), 5.45 + i * 0.1, -0.36, 0.29, 0.036, 0.074, steel)
+      // The wires on the white wall flank the central window.
+      for (const u of [11.39, 15.14]) {
+        for (const v of [-0.61, 0.61]) k.box(x(u + v), 2.54, 0.08, 0.014, 3.36, 0.014, steel)
+        for (let i = 0; i < 6; i++) k.box(x(u), 0.96 + i * 0.62, 0.08, 1.23, 0.013, 0.014, steel)
+      }
     })
     wall([0, south], [0, 0], (w, base) => {
       const x = (n: number) => w / 2 - n
@@ -104,15 +166,18 @@ export function paulMellon(k: Kit, site: Feature) {
           [x(4.7), 'square'],
           [x(7), 'pair'],
           [x(9.8), 'square'],
-          [x(12.5), 'door'],
+          [x(12.14), 'door'],
           [x(14.4), 'square'],
           [x(16.4), 'pair'],
           [x(19), 'square'],
           [x(21), 'pair'],
         ],
-        [x(3), x(7.6), x(13.4), x(18.6)]
+        [x(3), x(6.59), x(8.69), x(13.4), x(18.6)]
       )
+      for (const d of [5.98, 18.02]) k.box(x(d), 2.36, 0.07, 0.082, 4.76, 0.082, '#c7cbca')
     })
+    slab(k, -0.21, 0.42, 5.1, 6.84, 0.42, 0.04, metal)
+    slab(k, -0.42, 0.21, 5.1, 6.84, 0.04, 0.42, metal)
     // Metal eaves over the court.
     plane(
       k,
@@ -226,14 +291,17 @@ export function paulMellon(k: Kit, site: Feature) {
     ridged(k, [east, 33.1], [2.2, north], 4.75, 6.1, 'u', slate, { verge: [0, 0.15], trim: '#d6d8d4' })
     // Metal shafts through the eaves.
     for (const [u, d] of [
-      [7.2, 0.35],
+      [6.87, 0.35],
       [18.6, 0.35],
-      [-0.35, -5.9],
+      [-0.35, -7.64],
       [-0.35, -16],
     ]) {
-      slab(k, u, d, 5, 7.55, 0.85, 0.85, metal)
-      slab(k, u, d, 7.55, 7.8, 0.65, 0.65, '#4a5054')
-      slab(k, u, d, 7.8, 7.9, 1.08, 1.08, metal)
+      slab(k, u, d, 5, 7.16, 0.74, 0.74, metal)
+      slab(k, u, d, 7.12, 7.19, 0.81, 0.81, steel)
+      slab(k, u, d, 7.19, 7.62, 0.69, 0.69, '#6e7476')
+      slab(k, u, d, 7.62, 7.7, 0.96, 0.96, metal)
+      for (const a of [-0.35, 0.35])
+        for (const b of [-0.35, 0.35]) slab(k, u + a, d + b, 7.18, 7.62, 0.043, 0.043, metal)
     }
   })
 }

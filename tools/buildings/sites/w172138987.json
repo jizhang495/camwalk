@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "9 Sedley Taylor Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070586.html",
+      "windows": "The red brick tower, pale porch and white gable contrast sharply with the dark shutters and hip above the southern end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070586.html",
+      "date": "2000-04-07",
+      "description": "Cambridge 2000, No. 9. A brick tower rises over pale porch columns between a low hip and a gable. White render, grouped lights with dark shutters and a tall stack contrast with the brick entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The old generic roof and forward door obscured the brick entrance tower. The new door sits between the rendered wings. Its parapet and shutters are simplified, and the tower is flattened to the mapped wall. The archival photo supports the overall form. Current joinery and paint are uncertain."
+  ]
+}

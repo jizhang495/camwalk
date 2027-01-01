@@ -357,7 +357,9 @@ export function crowd(live = false, districts = districtRoster()) {
       // On a slope or kerb the lower foot may need the pelvis to drop too.
       const c = Math.cos(person.rotation.y) * scale
       const s = Math.sin(person.rotation.y) * scale
-      let hip = seat ? seatHeight + 0.099 : 0.915 - walking * (0.023 + 0.021 * Math.cos(gait * tau * 2))
+      let hip = seat
+        ? (visiting?.plan.seatHeight ?? seatHeight) + 0.099
+        : 0.915 - walking * (0.023 + 0.021 * Math.cos(gait * tau * 2))
       for (const leg of legs) {
         const { side } = leg
         const step = (gait + (side > 0 ? 0.5 : 0)) % 1

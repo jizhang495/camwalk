@@ -1,0 +1,269 @@
+import type { StreetStudy } from '../streetStudies'
+
+// McManus estate, Tavistock Road. The estate turns through a right angle
+// between these pairs. TL4060 last returns put the long crests 7.0–7.2 m
+// above the gardens. The long slope comes down over the ground floor.
+// At No. 50 the brochure gives the front hall, high WC light, garden
+// room and continuous flat-topped dormer (30 September 2025).
+// https://www.onthemarket.com/details/17955636/
+// See the individual records for measured sections and estimated details.
+const tiles = 'concrete:#62584c'
+const brick = 'brick:#9e654f'
+const white = 'board:#e5e5da'
+export default {
+  tarmac: true,
+  homes: [
+    // Nos. 54 and 56 turn gable-end to the road. TL4060 places their
+    // transverse crests near 4.6 m. A separate low brick wing contains
+    // each entrance, facing the road at No. 54 and the drive at No. 56.
+    // https://www.rightmove.co.uk/house-prices/details/09e3d5c5-5b24-45e9-b8bc-561a71d498ad
+    // https://www.rightmove.co.uk/house-prices/details/9eaec2e4-d996-4c4b-9621-bf3b44fed121
+    {
+      type: 'lowBungalow',
+      ridge: 4.71,
+      eaves: 2.59,
+      roof: 'gable',
+      ridges: 'across',
+      overhang: 0.18,
+      wall: brick,
+      cover: tiles,
+      crest: '#726353',
+      trim: '#f1eade',
+      gutter: '#dfdccc',
+      sides: brick,
+      split: 2.17,
+      stack: 'none',
+      glazing: 'top',
+      garden: 'open',
+      porch: 'none',
+      doorStyle: 'none',
+      homes: [
+        [
+          'w163036894',
+          'R',
+          {
+            edge: 5,
+            main: [0, 6.64],
+            upper: 'board:#4b4c4b',
+            patches: [[0.688, 4.97, 0.07, 2.17, 'render:#e9e4dd']],
+            lower: [
+              [0.829, 1.81, 3, 2.12, 1.17],
+              [0.54, 1.79, 3, 2.12, 1.17],
+            ],
+            side: {
+              eaves: 2.61,
+              roof: 'flat',
+              wall: brick,
+              trim: '#e9e3db',
+              paint: '#333535',
+              walls: { front: { door: 0.187, lower: [[0.666, 1.86, 3, 2.16, 1.28]] } },
+            },
+            door: 3.32,
+            drive: 'front',
+            paving: 'gravel',
+            fences: [
+              ['hedge', [9.98, -0.63], [9.98, -3.92], 1.58, '#556735'],
+              ['hedge', [0.16, -0.51], [0.16, -2.38], 0.84, '#53623e'],
+            ],
+          },
+        ],
+        [
+          'w163036853',
+          'R',
+          {
+            edge: 3,
+            main: [0, 6.23],
+            // The second, broader gable rises behind the boarded one.
+            depth: 5.82,
+            rear: { eaves: 2.69, ridge: 4.77, roof: 'gable', wall: brick },
+            upper: 'board:#864231',
+            patches: [[0.636, 4.87, 0.08, 2.17, 'render:#e4e4dc']],
+            lower: [
+              [0.792, 1.8, 3, 2.12, 1.19],
+              [0.449, 1.74, 3, 2.12, 1.19],
+            ],
+            side: {
+              eaves: 2.67,
+              roof: 'flat',
+              wall: 'brick:#935840',
+              trim: '#e9e6df',
+              paint: '#5d382b',
+              walls: { front: { lower: [] }, right: { door: 0.74, lower: [[0.32, 0.85, 1, 2.12, 1.2]] } },
+            },
+            drive: 'side',
+            paving: 'block',
+            garden: 'beds',
+          },
+        ],
+      ],
+    },
+    // The pair at No. 44 faces the other arm and has the blue integral
+    // garage on the right, inside the surveyed footprint.
+    // https://www.rightmove.co.uk/house-prices/details/decc614f-0d23-4f00-9d20-e419b851c57e
+    {
+      type: 'lowBungalow',
+      edge: 2,
+      depth: 7.83,
+      eaves: 2.91,
+      rearEaves: 4.76,
+      ridgeAt: 4.96,
+      ridge: 7.17,
+      overhang: 0.19,
+      wall: 'render:#e1e0d4',
+      sides: brick,
+      cover: tiles,
+      crest: '#75685d',
+      gutter: '#d5d3c4',
+      trim: '#eeeade',
+      glazing: 'mixed',
+      porch: 'hood',
+      porchSize: [1.6, 0.68],
+      paving: 'block',
+      drive: 'front',
+      garden: 'open',
+      crossing: 4.43,
+      plot: 7.1,
+      doorStyle: 'half',
+      paint: '#403938',
+      lower: [
+        [0.305, 1.11, 1, 2.14, 0.34],
+        [0.716, 2.35, 3, 2.22, 1.34],
+      ],
+      patches: [[0.287, 1.78, 0.1, 2.81, 'board:#694d41']],
+      dormers: [[0.718, 3.28, 3, 5.02, 1.26]],
+      dormerWall: white,
+      homes: [
+        ['w190443590', 'L', { paint: '#3d443e', glazing: 'plain' }],
+        [
+          'w163036855',
+          'R',
+          {
+            edge: 4,
+            main: [0, 7.39],
+            side: { garage: true, eaves: 2.64, roof: 'flat', wall: brick, paint: '#4175a4', trim: '#e8e8dc' },
+            stack: 'left',
+            stackIn: 0.38,
+            stackHigh: 0.59,
+            stackWall: brick,
+            pots: 2,
+            paint: '#aeb3b1',
+            doorStyle: 'panel',
+            door: 3.81,
+            porchSize: [2.61, 0.51],
+            lower: [
+              [0.576, 1.26, 1, 2.09, 0.34],
+              [0.796, 2.22, 3, 2.18, 1.36],
+            ],
+            patches: [[0.576, 2.04, 0.07, 2.79, 'plank:#70534a']],
+            dormers: [
+              [0.423, 0.66, 1, 3.75, 0.72],
+              [0.82, 3.33, 3, 5.02, 1.26],
+            ],
+            dormerWall: 'plank:#786053',
+            walls: { right: { gable: [[0.64, 1.17, 2, 5.21, 1.02]] } },
+          },
+        ],
+      ],
+    },
+    {
+      type: 'lowBungalow',
+      edge: 3,
+      eaves: 2.87,
+      rearEaves: 4.78,
+      ridgeAt: 5.35,
+      ridge: 7.18,
+      roof: 'gable',
+      wall: 'render:#e0d8b9',
+      sides: brick,
+      cover: tiles,
+      crest: '#64574a',
+      frame: '#e8e9e0',
+      gutter: '#55534b',
+      trim: '#d8d5c8',
+      stack: 'middle',
+      stackWall: brick,
+      stackHigh: 0.68,
+      pots: 1,
+      doorStyle: 'half',
+      glazing: 'mixed',
+      garden: 'beds',
+      drive: 'side',
+      paving: 'concrete',
+      crossing: 4.41,
+      porch: 'none',
+      lower: [
+        [0.307, 0.92, 1, 2.14, 0.4],
+        [0.691, 2.31, 3, 2.17, 1.27],
+      ],
+      patches: [[0.202, 2.78, 0.08, 2.83, white]],
+      dormers: [[0.691, 3.22, 3, 5.1, 1.22]],
+      dormerWall: white,
+      homes: [
+        [
+          'w163036872',
+          'L',
+          {
+            wall: 'render:#d9d6c8',
+            paint: '#683c30',
+            drive: 'front',
+            paving: 'block',
+            patches: [[0.204, 2.94, 0.08, 2.82, 'board:#6b5147']],
+            add: [{ at: [3.1, 7.2, 8.91, 11.98], wing: 2.69 }],
+          },
+        ],
+        [
+          'w190443589',
+          'R',
+          {
+            edge: [5, 1],
+            ridgeAt: 4.35,
+            eaves: 3.65,
+            upperWindows: [],
+            front: {
+              eaves: 2.84,
+              roof: 'lean',
+              ridge: 3.71,
+              wall: 'render:#e9e4d5',
+              walls: { front: { lower: [[0.5, 2.24, 3]] } },
+            },
+            lower: [[0.316, 0.92, 1, 2.1, 0.42]],
+            paint: '#934631',
+            patches: [[0.199, 2.59, 0.08, 3.58, 'board:#653e33']],
+            garden: 'open',
+            stack: 'none',
+            dormers: [[0.688, 2.96, 3, 5.1, 1.21]],
+          },
+        ],
+        [
+          'w163036871',
+          'L',
+          {
+            paint: '#e8e6dc',
+            drive: 'none',
+            stack: 'right',
+            pots: 2,
+            dormers: [
+              [0.309, 0.63, 1, 3.66, 0.68],
+              [0.735, 3.56, 3, 4.82, 1.12],
+            ],
+            leaves: '#55612e',
+            add: [{ at: [3.12, 6.76, 8.64, 11.42], wing: { eaves: 2.7, roof: 'flat', glazed: true } }],
+          },
+        ],
+        [
+          'w190443593',
+          'R',
+          {
+            paint: '#5b4640',
+            stack: 'none',
+            garden: 'open',
+            paving: 'block',
+            wall: 'render:#ddd7c9',
+            dormers: [[0.734, 3.38, 3, 4.82, 1.12]],
+            add: [{ at: [0.11, 4.29, 8.7, 11.32], wing: 2.72 }],
+          },
+        ],
+      ],
+    },
+  ],
+} satisfies StreetStudy

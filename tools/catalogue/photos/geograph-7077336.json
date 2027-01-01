@@ -1,0 +1,101 @@
+{
+  "id": "geograph-7077336",
+  "url": "https://www.geograph.org.uk/photo/7077336",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Newnham,_Grantchester_Meadows_on_a_January_morning_-_geograph.org.uk_-_7077336.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-01-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d9287b47babadc7969be7c22b404e571d65c19ee541758c547a783fd8a3e5b79",
+  "download": "https://s0.geograph.org.uk/geophotos/07/07/73/7077336_2f703fc2.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-ac/newnham-gate": {
+      "name": "End of Grantchester Meadows at South Green Road",
+      "targets": [
+        "w48549561",
+        "w3997870"
+      ],
+      "context": [
+        "w174761636",
+        "w193310324",
+        "w3997794"
+      ],
+      "cameraBlock": "B732",
+      "fit": "estimated",
+      "note": "Estimate from the end of the modern house, the return at South Green Road and the track. Looking west along the south pavement. The January silhouette is a guide to the established canopy on either side of the opening. The game shows summer leaf cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-724.8,1243.6],
+        "view": [-735.3305144728527,1246.779349766389],
+        "heading": 253.2,
+        "pitch": 0.042,
+        "vfov": 51.5,
+        "zoom": 1.5908334946190792,
+        "viewSize": [640,457],
+        "eyeHeight": 1.62,
+        "eyeY": 5.274972816705694
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5b8e0547007a7521b18dab54d63a9576f08694d8958fdc2caf1723f33399fcc",
+          "elevation": 3.654972816705694
+        },
+        {
+          "version": "after",
+          "sha256": "beabc00dd3afe5486d52eab5ee5c3d5d2d1ee330a3430755d010f00b35fc26cd",
+          "elevation": 3.654972816705694,
+          "absoluteEye": 5.274972816705694
+        }
+      ]
+    },
+    "streets-ah/skaters-houses-4x": {
+      "name": "St Catharine’s pair beyond South Green Road · 4×",
+      "targets": [
+        "w193310324",
+        "w193310332"
+      ],
+      "cameraBlock": "B732",
+      "status": "Zoom control",
+      "note": "Fixed eye from newnham-gate, turned towards the college pair beyond the entrance to South Green Road. The 2022 winter branches expose more of the roofs than the summer game foliage. Estimate how much of No. 117 is visible from the right half of the photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -724.8,
+          1243.6
+        ],
+        "view": [
+          -735.7882366301499,
+          1244.1085821072675
+        ],
+        "heading": 267.35,
+        "pitch": 0.091,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [
+          960,
+          686
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 5.274972816705694
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cba6e2aca944889e5a0e578875236e985b3b82374ff2565d1e55972950dbba62",
+          "elevation": 3.654972816705694
+        },
+        {
+          "version": "after",
+          "sha256": "6b6259626ad4ae0621e320840b3e3059a9ca44f08b0568cd9e6e468727c8ff3e",
+          "elevation": 3.654972816705694,
+          "absoluteEye": 5.274972816705694
+        }
+      ]
+    }
+  }
+}

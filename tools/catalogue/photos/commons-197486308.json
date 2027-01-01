@@ -1,0 +1,96 @@
+{
+  "id": "commons-197486308",
+  "url": "https://commons.wikimedia.org/wiki/File:By_the_Cam_at_Grantchester_Meadows_-_geograph.org.uk_-_8362257.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8362257"
+  ],
+  "page": 197486308,
+  "photographer": "John Sutton",
+  "date": "2026-07-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "063d8ccbd82de1820a133c84173942b0232a0018cb8e0855ad9c427ef9c43800",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6d/By_the_Cam_at_Grantchester_Meadows_-_geograph.org.uk_-_8362257.jpg",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "grantchester/fp11-willow": {
+      "name": "Grantchester Meadows, FP 11 towards the willow",
+      "targets": [
+        "w103994052"
+      ],
+      "context": [
+        "w103994027",
+        "w103994031",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "Look south-west along the west bank. The footbridge, ditch, willow and the path through its hanging branches identify the view. Fit uses the four visible post heads and deck edges. The Commons coordinates are about 60 m behind the subject, inconsistent with this direction. John Sutton’s October 2020 view (Geograph 6645550) confirms the west bank arrangement.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-983.011,1714.25],
+        "view": [-987.9463040277611,1724.0807056793276],
+        "heading": 206.658,
+        "pitch": 0.0192,
+        "vfov": 52.608,
+        "zoom": 1.5522953391993497,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7208115754425526
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec2078bcc23ae68313523e45200cab50a53cbaae081b717ecb4a2f9500985b6c",
+          "elevation": 2.1008115754425525
+        },
+        {
+          "version": "after",
+          "sha256": "245d99874b69fe6b0bf97084fa0c77665225f77b69ff1a004309254af217435e",
+          "elevation": 2.1008075223267078,
+          "absoluteEye": 3.7208115754425526
+        }
+      ]
+    },
+    "grantchester/fp11-willow-4x": {
+      "name": "Grantchester Meadows, FP 11 towards the willow · 4×",
+      "targets": [
+        "w103994052"
+      ],
+      "context": [
+        "w103994027",
+        "w103994031",
+        "w100538566"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same stance aimed at the exposed board ends and three rails against the willow.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-983.011,1714.25],
+        "view": [-989.9683795794141,1722.7702622839881],
+        "heading": 219.234,
+        "pitch": -0.04042,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 3.7208115754425526
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb17968cbedec9748a61e2ed816d61dad61cf5d92a75f047a64f4b90e2549532",
+          "elevation": 2.1008115754425525
+        },
+        {
+          "version": "after",
+          "sha256": "2e83545f9a1b0a443445cf134caeec16217198b38e6f5f7262a74763e75e38c8",
+          "elevation": 2.1008075223267078,
+          "absoluteEye": 3.7208115754425526
+        }
+      ]
+    }
+  }
+}

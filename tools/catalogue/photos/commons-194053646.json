@@ -1,0 +1,96 @@
+{
+  "id": "commons-194053646",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_on_Broadway_-_geograph.org.uk_-_8320036.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8320036"
+  ],
+  "page": 194053646,
+  "photographer": "John Sutton",
+  "date": "2026-05-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8bbcd76b0885ffca70ade6bb75bdcbedc9a1c97c66a91e2551f38b71142e1876",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Grantchester%2C_on_Broadway_-_geograph.org.uk_-_8320036.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-ab/broadway-verge": {
+      "name": "Broadway at No. 35, looking south into Grantchester",
+      "targets": [
+        "w4159702",
+        "w201115570",
+        "w179316457"
+      ],
+      "context": [
+        "w201115579"
+      ],
+      "cameraBlock": "B788",
+      "fit": "estimated",
+      "note": "May view south from the east verge of Broadway. Estimate the 3.8 mm lens crop and bearing from the near gable, the attached range and the turn in the lane. The eye is about 26 m north of the recorded position. The cottage roofs are context for the tree survey. The road and the two adjacent buildings were inspected from this station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1594.1,2338.6],
+        "view": [-1598.6528889322558,2348.613550937132],
+        "heading": 204.45,
+        "pitch": 0.099,
+        "vfov": 48.25,
+        "zoom": 1.7133748741456758,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 10.671099745157324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8e300c843df8545d3c93cb81e4b21e22c91a965156db94dd2fa29a473730bea",
+          "elevation": 9.051099745157323
+        },
+        {
+          "version": "after",
+          "sha256": "95288b8da6dd9c3bdbf6fe04d34b947da4706d888e525a088c01f1d91f5ec84c",
+          "elevation": 9.051099745157323,
+          "absoluteEye": 10.671099745157324
+        }
+      ]
+    },
+    "streets-ab/broadway-verge-4x": {
+      "name": "Broadway at No. 35, looking south into Grantchester · 4×",
+      "targets": [
+        "w4159702",
+        "w201115570",
+        "w179316457"
+      ],
+      "context": [
+        "w201115579"
+      ],
+      "cameraBlock": "B788",
+      "status": "Zoom control",
+      "note": "Same viewpoint. Keep the sightline along the bend open between the grass verge and the hedges opposite. The road and the two adjacent buildings were inspected from this station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1594.1,2338.6],
+        "view": [-1596.309600304745,2349.3757907595345],
+        "heading": 191.588,
+        "pitch": 0.06863,
+        "vfov": 12.777,
+        "zoom": 6.8532914769632365,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.62,
+        "eyeY": 10.671099745157324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a979b05ba15124d693fd036c8b2bf39d510306818ee4d549d84366eb8196cb73",
+          "elevation": 9.051099745157323
+        },
+        {
+          "version": "after",
+          "sha256": "abaf010b24a2e184c058163b0a6f534e3b4fec779d42c5008ad630ef5af7ad10",
+          "elevation": 9.051099745157323,
+          "absoluteEye": 10.671099745157324
+        }
+      ]
+    }
+  }
+}

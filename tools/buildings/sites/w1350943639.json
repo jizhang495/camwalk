@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "3 Brimley Road",
+      "address": "3 Brimley Road, Cambridge CB4 2DQ",
+      "source": "https://www.openstreetmap.org/way/1350943639",
+      "windows": "Mapped frontage about 7.8 m. The broad window is left of the white entrance. A closed metal gate, brick piers and cast blocks edge the driveway. A separate gap leads to the door."
+    },
+    {
+      "name": "3 Brimley Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 43 last returns in the outline is 6.5 m above the terrain."
+    },
+    {
+      "name": "Side path",
+      "source": "https://www.openstreetmap.org/way/318405183",
+      "windows": "Public path beside the drive. Keep any garden fence and planting within its plot."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/f31626f19/34248228/f31626f1987cf2da69316a2b05864097.jpg",
+      "description": "Rightmove public archive, 3 Brimley Road. Photograph date unknown. Four short tiled roofs line up with the end wall. A conifer partly hides the first white canopy. Black wrought iron and patterned low masonry run across the nearest garden."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9ed438ea1/152352926/9ed438ea18839bf2fc5c21fe225181c3.jpeg",
+      "description": "Rightmove public archive, 1 Brimley Road. Street comparison. Photograph date unknown. White gable, dark door, small upper projection, covered side access, two white single-storey entrances and the tall hedge below the camera."
+    }
+  ],
+  "issues": [
+    "The full photographed gate would cross the mapped path w318405183 at this fitted camera. The western pier is shifted east to leave that public route clear. The conifer and gate width are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-51c65ae9d96cdd86#streets-ba/brimley3"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-096ae92fdb6bdcaa",
+  "url": "https://static.wixstatic.com/media/e85023_dd46fe693415493aaa4853ee65103240~mv2.jpg/v1/fit/w_960,h_641,q_90,enc_avif,quality_auto/e85023_dd46fe693415493aaa4853ee65103240~mv2.jpg",
+  "aliases": [
+    "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "096ae92fdb6bdcaa992f1e9cef35cbff463d1ad97a0cd5df3ed6455820c99453",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-ao/greenstreet": {
+      "name": "No. 29 High Street by Green Court, Chesterton",
+      "targets": [
+        "w1379373244",
+        "w1379373245"
+      ],
+      "context": [
+        "w58535225",
+        "w221605124",
+        "w1379373249"
+      ],
+      "cameraBlock": "B329",
+      "fit": "estimated",
+      "note": "Street pair and side gable. Match the high street eaves and eastern verge, the two entrance hoods and Palamas to the west. Perspective correction in the original. Built site photos in the architect’s project gallery. The council elevation set precedes material changes. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1427.15033,-1461.20172],
+        "view": [1416.2356887695373,-1459.834018713065],
+        "heading": 262.85756,
+        "pitch": 0.10413,
+        "vfov": 29.6678,
+        "zoom": 2.8972740175494125,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.526407293431758
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "adb6ee79d0f9eaa3460cbecc967b64e2608df167e927c8371ca79460ff7bedb1",
+          "elevation": 2.9064072934317577
+        },
+        {
+          "version": "after",
+          "sha256": "e0cf5140f81bd0dae7fc47ffd70687b416d0761171d0af07dec981847e50ed79",
+          "elevation": 2.9064072934317577,
+          "absoluteEye": 4.526407293431758
+        }
+      ]
+    }
+  }
+}

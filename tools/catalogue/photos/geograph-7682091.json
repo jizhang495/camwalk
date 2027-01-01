@@ -1,0 +1,103 @@
+{
+  "id": "geograph-7682091",
+  "url": "https://www.geograph.org.uk/photo/7682091",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Chesterton,_new_houses_on_Fen_Road_-_geograph.org.uk_-_7682091.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-01-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dbf7083392105d32c19bf1abbe65a392bde6da7f35e99e7184a52937c0ea8318",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Chesterton,_new_houses_on_Fen_Road_-_geograph.org.uk_-_7682091.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "streets-af/five-trees": {
+      "name": "Fen Road · Five Trees Court",
+      "targets": [
+        "w1182803048",
+        "w1210265672",
+        "w1182803047",
+        "w1182803046"
+      ],
+      "context": [
+        "w131035496",
+        "w1265325988",
+        "w1265325989",
+        "w1342265641"
+      ],
+      "cameraBlock": "B278",
+      "fit": "estimated",
+      "note": "Fen Road at the paved court entrance. Position and lens fitted to the four permanent brick elevations and gable. The houses opened in March 2024. Construction fencing and plant are excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2565.01,-1817.22],
+        "view": [2555.6784201052965,-1823.0442267013536],
+        "heading": 301.97,
+        "pitch": 0.075,
+        "vfov": 42.34,
+        "zoom": 1.9813635288584415,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 3.206047939360147
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "24d80c3344c665d7f8ecd7198e9d1d07c096973565a909909f4b1df71a61c0cb",
+          "elevation": 1.5860479393601468
+        },
+        {
+          "version": "after",
+          "sha256": "4ad3de04240fd0b47a291b08850d4569fe807a5a0908d85698a304dbe1028b79",
+          "elevation": 1.5860479393601468,
+          "absoluteEye": 3.206047939360147
+        }
+      ]
+    },
+    "streets-af/five-trees-4x": {
+      "name": "Five Trees Court · gable and tall reveals · 4×",
+      "targets": [
+        "w1182803048",
+        "w1210265672",
+        "w1182803047",
+        "w1182803046"
+      ],
+      "context": [
+        "w131035496",
+        "w1265325988",
+        "w1265325989",
+        "w1342265641"
+      ],
+      "cameraBlock": "B278",
+      "status": "Zoom control",
+      "note": "Same position, closer look at the permanent brick gable, roof pitches and opposing terrace windows. Temporary works excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2565.01,-1817.22],
+        "view": [2554.686576749645,-1821.018280188984],
+        "heading": 290.2,
+        "pitch": 0.075,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 3.206047939360147
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c52c1027710dad2973bd4a04f5c2a3cbdcee025c017dde21fbc3196b18d16ad",
+          "elevation": 1.5860479393601468
+        },
+        {
+          "version": "after",
+          "sha256": "fbc2bf5e61e0a77e96c71cfa33223a0b560cf2c3800f007622fe5be68b10e512",
+          "elevation": 1.5860479393601468,
+          "absoluteEye": 3.206047939360147
+        }
+      ]
+    }
+  }
+}

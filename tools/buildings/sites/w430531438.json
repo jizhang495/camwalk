@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/26b21366-9d78-416f-97da-4e7284192901",
+      "description": "Rightmove archive for 17 Highworth Avenue, listed September 2021 to May 2022. The image has conflicting 2016 and 2021 metadata. Square bays, dark timbered gables, rendered walls and a low hedge."
+    }
+  ],
+  "issues": [
+    "17 Highworth Avenue has six-light bays, a short pale canopy over a dark outer door, and a shared rendered stack. There is no height sample on this half. The roof uses the adjoining 8.3 m crest and the relative height of the bay. Side openings, the path and the rear wall are approximate."
+  ],
+  "photoViews": [
+    "ref-7fbced8cb26a7e07#streets-an/highworth-17"
+  ]
+}

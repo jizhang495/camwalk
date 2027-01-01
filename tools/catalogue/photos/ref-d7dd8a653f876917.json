@@ -1,0 +1,82 @@
+{
+  "id": "ref-d7dd8a653f876917",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/09/183A9649_-1-e1789459194283.webp",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/revolution-fitness-co-unveils-revamped-gym-at-cambridge-science-park/"
+  ],
+  "date": "2026-09-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e96b226e6a514e0e9508cdbfac4ab5b41964f6436803308557b50794bf577bd0",
+  "width": 1550,
+  "height": 865,
+  "views": {
+    "streets-ac/rfgym": {
+      "name": "Revolution Fitness Co. from the entrance path",
+      "targets": [
+        "w48205171"
+      ],
+      "cameraBlock": "B005",
+      "status": "Walking control",
+      "note": "Wider walking control. Ribbon cutting dated 10 September 2026 by the park in its 11 September report. The close view matches the photograph. Door location estimated at the change in depth in the surveyed frontage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1993.48,-3110.99],
+        "view": [1984.987246921507,-3103.999066932966],
+        "heading": 230.54,
+        "pitch": 0.025,
+        "vfov": 60,
+        "zoom": 1.3290493291983525,
+        "viewSize": [1280,714],
+        "eyeHeight": 1.62,
+        "eyeY": 4.919999828338623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "585fec87fd9374a73152267ba2b1e198977e7916932a1ec54fe8119f9352421f",
+          "elevation": 3.299999828338623
+        },
+        {
+          "version": "after",
+          "sha256": "21431c0ee6272523db1440b27cf09d3c1ee0266bd0c7b62ca4d2da2636814d4e",
+          "elevation": 3.299999828338623,
+          "absoluteEye": 4.919999828338623
+        }
+      ]
+    },
+    "streets-ac/rfgym-4x": {
+      "name": "Revolution Fitness Co. · September reopening door at 4×",
+      "targets": [
+        "w48205171"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Match both timber uprights and the dark entry leaves to the September 2026 opening photograph. The one-off event, ribbon and attendees are excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1993.48,-3110.99],
+        "view": [1984.987246921507,-3103.999066932966],
+        "heading": 230.54,
+        "pitch": -0.078,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,714],
+        "eyeHeight": 1.62,
+        "eyeY": 4.919999828338623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ebb00d5b626988a7730ea90c01632e879bffbebcc214e1c3ddd1726ad4e088c4",
+          "elevation": 3.299999828338623
+        },
+        {
+          "version": "after",
+          "sha256": "692cbb59772bff8512ab377376ae8f0d0120e63517c6bd955b2f2345c164e7fb",
+          "elevation": 3.299999828338623,
+          "absoluteEye": 4.919999828338623
+        }
+      ]
+    }
+  }
+}

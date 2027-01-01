@@ -1,26 +1,27 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { withinCity } from '@camwalk/shared'
 import { region } from '../../client/src/geo/region'
 import { Kit } from '../../client/src/three/kit'
 import { footWidth, streets } from '../../client/src/three/regional/roadSection'
 import { studies } from '../../client/src/three/regional/streetStudies'
 import { paintLimes, limes } from '../../client/src/three/regional/limes'
-import { nearest, roadWidth } from '../../client/src/three/streetPlan'
+import { nearest, roadWidth, streetSurfaceClear } from '../../client/src/three/streetPlan'
 
-test('Trees of a street file stand on its verges, out of reach and clear of roads and walls', () => {
+test('Trees of a street file have solid trunks clear of roads, pavements and walls', () => {
   const named = [...studies.values()].reduce((n, { limes: rows }) => n + (rows?.length ?? 0), 0)
   assert.ok(named > 20)
   assert.equal(limes.length, named)
-  for (const { way, at, height } of limes) {
+  for (const { way, at, height, girth } of limes) {
     const about = way + ' tree at ' + at.map(Math.round)
     assert.ok(height > 3 && height < 20, about)
-    // Navigation does not know these trunks.
-    assert.ok(!withinCity(...at), about + ' stands in the walk')
+    assert.ok(!streetSurfaceClear(...at, 0.05), about + ' has no solid trunk')
     for (const f of region.roads)
       for (const [i, b] of f.points.slice(1).entries()) {
         const foot = streets.has(f.tags.highway) ? footWidth(f) : 0
-        assert.ok(nearest(...at, f.points[i], b) > (roadWidth(f) / 2 + foot) ** 2, about + ' stands in ' + f.id)
+        assert.ok(
+          nearest(...at, f.points[i], b) > (roadWidth(f) / 2 + foot + girth) ** 2,
+          about + ' stands in ' + f.id
+        )
       }
     for (const f of region.buildings)
       for (const [i, a] of f.points.entries())

@@ -1,0 +1,47 @@
+{
+  "id": "ref-50367e1a513abf26",
+  "url": "https://www.headforpoints.com/wp-content/uploads/2021/08/Fellows-House-Cambridge-exterior.jpg",
+  "aliases": [
+    "https://www.headforpoints.com/2021/08/17/review-fellows-house-hotel-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f203ad9394344f37b2ec4b711b2ae88782a54c938b6a6878009f06605ffe7af",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-ap/fellows-sage": {
+      "name": "The Sage of Cambridge, Milton Road",
+      "targets": [
+        "w694577791"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "Head for Points, published August 2021. Near the pavement on Milton Road looking along the entrance, with estimated focal length. Fit to the outer copper columns and the white shell.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [588.53,-1369.37],
+        "view": [585.07061515987,-1379.811870355826],
+        "heading": 341.67,
+        "pitch": 0.076,
+        "vfov": 52,
+        "zoom": 1.573253471200733,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.654585952758786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92b9d639319eeee0d5ec7156001b8c6517ef12318e848833c2dffe647b8c2682",
+          "elevation": 5.0345859527587855
+        },
+        {
+          "version": "after",
+          "sha256": "792da0e1ca9e602154bde12564403742bae8c70f4ffbf723463a04478b84ccdb",
+          "elevation": 5.0345859527587855,
+          "absoluteEye": 6.654585952758786
+        }
+      ]
+    }
+  }
+}

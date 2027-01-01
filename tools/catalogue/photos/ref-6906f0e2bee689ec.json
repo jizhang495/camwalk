@@ -1,0 +1,45 @@
+{
+  "id": "ref-6906f0e2bee689ec",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0008/P8292254.html",
+  "date": "2000-08-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e63a6663ceb0d364b7f6e918c6309feea5d4480a878abe5f94a71d666b084e0",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ay/keelson-entrance": {
+      "name": "Hills Avenue · 8A · Keelson, the path below the canopy",
+      "targets": [
+        "w172818203"
+      ],
+      "cameraBlock": "B785",
+      "fit": "estimated",
+      "note": "Restricted link-only. Aligned on the door and square window in the white wall, dark timber posts and projecting roof. Inclume Architects' conservation photographs corroborate the post bases and canopy detail. The 1 m pitch survey sets the main wall farther south than the map. Original view https://www.cambridge2000.com/cambridge2000/images/0008/P8292254.jpg",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1670.203,2273.344],
+        "view": [1672.8544530198137,2284.019663767828],
+        "heading": 166.052,
+        "pitch": -0.00325,
+        "vfov": 47.816,
+        "zoom": 1.7309192427050668,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 8.527279685974129
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09e098eaa33e34b163db79039e8d9ab1dbe97413d07b6bf22a75df692069c4aa",
+          "elevation": 6.907279685974129
+        },
+        {
+          "version": "after",
+          "sha256": "4a1e8929cd0a9aa7721e9d71523e9c4a36842e8131f330ab4c379ae8a4dfc184",
+          "elevation": 6.907279685974128,
+          "absoluteEye": 8.527279685974129
+        }
+      ]
+    }
+  }
+}

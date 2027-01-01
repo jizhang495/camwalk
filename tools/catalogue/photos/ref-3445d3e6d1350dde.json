@@ -1,0 +1,84 @@
+{
+  "id": "ref-3445d3e6d1350dde",
+  "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=17",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "10d2f139cc5836293fa5884a3e9b465426dd13c3ff6771af16aaa06effe72a8e",
+  "width": 512,
+  "height": 312,
+  "views": {
+    "streets-ao/darwin-10": {
+      "name": "10 Barton Road from the south-east",
+      "targets": [
+        "w175103909"
+      ],
+      "context": [
+        "w175103912"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "Darwin College 2023–24 accommodation handbook, page 17. The 2026 off-site guide confirms continued use. Timbered gables over gault and a tiled canopy. The black garage is also visible in the South Newnham street appraisal. Date of exposure unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.439,805.751],
+        "view": [-691.781156101496,797.559983959162],
+        "heading": 318.128,
+        "pitch": 0.15058,
+        "vfov": 30.949,
+        "zoom": 2.7716813172867845,
+        "viewSize": [900,548],
+        "eyeHeight": 1.62,
+        "eyeY": 6.537975319832564
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "058779255fc85d77eefd45730ce07cd3973f37bb9593ef8e65c878a02527aa84",
+          "elevation": 4.917975319832564
+        },
+        {
+          "version": "after",
+          "sha256": "f9d42251558eb4a746d9ff75a00799774a987d4f3b4ce6f102e1483eeaf3a658",
+          "elevation": 4.917975319832564,
+          "absoluteEye": 6.537975319832564
+        }
+      ]
+    },
+    "streets-ao/darwin-10-4x": {
+      "name": "10 Barton Road from the south-east · 4×",
+      "targets": [
+        "w175103909"
+      ],
+      "context": [
+        "w175103912"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Zoom control",
+      "note": "Darwin College 2023–24 accommodation handbook, page 17. The 2026 off-site guide confirms continued use. Timbered gables over gault and a tiled canopy. The black garage is also visible in the South Newnham street appraisal. Date of exposure unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.439,805.751],
+        "view": [-693.0091907532784,798.8552164729148],
+        "heading": 308.821,
+        "pitch": 0.25511,
+        "vfov": 7.9184,
+        "zoom": 11.086734505102957,
+        "viewSize": [900,548],
+        "eyeHeight": 1.62,
+        "eyeY": 6.537975319832564
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cb312d8874311bbb86801e2f027af9faa9b4f793b69634021839eb16c5cb855",
+          "elevation": 4.917975319832564
+        },
+        {
+          "version": "after",
+          "sha256": "c36fa866f5a7fb39f5ceae956f11894cb25bcf8b5a3e0c89238377ee28608c61",
+          "elevation": 4.917975319832564,
+          "absoluteEye": 6.537975319832564
+        }
+      ]
+    }
+  }
+}

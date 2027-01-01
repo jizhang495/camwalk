@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16132401/",
+      "description": "Bush & Co, undated. Pale stock brick and white casements farther along Camside inform the finish only. The bungalow is outside the frame."
+    }
+  ],
+  "issues": [
+    "A shallow pitch over the long front reaches about 3.9 m above ground, close to the original fit. The mapped wall crosses the walking line. The bungalow is set back 2.46 m to accommodate the pavement, with a depth of about 6.4 m from the roof profile. Door position and casements are estimates.",
+    "Roof heights use the Environment Agency 1 m surface and terrain models for TL4555. No direct view of this frontage was available. The house remains closed."
+  ]
+}

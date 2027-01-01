@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "36 Scotland Road",
+      "address": "36 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e723293b-a028-4760-9fc8-9600703131ec",
+      "windows": "The 27 July 2016 photograph shows a pale rendered upper wall ending in a red toothed corner at the right, two storeys of white canted bay windows and a white door under a brick arch. A gravel drive runs beside the hedge."
+    }
+  ],
+  "issues": [
+    "The original plain sash façade missed the porch, projecting bay and setback of the entrance. The EA TL4555 surface gives the paired houses a shared ridge near 7.6 m. Side glazing, canopy depth and any alterations after 2016 remain uncertain."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-173846a138a134e6#streets-al/scotland-36"
+  ]
+}

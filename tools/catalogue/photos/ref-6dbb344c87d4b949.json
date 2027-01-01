@@ -1,0 +1,81 @@
+{
+  "id": "ref-6dbb344c87d4b949",
+  "url": "https://media.rightmove.co.uk/property-photo/8c9ccb9a8/67487176/8c9ccb9a86d2a85122e5d3ae41baaa8f.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-3bw.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9c2ed0c59c9f837d76ba9399f1ced75efd3e73446bc377b84817ec22e98e26b6",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/victoria-7": {
+      "name": "Victoria Road · Nos. 3 to 9",
+      "targets": [
+        "w176494086"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "From the opening opposite the tall garden fronts. Align Nos. 5 and 7 and the short return at No. 3. Compare the two very different white bays, entrance steps and line of dormers. The estate photograph has corrected verticals so the roof framing is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [336.718,-1190.432],
+        "view": [336.8504672882534,-1179.4327976463044],
+        "heading": 179.31,
+        "pitch": 0.2574,
+        "vfov": 45.222,
+        "zoom": 1.842387635238493,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.75172341573238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02e318e79fe6378549b13c72c9cdbcb871a91e7e071172301837e1bbc0878a26",
+          "elevation": 6.13172341573238
+        },
+        {
+          "version": "after",
+          "sha256": "62006d5f3a6eee5a35514bf4236bd70aefdb13f380517f40658556f0ba69cdd2",
+          "elevation": 6.13172341573238,
+          "absoluteEye": 7.75172341573238
+        }
+      ]
+    },
+    "streets-ay/victoria-7-4x": {
+      "name": "Victoria Road · No. 7 · 4×",
+      "targets": [
+        "w176494086"
+      ],
+      "cameraBlock": "B322",
+      "status": "Zoom control",
+      "note": "Same station facing No. 7, centred between the raised green entrance on the left and the white single-storey canted bay on the right. Check the dark hip, projecting cornice and door head.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [336.718,-1190.432],
+        "view": [336.18448770515835,-1179.4449455889555],
+        "heading": 182.78,
+        "pitch": 0.1238,
+        "vfov": 11.889,
+        "zoom": 7.369288479654472,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.75172341573238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4825aac886af2508547b79c5237663490aa999870488d342f66b8b07309c2fa6",
+          "elevation": 6.13172341573238
+        },
+        {
+          "version": "after",
+          "sha256": "cdb678235044f7c03c541063711d81517aceeb4cd33fc1e450355379468e470c",
+          "elevation": 6.13172341573238,
+          "absoluteEye": 7.75172341573238
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3091c10-0126-41d9-b0cf-7fbc239170cd",
+      "description": "Rightmove archive for 41 Highworth Avenue, listed November 2020. Exposure date unstated. An upper projecting casement and pointed bracket are visible above the round brick arch of the adjoining property."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d3fc4d3f-2c82-4f4c-8d06-bb3cc6a3aabb",
+      "description": "Rightmove archive for 35 Highworth Avenue, listed June 2022 to November 2022. Exposure date unstated. A view back towards the nearer half of the pair shows the tile-hung curved bay."
+    }
+  ],
+  "issues": [
+    "A hipped roof and common stack join the two tall stock-brick homes. The arch is beside a projecting two-storey bay. The Environment Agency 2022 samples are 6.4 m and 8.5 m. The projection above the door, garden edge and the concealed rear are simplified."
+  ],
+  "photoViews": [
+    "ref-7743d480c6662dc3#streets-ao/highworth-41"
+  ]
+}

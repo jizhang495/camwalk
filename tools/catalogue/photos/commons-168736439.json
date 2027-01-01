@@ -1,0 +1,89 @@
+{
+  "id": "commons-168736439",
+  "url": "https://commons.wikimedia.org/wiki/File:Barton_Road_and_The_Red_Bull_-_geograph.org.uk_-_7846398.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7846398"
+  ],
+  "page": 168736439,
+  "photographer": "John Sutton",
+  "date": "2024-08-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bc27d3a4a8ea7545d6e442e4fefad4015bcc991df40afdac936e4511d2a7e72e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/67/Barton_Road_and_The_Red_Bull_-_geograph.org.uk_-_7846398.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "grantchester/newnham": {
+      "name": "The Red Bull, Barton Road, Newnham",
+      "targets": [
+        "w174752202"
+      ],
+      "context": [
+        "w44960951"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "ESE along Barton Road from the north footway by the sports ground access. Fit both street corners, the eaves step and the three stacks. The geotag is about 15 m SW. The mapped pub extends into the carriageway and the EA roof lies farther south. Match the façade at the back of the walk. Parked cars, the moped and road signs are not controls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-631.47,812.37],
+        "view": [-621.6550208803882,817.3365063054006],
+        "heading": 116.84,
+        "pitch": 0.07249,
+        "vfov": 38.008,
+        "zoom": 2.2279740891156763,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6586588960886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c9d365aac9682e5ca24d0555173d44d110fdbe7c5e5dd953dd0773b02041ed1",
+          "elevation": 5.0386588960886
+        },
+        {
+          "version": "after",
+          "sha256": "9736b4fd06c54b54f35ca61dfe38bc1199456951a69538069e6bb513d4a033b6",
+          "elevation": 5.03865877687931,
+          "absoluteEye": 6.6586588960886
+        }
+      ]
+    },
+    "grantchester/newnham-4x": {
+      "name": "The Red Bull, Barton Road, Newnham · 4×",
+      "targets": [
+        "w174752202"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Zoom control",
+      "note": "Same footing, centred on the pub entrance. Check black joinery, lettering, hanging sign, baskets and the white-to-red gable corner.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-631.47,812.37],
+        "view": [-621.8678571500321,817.7364562505261],
+        "heading": 119.2,
+        "pitch": 0.062,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.6586588960886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3ae0b5035da2d3e10fea10b367ef8eedca8f215c345201abde6b8e74548de33",
+          "elevation": 5.0386588960886
+        },
+        {
+          "version": "after",
+          "sha256": "1109e1e8b52153ff46edc2f2a4c9dc0d69ea2b8c7b319d331066f3dc1b6bda53",
+          "elevation": 5.03865877687931,
+          "absoluteEye": 6.6586588960886
+        }
+      ]
+    }
+  }
+}

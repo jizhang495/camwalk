@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Bookmaker beside No. 177, High Street, Chesterton",
+      "source": "https://mungo.good-stuff.co.uk/cb41nl",
+      "windows": "White upper front with broad top lights and a blue fascia over the left entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bda0c35d-7711-49ff-87cf-cb3202f16dea",
+      "description": "The undated photograph of No. 177, listed with a June 2025 sale, includes the blue and white shopfront. The hedge hides part of the right-hand display."
+    }
+  ],
+  "issues": [
+    "The business rates entry gives No. 175 and the map gives 178. No street number or business lettering has been added. The room behind the glass is an estimate with a counter, display screens and two writing desks. The existing closed access remains."
+  ],
+  "photoViews": [
+    "ref-7b55bfd1fd80748d#streets-al/chesterton177"
+  ]
+}

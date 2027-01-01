@@ -1,0 +1,51 @@
+{
+  "id": "ref-ea120b31aa212109",
+  "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Photo/%5B3%5D/pcH7vjOxpki_dzvuA2NQ3w.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "624154f114929fff335c0bd4e40e655e6d9f2831023b4ebedba62f3580e29773",
+  "width": 1614,
+  "height": 1080,
+  "views": {
+    "streets-an/pearlpassage": {
+      "name": "Pearl Close · the passage beside no. 36",
+      "targets": [
+        "w135700039",
+        "w885704674",
+        "w885704657",
+        "w885704671"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "The first photograph of the covered drive between no. 36 on the left and no. 30 on the right. Camera estimated from the two angled returns, steel supports and the open drive. Wide-angle distortion and possible perspective correction limit the fit. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1222.761522,-1582.224241],
+        "view": [1213.7072054276123,-1575.97769384121],
+        "heading": 235.398317,
+        "pitch": 0.087487,
+        "vfov": 59.942143,
+        "zoom": 1.330600371864434,
+        "viewSize": [1200,803],
+        "eyeHeight": 1.752321624208495,
+        "eyeY": 5.007868
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa754b98d72db01c0d39ae1a62576486cb0dbda69da0dbb9dd770c83e47c4369",
+          "elevation": 3.2555463757915053,
+          "absoluteEye": 5.007868
+        },
+        {
+          "version": "after",
+          "sha256": "86c7d77e7150ef34b0705d132ab18c81467707f51e3dba89c40fb05969771adc",
+          "elevation": 3.2555463757915053,
+          "absoluteEye": 5.007868
+        }
+      ]
+    }
+  }
+}

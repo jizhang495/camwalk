@@ -1,0 +1,152 @@
+{
+  "id": "commons-193105572",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Coton_Road_and_Lacies_Farm_-_geograph.org.uk_-_8306521.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8306521"
+  ],
+  "page": 193105572,
+  "photographer": "John Sutton",
+  "date": "2026-04-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "13749b557c55d49ff6ac6016124a95a22c7a545b2819574f1fb996ceef21c096",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/23/Grantchester%2C_Coton_Road_and_Lacies_Farm_-_geograph.org.uk_-_8306521.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-ab/lacies-bend": {
+      "name": "Coton Road and Lacies Farm from Bridle Way",
+      "targets": [
+        "w4159701",
+        "w179316419",
+        "w179316480"
+      ],
+      "context": [
+        "w4159734",
+        "w108883396",
+        "w179316469"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Looking northwest along Coton Road in late April. The EXIF focal length is 5.63 mm. Estimate the crop from the near barn corners, the larger open barn and the road bend. The eye is 12 m north of the rounded geotag. The canopy survey covers tree positions. The farm buildings are context. The road and the two adjacent buildings were inspected from this station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1951.9,2492.89],
+        "view": [-1958.4661776208914,2484.064734482696],
+        "heading": 323.35,
+        "pitch": 0.071,
+        "vfov": 37.68,
+        "zoom": 2.248860674469367,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 13.243193938732134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8c76540da51ed91a53941b68a5761bb527012a71aeec5ae4af7d2d6c7a0d436",
+          "elevation": 11.623193938732133
+        },
+        {
+          "version": "after",
+          "sha256": "721c87161d2b6aa20182892277efe1ec413c953fb27bf5418e8bca7f02917136",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        }
+      ]
+    },
+    "streets-ab/lacies-bend-4x": {
+      "name": "Coton Road and Lacies Farm from Bridle Way · 4×",
+      "targets": [
+        "w4159701",
+        "w179316419",
+        "w179316480"
+      ],
+      "context": [
+        "w4159734",
+        "w108883396",
+        "w179316469"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Same eye on the Bridle Way verge. Inspect the branching crown just behind the red-tile barn at the bend and the opening under it. The road and the two adjacent buildings were inspected from this station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1951.9,2492.89],
+        "view": [-1960.263717465292,2485.7451955827487],
+        "heading": 310.506,
+        "pitch": 0.12814,
+        "vfov": 9.751,
+        "zoom": 8.995678825771533,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 13.243193938732134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbeea6dad75e7c101ae3019bb775787ac8cf172dbcc7c02c26d78ddfa5a817c6",
+          "elevation": 11.623193938732133
+        },
+        {
+          "version": "after",
+          "sha256": "9d7ef1b064c04d8bdce54e13aec503109c0447187469db461693c0aad0115783",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        }
+      ]
+    },
+    "streets-at/lacies-houses-4x": {
+      "name": "Coton Road beyond the cart shed · 4×",
+      "targets": [
+        "w179425620",
+        "w201593315",
+        "w179425611",
+        "w201593332"
+      ],
+      "context": [
+        "w4159701",
+        "w179316419",
+        "w179316480"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Left edge of the late April view from Bridle Way. Check the gables behind the garden hedges. The first pair is partly obscured. Same eye as the calibrated Lacies Farm view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1951.9,
+          2492.89
+        ],
+        "view": [
+          -1961.5085864364307,
+          2487.5350894784656
+        ],
+        "heading": 299.13113,
+        "pitch": 0.016141,
+        "vfov": 9.75125,
+        "zoom": 8.995447079811738,
+        "viewSize": [
+          1280,
+          853
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.243193938732134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df077fe3cf0270fd36536d867eae6849833f2246fe6eca73fe7ba16fca926a34",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        },
+        {
+          "version": "after",
+          "sha256": "25d3400971f72a05826112bed876991caf414716e216733d2eeca61d33535b52",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        }
+      ]
+    }
+  }
+}

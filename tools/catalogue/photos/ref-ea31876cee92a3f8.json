@@ -1,0 +1,83 @@
+{
+  "id": "ref-ea31876cee92a3f8",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P61110385o.html",
+  "date": "2025-06-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "320f3bfca5d1a6d4b4cd253beec722d1945aa8c95fc2b31b582a83d4eaad4b40",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-v/stlaurence": {
+      "name": "St Laurence’s Catholic Church from the Milton Road drive",
+      "targets": [
+        "w95211356"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The 2025 Milton Road view is the primary reference for the church façade. The lens and eye position are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [825.3128737367882,-1572.8997801674434],
+        "view": [815.0243531748271,-1576.7916106681337],
+        "heading": 290.72008692414647,
+        "pitch": 0.21074212511379986,
+        "rollDeg": -0.02893457108217504,
+        "vfov": 50.82723045973201,
+        "zoom": 1.6149963199483075,
+        "viewSize": [800,600],
+        "eyeHeight": 1.6199966669082642,
+        "eyeY": 7.12710623325209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6aa9e76ecc4ce48b74aafebffa81952ab0f33463d5aa5b204b8091feea85b64",
+          "elevation": 5.507109566343826,
+          "absoluteEye": 7.12710623325209
+        },
+        {
+          "version": "after",
+          "sha256": "3ec353f8f6b7ddaeeb1675ae92dd7832d64d95f1261629494f127a7f85932127",
+          "elevation": 5.507109566343826,
+          "absoluteEye": 7.12710623325209
+        }
+      ]
+    },
+    "streets-v/stlaurence-4x": {
+      "name": "St Laurence’s rose window · 4x",
+      "targets": [
+        "w95211356"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The 2025 Milton Road view is the primary reference for the church façade. The lens and eye position are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [825.3128737367882,-1572.8997801674434],
+        "view": [814.5020839698931,-1574.9312389083473],
+        "heading": 280.6423636071406,
+        "pitch": 0.23889410378653744,
+        "rollDeg": -0.02893457108217504,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.6199966669082642,
+        "eyeY": 7.12710623325209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1894adfa9840320af005bcc45b9750b5b7333ee530d1f7e113c139ec70bcd00d",
+          "elevation": 5.507109566343826,
+          "absoluteEye": 7.12710623325209
+        },
+        {
+          "version": "after",
+          "sha256": "fe5a79fff3ec48513c48a2f4082e3d9ecaa16ff9628ad92f711f54ebab0ecd37",
+          "elevation": 5.507109566343826,
+          "absoluteEye": 7.12710623325209
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Boarded barn, Mill Way",
+      "source": "https://www.geograph.org.uk/photo/6829493",
+      "windows": "Dark overlapping boards on a low brick base, with a small square window and three lights in the roof facing the lane."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6829493",
+      "description": "David Howard, 2 May 2021. Looking west across Mill Way at the gravel fork. The gable of the house stands to the left, with the low dark barn straight ahead."
+    }
+  ],
+  "issues": [
+    "In the original view the barn appears as a single-storey house with stone walls, a shallow hip and five sash windows. Retain the small footprint and the lane to its right. A tall boarded gable and rooflights face the approach.",
+    "The mapped walls differ slightly from the roof positions on the Environment Agency surface. The gables and gravel fork retain their mapped relationship. The street trees hide part of the house.",
+    "The barn has a measured ridge of about 6.3 m. The skyline in the photograph is slightly higher, possibly because of different levels in the yard. The door at the unseen end is an estimate.",
+    "The lane remains open. No interior access or separate address is inferred from the sign by the hedge."
+  ],
+  "photoViews": [
+    "geograph-6829493#streets-aw/grantbarnway"
+  ]
+}

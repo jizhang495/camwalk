@@ -1,0 +1,84 @@
+{
+  "id": "ref-211ddc7b8ea36d44",
+  "url": "https://www.bluesproperty.com/assets/files/downloads/project/Hinton-Avenue_1342023.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "53b04ba0d6eb3455723cb43025b0e0f41e34cef12fea87087404526bd0f59021",
+  "width": 1431,
+  "height": 1095,
+  "views": {
+    "streets-ak/hinton11": {
+      "name": "Hinton Avenue, No. 11 and the adjoining bay",
+      "targets": [
+        "w172667579",
+        "w173450849"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "Front photograph from the brochure created on 8 March 2023. Fit both full-height canted bays, the round-arched entrances and the red brick diamond in the centre. Camera pitch and elevation are estimates for the rectified image. The 2025 construction in the separate gap lies north of this pair. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2214.621,1939.159],
+        "view": [2221.669873785499,1947.6037248833877],
+        "heading": 140.148,
+        "pitch": 0.14955,
+        "rollDeg": 0.659,
+        "vfov": 39.887,
+        "zoom": 2.1146996378470098,
+        "viewSize": [1050,804],
+        "eyeHeight": 1.8280000762939448,
+        "eyeY": 5.528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ca683846042b1f16d2ad749a69fe821c5a3865fd3c38040968fd49a523a4df8",
+          "elevation": 3.699999923706055,
+          "absoluteEye": 5.528
+        },
+        {
+          "version": "after",
+          "sha256": "031d0e4c640db0dbc260ed770e58e462548fa6e287fa801de14d150912d0ff38",
+          "elevation": 3.699999923706055,
+          "absoluteEye": 5.528
+        }
+      ]
+    },
+    "streets-ak/hinton11-4x": {
+      "name": "Hinton Avenue, No. 11 and the adjoining bay · 4×",
+      "targets": [
+        "w172667579",
+        "w173450849"
+      ],
+      "cameraBlock": "B767",
+      "status": "Zoom control",
+      "note": "Front photograph from the brochure created on 8 March 2023. Fit both full-height canted bays, the round-arched entrances and the red brick diamond in the centre. Camera pitch and elevation are estimates for the rectified image. The 2025 construction in the separate gap lies north of this pair. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2214.621,1939.159],
+        "view": [2221.992670957154,1947.3234636871903],
+        "heading": 137.92121,
+        "pitch": 0.09186,
+        "rollDeg": 0.659,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1050,804],
+        "eyeHeight": 1.8280000762939448,
+        "eyeY": 5.528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7395cd7f2a976bfee8ef1293a7055758c3cff00542d6a92497f67d81d7bb1158",
+          "elevation": 3.699999923706055,
+          "absoluteEye": 5.528
+        },
+        {
+          "version": "after",
+          "sha256": "8d9d113c35513afaa762c6b4ef21d47a7a19434274fca34f6997d1afeb798da3",
+          "elevation": 3.699999923706055,
+          "absoluteEye": 5.528
+        }
+      ]
+    }
+  }
+}

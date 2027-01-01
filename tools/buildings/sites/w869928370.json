@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. Street reference for materials only. This house is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928370",
+      "description": "Mapped footprint in the Rosehip Road study w23255062."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 3 Rosehip Road. This wide two-storey roof steps down at the junction with the narrow, taller end of no. 5. Keep the ridge parallel to the road and turn the hood away from the neighbouring flank.",
+    "The position of the entrance and the hedge are inferred. The TL4060 returns near the shared wall include the higher neighbour."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ref-daec038d50a7a14a",
+  "url": "https://thetrinitycentre.uk.com/assets/front1-B71Ff1fs.jpg",
+  "aliases": [
+    "https://thetrinitycentre.uk.com/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "91ab0c7f89979e5b3a4b27c7e82353e02efe44c7695721bad878bd2235cb46a8",
+  "width": 680,
+  "height": 510,
+  "views": {
+    "streets-u/trinitylake": {
+      "name": "Trinity Centre across the lake",
+      "targets": [
+        "w36539925"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Current venue photograph, undated. From the bank above the south-west side of the lake, match the deck and rounded bays against the TL4560 survey. Allow for the simplified shoreline and tall reeds at the edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1900.46,-3077.33],
+        "view": [1905.3372250628483,-3087.1896488622224],
+        "heading": 26.32,
+        "pitch": 0.07103,
+        "vfov": 48.66,
+        "zoom": 1.6970711300112395,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.925169464051725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d03b4528464a27837df999f68078ab12dc799507ca9ac0a5178f734dcc3624e",
+          "elevation": 4.305169464051725
+        },
+        {
+          "version": "after",
+          "sha256": "7bd74febec74e83a02f3443af7a0d0df62633947f2c4306c33ae1ff99baf7735",
+          "elevation": 4.305169464051725,
+          "absoluteEye": 5.925169464051725
+        }
+      ]
+    },
+    "streets-u/trinitylake-4x": {
+      "name": "Trinity Centre across the lake · 4×",
+      "targets": [
+        "w36539925"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Look across the lake to the two balconies beside the external stair. The position of the stair, handrails and windows is estimated from a 680 px photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1900.46,-3077.33],
+        "view": [1905.030358932305,-3087.3355893994258],
+        "heading": 24.55,
+        "pitch": 0.051,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.925169464051725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "092f79ba0877da6b9fcd810bad166ba394f7186b109e2d314188ac86dbdea9f8",
+          "elevation": 4.305169464051725
+        },
+        {
+          "version": "after",
+          "sha256": "dec9ab0a01c04b79837528cfff5f05fac64d221695bdd9f9b562887e5f8578d9",
+          "elevation": 4.305169464051725,
+          "absoluteEye": 5.925169464051725
+        }
+      ]
+    }
+  }
+}

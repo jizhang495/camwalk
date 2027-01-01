@@ -1,0 +1,99 @@
+{
+  "id": "commons-153451485",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_mill_house_and_millpond_-_geograph.org.uk_-_6797797.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6797797"
+  ],
+  "page": 153451485,
+  "photographer": "John Sutton",
+  "date": "2021-04-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "db123f0e4ae0f30bb15a7bb30e5cab33f831094d578b998e6d317abdc2f5a69c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/Grantchester%2C_mill_house_and_millpond_-_geograph.org.uk_-_6797797.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "grantchester-and-streets/grantmill": {
+      "name": "Grantchester Mill and the Mill Way arches",
+      "targets": [
+        "w108883420",
+        "w201277396"
+      ],
+      "context": [
+        "w4159691",
+        "w5235326",
+        "w236045185",
+        "w236045186"
+      ],
+      "cameraBlock": "G035",
+      "fit": "estimated",
+      "note": "West-southwest across the mill pond from the east bank. Match the chimney pots, broken roof pitch, eaves, four sash windows and the two bridge arches. Estimated from roof heights and footprint corners about 9 m north of the rounded geotag. Shoreline and race water heights less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1322.84,3154.11],
+        "view": [-1333.5666428973611,3156.5470334738143],
+        "heading": 257.2,
+        "pitch": -0.0875,
+        "vfov": 68.66,
+        "zoom": 1.123595092277988,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8731579631567215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dd55c5e361d20398bdcb0e5d35f41f825a44cfb6674ff1c63eacdcb71103d16a",
+          "elevation": 2.2531579631567213
+        },
+        {
+          "version": "after",
+          "sha256": "4e4337a585dff3526bbc167f3c0caa6cf7d1338284c588f5ed6ea12dec6a5c86",
+          "elevation": 2.2531644004583535,
+          "absoluteEye": 3.8731579631567215
+        }
+      ]
+    },
+    "grantchester-and-streets/grantmill-4x": {
+      "name": "Grantchester Mill and the Mill Way arches · 4×",
+      "targets": [
+        "w108883420"
+      ],
+      "context": [
+        "w4159691",
+        "w5235326",
+        "w236045185",
+        "w236045186"
+      ],
+      "cameraBlock": "G035",
+      "status": "Zoom control",
+      "note": "Same station. Check dormers and sashes, corbelled eaves, drainage and the projecting east stack above the bridge rail.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1322.84,3154.11],
+        "view": [-1332.8279667655183,3158.7187438517344],
+        "heading": 245.23,
+        "pitch": 0.1685,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8731579631567215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7e625bb13771e45ff4424d299da25ef9ef350fdef76ac4869da65c88f5498ed",
+          "elevation": 2.2531579631567213
+        },
+        {
+          "version": "after",
+          "sha256": "ec35bb25f2e7da6cb7a16ba76e2a1dce6ac6242c16df3695e971b4c1fe364cb4",
+          "elevation": 2.2531644004583535,
+          "absoluteEye": 3.8731579631567215
+        }
+      ]
+    }
+  }
+}

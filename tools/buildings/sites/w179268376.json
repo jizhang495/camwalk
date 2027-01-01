@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, coach house and water tower",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "A tall arcaded tower on the corner overlooks the long lower coach house. A wall closes the wide former carriage opening."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6807782",
+      "photographer": "John Sutton",
+      "date": "2021-04-15",
+      "description": "Geograph 6807782, CC BY-SA 2.0. The iron gate frames the open stable arch. The tower and long low building lie to the left. The road runs through the arch."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the two service courtyards, their contrasting brickwork, the clock stable, the coach house and 1888 water tower."
+    },
+    {
+      "url": "https://coachhousehealthcare.co.uk/about.php",
+      "description": "Coach House Health Care reports opening in October 2020 following renovation, at The Courtyard on the grounds of Anstey Hall."
+    },
+    {
+      "url": "https://www.ultrasound-guided-injections.co.uk/clinics/cambridge-cb2-clinic/",
+      "description": "The current directions to the clinic identify the gate, then a second courtyard reached under the arch between bollards."
+    }
+  ],
+  "issues": [
+    "The former uniform roof missed the high tower. Use the Environment Agency peak and the tower in the 2021 view to set the level change. Historic England records the date 1888 and the blocked carriage opening. The weather vane, door and courtyard windows are estimates.",
+    "The clinic occupies rooms in the far courtyard. The separate tower and clinic doors remain closed. Use the opening through w179268382 for the through route."
+  ],
+  "photoViews": [
+    "geograph-6807782#streets-aw/ansteyclock"
+  ]
+}

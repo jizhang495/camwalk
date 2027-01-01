@@ -14,11 +14,13 @@ import {
   timberTree,
 } from '../regional/centralMosque'
 import type { BuildingDetail } from './types'
-import { pale, near } from './regionalDetails'
+import { near } from './regionalDetails'
 
 // Mill Road, north side. The prayer hall turns ~17 degrees from the portico.
 // MBA media pack pp.10, 13, 18–20, 41–44. Compare the 2019 photos with
 // April 2026 for the later inscription on the entrance fascia.
+// John Sutton, 4 August 2019, looking across the Cam Foundry forecourt:
+// https://www.geograph.org.uk/photo/6227977
 // https://cambridgecentralmosque.org/wp-content/uploads/2021/10/Cambridge-Mosque-Press-Pack-v1.pdf
 // https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Marks-Barfield-Cambridge-Mosque-drawings-AT.pdf
 // https://www.blumer-lehmann.com/dam/jcr%3Abafa75c4-6040-40e4-bace-4a89e65fbeaf/2019-07-aj-the%20architects-journal-definding-the-english-mosque.pdf#page=7
@@ -37,7 +39,7 @@ const glass = 'glass:#66747b'
 function foyer(k: Kit) {
   const dark = '#45382a'
   k.box(0, 3, -3.165, 16.2, 6.068, 0.15, dark)
-  k.box(0, 2.83, -3.035, 15.56, 5.712, 0.148, 'glass:#6c8790')
+  k.box(0, 2.83, -3.035, 15.56, 5.712, 0.148, 'glass:#536567')
   k.box(0, 2.643, -2.924, 15.56, 0.147, 0.104, '#b68a5d')
   k.box(0, 1.274, -2.88, 3.462, 2.593, 0.067, '#443127')
   k.box(0, 0.053, -1.538, 3.404, 0.047, 2.865, '#735343')
@@ -116,6 +118,22 @@ function grilleInset(x: number): Inset {
   return [x - 0.66, x + 0.66, 1.002, 2.407]
 }
 
+// Alarichall, September 2020, from the western path. The glass crosses
+// the patterned east bay. Both dark reveals are still visible behind it.
+// https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_front.jpg
+function eastScreen(k: Kit) {
+  const iron = 'metal:#393532'
+  k.box(0, 3, 0.58, 7.88, 6.05, 0.027, 'plateGlass:#4b5454')
+  for (let i = -3; i <= 3; i++) k.box(i * 1.31, 3, 0.61, 0.074, 6.07, 0.128, iron)
+  for (const y of [0.09, 2.42, 5.86]) k.box(0, y, 0.611, 7.87, 0.103, 0.115, iron)
+  for (const side of [-1, 1]) {
+    k.box(side * 3.98, 3, 0.301, 0.117, 6.12, 0.631, cream)
+    k.box(side * 1.31, 1.18, 0.632, 0.119, 2.39, 0.132, iron)
+    k.box(side * 1.46, 1.14, 0.717, 0.034, 0.625, 0.083, 'metal:#bda982')
+    k.box(side * 1.69, 1.499, 0.615, 0.24, 0.309, 0.007, '#a3a295')
+  }
+}
+
 function atrium(k: Kit) {
   k.box(0, 6.42, -16.188, 32.403, 0.65, 16.204, '#d5d1c8')
   k.box(0, 6.801, -12.212, 32.294, 0.141, 24.203, '#807565')
@@ -136,14 +154,22 @@ function atrium(k: Kit) {
       k.box(0, 3, -0.17, 8.099, 6.21, 0.34, gault)
       tilework(k, 8.1, 6.053, 0.018, 0, { insets: [grilleInset(-2.04), grilleInset(2.04)] })
       for (const x of [-2.04, 2.04]) lattice(k, x)
+      if (s === 1) eastScreen(k)
     })
-    // The solid upper walls have a glazed ribbon underneath. Their slight
-    // splay follows the surveyed corners on the passage sides.
+    // On the east, the glazed ribbon stops at the service range. The
+    // stepped crest and patterned wall continue across the third bay.
+    const run = 24.26
     const tail = s === 1 ? 0.558 : -0.135
-    const extent = s === 1 ? 16.044 : 24.26
+    const extent = s === 1 ? 16.044 : run
     k.at(s * 16.19 + tail / 2, 0, -extent / 2, (s * Math.PI) / 2 + Math.atan2(-tail, extent), () => {
-      k.box(0, 4.565, -0.192, extent, 4.085, 0.39, gault)
-      tilework(k, extent, 6.592, 0.018, 2.532)
+      k.at((run - extent) / 2, 0, 0, 0, () => {
+        const top = s === 1 ? 6.856 : 6.592
+        k.box(0, (top + 2.52) / 2, -0.192, run, top - 2.52, 0.39, gault)
+        tilework(k, run, top, 0.018, 2.532, { covered: [extent - run / 2, run / 2, serviceTop - 0.06] })
+        // Bridge the splay between the coping and the square atrium roof.
+        if (s === 1) k.box(0, top, -0.665, run, 0.17, 0.718, cream)
+        crest(k, run, top + 0.085)
+      })
       // The last bays have the original wall just behind them. Hold
       // the outer pane and the sill clear of that face, including
       // the splayed corner, and set a deeper lining in the first bays.
@@ -179,12 +205,10 @@ function atrium(k: Kit) {
         tilework(k, 8.08, 6.081, 0.018, 0, { insets: [grilleInset(-s * 0.213)] })
         lattice(k, -s * 0.213)
       })
-      crest(k, extent, 6.677)
     })
     if (s === 1) {
-      k.box(16.193, 5.129, -20.19, 0.331, 3.277, 8.328, gault)
-      k.box(16.41, 6.386, -11.86, 0.586, 0.612, 8.593, cream)
-      k.box(16.362, 4.989, -16.262, 0.869, 3.154, 0.329, gault)
+      // Close the splayed end back to the square atrium.
+      k.box(16.53, 5.129, -24.16, 0.976, 3.42, 0.202, gault)
     }
     // Corten-toned folded fascia and raised central crown.
     k.box(10.367 * s, 6.615, -0.09, 11.674, 0.684, 0.245, copper)
@@ -220,6 +244,8 @@ function atrium(k: Kit) {
 // (Cambridge planning report 11/1348/FUL, §8.22). Other apertures are
 // estimates from the lower openings and positions of the returns.
 const wingTop = 6.588
+const eastWingLength = 16.807
+const serviceTop = 5.16
 
 function upperWall(k: Kit, w: number, lights: [number, number][], depth: number) {
   const centre = w / 2
@@ -279,8 +305,8 @@ function residentialRoofs(k: Kit, p: Vec2[]) {
   function elevation(a: Vec2, b: Vec2, lights: [number, number][] = [], depth = 0.31) {
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => upperWall(k, length(a, b), lights, depth))
   }
-  function roof(a: Vec2, b: Vec2, c: Vec2, d: Vec2) {
-    const pos = ([x, z]: Vec2): [number, number, number] => [x, wingTop - 0.07, z]
+  function roof(a: Vec2, b: Vec2, c: Vec2, d: Vec2, level = wingTop - 0.07) {
+    const pos = ([x, z]: Vec2): [number, number, number] => [x, level, z]
     k.tri(pos(a), pos(b), pos(c), '#877f72')
     k.tri(pos(a), pos(c), pos(d), '#877f72')
   }
@@ -317,9 +343,12 @@ function residentialRoofs(k: Kit, p: Vec2[]) {
   close(hall(-13.286, -16.119), p[9])
   close(corner, p[12])
   close(hall(-13.286, -16.119), corner)
-  const t = 16.807 / length(p[2], p[3])
+  const t = eastWingLength / length(p[2], p[3])
   const end: Vec2 = [p[3][0] + (p[2][0] - p[3][0]) * t, p[3][1] + (p[2][1] - p[3][1]) * t]
   const inner = hall(16.184, 15.559)
+  // EA first returns over the service range are mostly 3.7–3.8 m,
+  // rising to 5.2 m at the two edges facing the Cam Foundry.
+  roof(p[1], p[2], end, inner, 3.77)
   roof(end, p[3], p[4], inner)
   elevation(end, p[3], [
     [2.314, 1.284],
@@ -332,18 +361,46 @@ function residentialRoofs(k: Kit, p: Vec2[]) {
   close(p[4], inner)
 }
 
+// The sixteen rooflights share a grid. The Environment Agency 1 m crop
+// puts their heads 10.3 m above the foundation, the roof around 9.05 m.
+function rooflights(k: Kit) {
+  const pane = 'glass:#839294'
+  for (const x of [-12.15, -4.05, 4.05, 12.15]) {
+    for (const z of [-12.15, -4.05, 4.05, 12.15]) {
+      // Circular panes flank the dome. The other twelve skylights have
+      // square upstands and recessed louvres facing the passages.
+      if (x > 0 && Math.abs(z) < 8) {
+        k.cyl(x, 9.63, z, 1.417, 1.417, 1.2, '#cdb994', 16)
+        k.cyl(x, 10.26, z, 1.454, 1.454, 0.115, frame, 16)
+        k.cyl(x, 10.32, z, 1.36, 1.36, 0.032, pane, 16)
+        continue
+      }
+      const w = 3.627
+      k.box(x, 9.63, z, w, 1.2, w, '#cdb994')
+      if (Math.abs(x) > 10) {
+        const s = Math.sign(x)
+        k.box(x + s * (0.5 * w + 0.021), 9.61, z, 0.073, 0.516, 0.68, frame)
+      }
+      k.box(x, 10.26, z, w + 0.189, 0.13, w + 0.189, frame)
+      k.box(x, 10.323, z, w, 0.034, w, pane)
+    }
+  }
+  k.at(8.1, 0.32, 0, 0, () => dome(k))
+}
+
 function prayerHall(k: Kit) {
   // 31.7 m clear between the inner faces. Allow for the lining, timber
   // frame and external cladding within the mapped outer walls.
-  k.box(0, 5.769, 0, 32.555, 4.614, 32.342, gault)
-  k.box(0, 8.075, 0, 32.59, 0.174, 32.354, '#938472')
+  const coping = 9.15
+  k.box(0, 6.21, 0, 32.555, 5.5, 32.342, gault)
+  k.box(0, 8.96, 0, 32.59, 0.18, 32.354, '#938472')
   for (let turn = 0; turn < 4; turn++) {
     const side = turn % 2 !== 0,
       w = side ? 32.349 : 32.566,
       d = side ? 16.28 : 16.172
     k.at(0, 0, 0, (turn * Math.PI) / 2, () =>
       k.at(0, 0, d, 0, () => {
-        k.box(0, 6.011, -0.101, w, 4.473, 0.211, gault)
+        k.box(0, 6.46, -0.101, w, 5.36, 0.211, gault)
         const base = turn === 2 ? 6.552 : 3.501
         const covered: [number, number, number] | undefined =
           turn === 1
@@ -351,40 +408,24 @@ function prayerHall(k: Kit) {
             : turn === 3
               ? [-w / 2, 7.179, wingTop - 0.052]
               : undefined
-        tilework(k, w, 8.304, 0.018, base, { covered })
+        tilework(k, w, coping + 0.045, 0.018, base, { covered })
         if (turn === 1 || turn === 3) {
           // The glazing sits halfway between the downpipes (MBA p44).
           for (let j = -1; j <= 1; j++) octagon(k, j * 8.1, 6.675, 0.523)
           for (const s of [-1, 1]) {
             const foot = covered && 4.05 * s < covered[1] ? wingTop - 0.117 : 3.664
-            k.box(s * 4.05, (foot + 8.221) * 0.5, 0.075, 0.104, 8.221 - foot, 0.147, frame)
-            k.box(s * 4.05, 8.046, 0.109, 0.242, 0.336, 0.225, copper)
+            const head = coping - 0.038
+            k.box(s * 4.05, (foot + head) * 0.5, 0.075, 0.104, head - foot, 0.147, frame)
+            k.box(s * 4.05, coping - 0.213, 0.109, 0.242, 0.336, 0.225, copper)
           }
         }
-        crest(k, w, 8.259)
+        crest(k, w, coping)
       })
     )
   }
-  for (const x of [-12.15, -4.05, 4.05, 12.15]) {
-    for (const z of [-12.15, -4.05, 4.05, 12.15]) {
-      // Circular vents flank the offset dome. The other twelve
-      // skylights have square upstands with a glazed outer cap.
-      if (x > 0 && Math.abs(z) < 8) {
-        k.cyl(x, 8.482, z, 1.417, 1.417, 0.789, '#cdb994', 8)
-        k.cyl(x, 8.896, z, 1.454, 1.454, 0.115, '#53473b', 8)
-        continue
-      }
-      const w = 3.627
-      k.box(x, 8.604, z, w, 0.944, w, '#cdb994')
-      // A recessed louvre faces the passage on each exposed upstand.
-      if (Math.abs(x) > 10) {
-        const s = Math.sign(x)
-        k.box(x + s * (0.5 * w + 0.021), 8.583, z, 0.073, 0.516, 0.68, frame)
-      }
-      k.box(x, 9.085, z, w + 0.189, 0.168, w + 0.189, frame)
-    }
-  }
-  k.at(8.1, 0, 0, 0, () => dome(k))
+  // Mean measured displacement in hall axes across the sixteen upstands.
+  // Keep the roof grid and dome together and retain the mapped walls.
+  k.at(1.42, 0, 1.39, 0, () => rooflights(k))
   // The second, shorter portico faces the gardens behind the mosque.
   k.at(0, 0, -24.441, Math.PI, () => {
     k.box(0, 6.342, -4.145, 26.764, 0.49, 8.243, cream)
@@ -483,27 +524,6 @@ const model: BuildingDetail = {
     k.at(2371.5, 0, 776.6, streetYaw, () => {
       later(k, () => atrium(k))
       k.box(0, -0.086, -5.683, 32.136, 0.216, 11.362, 'portland:#c5b9a8')
-      // Centre of the mapped circular garden path and four quarter beds.
-      k.cyl(-0.2, 0.16, 6.76, 1.24, 1.16, 0.35, pale, 32)
-      k.cyl(-0.2, 0.339, 6.76, 1.067, 1.067, 0.033, 'glass:#6c898c', 32)
-      for (const s of [-1, 1])
-        for (const z of [3.8, 10.11]) {
-          for (const u of [4.17, 11.67]) {
-            const x = s * u - 0.17
-            k.box(x, 0.088, z, 5.24, 0.19, 2.74, pale)
-            k.box(x, 0.191, z, 5.01, 0.122, 2.55, 'grass:#576633')
-            for (let j = -4; j <= 4; j++)
-              k.ball(
-                x + j * 0.531,
-                0.354,
-                z + 0.4 * Math.sin(3 * j + x),
-                0.505,
-                0.24 + 0.09 * Math.cos(x + j),
-                0.641,
-                j % 2 ? '#678042' : '#495c31'
-              )
-          }
-        }
     })
     k.at(2371.5, 0, 776.6, hallYaw, () => {
       k.at(-10.478, 0, -49.86, 0, () => later(k, () => prayerHall(k)))
@@ -527,21 +547,21 @@ const model: BuildingDetail = {
       return true
     }
     const east = near(a, 2399.2, 767)
+    const front = near(a, 2391.7, 765.2)
     const west = near(a, 2380.3, 701.1)
     const qibla = near(a, 2403.4, 735.8)
     const passage = near(a, 2365.4, 736.2)
     if (
       east ||
+      front ||
       west ||
       qibla ||
       passage ||
       near(a, 2407, 738) ||
-      near(a, 2391.7, 765.2) ||
       near(a, 2366.4, 723.5) ||
       near(a, 2387.1, 705.6)
     ) {
       const insets: Inset[] = []
-      k.box(0, 3.532, -0.063, w + 0.067, 0.146, 0.36, cream)
       if (east) {
         for (let j = -2; j <= 2; j++) octagon(k, j * 1.789, 0.873, 0.579, 4)
         serviceBay(k, w / 2 - 2.811, true, insets)
@@ -561,7 +581,24 @@ const model: BuildingDetail = {
         k.box(centre, 1.029, 0.131, 1.128, 2.042, 0.047, 'metal:#87715a')
         k.box(centre + 0.432, 1.105, 0.189, 0.036, 0.36, 0.093, 'metal:#cdc4a3')
       } else if (!near(a, 2407, 738)) serviceBay(k, 0, false, insets)
+      if (front || east) {
+        // The red inlay stops at the corner. The long return has plain
+        // buff courses up to the taller residential wing.
+        const span = east ? w - eastWingLength : w
+        const x = (span - w) / 2
+        const end = span - w / 2
+        k.box(x, 4.28, -0.15, span, 1.72, 0.3, gault)
+        tilework(k, w, serviceTop, 0.018, 0, { end, plain: east, insets })
+        k.box(x, serviceTop, -0.116, span + 0.088, 0.172, 0.435, cream)
+        k.box(x, serviceTop - 0.102, 0.035, span, 0.042, 0.059, '#916c47')
+        if (east) {
+          tilework(k, w, 3.528, 0.018, 0, { start: end, insets })
+          k.box(span / 2, 3.532, -0.063, eastWingLength, 0.146, 0.36, cream)
+        }
+        return true
+      }
       // Stop at the atrium return. Omit runs behind the window frames.
+      k.box(0, 3.532, -0.063, w + 0.067, 0.146, 0.36, cream)
       tilework(k, w, 3.528, 0.018, 0, { end: passage ? 0.769 : w / 2, insets })
     }
     return true

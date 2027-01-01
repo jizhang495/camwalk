@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "89 Union Lane",
+      "address": "89 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.openstreetmap.org/way/430319578",
+      "windows": "The end elevation keeps the small upper lights of the group and a shallow porch. A low boundary divides this drive from No. 87."
+    }
+  ],
+  "issues": [
+    "Environment Agency sections show the roof falling into the free end. The entrance side and visible joinery follow the group. The near corner planting and private rear remain approximate."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

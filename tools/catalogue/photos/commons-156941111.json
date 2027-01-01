@@ -1,0 +1,95 @@
+{
+  "id": "commons-156941111",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_thatch_and_magnolia_-_geograph.org.uk_-_7125292.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7125292"
+  ],
+  "page": 156941111,
+  "photographer": "John Sutton",
+  "date": "2022-03-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e6a247b6eafd535bc587ddc7515eea6e005fd7b317f3af525f9e74fbe7300fdc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Grantchester%2C_thatch_and_magnolia_-_geograph.org.uk_-_7125292.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "grantchester-2/wrightssouth": {
+      "name": "Grantchester, Wrights Row from the south",
+      "targets": [
+        "w179316471"
+      ],
+      "context": [
+        "w48654407",
+        "w179316414"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking NW near the junction with Vicarage Drive. Match the red chimney on the low thatch, buff stack above the short link, north gable and two dark door heads. The camera is estimated 7 m east and 2.5 m south of the rounded tag. The magnolia and High Street bend help locate the scene. The mapped cottages and EA roof survey are offset by up to 3 m.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1628.28,2616.18],
+        "view": [-1634.9519795757894,2607.4344474994286],
+        "heading": 322.66,
+        "pitch": 0.054,
+        "rollDeg": 0.19,
+        "vfov": 30.346,
+        "zoom": 2.8295017185333524,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 13.325681208372124
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbe06215f4f53c1ae151b0f855ffbf5ab1cc1f5dbff8c26758fce8076d2293aa",
+          "elevation": 11.705681208372123
+        },
+        {
+          "version": "after",
+          "sha256": "f8750dd38b913ab1d03e5bf02f93df11723164e9d2e3a9ee179d56bf731a59e1",
+          "elevation": 11.705683234930046,
+          "absoluteEye": 13.325681208372124
+        }
+      ]
+    },
+    "grantchester-2/wrightssouth-4x": {
+      "name": "Grantchester, Wrights Row from the south · 4×",
+      "targets": [
+        "w179316471"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Alternate aim on the white casements and cut eaves of Nos. 8 and 10 from the same position, no separate photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1628.28,2616.18],
+        "view": [-1636.219362509082,2608.566425087425],
+        "heading": 313.8,
+        "pitch": 0.043,
+        "rollDeg": 0.19,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 13.325681208372124
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a48426fbdc59e5de422f7cf071450a6c3fffe03f5570fdf89a64d7e60d56661d",
+          "elevation": 11.705681208372123
+        },
+        {
+          "version": "after",
+          "sha256": "28cbec3e5c9dff4c43504edfad518150920cbd357fd707f0240062d43b3c9322",
+          "elevation": 11.705683234930046,
+          "absoluteEye": 13.325681208372124
+        }
+      ]
+    }
+  }
+}

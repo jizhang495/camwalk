@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "1 Brimley Road",
+      "address": "1 Brimley Road, Cambridge CB4 2DQ",
+      "source": "https://www.openstreetmap.org/way/175859173",
+      "windows": "Mapped frontage about 11.2 m. A pale gable projects over a black door, two smaller windows and paired number badges. The brick body continues behind the rendered front and a side entrance faces the earlier gate."
+    },
+    {
+      "name": "1 Brimley Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 74 last returns in the outline is 6.5 m above the terrain."
+    },
+    {
+      "name": "Brimley Road corner alterations",
+      "source": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090702/Agenda/Item%206.2%20%20-%201%20Brimley%20Road%20Cambridge%20CB4%202DQ.pdf#page=1",
+      "windows": "Cambridge City Council, 2 July 2009, application 09/0283/FUL. The proposal combines a taller front extension with low additions around the side. The photograph and survey govern the visible volumes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9ed438ea1/152352926/9ed438ea18839bf2fc5c21fe225181c3.jpeg",
+      "description": "Rightmove public archive, 1 Brimley Road. Photograph date unknown. White gable, dark door, small upper projection, covered side access, two white single-storey entrances and the tall hedge below the camera."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/f31626f19/34248228/f31626f1987cf2da69316a2b05864097.jpg",
+      "description": "Rightmove public archive, 3 Brimley Road. Street comparison. Photograph date unknown. Four short tiled roofs line up with the end wall. A conifer partly hides the first white canopy. Black wrought iron and patterned low masonry run across the nearest garden."
+    }
+  ],
+  "issues": [
+    "The photograph shows the labels 1 and 1B. The mapped outline combines this portion. The position of the overhang, secondary entrance and gate are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-0e51fc482793743f#streets-ba/brimley1"
+  ]
+}

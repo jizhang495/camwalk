@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2510e939-16bb-4995-af94-835cca552165",
+      "description": "Rightmove archive for 10 Highworth Avenue, listed November 2017. Exposure date unstated. Both halves show broad canted bays and a side passage in the Tucker Gardner photograph."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3926ec1-9d23-4d9a-9362-a3d49de1123a",
+      "description": "Rightmove archive for 6 Highworth Avenue, listed October 2013 to February 2014. Exposure date unstated. A smaller view of the party roof at the far left."
+    }
+  ],
+  "issues": [
+    "8–10 Highworth Avenue share a hipped roof and a stack. The red brick is punctuated by white frames and light stippled panels between floors. The Environment Agency 2022 samples are 5.8 m and 7.7 m. Door positions within the private side passages and the rear wings are estimates."
+  ],
+  "photoViews": [
+    "ref-a11ebe166137fbeb#streets-an/highworth-10"
+  ]
+}

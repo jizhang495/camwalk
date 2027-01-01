@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "53–59 Norfolk Street",
+      "address": "53–59 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://capturingcambridge.org/petersfield/norfolk-street/57-norfolk-street-norfolk-house/",
+      "windows": "The 11 September 2020 photographs show the elevated cream frontage and plaque at No. 57, arched head at No. 59, the flower box on No. 55 and the white end house. The rental photograph at https://www.onthemarket.com/details/14257016/ shows No. 53 with green sashes and a dark door and passage gate. Its image file was modified on 17 March 2025."
+    },
+    {
+      "name": "61–65 Norfolk Street",
+      "address": "61–65 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/pweNBWuwwkujitm2fGjfHw.pdf#page=1",
+      "windows": "Redmayne Arnold & Harris shows the white fanlight arch at No. 63, dormer pair and blue corner surround. The brochure file was modified on 12 September 2022. Neither file timestamp establishes the photograph date. The undated views at https://lid.zoocdn.com/1024/768/388c17ee93bdfb60ef1cc57bf8ce08c09a4bd1c4.jpg and https://lid.zoocdn.com/1024/768/617ae9c6e524a3c4a6b6a1c45f1d7f8d079a82be.jpg also show the gable, angled blue door and steel shutter on No. 61."
+    }
+  ],
+  "issues": [
+    "Cambridge approved conversion of No. 65 in April 2010 (https://democracy.cambridge.gov.uk/ieListDocuments.aspx?CId=147&MeetingId=117). The retained blue glazing has drawn blinds and a frosted lower screen.",
+    "No. 61 had a takeaway in 2017 (https://democracy.cambridge.gov.uk/documents/s37614/161916FUL%20-%20Report.pdf). The committee refused that conversion (https://democracy.cambridge.gov.uk/ieIssueDetails.aspx?IId=18442&Opt=3). The present occupant is uncertain. Keep the shutter and screened shop panes closed without lettering.",
+    "The 2019 survey places the eaves at 6.2 m and ridge at 8.5 m. Roof steps, rear openings, street furniture offsets and blind colours are estimates. The yard alongside No. 53 remains accessible."
+  ],
+  "photoViews": [
+    "ref-0ad93ff553a0900a#streets-ad-details/ou04-blossom-west",
+    "ref-33dde6692766ae85#streets-ad-details/ou04-norfolk-yard",
+    "ref-5cdc145be59c4b0e#streets-ac/ou04-blossom",
+    "ref-5cdc145be59c4b0e#streets-ac/ou04-blossom-4x",
+    "ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house",
+    "ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house-4x",
+    "ref-a3315f92c2be668d#streets-ad/ou04-blossom-east"
+  ]
+}

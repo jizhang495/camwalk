@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Carlton Arms",
+      "address": "Carlton Way, Cambridge CB4 2BY",
+      "source": "https://camra.org.uk/pubs/carlton-arms-cambridge-131341",
+      "windows": "Two canted windows face the forecourt. Each has white upper lights above a blue boarded base. The lounge has a red upholstered settle. The public bar has high timber tables and a dartboard. The lounge entrance is on the slope at left, the bar entrance up steps at right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://24-social.com/cdn-cgi/image/width%3D1600%2Cquality%3D70%2Cformat%3Dauto/https%3A/stgpubpartners-hqeychhearfgb2h3.a03.azurefd.net/Prod/PBO/PBOPhoto/192/6038/Carlton%20Arms%20Cambridge-26.jpg",
+      "description": "Stonegate Pub Partners, Carlton Arms letting photograph 26. Low flanking wings, pantiles, stacks, navy signs and pale brick garden walls. The estate photos were available by July 2024. Capture dates and photographer are unknown."
+    },
+    {
+      "url": "https://24-social.com/cdn-cgi/image/width%3D1600%2Cquality%3D70%2Cformat%3Dauto/https%3A/stgpubpartners-hqeychhearfgb2h3.a03.azurefd.net/Prod/PBO/PBOPhoto/192/6022/Carlton%20Arms%20Cambridge-8.jpg",
+      "description": "Stonegate Pub Partners, photograph 8. The lounge bay has curtains, a circular light fitting, red seating round the splay and low tables on green carpet."
+    },
+    {
+      "url": "https://24-social.com/cdn-cgi/image/width%3D1600%2Cquality%3D70%2Cformat%3Dauto/https%3A/stgpubpartners-hqeychhearfgb2h3.a03.azurefd.net/Prod/PBO/PBOPhoto/192/6028/Carlton%20Arms%20Cambridge-41.jpg",
+      "description": "Stonegate Pub Partners, photograph 41. The public bar has high tables against the glazing, dark stools, a grey pendant and a red dartboard surround."
+    },
+    {
+      "url": "https://24-social.com/cdn-cgi/image/width%3D1600%2Cquality%3D70%2Cformat%3Dauto/https%3A/stgpubpartners-hqeychhearfgb2h3.a03.azurefd.net/Prod/PBO/PBOPhoto/192/6031/Carlton%20Arms%20Cambridge-15.jpg",
+      "description": "Stonegate Pub Partners, photograph 15. Timber shelter, pale paving, awning, picnic benches and pickets."
+    }
+  ],
+  "issues": [
+    "The former model put a door in the south bay and raised both wings to a flat roof. The mapped splays are retained. Eaves and ridge breaks are fitted to the photographs within the uncertainty of the regional height survey. The back and roof of the service range are estimates.",
+    "The estate photographs precede the November 2025 change of licensees recorded by CAMRA. The name and room uses remain documented. Door colours, fittings and garden furniture could have changed. Temporary menus, offers and event boards have been omitted.",
+    "Only the portions of the two rooms visible through the bays are furnished. The bar counter and room depths are estimates. The kitchen, rear games area and private upper floor are omitted. Both exterior doors stay closed in the walk.",
+    "Garden depths, planting and bench positions are estimates. The open drive follows the mapped service way."
+  ],
+  "photoViews": [
+    "geograph-52415#streets-s/carltonterrace",
+    "geograph-52415#streets-s/carltonterrace-4x",
+    "ref-bf73c5d89c761a2a#streets-s/carlton",
+    "ref-bf73c5d89c761a2a#streets-s/carlton-4x"
+  ]
+}

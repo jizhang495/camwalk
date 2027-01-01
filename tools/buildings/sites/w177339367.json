@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern half next to the replacement house",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The 2019 roof rises from around 5.1 m to 8 m over the main block. The rear 3.5 m of plan is markedly lower. The retained hip and light roughcast are informed by the council account of the street and the garden view at No. 38."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

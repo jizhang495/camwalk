@@ -4,6 +4,7 @@ import { Color, Mesh, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import R from '@dimforge/rapier3d-compat'
 import {
   bridgeSection,
+  cityBounds,
   forEachTerrainCell,
   riverDatum,
   spawn,
@@ -30,7 +31,10 @@ function near(actual: number, expected: number, tolerance = 1e-6) {
 test('Cam datum and nested, gap-free survey cover the whole city with a common diagonal', () => {
   near(riverDatum, 5.38)
   const [outer] = terrainGrids
-  assert.ok(outer.x <= -3000 && outer.east >= 3000 && outer.z <= -3000 && outer.south >= 2500)
+  // The generator keeps at least 416 m of surveyed scenery outside the playable perimeter.
+  const { west, east, north, south } = cityBounds
+  assert.ok(outer.x <= west - 416 && outer.east >= east + 416)
+  assert.ok(outer.z <= north - 416 && outer.south >= south + 416)
   let area = 0,
     min = Infinity,
     max = -Infinity
@@ -41,7 +45,10 @@ test('Cam datum and nested, gap-free survey cover the whole city with a common d
     max = Math.max(y, max)
   })
   assert.equal(area, (outer.east - outer.x) * (outer.south - outer.z))
-  assert.ok(min >= 0 && min < 0.2 && max > 20 && max < 40)
+  assert.ok(min >= 0 && min < 0.2 && max > 69 && max < 72)
+  // EA TL4550, 2022. The 21 m square about E549461 N253837 averages
+  // 75.65 m ODN before smoothing onto the outer 16 m grid.
+  near(terrainHeight(4528, 4608) + riverDatum, 75.65, 0.4)
   for (const g of terrainGrids) {
     const { x, z, step: s } = g
     const nw = terrainHeight(x, z),

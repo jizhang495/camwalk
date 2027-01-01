@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Victoria Homes",
+      "address": "1 Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://www.geograph.org.uk/photo/4475240",
+      "windows": "Nos. 1 and 3 face the western end of the boundary wall. Keep the red end gable and stack, canted bay with white-framed panes and recessed porch beside No. 3. Hugh Venables’s view from 15 March 2015 shows the end wall and the bay above a continuous run of brickwork."
+    }
+  ],
+  "issues": [
+    "The September 2019 reference in the existing street study informed the porch and bay proportions. Brick bond, hedge profile, openings in the garden wall and the position of the unsheltered Green’s Road bus stop sign are approximate. https://www.geograph.org.uk/photo/6666970",
+    "The regional Environment Agency survey gives a ridge around 5.8 m. The existing roofline fits the survey and rear openings remain estimates. Preserve private entrances and the shared garden paths. The operator confirms independent housing and a garden for each bungalow. https://cambridgevictoriahomes.chessck.co.uk/Accommodation"
+  ],
+  "photoViews": [
+    "geograph-4475240#streets-aw/victoria-homes-west",
+    "geograph-4475240#streets-aw/victoria-homes-west-4x"
+  ]
+}

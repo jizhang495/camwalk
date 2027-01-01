@@ -1,0 +1,67 @@
+{
+  "lastVerified": "2026-12-31",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Milton Road Library",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://www.cambridgeshire.gov.uk/directory/listings/milton-road-library",
+      "windows": "The retained 1936 portal faces Ascham Road. Panelled oak doors, a radiating fanlight and the city arms sit between large panes with aqua blinds. The 2026 entrance photograph confirms the lettering, lamps, door hardware and rows of glass markings. The county council lists the library, meeting rooms, public computers and garden."
+    },
+    {
+      "name": "Milton Road Library, reading garden",
+      "source": "https://greatercambridgeplanning.org/media/1250/cultural-placemaking-strategy-2020.pdf#page=136",
+      "windows": "The 2020 North East Cambridge Cultural Placemaking Strategy shows dark-framed garden doors, shelves behind them, a low bright reading corner, a paved walk across the lawn and seats beside the railings. The council describes a public garden and two community rooms."
+    },
+    {
+      "name": "Flats above Milton Road Library",
+      "source": "https://www.openarch.co.uk/residential/news-and-media/news-archive/a%20literary%20tale",
+      "windows": "OpenArch dates the completed three-storey building to 2019 and records seven flats over the library. The upper windows are dark four-light casements under slate roofs with two gables on Milton Road. The 2017 planning report describes the separate residential access."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Library_Entrance,_1936,_Cambridge.jpg",
+      "photographer": "KylieTastic",
+      "date": "2026-07-30",
+      "description": "Retained stone entrance with carved arms, oak doors, lamps, blinds and block paving. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Library,_Cambridge.jpg",
+      "photographer": "Smb1001",
+      "date": "2021-10-31",
+      "description": "Ascham Road dormers, projecting gable, broad ground-floor lights, gate piers, noticeboard, railings and clipped hedges. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6222228",
+      "photographer": "Hugh Venables",
+      "date": "2019-06-14",
+      "description": "Permanent elevations and garden corner during construction. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6129238",
+      "photographer": "Tiger",
+      "date": "2019-04-22",
+      "description": "Slate valleys, west wing and profile of the two Milton Road gables during construction. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The former two-storey generic model followed the whole mapped rectangle. The current roof and entrances follow the photographs and application 16/2060/FUL, sections 8.10–8.14. https://democracy.cambridge.gov.uk/documents/s38011/162060FUL%20-%20Report.pdf#page=21",
+    "An Environment Agency 1 m surface and terrain crop over TL4555 gives about 11.2 m to the main ridges and 3.8 m to the link roof. Returns over the north-west wing are incomplete. The dormers, rear glazing, slate junctions, pale masonry finish and crest relief are estimates.",
+    "Tree locations follow the 2019 and 2021 views. First returns by the Ascham Road gate reach 6.1 m. The smaller tree near the corner, the present crowns, hedge lengths, back fence and street lamp are approximate. Temporary barriers and construction signs have been omitted.",
+    "The garden photograph in the 2020 strategy has no separate capture date. Room divisions, shelving, computers, blinds and furniture are estimates. In the game the garden and front gates remain open while the library and private homes retain their closed footprint. This is independent of the library's public opening hours."
+  ],
+  "photoViews": [
+    "commons-112212349#streets-q/miltonlibrary",
+    "commons-112212349#streets-q/miltonlibrary-4x",
+    "commons-144759588#streets-q/miltongables",
+    "commons-144759588#streets-q/miltongables-4x",
+    "commons-200837846#streets-q/miltondoor",
+    "commons-200837846#streets-q/miltondoor-4x"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "geograph-7122663",
+  "url": "https://www.geograph.org.uk/photo/7122663",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton_War_Memorial_and_The_King%27s_Head_-_geograph.org.uk_-_7122663.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "000eb6ca98038ff6424abd53973c497bd8485bdf8f2d0036ff7c2673835757ae",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fen_Ditton_War_Memorial_and_The_King%27s_Head_-_geograph.org.uk_-_7122663.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-ac/ditton-memorial": {
+      "name": "Fen Ditton war memorial and Kings Head from High Street",
+      "targets": [
+        "n2217004266",
+        "w211724201"
+      ],
+      "context": [
+        "w3702267",
+        "w3702238",
+        "w1210612453"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Fit the sunlit south face and 4.5 m obelisk of n2217004266 to the doors and eaves of w211724201. The pub sign, baskets and door trim follow the later parish photograph of the 2025 refurbishment.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3562.897,-1912.069],
+        "view": [3570.1308761080168,-1920.355798926839],
+        "heading": 41.119,
+        "pitch": 0.023,
+        "vfov": 44.844,
+        "zoom": 1.859647761056662,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.12926973426342
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ba5f168f44b226f5c738e1e255cc744fdb14d753891ad3336797225ab58ff33",
+          "elevation": 5.50926973426342
+        },
+        {
+          "version": "after",
+          "sha256": "03bad12da87b10d9585532cec31a3f17bf0b37a94619c2210698e5d5d137d2c7",
+          "elevation": 5.50926973426342,
+          "absoluteEye": 7.12926973426342
+        }
+      ]
+    },
+    "streets-ac/ditton-memorial-4x": {
+      "name": "Fen Ditton memorial, plinth and posts · 4×",
+      "targets": [
+        "n2217004266",
+        "w211724201"
+      ],
+      "context": [
+        "w3702267",
+        "w3702238",
+        "w1210612453"
+      ],
+      "cameraBlock": "B284",
+      "status": "Zoom control",
+      "note": "Same position. Compare the moulded cap, lettered south face, weathered posts, chains and border. Planting is seasonal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3562.897,-1912.069],
+        "view": [3569.835476761468,-1920.604662846585],
+        "heading": 39.107,
+        "pitch": -0.034,
+        "vfov": 11.779,
+        "zoom": 7.438601761104798,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.12926973426342
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4b47e2fac43b7f370799da203fbdea6f042b498c68f5bfedc1f573c5444f3d7",
+          "elevation": 5.50926973426342
+        },
+        {
+          "version": "after",
+          "sha256": "603ada9250f745531e2a185a3bb52a84aa8f2bfee84b35909a3391428853449c",
+          "elevation": 5.50926973426342,
+          "absoluteEye": 7.12926973426342
+        }
+      ]
+    }
+  }
+}

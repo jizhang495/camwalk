@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Detached store east of Salt Hill, Grantchester",
+      "source": "https://www.onthemarket.com/details/19367904/",
+      "windows": "A low timber workshop with a shallow pitch and a pair of closed doors, separate from the entrance carport."
+    }
+  ],
+  "issues": [
+    "The workshop and log store are marked on the sales plan. The canopy obscures the far end. The rear wall, door positions and cladding are estimates. The store remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19367904/",
+      "description": "Undated sales plan for Salt Hill and aerial view of the house and outbuildings. The entrance photograph shows the separate carport, not this footprint."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. Last returns resolve the lower workshop roof at about 2.8 m, falling to 2.3 m on the long sides."
+    }
+  ]
+}

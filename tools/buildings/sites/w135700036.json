@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The photograph of no. 36 supplies the visible house proportions and window surrounds for this end of the court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/135700036",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 39 Pearl Close. Close the four-house run with the taller gable at the approach. Continue the light render and top-opening casements of the house next to the bridge.",
+    "The photograph does not reach this gable. The placement of the doors, upper lights and side openings is inferred."
+  ]
+}

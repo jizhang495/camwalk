@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "79 Union Lane",
+      "address": "79 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.openstreetmap.org/way/430319555",
+      "windows": "A pale front with two tall upper lights continues the row's window rhythm. Its entrance lights and drive are inferred from neighbours."
+    }
+  ],
+  "issues": [
+    "Environment Agency returns show the uninterrupted roof and a low side boundary in front. The entrance side, materials and rear remain estimates based on Nos. 77 and 83. Access remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

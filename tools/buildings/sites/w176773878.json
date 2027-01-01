@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Bed & Breakfast",
+      "address": "39 Milton Road, Cambridge CB4 1XA",
+      "source": "https://www.cambridgebedandbreakfast.co.uk/",
+      "windows": "The entrance sits on the right of the broad white bow. The timbered gable, pale apron, tiled hipped roof, roof light and pale blue-green door identify this house. Retain the flags and free approach from Milton Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.booking.com/hotel/gb/cambridge-bed-and-breakfast.html",
+      "description": "Undated exterior photo 47163614, with 39 above the door. The neighbouring roof and the shared side of 41 are partly visible."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1472682",
+      "description": "The Food Standards Agency identifies the guesthouse at 39 Milton Road."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20060427/Agenda/Item%207.1%20-%20060072FUL%2039%20Milton%20Road%2C%20Cambridge.pdf#page=1",
+      "description": "The 2006 report describes a semi-detached house with open front parking."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The TL4555 last returns approach 9 m along the main hip. The two wings nearest the gardens fall toward 6 to 7 m."
+    }
+  ],
+  "issues": [
+    "The old entrance was on the wrong side and the lawn ran to the door. The photographed approach is paved and the older source identifies a shared party wall. The existing roadside tree partly screens the entrance. The guest rooms and stair remain private. Rear details and exact roof-light position are approximate."
+  ]
+}

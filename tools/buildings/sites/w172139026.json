@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4 Luard Road",
+      "source": "https://www.onthemarket.com/details/11055876/",
+      "windows": "Two gabled wings frame a group of white casements and pale panels above the doorway. A box bay turns the corner towards No. 6."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/11055876/",
+      "description": "Bidwells, exterior of 4 Luard Road. The two gables rise over buff roughcast and a red brick base. Dark strips divide the pale panels over the door, with a sheltered bay on the return. The listing dates the house to 1909."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "description": "J Rattray Architecture, 2014 existing roof survey for 11 Luard Road. The street studies include the properties on the south side and distinguish the main pitched roofs, roof rooms and lower wings."
+    }
+  ],
+  "issues": [
+    "The old six-bay elevation put the door at the edge and lost both gables. The photograph distinguishes the red brick base, pale textured upper floor, coloured rainwater goods, long driveway and outer gables.",
+    "The short tiled shoulders and arch at the projecting chimney are simplified. The survey and mapped front wall differ in position. Keep the mapped footprint."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Premier Inn customer car park",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.premierinn.com/gb/en/hotels/england/cambridgeshire/cambridge/cambridge-a14-j32.html",
+      "windows": "The operator confirms parking for hotel guests with registration at reception. The mapped deck w262226526 is reached along w490876678. Separate step-free spaces are marked on w262264248 beside the east hotel wing."
+    },
+    {
+      "name": "Screen below the east wing",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.skyscanner.net/hotels/united-kingdom/cambridge-hotels/premier-inn-cambridge-a14-j32/ht-47120695",
+      "windows": "Skyscanner hotel gallery image 2354516082, capture date unknown. Vertical timber screens and a higher line of white piers abut the three-storey return. The upper deck appears just beyond the accessible bays."
+    },
+    {
+      "name": "Parking apron",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://content.skyscnr.com/available/2501137616/2501137616_WxH.jpg",
+      "windows": "Skyscanner hotel gallery image 2501137616, capture date unknown. The return view establishes an open apron beside the marked spaces, with the canopy at the far end."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The baseline filled the ramp and parking apron with an enclosed red-brick building. EA TL4060 one-metre surface heights rise along the first part of w490876678, reaching about 2.7 m above grade before the level deck. The model keeps that slope and an upper and lower parking surface.",
+    "Screen spacing, columns and parked cars are estimates. The customer restriction is preserved. The arm marks the start of the ramp at the existing collision edge. Its form is inferred. The structure has no extra public entrance or playable upper deck.",
+    "The closest historic camera for the return is under the deck in the present map. The supplementary apron view is used for the exterior and entrance assessment."
+  ]
+}

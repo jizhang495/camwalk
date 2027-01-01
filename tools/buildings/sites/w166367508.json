@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/790db828-ee54-4de3-b45a-4a15c183e839",
+      "description": "Rightmove sale archive for 16 Leys Road, listed October 2024. Exposure date unstated. Dark grey joinery, a broad five-light lower window, a pale first floor over brown brick and an inset glazed entrance below the offset hips."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6ab99819-b00f-41c9-999b-1f0102ba8efc",
+      "description": "Rightmove sale archive for 14 Leys Road, listed April 2023. Exposure date unstated. At the left of the aerial the earlier frontage and gravel approach are visible in monochrome. Use for roof relationships, with colours and entrance detail from the later No. 16 view."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency pair gives 5.8 m eaves and a 6.9 m ridge. The newer view guides the narrow hip, doorway, wide return and joinery. The low rear roof, side windows and edges of the gravel are inferred."
+  ],
+  "photoViews": [
+    "ref-46bcb4e6b3afc7a7#streets-au/leys-16",
+    "ref-a2d5fa06ee13bec7#streets-au/leys-14"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "ref-f4606f5f731b3405",
+  "url": "https://www.girton.cam.ac.uk/sites/default/files/2022-07/End%20of%20%27A%20Great%20Campaign%27%20Celebration%20-%20Programme%20-%20Final%20Version_compressed%20%281%29.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dfad62c68eae86a352635e02ec057988a8f132fe60088fccd2a40b12fde38937",
+  "width": 1090,
+  "height": 730,
+  "views": {
+    "streets-ag/girton-campbell": {
+      "name": "Girton College · Campbell Court towards the IT desks",
+      "targets": [
+        "w155223738",
+        "w155223753"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Link-only. Lower photograph on p.7 in the new court. Central shrub bed, outdoor tables and glazed IT room below the stone windows. Position estimated from the columns and buttresses. July 2022 programme, after the 2018 redesign. Capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2265.048,-2663.328],
+        "view": [-2255.023275126458,-2658.7997673193845],
+        "heading": 114.309,
+        "pitch": -0.08569,
+        "vfov": 42.447,
+        "zoom": 1.9758829875277795,
+        "viewSize": [1090,730],
+        "eyeHeight": 1.62,
+        "eyeY": 20.447100567817692
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6184075d49d064dafbfcb6900d10aed5c77f839c3acb1a8817d92b661ad06708",
+          "elevation": 18.82710056781769
+        },
+        {
+          "version": "after",
+          "sha256": "b90437e6531fb36eafdd6f18f05f051e93565c57ee1c5af363aa026b0d0577fc",
+          "elevation": 18.82710056781769,
+          "absoluteEye": 20.447100567817692
+        }
+      ]
+    },
+    "streets-ag/girton-campbell-4x": {
+      "name": "Girton College · Campbell Court at 4×",
+      "targets": [
+        "w155223738",
+        "w155223753"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Link-only, same stance. Frame the glazing, computer desks, high windows and buttresses of the 1930s library. July 2022 programme, after the 2018 redesign. Capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2265.048,-2663.328],
+        "view": [-2255.225231622477,-2658.3769171485883],
+        "heading": 116.75,
+        "pitch": 0.095,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1090,730],
+        "eyeHeight": 1.62,
+        "eyeY": 20.447100567817692
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef73ef0f3319f9be0277b5b94202b8bf5d228fa977a1ae283736fa8b90c5516d",
+          "elevation": 18.82710056781769
+        },
+        {
+          "version": "after",
+          "sha256": "44300783a3362d06c2fb965d70c738ea15f5b11552a7313472eb4069b87afdb7",
+          "elevation": 18.82710056781769,
+          "absoluteEye": 20.447100567817692
+        }
+      ]
+    }
+  }
+}

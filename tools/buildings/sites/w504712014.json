@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "34 Grantchester Street",
+      "address": "34 Grantchester Street, Newnham, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/jI3HHf8TW0qMRquoYCWeug.pdf#page=1",
+      "windows": "At Inglewood the pale blue panelled door faces a small iron gate beside the garden wall. An olive and a cherry stand in front of the bay. The red chimney rises over the buff gable by the shop."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6458193",
+      "photographer": "John Sutton",
+      "date": "2020-04-30",
+      "description": "From the Merton Street junction looking north. The taller end chimney, the sequence of projecting bays and the small gardens are visible above the shop canopy. This view predates the change of shop operator. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=10",
+      "description": "South Newnham street appraisal, Area A, published in 2025. The view on page 10 shows the fronts beyond the butcher’s shop and the planted forecourts. Page 9 describes the brick eaves, carved sandstone bays, flower keystones, iron railings and wood and glazed doors."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681762",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "View across Grantchester Street past the shop under its former operator. The two end houses have paired arches, sashes, a light stone bay and a ridge of clay pots. The end gable is buff beneath the red stack. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=26",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013, page 26. View from the south showing how the projecting stone bays line up and how far the garden walls stand out from them."
+    },
+    {
+      "url": "https://capturingcambridge.org/newnham/grantchester-street/36-grantchester-street/",
+      "description": "The Museum of Cambridge records permission in July 1913 for six houses and a shop. This count agrees with the addresses visible at the south end of the terrace. The historical account predates Clark & Son."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/jI3HHf8TW0qMRquoYCWeug.pdf#page=1",
+      "description": "Cheffins brochure for Inglewood at No. 34. The undated cover photograph shows the adjacent house numbers 32 and 34, individual leaded fanlights, stone arches, pale blue and black doors and the shop at the south end."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/CfQnjELYwEadECnuDeoZew.pdf",
+      "description": "Cheffins particulars for No. 34 confirm the coloured glass fanlight, front and rear roof lights and a planted front garden with a low wall, metal railings, gate, cherry and olive trees."
+    }
+  ],
+  "issues": [
+    "The 31 December 2026 close view from Grantchester Street shows the paired numbers and glazing. The trees originally obscured the upper bay with dense flat-edged foliage. The lighter sprays follow the branches in the Inglewood photograph. The coloured glass, joinery and small flowers are approximations.",
+    "The original front was flat with a hipped roof, two full-width upper sashes and no garden. The red fronts have canted stone bays, slate roofs, paired arches and railings in both street appraisals. These private houses stay closed.",
+    "The height of the red chimney neck and position of the pots follow the 2018 photograph. The later appraisal shows a leafy garden where the winter photograph shows a pruned tree. The model uses summer planting and retains the current shop identity.",
+    "The 2022 Environment Agency 1 m composite and mapped rear wings give approximate roof profiles. The arches have individual flower motifs. The carved house names cannot be read reliably and are omitted.",
+    "The street appraisal calls the row Nos. 24–32. The 1913 permission records six houses and a shop. No. 24 is the end house in the 2016 report, while the door numbers 32 and 34 are legible beside the shop in the photograph of Inglewood."
+  ],
+  "photoViews": [
+    "geograph-6458193#streets-ao/newnham-grantchester-east"
+  ]
+}

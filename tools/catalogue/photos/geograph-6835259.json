@@ -1,0 +1,134 @@
+{
+  "id": "geograph-6835259",
+  "url": "https://www.geograph.org.uk/photo/6835259",
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "96ca5f07d7a3605f0f3e047e5042331e4c608c64096db091aaf7cc32c868a8ea",
+  "download": "https://s0.geograph.org.uk/geophotos/06/83/52/6835259_594a503d.jpg",
+  "width": 640,
+  "height": 420,
+  "views": {
+    "streets-ae/milton-wilco": {
+      "name": "Parade on the bend of Milton Road, looking north towards Union Lane",
+      "targets": [
+        "w629906240",
+        "w629906241",
+        "w629906242",
+        "w629906244",
+        "w629906247"
+      ],
+      "cameraBlock": "B271",
+      "fit": "estimated",
+      "note": "The return at Wilco, red brick parapets, stepped window heads and row of white piers determine the fit. The current road layout and stands postdate the photograph. The photograph was taken on 2 May 2021 and submitted to Geograph on 12 May.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1081.459,-1754.029],
+        "view": [1078.3359357064312,-1764.5763441879099],
+        "heading": 343.506,
+        "pitch": 0.0283,
+        "vfov": 38.296,
+        "zoom": 2.209918835459027,
+        "viewSize": [960,630],
+        "eyeHeight": 1.62,
+        "eyeY": 6.121164245188238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "307f95c57e7886bd3c24424ebd73b055c75442d0998ace4cc77b4c042f05abf1",
+          "elevation": 4.501164245188238
+        },
+        {
+          "version": "after",
+          "sha256": "907a16d35e84f18ec8172c49fe3dcc89157e9b8930427628922c92077c86a880",
+          "elevation": 4.501164245188238,
+          "absoluteEye": 6.121164245188238
+        }
+      ]
+    },
+    "streets-ae/milton-wilco-4x": {
+      "name": "Parade on the bend of Milton Road, looking north towards Union Lane · 4×",
+      "targets": [
+        "w629906240",
+        "w629906241",
+        "w629906242",
+        "w629906244",
+        "w629906247"
+      ],
+      "cameraBlock": "B271",
+      "status": "Zoom control",
+      "note": "Detail from the same position. Historical signage superseded where the use has changed. The photograph was taken on 2 May 2021 and submitted to Geograph on 12 May.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1081.459,-1754.029],
+        "view": [1078.3359357064312,-1764.5763441879099],
+        "heading": 343.506,
+        "pitch": 0.0063,
+        "vfov": 17,
+        "zoom": 5.134304762444728,
+        "viewSize": [960,630],
+        "eyeHeight": 1.62,
+        "eyeY": 6.121164245188238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6d82cfa7b504c59356685d0c45c7a3118c8b516cf08ac0042e3518c4f7fbc961",
+          "elevation": 4.501164245188238
+        },
+        {
+          "version": "after",
+          "sha256": "ce5a9f9fee3066c3f30f80352f8ddee7ccf461b14cd753a3e713daad43a4ad19",
+          "elevation": 4.501164245188238,
+          "absoluteEye": 6.121164245188238
+        }
+      ]
+    },
+    "streets-ag/milton-coop-end": {
+      "name": "Distant Co-op at the end of the row",
+      "targets": [
+        "w28410568"
+      ],
+      "role": "support",
+      "cameraBlock": "B271",
+      "status": "Detail control",
+      "note": "Detail control at the right edge of the higher-resolution photo, refitted to all shop junctions and rotated to centre 129. The front is only 69 pixels wide in the picture. Use this for shape, not fine lettering. The 2026 map locates the entrance and ATM. A 1024-pixel copy of the same exposure helped locate the far shopfront.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          1078.132,
+          -1756.856
+        ],
+        "view": [
+          1081.1885477397711,
+          -1767.422812003367
+        ],
+        "heading": 16.133,
+        "pitch": 0.0038,
+        "vfov": 12.5,
+        "zoom": 7.006412712101128,
+        "viewSize": [
+          960,
+          631
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 6.224594066858292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca1735cdf6b93edd39ea3faa36ee59569ccac4304e591bb889254579a2396a89",
+          "elevation": 4.604594066858292
+        },
+        {
+          "version": "after",
+          "sha256": "993e98efb3f50c81abfb4ac29e66453c04fc8e26a601f41168a6f7d17cd35ad1",
+          "elevation": 4.604594066858292,
+          "absoluteEye": 6.224594066858292
+        }
+      ]
+    }
+  }
+}

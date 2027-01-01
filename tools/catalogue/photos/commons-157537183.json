@@ -1,0 +1,96 @@
+{
+  "id": "commons-157537183",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Mill_Way_on_a_May_morning_-_geograph.org.uk_-_7174370.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7174370"
+  ],
+  "page": 157537183,
+  "photographer": "John Sutton",
+  "date": "2022-05-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0c87a08f73c2996b08f71e83623d7afab121c2b2ecccfa180aeb12f1107994de",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/60/Grantchester%2C_Mill_Way_on_a_May_morning_-_geograph.org.uk_-_7174370.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "streets-p/grantgarage": {
+      "name": "Grantchester, the boarded gable on Mill Way",
+      "targets": [
+        "w201277396"
+      ],
+      "context": [
+        "w4159691",
+        "w4159692",
+        "w5235326"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "West along the pavement by the pond. Match the ridge, white bargeboards, paired loft lights, dark boarding, garage threshold and the far end of the bridge coping. Position estimated from the OSM gable and surveyed road levels. Alignment of frontage hedge and kerb uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1361.11,3156.52],
+        "view": [-1372.0654217233691,3155.5306897033147],
+        "heading": 275.16,
+        "pitch": 0.1001,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.82429430107856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a026bb7993b2b7953933d5909955b64912fe05f23c7b1e5ca6b033457960394b",
+          "elevation": 3.2042943010785603
+        },
+        {
+          "version": "after",
+          "sha256": "d02e02845e55ddd87f17d57d6efea6e81cec105019d1afccceb2aaa64aa5c051",
+          "elevation": 2.897833821848093,
+          "absoluteEye": 4.82429430107856
+        }
+      ]
+    },
+    "streets-p/grantgarage-4x": {
+      "name": "Grantchester, the boarded gable on Mill Way · 4×",
+      "targets": [
+        "w201277396"
+      ],
+      "context": [
+        "w4159691",
+        "w4159692",
+        "w5235326"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same station. Inspect the boarded gable, upper pair of lights and the cream bargeboards.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1361.11,3156.52],
+        "view": [-1371.9559564077754,3154.6855437861227],
+        "heading": 279.6,
+        "pitch": 0.132,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 4.82429430107856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11b12ac8be7b3af83a042335c26ac7472e6ffe0f950aca38997c4d36b859db33",
+          "elevation": 3.2042943010785603
+        },
+        {
+          "version": "after",
+          "sha256": "84638c9cabc447ec00be6243c7c114f54a60c1a5f0c7d707360e7e0709dfd598",
+          "elevation": 2.897833821848093,
+          "absoluteEye": 4.82429430107856
+        }
+      ]
+    }
+  }
+}

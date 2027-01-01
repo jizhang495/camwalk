@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3fde16ef-6f31-4eac-88f2-27c23c6f5a91",
+      "description": "Rightmove sale archive for 23 Leys Road, listed January 2021. Exposure date unstated. The entrance to Leys Avenue. The paired timber gable spans the bays. White dash, red corner bricks, pale side stock and a bright blue door face timber fences, a low street plate, a green cabinet and a no-through-road sign with a cycle exemption."
+    }
+  ],
+  "issues": [
+    "Address nodes place Nos. 21 and 23 in one outline. The photograph fixes the blue door on the right and the broad hipped side return. The ridge, angled fence, paving and sign position are estimates. No reliable survey heights are available."
+  ],
+  "photoViews": [
+    "ref-c6ea6a90dc0ab448#streets-au/leys-23"
+  ]
+}

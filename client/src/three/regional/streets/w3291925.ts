@@ -39,6 +39,9 @@ const luard: HomeChange = {
 // Take the flags across it to the back of the footway.
 const railed = { ...luard, footway: 5.68, crossing: 4.68 }
 export default {
+  // Estimate the trunk under the eastern crown at No. 22. The brochure
+  // and the EA height returns both show trees beside the drive.
+  limes: [[1, 76.35, 10.5, 8.51]],
   homes: [
     // The two end houses face the continuation of Luard Road, now a
     // track. Stop their paving on the near side of the grassy verge.
@@ -279,6 +282,155 @@ export default {
       wall: 'brick:#985038',
       garden: 'privet',
       homes: [['w172138999', 'L']],
+    },
+    // South side, No. 22. White walls and dark tile around a projecting
+    // centre bay above the gravel drive. Preserve the two set-back ends.
+    // Estimate the side windows and roof heights from the EA 1 m survey.
+    // https://media.onthemarket.com/properties/3990659/doc_1_1.pdf
+    // https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021050FP%2022%20Luard%20Road.pdf
+    {
+      type: 'detached',
+      ...luard,
+      edge: 6,
+      depth: 8.84,
+      eaves: 5.28,
+      ridge: 7.65,
+      ridgeAt: 5.53,
+      wall: 'render:#eeece4',
+      cover: 'plain:#504840',
+      crest: '#5f483d',
+      stack: 'left',
+      stackIn: 1.16,
+      stackLong: 1.17,
+      side: {
+        eaves: 4.94,
+        ridge: 6.71,
+        roof: 'hip',
+        walls: { front: { lower: [[0.5, 1.58, 3]], upper: [[0.5, 1.47, 3]] } },
+      },
+      rear: [4.81, 6.24, 'cross'],
+      bay: false,
+      lower: [[0.693, 1.83, 3]],
+      upperWindows: [
+        [0.226, 1.08, 2],
+        [0.703, 1.58, 3],
+      ],
+      door: 1.12,
+      porch: 'recess',
+      doorStyle: 'panel',
+      reveals: '#4d514d',
+      frame: '#edece5',
+      paint: '#314440',
+      garden: 'beds',
+      drive: 'full',
+      paving: 'gravel',
+      homes: [['w172139062', 'L']],
+    },
+    // South side to the junction with Luard Close. The EA section
+    // shows the much shallower ridges here than at the eastern villas.
+    // Treat the finishes, panes, doors and driveway edges as estimates.
+    {
+      type: 'detached',
+      ...luard,
+      edge: 4,
+      depth: 7.56,
+      eaves: 4.83,
+      ridge: 6.91,
+      wall: 'brick:#a66c50',
+      cover: 'plain:#6d5143',
+      rear: [4.71, 6.64, 'gable'],
+      gables: [{ at: 0.315, wide: 3.72, top: 6.69 }],
+      stack: 'left',
+      stackIn: 2.94,
+      stackHigh: 1,
+      porch: 'hood',
+      bay: false,
+      lower: [
+        [0.125, 2.42, 3],
+        [0.479, 1.82, 3],
+        [0.742, 2.28, 3],
+      ],
+      upperWindows: [
+        [0.125, 1.73, 3],
+        [0.315, 1.11, 2],
+        [0.479, 1.71, 3],
+        [0.742, 1.89, 3],
+      ],
+      door: 5.15,
+      paint: '#4d5d53',
+      drive: 'front',
+      paving: 'gravel',
+      // The east corner looks onto the next section beyond the filter.
+      // Keep the same verge along both frontages and carry the drive across.
+      footway: 5.68,
+      crossing: 4.68,
+      homes: [['w172139041', 'L']],
+    },
+    {
+      type: 'detached',
+      ...luard,
+      edge: 4,
+      depth: 7.53,
+      eaves: 4.91,
+      ridge: 6.97,
+      wall: 'render:#ded4bf',
+      cover: 'plain:#634b3d',
+      rear: [4.63, 6.75, 'hip'],
+      stack: 'right',
+      stackIn: 2.68,
+      stackHigh: 1.04,
+      bay: false,
+      porch: 'recess',
+      lower: [
+        [0.143, 2.34, 3],
+        [0.373, 1.93, 3],
+        [0.837, 2.22, 3],
+      ],
+      upperWindows: [
+        [0.143, 1.84, 3],
+        [0.373, 1.57, 2],
+        [0.582, 1.12, 2],
+        [0.837, 1.88, 3],
+      ],
+      door: 9.06,
+      paint: '#32464b',
+      drive: 'front',
+      paving: 'block',
+      homes: [['w172138990', 'L']],
+    },
+    // No. 24 has permission for a replacement. Keep the surveyed
+    // L-shaped house pending physical evidence of redevelopment.
+    // https://planindex.co.uk/planning-applications/cambridge/26-03008-ful
+    {
+      type: 'detached',
+      ...luard,
+      edge: 2,
+      depth: 13.73,
+      eaves: 5.16,
+      ridge: 7.7,
+      roof: 'gable',
+      ridges: 'across',
+      wall: 'brick:#96583f',
+      cover: 'plain:#704e41',
+      side: {
+        eaves: 5.04,
+        ridge: 7.64,
+        roof: 'cross',
+        walls: { front: { lower: [[0.5, 2.04, 3]], upper: [[0.5, 1.95, 3]] } },
+      },
+      stack: 'middle',
+      bay: false,
+      porch: 'hood',
+      door: 4.51,
+      lower: [[0.344, 2.23, 3]],
+      upperWindows: [
+        [0.344, 1.82, 3],
+        [0.749, 1.21, 2],
+      ],
+      paint: '#574132',
+      drive: 'front',
+      paving: 'gravel',
+      homes: [['w172139032', 'L']],
     },
   ],
 } satisfies StreetStudy

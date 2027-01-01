@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Cooper Trophies",
+      "address": "1 Carlton Terrace, Carlton Way, Cambridge CB4 2DA",
+      "source": "https://www.coopertrophies.co.uk/contact_us.aspx",
+      "windows": "Pale joinery at the south end of the arcade. The near window has tiers of cups and shields, with medals behind the counter. The display is inferred from the current business."
+    },
+    {
+      "name": "One Stop",
+      "address": "3–4 Carlton Terrace, Carlton Way, Cambridge CB4 2DA",
+      "source": "https://ratings.food.gov.uk/business/1473264",
+      "windows": "A broad convenience shop with a pair of glazed doors, wider side panels and a separate entrance to the flats at the north end. The till, grocery shelves and drinks chiller are representative."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/52415",
+      "photographer": "Rodney Burton",
+      "date": "2005-09-12",
+      "description": "Local shop, South Arbury, Cambridge. CC BY-SA 2.0. Five tall divided windows below shallower casements, buff brick, a shallow pitched roof, continuous canopy, white supports and a low wall by the parking apron."
+    }
+  ],
+  "issues": [
+    "The earlier frontage had seven narrow bays and a single furniture display. The 2005 photograph establishes the five paired lights and canopy. The current business addresses are corroborated separately. Fascia colours, wording, stock and the width of each shop remain estimates.",
+    "The commercial floor follows the mapped returns. The upper block depth, roof hips and rear openings are estimates. Arcade columns leave the public walkways open.",
+    "The shop windows show shallow fitted rooms. The doors and the private residential entrance stay closed in the walk. No interiors are modelled upstairs."
+  ],
+  "photoViews": [
+    "geograph-52415#streets-s/carltonterrace",
+    "geograph-52415#streets-s/carltonterrace-4x"
+  ]
+}

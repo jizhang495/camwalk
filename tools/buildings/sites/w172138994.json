@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "12 Luard Road",
+      "source": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "windows": "An entrance in the recessed frontage, with wider window groups either side and smaller lights on the long wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "description": "J Rattray Architecture, 2014 existing roof survey for 11 Luard Road. The street studies include the properties on the south side and distinguish the main pitched roofs, roof rooms and lower wings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/1644724/doc_1_1.pdf#page=3",
+      "description": "Bidwells, 2015 particulars for 10 Luard Road. Red brick, tile, a wide dormer, red front door and hedged gravel drive. The reverse view on the cover shows two smaller dormers."
+    }
+  ],
+  "issues": [
+    "The earlier return repeated a full-height wall for nearly 37 metres. The long narrow range extending away from the street stays low in the height survey. The principal roof is about seven metres high.",
+    "The tree canopy hides part of the roof. Exact glazing, wall finish and side entrances are uncertain. No. 10 provides only local context."
+  ]
+}

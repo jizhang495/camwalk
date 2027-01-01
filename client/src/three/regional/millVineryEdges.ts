@@ -60,17 +60,29 @@ export const cornerShop = {
   edging: { u: [0.05, 5.5], v: [-0.45, 0], high: 0.44 } as Loose,
 }
 
-// Raised beds in front of block B of The Cam Foundry, seen in Geograph 5914314
-// (21 September 2018). The mapped footways run between them. The walls are
-// about 0.42 m high. Which beds there are beside the near one is an estimate.
+// The Cam Foundry, Block B. Geograph 5914314 (21 September 2018) and 6227977
+// (4 August 2019). Fit the two near corners from Mill Road and keep the
+// crossing of w653141156 and w653141157 clear. The low walls guard the soil
+// and shrubs inside. The curved inner corners are approximated by straight runs.
 export const foundryBeds = {
   front: (({ 1: a, 2: b }) => [a, b]) as Front,
   beds: [
-    { u: [1.95, 7], v: [-18.2, -10.7], high: 0.42 },
-    { u: [1.95, 7], v: [-8.9, -3.4], high: 0.42 },
-    { u: [-3.4, 0.25], v: [-18.2, -10.9], high: 0.42 },
-    { u: [-3.4, 0.25], v: [-9, -3.4], high: 0.42 },
+    { u: [2.1, 7], v: [-17.7, -11.1], high: 0.42 }, // w653141143
+    { u: [2.05, 6.9], v: [-8.6, -3.4], high: 0.42 }, // w653141145
+    { u: [-5.52, 0.48], v: [-17.6, -11.15], high: 0.42 }, // w653141147
+    { u: [-5.52, 0.12], v: [-8.4, -0.24], high: 0.42 }, // w653141149
   ] as Loose[],
+  seat: { u: [-1.96, 0.38], v: [-8.94, -8.4], high: 0.49 } as Loose,
+  rail: { u: [-5.61, -5.52], v: [-17.6, -0.1], high: 2.21 } as Loose,
+  screen: { u: [-5.7, 0], v: [-0.14, -0.04], high: 2.5 } as Loose,
+  // Geograph 6755407 (16 February 2021), both sides of the mosque drive.
+  // Trim the western planter by the gatehouse and move it slightly east.
+  // The mapped walking line w905029984 follows its south and west edges.
+  planters: [
+    { u: [-12.74, -12.09], v: [-20.97, -17.22], high: 0.61 }, // w905010844
+    { u: [-6.27, -5.61], v: [-21.41, -15.5], high: 0.61 }, // w905010843
+  ] as Loose[],
+  box: { u: [-4.91, -4.02], v: [-19.89, -18.1], high: 1.49 } as Loose,
 }
 
 // Upright things with a round or square foot.
@@ -208,10 +220,7 @@ const guards = (id: string, front: Front, blocks: Record<string, Loose | Loose[]
   solids(id, frameOf(id, front), blocks)
 /** Vinery Road south of Seymour Street. */
 export const vineryRoad = 'w775132614'
-/**
- * All of them for `regionalFurniture`. The low planter of the mosque gatehouse
- * is left out, because a mapped footpath runs along its edge.
- */
+/** All of them for `regionalFurniture`, including both planters by the drive. */
 export const millVineryEdges = [
   ...guards('w133619937', almshouses.front, {
     fence: almshouses.pickets,
@@ -223,7 +232,14 @@ export const millVineryEdges = [
   ...guards('w134013026', davison.front, { bay: davison.bay, store: davison.store }),
   ...guards('w690792120', millYard.front, { wing: millYard.wing, end: millYard.end }),
   ...guards('w132854414', vineryHouse.front, { annexe: vineryHouse.annexe }),
-  ...guards('w905010882', foundryBeds.front, { bed: foundryBeds.beds }),
+  ...guards('w905010882', foundryBeds.front, {
+    bed: foundryBeds.beds,
+    seat: foundryBeds.seat,
+    rail: foundryBeds.rail,
+    screen: foundryBeds.screen,
+    planter: foundryBeds.planters,
+    box: foundryBeds.box,
+  }),
   ...guards('w134018346', cornerShop.front, { edging: cornerShop.edging }),
   ...guards(vineryRoad, roadside.front, {
     wall: [roadside.wall, roadside.end, roadside.pier],

@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "11 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4f0313f-46a9-487c-ae30-5ad1a3b4e871",
+      "windows": "The second dormer and navy door appear between the red and green doors in the views from Nos. 9 and 15. The vertical timber panel is to the left of the door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. A section through the roof reaches 9.3 m. The eaves continue those of Nos. 9 and 13."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e009a099-f3cf-4f90-be5f-b3c128b26abd",
+      "description": "Rightmove archive, No. 15. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The extent of the rear pitch and the pier widths are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-d2bfd3b42dcf852b#streets-ax/unwin15",
+    "ref-df04a779fc8259a5#streets-ax/unwin9",
+    "ref-f403bf4c121306a0#streets-ax/unwin7"
+  ]
+}

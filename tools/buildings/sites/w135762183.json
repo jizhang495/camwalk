@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8d4637da-6f5e-475c-8ec1-cd5373ae27c8",
+      "description": "Rightmove listing 94952760, added 30 October 2026. The photograph looking across the flats shows the deep reveal of the end recess and the pale door beside it. The gate within the recess is inferred to keep this private access closed."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/eac163a3-5c64-413d-8e8d-b827e1cc3871",
+      "description": "Rightmove listing 90803085, updated 30 July 2026. The leading photograph looks along the frontage to the red flats. It shows the blue, green and cream brickwork, sash windows and close-set doors. Photograph date unknown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/139c7545-1c99-4164-ad16-1a37e8ce1059",
+      "description": "Rightmove listing 160022540, added 31 March 2025. The approach shows two doors near Thrifts Walk. The address on the sales history may refer to a different dwelling in this row. The adjoining shop is separately mapped and its sign has changed."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s5427/11-0367-CAC.pdf#page=1",
+      "description": "Cambridge City Council planning report section 1.1 places the corner shop beside No.154 and identifies the flat above it. The shop is a separate mapped building at the end of this terrace."
+    }
+  ],
+  "issues": [
+    "The previous shell had a single brown brick finish and a generic set of broad windows. The two street photographs show six narrow painted frontages with individual sashes and doors. Differing colours on the blue house may reflect repainting or lighting. The camera dates are unknown.",
+    "The first oblique framing treated the retail unit as one of the houses. Its separate outline w135762179, the return to Thrifts Walk and the council description place the six houses in w135762183. All houses are private. The roofline and stacks follow Environment Agency TL4555 1 m surface data. The rear openings and individual frontage widths are estimates."
+  ],
+  "photoViews": [
+    "ref-07b5c047151afca0#streets-at/courtshop",
+    "ref-52e8d4c5aee65d49#streets-at/courtterrace"
+  ]
+}

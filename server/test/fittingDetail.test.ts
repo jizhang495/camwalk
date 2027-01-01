@@ -236,7 +236,7 @@ test('Bounds include rotated rails and stay conservative on special passes and a
   assert.equal(drawState(batch, camera, 720, false, new T.OrthographicCamera()).count, 172)
 })
 
-test('Parked cars of all streets share three shapes, with plainer wheels far away', (t) => {
+test('A row of parked hatchbacks shares three shapes, with plainer wheels far away', (t) => {
   t.after(beginTextureDetail())
   const row = (x: number) =>
     build((k) => {
@@ -289,4 +289,44 @@ test('Parked cars of all streets share three shapes, with plainer wheels far awa
   camera.updateProjectionMatrix()
   assert.equal(drawState(wheels, camera, 1080).range.start, 0)
   disposeGroup(near)
+})
+
+test('Mixed parked cars reuse the wheels and keep each roof inside the parking space', (t) => {
+  t.after(beginTextureDetail())
+  const bodies = ['estate', 'hatch', 'saloon'] as const
+  const row = build((k) => {
+    for (let i = 0; i < 6; i++) {
+      parkedCar(k, {
+        centre: [1400 + i * 7, -300],
+        yaw: 0,
+        scale: 1,
+        height: 1.025,
+        paint: i,
+        body: bodies[i % bodies.length],
+      })
+    }
+  })
+  t.after(() => disposeGroup(row))
+  const parts = row.children as T.InstancedMesh[]
+  const wheels = parts.filter((part) => part.count === 24)
+  assert.equal(wheels.length, 1)
+  const panels = parts.filter((part) => part !== wheels[0])
+  // The paint can vary from car to car without a new mesh or another wheel buffer.
+  assert.ok(panels.length <= 2 * bodies.length)
+  const position = new T.Vector3()
+  const world = new T.Matrix4()
+  for (const part of panels) {
+    assert.ok(part.count >= 2)
+    const points = part.geometry.attributes.position
+    for (let i = 0; i < part.count; i++) {
+      part.getMatrixAt(i, world)
+      for (let j = 0; j < points.count; j++) {
+        position.fromBufferAttribute(points, j)
+        assert.ok(Math.abs(position.x) <= 1.03 && Math.abs(position.z) < 2.205)
+        const { x, y, z } = position.applyMatrix4(world)
+        const above = y - terrainHeight(x, z)
+        assert.ok(above > 0.05 && above < 1.61)
+      }
+    }
+  }
 })

@@ -1,0 +1,52 @@
+{
+  "id": "ref-0a12cff17c026bf4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7c5d01b1-d87a-4bc7-9d76-aba2da0e5e54",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/607dc5ae5/170303360/607dc5ae5ebebecb7ab096afb785ec2a_max_296x197.jpeg"
+  ],
+  "date": "2025-12-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6ff81ac6b8ff2d97565beeea571f738f5ecb845c31713d27b0a119ee522e5692",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-aq/scotland-9": {
+      "name": "9 Scotland Road, Chesterton",
+      "targets": [
+        "w879060150",
+        "w879060151"
+      ],
+      "context": [
+        "w43666130"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Link only. EXIF 15 December 2025. Match the end gable and front path in the high beech hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1476.4287,-1576.0203],
+        "view": [1471.5167444863127,-1585.862692647703],
+        "heading": 333.478,
+        "pitch": 0.1438,
+        "vfov": 39.9685,
+        "zoom": 2.110018098904134,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.60890718393028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbbf22dedfa7b23338cc37e2dfc468025acd8419829a3bdcbfa9dbb9bcd5323e",
+          "elevation": 2.98890718393028
+        },
+        {
+          "version": "after",
+          "sha256": "d54b0e0fbeb32585e4f191440c852f4fe0d228f91ccc6fd8aab22ca6ba5b322e",
+          "elevation": 2.98890718393028,
+          "absoluteEye": 4.60890718393028
+        }
+      ]
+    }
+  }
+}

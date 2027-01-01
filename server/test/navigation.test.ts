@@ -276,8 +276,25 @@ test('A single jump press works while sprinting down Mill Lane', () => {
     assert.ok(Math.abs(p.y - y) < 0.045)
   }
 })
-test('Repeated jumps at the Darwin Green fence joint keep the capsule inside', () => {
-  const joint: Vec2 = [-785.5, -2354]
+test('Barton Road is open across both former boundaries opposite the Red Bull', () => {
+  // Cross the old north kerb and the temporary join along the road centre.
+  // Both used to carry a continuous perimeter wall and a row of iron posts.
+  for (const dir of [1, -1]) {
+    const { p, snapped } = land([-606, dir > 0 ? 813.5 : 824.5])
+    assert.equal(snapped, false)
+    const start = p.z
+    for (let i = 0; i < 115 && (p.z - start) * dir < 10.5; i++) {
+      motor.move(player, capsule, p, 0, dir * 7.3, false)
+      world.step()
+    }
+    assert.ok((p.z - start) * dir >= 10.5, 'Stopped at ' + [p.x, p.z])
+  }
+  assert.ok(withinCity(-785.5, -2354, 10)) // Former Darwin Green fence joint
+})
+test('Repeated jumps at the western perimeter joint keep the capsule inside', () => {
+  // Hit the joint from open ground. A glancing contact can carry the
+  // player along either rail on subsequent jumps.
+  const joint: Vec2 = [-2825.3, -2382.2]
   const start = insetCityPoint(...joint, 2.8)
   const speed = 7.3 / distance(joint, start)
   const dx = (joint[0] - start[0]) * speed
@@ -285,14 +302,17 @@ test('Repeated jumps at the Darwin Green fence joint keep the capsule inside', (
   for (const held of [false, true]) {
     const { p } = land(start)
     let high = 0
+    let nearestJoint = Infinity
     for (let i = 0; i < 150; i++) {
       motor.move(player, capsule, p, dx, dz, 'variable', held)
       world.step()
       high = Math.max(high, p.y - walkHeight(p.x, p.z))
+      nearestJoint = Math.min(nearestJoint, distance([p.x, p.z], joint))
       assert.ok(withinCity(p.x, p.z, radius))
+      if (i >= 30) assert.ok(!withinCity(p.x, p.z, 0.5), 'Lost contact with the perimeter')
     }
     assert.ok(Math.abs(high - (held ? 1.29 : 0.8)) < 0.15, 'Unexpected jump height ' + high)
-    assert.ok(distance([p.x, p.z], joint) < 0.5)
+    assert.ok(nearestJoint < 0.5, 'Missed the joint by ' + nearestJoint)
   }
 })
 test('Pins along the private Bridge of Sighs lead to its public viewpoint', () => {
@@ -1268,6 +1288,50 @@ test('The street search targets the playable side of the roads along the boundar
     assert.equal(nearbyStreet({ x: end[0], z: end[1] }), name)
   }
   assert.equal(resolveWaypoint('Chesterton High Street')?.name, 'High Street')
+})
+test('Grantchester searches distinguish the village, meadow walk and Newnham street', () => {
+  const village = resolveWaypoint('Grantchester')!
+  const walk = resolveWaypoint('Grantchester Meadows walk')!
+  const trumpington = resolveWaypoint('Trumpington')!
+  assert.deepEqual(resolveWaypoint('High Street, Chesterton'), resolveWaypoint('High Street'))
+  assert.notDeepEqual(village.pos, resolveWaypoint('High Street')?.pos)
+  for (const name of ['Grantchester village', 'High Street, Grantchester', 'Grantchester High St'])
+    assert.deepEqual(resolveWaypoint(name), village)
+  assert.equal(nearbyStreet({ x: village.pos[0], z: village.pos[1] }), 'High Street')
+  assert.deepEqual(resolveWaypoint('High Street, Trumpington'), trumpington)
+  assert.notDeepEqual(trumpington.pos, village.pos)
+  assert.notDeepEqual(trumpington.pos, resolveWaypoint('Trumpington Street')?.pos)
+  assert.equal(nearbyStreet({ x: trumpington.pos[0], z: trumpington.pos[1] }), 'High Street')
+  assert.equal(resolveWaypoint('Grantchester Meadows')?.name, 'Grantchester Meadows')
+  assert.equal(resolveWaypoint('The Footpath')?.name, 'The Footpath')
+  assert.deepEqual(resolveWaypoint('Grantchester FP 1'), walk)
+  assert.equal(nearbyStreet({ x: walk.pos[0], z: walk.pos[1] }), 'Grantchester Meadows cycleway')
+  const end = walkingRoute(village.pos, walk.pos).at(-1)
+  assert.ok(end && distance(end, walk.pos) < 1.5)
+})
+test('Regional aliases follow the published map and keep the main railway station distinct', () => {
+  assert.equal(resolveWaypoint('station')?.name, 'Cambridge Railway Station')
+  for (const [id, query] of [
+    ['w1112317383', 'Coton Reserve'],
+    ['n23721489', 'Grantchester High Street'],
+    ['n3357906643', 'Trumpington High Street'],
+    ['w1320049449', 'Perse swimming pool'],
+    ['n18352150', 'High Street, Fen Ditton'],
+    ['n21139880', 'Barnwell, Cambridge'],
+    ['n1993437425', 'Cambridge North station'],
+    ['n21139878', 'Chesterton, Cambridge'],
+    ['n21449692', 'Orchard Park, Cambridge'],
+  ]) {
+    const destination = region.pois.find((p) => p.id === id)
+    const stop = resolveWaypoint(query)
+    assert.ok(destination && stop, query)
+    assert.equal(stop.name, destination.tags.name, query)
+    assert.deepEqual(stop.pos, destination.point, query)
+    assert.ok(withinCity(...stop.pos, 1), query)
+    const pin = physicalPosition(stop)
+    assert.ok(withinCity(...pin, 1), query)
+    assert.deepEqual(publicApproach(pin), stop.pos, query)
+  }
 })
 test('Homerton College faces Mary Allan from Hills Road and keeps its street namesake distinct', () => {
   const stop = resolveWaypoint('Homerton')!

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "83 Barton Road",
+      "address": "83 Barton Road, Cambridge",
+      "source": "https://www.ukmoho.co.uk/html/building/22687.html",
+      "windows": "UK Modern House record 22687 identifies David Wyn Roberts, 1953. The 2009 Barton Road assessment puts a later replacement on a broad site well behind the road. The 2021 assessment of no. 81 confirms openings in both levels facing the side boundary."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=20",
+      "description": "Cambridge Suburbs and Approaches, Barton Road, 2009. The replacement at no. 83 is set well back in a wide plot."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s55021/2004188HFUL%20-%20Report.pdf#page=7",
+      "description": "Cambridge City Council, report 20/04188/HFUL, section 8.8 on light reaching the east side of no. 83 through the gap to no. 81."
+    }
+  ],
+  "issues": [
+    "The December 2019 Environment Agency survey shows a flat roof about 2.4 m above the drive, set in front of a cross ridge around 7.3 m and a shorter eastern ridge just under 7 m. The width of the garage and the point where the roofs meet follow the mapped outline.",
+    "No clear photograph of the current front was found. The arrangement of windows, wall finish, door position and drive treatment are estimates. The house remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

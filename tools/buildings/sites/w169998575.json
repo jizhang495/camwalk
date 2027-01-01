@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Cledara Abbey Stadium · South Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2026-08/Search%20Policy.pdf#page=1",
+      "windows": "Cambridge United identifies this as the seated family end, opposite the Newmarket Road terrace."
+    },
+    {
+      "name": "Cledara Abbey Stadium · South Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://footballgroundguide.com/leagues/england/league-two/abbey-stadium-cambridge-united.html",
+      "windows": "The single raised tier opened in 2002. John Sutton’s November 2023 view from Coldham’s Common shows the triangular end below the roof, steel ties from the rear masts and the sunlit ribs along the south wall."
+    },
+    {
+      "name": "Cledara Abbey Stadium · South Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://footballgroundguide.com/news/cambridge-united-chief-hints-at-major-abbey-stadium-upgrades-despite-ambitious-new-stadium-plans.html",
+      "windows": "A December 2026 report describes extra front rows as an option still under consideration. The current open space between the tier and the goal remains."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The Environment Agency 1 m height model puts the rear eaves near 9.1 m and the leading edge near 9.8 m. The mast height, row spacing and tie positions are estimates. The closed ground has a simplified seating deck without public access to the concourse.",
+    "The 2023 view includes the gate approached from Coldham’s Common. Bridge decks retain the existing playable gradient. Handrails and painted edges mark the four mapped steps on w495004439. The small pale posts and the turn of the asphalt at the w495004443 ramp are estimated from the same view.",
+    "The 2023 bridge view shows grass, scrub and a tree belt screening the northern floodlight. The rough canopy heights of 6–13 m follow the Environment Agency survey. Species, exact trunk positions and autumn leaf cover are uncertain."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-164941328#streets-t/abbey-common",
+    "commons-164941328#streets-t/abbey-common-4x"
+  ]
+}

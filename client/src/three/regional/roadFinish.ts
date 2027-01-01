@@ -1,10 +1,14 @@
 import type { Feature } from '../../geo'
+import { hillsGuideway } from '../roadPlan'
 import { streets } from './roadSection'
 import { stationTracks } from './stationRails'
 import { studies } from './streetStudies'
 
 /** Retain the unsurveyed pavement on the other side and beyond the junction. */
 export function walkFinish(id: string, segment: number, side: number, corner = false) {
+  // The asphalt approach on Grantchester Road continues across Brasley
+  // Bridge behind a narrow concrete kerb. Geograph 6939300, August 2021.
+  if (id === 'w4079962' || id === 'w4079963') return 'asphalt:#b9b5ae'
   // Chesterton Road by the Cam. The rear path meets this same asphalt.
   if (id === 'w49062879' && side === -1 && (segment === 1 || segment === 2)) return 'asphalt:#948e84'
   const study = studies.get(id)
@@ -16,6 +20,9 @@ export function walkFinish(id: string, segment: number, side: number, corner = f
 // may still supply a surveyed cross section, forecourt or bridge surface.
 export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
   if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
+  if (hillsGuideway.has(id)) return 'aggregate:#abaaa0'
+  // Cool grey tarmac in front of the Red Bull, Geograph 7846398.
+  if (id === 'w44960951' && (index === 3 || index === 4)) return 'asphalt:#a6acb1'
   if (id === 'w1416242908' && (index === 3 || index === 4)) return walkFinish('w49062879', 1, -1)
   // Brooklands Avenue. One asphalt path along the meadow past the fork.
   if (id === 'w87281292' && index <= 3) return walkFinish('w3997799', 2, -1)
@@ -57,7 +64,7 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   if (surface === 'unhewn_cobblestone') return 'setts:#b3b6bf'
   if (surface === 'cobblestone' || surface === 'sett') return 'setts:#beb5a8'
   if (surface === 'paving_stones') return 'flags:#e3dacc'
-  if (/^(fine_gravel|gravel|dirt|earth|unpaved|compacted)$/.test(surface) || highway === 'track')
+  if (/^(fine_gravel|gravel|pebblestone|dirt|earth|unpaved|compacted)$/.test(surface) || highway === 'track')
     return 'aggregate:#baa382'
   if (highway === 'pedestrian') return 'flags:#e3dacc'
   // Exposed ochre aggregate on Elsworth Place, as distinct from its

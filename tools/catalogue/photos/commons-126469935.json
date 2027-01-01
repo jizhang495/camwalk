@@ -1,0 +1,88 @@
+{
+  "id": "commons-126469935",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Croft_Social_and_Sports_Club_-_geograph.org.uk_-_4111493.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4111493"
+  ],
+  "page": 126469935,
+  "photographer": "Hugh Venables",
+  "date": "2014-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e5fd3456fb4fc2045abc93db2bb0ed3a77aaf7ff3aaf25283ba3758a0ce81349",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Newnham_Croft_Social_and_Sports_Club_-_geograph.org.uk_-_4111493.jpg/960px-Newnham_Croft_Social_and_Sports_Club_-_geograph.org.uk_-_4111493.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "streets-p/newnham-club": {
+      "name": "Newnham Croft Social and Sports Club, Hardwick Street",
+      "targets": [
+        "w174752205",
+        "w174752222"
+      ],
+      "cameraBlock": "B688",
+      "fit": "estimated",
+      "note": "NW towards the red arches and checkerboard tympana. Use the gable and side return as controls. Check February 2026 CAMRA views for later changes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-581.92,990.2],
+        "view": [-592.2329097973343,986.3732662083645],
+        "heading": 290.358,
+        "pitch": 0.04617,
+        "vfov": 57.131,
+        "zoom": 1.4093958275513356,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.718243345022203
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a0f757dcd790f169feb73bc8021e01641f7925f53b773f9e5002ec714a7171a",
+          "elevation": 4.098243345022203
+        },
+        {
+          "version": "after",
+          "sha256": "9db4439cb9fff8fb5bcc6e7aa68b4adbb75f8439321f7199f04ae6f755016a50",
+          "elevation": 4.098241199254991,
+          "absoluteEye": 5.718243345022203
+        }
+      ]
+    },
+    "streets-p/newnham-club-4x": {
+      "name": "Newnham Croft Social and Sports Club, Hardwick Street · 4×",
+      "targets": [
+        "w174752205",
+        "w174752222"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Same position, detail of the street front. NW towards the red arches and checkerboard tympana. Use the gable and side return as controls. Check February 2026 CAMRA views for later changes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-581.92,990.2],
+        "view": [-591.7544928215926,985.2722468667718],
+        "heading": 296.614,
+        "pitch": 0.04617,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.718243345022203
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d9f1762c6cdb1eb74a3b5f90da92c78e88912df35fe67a8a1454240d90575bc",
+          "elevation": 4.098243345022203
+        },
+        {
+          "version": "after",
+          "sha256": "b1eba0035b231ee9bdc2bc393ebd08491a8574bd1f384a59047367273a34e604",
+          "elevation": 4.098241199254991,
+          "absoluteEye": 5.718243345022203
+        }
+      ]
+    }
+  }
+}

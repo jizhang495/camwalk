@@ -1,0 +1,48 @@
+{
+  "id": "geograph-5415668",
+  "url": "https://www.geograph.org.uk/photo/5415668",
+  "photographer": "Hugh Venables",
+  "date": "2017-05-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f054fd37129e65ffe546883e4c9082231b7d5cfe66d0732c5f446d10225fec52",
+  "download": "https://s0.geograph.org.uk/geophotos/05/41/56/5415668_85f8f0d5.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ai/arb-barnowl": {
+      "name": "Shopfronts from the corner with Milton Road",
+      "targets": [
+        "w176646706"
+      ],
+      "cameraBlock": "B256",
+      "fit": "historical",
+      "note": "Use the door divisions, banded brick piers and eight upper casements. The home and garden business has moved to 127 Milton Road. The inherited display and signs are no longer current.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1123.375,-1892.749],
+        "view": [1112.827601305942,-1895.8718802072096],
+        "heading": 286.493,
+        "pitch": 0.042,
+        "vfov": 59.994,
+        "zoom": 1.329210052363034,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 7.279371544688938
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "821fec45b1f0f4d37417ab3cef59be77616a61b7b2552e11f4bdb7b8c3253f17",
+          "elevation": 5.659371544688938
+        },
+        {
+          "version": "after",
+          "sha256": "edde846679c47dc43fcdeb6ed5455a27a5011be146346fe130e9d29055c25b95",
+          "elevation": 5.659371544688938,
+          "absoluteEye": 7.279371544688938
+        }
+      ]
+    }
+  }
+}

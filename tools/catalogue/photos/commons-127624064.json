@@ -1,0 +1,97 @@
+{
+  "id": "commons-127624064",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester_Mill_on_a_bright_November_morning_-_geograph.org.uk_-_4262641.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4262641"
+  ],
+  "page": 127624064,
+  "photographer": "John Sutton",
+  "date": "2014-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8f963d79e457554b6bce6926153e63a318b5dcbc29e9a1d8acf8e717ef65341d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/Grantchester_Mill_on_a_bright_November_morning_-_geograph.org.uk_-_4262641.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "grantchester-and-streets/grantmillroad": {
+      "name": "Grantchester Mill from the Mill Way pavement",
+      "targets": [
+        "w108883420",
+        "w201277396"
+      ],
+      "context": [
+        "w4159691",
+        "w178165853",
+        "w4159692"
+      ],
+      "cameraBlock": "G035",
+      "fit": "estimated",
+      "note": "West along the north pavement from the east approach. The overhanging stack, two dormers and lanterns are the main controls. Estimated from the gable about 12 m from the rounded geotag. The 2021 pond view still shows the stack, roof profile, dormers, boundary and garage gable.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1320.14,3167.29],
+        "view": [-1331.0392658100473,3165.8047374636326],
+        "heading": 277.76,
+        "pitch": 0.159,
+        "vfov": 49.76,
+        "zoom": 1.654576574453259,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.421893616722651
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0fc11966d601a126047bb8ff2ad0d6ac9634821c2a11069947e724c9d2b4d170",
+          "elevation": 2.8018936167226505
+        },
+        {
+          "version": "after",
+          "sha256": "f06d7746ca5c7b736022ff0da451b007b3291c83cf4d821d0fbc3239b7bf4db1",
+          "elevation": 2.801893616722648,
+          "absoluteEye": 4.421893616722651
+        }
+      ]
+    },
+    "grantchester-and-streets/grantmillroad-4x": {
+      "name": "Grantchester Mill from the Mill Way pavement · 4×",
+      "targets": [
+        "w108883420"
+      ],
+      "context": [
+        "w4159691",
+        "w178165853",
+        "w4159692"
+      ],
+      "cameraBlock": "G035",
+      "status": "Zoom control",
+      "note": "Same station. Check the brickwork below the three pots, tucked dormers and corbel courses above the windows.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1320.14,3167.29],
+        "view": [-1331.062620589172,3168.5924436513715],
+        "heading": 263.2,
+        "pitch": 0.187,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 4.421893616722651
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6893320b3aa6a4d17a0128eaafaa18409ad4fed2ae6f34b978227b9ebda95849",
+          "elevation": 2.8018936167226505
+        },
+        {
+          "version": "after",
+          "sha256": "70e44b261682a81bd890c39a4a97a4c94d0456f866b45e3cb2858cbad50fb499",
+          "elevation": 2.801893616722648,
+          "absoluteEye": 4.421893616722651
+        }
+      ]
+    }
+  }
+}

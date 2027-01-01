@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "81 Union Lane",
+      "address": "81 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/20503d98-512e-48be-9805-4527a6d07cfa",
+      "windows": "A white-framed upper light and dark gutter continue the low roof at the left of No. 83. The tall dividing hedge conceals the downstairs entrance."
+    }
+  ],
+  "issues": [
+    "Only part of this house appears in the undated property photograph of No. 83. The stack follows a local high return in the Environment Agency surface data. The porch, door finish and private garden are inferred."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

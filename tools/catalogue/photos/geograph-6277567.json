@@ -1,0 +1,95 @@
+{
+  "id": "geograph-6277567",
+  "url": "https://www.geograph.org.uk/photo/6277567",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester_High_Street_in_early_autumn_-_geograph.org.uk_-_6277567.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-09-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "72fd9249d17a26c46f9fddb18c75125927cf4a83f829eadedfbdf64321e2f3e5",
+  "download": "https://s0.geograph.org.uk/geophotos/06/27/75/6277567_f19272b8.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ai/grantwhiteend": {
+      "name": "Grantchester, White Cottage from Millers Cottages",
+      "targets": [
+        "w179316487"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking north beside the clipped hedge. The two stacks, return window and south gable give the strongest alignment. The long view from May 2020 confirms the roof and hedge. The protective covering on the neighbouring thatch is temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1530.914,2733.832],
+        "view": [-1528.1029829775218,2723.1972370360527],
+        "heading": 14.806,
+        "pitch": 0.06546,
+        "rollDeg": 0.283,
+        "vfov": 68.94,
+        "zoom": 1.1177209926576377,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6347751636505112,
+        "eyeY": 13.028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d31a1b5da77750130c758d24824d52143cb1f0b9d4ec6a10015784c87bef8a0",
+          "elevation": 11.39322483634949,
+          "absoluteEye": 13.028
+        },
+        {
+          "version": "after",
+          "sha256": "95bb54aca3e0bbe43d1354306ac2de6c3a102e9ef28ef03cff56480554aa86c2",
+          "elevation": 11.39322483634949,
+          "absoluteEye": 13.028
+        }
+      ]
+    },
+    "streets-ai/grantwhiteend-4x": {
+      "name": "Grantchester, White Cottage from Millers Cottages · 4×",
+      "targets": [
+        "w179316487"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1530.914,2733.832],
+        "view": [-1524.0123845270525,2725.2665050426976],
+        "heading": 38.86,
+        "pitch": 0.31286,
+        "rollDeg": 0.283,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6347751636505112,
+        "eyeY": 13.028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4eb785257b9dabe3d535e76733656d626d1f0790238056070bf4c7402e6cda67",
+          "elevation": 11.39322483634949,
+          "absoluteEye": 13.028
+        },
+        {
+          "version": "after",
+          "sha256": "83b0e156c29995de7870b4820fc71dc729afd58bdf087e15209c8dc30f6cbc20",
+          "elevation": 11.39322483634949,
+          "absoluteEye": 13.028
+        }
+      ]
+    }
+  }
+}

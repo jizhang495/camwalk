@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stanley Terrace",
+      "address": "9–15 Merton Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=7",
+      "windows": "Four painted houses on one footprint. Near-white, pink, cream and pale blue fronts with the doors paired and the upstairs windows aligned over the entrances."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6504484",
+      "photographer": "John Sutton",
+      "date": "2020-06-11",
+      "description": "Looking east from Hardwick Street. The footway runs up to the front doors. The chimneys step up beyond Stanley Terrace. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "Looking west along the south side. Winter view of paired doorways, circular windows and a blue plaque, then the pale house with green dressings. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The more recent letting view of Nos. 13 and 15 supports retaining the blue and white pair. The flower boxes, blinds and pipe colours are estimates. https://www.onthemarket.com/details/17486804/",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ],
+  "photoViews": [
+    "commons-143008435#streets-ah/merton-west",
+    "commons-143008435#streets-ah/merton-west-4x",
+    "commons-150536783#streets-ah/merton-east",
+    "commons-150536783#streets-ah/merton-east-4x"
+  ]
+}

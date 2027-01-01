@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "23 Unwin Square",
+      "address": "23 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+      "windows": "The corner has timber across all three storeys. The last dormer stops against a taller return with a red door, dark window frames and narrow side casements. The low wall ends before the bend."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The pitch rises to about 10.1 m. Use the higher eaves and hip visible above the end house."
+    }
+  ],
+  "issues": [
+    "The close comparison showed the grain running across the boards. The grain now runs along the horizontal courses on both elevations. Keep planting away from the pavement on the bend.",
+    "The two-storey brick model missed the higher eaves and the boarded corner. The photograph clips the ridge and a graphic covers part of the corner. Rear openings and hidden lower side detail are approximate. Keep the turn from w23255060 to w490876679 clear. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-330b8b523c9ee047#streets-ax/unwin23"
+  ]
+}

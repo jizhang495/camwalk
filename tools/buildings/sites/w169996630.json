@@ -1,0 +1,44 @@
+{
+  "frontages": [
+    {
+      "name": "Cledara Abbey Stadium · Newmarket Road End",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2026-08/Search%20Policy.pdf#page=1",
+      "windows": "The club’s August 2026 policy identifies this terrace as the home end behind the north goal and lists separate controlled entrances to the ground."
+    },
+    {
+      "name": "Cledara Abbey Stadium · Newmarket Road End",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://footballgroundguide.com/leagues/england/league-two/abbey-stadium-cambridge-united.html",
+      "windows": "The roof runs part of the width of the pitch. A narrow terrace continues towards the supporters’ club. The former redevelopment plan for this end and the Habbin was dropped in November 2025."
+    },
+    {
+      "name": "Cledara Abbey Stadium · Newmarket Road End",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2026-02/CUFC%20Local%20Plan%20Rep.pdf#page=1",
+      "windows": "The club’s response to the draft Greater Cambridge Local Plan considers redevelopment and relocation. The model retains the existing four stands on Newmarket Road."
+    },
+    {
+      "name": "Cledara Abbey Stadium · Newmarket Road End",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://www.100yearsofcoconuts.co.uk/news/category/cambridge-united-supporters-club",
+      "windows": "The club history records four 37 m steel pylons with 24 lamps apiece in 1963. The 2022 Newmarket Road and 2023 Coldham’s Common views confirm all four towers, their access platforms and the high banks of lamps."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The low roof at the end of the forecourt follows the Environment Agency 1 m height model. The rear wall is about 5 m high and the pitch edge reaches 6.2 m. The short link to the lounge, closed gate and terrace barriers are estimates.",
+    "The four tower positions on w3752661 are estimates from three public photographs. Lamp housings and bracing are simplified. The playing lines and goals fit inside w169998576 with space behind each goal. The pitch remains behind the closed perimeter.",
+    "Trees beside Coldham’s Brook on the car park side use the 1 m surface model and the surviving tree line in both forecourt photographs. Heights of 7–15 m and canopy widths are approximate. Individual species are unknown."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-149951966#streets-t/abbey-lounge",
+    "commons-149951966#streets-t/abbey-lounge-4x"
+  ]
+}

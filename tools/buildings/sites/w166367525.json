@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/15853540/",
+      "description": "Cheffins sale photographs of 45 Highworth Avenue on OnTheMarket. The exposure dates are unstated. The house left of the drive has a grey roughcast front, a low canted bay beneath a projecting gable and a higher side stack. Selective desaturation limits colour evidence."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+      "description": "Rightmove archive for 40 Highworth Avenue, listed March 2019 to August 2019. Exposure date unstated. A distant gable and upper light appear across the street. The rest is concealed by the nearer roofs and trees."
+    }
+  ],
+  "issues": [
+    "The closer view reverses the previous bay and entrance positions. The Environment Agency 2022 samples give 5.8 m eaves and a 7.2 m roof. The entrance depth, rear roof and planting under the tree are estimated."
+  ],
+  "photoViews": [
+    "ref-be8e0948d165205e#streets-at/highworth-45-side",
+    "ref-d1a4ff373d9a8b1e#streets-at/highworth-45"
+  ]
+}

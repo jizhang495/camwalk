@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Maris House",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1101728",
+      "windows": "The listed house of about 1800 has twin gable ends, three casement bays and three small dormers. A reeded doorcase and shallow hood sit behind the hedge."
+    }
+  ],
+  "issues": [
+    "The 2010 council appraisal shows the house across Maris Lane behind a red brick wall and hedge. The October 2025 draft still identifies it opposite Anstey Hall Lodge. The roof ridges appear displaced by about 2 m in the Environment Agency grid. The model keeps the mapped footprint and twin pitches. https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=14",
+    "The lower casements, rear elevation, roof weathering and dimensions of the closed timber gate are estimates. The house and garden remain private."
+  ],
+  "photoViews": [
+    "ref-0d9c06825437465b#streets-t/marishouse",
+    "ref-0d9c06825437465b#streets-t/marishouse-4x"
+  ]
+}

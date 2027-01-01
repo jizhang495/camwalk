@@ -1,0 +1,53 @@
+{
+  "id": "ref-bfb0edddffad6cd9",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-1nw.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/76988f2a7/35372707/76988f2a78a36518d5b7df48ddac8e08_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c6065bea08d885bba4ba8fae0f7ddcd9f07389cad12024ef7f7a6b746657f054",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-ao/chesterton110": {
+      "name": "No. 110 and the stepped terrace, High Street, Chesterton",
+      "targets": [
+        "w135698985",
+        "w135699003",
+        "w135698990"
+      ],
+      "context": [
+        "w1131185572",
+        "w944833469"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "Published with a 2012 transaction. Use only for surviving window and entrance arrangement, the three roof steps and positions of clipped boundaries supported by the mapped terrace and EA surface. Original camera behind the footway. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1673.58708,-1520.81103],
+        "view": [1680.8342471368198,-1512.5358521474702],
+        "heading": 138.78904,
+        "pitch": 0.02827,
+        "vfov": 42.03065,
+        "zoom": 1.9973581726803802,
+        "viewSize": [789,591],
+        "eyeHeight": 1.62,
+        "eyeY": 4.142578751359134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff9cfae81326ec11c1f1b8b8a842a5f9a9aee0fa94aac1be7483de13afbbb020",
+          "elevation": 2.5225787513591342
+        },
+        {
+          "version": "after",
+          "sha256": "ebc9db8321ca0d7c285ebd19ae5ac2bc033fc2e207ef6f39e042bdbff29dc1be",
+          "elevation": 2.5225787513591342,
+          "absoluteEye": 4.142578751359134
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "95 Chieftain Way",
+      "address": "95 Chieftain Way, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "windows": "Radcliffe & Rust, cover photograph. The broad house immediately west of the narrow end shares the buff brick and dark Juliet rails. The continuous upper panel follows the eaves."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "The first returns include a high point of about 11.5 m at the upper roof. The main eaves continue from No. 97."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The generic two-storey row omitted the upper windows and used alternating wall colours. The image is undated. Party stack locations, hedge lengths and rear openings are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-aa7f711b013e913f#streets-au/chief103"
+  ]
+}

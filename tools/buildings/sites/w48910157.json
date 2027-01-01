@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Kingsway Cambridge Lakes Golf Course",
+      "address": "19 Trumpington Road, Cambridge CB2 8FA",
+      "source": "https://www.geograph.org.uk/photo/1805340",
+      "windows": "Alan Murray-Rust, 4 April 2010. A single-storey clubhouse in warm brick. The high southern hip has three dark-framed groups of windows and a glazed entrance facing the course. The narrower link and store roof at the north end are lower."
+    },
+    {
+      "name": "Course side from the pond",
+      "address": "19 Trumpington Road, Cambridge CB2 8FA",
+      "source": "https://www.geograph.org.uk/photo/1045583",
+      "windows": "Mr Addlepated, 12 October 2008. The view across w174194834 shows the roof junctions, trees on the northern bank and a low double rail by the clubhouse. This is a historical reference for form, not current signs, vehicles or use."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The matched import showed a three-storey block. EA TL4055 heights over w48910157 support a single storey and the paired hips in the older photographs. Estimated ridges 6.16 m and 4.74 m with a 4.57 m connecting roof. Wall tints and openings on the parking and service sides are estimates. The camera at the pond is fitted from the roofline and the western bank.",
+    "The current operator lists pay and play with hire clubs. The UK Golf Federation lists coffee. Counters, hire sets, seats and finishes behind the closed glazing are an interpretation. Doors face the ends of w1214154704 and w1214154706. No old signs or prices are reproduced. https://www.kingswaygolfcentre.co.uk/cambridge/ and https://www.ukgolffederation.com/venues/12",
+    "The 2025 applications describe a separate single-storey building behind the clubhouse and indoor golf practice. The December 2026 footprint does not establish a completed addition. https://applications.greatercambridgeplanning.org/online-applications/applicationDetails.do?activeTab=summary&keyVal=SVJEFHDXL2N00 and https://plota.co.uk/application/q81w9gdv",
+    "The bank planting and low course rail are estimates. Tree positions use peaks in the EA 1 m composite, adjusted away from mapped water and paths. Crown widths, density of reeds, shrub lines, rail ends and present foliage remain uncertain. No change to course or parking access."
+  ],
+  "photoViews": [
+    "geograph-1045583#streets-t/lakesgolf",
+    "geograph-1045583#streets-t/lakesgolf-4x"
+  ]
+}

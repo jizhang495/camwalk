@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "North gable on Chatsworth Avenue",
+      "source": "https://www.onthemarket.com/details/16757992/",
+      "windows": "Cheffins shows a pale panel extending between the ground and first floor windows, two brick piers, a tiled gable and narrow doors under separate horizontal canopies. The side entries meet w1005437493 and w1005437494 off w1005437495."
+    },
+    {
+      "name": "Chatsworth Avenue, right-hand return in the July 2026 archive at No. 4",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d1058b2c-f420-4891-9d81-3737ba2a0361",
+      "windows": "The return view confirms two separate pale slab hoods across the passage, flush white panels and lower planting under the large window. Its opposite number is w1005437506. Address sequence and gable orientation are used because the listing pin is approximate."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "TL4060 sections along the pair show one ridge about 7.6 m above ground. The surveyed heights fall at the darker side passage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The listing pin and double path identify the pair. Fine joinery, rear windows and the colour of the farther door are estimated. The facing gable belongs to a separate pair."
+  ],
+  "photoViews": [
+    "ref-e09468ff2ecdad8e#streets-ak/chatside"
+  ]
+}

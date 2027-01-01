@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "13–24 Lilac Court",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Three storeys of buff flats with green bands between the tall windows and a recessed glazed stair behind each canopy."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9ef18f1a0/165415508/9ef18f1a0461f695ee4c0257ac5ac2df.jpeg",
+      "description": "Rightmove sales archive for No 21. Pale gault, green spandrels, two entrance doors and small trees."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7e06360dc/76903927/7e06360dcb5d0da1c67d40c5c8e205ae.jpg",
+      "description": "No 14 from the south. The green bands and intervening short windows repeat along the block."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    }
+  ],
+  "issues": [
+    "The baseline had two storeys and only one entrance. The 2019 surface confirms a flat roof at 7.9 m and the same two stair recesses as the block to the north.",
+    "Pollarded trees and shrubs are estimated from the sale views. Rear lights and the gated common stair are simplified. Access to the flats stays closed."
+  ],
+  "photoViews": [
+    "ref-0988fcd954a8d640#streets-al/lilac21"
+  ]
+}

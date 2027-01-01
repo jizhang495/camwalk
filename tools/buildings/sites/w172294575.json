@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue, likely No. 64",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "A detached house with a 10.7 m frontage and a narrower rear extension to the east. The Environment Agency composite gives 7.2 m and 9.8 m at eaves and ridge. High returns continue down the plot, unlike the shallow roof at No. 62."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Mapped frontage and Environment Agency 1 m profiles, December 2019. The nearest photos establish local roof, wall and window treatments. Exact openings, planting and garden finishes are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

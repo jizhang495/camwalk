@@ -1,0 +1,50 @@
+{
+  "id": "ref-31e6c95a908f8ef4",
+  "url": "https://capturingcambridge.org/chesterton-2/water-street/8-10-12-ferry-lane-water-street/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2021/05/Screenshot-2023-03-20-at-21.43.26.jpg"
+  ],
+  "photographer": "RGL",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "88fb2f45428fe2b25202430f33f2b6181bf70c4f25adbf592250e0de9a1b52b2",
+  "width": 992,
+  "height": 750,
+  "views": {
+    "streets-ay/ferrygable": {
+      "name": "Front gable and gardens looking back to High Street",
+      "targets": [
+        "w135977499",
+        "w135760633",
+        "w135760631"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The source credits RGL in 2023. Capture date unknown. Fit the two gable tips, white return, stepped roof and hedge line looking back towards High Street. House numbers in the historical account may differ from current numbering.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1851.954,-1554.284],
+        "view": [1842.3029960891317,-1559.5620795288066],
+        "heading": 298.674,
+        "pitch": 0.09471,
+        "vfov": 31.701,
+        "zoom": 2.702581846130188,
+        "viewSize": [992,750],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9452881989777104
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e00743ccba2a81974560fe3caba1f0b8282eb2928fae71d5261b681b35d46dc",
+          "elevation": 2.3252881989777103
+        },
+        {
+          "version": "after",
+          "sha256": "7388e753b599cca6a4c0741d69f1dadb49164fdbf33fe42b9d1811bc55165fe6",
+          "elevation": 2.3252881989777103,
+          "absoluteEye": 3.9452881989777104
+        }
+      ]
+    }
+  }
+}

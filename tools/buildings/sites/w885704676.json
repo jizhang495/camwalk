@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The open court at no. 30 establishes the warm brick and light window trim of the connected houses."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704676",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 28 Pearl Close. Keep the 5.3 m frontage, two flat-topped dormers and the shared ridge. The earlier streetscape lost the roof rooms.",
+    "TL4555 gives a ridge near 10.5 m. The joinery and placement of the door and guard rail are approximate."
+  ]
+}

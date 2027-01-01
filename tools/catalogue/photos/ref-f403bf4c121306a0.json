@@ -1,0 +1,56 @@
+{
+  "id": "ref-f403bf4c121306a0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ef8c744d-1047-46fd-a7b2-cd5ea5f2d478",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6f4d3610c/165469562/6f4d3610c9ed4f15e0fbedda8434271e.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "764bc6803915f40d8bf5b5df2ad5f33e31e331a904c912edeb861da44142040f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/unwin7": {
+      "name": "Unwin Square, west balconies and the row towards Chieftain Way",
+      "targets": [
+        "w721265458",
+        "w721265459",
+        "w721265460",
+        "w721265461"
+      ],
+      "context": [
+        "w23255060",
+        "w262206617"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Penultimate picture in the archive for No. 7. Check the apartment stair, the three dormers, the lamp column, low front walls and the open southern exit. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [19.771,-3422.188],
+        "view": [16.48301692517477,-3411.690897194956],
+        "heading": 197.392,
+        "pitch": 0.19478,
+        "rollDeg": 0,
+        "vfov": 45.596,
+        "zoom": 1.8255771512254944,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.4441007265746606,
+        "eyeY": 8.329
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48be7c7f7cb02bb7a1a72def06d254178108e12ccbc1e1c3742e31bef311bef0",
+          "elevation": 6.88489927342534,
+          "absoluteEye": 8.329
+        },
+        {
+          "version": "after",
+          "sha256": "083830d50d44ffdf6526fb42d62908fcd7e6ca39fb56d76d595331e607e0e27f",
+          "elevation": 6.88489927342534,
+          "absoluteEye": 8.329
+        }
+      ]
+    }
+  }
+}

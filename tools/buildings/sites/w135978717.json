@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7658882",
+      "photographer": "David Smith",
+      "date": "2023-09-14",
+      "description": "The west half of the red brick pair under the hipped roof, with the low boundary beside the pavement. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original full-height gable rose above the adjoining roof and the green doorway faced the wrong end of the garden. The street view shows a hipped west end and the entrance under the narrow left window.",
+    "West half of the eastern pair. The mapped footprint has no accepted height fit. Environment Agency TL4555 roof samples and the continuous ridge in the street photograph support using the same eaves and ridge as w430102241.",
+    "The ground window has a top light above the main casements. Its open position in the photograph may be temporary. Plant sizes and the back elevation are estimates. The house remains private."
+  ],
+  "photoViews": [
+    "geograph-7658882#streets-ae/waterstreet",
+    "geograph-7658882#streets-ae/waterstreet-4x"
+  ]
+}

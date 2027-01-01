@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Clark & Son Butchers",
+      "address": "36 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://www.openstreetmap.org/way/174752209",
+      "windows": "The shop faces Grantchester Street. A narrow glazed entrance sits to the right of the broad display. The red brick return on Chedworth Street has a much smaller window and a rainwater pipe."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5681762",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "The shop under its previous operator, seen over the junction from Grantchester Street. The red brick gable, end of the slate roof, roller and window positions are the useful controls. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Compared the gable, openings and canopy at street scale and 4× with the 2018 photograph. The roof shows less slate along Chedworth Street and the canopy is brighter in game. The closed display has a clear view to the counter and tiled wall.",
+    "The 2018 photograph shows Cousins. The OpenStreetMap shop check of 10 September 2026 and https://theukbusinessdirectory.com/newnham/shops/clark-and-son-butchers/ identify Clark & Son at this address. The old green name, pavement signs and greengrocery displays are omitted. No clear post-refit photo was available, so sign style and retention of the striped awning are estimates.",
+    "The generic model had three floors and a shop on the rear lane. The photograph and the 2022 Environment Agency 1 m survey support one gabled shop with a much lower store. The rear roof, service door and depth of the main pitch are approximate.",
+    "The chilled case, till, tiled prep wall and trays represent a working butcher’s shop. Their layout is inferred. The glazed doors stay closed and the pavement stays clear."
+  ],
+  "photoViews": [
+    "commons-140152701#streets-p/newnham-butcher",
+    "commons-140152701#streets-p/newnham-butcher-4x",
+    "geograph-6458193#streets-ao/newnham-grantchester-east"
+  ]
+}

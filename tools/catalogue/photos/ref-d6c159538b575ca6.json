@@ -1,0 +1,51 @@
+{
+  "id": "ref-d6c159538b575ca6",
+  "url": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=24",
+  "aliases": [
+    "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc55438c4203f1bc25f8ca36547b898af2775bad6238f54687137c3d1c666ada",
+  "width": 626,
+  "height": 464,
+  "views": {
+    "streets-aq/maltingscourt": {
+      "name": "High Street, Chesterton, converted maltings courtyard",
+      "targets": [
+        "w131306512"
+      ],
+      "context": [
+        "w131306531",
+        "w58535225"
+      ],
+      "cameraBlock": "B329",
+      "fit": "estimated",
+      "note": "2009 publication, undated photograph. Nos. 1, 5 and 6 in later listings confirm the conversion. Use the wider view for the relative scale of the courtyard roofs and the return of the wing. Extracted from page 24 at 2360 px tall, x832 y201 width626 height464. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1440.15437,-1463.15592],
+        "view": [1438.407668717857,-1474.0163543665876],
+        "heading": 350.86327,
+        "pitch": 0.11926,
+        "vfov": 36.89736,
+        "zoom": 2.300143353335763,
+        "viewSize": [1252,928],
+        "eyeHeight": 1.62,
+        "eyeY": 4.491395635450184
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c37edcb77812d34ac19bcbd744309c3341384cb533f31a3112d771cddc4f8db",
+          "elevation": 2.8713956354501837
+        },
+        {
+          "version": "after",
+          "sha256": "3b5525f2f82a2a7b0c8e775ec071953e505a2f9c471814767f055b3a463d58cc",
+          "elevation": 2.8713956354501837,
+          "absoluteEye": 4.491395635450184
+        }
+      ]
+    }
+  }
+}

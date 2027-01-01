@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10 Unwin Square",
+      "address": "10 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0af3dda5-f9f4-4b9c-ba2e-43d8b2b4f9d9",
+      "windows": "The 22 May 2020 view shows the red door beside the recessed white entrance to the flats. Note the dark timber apron and the low brick wall. The view for No. 12 confirms the dormer, solar panels and cornice line."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. Samples adjacent to the flats reach their higher roof line. Follow the neighbouring ridge at approximately 9.3 m."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93d17ac5-23f8-45fc-b48d-7fdb1b1cc926",
+      "description": "Rightmove archive, No. 12. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The first comparison left the garden wall smooth. It now uses the same buff stock courses as the house. The outer footway on w23255060 follows the herringbone pattern in the foreground. The tactile tiles are omitted and the planted border is approximate.",
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Set the junction with the stair and the shortened front wall from the two oblique views. The rear openings are estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-2db9ef59bf91de3c#streets-ax/unwin4",
+    "ref-438970f720b0b240#streets-ax/unwin10",
+    "ref-8e7c41eed19ccfa8#streets-ax/unwin12"
+  ]
+}

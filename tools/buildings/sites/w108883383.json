@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gabled house beside Mill Way",
+      "source": "https://www.geograph.org.uk/photo/6829493",
+      "windows": "The two white casements nearest the stack stand in shallow brick arches. Ivy climbs between them and covers much of the gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6829493",
+      "description": "David Howard, 2 May 2021. Looking west across Mill Way at the gravel fork. The gable of the house stands to the left, with the low dark barn straight ahead."
+    }
+  ],
+  "issues": [
+    "The earlier red brick house has a broad hip and a front door overlooking the fork. The photograph shows a buff gable with an end stack, white casements and ivy instead. The large tree frames the left edge of the drive.",
+    "The mapped walls differ slightly from the roof positions on the Environment Agency surface. The gables and gravel fork retain their mapped relationship. The street trees hide part of the house.",
+    "The lane side and stack are visible in the photograph. Window spacing along Mill Way, the small rear lean-to and the private entrance are estimates.",
+    "The lane remains open. No interior access or separate address is inferred from the sign by the hedge."
+  ],
+  "photoViews": [
+    "geograph-6829493#streets-aw/grantbarnway"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-e9d09fdc37ab4f38",
+  "url": "https://www.rightmove.co.uk/house-prices/details/decc614f-0d23-4f00-9d20-e419b851c57e",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "43239951b04e03c374f48236e1d42708ff693ee0b01056dcf98b13953c5a0d78",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-al/tav44": {
+      "name": "Tavistock Road, return to the blue garage",
+      "targets": [
+        "w163036855",
+        "w190443590"
+      ],
+      "context": [
+        "w4076114"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "2023 marketing series. Check the low roof, garage and dormer and canopy. Temporary planting is excluded. Historical geometry and finishes only. Camera and lens estimated from corners, eaves and ridge. Local comparison only. Rightmove public listing archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-696.942,-2272.195],
+        "view": [-686.0058840459324,-2271.0112061669415],
+        "heading": 96.178,
+        "pitch": 0.04063,
+        "rollDeg": 0,
+        "vfov": 45.819,
+        "zoom": 1.8156774763187153,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6023935400247566,
+        "eyeY": 12.035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ed94071c1441114f304edfc7ce092bafb467f6646148acffc88450508e346f4",
+          "elevation": 10.432606459975243,
+          "absoluteEye": 12.035
+        },
+        {
+          "version": "after",
+          "sha256": "1fdd6a6b9dabc061a29103034bb37e22cd8962bdcfa9c7d1225fa6343c8ed8ba",
+          "elevation": 10.432606459975243,
+          "absoluteEye": 12.035
+        }
+      ]
+    }
+  }
+}

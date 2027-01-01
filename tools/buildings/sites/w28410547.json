@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/26b21366-9d78-416f-97da-4e7284192901",
+      "description": "Rightmove archive for 17 Highworth Avenue, listed September 2021 to May 2022. The image has conflicting 2016 and 2021 metadata. Only the pale side wall and dark roof edge of the next pair appear at the right, above the van."
+    }
+  ],
+  "issues": [
+    "The shared outline at 19–21 Highworth Avenue is divided at the midline with a lower return following its long western extension. The Environment Agency 2022 samples are 6.1 m and 8.4 m. The door arrangement, projecting bays and garden treatments use neighbouring proportions. Direct front evidence is still needed."
+  ]
+}

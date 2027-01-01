@@ -1,0 +1,49 @@
+{
+  "id": "ref-5e1cf9cd5cf09303",
+  "url": "https://www.rightmove.co.uk/house-prices/details/33cddadd-61be-4c89-b0f8-74d53c4bd293",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/987203c08/164949164/987203c0872653bcdfd360bff4c1b1ee.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "00e5deb4b18f5f4108a9dd84893b3737c88b474afaba449db0c50ddf0ddfe561",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-al/milton-105": {
+      "name": "The arched entrances and curved bays south of the Milton Road parade",
+      "targets": [
+        "w166364349",
+        "w176778425",
+        "w176778428"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Front corners of 105, arch apex and receding corners towards the mock-Tudor shops. The estate listing has corrected verticals. Both plotting and lens fit are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1022.325,-1722.958],
+        "view": [1021.9148205694604,-1733.9503497412866],
+        "heading": 357.863,
+        "pitch": 0.0698,
+        "vfov": 56.276,
+        "zoom": 1.4347846755025417,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.162220560610296
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "994bc1ad7f8c06f9dbab279a0f4f9068d21f2cdabf1f3b712e4b40636af74fd8",
+          "elevation": 4.542220560610296
+        },
+        {
+          "version": "after",
+          "sha256": "15745744828e0e0921b0b062cfad64c386cdcc8b870768b8d08b579639953b6a",
+          "elevation": 4.542220560610296,
+          "absoluteEye": 6.162220560610296
+        }
+      ]
+    }
+  }
+}

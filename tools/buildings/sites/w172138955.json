@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "27 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "A tall canted bay has light casements above and below a band of hanging tile. The tall stair light and a wider pair of windows follow the return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 27 Sedley Taylor Road. Undated archived lead image listed beside the 30 Jan 1998 transaction. The archive image shows a two-storey bay with hanging tiles, dark roof, exposed brick gable, tall stair window and pale gravel drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "The archived brick gable lines up with the high strip on the 2022 survey. Keep the bay and tall stair glazing there. The lower end of the roof, exact doorway and garage are estimates."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "geograph-5713024",
+  "url": "https://www.geograph.org.uk/photo/5713024",
+  "photographer": "John Sutton",
+  "date": "2018-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9cbe62cc48d43803fc514064aa1f1915d5dde5e0db6bd9dae5ff93f5d363076c",
+  "download": "https://s0.geograph.org.uk/geophotos/05/71/30/5713024_fdad5c69.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-y/arburycourt": {
+      "name": "Arbury Court, looking across the square from Budgens",
+      "targets": [
+        "w160135092",
+        "w160135083"
+      ],
+      "cameraBlock": "B245-S5",
+      "fit": "estimated",
+      "note": "Public square looking southwest in March 2018. The later council photograph supersedes this view for the west entrance and confirms the Budgens shop. Check current operators independently. Temporary displays and superseded signs omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [738.331,-2324.04],
+        "view": [729.0985199546669,-2318.059923728536],
+        "heading": 237.068,
+        "pitch": 0.0986,
+        "vfov": 39.109,
+        "zoom": 2.160331774906209,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 9.465162880033255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97702f07650677576b89b9c9b311faa9d6df42ca71512a53eabff57afe78c02e",
+          "elevation": 7.8451628800332545
+        },
+        {
+          "version": "after",
+          "sha256": "9467f3bdc9f7714d14a30f20678c016f33192aa54687458345a0c09c2887eece",
+          "elevation": 7.845162880033254,
+          "absoluteEye": 9.465162880033255
+        }
+      ]
+    },
+    "streets-y/arburycourt-4x": {
+      "name": "Arbury Court, looking across the square from Budgens · 4×",
+      "targets": [
+        "w160135092",
+        "w160135083"
+      ],
+      "cameraBlock": "B245-S5",
+      "status": "Zoom control",
+      "note": "Detail from the same viewpoint.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [738.331,-2324.04],
+        "view": [729.2450007912925,-2317.839627561237],
+        "heading": 235.69,
+        "pitch": 0.073,
+        "vfov": 13.2,
+        "zoom": 6.631813377135963,
+        "viewSize": [960,768],
+        "eyeHeight": 1.62,
+        "eyeY": 9.465162880033255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "41b8500a2aeb2ef93ae28f6f83b8c07bf63950c9d81e46400799e80f9cf77759",
+          "elevation": 7.8451628800332545
+        },
+        {
+          "version": "after",
+          "sha256": "728dea778a4d9d42a2e05980a1916bd4ca63f7aeab19164829c757570fb71c57",
+          "elevation": 7.845162880033254,
+          "absoluteEye": 9.465162880033255
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "10 Carlton Way",
+      "address": "10 Carlton Way, Cambridge CB4 2BZ",
+      "source": "https://www.openstreetmap.org/way/137012799",
+      "windows": "The December 2026 outline spans about 8.7 m along the frontage. The projecting north half is about five metres ahead of the recessed door. The hips meet over an L-shaped plan. A broad front garden and the ash stand beside the garage drive."
+    },
+    {
+      "name": "10 Carlton Way roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 105 last returns above terrain within the mapped outline is 6.9 m. The main ridge is estimated at 7.4 m."
+    },
+    {
+      "name": "Site plan and shared drive",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030806/Agenda/C030549OP%2010%20Carlton%20Way.pdf#page=1",
+      "windows": "Cambridge City Council, August 2003, section 1. Carlton Court has garaging behind the flats beside the boundary with 10 Carlton Way."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20060427/Agenda/Item%207.2%20-%20060210OUT%2010%20Carlton%20Way%2C%20Cambridge.pdf#page=1",
+      "description": "Cambridge City Council report 06/0210/OUT, 27 April 2006. Site description of 10 Carlton Way and the shared drive to Carlton Court."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bz.html",
+      "description": "Rightmove sale archive, 16 Carlton Way. Photograph date unknown. Front gable, warm stock brick, white casements, an entrance under a shallow flat canopy, green garage door and paved front."
+    }
+  ],
+  "issues": [
+    "Window positions, materials and planting are estimated from the nearby street photographs. The house numbers follow the sequence from the council description at No. 10. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

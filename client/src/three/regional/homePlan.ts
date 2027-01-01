@@ -517,7 +517,7 @@ function nearestPart(b: Feature, street: Feature, { byName }: Roads) {
 
 const finish =
     /^(?:(?:brick|gault)(?::#[0-9a-f]{6}(?::#[0-9a-f]{6}(?::(?:0(?:\.\d+)?|1(?:\.0+)?))?)?)?|(?:portland|flint|render|dash|tile|board|plank|painted|zinc)(?::#[0-9a-f]{6})?)$/i,
-  covering = /^(plain|concrete|pantile|slate|felt|zinc)(:#[0-9a-f]{6})?$/i,
+  covering = /^(plain|agedClay|concrete|pantile|slate|felt|zinc)(:#[0-9a-f]{6})?$/i,
   hex = /^#[0-9a-f]{6}$/i
 // Street files are written by hand. Name the building in every complaint.
 function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeRow, change: HomeChange = {}) {
@@ -1306,8 +1306,19 @@ function roofs(plans: Draft[]) {
         planes.push(hip(i, slope, start))
       })
     } else {
-      const slope = rise / ((east - west) / 2)
-      planes.push([slope, 0, eaves - slope * west], [-slope, 0, eaves + slope * east])
+      // A flat entrance wing can share the front wall. The single
+      // transverse gable spans only the part under the pitched roof.
+      const { side } = options
+      const separate =
+        first === last &&
+        options.ridges === 'across' &&
+        options.main &&
+        typeof side === 'object' &&
+        'roof' in side &&
+        side.roof === 'flat'
+      const { u0, u1 } = separate ? bounds(first.main.ring) : { u0: west, u1: east }
+      const slope = rise / ((u1 - u0) / 2)
+      planes.push([slope, 0, eaves - slope * u0], [-slope, 0, eaves + slope * u1])
       const ends = [roof(first, 0), roof(first, 1)]
       const steep = Math.max(slope, rise / (depth * 0.48))
       ends.forEach((e, i) => {
@@ -1399,16 +1410,21 @@ export const longest = (block: Block, face: Edge['face']) => {
   const long = ({ p, q }: Edge) => Math.hypot(q[0] - p[0], q[1] - p[1])
   return block.edges.filter((e) => e.face === face).sort((a, b) => long(b) - long(a))[0] as Edge | undefined
 }
-/** Bays on the end walls and the rear wall, each with its centre along that wall. */
-export const endBays = ({ options, main }: HomePlan): { edge: Edge; bay: PlacedBay }[] =>
-  (['left', 'right', 'rear'] as const).flatMap((face) => {
-    const bay = options.walls?.[face]?.bay,
-      edge = longest(main, face)
-    if (!bay || !edge) return []
-    const long = Math.hypot(edge.q[0] - edge.p[0], edge.q[1] - edge.p[1])
-    const whole = fullBay(options.bay, bay)
-    return [{ edge, bay: { ...whole, centre: (whole.at ?? 0.5) * long } }]
-  })
+/** A named wall's bay is measured along that wall, including on a projecting front wing. */
+export function endBays({ options, main, wings }: HomePlan) {
+  const bays: { edge: Edge; bay: PlacedBay; eaves?: number }[] = []
+  function add(block: Block, face: Edge['face'], bay?: Partial<Bay>) {
+    if (!bay) return
+    const edge = longest(block, face)
+    if (!edge) return
+    const whole = fullBay(block === main ? options.bay : undefined, bay)
+    const centre = (whole.at ?? 0.5) * lengthOf(edge)
+    bays.push({ edge, bay: { ...whole, centre }, eaves: block.wing?.eaves })
+  }
+  for (const face of ['left', 'right', 'rear'] as const) add(main, face, options.walls?.[face]?.bay)
+  for (const part of wings) if (part.place === 'front') add(part, 'front', part.wing?.walls?.front?.bay)
+  return bays
+}
 
 export const lengthOf = ({ p, q }: Pick<Edge, 'p' | 'q'>) => Math.hypot(q[0] - p[0], q[1] - p[1])
 /** Something stands against this part of the wall. X runs along the edge. */
@@ -2037,13 +2053,13 @@ export function homeSolids(p: HomePlan) {
       2.6
     )
   )
-  for (const { edge, bay } of endBays(p)) {
+  for (const [i, { edge, bay }] of endBays(p).entries()) {
     const { p: a, q: b } = edge
     const long = Math.hypot(b[0] - a[0], b[1] - a[1])
     const du = (b[0] - a[0]) / long,
       dv = (b[1] - a[1]) / long
     guard(
-      'bay-' + edge.face,
+      edge.face === 'front' ? 'bay-wing-' + i : 'bay-' + edge.face,
       bayRing(bay, bay.centre).map(([t, out]): Vec2 => [a[0] + t * du + out * dv, a[1] + t * dv - out * du]),
       2.6
     )

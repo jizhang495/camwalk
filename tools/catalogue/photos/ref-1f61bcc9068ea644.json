@@ -1,0 +1,47 @@
+{
+  "id": "ref-1f61bcc9068ea644",
+  "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2025/09/astro2.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6b6acd043e5a1c9c4201b98e95c67bff0ca68132be351ae122caa19e2886e45a",
+  "width": 2400,
+  "height": 1800,
+  "views": {
+    "streets-u/opastro": {
+      "name": "Orchard Park · Sports Pavilion and artificial pitch",
+      "targets": [
+        "w262226522",
+        "w262264245",
+        "w191274827"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "High view aligned to pitch corners and roof. Council gallery https://www.orchardpark.gov.uk/sports-facilities/ . XMP metadata date August 2018 predates the 2026 padel courts.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-196.166,-3370.792],
+        "view": [-185.1724421408622,-3370.4155885259593],
+        "heading": 91.961,
+        "pitch": -0.92586,
+        "vfov": 55.828,
+        "zoom": 1.448372589790261,
+        "viewSize": [1200,900],
+        "eyeHeight": 46.031151477217676,
+        "eyeY": 53.543
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3aa646913029f11c84ee175c06ef9d96ad5a0602527d67b2d6c4dd68515e92e4",
+          "elevation": 7.511848522782326,
+          "absoluteEye": 53.543
+        },
+        {
+          "version": "after",
+          "sha256": "3b46d69dc26aa2dd5a2de6e775d31e0b1c7dd639e1d3eb22781087c9f46306ed",
+          "elevation": 7.511848522782326,
+          "absoluteEye": 53.543
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "commons-14553182",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Old_Stores_-_geograph.org.uk_-_649125.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/649125"
+  ],
+  "page": 14553182,
+  "photographer": "Mr Addlepated",
+  "date": "2007-12-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2cb73eac28fc57861114f88722d1ee25b446abecd0aeeb90f40c520223bb6a49",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/The_Old_Stores_-_geograph.org.uk_-_649125.jpg",
+  "width": 640,
+  "height": 473,
+  "views": {
+    "streets-q/stores": {
+      "name": "The Old Stores at 5 High Street, Grantchester",
+      "targets": [
+        "w179316451"
+      ],
+      "cameraBlock": "B803",
+      "fit": "historical",
+      "note": "Across High Street facing the west front. Fit the stepped eaves, right gable crown, retained display-window heads and central door. The 2007 photograph gives historical proportions only. Cross-check the 1 m height returns and mapped residential use. Keep the house private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1656.534,2573.281],
+        "view": [-1645.5378350412861,2572.9905586104715],
+        "heading": 88.487,
+        "pitch": 0.11125,
+        "vfov": 37.4366,
+        "zoom": 2.2645879573396432,
+        "viewSize": [1024,757],
+        "eyeHeight": 1.62,
+        "eyeY": 13.104512134432795
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9233068b43c50a614b46f00c9d542ca801f93ffeeedf0472e19d28885bdaaa01",
+          "elevation": 11.484512134432794
+        },
+        {
+          "version": "after",
+          "sha256": "33a6e07b7e8b73e701e62d1ddb8119ab8ee73f9df2dde166acfc3561c071cf45",
+          "elevation": 11.484515591502191,
+          "absoluteEye": 13.104512134432795
+        }
+      ]
+    },
+    "streets-q/stores-4x": {
+      "name": "The Old Stores at 5 High Street, Grantchester · 4×",
+      "targets": [
+        "w179316451"
+      ],
+      "cameraBlock": "B803",
+      "status": "Zoom control",
+      "note": "Same footing, centred on the right gable’s tracery, old display window and upper lights. Historical joinery reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1656.534,2573.281],
+        "view": [-1645.7605290365589,2575.5018834728294],
+        "heading": 101.648,
+        "pitch": 0.04521,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,757],
+        "eyeHeight": 1.62,
+        "eyeY": 13.104512134432795
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee8fe05fde88cc1fbab42c9b7ae44afc60e1273f975d69002ded01685dad4979",
+          "elevation": 11.484512134432794
+        },
+        {
+          "version": "after",
+          "sha256": "c82795c9a1c54b9f4715872513ad985a56c51d33d893ef52d85f27b61819c98c",
+          "elevation": 11.484515591502191,
+          "absoluteEye": 13.104512134432795
+        }
+      ]
+    }
+  }
+}

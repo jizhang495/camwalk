@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The close view of no. 30 is the material reference for this run of five townhouses."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704677",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    },
+    {
+      "url": "https://rentberry.com/gb/townhouses/171910012-four-br-27-pearl-close-cambridge-cb4-1qd-united-kingdom",
+      "description": "2026 letting particulars. The house has allocated parking and French doors at the garden."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 27 Pearl Close. Align the roof with no. 28 and continue the tall doors, white window bars and projecting stone sills across the frontage.",
+    "A description of no. 27 supports the residential use, side parking and garden doors. The exact door side, front railings and loft windows are inferred."
+  ]
+}

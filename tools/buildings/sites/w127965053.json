@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Pianoforte Centre",
+      "address": "10–12 Kings Hedges Road, Cambridge CB4 2PA",
+      "source": "https://cambridgepianos.co.uk/contact-us/",
+      "windows": "A single glazed entrance under a flat canopy separates the three-card showroom display from two smaller windows. White render, the barred side gate, twin upper windows and lower red-tiled gable follow the operator's photograph. The file path suggests an October 2025 upload. It was still shown in December 2026, capture date unknown. https://cambridgepianos.co.uk/wp-content/uploads/2025/10/Cambridge-Piano-Showroom-v2.jpg"
+    }
+  ],
+  "issues": [
+    "The operator identifies a working showroom and workshop at Nos. 10–12. The planning report concerning replacement of No. 8 describes an adjoining site. https://democracy.cambridge.gov.uk/documents/s54709/2002954FUL%20-%20Report.pdf",
+    "The Music Gallery opened in 1992. Its lettering survives in the reference view, but the business subsequently refocused on pianos. Treat the two fascias as a single shop. The current lettering on the lower gable is less certain. https://cambridgepianos.co.uk/about-us/",
+    "The shop remains closed to players. The catalogue confirms grands, uprights and printed stock. Their positions behind the windows, lighting and room depth are estimates. The workshop at the back is a shell. https://cambridgepianos.co.uk/store/",
+    "The 1 m Environment Agency returns support a separate low workshop roof and higher hip behind the little gable. Ridge alignment follows the mapped footprint. The rear service openings and extent of the red block paving are estimated.",
+    "First returns behind the workshop reach 16.94 m over a crown about 8 m across. Section 8.41 of the neighbouring planning report records a protected silver birch at 1 Lovell Road. The measured crown projects to the right of the one in the shop photograph, so the exact tree and species are uncertain. https://democracy.cambridge.gov.uk/documents/s54709/2002954FUL%20-%20Report.pdf#page=14"
+  ],
+  "photoViews": [
+    "ref-dfbc2a54b3c9e5b4#streets-y/pianoforte",
+    "ref-dfbc2a54b3c9e5b4#streets-y/pianoforte-4x"
+  ]
+}

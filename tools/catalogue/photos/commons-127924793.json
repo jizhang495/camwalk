@@ -1,0 +1,86 @@
+{
+  "id": "commons-127924793",
+  "url": "https://commons.wikimedia.org/wiki/File:Sunday-morning_walkers_nearing_Grantchester_-_geograph.org.uk_-_4299953.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4299953"
+  ],
+  "page": 127924793,
+  "photographer": "John Sutton",
+  "date": "2015-01-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1ab2773f79fc5594f452c46cddeb18b809dd5534fa6ce577849e4bfe007ea668",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/26/Sunday-morning_walkers_nearing_Grantchester_-_geograph.org.uk_-_4299953.jpg",
+  "width": 1024,
+  "height": 731,
+  "views": {
+    "grantchester-2/grantwalkers": {
+      "name": "Grantchester Meadows, the walk towards Cambridge",
+      "targets": [
+        "w4159699"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "North-northeast along the surfaced path. Fit the vanishing point, left hedge and open slope towards the river. This winter photograph was chosen for pedestrian spacing. Later 2023 photographs confirm walkers and cyclists on this route. Weather, walker numbers and timing are illustrative. Visitors keep to one side of the shared path.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1415.3,2620.1],
+        "view": [-1410.5384016032754,2610.183993711765],
+        "heading": 25.65,
+        "pitch": 0.025,
+        "vfov": 47.585,
+        "zoom": 1.7403801441757083,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.62,
+        "eyeY": 11.131544860601426
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a90e21992e4fc8e8a468e59c8e8b49e416dac8c0378addde36ec15e4591b6d9",
+          "elevation": 9.511544860601425
+        },
+        {
+          "version": "after",
+          "sha256": "b6bd32d63ba32baeb429b4e653b3460f2fc736cd3b15e148c4a959a57103b7bc",
+          "elevation": 9.511542476415642,
+          "absoluteEye": 11.131544860601426
+        }
+      ]
+    },
+    "grantchester-2/grantwalkers-4x": {
+      "name": "Grantchester Meadows, the walk towards Cambridge · 4×",
+      "targets": [
+        "w4159699"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same station. Check the staggered walkers against the path and west hedgerow. The fog, frost and dog walker off the path are outside this comparison.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1415.3,2620.1],
+        "view": [-1414.2648085534963,2609.148818389366],
+        "heading": 5.4,
+        "pitch": -0.075,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.62,
+        "eyeY": 11.131544860601426
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7fe3f984a3aa408d9a83cfe21ea4fa261bd73e00a0d9efd78ef3c0ee425b55c8",
+          "elevation": 9.511544860601425
+        },
+        {
+          "version": "after",
+          "sha256": "8fac819301d4d9deaf43535f4c610cf3c17382ea243e3de0ed4137765d2125f0",
+          "elevation": 9.511542476415642,
+          "absoluteEye": 11.131544860601426
+        }
+      ]
+    }
+  }
+}

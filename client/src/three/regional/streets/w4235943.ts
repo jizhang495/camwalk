@@ -1,7 +1,7 @@
 import type { StreetStudy } from '../streetStudies'
 
 // Mander Way, a close of buff brick homes off Mowbray Road, late twentieth
-// century by its look. It lies about 150 m beyond the walk.
+// century by its look.
 //
 // Roofs, garages and the large porch come from the Environment Agency 1 m height
 // survey flown on 11 December 2019. The bands, brown frames and tiled roofs are in
@@ -40,12 +40,14 @@ export default {
         // The south strip is a tiled garage.
         ['w177303730', 'R', { edge: 4, main: [-1, 4.2], side: [2.4, 3.7, 'gable'] }],
         // Brick porch with the door in its south side, under a steep tiled roof of
-        // its own. Its gable to the road has dark timbers on cream.
+        // its own. Its gable to the road has dark timbers on cream. Keep the
+        // metre-wide path beside the porch, in the gap to the next house.
         [
           'w177303726',
           'L',
           {
             edge: 0,
+            door: -0.19,
             porch: 'none',
             add: [
               {

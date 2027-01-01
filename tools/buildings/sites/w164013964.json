@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "202 Gilbert Road",
+      "address": "202 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013964",
+      "windows": "The 16 December 2026 mapped outline spans about 7.5 m along the frontage. East half of the pair with 204. Follow the step at the rear with a lower roof, then face the hard standing with a low canted bay and glazed porch."
+    },
+    {
+      "name": "202 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 79 last returns above terrain inside the footprint is 7.9 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 8.3 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/U9aGovO7Q0ypA39-COPW9A.pdf#page=1",
+      "description": "Redmayne Arnold & Harris particulars for 202 Gilbert Road, undated. Lower white bay, red-brown brick, glazed entrance and hard standing."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7000154",
+      "photographer": "David Howard",
+      "date": "2021-10-24",
+      "description": "Street comparison at 207–209 on the other side of Gilbert Road. A shared tiled hip covers a red brick pair with canted bays, pale aprons and high transoms."
+    }
+  ],
+  "issues": [
+    "The agency view is undated. The side garage is hard to separate from its neighbour in the height returns. The garden layout and rear openings are estimated. Private interior remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

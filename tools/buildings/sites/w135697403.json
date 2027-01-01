@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17744355/",
+      "description": "Bush & Co, undated. The nearby Grayling Close row illustrates buff brick, broad casements and light trim. Used as a local comparison only."
+    }
+  ],
+  "issues": [
+    "The short frontage and higher roof separate this group from the tile-hung houses to the west. The position of the right canopy, light stock bricks and pane divisions are estimates.",
+    "The five taller houses face the pedestrian link. The shallow ridges step back along the building line. Roof heights use the Environment Agency 1 m surface and terrain models for TL4555. No direct view of this frontage was available. The house remains closed."
+  ]
+}

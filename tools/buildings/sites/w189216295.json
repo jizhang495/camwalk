@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Courtney Way, northern half of the stepped pair",
+      "source": "https://www.geograph.org.uk/photo/2855610",
+      "windows": "The front steps back 1.3 m at the outer end. The surveyed roof reaches 8.4 m and joins the adjacent hip. The hipped red tiles and stack are informed by the distant paired roofs in the street photograph."
+    }
+  ],
+  "issues": [
+    "The exact opening pattern is obscured by the nearer houses. Finish and joinery are estimated from neighbouring bays."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2855610",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Looking north-east towards Castle School. The semi-detached houses are partly obscured by trees and parked cars. The photograph informs surviving details of the row."
+    }
+  ],
+  "photoViews": [
+    "geograph-2855610#streets-aj/courtneyway",
+    "geograph-2855610#streets-aj/courtneyway-4x"
+  ]
+}

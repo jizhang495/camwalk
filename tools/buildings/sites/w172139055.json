@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "14 Sedley Taylor Road",
+      "source": "https://media.onthemarket.com/properties/1565293/doc_1_0.pdf",
+      "windows": "The steep east gable carries an attic light and pale panels above warm brick. A capped bow window stands next to the garage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/1565293/doc_1_0.pdf",
+      "description": "Savills, 14 Sedley Taylor Road. The brochure describes a combination of red brick and painted render, clay tiles, timber windows, a loft conversion, a garage and a broad gravel drive."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070588.html",
+      "date": "2000-04-07",
+      "description": "The 2000 photograph records the gable, attic light, corner quoins, capped bay and garage in the main range. The entrance is recessed under the side roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "A grey hipped roof previously concealed the tall gable. The archival photograph and the later description support its integral garage, render, red brick and tiles. The small porch, loft light, quoin spacing and gravel area are simplified."
+  ]
+}

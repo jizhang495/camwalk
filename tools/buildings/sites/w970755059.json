@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall cartshed, Maris Lane",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "The seven garage openings face the west court. The higher cross gable has a small round light. The wall on Maris Lane is mostly blank."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_1397_0515.jpg",
+      "date": "2015-05-15",
+      "photographer": "Andrew Roberts",
+      "description": "Trumpington Local History Group photograph of the Maris Lane frontage. The EXIF date is 15 May 2015. The banded brick piers and green doors give the spacing of the entrance."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the cartshed on the north of the west court from the gault ranges in the east courtyard and the later addition beside the lodge."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478099",
+      "description": "Historic England 1478099 records the half-hipped gables, banded arches, gated entrance and domestic use. The courtyard piers belong to the lodge entry."
+    }
+  ],
+  "issues": [
+    "The former broad windows missed the long hipped roof, higher cross gable and garage bays. The Environment Agency grid gives the two ridge heights and the direction of the range. The rear doors and oculus are estimated from the inventory.",
+    "The two stone-capped gate piers and their weathered leaves are drawn with w150902643. Keep the enclosed garage and this gate private. The separate service route w32861783 runs south of the shed."
+  ],
+  "photoViews": [
+    "ref-187eb101461b42c3#streets-av/ansteylodge",
+    "ref-187eb101461b42c3#streets-av/ansteylodge-4x"
+  ]
+}

@@ -113,9 +113,12 @@ function growBirch(k: Kit, [x, z]: Vec2, h: number) {
             bark[Math.min(2, j - 1)],
             8
           )
+      // Use slightly larger sprays above ten metres so a mature crown
+      // can span the measured width without a quadratic rise in leaf count.
+      const spray = Math.max(1, h / 10)
       const boughs = Math.round(9 + h * 1.5),
         middle = low + (h - low) * 0.42,
-        strings = (h * h * 9.5) / boughs
+        strings = (Math.min(h, 10) ** 2 * 9.5) / boughs
       for (let i = 0; i < boughs; i++) {
         const f = (i + 0.5) / boughs,
           a = i * 2.39996 + r(0.7),
@@ -147,7 +150,7 @@ function growBirch(k: Kit, [x, z]: Vec2, h: number) {
           const count = 3 + Math.floor(r(3))
           let y = end[1]
           for (let s = 0; s < count; s++) {
-            const size = 0.26 + r(0.11)
+            const size = (0.26 + r(0.11)) * spray
             if (y - size * 0.5 < low) break
             const p: V = [end[0] + r(0.2) - 0.1, y, end[2] + r(0.2) - 0.1]
             const deep = Math.min(1, Math.hypot(p[0] / wide, (y - middle) / (h - middle), p[2] / wide))

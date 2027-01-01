@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "7 Coton Road",
+      "address": "7 Coton Road, Grantchester, Cambridge CB3 9NH",
+      "source": "https://www.onthemarket.com/details/10354048/",
+      "windows": "A three-part lower window and two smaller windows above in painted brick, with dark reveals and a yellow door. A narrow rear addition follows the mapped wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2630718/doc_0_0.pdf#page=1",
+      "description": "Pocock & Shaw letting particulars for 5 Coton Road, created 7 December 2016. The undated front photograph shows three stacks over a shared shallow slate roof. Two narrow sash windows, a long path and a pale door identify the middle house."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/10354048/",
+      "description": "Savills, Cambridge, undated particulars for 7 Coton Road. The front garden view and description confirm the yellow entrance, triple window and end stack."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=12",
+      "description": "The 1999 South Cambridgeshire appraisal groups Nos. 3–7 with the thatched cottages on either side."
+    }
+  ],
+  "issues": [
+    "The earlier front door was at the west end and two large windows occupied the ground floor. The yellow door is beside No. 5, with one three-part window facing the planted garden.",
+    "The season and pruning of the flowering tree in front of No. 7 differ from the sale photograph. The precise roof over the rear extension and the boundaries behind it are uncertain.",
+    "The Environment Agency surface lies roughly two metres east and three metres south of both this terrace and the east end of Grant Cottages. Use the mapped fronts for alignment and the survey for the heights and roof pitch.",
+    "Window positions at the rear, the front wickets and the hedge heights are estimates. The doors and private gardens remain closed."
+  ],
+  "photoViews": [
+    "ref-6d4c583ea89679c8#streets-aq/grantcoton",
+    "ref-b455d6d91ee002e2#streets-aq/grantcotonend"
+  ]
+}

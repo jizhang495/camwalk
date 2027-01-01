@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Maltings, former Bell’s Corn Depot, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/cb4-1nq.html",
+      "windows": "White paired windows under shallow arches, dark canopies over pale blue doors and small roof lights along the inner court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-1nq.html",
+      "description": "Rightmove, CB4 1NQ. Undated listing photographs associated with the 2024 sale of No. 6, 2023 sale of No. 5 and 2012 sale of No. 1. Shared canopies, white side lights, red brick repairs, the surviving hoist arm and relative window positions."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=24",
+      "description": "Cambridge City Council, conservation area appraisal, 2009, Fig. 26. Overall view of both wings and the end gable from High Street."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=17",
+      "description": "Chesterton and Ferry Lane conservation area appraisal, May 2022, sections 4.4.8 and 4.4.10. Industrial character, segmental arches and plain clay tiles."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20060329/Agenda/Item%204.4%20-%20060162FUL%2041%20High%20Street%20East%20Chesterton.pdf",
+      "description": "Cambridge City Council, 06/0162/FUL, March 2006, 41 High Street. The site description gives the approximate lengths, widths and 7.3 m ridge."
+    }
+  ],
+  "issues": [
+    "The 1 m Environment Agency elevation surface, the outline and oblique photographs establish the roof junction. Positions of partly hidden windows and unphotographed doorways on the long wings are estimates. The court stays open and dwellings remain closed. The gate piers, low brick enclosure and path lighting are estimated from the older appraisal and recent listings. The roof position follows the surveyed footprint to protect the drive."
+  ],
+  "photoViews": [
+    "ref-d6c159538b575ca6#streets-aq/maltingscourt",
+    "ref-f52cea33782f9473#streets-aq/maltingssix"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 57 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26987087",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 57 Oak Tree Avenue. The first of four broad fronts on a shallow plan. Keep its return hip aligned with no. 59 and repeat the paired windows on both floors.",
+    "The 8.9 m frontage follows the adjoining three outlines. The entrance side, pickets and paved drive are estimates from the surrounding street."
+  ]
+}

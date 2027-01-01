@@ -1,13 +1,15 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
-      "name": "Stepped homes north of Norfolk Street, 5",
-      "address": "Norfolk Street, Cambridge",
-      "source": "https://www.openstreetmap.org/way/134385100",
-      "windows": "No photograph was found. The steps of the plan are mapped. The high front part and the long low roof follow the 2019 height survey."
+      "name": "Day 1",
+      "address": "20 Norfolk Street, Cambridge CB1 2LF",
+      "source": "https://ratings.food.gov.uk/business/1473429",
+      "windows": "The September 2023 inspection identifies Laxshan Day One at No. 20. The map extract records Day 1 with a 9 November 2026 opening-hours check (https://www.openstreetmap.org/node/821007683). The adjacent barber’s gallery (https://primebarberscambridge.co.uk/gallery/) shows the end of a dark blue board with white lettering. The grocery displays are based on the retail use and shelving visible in an oblique view at https://mynextdentist.co.uk/practice/norfolk-street-dental-practice."
     }
   ],
   "issues": [
-    "Materials, colours, doors and all windows are estimates by the type of about 1980. The name describes the building and is not an address."
+    "The stepped outline and high front with lower rear roof are retained. The pier, balcony and shop recess follow the neighbouring units in https://www.geograph.org.uk/photo/8298170. There is no matched photograph of this whole frontage. Sign proportions, joinery, produce and aisle layout are estimates.",
+    "The covered walk is open. The shop, display stands and flats are solid in play."
   ]
 }

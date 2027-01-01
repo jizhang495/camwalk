@@ -1,0 +1,20 @@
+{
+  "batch": "streets-o-later",
+  "note": "Additional development views outside the original draw. The first run used an in-progress checkout. The 2026 Clarendon Arms reference updates signage. The Jesus College field view records the photographed roof. The two closer pavilion views are controls. The photographer is unconfirmed and republication rights are unknown.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "d2cc66bd16fa3acd2e52758c9d68510e46b93d32",
+      "snapshotHead": "d2cc66bd16fa3acd2e52758c9d68510e46b93d32",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels.",
+      "timestamp": "2026-12-31T14:29:21.401Z",
+      "round": "619ed45f512f14890c8fb60bb3ad87a032342d704252159765ae1b707f2733ea"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:39:32.231Z",
+      "round": "6aeaa90e9f17b68008e54c4a1dd3610cc9804e5b09b55b4b72524c6f7c798086"
+    }
+  }
+}

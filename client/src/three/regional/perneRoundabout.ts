@@ -2,6 +2,7 @@ import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import { rigid, type Kit } from '../kit'
 import { bush, evergreen, laurel } from './newnhamPlanting'
+import { splitters, foot } from './places/plans/perneRoundabout'
 
 // Island of the Perne Road roundabout: a slope of white blocks with black
 // chevrons round a bed of clipped shrubs, and a yellow sign facing each road.
@@ -15,7 +16,6 @@ export const centre: Vec2 = [2399.95, 1910.45]
 export const radius = 6.45
 const kerb = 0.15,
   bed = 4.3,
-  foot = 0.12,
   top = 0.64
 const chevrons = 22,
   rows = 9
@@ -165,62 +165,12 @@ export function perneRoundabout(k: Kit) {
   }
 }
 
-// Kerbed islands between the two directions of each road, with a sign at both
-// ends. Those on Cherry Hinton Road leave a flush gap where the map has the
-// crossing. The other two are paved and have none. Lengths and widths are
-// estimated from the photographs.
-// https://www.geograph.org.uk/photo/4942413 (19 February 2016, west)
-// https://www.geograph.org.uk/photo/7371899 (31 December 2022, east)
-// https://www.geograph.org.uk/photo/7694202 (23 January 2024, Perne Road)
-// https://www.geograph.org.uk/photo/5244432 (1 October 2016, Mowbray Road)
-type Splitter = {
-  /** Middle of the end by the roundabout, and of the end facing traffic. */
-  near: Vec2
-  far: Vec2
-  wide: number
-  /** Metres from the near end to the flush gap, and its length. */
-  gap?: [from: number, long: number]
-  paved: string
-}
-const tarmac = 'asphalt:#8b8782',
-  brick = 'flags:#a3968a'
-export const splitters: Splitter[] = [
-  { near: [2385.95, 1909.07], far: [2379.65, 1907.52], wide: 1.3, gap: [1.7, 1.8], paved: tarmac },
-  { near: [2416.7, 1915.1], far: [2425.2, 1917.95], wide: 1.7, gap: [3.6, 2], paved: tarmac },
-  { near: [2402.55, 1896.1], far: [2403.67, 1891.2], wide: 1.6, paved: brick },
-  { near: [2395.45, 1926.1], far: [2393.6, 1932.1], wide: 1.5, paved: brick },
-]
-
 export function splitterIslands(k: Kit) {
-  for (const { near, far, wide, gap, paved } of splitters) {
-    const long = Math.hypot(far[0] - near[0], far[1] - near[1])
+  for (const { near, far, wide, gap, paved, parts, signs, yaw } of splitters) {
     const [x, z] = [(near[0] + far[0]) / 2, (near[1] + far[1]) / 2]
-    const outline = (from: number, to: number, inset: number): Vec2[] => {
-      const [a, b, w] = [from + inset, to - inset, wide / 2 - inset]
-      // Free ends are narrow. Ends at the gap are square.
-      const [c, d] = [from > 0 ? 0.06 : 0.42, to < long ? 0.06 : 0.42]
-      return [
-        [a, c - w],
-        [a, w - c],
-        [a + c, w],
-        [b - d, w],
-        [b, w - d],
-        [b, d - w],
-        [b - d, -w],
-        [a + c, -w],
-      ]
-    }
-    const parts = gap
-      ? [
-          [0, gap[0]],
-          [gap[0] + gap[1], long],
-        ]
-      : [[0, long]]
     rigid(k, k.ground(x, z), () =>
-      k.at(near[0], 0, near[1], Math.atan2(near[1] - far[1], far[0] - near[0]), () => {
-        for (const [from, to] of parts) {
-          const edge = outline(from, to, 0),
-            inner = outline(from, to, 0.13)
+      k.at(near[0], 0, near[1], yaw, () => {
+        for (const { edge, inner } of parts) {
           edge.forEach(([x0, z0], i) => {
             const j = (i + 1) % edge.length
             const [x1, z1] = edge[j]
@@ -249,11 +199,7 @@ export function splitterIslands(k: Kit) {
           ]
           k.convexGround(patch, 0.012, 'flags:#b8ae9b')
         }
-        for (const [s, yaw] of [
-          [0.75, -Math.PI / 2],
-          [long - 0.75, Math.PI / 2],
-        ])
-          k.at(s, foot, 0, yaw, () => keepLeft(k))
+        signs.forEach((s, i) => k.at(s, foot, 0, i ? Math.PI / 2 : -Math.PI / 2, () => keepLeft(k)))
       })
     )
   }

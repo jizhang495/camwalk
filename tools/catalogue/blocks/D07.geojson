@@ -295,6 +295,7 @@
     "type": "Feature",
     "id": "B429",
     "properties": {
+      "photoViews": ["commons-149951966#streets-t/abbey-lounge","commons-149951966#streets-t/abbey-lounge-4x","commons-159145724#streets-t/abbey-entry","commons-159145724#streets-t/abbey-entry-4x","commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x"],
       "name": "Whitehill Road · Coldham's Brook",
       "category": "residential",
       "buildings": {
@@ -618,7 +619,7 @@
     "type": "Feature",
     "id": "B444",
     "properties": {
-      "photoViews": ["commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-138285380#photo-first/p037","commons-154247387#collegelanes/ix-half","commons-154247387#collegelanes/ix-half-4x","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x"],
+      "photoViews": ["commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-138285380#photo-first/p037","commons-154247387#collegelanes/ix-half","commons-154247387#collegelanes/ix-half-4x","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x","geograph-5600182#streets-au/ou04-pizzahut-return","geograph-5869601#streets-as/ou04-pizzahut","geograph-5869601#streets-as/ou04-pizzahut-4x","geograph-6883138#streets-aq/ou04-sofology","geograph-6883138#streets-aq/ou04-sofology-4x","geograph-6891185#streets-aq/ou04-premier-east","geograph-6891185#streets-aq/ou04-premier-east-4x","geograph-7346502#streets-aq/ou04-nandos","geograph-7346502#streets-aq/ou04-nandos-4x","geograph-7928861#streets-ay/ou04-henley-approach","geograph-7928861#streets-ay/ou04-henley-approach-4x","geograph-8157963#streets-aw/ou04-coldhams-hall","geograph-8157963#streets-aw/ou04-coldhams-hall-4x","ref-4ccfe3cd8107fce5#streets-ap/ou04-giants","ref-71608a38a96129d9#streets-as/ou04-starbucks","ref-71608a38a96129d9#streets-as/ou04-starbucks-4x","ref-86ae71c9950b1974#streets-az/ou04-henley-yard","ref-8bf302d83094ec31#streets-az/ou04-henley-office","ref-8bf302d83094ec31#streets-az/ou04-henley-office-4x","ref-8ff7b7ed69c9de43#streets-ap/ou04-giants-front","ref-8ff7b7ed69c9de43#streets-ap/ou04-giants-front-4x","ref-a1040aedf0d64e2d#streets-ar/ou04-nandos-wall","ref-a7bd749428a7a9c4#streets-ap/ou04-railpen","ref-a7bd749428a7a9c4#streets-ap/ou04-railpen-4x","ref-e7ae04c9d33493b4#streets-ap/ou04-majestic"],
       "name": "Cambridge Retail Park",
       "category": "retail",
       "buildings": {
@@ -1014,7 +1015,7 @@
     "type": "Feature",
     "id": "B462",
     "properties": {
-      "photoViews": ["commons-125095700#collegelanes/ix-travel","commons-125095700#collegelanes/ix-travel-4x","commons-135620741#photo-first/p042","commons-135620741#regional-second/p042","commons-135620741#regional-second/p042-door","commons-135620741#regional-second/p042-east","commons-135620741#regional-second/p042-steps","commons-152183624#landmarks/caseys","commons-152183624#landmarks/caseys-1x","commons-152183624#landmarks/caseys-4x"],
+      "photoViews": ["commons-125095700#collegelanes/ix-travel","commons-125095700#collegelanes/ix-travel-4x","commons-135620741#photo-first/p042","commons-135620741#regional-second/p042","commons-135620741#regional-second/p042-door","commons-135620741#regional-second/p042-east","commons-135620741#regional-second/p042-steps","commons-152183624#landmarks/caseys","commons-152183624#landmarks/caseys-1x","commons-152183624#landmarks/caseys-4x","geograph-8157963#streets-aw/ou04-coldhams-hall","geograph-8157963#streets-aw/ou04-coldhams-hall-4x"],
       "name": "Harvest Way · Coldhams Lane",
       "category": "residential",
       "buildings": {
@@ -1201,6 +1202,7 @@
     "type": "Feature",
     "id": "B480",
     "properties": {
+      "photoViews": ["geograph-7928861#streets-ay/ou04-henley-approach","geograph-7928861#streets-ay/ou04-henley-approach-4x"],
       "name": "Silverwood Close · St Matthew's Gardens",
       "category": "residential",
       "buildings": {
@@ -1727,7 +1729,7 @@
     "type": "Feature",
     "id": "B517",
     "properties": {
-      "photoViews": ["commons-128019510#photo-first/p040","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c","commons-168713007#shop-windows-06/the-blue-moon-370","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
+      "photoViews": ["commons-128019510#photo-first/p040","commons-136241062#streets-o/ou04","commons-136241062#streets-o/ou04-4x","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c","commons-168713007#shop-windows-06/the-blue-moon-370","commons-192427260#grantchester-and-streets/ou04-parade","commons-192427260#grantchester-and-streets/ou04-parade-4x","geograph-7783909#streets-z/ou04-royal-may","geograph-7783909#streets-z/ou04-royal-may-4x","geograph-8390123#streets-r/ou04-moon","geograph-8390123#streets-r/ou04-moon-4x","ref-0ad93ff553a0900a#streets-ad-details/ou04-blossom-west","ref-49f8f3873aac5446#streets-ae/ou04-tailors","ref-49f8f3873aac5446#streets-ae/ou04-tailors-4x","ref-4a421fe9133ec8e1#streets-u/ou04-solea","ref-4a421fe9133ec8e1#streets-u/ou04-solea-4x","ref-5be7e813b5995dcc#streets-af/ou04-alex","ref-5be7e813b5995dcc#streets-af/ou04-alex-4x","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom-4x","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house-4x","ref-a3315f92c2be668d#streets-ad/ou04-blossom-east","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal-4x","ref-e2b42077781365ef#grantchester-and-streets/ou04-eko","ref-e2b42077781365ef#grantchester-and-streets/ou04-eko-4x","ref-e8504ceea4db1fe9#streets-u/ou04-zhong","ref-e8504ceea4db1fe9#streets-u/ou04-zhong-4x","ref-f0e48763db6b70e5#grantchester-and-streets/ou04-prime","ref-f0e48763db6b70e5#grantchester-and-streets/ou04-prime-4x","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
       "name": "Norfolk Street",
       "category": "residential",
       "description": "Terraced rows and flats are common around Norfolk Street. Median house footprints range from 37 to 43 m² across the original blocks.",
@@ -2358,7 +2360,7 @@
     "type": "Feature",
     "id": "B543",
     "properties": {
-      "photoViews": ["ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
+      "photoViews": ["geograph-7783909#streets-z/ou04-royal-may","geograph-7783909#streets-z/ou04-royal-may-4x","ref-0ad93ff553a0900a#streets-ad-details/ou04-blossom-west","ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178","ref-33dde6692766ae85#streets-ad-details/ou04-norfolk-yard","ref-33dde6692766ae85#streets-an/ou04-norfolk-yard-4x","ref-4a421fe9133ec8e1#streets-u/ou04-solea","ref-4a421fe9133ec8e1#streets-u/ou04-solea-4x","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom","ref-5cdc145be59c4b0e#streets-ac/ou04-blossom-4x","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house","ref-8eebff808358bc2f#streets-ac/ou04-norfolk-house-4x","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box","ref-9ad1cdcf2ab39d7e#streets-ai/ou04-box-4x","ref-a3315f92c2be668d#streets-ad/ou04-blossom-east","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-ac449c0088dd589a#streets-ai/ou04-allia","ref-ac449c0088dd589a#streets-ai/ou04-allia-4x","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal","ref-dc2d0b3f4a6fc2cd#streets-z/ou04-royal-4x","ref-e8504ceea4db1fe9#streets-u/ou04-zhong","ref-e8504ceea4db1fe9#streets-u/ou04-zhong-4x","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
       "name": "St Matthew's Primary School",
       "category": "school",
       "description": "The main school, hall and east schoolroom form a school complex with some adjoining terraces.",
@@ -3936,7 +3938,7 @@
     "type": "Feature",
     "id": "B586",
     "properties": {
-      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","commons-152690578#shop-windows-05/cam-cycles-332","commons-152690578#shop-windows-05/hungarian-soul-333","commons-152690590#shop-windows-05/bacchanalia-331","commons-152690590#shop-windows-05/hungrill-330","commons-152690618#shop-windows-05/mazah-at-eighty-six-329","commons-152690698#shop-windows-05/rubiaceae-coffee-328","commons-152690698#shop-windows-05/small-green-327","commons-152690722#shop-windows-05/sainsburys-local-326","commons-152690905#shop-windows-05/layali-beirut-324","commons-152690948#shop-windows-05/pieros-hairdressing-323","commons-157510589#shop-windows-05/bedouin-335","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390","geograph-664222#pilot/gw-shop","ref-008f0649058a73a2#shop-windows-05/the-hive-392","ref-21f3352b18c7240d#shop-windows-05/cambs-antiques-centre-393","ref-408be07d03fa51f0#shop-windows-06/norfolk-street-bakery-371","ref-752ffa7f6abc88ed#pilot/gw-04","ref-a0646dca31c72317#shop-windows-06/cantab-millennium-360","ref-e57c2fc711905bcb#shop-windows-05/dz-barber-studio-325","ref-e8348abe6e6005fa#pilot/gw-02"],
+      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","commons-152690578#shop-windows-05/cam-cycles-332","commons-152690578#shop-windows-05/hungarian-soul-333","commons-152690590#shop-windows-05/bacchanalia-331","commons-152690590#shop-windows-05/hungrill-330","commons-152690618#shop-windows-05/mazah-at-eighty-six-329","commons-152690698#shop-windows-05/rubiaceae-coffee-328","commons-152690698#shop-windows-05/small-green-327","commons-152690722#shop-windows-05/sainsburys-local-326","commons-152690905#shop-windows-05/layali-beirut-324","commons-152690948#shop-windows-05/pieros-hairdressing-323","commons-157510589#shop-windows-05/bedouin-335","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390","commons-192427260#grantchester-and-streets/ou04-parade","commons-192427260#grantchester-and-streets/ou04-parade-4x","geograph-664222#pilot/gw-shop","ref-008f0649058a73a2#shop-windows-05/the-hive-392","ref-21f3352b18c7240d#shop-windows-05/cambs-antiques-centre-393","ref-408be07d03fa51f0#shop-windows-06/norfolk-street-bakery-371","ref-752ffa7f6abc88ed#pilot/gw-04","ref-a0646dca31c72317#shop-windows-06/cantab-millennium-360","ref-e57c2fc711905bcb#shop-windows-05/dz-barber-studio-325","ref-e8348abe6e6005fa#pilot/gw-02"],
       "name": "Gwydir Street · Ditchburn Place",
       "category": "residential",
       "description": "Terraces on Gwydir and Norfolk streets surround the Enterprise Centre. Check the workshop and Mill Road frontages.",
@@ -5613,7 +5615,7 @@
     "type": "Feature",
     "id": "B652",
     "properties": {
-      "photoViews": ["geograph-6938867#shop-windows-06/one-stop-356","geograph-776689#shop-windows-06/mill-road-mini-market-309"],
+      "photoViews": ["commons-144805257#streets-o/ou05","commons-144805257#streets-o/ou05-4x","commons-153116145#grantchester-and-streets/ou05-court","commons-153116145#grantchester-and-streets/ou05-court-4x","commons-154663897#grantchester-and-streets/ou05-gatehouse","commons-154663897#grantchester-and-streets/ou05-gatehouse-4x","commons-96099184#grantchester-and-streets/ou05-garden","commons-96099184#grantchester-and-streets/ou05-garden-4x","geograph-6938867#shop-windows-06/one-stop-356","geograph-776689#shop-windows-06/mill-road-mini-market-309"],
       "name": "Brookfields Hospital",
       "category": "residential",
       "buildings": {
@@ -5753,6 +5755,7 @@
     "type": "Feature",
     "id": "G028",
     "properties": {
+      "photoViews": ["commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x"],
       "name": "Coldham’s Common by the main drain",
       "category": "green",
       "description": "Mapped here as parkland and woodland. The area includes part of Coldham's Common. Nearby reference point is East Cambridge Main Drain.",

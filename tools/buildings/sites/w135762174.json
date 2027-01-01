@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "High Street flats over the courtyard drive",
+      "source": "https://www.rightmove.co.uk/properties/172028351",
+      "windows": "Tucker Gardner's estate photograph shows paired white sashes, narrower upper lights either side of the projection, brick soldier courses over the openings below, a canted first-floor bay and a short boarded gable. The front has no ordinary street door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8d4637da-6f5e-475c-8ec1-cd5373ae27c8",
+      "description": "Rightmove listing 94952760 added 30 October 2026. Its undated oblique view shows white sashes, plum boards, a bin at the drive and a red hatchback in a bay behind it."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/zsxjvrw1/2470-combined.pdf#page=16",
+      "description": "Cambridge City Council, work order 2470 created 1 October 2025. The three High Street limes outside Nos. 175, 183 and 193 are trees 045484, 045488 and 045492. The work order requests clearance to about 3 m above the pavement."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/hcfmmpq3/tree-work-schedule-2573-cambridge-city-council.pdf#page=15",
+      "description": "Cambridge City Council, work order 2573 created 19 May 2026. The same three limes are scheduled for removal of low shoots. Stem positions and canopy size are estimated from the Environment Agency surface and ground models, allowing for the kerb and utility cabinets."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/172028351",
+      "description": "Tucker Gardner via Rightmove, listing 172028351 revised 5 May 2026. The listing identifies Prince Andrew Court. Its photograph shows the driveway immediately west of the former chapel. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/chesterton-working-mens-club-cambridge-199050",
+      "description": "The club photograph published by CAMRA on 9 June 2025 shows the court's east edge, red brick and repeated sash windows beside the painted chapel."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/273502117",
+      "description": "Service access through w135762174 between the High Street crossing w273502119 and the rear parking approach w223417014."
+    }
+  ],
+  "issues": [
+    "The original shell had a full-width ground floor and a central door in place of the mapped drive. The Environment Agency TL4555 1 m surface and terrain returns indicate a 7.9 m ridge, with the eaves slightly behind the mapped rectangle. The red brick and canted first-floor oriel replace a grid of generic windows.",
+    "The upper floor spans a vehicle passage. The side walls are solid and all flats remain private. The rear windows, extent of the bin row and exact soffit clearance are estimated. The view through the arch is incomplete."
+  ],
+  "photoViews": [
+    "ref-1bcb6c84206fa5f6#streets-as/clubcourt",
+    "ref-1bcb6c84206fa5f6#streets-as/clubcourt-4x"
+  ]
+}

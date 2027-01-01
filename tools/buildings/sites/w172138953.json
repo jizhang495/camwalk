@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "31 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/properties/89546481",
+      "windows": "Two pairs of regularly barred white windows flank the stair and blue entrance. The narrower stair light sits closer to the front door. A matching wing continues the rhythm to the south."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/89546481",
+      "date": "2026-06-10",
+      "description": "Savills via Rightmove. The listing dates No. 31 to about 1928. The undated frontage image shows its blue entrance, barred casements, matching south wing, gault and red pantile. The listing confirms the looping gravel drive and the semicircular bed."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The old unbroken slate hip, brown walls and isolated dark door missed the two periods of matching brick, low stair window and gravel approach. Retain the mapped width. The shrubs, fence lengths, garden tree and back windows are approximate. Keep the house closed and leave both drives open."
+  ]
+}

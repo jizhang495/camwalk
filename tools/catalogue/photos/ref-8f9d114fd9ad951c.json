@@ -1,0 +1,82 @@
+{
+  "id": "ref-8f9d114fd9ad951c",
+  "url": "https://housingcare.org/housing-care/facility-info-158394-woodlands-care-centre-cambridge-england",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6d28c5ef42eb92981422aea60b17ac0364488fc549512430d9e5ea6340e8f915",
+  "width": 900,
+  "height": 600,
+  "views": {
+    "streets-aq-woodlands/woodlands": {
+      "name": "Woodlands Care Centre, reception from the garden",
+      "targets": [
+        "w160137205"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The HousingCare exterior shows the garden side of reception. The page was updated in November 2025. The capture date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1136.2472290079907,-2415.318836621941],
+        "view": [1128.2047640402172,-2407.814254205701],
+        "heading": 226.9814767411649,
+        "pitch": -0.0031929025001071133,
+        "rollDeg": 0.19610133010612227,
+        "vfov": 46.03611760634911,
+        "zoom": 1.8061261454639579,
+        "viewSize": [900,600],
+        "eyeHeight": 1.6424020029773931,
+        "eyeY": 9.242401545213722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2414d5fc992f809e1ba61d9044ea26acbc9e5aac6e2c3fa70f52d688729f60ed",
+          "elevation": 7.599999542236329,
+          "absoluteEye": 9.242401545213722
+        },
+        {
+          "version": "after",
+          "sha256": "e6522f5a65ab437066941ae600ff7790acee5f2fdb010791c139949750e56977",
+          "elevation": 7.599999542236329,
+          "absoluteEye": 9.242401545213722
+        }
+      ]
+    },
+    "streets-aq-woodlands/woodlands-4x": {
+      "name": "Woodlands Care Centre, reception from the garden · 4x",
+      "targets": [
+        "w160137205"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The HousingCare exterior shows the garden side of reception. The page was updated in November 2025. The capture date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1136.2472290079907,-2415.318836621941],
+        "view": [1128.8030405881395,-2407.220438090765],
+        "heading": 222.58975995841095,
+        "pitch": 0.051759622386232634,
+        "rollDeg": 0.19610133010612227,
+        "vfov": 22.6847217185837,
+        "zoom": 3.825375176092663,
+        "viewSize": [900,600],
+        "eyeHeight": 1.6424020029773931,
+        "eyeY": 9.242401545213722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18b6a0dd2b12d35d98ec00449ca895b0c8208a6d0031c3fe691dde63a74127c2",
+          "elevation": 7.599999542236329,
+          "absoluteEye": 9.242401545213722
+        },
+        {
+          "version": "after",
+          "sha256": "e8fbb17c478cadd7a0ea8c0cbebc3e6a37b4f836bb530e908a56827f13c6c1f8",
+          "elevation": 7.599999542236329,
+          "absoluteEye": 9.242401545213722
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Unwin Square, east store",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b801fc89-c572-47c8-a2b0-08bf60eda242",
+      "windows": "The 8 August 2022 oblique view across Chieftain Way shows a low hipped brick return, dark eaves and pale doors against the east flat block."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. Sections away from the edge of the four-storey roof fall to 3.0–3.3 m above the terrain."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0b30996d-2594-4a48-b083-9a5d730ddfc3",
+      "description": "Rightmove archive, No. 4. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "Keep the low hipped roof and its separation from the apartments. Replace the solid green doors with the paired pale service doors. The side walls and arrangement of the doors are estimates. Keep the nearby paved path open. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-09441493140e7706#streets-ax/unwin2"
+  ]
+}

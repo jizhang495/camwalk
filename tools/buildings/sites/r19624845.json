@@ -1,0 +1,56 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Consultants",
+      "address": "29 Cambridge Science Park, Milton Road, Cambridge CB4 0DW",
+      "source": "https://www.cambridgeconsultants.com/contact/",
+      "windows": "Silver screens stand out from dark cladding on the Richardson Building. The glazed corner overlooks the staff restaurant, with the stairs visible through a taller glazed section at the other end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.sdc.co.uk/projects/richardson-building/",
+      "description": "SDC project gallery and account of the Richardson Building for Cambridge Consultants."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/11/B1836_N99_medium.jpg",
+      "date": "2019-05-13",
+      "description": "SDC. West corner looking along the restaurant, stepped banks of shading, picnic terrace, benches and planting along the walk. Date from the image metadata."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/11/richardson-external.jpg",
+      "date": "2019-05-13",
+      "description": "SDC. Opposite view with the five levels of the stair tower, separate lower entrances, glazed link and first part of the low east wing."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/11/B1836_N78_medium.jpg",
+      "date": "2019-05-13",
+      "description": "SDC. Staff dining levels, pale and blue seats, tables, glass balustrades and the pendant over the lower floor."
+    },
+    {
+      "url": "https://www.basystems.co.uk/wp-content/uploads/2019/01/DSC_7124-10-EDITED-1272x736.jpg",
+      "description": "BA Systems. Dusk view confirms the proportions of transparent glazing and the railings by the public path."
+    },
+    {
+      "url": "https://nla.london/projects/cambridge-consultants-limited-high-tech-labs",
+      "description": "New London Architecture. Eastern view confirming the window divisions and height of the return."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The previous five equal storeys missed the contrasting heights, metal panels, terrace and glazed corner. Retain the compound outline and open courtyard. Four main roof plates and two links use approximate heights from the Environment Agency TL4560 survey, 2022. The older courtyard and service elevations are estimates.",
+    "Only the visible restaurant and tower have partial interiors. Keep all doors closed and preserve the private tags on w1254005608, w1254005609 and w1431534772. The seats and rail placement are inferred from the contractor views. The gravel paths w1495891384 and w708765300 remain clear.",
+    "No lettering is legible on this frontage. Tree heights and shrub density allow for growth since the photographs. The levels of the cantilevered landings and the exact table positions are estimates."
+  ],
+  "photoViews": [
+    "ref-033ee895137f9901#streets-af/richardson",
+    "ref-033ee895137f9901#streets-af/richardson-4x",
+    "ref-364c3bef247761eb#streets-af/richardson-east",
+    "ref-364c3bef247761eb#streets-af/richardson-east-4x"
+  ]
+}

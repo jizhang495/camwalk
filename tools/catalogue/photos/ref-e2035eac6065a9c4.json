@@ -1,0 +1,54 @@
+{
+  "id": "ref-e2035eac6065a9c4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/29b5468e-8dee-4f1b-9241-4533f0be8a8b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/8a9e4690b/150151079/8a9e4690b578a36b9ade93f45c3ce8c9.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0bddd91588f48d7f834d8810850863c13cf2bd9195fec806d86c51f5704f5858",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ap/chat10": {
+      "name": "Chatsworth Avenue, passage at No. 10",
+      "targets": [
+        "w1005437504",
+        "w1005437505",
+        "w1005437507"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "July 2024 archive, view from the shared footway at the low door canopies. Pair identified by numbering and position in sequence. Exclude temporary bins and dish. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-516.735,-2158.584],
+        "view": [-523.376870376196,-2167.352441019121],
+        "heading": 322.857,
+        "pitch": 0.03521,
+        "rollDeg": 0,
+        "vfov": 46.928,
+        "zoom": 1.7677678648830686,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.619612381398678,
+        "eyeY": 10.114
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f3f36ce01bb0687c58a7ab8cd5627448c09143a62459be93ae5ea53a3d50371",
+          "elevation": 8.494387618601323,
+          "absoluteEye": 10.114
+        },
+        {
+          "version": "after",
+          "sha256": "a2fdabb902d7722ccd826465342a6f2d4b170fab92cab11276494efb8bf8f196",
+          "elevation": 8.494387618601323,
+          "absoluteEye": 10.114
+        }
+      ]
+    }
+  }
+}

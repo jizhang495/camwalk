@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Maris Lane court offices",
+      "source": "https://www.trumpingtongroup.com/property/commercial/hudson-house-maris-lane-trumpington-cb2-9ff-united-kingdom",
+      "windows": "Seven small upper lights and taller lower windows face the service drive. A pale band wraps the corner below the low white portico and clock."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/86b53248-dfe8-4324-9e8b-f12861d84a02/1790277637974-img_0056.jpeg",
+      "description": "The estate gallery looks across at the silver band and blue window panel on Bidwell House."
+    },
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/86b53248-dfe8-4324-9e8b-f12861d84a02/1790277635611-img_0048.jpeg",
+      "description": "Desks, dark screens and blue chairs seen in the estate’s photographs of the office."
+    }
+  ],
+  "issues": [
+    "The December 2026 map names this footprint Enterprise House. The 2016 Oxford Archaeology plan places Hudson House here. The current Hudson House listing and the approximately 8.6 m hipped roof in the Environment Agency survey agree with the latter identification. Names and tenant lettering have been left off the model. https://eprints.oxfordarchaeology.com/3143/1/CAMMLT16_Report_1919_LR_.pdf#page=19",
+    "The portico angle, desk positions and windows away from the drive are estimated. The view into the closed office is limited to a shallow zone behind the front windows."
+  ],
+  "photoViews": [
+    "ref-a6b9233ea35c0f9b#streets-v/hudsonhouse",
+    "ref-a6b9233ea35c0f9b#streets-v/hudsonhouse-4x"
+  ]
+}

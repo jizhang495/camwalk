@@ -1,0 +1,85 @@
+{
+  "id": "ref-f1a55f444d17c7fb",
+  "url": "https://www.bidwells.co.uk/contentassets/23c125973d964ce7a1aebe356ca286f8/bidwell-house.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/offices/cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0ae327a9c8e0c82fe39fe2d69fda36857c620abf49445ac20fab3fb25eea6815",
+  "width": 1500,
+  "height": 988,
+  "views": {
+    "streets-t/bidwellhouse": {
+      "name": "Bidwell House from the forecourt on Maris Lane",
+      "targets": [
+        "w150899996"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "Published by January 2020 and still on the operator’s office page in 2026. The parapet, brick bays, glazed corner and threshold constrain a forecourt view. Architectural perspective correction and dusk lighting differ from the game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-383.64,3460.768],
+        "view": [-372.9016172648768,3463.1527717362483],
+        "heading": 102.521,
+        "pitch": 0.37644,
+        "rollDeg": 1.294,
+        "vfov": 60.717,
+        "zoom": 1.3100503059150124,
+        "viewSize": [1500,988],
+        "eyeHeight": 1.640865474700922,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9fdeb6e5455c890f7b215d077c1387053ed0db8c03f857837798ce994b3dfa6c",
+          "elevation": 11.660134525299078,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "8745af912ca237c270c9301036c80a47b4069bec94f0856ea71c4cae10d71dcb",
+          "elevation": 11.660134525299078,
+          "absoluteEye": 13.301
+        }
+      ]
+    },
+    "streets-t/bidwellhouse-4x": {
+      "name": "Bidwell House from the forecourt on Maris Lane · 4×",
+      "targets": [
+        "w150899996"
+      ],
+      "cameraBlock": "B812-U1",
+      "status": "Zoom control",
+      "note": "Published by January 2020 and still on the operator’s office page in 2026. The parapet, brick bays, glazed corner and threshold constrain a forecourt view. Architectural perspective correction and dusk lighting differ from the game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-383.64,3460.768],
+        "view": [-373.0672863327438,3463.8040707683144],
+        "heading": 106.022,
+        "pitch": 0.06204,
+        "rollDeg": 1.294,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1500,988],
+        "eyeHeight": 1.640865474700922,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49efe5839b0cee254d3c9907bbd5f1dc50dda1b5a2bff79bfa6eaecb7acafdf1",
+          "elevation": 11.660134525299078,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "83925ff10977709e5162e1080cb4e31ccf40e1efe6eba8cfbaa5857dea2b94b7",
+          "elevation": 11.660134525299078,
+          "absoluteEye": 13.301
+        }
+      ]
+    }
+  }
+}

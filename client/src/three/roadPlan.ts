@@ -1,10 +1,32 @@
 import { city, type Feature, type Vec2 } from '../geo'
 
+// The single mapped axis through the railway cutting covers both concrete
+// guideways. Two 2.6 m running lanes with an estimated 0.8 m gap.
+// https://transeko.pl/publik/konf2011/1.1_Maslowski-Autobus_sterowany_Cambridgeshire_Guided_Busway.pdf#page=13
+export const hillsGuideway = new Set(['w89356187', 'w135754544', 'w89333401'])
+
 // Measurements of the mapped roads. This file imports only the map, so the
 // plans of walls and posts can use it before the street plan is ready.
 export function roadWidth({ id, tags }: Feature) {
   // Keep a footway between the narrow lane and the mapped churchyard rail.
   if (id === 'w3993082') return 3.08
+  // Two single lanes around the Grantchester tree. Estimate between the
+  // granite edge and The Green Man's forecourt. Neither has a pavement.
+  // https://www.geograph.org.uk/photo/8376621 and https://www.geograph.org.uk/photo/8219397
+  if (id === 'w4159694' || id === 'w4159697') return 3.8
+  // Estimate from the five windows at the bend by Grantchester Village Hall.
+  // https://www.geograph.org.uk/photo/6816807
+  if (id === 'w4159700') return 3.6
+  // Bridle Way, Grantchester. Estimate the single lane between grass
+  // verges from the signs and bend in https://www.geograph.org.uk/photo/3424005.
+  if (id === 'w4159734') return 3.85
+  // Lammas Field. The 2022 EA profile (TL4055) and the narrow gap
+  // between w174752231 and w209786204 leave about 4 m for the drive.
+  if (id === 'w3997807') return 4
+  // Leys playing fields. A single lane, parking and the margin at the boards.
+  // Estimate from https://www.geograph.org.uk/photo/7559920, August 2023.
+  if (id === 'w4040838') return 5.5
+  if (hillsGuideway.has(id)) return 6
   // The tagged width includes footways through the Trumpington junction.
   if (id === 'w3993100') return 7.04
   if (id === 'w365877271') return 3.05
@@ -26,6 +48,9 @@ export function roadWidth({ id, tags }: Feature) {
   // https://www.rightmove.co.uk/properties/87712341 (seen in 2026). The tag for its class is 5.9 m.
   if (id === 'w307506876') return 8
   if (tags.bridge) {
+    // FP11. Estimate the spacing of the two post lines from the deck
+    // and handrail proportions in Geograph 1824176 and 8362257.
+    if (id === 'w103994052') return 1.18
     const widths: Record<string, number> = {
       "King's College Bridge": 5.24,
       'Clare Bridge': 5.8,
@@ -54,6 +79,10 @@ export function roadWidth({ id, tags }: Feature) {
     case 'primary_link':
     case 'secondary_link':
       return 5
+    case 'tertiary_link':
+      // The one-lane slips from Coldhams Lane are vehicle roads. Allow
+      // a second lane on the two-way connection w673498519.
+      return tags.oneway === 'yes' ? 3.6 : 5.9
     case 'secondary':
       return 7
     case 'primary':
@@ -66,6 +95,15 @@ export function roadWidth({ id, tags }: Feature) {
       return tags.name === 'Mathematical Bridge' ? 2.8 : 1.64
   }
 }
+// Unmapped pavement strips included in the Grantchester bridge decks.
+// Bit 1 is on the left of the mapped way, bit 2 on the right. The bank
+// opening must include the same strips as the walking surface.
+export const majorFootway = 1.88
+export const bridgePavements: Readonly<Record<string, number | undefined>> = {
+  w4079962: 3,
+  w4159691: 2,
+}
+
 export const length = ([x, z]: Vec2, [a, b]: Vec2) => Math.hypot(x - a, z - b)
 
 // The bus gate is a single carriageway which widens around a short central

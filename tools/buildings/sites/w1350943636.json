@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "56 Carlton Way",
+      "address": "56 Carlton Way, Cambridge CB4 2DG",
+      "source": "https://www.openstreetmap.org/way/1350943636",
+      "windows": "Mapped frontage about 7.5 m. The inner wall of the first group continues the common tiled pitch above two white casements and a shallow entrance hood."
+    },
+    {
+      "name": "56 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 43 last returns in the outline is 6.4 m above the terrain."
+    },
+    {
+      "name": "Junction plan",
+      "source": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090702/Agenda/Item%206.2%20%20-%201%20Brimley%20Road%20Cambridge%20CB4%202DQ.pdf#page=15",
+      "windows": "The 2009 location plan for 09/0283/FUL identifies the terraces facing the junction. Check the side path between the two street groups."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/ccb8d0532/74396453/ccb8d0532c018dab2243a6cc77f83035.jpg",
+      "description": "Rightmove public archive, 79 Carlton Way. Street comparison. Photograph date unknown. Red brick and a patch of pale rendering down to an open brick drive. The passage lies to the left of a white door with a broad glazed sidelight."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7b5a5bebe/160596602/7b5a5bebe8314168ee9abb9ef747d60f.jpeg",
+      "description": "Rightmove public archive, 85 Carlton Way. Street comparison. Photograph date unknown. Wide concrete tiles span a short terrace over paired white casements. A recessed covered path stands beside an entrance with picket screens."
+    }
+  ],
+  "issues": [
+    "The profile is measured. The door colour and garden boundary are estimates from the opposite rows. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Village Hall",
+      "address": "High Street, Grantchester CB3 9NF",
+      "source": "https://grantchester.org.uk/activities/village-hall/",
+      "windows": "The main hall stands behind the smaller Reading Room. The entrance is off Vicarage Drive, beyond five tall, pale sashes with dark double exits below two of them. The rear gable has dark weatherboards and a light louvred vent."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/12/Grantchester-Village-Hall-User-Guide.pdf#page=2",
+      "description": "December 2024 parish guide. Pages 1–3 show the ramp, rail, hedge, canopy, lobby and rear kitchen. Pages 5, 7 and 8 give dimensions and views of the stage, roof trusses, round pendants, curtains and floor."
+    }
+  ],
+  "issues": [
+    "The imported red brick shell had three storeys and a central entrance. The Environment Agency TL4055 returns and John Sutton’s April 2021 photograph support one high hall. The ridge falls east of the mapped axis towards the rear, so the model follows the mapped street wall and estimates the roof edges.",
+    "The parish plan shows the kitchen across the rear beside the narrow mapped return. Its depth, the low roof behind the gable and the hedge ends are estimated. The guide supports a 5 m wide stage, but the east face and internal details have less evidence.",
+    "The hall is hired by booking. The ramp and drive stay clear and both entrances remain closed in play. The visible hall and lobby have partial interiors. The kitchen and cloakrooms are omitted."
+  ],
+  "photoViews": [
+    "commons-153616768#grantchester-and-streets/villagehall",
+    "commons-153616768#grantchester-and-streets/villagehall-4x"
+  ]
+}

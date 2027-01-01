@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4115591/doc_0_0.pdf#page=1",
+      "description": "Tylers, 45 Chieftain Way. The cover shows the coach house and a higher gable. Street context only, this elevation is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928322",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 27–35 Chieftain Way. The south end of the apartment pair has a 21.2 m face with two high gabled ends. They rise above 11 m in TL4060. The central roof returns are incomplete, so treat the roof between them as an estimate.",
+    "An open passage is unsupported by the mapped outline and no street crosses it. Keep the closed shared entrance. Pale stock, paired casements and the glazed stair use the neighbouring corner as a guide.",
+    "Three street crowns follow the first-return survey outside the building line. Their trunks stay behind the kerb at the bend."
+  ]
+}

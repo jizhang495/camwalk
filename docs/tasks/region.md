@@ -4,7 +4,7 @@ Follow [AGENTS.md](../../AGENTS.md). Choose a place or category and use the [geo
 
 ## Extent
 
-The [regional data layer](../../client/src/geo/region.ts) adds **19,866 buildings and 10,048 road/path features** to the [central extract](core.md). The source survey retains [six demolished Howe Farm buildings](../../client/src/geo/howeFarm.ts) among its 19,872 outlines. These are technical data sources. The catalogue also includes places outside the [playable boundary](../../tools/region/README.md).
+The [regional data layer](../../client/src/geo/region.ts) adds **33,718 buildings and 16,632 road and path features** to the [central extract](core.md). These counts include the 320 m scenery fringe beyond the [playable boundary](../../tools/region/README.md). The source survey retains [six demolished Howe Farm buildings](../../client/src/geo/howeFarm.ts) among its 33,724 outlines. Use the catalogue for counts within each district.
 
 ## Parallel street work
 

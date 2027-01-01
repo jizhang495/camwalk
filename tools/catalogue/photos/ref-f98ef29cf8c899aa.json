@@ -1,0 +1,53 @@
+{
+  "id": "ref-f98ef29cf8c899aa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8abd5579-a4e3-40fd-9d00-5a194c27dc5c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/fa873a4bb/87436123/fa873a4bbb13ed7824c106a0e9f131a8.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bca64bee6e4bae74b851e66007f67938f283ecbf1948a7f1ce3e2cc61a0544db",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-az/orchardhouse25": {
+      "name": "Orchard House, service yard and stair",
+      "targets": [
+        "w390229763"
+      ],
+      "context": [
+        "w23255060",
+        "w490876679",
+        "w490876680"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Review the pale service walls, salmon-coloured stair bay, landings and low return. All residential access remains private. Pose fitted to wall returns, openings and Environment Agency TL4060 profiles. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [63.844,-3497.809],
+        "view": [66.14717603045892,-3487.0528213024922],
+        "heading": 167.914,
+        "pitch": 0.24841,
+        "rollDeg": 0,
+        "vfov": 57.311,
+        "zoom": 1.4041393190562403,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 10.018465948462495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f72f9a8af2d4cb039addc25f2d1c67f13f9e68ede1a8e259b7aa586178963aa2",
+          "elevation": 8.398465948462494
+        },
+        {
+          "version": "after",
+          "sha256": "a818e77cdcf0499d2f3bee6c541e24f9468527b5fe873d96e1951a47849cd6ff",
+          "elevation": 8.398465948462494,
+          "absoluteEye": 10.018465948462495
+        }
+      ]
+    }
+  }
+}

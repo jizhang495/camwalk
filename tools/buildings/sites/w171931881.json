@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Henley Way warehouse",
+      "address": "Henley Way, Cambridge CB1 3EH",
+      "source": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+      "windows": "A few high, small lights sit between personnel doors along the yard. At the eastern end a shorter extension presents its shutter sideways."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+      "description": "Savills, January 2019 particulars, undated yard and interior photographs. Pale brick, blocked doorway, pipes, high sill lights, two loading shutters, a low metal-clad bay, dark steel bracing and strip lights."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=2",
+      "description": "The particulars describe a steel portal with 4.25 m minimum eaves and a 35 m deep yard. The third roller shutter belongs to the adjacent office wing."
+    },
+    {
+      "url": "https://cambridgeahead.co.uk/wp-content/uploads/2025/05/Railpen_CircularEconomy-compressed_1.pdf#page=7",
+      "description": "Railpen presentation, May 2025. The 2024 reuse schedule lists flooring and ceiling fittings sent to Henley Way, CB1 3EH. The exact storage bay and present occupier are uncertain."
+    }
+  ],
+  "issues": [
+    "The earlier model placed both loading bays on the far side under a flat roof. The Environment Agency 2022 1 m surface composite, TL4555, shows a shallow ridge close to 5 m and a lower projection beside the offices. The overlap with the office is uncertain.",
+    "The white container in the older yard photograph does not appear in the 2022 height samples. It is omitted. The asphalt, floodlight, steel barriers and markings are estimates.",
+    "A short stack of recovered flooring stands behind the high glazing. Its position, the steelwork and the unphotographed returns are inferred. The yard has an open drive and the building stays closed."
+  ],
+  "photoViews": [
+    "ref-86ae71c9950b1974#streets-az/ou04-henley-yard"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-dd26de427da7b9f4",
+  "url": "https://media.rightmove.co.uk/property-photo/0f35e7766/86085690/0f35e77668783e46cedbca840f714431.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/a4ac174c-ed54-4f61-aea7-5b32d812779d"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07d6c2964e05d77a4d6ec6872c6bd433dc983a8df0d05f444506acf8808aa153",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ak/hinton17": {
+      "name": "Hinton Avenue, the white pair and iron garden gate",
+      "targets": [
+        "w172667536",
+        "w173450850"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Undated sales photograph with the same white front visible beside No. 13 in the March 2023 Knight Frank brochure. Check dentils, paired blue doors and low parapeted bays. The near end and stepped neighbouring stacks constrain the view. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2211.877,1968.966],
+        "view": [2222.016527236991,1964.701027853512],
+        "heading": 67.187,
+        "pitch": 0.12058,
+        "rollDeg": 0.497,
+        "vfov": 50.623,
+        "zoom": 1.6224498700778602,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.7478350186983347,
+        "eyeY": 5.461
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e113382b20ca35ad8fe8994d35cd1aafc09228b180a0dda456c3b255e3b3edf2",
+          "elevation": 3.7131649813016656,
+          "absoluteEye": 5.461
+        },
+        {
+          "version": "after",
+          "sha256": "20f9a39473de305942f81fdc28d97bc5a3f6ea4e5bbcc567846addd25a0b39bd",
+          "elevation": 3.7131649813016656,
+          "absoluteEye": 5.461
+        }
+      ]
+    },
+    "streets-ak/hinton17-4x": {
+      "name": "Hinton Avenue, the white pair and iron garden gate · 4×",
+      "targets": [
+        "w172667536",
+        "w173450850"
+      ],
+      "cameraBlock": "B776",
+      "status": "Zoom control",
+      "note": "Undated sales photograph with the same white front visible beside No. 13 in the March 2023 Knight Frank brochure. Check dentils, paired blue doors and low parapeted bays. The near end and stepped neighbouring stacks constrain the view. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2211.877,1968.966],
+        "view": [2221.591571429181,1963.8058544645191],
+        "heading": 62.02384,
+        "pitch": 0.09494,
+        "rollDeg": 0.497,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.7478350186983347,
+        "eyeY": 5.461
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a6ba7467035c05aece6abf23c8fe35d393771a86a09535e294237f9d64f62743",
+          "elevation": 3.7131649813016656,
+          "absoluteEye": 5.461
+        },
+        {
+          "version": "after",
+          "sha256": "b8807ce1f0ff44d0e68fa0fc4f4730bc037da302c981d7aafe44084471ba2c7e",
+          "elevation": 3.7131649813016656,
+          "absoluteEye": 5.461
+        }
+      ]
+    }
+  }
+}

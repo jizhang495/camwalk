@@ -1,0 +1,82 @@
+{
+  "id": "geograph-6835258",
+  "url": "https://www.geograph.org.uk/photo/6835258",
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3bed6c1b3667304d029ceb0d53f92ebd60a7b531ed55be2449a554e320b14283",
+  "download": "https://s0.geograph.org.uk/geophotos/06/83/52/6835258_b3e7ed9e.jpg",
+  "width": 640,
+  "height": 413,
+  "views": {
+    "streets-ae/milton-viking": {
+      "name": "Milton Road, the paired mock Tudor shopfronts at 109–115a",
+      "targets": [
+        "w162796528"
+      ],
+      "cameraBlock": "B271",
+      "fit": "estimated",
+      "note": "The main roof corners, the painted gables and the entrance to the alley locate this pair. The photograph predates the Greater Cambridge Partnership cycle scheme. Shopkeepers checked separately against the December 2026 survey. The photograph was taken on 2 May 2021 and submitted to Geograph on 12 May.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1077.644,-1754.085],
+        "view": [1068.2091333441924,-1759.740377192295],
+        "heading": 300.939,
+        "pitch": -0.0015,
+        "vfov": 45.448,
+        "zoom": 1.8321980983693789,
+        "viewSize": [960,620],
+        "eyeHeight": 1.62,
+        "eyeY": 6.172609825551506
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31211befd68201dae6f46e9ec36f46767a71de17ef696849d2feb6026e702d0a",
+          "elevation": 4.552609825551506
+        },
+        {
+          "version": "after",
+          "sha256": "cb69da380b2a4d1423eaf7410dabd796fd5e41109efcf2004be739960f007430",
+          "elevation": 4.552609825551506,
+          "absoluteEye": 6.172609825551506
+        }
+      ]
+    },
+    "streets-ae/milton-viking-4x": {
+      "name": "Milton Road, the paired mock Tudor shopfronts at 109–115a · 4×",
+      "targets": [
+        "w162796528"
+      ],
+      "cameraBlock": "B271",
+      "status": "Zoom control",
+      "note": "Detail from the same position. Historical signage superseded where the use has changed. The photograph was taken on 2 May 2021 and submitted to Geograph on 12 May.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1077.644,-1754.085],
+        "view": [1068.2091333441924,-1759.740377192295],
+        "heading": 300.939,
+        "pitch": -0.0235,
+        "vfov": 17,
+        "zoom": 5.134304762444728,
+        "viewSize": [960,620],
+        "eyeHeight": 1.62,
+        "eyeY": 6.172609825551506
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d49ebf2ec296ddfbf81dc5f88b823e6dd554bac459c9a2c30c54ff1ea18e1dba",
+          "elevation": 4.552609825551506
+        },
+        {
+          "version": "after",
+          "sha256": "e358324876ef9c946a2d2e030fa66f4da0487c2ed7cb40a48beba9da92de9154",
+          "elevation": 4.552609825551506,
+          "absoluteEye": 6.172609825551506
+        }
+      ]
+    }
+  }
+}

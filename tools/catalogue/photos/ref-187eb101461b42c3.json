@@ -1,0 +1,89 @@
+{
+  "id": "ref-187eb101461b42c3",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_1397_0515.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/village_evolution/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2015-05-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1908915d999b3a8834a45bfd32558541cd51b6d8911126da019477cb7d7ec6a6",
+  "width": 531,
+  "height": 354,
+  "views": {
+    "streets-av/ansteylodge": {
+      "name": "Anstey Hall Lodge from Maris Lane",
+      "targets": [
+        "w150902643",
+        "w970755059"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "Andrew Roberts’s photograph of the north gable, twin pointed arches, 1865 shield, stone-capped gate piers and carriage gate. The later Historic England listing confirms the footprint and domestic use. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-448.215,3419.302],
+        "view": [-458.390776361277,3423.4797476521776],
+        "heading": 247.679,
+        "pitch": 0.19209,
+        "rollDeg": -0.735,
+        "vfov": 40.789,
+        "zoom": 2.063886475765492,
+        "viewSize": [531,354],
+        "eyeHeight": 1.9010481851100955,
+        "eyeY": 12.945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "61f5e20b1a1f922d13f223ecc8289f34d96ca3793e71becd321e832e7f26375a",
+          "elevation": 11.043951814889905,
+          "absoluteEye": 12.945
+        },
+        {
+          "version": "after",
+          "sha256": "99362aa033d67ae3d7bd791a12fef67abf0f436dbc489d78a0822925166d7eee",
+          "elevation": 11.043951814889905,
+          "absoluteEye": 12.945
+        }
+      ]
+    },
+    "streets-av/ansteylodge-4x": {
+      "name": "Anstey Hall Lodge from Maris Lane · 4×",
+      "targets": [
+        "w150902643",
+        "w970755059"
+      ],
+      "cameraBlock": "B812-U1",
+      "status": "Zoom control",
+      "note": "Andrew Roberts’s photograph of the north gable, twin pointed arches, 1865 shield, stone-capped gate piers and carriage gate. The later Historic England listing confirms the footprint and domestic use. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-448.215,3419.302],
+        "view": [-458.05979190662697,3424.2091450269186],
+        "heading": 243.506,
+        "pitch": 0.23609,
+        "rollDeg": -0.735,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [531,354],
+        "eyeHeight": 1.9010481851100955,
+        "eyeY": 12.945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8bb108b25cd9b92608e65390549fad758014f5f7461afc188ad8a9d2f2b6bcf",
+          "elevation": 11.043951814889905,
+          "absoluteEye": 12.945
+        },
+        {
+          "version": "after",
+          "sha256": "fab0472ff190064cfe7a45811074c0c6d22bdb44afb414de105797473d270489",
+          "elevation": 11.043951814889905,
+          "absoluteEye": 12.945
+        }
+      ]
+    }
+  }
+}

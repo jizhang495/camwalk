@@ -1,0 +1,47 @@
+{
+  "id": "ref-add55027e7c32036",
+  "url": "https://www.tlccare.co.uk/wp-content/uploads/2020/08/20220913_125626-2.jpg",
+  "aliases": [
+    "https://www.tlccare.co.uk/cambridgeshire-care-homes/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3b22ab286eb89ba5a3c64e2218def32ce57d56d354b537d5191deeaa131f8cb3",
+  "width": 4000,
+  "height": 3000,
+  "views": {
+    "streets-au/cambridge-manor-entry": {
+      "name": "Cambridge Manor · 33 Milton Road entrance",
+      "targets": [
+        "w96443924"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "Operator entrance view. The filename suggests 13 September 2022. Fit the glazing corner, dark cladding poles and entrance soffit. Right-hand lane, glazing and board position may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [584.235,-1366.284],
+        "view": [575.1899949617647,-1360.0239773276533],
+        "heading": 235.313,
+        "pitch": 0.162,
+        "vfov": 47.745,
+        "zoom": 1.7338179635518034,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.627973831997538
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cdef5d666cf98ddc7c36e0d81f3b0b56a2005d2561cc0d8829176b8709ec344",
+          "elevation": 5.007973831997538
+        },
+        {
+          "version": "after",
+          "sha256": "47bea2e248e2f93465b018856b91d982c1e5a711a74320eab6ce30163d9d735e",
+          "elevation": 5.007973831997538,
+          "absoluteEye": 6.627973831997538
+        }
+      ]
+    }
+  }
+}

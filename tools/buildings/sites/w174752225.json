@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Cherwell Court",
+      "address": "Derby Street, Newnham, Cambridge CB3 9JT",
+      "source": "https://www.rightmove.co.uk/properties/94516254",
+      "windows": "Three-storey red brick apartments with a flat parapet, raised splayed bays, white double glazing and communal entrances behind a low wall. A September 2026 sale listing confirms the shared garden and path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=15",
+      "description": "The Architectural History Practice for Cambridge City Council, Barton Road appraisal, March 2009, page 11. West face seen across the former ambulance depot. The photograph predates Hardwick House. Capture date unknown."
+    },
+    {
+      "url": "https://www.zoopla.co.uk/to-rent/details/62841171/",
+      "description": "Exterior in a letting listing. Red brick behind a low wall and mature trees. Capture date unknown."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7846398",
+      "photographer": "John Sutton",
+      "date": "2024-08-10",
+      "description": "Looking east on Barton Road. Between the pub and the trees are the pale gable of Block A, its upper windows, red string course and nearest chimney. The red flats beyond sit behind mature foliage. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The generic roof, large industrial windows and exposed lawn obscured the relationship to the college housing. Kept the red brick. The pale gable in the 2024 view belongs to Hardwick House in front of these flats.",
+    "The 2009 camera position is now behind the 2017 college development. Checked the parapet and west bays from the north-west on Barton Road instead. The 2022 Environment Agency 1 m composite supports a flat roof around eight metres. Garden wall heights, returns, window groups and species are estimates. Communal doors stay shut."
+  ]
+}

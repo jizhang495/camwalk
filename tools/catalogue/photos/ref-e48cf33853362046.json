@@ -1,0 +1,81 @@
+{
+  "id": "ref-e48cf33853362046",
+  "url": "https://cdn5.localdatacdn.com/cambridgeshire/cambridge/95688/original/wzQ5KSNhsF.jpg",
+  "aliases": [
+    "https://www.locaji.co.uk/cambridgeshire/cambridge/londis/95688/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "844d5dc59f554a9cd49fe1cfe4fbd47498016530421aaea09bebe80da88fabfd",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-u/hazelwood": {
+      "name": "Hazelwood Stores, southern gable and west cashpoint",
+      "targets": [
+        "w124104756"
+      ],
+      "cameraBlock": "B115",
+      "fit": "estimated",
+      "note": "Southwest corner on Walnut Tree Way. The post office opened in February 2019. The newer green Hazelwood Stores Ltd fascia supersedes the earlier Londis board in the same gallery. The opening, postbox and cashpoint remain recognisable in both. Locaji listing 95688, gallery photograph 4 credited to Google. Photographer unlisted. Local visual reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-285.217,-2718.911],
+        "view": [-276.4644654153176,-2725.573817597979],
+        "heading": 52.72,
+        "pitch": -0.02435,
+        "vfov": 56.995,
+        "zoom": 1.4133875707220525,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 8.996093257807715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52a5a1bc715a34a831c56acfdd2071c63775708ef46ec9ffda585846e61d52b2",
+          "elevation": 7.376093257807715
+        },
+        {
+          "version": "after",
+          "sha256": "5578cf5b82558f3df0ce484bb17d892d46b9bff8dfcd53857db7186454d1ba1e",
+          "elevation": 7.376093257807714,
+          "absoluteEye": 8.996093257807715
+        }
+      ]
+    },
+    "streets-u/hazelwood-4x": {
+      "name": "Hazelwood Stores, arched entrance and post office · 4×",
+      "targets": [
+        "w124104756"
+      ],
+      "cameraBlock": "B115",
+      "status": "Zoom control",
+      "note": "Same southwest corner, checking the recessed doorway, notices and new fascia. Locaji listing 95688, gallery photograph 4 credited to Google. Photographer unlisted. Local visual reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-285.217,-2718.911],
+        "view": [-275.9191198345596,-2724.788875843288],
+        "heading": 57.7,
+        "pitch": 0.079,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 8.996093257807715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c217df202949b3c5a465e892af4db7b77ae5c854fabda059b2264685a2fb907",
+          "elevation": 7.376093257807715
+        },
+        {
+          "version": "after",
+          "sha256": "12347a2415b881fafffec4034cc17f5a60f60ddfa4718d6237bc884655e10b58",
+          "elevation": 7.376093257807714,
+          "absoluteEye": 8.996093257807715
+        }
+      ]
+    }
+  }
+}

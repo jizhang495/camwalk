@@ -1,0 +1,45 @@
+{
+  "id": "ref-c947c6f6724a5ea6",
+  "url": "https://padeluniteduk.com/wp-content/uploads/cambridge-padel-courts.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ce5ac33c3f397d6fc903a27b36f4f7dc3c74cd77cf816d292fa8428f8e1dea01",
+  "width": 1536,
+  "height": 1024,
+  "views": {
+    "streets-u/opadel": {
+      "name": "Orchard Park · Padel courts",
+      "targets": [
+        "w191274821"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Raised view aligned to doubles court lines and net. Wide field estimated from operator image on https://padeluniteduk.com/cambridge-padel-club/ .",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-196.067,-3357.917],
+        "view": [-198.55586341191494,-3368.6317355971496],
+        "heading": 346.923,
+        "pitch": -0.25414,
+        "vfov": 84.507,
+        "zoom": 0.8446574558432728,
+        "viewSize": [1200,800],
+        "eyeHeight": 3.941757651656866,
+        "eyeY": 11.574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "597955306279b96bc4ca9937bd23100a24f9869be131672f66ddb2c8463a4be0",
+          "elevation": 7.632242348343134,
+          "absoluteEye": 11.574
+        },
+        {
+          "version": "after",
+          "sha256": "beaca9e7cb5098b1938a85ddc416c427ec135971b9a9734bf34c585b7d57641d",
+          "elevation": 7.632242348343134,
+          "absoluteEye": 11.574
+        }
+      ]
+    }
+  }
+}

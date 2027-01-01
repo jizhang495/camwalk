@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Nos. 28 to 34 Victoria Road",
+      "address": "28–34 Victoria Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5504025",
+      "windows": "The street study uses this April 2017 reference for the west end of the terrace. Retain the taller No. 34, its wider bay, three upper windows and gabled dormer. The shorter houses share the red courses and segmented lintels. The house doors, basement openings and residential access remain as surveyed."
+    }
+  ],
+  "issues": [
+    "The Cambridge conservation appraisal describes polychromatic brick houses between Corona Road and Victoria Homes. The existing study covers these courses, projecting windows above basement areas and railings. No significant mismatch was found in the documented street character. https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "Typical study eaves and ridges of 6.2 m and 8.8 m agree with the regional Environment Agency record of 6.1 m and 9.0 m. Openings at Nos. 28 to 32, rear details and colour remain estimates. No new close reference for this end was available."
+  ]
+}

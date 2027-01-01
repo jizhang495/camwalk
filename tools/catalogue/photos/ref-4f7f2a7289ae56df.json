@@ -1,0 +1,48 @@
+{
+  "id": "ref-4f7f2a7289ae56df",
+  "url": "https://www.footprintsignsandgraphics.com/wp-content/uploads/2018/12/6-7-783x522.jpg",
+  "aliases": [
+    "https://www.footprintsignsandgraphics.com/case-studies/owlstone-medical/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b947b24b51cc83b4e70dd5a8041d9b9e6799e7bc97b9a084f7198cb4623ae44",
+  "width": 783,
+  "height": 522,
+  "views": {
+    "streets-ay/csp183-bays": {
+      "name": "183 Cambridge Science Park · visitor bays",
+      "targets": [
+        "w36539919"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "December 2018 media directory. Compare the yellow brick base, dark frames, broad sill and visitor bays at ground level. Choice of wing, camera height and position are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2074.85,-3350.16],
+        "view": [2071.514782495826,-3360.642190811078],
+        "heading": 342.35,
+        "pitch": -0.2238,
+        "vfov": 50.387,
+        "zoom": 1.6311331472874235,
+        "viewSize": [1278,852],
+        "eyeHeight": 1.0915031886100772,
+        "eyeY": 5.18
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8d5119ee7e86974713577c3dcaea13e3ef76344b0c6431790a7c59b094e70de",
+          "elevation": 4.0884968113899225,
+          "absoluteEye": 5.18
+        },
+        {
+          "version": "after",
+          "sha256": "8339fedd5588b329a3f3b0726ea73feefbeba43d6cb23dc27acfbf8122fd2788",
+          "elevation": 4.0884968113899225,
+          "absoluteEye": 5.18
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-0a41d39f4c438d26",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-08.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "51ec713972890304e9ae96824f38855b6bb2e187713d3b8a2efb16cad4818ca1",
+  "width": 1410,
+  "height": 940,
+  "views": {
+    "streets-ag/mlgraham": {
+      "name": "Graham Road · Busway corner and stepped gables",
+      "targets": [
+        "w668066659",
+        "w668066622",
+        "w668066618",
+        "w668066616",
+        "w668066614",
+        "w668066612",
+        "w668066610"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Oblique view across the busway crossing. Fitted to the projecting flats and the roof steps along Graham Road. The photographer recorded a younger streetscape. The residents’ gallery credits David Butler and Jonny Anstead, TOWN, collectively. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [616.341,-3385.318],
+        "view": [620.6423999376582,-3395.442127546427],
+        "heading": 23.019,
+        "pitch": 0.10316,
+        "vfov": 24.291,
+        "zoom": 3.5654439208386375,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7344684346199042,
+        "eyeY": 8.2523
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3fabdc456393c4349e5d92225082fa451a0b30ad469088f8e5605c32334fdbe",
+          "elevation": 6.517831565380096,
+          "absoluteEye": 8.2523
+        },
+        {
+          "version": "after",
+          "sha256": "17dd6d4aef27d043d8f4e8d5f2cb954b122ec215e84accc4496b7fa230124299",
+          "elevation": 6.517831565380096,
+          "absoluteEye": 8.2523
+        }
+      ]
+    }
+  }
+}

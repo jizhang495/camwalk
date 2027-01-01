@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lilac Court garages, northern row",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Four green shutters facing the first parking court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-0-1024x1024.jpg",
+      "description": "Stashbee listing. Green horizontal doors, buff piers and a shallow corrugated eaves line. The exact unit is uncertain."
+    }
+  ],
+  "issues": [
+    "The historic plan has seven units, but the current outline and the 2019 roof surface support only the eastern 9.5 m. The surveyed row is retained at roughly 2.2 m high.",
+    "The old shell had a blank wall. The door divisions and shade follow the nearby listing. Unit numbers and temporary notices are omitted. The garages stay closed."
+  ]
+}

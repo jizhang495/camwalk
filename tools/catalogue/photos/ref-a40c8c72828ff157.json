@@ -1,0 +1,47 @@
+{
+  "id": "ref-a40c8c72828ff157",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/bb4fa1f68/37068461/bb4fa1f68725226ca4365f0ee22497e7_max_656x437.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/134a268b-e497-4621-b639-e287b418a052"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8fbd1e6e44ff81738cfab4c475bb16c24a9349e142e0a60d47bcc28ade87f3fe",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ah/victoria-145": {
+      "name": "145 Victoria Road beside the shops",
+      "targets": [
+        "w136626213"
+      ],
+      "cameraBlock": "B354",
+      "fit": "estimated",
+      "note": "No. 145 is the terraced house immediately west of the tattoo studio at No. 143. The listing records a 2012 sale. Exposure date and current vegetation are unknown. Preserve the existing bay, green door and residential use. Geometry aligned to the green door, upstairs sashes and drainpipe of the adjoining house.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-144.48,-1298.38],
+        "view": [-139.28363364676702,-1288.6847549426027],
+        "heading": 151.81,
+        "pitch": 0.1221,
+        "vfov": 43.07,
+        "zoom": 1.944488851121151,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 11.65274258732796
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef44a1ebc818b2698291e453be57687d6e9a517d5a88109fe532c4313d41b53f",
+          "elevation": 10.03274258732796
+        },
+        {
+          "version": "after",
+          "sha256": "0f946514270eb8fb9affa33306f31f81e4b41aa6accf1b031743f5d26c03d46e",
+          "elevation": 10.03274258732796,
+          "absoluteEye": 11.65274258732796
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern end facing the long avenue gardens",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P50434069e.html",
+      "windows": "The 1 m returns show a low eastern wing and another sharp fall behind the main block about 10 m from the street elevation. Use the gable, low hipped wing and contrasting dressings visible across the pair at No. 20 as a guide."
+    },
+    {
+      "name": "No. 22 garage and drive",
+      "address": "22 Cavendish Avenue, Cambridge",
+      "source": "https://www.primelocation.com/for-sale/details/74003384/",
+      "windows": "The August 2026 particulars record block paving and a garage about 5.4 m deep with a utility room beyond. The low roof on the December 2019 surface stands roughly 9 m behind the front wall at the side drive. Its exact limits and door colour are estimates."
+    },
+    {
+      "name": "Eastern half with a recessed door",
+      "address": "22 Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Bidwells via Rightmove, property reference 92101446, listed 17 August 2026. The public lead image also appears against the 2020 sale. Its date is unknown. The eastern wing has paired windows and a shallow hip. White sashes and pale masonry dressings mark both levels of the bay."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The attic openings share one gable. Their spacing and precise heights are estimated. Archive transaction dates do not establish when the photographs were taken. The December 2019 survey informs heights. Rear openings, garden boundaries and exact colours are estimates. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

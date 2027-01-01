@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/299d5f3f-0650-48de-9a0f-56a480bdcd5a",
+      "date": "2019-04-29",
+      "description": "Rightmove sale archive for 57 Highworth Avenue, listed March 2019. Capture date from EXIF. Context for the end of the cul-de-sac, showing the hipped neighbour at No. 59. The next house lies beyond the frame."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g2992/Public%20reports%20pack%2005th-Apr-2017%2011.30%20Planning.pdf#page=91",
+      "description": "Cambridge City Council, 5 April 2017, item 7. The Chantries site description and section 8 place a large detached house beside the end of Highworth Avenue. Section 8.19 identifies the windows of No. 63 across the boundary."
+    }
+  ],
+  "issues": [
+    "A detached house turns across the end of the shared drive. There is no supported close view or height pair. The hipped roof, pale finish, side bay and door follow the adjoining building only as local context. Recheck from the turning head."
+  ]
+}

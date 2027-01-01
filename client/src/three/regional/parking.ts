@@ -1,11 +1,13 @@
 import { terrainHeight } from '@camwalk/shared'
 import { BufferGeometry, Color, Float32BufferAttribute, Matrix4 } from 'three'
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { FarShape } from '../fittingDetail'
 import { absolute, stamp, type Kit } from '../kit'
 import { bicycle } from '../furniture'
 import { paintVerges } from './birchVerges'
 import { paintPosts } from './kerbPosts'
 import {
+  alloy,
   carPanels,
   driver,
   front,
@@ -13,8 +15,10 @@ import {
   paints,
   panelTools,
   rear,
+  trim as surround,
   tyre as rubber,
   wheelPanels,
+  type CarBody,
   type Face,
   type Point,
 } from '../life/vehiclePanels'
@@ -33,11 +37,11 @@ import { parkRoad } from './vineryParkPlan'
 type Car = (typeof parkedCars)[number]
 const hex = (paint: number) => '#' + paint.toString(16).padStart(6, '0')
 
-// Three shapes for the whole street. Vertex colours let the trim carry
+// Reuse each body and the wheels across streets. Vertex colours let the trim carry
 // a sky gradient and unlit reflector lenses without a separate material.
 type Corners = [string, string, string, string]
 type Panel = [Point, Point, Point, Point, string | Corners]
-function shape(panels: Panel[]) {
+function shape(panels: Panel[], smooth = false) {
   const at: number[] = [],
     tint: number[] = [],
     color = new Color()
@@ -54,8 +58,33 @@ function shape(panels: Panel[]) {
   geometry.setAttribute('position', new Float32BufferAttribute(at, 3))
   geometry.setAttribute('color', new Float32BufferAttribute(tint, 3))
   geometry.setAttribute('uv', new Float32BufferAttribute(new Float32Array((at.length / 3) * 2), 2))
+  // Blend adjacent bevels on the painted shell and tread, but keep the
+  // sharp return from tread to sidewall and the flat faces of the trim.
+  if (smooth) return toCreasedNormals(geometry)
   geometry.computeVertexNormals()
   return geometry
+}
+// At the kerb the dark gap above the tyre and the bevel of the alloy are
+// more visible than the upper half of the inside cap, hidden in the body.
+// Put its eight triangles just behind the wheel face as a recessed arch.
+function roadWheel() {
+  const tyre: Panel[] = []
+  const arch = ([, y, z]: Point): Point => [0.26, y * 1.3 - 0.16, z * 1.15]
+  wheelPanels((a, b, c, d, color) => {
+    if (c === d && c[0] < 0 && a[1] + b[1] > 0) {
+      const hub = arch(c)
+      tyre.push([arch(b), arch(a), hub, hub, '#111316'])
+    } else if (color === alloy) {
+      const rim = Math.hypot(a[1], a[2]) > 0.6
+      const edge = rim ? '#a1abad' : '#747f84'
+      tyre.push([a, b, c, d, [edge, '#c0c6c5', '#434b52', '#2b3439']])
+    } else if (color === rubber && a[0] > 0) {
+      tyre.push([a, b, c, d, ['#1e2021', '#1e2021', '#323436', '#323436']])
+    } else tyre.push([a, b, c, d, hex(color)])
+  })
+  const wheel = shape(tyre, true)
+  wheel.userData.far = { geometry: shape(plainWheel()), error: 0.012 } satisfies FarShape
+  return wheel
 }
 // Eight sides and no spokes, for a wheel some eighty metres away. The corners
 // stand out as far as the sides stand in, 12 mm.
@@ -86,16 +115,16 @@ function glazing(body: Panel[], a: Point, b: Point, c: Point, d: Point) {
     p[2] + (q[2] - p[2]) * t,
   ]
   const side = a[0] === b[0]
-  const left = at(a, d, side ? 0.44 : 0.26)
-  const right = at(b, c, side ? 0.26 : 0.14)
-  body.push([a, b, right, left, ['#141f24', '#1c292b', '#293b40', '#1a282a']])
+  const left = at(a, d, side ? 0.58 : 0.36)
+  const right = at(b, c, side ? 0.19 : 0.11)
+  body.push([a, b, right, left, ['#0e171b', '#122022', '#314344', '#172224']])
   if (side) {
-    body.push([left, right, c, d, ['#25373a', '#344648', '#4c5b62', '#2a363d']])
+    body.push([left, right, c, d, ['#1b2829', '#344648', '#55635e', '#192629']])
   } else {
     const l = at(a, d, 0.88)
     const r = at(b, c, 0.88)
-    body.push([left, right, r, l, ['#263a40', '#42545a', '#5c7080', '#344b58']])
-    body.push([l, r, c, d, ['#344b58', '#5c7080', '#2c3942', '#1b2932']])
+    body.push([left, right, r, l, ['#192329', '#304044', '#768989', '#2b3d41']])
+    body.push([l, r, c, d, ['#2b3d41', '#768989', '#344147', '#162024']])
   }
 }
 
@@ -108,8 +137,8 @@ function lenses(body: Panel[], side: number) {
     else body.push([b, a, d, c, [tint[1], tint[0], tint[3], tint[2]]])
   }
   lens(
-    [0.47, 0.546, 2.198],
-    [0.75, 0.533, 2.198],
+    [0.47, 0.568, 2.198],
+    [0.75, 0.545, 2.198],
     [0.75, 0.623, 2.198],
     [0.47, 0.585, 2.198],
     ['#4e5b64', '#76818a', '#dce1da', '#a6b0b5']
@@ -118,40 +147,51 @@ function lenses(body: Panel[], side: number) {
     [0.47, 0.585, 2.198],
     [0.75, 0.623, 2.198],
     [0.75, 0.685, 2.198],
-    [0.47, 0.642, 2.198],
-    ['#687579', '#91a3a9', '#e1dec9', '#d9e2e3']
+    [0.47, 0.626, 2.198],
+    ['#34414a', '#42505a', '#e1dec9', '#d9e2e3']
   )
   lens(
-    [0.75, 0.533, 2.198],
-    [0.88, 0.568, 2.078],
+    [0.75, 0.545, 2.198],
+    [0.88, 0.61, 2.078],
     [0.88, 0.69, 2.078],
     [0.75, 0.685, 2.198],
-    ['#76818a', '#905f32', '#e3c693', '#e1dec9']
+    ['#76818a', '#503829', '#c1844b', '#e1dec9']
   )
   lens(
     [0.75, 0.514, -2.198],
-    [0.456, 0.544, -2.198],
-    [0.456, 0.644, -2.198],
+    [0.456, 0.552, -2.198],
+    [0.456, 0.627, -2.198],
     [0.75, 0.665, -2.198],
-    ['#802228', '#5e161a', '#b33b2e', '#d44836']
+    ['#851320', '#9c191c', '#fe5b51', '#ff9d85']
   )
   lens(
     [0.898, 0.548, -2.048],
     [0.75, 0.514, -2.198],
     [0.75, 0.665, -2.198],
     [0.898, 0.653, -2.048],
-    ['#75171a', '#802228', '#d44836', '#ad3026']
+    ['#751620', '#851320', '#ff9d85', '#e93a33']
   )
 }
 
-function templates() {
-  const body: Panel[] = [],
-    tyre: Panel[] = []
+function templates(profile: CarBody) {
+  const body: Panel[] = []
   const detail: Face = (a, b, c, d, color, patch) => {
     if (patch === driver || patch === glass) glazing(body, a, b, c, d)
     else if (patch === front) body.push([a, b, c, d, ['#989d97', '#b5b9ae', '#dbdccc', '#bec0b8']])
-    else if (patch === rear) body.push([a, b, c, d, ['#997525', '#a6791e', '#d6a62a', '#d0a333']])
-    else body.push([a, b, c, d, hex(color)])
+    else if (patch === rear) {
+      // On the hatch the yellow plate sits between the lenses.
+      for (const p of [a, b, c, d]) p[1] += 0.095
+      body.push([a, b, c, d, ['#997525', '#a6791e', '#d6a62a', '#d0a333']])
+    } else if (color === alloy) body.push([a, b, c, d, ['#353c41', '#495258', '#c8cece', '#8e9ca1']])
+    else {
+      // Taper the dark surrounds of the corner lamps towards the grille
+      // and tailgate, keeping a narrow gasket just outside each lens.
+      if (color === surround && Math.abs(a[2]) > 2 && a[0] * b[0] > 0) {
+        for (const p of [a, b]) if (Math.abs(p[0]) < 0.6) p[1] = 0.541
+        for (const p of [c, d]) if (Math.abs(p[0]) < 0.6) p[1] = 0.643
+      }
+      body.push([a, b, c, d, hex(color)])
+    }
   }
   const shell = panelTools((a, b, c, d, color) => {
     // Each band in carPanels is capped. Between the floor and roof
@@ -160,30 +200,36 @@ function templates() {
     body.push([a, b, c, d, color === 0xffffff || color === 0xe4e4e4 ? '' : hex(color)])
   })
   const trim = panelTools(detail)
-  carPanels(shell, trim)
+  carPanels(shell, trim, profile)
   // The registration panels are unlettered. Dark mounts and a thin
   // strip below the screen pick them out against pale bodywork.
   trim.end(2.193, 0, 0.568, 0.403, 0.143, 0x222529)
-  trim.end(-2.19, 0, 0.568, 0.403, 0.143, 0x222529)
+  trim.end(-2.19, 0, 0.568, 0.498, 0.143, 0x222529)
   trim.end(1.2, 0, 1.32, 0.917, 0.017, 0x121b1f, undefined, 1.174)
   for (const s of [-1, 1]) {
     trim.side(s * 0.853, -0.443, 0.123, 0.907, 0.431, 0x172026, undefined, s * 0.724)
+    if (profile === 'estate') {
+      // Low longitudinal rails above the long rear quarter lights.
+      trim.side(s * 0.52, -0.73, 1.929, 1.462, 0.054, surround, undefined, s * 0.5)
+      trim.side(s * 0.47, -0.73, -1.929, 1.462, 0.054, surround, undefined, s * 0.5)
+      trim.side(s * 0.836, -1.29, 0.064, 0.923, 0.407, surround, undefined, s * 0.722)
+    }
     lenses(body, s)
   }
-  wheelPanels((a, b, c, d, color) => tyre.push([a, b, c, d, hex(color)]))
-  const wheel = shape(tyre)
-  wheel.userData.far = { geometry: shape(plainWheel()), error: 0.012 } satisfies FarShape
   return {
-    shell: shape(body.filter((panel) => !panel[4])),
+    shell: shape(
+      body.filter((panel) => !panel[4]),
+      true
+    ),
     trim: shape(body.filter((panel) => panel[4])),
-    wheel,
   }
 }
-let panels: ReturnType<typeof templates> | undefined
+const panels: Partial<Record<CarBody, ReturnType<typeof templates>>> = {}
+let sharedWheel: ReturnType<typeof roadWheel> | undefined
 
 export function parkedCar(
   k: Kit,
-  car: Pick<Car, 'centre' | 'yaw' | 'scale' | 'height' | 'paint'> & Partial<Car>
+  car: Pick<Car, 'centre' | 'yaw' | 'scale' | 'height' | 'paint'> & Partial<Car> & { body?: CarBody }
 ) {
   const {
     centre: [x, z],
@@ -205,12 +251,14 @@ export function parkedCar(
   const slope = (p + q - a - b) / (2 * (nose - rear)),
     cross = (b + q - a - p) / (4 * track)
   const y = (a + b) / 2 - rear * slope
-  const { shell, trim, wheel } = (panels ??= templates())
+  const profile = car.body ?? 'hatch'
+  const { shell, trim } = (panels[profile] ??= templates(profile))
+  const wheel = (sharedWheel ??= roadWheel())
   absolute(k, () =>
     k.at(x, 0, z, yaw, () => {
       // The body leans with the road, across it and along it.
       const body = new Matrix4().set(1, 0, 0, 0, cross, height, scale * slope, y, 0, 0, scale, 0, 0, 0, 0, 1)
-      stamp(k, shell, body, base)
+      stamp(k, shell, body, 'metal:' + base)
       stamp(k, trim, body)
       // Set every tyre on the asphalt, including across changes in grade.
       const radius = 0.303

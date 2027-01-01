@@ -1,0 +1,96 @@
+{
+  "id": "commons-13449467",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_Street_-_geograph.org.uk_-_773763.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/773763"
+  ],
+  "page": 13449467,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "43dcd088040c7570b3ca850ff6b19e61fb0ec7d8c267d5d6d0b5dd27d35679a1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Merton_Street_-_geograph.org.uk_-_773763.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ai/newnham-merton-club": {
+      "name": "Merton Street, looking east past Newnham Croft Institute hall",
+      "targets": [
+        "w174759668",
+        "w174752222"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "View from The Cenacle. Use as an architectural control for the hidden west-facing elevation, the cantilever, red courses and hipped roof of Nos. 16 and 18. Street scene and finishes defer to the newer photos and appraisal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-616.221,995.509],
+        "view": [-605.4767399092686,993.1508492196813],
+        "heading": 77.621,
+        "pitch": 0.058619,
+        "rollDeg": 0.316,
+        "vfov": 33.4313,
+        "zoom": 2.555098203876293,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.823752503484488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87fd1c8828b8dade823e6a91cee6e16da40724ddb375d092332aea6881e15588",
+          "elevation": 4.203752503484488
+        },
+        {
+          "version": "after",
+          "sha256": "b0a2e7e83222c2723a7b401e08f28466ad72e44fe7b3655e83fb67d07cf26adb",
+          "elevation": 4.203752503484488,
+          "absoluteEye": 5.823752503484488
+        }
+      ]
+    },
+    "streets-ai/newnham-merton-club-4x": {
+      "name": "Merton Street, looking east past Newnham Croft Institute hall · 4×",
+      "targets": [
+        "w174759668",
+        "w174752222"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "Same station, towards the high hipped roof and red brick cantilever behind the club. Shares the full street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-616.221,995.509],
+        "view": [-605.8002720589949,991.9864399679276],
+        "heading": 71.323,
+        "pitch": 0.123456,
+        "rollDeg": 0.316,
+        "vfov": 8.5872,
+        "zoom": 10.220391023281444,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 5.823752503484488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "322168543da72b71f53847ebd41f7fd3584fbeae22515f64548bfe2c5b897576",
+          "elevation": 4.203752503484488
+        },
+        {
+          "version": "after",
+          "sha256": "edd1f0785efff324417bc4d6bbf74b554b5deebb8e2c1e57eca4498628744a59",
+          "elevation": 4.203752503484488,
+          "absoluteEye": 5.823752503484488
+        }
+      ]
+    }
+  }
+}

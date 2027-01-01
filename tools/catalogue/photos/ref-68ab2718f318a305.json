@@ -1,0 +1,52 @@
+{
+  "id": "ref-68ab2718f318a305",
+  "url": "https://www.rightmove.co.uk/house-prices/details/13a86c0b-a56d-4078-a775-786b035392c3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/956b36185/61593148/956b361853c844ab8fc8e5091d20cd03_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd11ad2addc856897cac247770e2ef219b45526738a9040be83c936390ae5ccd",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-aw/union-52": {
+      "name": "50–52 Union Lane, Chesterton",
+      "targets": [
+        "w879060031",
+        "w879060032"
+      ],
+      "context": [
+        "w135703664",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Check the exposed end by the side gate, white entrance, paired lower windows and the downpipe on the boundary with No. 50.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1310.0351,-1675.8115],
+        "view": [1320.0349222209231,-1680.394463620839],
+        "heading": 65.3778,
+        "pitch": 0.14776,
+        "vfov": 47,
+        "zoom": 1.764731254596657,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.926140611819923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbc954b069533d210041150594c60c4faa18474e5f204daa3349f519f1a7fdc8",
+          "elevation": 3.306140611819923
+        },
+        {
+          "version": "after",
+          "sha256": "1b68abfa6d07ebe6707c2fca7d674c374fbce089864e83ec50be133d3adc515e",
+          "elevation": 3.306140611819923,
+          "absoluteEye": 4.926140611819923
+        }
+      ]
+    }
+  }
+}

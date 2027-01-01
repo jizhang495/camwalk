@@ -97,7 +97,7 @@ import { region } from '../geo/region'
 import shore from '../geo/terrainShore.json'
 import { xuZhimo } from '../geo/xuZhimo'
 import { target, type Place } from './layout'
-import { length, nearest, roadWidth, yawOf } from './roadPlan'
+import { bridgePavements, length, majorFootway, nearest, roadWidth, yawOf } from './roadPlan'
 
 export { gateAxis, gatePavement, length, nearest, roadWidth, yawOf } from './roadPlan'
 
@@ -352,12 +352,17 @@ function grid(features: Feature[], margin: number, width: number) {
       north = Infinity,
       east = -Infinity,
       south = -Infinity
-    for (const [x, z] of collisionRing(f)) {
-      if (x < west) west = x
-      if (x > east) east = x
-      if (z < north) north = z
-      if (z > south) south = z
-    }
+    // A porch, a station pier or a planted forecourt can reach a different
+    // cell from the mapped roof. Index all the solids tested by occupies().
+    const parts = openGround.get(f)?.solid ?? stationPiers.get(f)
+    const rings = parts ? [collisionRing(f), ...parts] : [collisionRing(f)]
+    for (const ring of rings)
+      for (const [x, z] of ring) {
+        if (x < west) west = x
+        if (x > east) east = x
+        if (z < north) north = z
+        if (z > south) south = z
+      }
     to[at] = cell(west - margin)
     to[at + 1] = cell(east + margin)
     to[at + 2] = cell(north - margin)
@@ -621,11 +626,17 @@ export function railApproach(x: number, z: number): Vec2 | undefined {
   return [x + d * s, z + d * c]
 }
 export function regionalCrossing(x: number, z: number, margin: number, accept?: (way: Feature) => boolean) {
-  return regionalDecks(x, z)?.some(
-    (f) =>
-      (!accept || accept(f)) &&
-      f.points.some((v, i) => i > 0 && nearest(x, z, v, f.points[i - 1]) < (roadWidth(f) * 0.5 + margin) ** 2)
-  )
+  return regionalDecks(x, z)?.some((f) => {
+    if (accept && !accept(f)) return false
+    const half = roadWidth(f) * 0.5 + margin
+    const walks = bridgePavements[f.id] ?? 0
+    return f.points.some((b, i) => {
+      if (!i) return false
+      const a = f.points[i - 1]
+      const side = (b[0] - a[0]) * (z - a[1]) < (b[1] - a[1]) * (x - a[0]) ? 1 : 2
+      return nearest(x, z, a, b) < (half + (walks & side ? majorFootway : 0)) ** 2
+    })
+  })
 }
 const lowWalls = city.walls
   .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507', clareBank.id].includes(w.id))
@@ -671,7 +682,11 @@ export function onWater(x: number, z: number, r: number) {
   return water(x, z)?.some((b) => covers(b, x, z, r)) ?? false
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
-  if (!withinCity(x, z, r)) return false
+  return withinCity(x, z, r) && streetSurfaceClear(x, z, r, camera, feet)
+}
+
+/** Physical obstructions only. Traffic continues past the limit on player travel. */
+export function streetSurfaceClear(x: number, z: number, r: number, camera = false, feet?: number) {
   const room = arcadeLevelClear(x, z, r, feet)
   if (room !== undefined) return room
   if (!pembrokeClear(x, z, r)) return false

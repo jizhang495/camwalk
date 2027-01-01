@@ -1,61 +1,140 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
+import { clump } from '../../plants'
+import { arch } from '../adamsRoadParts'
 import { paulMellon } from '../clareHallMellon'
+import { clippedHedge } from '../clippedHedge'
+import { ruler } from '../laidStreet'
 import type { Place } from '../placePainters'
 import { along, pave, shrub } from '../placeParts'
 import { strip } from '../ruralParts'
-import { bench } from '../wychfieldParts'
-import { birches, courtAt, gardenWalls, lamps, planters, wallAt } from './plans/clareHall'
+import { bench, climber } from '../wychfieldParts'
+import {
+  bushes,
+  courtAt,
+  gardenArch,
+  gardenWalls,
+  lamps,
+  planters,
+  ramp,
+  rooms,
+  seats,
+} from './plans/clareHall'
 
 // The grounds of West Court, Clare Hall.
 //   South front, terrace, lawn and cedars, October 2021:
 //   https://commons.wikimedia.org/wiki/File:West_Court,_Clare_Hall_2.jpg
+//   Climbers, clipped shrubs and benches from the southwest lawn, 16 October 2021:
+//   https://commons.wikimedia.org/wiki/File:West_Court,_Clare_Hall,_Cambridge.jpg
+//   Wall grilles, stepped return and clipped evergreen on the West Court lawns:
+//   https://www.clarehall.cam.ac.uk/facilities/
 //   Court of the Paul Mellon Building, September 2000: https://www.cambridge2000.com/cambridge2000/html/0009/P9212578.html
 //   Front Court with paving and young birches, September 2010: https://www.cambridge2000.com/cambridge2000/html/2010/P91218309.html
+//   Later court planting, gravel and railings in the Paul Mellon and Salje Building galleries:
+//   https://www.clarehall.cam.ac.uk/residential/ and https://www.clarehall.cam.ac.uk/student-rooms/
 // Lawns and paths follow the map. Estimates: the grid of the birches, the lamps, the benches,
 // the size of the garden wall and its openings, and every plant.
 const stone = 'flags:#ddd6c8',
   pale = 'flags:#d2cbbd',
   lawn = 'grass:#78a556',
-  brick = 'brick:#b98670',
+  brick = 'brick:#ba9472',
   coping = 'stone:#cfc8ba',
   plaster = 'paintedStock:#efece4',
   dark = '#33383b'
 const greens = ['#6d8a4a', '#86955a', '#5d7f45', '#7c8f63']
 const step = 'stone:#d8d2c5'
 
-/** Garden wall with three square openings, and an arch over the path beside it. */
-function wall(k: Kit) {
+function* gardenFront(k: Kit) {
+  // The mapped west edge of the building includes this strip of planting.
+  // Fill the existing solid right up to the measured western wall.
+  clippedHedge(k, [rooms.at(1.6, -8.91), rooms.at(1.6, 0)], 1.73, 3.2, '#789353')
+  for (const [u, d, size] of [
+    [1.27, 7.56, 2.13],
+    [2.12, 5.4, 2],
+    [1.44, 3.43, 2.29],
+    [1.72, 1.31, 2.05],
+  ]) {
+    const [x, z] = rooms.at(u, -d)
+    shrub(k, x, z, size, '#789854')
+  }
+  yield
+  // The narrow border stops at the sliding door of the last bay.
+  pave(
+    k,
+    [rooms.at(0.5, 0), rooms.at(19.48, 0), rooms.at(19.48, 0.61), rooms.at(0.5, 0.61)],
+    0.012,
+    'aggregate:#695a44'
+  )
+  for (let i = 2; i <= 6; i++) {
+    const end = i === 6
+    const [x, z] = rooms.at(i * 3.2 - (end ? 0.18 : 0), 0.015)
+    const half = end ? 0.41 : 0.58
+    const tints = i % 2 ? ['#b6b759', '#daba59', '#bcc345'] : ['#84a469', '#889953', '#627954']
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, rooms.yaw(0), () =>
+        climber(k, [-half, half], [-0.06, 2.69], { rooted: true, seed: i, leaves: 25, size: 0.31, tints })
+      )
+    )
+    for (let j = 0; j < 12; j++) {
+      const t = (i + 3 * j) % 5
+      const [u, v] = rooms.at((i - 1) * 3.2 + 0.49 + j * 0.265, 0.21 + 0.061 * t)
+      rigid(k, k.ground(u, v), () =>
+        clump(k, [u, 0, v], 0.14 + 0.09 * t, 0.62, greens[(i + j) % 4], {
+          seed: i + j,
+          cards: 6,
+          spikes: !!(j % 3),
+        })
+      )
+    }
+    yield
+  }
+  for (const { line, depth, height } of bushes)
+    clippedHedge(k, line, height, depth, height > 2 ? '#708d58' : '#90ae63')
+  yield
+  for (const {
+    at: [x, z],
+    yaw,
+  } of seats)
+    k.at(x, k.ground(x, z), z, yaw, () => bench(k, 1.64, 'wood:#3c3232'))
+}
+
+/** Three square openings face the lawn and two more turn the corner beyond the evergreen. */
+function* wall(k: Kit) {
   const high = 2.5
   gardenWalls.forEach((line, i) =>
-    along(k, line, 6, (w) => {
-      if (!i) {
+    along(k, line, 12, (w) => {
+      const cuts = i === 1 ? [-3.1, 0.62, 4.34] : i === 4 ? [-1.6, 1.6] : []
+      if (!cuts.length) {
         k.box(0, high / 2 - 0.1, 0, w, high + 0.2, 0.3, plaster)
       } else {
-        const cuts = [-1.5, 0, 1.5]
-        k.box(0, 0.45, 0, w, 1.3, 0.3, plaster)
-        k.box(0, 2.15, 0, w, 0.7, 0.3, plaster)
-        const edges = [-w / 2, ...cuts.flatMap((x) => [x - 0.35, x + 0.35]), w / 2]
+        k.box(0, 0.41, 0, w, 1.22, 0.3, plaster)
+        k.box(0, 2.21, 0, w, 0.58, 0.3, plaster)
+        const edges = [-w / 2, ...cuts.flatMap((x) => [x - 0.45, x + 0.45]), w / 2]
         for (let j = 0; j < edges.length; j += 2)
-          k.box((edges[j] + edges[j + 1]) / 2, 1.45, 0, edges[j + 1] - edges[j], 0.7, 0.3, plaster)
+          k.box((edges[j] + edges[j + 1]) / 2, 1.47, 0, edges[j + 1] - edges[j], 0.9, 0.3, plaster)
         for (const x of cuts)
-          for (const t of [-0.17, 0, 0.17]) {
-            k.box(x + t, 1.45, 0, 0.03, 0.7, 0.03, dark)
-            k.box(x, 1.45 + t, 0, 0.7, 0.03, 0.03, dark)
+          for (const t of [-0.22, 0, 0.22]) {
+            k.box(x + t, 1.47, 0, 0.035, 0.9, 0.035, dark)
+            k.box(x, 1.47 + t, 0, 0.9, 0.035, 0.035, dark)
           }
       }
       k.box(0, high + 0.05, 0, w, 0.1, 0.42, coping)
     })
   )
-  along(k, [wallAt(4.3), wallAt(6.3)], 6, (w) => {
-    const n = 10
-    for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) / n - 0.5) * w,
-        low = 1.45 + 0.75 * Math.sqrt(1 - (x / (w / 2)) ** 2)
-      k.box(x, (low + high) / 2, 0, w / n, high - low, 0.3, plaster)
-    }
+  along(k, gardenArch, 6, (w) => {
+    arch(k, -w / 2, w / 2, 1.3, high, 0, 0.3, plaster)
     k.box(0, high + 0.05, 0, w, 0.1, 0.42, coping)
   })
+  yield
+  for (const i of [1, 4]) {
+    const border = ruler(gardenWalls[i])
+    const n = Math.round(border.long)
+    for (let j = 0; j < n; j++) {
+      const [x, z] = border.at(((j + 0.5) / n) * border.long, 0.45)
+      shrub(k, x, z, 0.49 + 0.15 * ((j * 3) % 4), greens[j % 4])
+    }
+    yield
+  }
 }
 
 const place: Place = {
@@ -63,12 +142,12 @@ const place: Place = {
   ribbon(k, f, _i, s) {
     const half = Math.min(s.half, 0.85)
     if (f.tags.highway !== 'steps') return strip(k, s, -half, half, stone, -0.012)
-    // Shallow steps in the paving, marked by their stone edges.
-    const n = Math.max(1, Math.floor(s.d / 0.42))
-    strip(k, s, -half, half, pale, -0.01)
-    for (let i = 0; i <= n; i++) {
-      const t = i / n
-      strip(k, s, -half, half, step, 0.004, Math.max(0, t - 0.04 / s.d), Math.min(1, t + 0.04 / s.d))
+    // The three Front Court ways share one broad flight below.
+    if (f.id !== 'w161481411') return strip(k, s, -half, half, pale, -0.012)
+    strip(k, s, -half, half, brick, 0.012)
+    for (let i = 0; i < 4; i++) {
+      const t = 0.2 + i * 0.15
+      strip(k, s, -half, half, coping, 0.026, t, t + 0.04)
     }
   },
   *paint(k) {
@@ -108,6 +187,7 @@ const place: Place = {
       stone
     )
     yield
+    yield* gardenFront(k)
     // Court between the Paul Mellon Building and the north wing.
     pave(
       k,
@@ -175,28 +255,38 @@ const place: Place = {
     yield
     for (const line of planters) {
       along(k, line, 4, (size) => {
-        k.box(0, 0.15, 0, size + 0.3, 0.6, 0.3, brick)
-        k.box(0, 0.48, 0, size + 0.36, 0.07, 0.38, coping)
+        k.box(0, 0.12, 0, size + 0.05, 0.5, 0.26, brick)
+        k.box(0, 0.39, 0, size + 0.06, 0.052, 0.29, coping)
       })
       yield
     }
+    along(k, ramp, 3.45, (size, _i, last) => {
+      k.box(0, 0.04, 0, size, 0.28, 0.23, brick)
+      for (const y of [0.45, 0.89]) k.box(0, y, 0, size, 0.036, 0.039, dark)
+      for (const x of last ? [-size / 2, 0, size / 2] : [-size / 2, 0])
+        k.box(x, 0.46, 0, 0.041, 0.9, 0.041, dark)
+    })
+    yield
     // Shrubs behind the planter walls and against the houses.
     const beds: [Vec2, Vec2, number][] = [
-      [[-1264.4, -89], [-1249.8, -86.3], 11],
-      [[-1265.6, -85.6], [-1259.4, -84.3], 5],
+      [[-1265.1, -88.39], [-1263.83, -93.91], 8],
+      [[-1265.46, -85.9], [-1266.46, -80.9], 6],
+      [[-1263.41, -94.08], [-1248.19, -90.89], 16],
       [[-1270.6, -80.2], [-1269.6, -85.6], 5],
-      [[-1261, -98.4], [-1247.6, -95.7], 9],
-      [[-1269, -94.6], [-1268.4, -90], 4],
+      [[-1261, -98.4], [-1247.6, -95.7], 14],
+      [[-1268.29, -94.6], [-1269.32, -89.8], 7],
     ]
     for (const [a, b, n] of beds) {
+      const tall = a[1] < -94.3
       for (let i = 0; i < n; i++) {
+        if (i === 8) yield
         const t = i / (n - 1)
         shrub(
           k,
           a[0] + (b[0] - a[0]) * t,
           a[1] + (b[1] - a[1]) * t,
-          0.55 + ((i * 3) % 4) * 0.13,
-          greens[(i * 3) % 4]
+          (tall ? 0.98 : 0.53) + ((i * 3) % 4) * 0.13,
+          tall && i === 3 ? '#986344' : greens[(i * 3) % 4]
         )
       }
       yield
@@ -225,31 +315,30 @@ const place: Place = {
       pale
     )
     yield
-    for (const [x, z] of birches) {
-      const [s, t] = [0.193 * 0.75, 0.981 * 0.75]
+    // The birches grow in a continuous gravel bed with dark drainage
+    // bands across it. The paved north landing remains outside the bed.
+    pave(k, [courtAt(0, 0), courtAt(15, 0), courtAt(15, 12.5), courtAt(0, 14.69)], 0.006, 'aggregate:#a39c87')
+    for (const s of [1.29, 5.5, 9.7, 13.68]) {
+      const end = 14.69 - s * 0.146
       pave(
         k,
-        [
-          [x - t - s, z - s + t],
-          [x + t - s, z + s + t],
-          [x + t + s, z + s - t],
-          [x - t + s, z - s - t],
-        ],
-        0.004,
-        'aggregate:#9d907c'
+        [courtAt(s, 0), courtAt(s + 0.18, 0), courtAt(s + 0.18, end), courtAt(s, end)],
+        0.017,
+        'aggregate:#746f62'
       )
     }
+    // Four pale nosings across the sloping apron in front of the west door.
+    // Keep the relief shallow so feet still follow the mapped grade.
+    for (let i = 0; i < 4; i++) {
+      const start = courtAt(6.25 + i * 0.1, 13.78 + i * 0.47)
+      const end = courtAt(15.1, 12.54 + i * 0.47)
+      along(k, [start, end], 2.8, (w) => {
+        k.box(0, 0.015, 0, w, 0.045, 0.47, pale)
+        k.box(0, 0.023, 0.2, w, 0.07, 0.071, step)
+      })
+    }
     yield
-    wall(k)
-    yield
-    const yaw = -0.194
-    for (const [[x, z], turn] of [
-      [courtAt(14, 5), Math.PI / 2],
-      [courtAt(14, 9), Math.PI / 2],
-      [[-1246.5, -63.4], Math.PI],
-      [[-1230.2, -62.2], 0],
-    ] as [Vec2, number][])
-      k.at(x, k.ground(x, z), z, yaw + turn, () => bench(k, 1.7, 'wood:#a98a63'))
+    yield* wall(k)
     for (const [x, z] of lamps)
       rigid(k, k.ground(x, z), () => {
         k.cyl(x, 0.45, z, 0.075, 0.085, 1, dark, 10)

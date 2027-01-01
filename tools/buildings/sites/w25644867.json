@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Physics of Medicine",
@@ -9,7 +15,13 @@
   ],
   "issues": [
     "The roof curve, cowl position and cowl height follow the Environment Agency 1 m LiDAR, whose survey date is not recorded here. The service grilles and lounge projection are estimates, as are the number, spacing and tilt of the silver blades. The eastern glazing follows the visible groups. The rear access survey’s 1.60 m opening applies only to that side.",
-    "The two internal connections to Maxwell and the freestanding blue sign are outside the building model. The existing entrance and ground level are retained."
+    "The entrance follows path w164368490 at the foot of steps w164368499. The 2.1 m lounge projection and 5.38 m two-light window are estimated from the verge view of 21 February 2019 and the fall in surface returns near the west wall. The interior is limited to glimpses through the glass. The entrance remains closed in play and the two internal connections to Maxwell are omitted.",
+    "The street model follows the 2019 sign, clipped beech and steel rails. Planting height is approximate. The department still identifies Physics of Medicine beside the Maxwell Centre. https://www.phy.cam.ac.uk/about/research-labs-and-facilities/",
+    "Current sign layout is uncertain. The September 2025 wayfinding proposal illustrates a different style of post sign for the campus. Installation at this entrance is unconfirmed. https://docs.planning.org.uk/20250911/179/T29OQ3DXK1I00/2pryx5dt98mm2eyo.pdf#page=2"
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "commons-143542297#streets-o/ou11",
+    "commons-143542297#streets-o/ou11-4x"
+  ]
 }

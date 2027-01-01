@@ -3,17 +3,44 @@
     {
       "name": "Approach from the college",
       "source": "https://commons.wikimedia.org/wiki/File:Cowan_Court,_Churchill_College_-_geograph.org.uk_-_7818478.jpg",
-      "windows": "Geograph 7818478, 6 July 2024, and 5238440, 21 December 2016: three storeys of weathered oak boards with square windows and oak vents."
+      "windows": "Jim Barton, 6 July 2024. The north-east corner shows a pale plinth, staggered shutters, four groups of glazed garden doors, a recessed entrance and lettering. A bench, tables, a young tree and a low path light stand on the lawn."
     },
     {
       "name": "Inner court",
       "source": "https://commons.wikimedia.org/wiki/File:Trees_in_Cowan_Court,_Churchill_College_-_geograph.org.uk_-_7818432.jpg",
-      "windows": "Geograph 7818432, 6 July 2024: the same boards and windows, with an oak walk around birches."
+      "windows": "Jim Barton, 6 July 2024. The birches face an oak-lined cloister with paving, strip boarding, a rainwater pipe and tall glazed lights above."
+    },
+    {
+      "name": "Building and materials",
+      "source": "https://www.6a.co.uk/projects/selected/cowan-court",
+      "windows": "6a architects describe the gently curved outer walls, projecting storeys, reclaimed oak cladding, new oak frames and birch planting."
+    },
+    {
+      "name": "Sixties Room and terrace",
+      "source": "https://www.venues.chu.cam.ac.uk/wp-content/uploads/2026/11/Churchill-College-plans-Sixties-Room-copy.pdf",
+      "windows": "The college venue plan places four terrace openings along the long side of a 12.4 × 5.1 m meeting room with a 2.6 m ceiling, beside the Cowan Court entrance."
+    },
+    {
+      "name": "Sixties Room facilities",
+      "source": "https://www.venues.chu.cam.ac.uk/space/sixties-room/",
+      "windows": "The college lists a 24-seat classroom option, an LCD display and a refreshment station."
     }
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "issues": [
-    "The east and south sides and the open shutters are estimates. The outer walls bow in by a little in fact and are straight here.",
-    "Environment Agency 1 m lidar of December 2019 gives heights and set-backs."
+    "The north-east view constrains the two visible elevations. The bow, shutter angles, sill depths, furniture positions and east tree size remain estimates. South and west openings follow the same construction by analogy.",
+    "The Environment Agency 1 m survey supports the roof level and the inner court outline. The Commons camera tag falls beyond the service road, so the comparison uses the corners measured from w448517768.",
+    "One possible classroom arrangement is visible behind the closed terrace doors. The furniture, fittings and colours are estimates. No student accommodation is modelled inside.",
+    "The approach is a private college footway. The residential entrance remains closed in game. The courtyard is an exterior and its review camera does not imply public access."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-168358405#grantchester-and-streets/cowan",
+    "commons-168358405#grantchester-and-streets/cowan-4x"
+  ]
 }

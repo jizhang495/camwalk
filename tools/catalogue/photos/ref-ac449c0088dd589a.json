@@ -1,0 +1,88 @@
+{
+  "id": "ref-ac449c0088dd589a",
+  "url": "https://www.zoopla.co.uk/to-rent/commercial/details/60234431/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc5928016fa8d19113cd2b39101038b38b75fb78bf1a4a59ffb4c9a8870741f5",
+  "width": 1024,
+  "height": 675,
+  "views": {
+    "streets-ai/ou04-allia": {
+      "name": "Allia Future Business Centre, loading court",
+      "targets": [
+        "w225126949"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "fit": "estimated",
+      "note": "Fit to the rear loading court by the blue hoist doors and framed office windows. Allia confirms ongoing use. Old office signage is not assumed to survive. Listing image https://lid.zoocdn.com/1024/768/2e763f97c2f09373ca9f6007f4970074fd71b20f.jpg. Camera position and lens estimated from the building, for local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1253.494,-59.329],
+        "view": [1249.1823537051296,-49.209231908391814],
+        "heading": 203.077,
+        "pitch": 0.20406,
+        "rollDeg": -2.166,
+        "vfov": 47.133,
+        "zoom": 1.7591449758884252,
+        "viewSize": [1024,675],
+        "eyeHeight": 1.6068912838697464,
+        "eyeY": 8.023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "720434b32fae838e16b9750ebd8cadf25449ebce47b500f9ab82839f99c2d69e",
+          "elevation": 6.416108716130253,
+          "absoluteEye": 8.023
+        },
+        {
+          "version": "after",
+          "sha256": "52f5f977ab16ec846c46d007c8483f3a356ae27091714149965c4e0b4672532a",
+          "elevation": 6.416108716130253,
+          "absoluteEye": 8.023
+        }
+      ]
+    },
+    "streets-ai/ou04-allia-4x": {
+      "name": "Allia Future Business Centre, loading court · 4×",
+      "targets": [
+        "w225126949"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "status": "Zoom control",
+      "note": "Fit to the rear loading court by the blue hoist doors and framed office windows. Allia confirms ongoing use. Old office signage is not assumed to survive. Listing image https://lid.zoocdn.com/1024/768/2e763f97c2f09373ca9f6007f4970074fd71b20f.jpg. Camera position and lens estimated from the building, for local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1253.494,-59.329],
+        "view": [1248.959644408687,-49.30704313661603],
+        "heading": 204.344,
+        "pitch": 0.25369,
+        "rollDeg": -2.166,
+        "vfov": 12.447,
+        "zoom": 7.036483874522367,
+        "viewSize": [1024,675],
+        "eyeHeight": 1.6068912838697464,
+        "eyeY": 8.023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b3e8683706d38e2dd52c7c9bbf5bc765a9fcd9522ae9df8c967eea2e8db712f",
+          "elevation": 6.416108716130253,
+          "absoluteEye": 8.023
+        },
+        {
+          "version": "after",
+          "sha256": "486e552470e7ce4e5dd8b7e02af93a40ddae82a4c8e69d08a75ccab2c95f29c0",
+          "elevation": 6.416108716130253,
+          "absoluteEye": 8.023
+        }
+      ]
+    }
+  }
+}

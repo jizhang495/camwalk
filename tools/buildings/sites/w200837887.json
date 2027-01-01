@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Byron’s Lodge",
+      "address": "63 High Street, Grantchester, Cambridge CB3 9NF",
+      "source": "https://www.geograph.org.uk/photo/7565269",
+      "windows": "A narrow framed upper window beneath the high thatch can be seen above the White Cottage hedge. A studded green door and dark timber posts sit below their own thatched roof at the garden edge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7565269",
+      "description": "Chris, 11 August 2023. The gateway has a shallow arched door, four visible posts and a low hipped thatch."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5002410",
+      "description": "N Chadwick, 12 March 2016. The extreme left of the photograph shows the southern return of the framed upper storey and a stone-coloured stack."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6277567",
+      "description": "John Sutton, September 2019. Blue-green temporary covering on the roof beyond the White Cottage. The mature tree screens the roadside corner."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=8",
+      "description": "South Cambridgeshire District Council, May 1999. The appraisal describes the reed thatch, applied framing and former studio above the stables."
+    },
+    {
+      "url": "https://capturingcambridge.org/places-in-south-cambridgeshire/grantchester-places-in-south-cambridgeshire/byrons-lodge-63-high-street-grantchester/",
+      "description": "Capturing Cambridge confirms the street address and the historical conversion of the loft."
+    }
+  ],
+  "issues": [
+    "The earlier yellow brick house lacked the high framed storey and steep roof visible from the south. The matched roadside view looked through the missing gate across a bare lawn.",
+    "The gateway’s precise position within the timber boundary and the current extent of the temporary covering are uncertain. The sheltered lower walls and north return are estimates. The private gate and house remain closed."
+  ],
+  "photoViews": [
+    "geograph-5002410#streets-ap/grantlodge-4x",
+    "geograph-7565269#streets-ap/grantgate",
+    "geograph-7565269#streets-ap/grantgate-4x"
+  ]
+}

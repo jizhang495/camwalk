@@ -1,0 +1,50 @@
+{
+  "id": "ref-2864180747a3bb38",
+  "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+  "aliases": [
+    "https://www.onthemarket.com/details/19598113/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "071e26cdc355dc6f9a0e10e0cfe2e24e01435fd9b21480553fa43b30a2006d2c",
+  "width": 2046,
+  "height": 1536,
+  "views": {
+    "streets-aw/stan24": {
+      "name": "Stanley Avenue · red corner house at 24",
+      "targets": [
+        "w262605782",
+        "w869928339",
+        "w869928338"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Unaltered cover photograph in the 2026 sales particulars. No. 24 and the Stanley Avenue board are legible. The neighbouring houses at 26 and 28 are partial returns behind the gable. Fit from the three masonry corners, raised gable ends and door. Corrected verticals mean that the ridge and tree positions are approximate. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [298.453255,-3364.963926],
+        "view": [287.7352562854648,-3362.4891525648704],
+        "heading": 256.998333,
+        "pitch": 0.147563,
+        "vfov": 35.126338,
+        "zoom": 2.4243271413583405,
+        "viewSize": [1199,900],
+        "eyeHeight": 1.6700062049006519,
+        "eyeY": 8.63187
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2a2fcb5af557e65847061be3625377f43723be3002fdcb050ad7fa49008f9bb",
+          "elevation": 6.961863795099347,
+          "absoluteEye": 8.63187
+        },
+        {
+          "version": "after",
+          "sha256": "a03dca102f2586f16994f7be26cbdf53c7fab6709d9ecc2e9b00fc9195eedfa0",
+          "elevation": 6.961863795099347,
+          "absoluteEye": 8.63187
+        }
+      ]
+    }
+  }
+}

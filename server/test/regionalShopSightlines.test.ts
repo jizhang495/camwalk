@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { DataTexture, Mesh, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { region } from '../../client/src/geo/region'
+import gates from '../../client/src/three/blocks/r8388'
 import { shopBacking } from '../../client/src/three/blocks/shopBacking'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import primark from '../../client/src/three/blocks/w104591113'
@@ -56,6 +57,9 @@ const shops: {
     depth: 3.5,
     recess: 2.41,
   },
+  // Measure from the mapped colonnade. The café glazing begins 2.28 m
+  // along this wall and the sliding doors are beyond the seating area.
+  { name: 'WGB Café', model: gates, edge: 14, doors: [], windows: [4.1, 8, 10.7], depth: 4 },
 ]
 
 for (const { name, model, edge, doors, windows, depth, recess = 0 } of shops) {
@@ -76,7 +80,7 @@ for (const { name, model, edge, doors, windows, depth, recess = 0 } of shops) {
       const [x, z] = wall([w / 2, 0])
       const h = model.eaves!
       const yaw = yawOf(a, b)
-      model.extra!(k, site, h)
+      model.extra?.(k, site, h)
       k.at(x, 0, z, yaw, () => {
         assert.ok(shopBacking(k, model.shopOpenings!, a, b, -0.12, h, model.wall!))
         model.facade!(k, { a, b, x, z, w, h, yaw })

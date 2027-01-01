@@ -1,0 +1,108 @@
+{
+  "id": "commons-143008435",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_Merton_Street_-_geograph.org.uk_-_6013654.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6013654"
+  ],
+  "page": 143008435,
+  "photographer": "John Sutton",
+  "date": "2019-01-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eb2e88d1326eed3431495b71a450ce9c69ba0b084c65211b30052f7bf1815df3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Newnham%2C_Merton_Street_-_geograph.org.uk_-_6013654.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-ah/merton-west": {
+      "name": "Crofton Cottages and Merton Street towards Hardwick Street",
+      "targets": [
+        "w175664016",
+        "w175664014",
+        "w175664019",
+        "w175664018",
+        "w174752219",
+        "w174752223",
+        "w174759668"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B687",
+      "fit": "estimated",
+      "note": "Facing west by the garden fence. Fitted to the two circular lights, end stack, turquoise reveals, buff Derby Street gable and the repeated eaves. Later evidence takes precedence for the blue plaque, creeper and replanted hedge. The exact vertical correction of the photograph is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-518.843,975.128],
+        "view": [-529.1535702546668,978.9610328753587],
+        "heading": 249.607,
+        "pitch": 0.114461,
+        "rollDeg": 0.576,
+        "vfov": 44.165,
+        "zoom": 1.8913555195178402,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.626998216629028,
+        "eyeY": 5.684231195420027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f15ebe7f86509979ab83865042e22cf68046e27d83fa0bbcdf617b9a7399e3fb",
+          "elevation": 4.057232978790999,
+          "absoluteEye": 5.684231195420027
+        },
+        {
+          "version": "after",
+          "sha256": "c33c6b14d96abf009fc1e38557c596daf2e4ae6f4b77cf5604199f04a81615f1",
+          "elevation": 4.099033858808365,
+          "absoluteEye": 5.684231195420027
+        }
+      ]
+    },
+    "streets-ah/merton-west-4x": {
+      "name": "Crofton Cottages and Merton Street towards Hardwick Street · 4×",
+      "targets": [
+        "w175664016",
+        "w175664014",
+        "w175664019",
+        "w175664018",
+        "w174752219",
+        "w174752223",
+        "w174759668"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B687",
+      "status": "Zoom control",
+      "note": "Same station, looking towards the circular landing lights and entrance arch at Crofton Cottages. This supplementary detail shares the street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-518.843,975.128],
+        "view": [-528.2520068617655,980.8262971031045],
+        "heading": 238.8,
+        "pitch": 0.119,
+        "rollDeg": 0.576,
+        "vfov": 11.5829,
+        "zoom": 7.565422305010957,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.626998216629028,
+        "eyeY": 5.684231195420027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a4327a15a9136309a2165b942b70bb1e761425b6f6227b69cf0d9d0f51f18bf",
+          "elevation": 4.057232978790999,
+          "absoluteEye": 5.684231195420027
+        },
+        {
+          "version": "after",
+          "sha256": "d49acff7db079ba982e7ac610ad44450215770282ad86c997a937fa1902adc94",
+          "elevation": 4.099033858808365,
+          "absoluteEye": 5.684231195420027
+        }
+      ]
+    }
+  }
+}

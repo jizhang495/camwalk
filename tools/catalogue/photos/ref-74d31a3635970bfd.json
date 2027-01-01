@@ -1,0 +1,84 @@
+{
+  "id": "ref-74d31a3635970bfd",
+  "url": "https://www.booking.com/hotel/gb/the-cambridge-guest-house.en-gb.html",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "90f085af8c0e418b117096ed0fe41c246e2b155d1e7ca4ab917f22aeaad1f85f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aq/milton201-front": {
+      "name": "201A Milton Road, paved arrival and flat eastern wing",
+      "targets": [
+        "w176781676",
+        "w176781671"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "Use the paved approach and low eastern wing for the layout. The finish has changed since this undated listing view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1278.125384120164,-2038.8295419894546],
+        "view": [1268.8483828324784,-2044.7403158058241],
+        "heading": 302.5029529013147,
+        "pitch": 0.08258275271120737,
+        "rollDeg": 0.19550453269201973,
+        "vfov": 34.8732739483867,
+        "zoom": 2.443067800482069,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6266981202600368,
+        "eyeY": 7.452652543658852
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a40df2f50e375600e3153c4273b57b494b1392ae38c7ece383c06cd3e15336e8",
+          "elevation": 5.825954423398815,
+          "absoluteEye": 7.452652543658852
+        },
+        {
+          "version": "after",
+          "sha256": "d303f314247ae320678973783706a43914b18eaa3fdf5955abb992dccecebd20",
+          "elevation": 5.825954423398815,
+          "absoluteEye": 7.452652543658852
+        }
+      ]
+    },
+    "streets-aq/milton201-front-4x": {
+      "name": "201A Milton Road, paved arrival and flat eastern wing · 4x",
+      "targets": [
+        "w176781676",
+        "w176781671"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "Use the paved approach and low eastern wing for the layout. The finish has changed since this undated listing view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1278.125384120164,-2038.8295419894546],
+        "view": [1268.3139117381104,-2043.802972364578],
+        "heading": 296.88042706911926,
+        "pitch": 0.058438760920915885,
+        "rollDeg": 0.19550453269201973,
+        "vfov": 16.854430154939177,
+        "zoom": 5.179303737021986,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6266981202600368,
+        "eyeY": 7.452652543658852
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de07c4333218e7c43c507d56ba490990eb79ceb9aa08935f64afe487757d8509",
+          "elevation": 5.825954423398815,
+          "absoluteEye": 7.452652543658852
+        },
+        {
+          "version": "after",
+          "sha256": "432bf0b41f72255e811dacec71aec69ab427d722007d6d73a2fe4e70ea762003",
+          "elevation": 5.825954423398815,
+          "absoluteEye": 7.452652543658852
+        }
+      ]
+    }
+  }
+}

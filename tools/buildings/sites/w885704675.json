@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The adjoining corner at no. 30 provides the window and dormer reference. Only the start of this run is visible."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704675",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 29 Pearl Close. Carry the slate slope and the projected stone window heads from no. 30 across the shared roof. Continue the paving along the side of the drive.",
+    "The TL4555 profile peaks at about 10.4 m. The doorway and first-floor railing beyond the photograph are inferred."
+  ]
+}

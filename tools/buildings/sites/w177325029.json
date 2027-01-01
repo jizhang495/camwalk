@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Western half of the stepped brick pair",
+      "address": "4A Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s38498/162041FUL%20-%20Report.pdf#page=15",
+      "windows": "Cambridge City Council 16/2041/FUL section 8.22 places No. 4A to the north-west of the garage plot. In the 2019 laser data the ridge approaches 9.8 m, higher and further west than the low eastern extension at No. 4."
+    },
+    {
+      "name": "Brickwork and upper sashes",
+      "address": "4 Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead thumbnail for the 31 October 2025 transaction. In the far right of the oblique photograph the long projecting front has a continuous pale cornice and a row of tall vertically divided lights."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale date does not date the photograph. The house number follows the order of the mapped lots and is inferred. The westernmost entrance, side roof and rear windows are estimates. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "ref-13af3978e7a3d375#streets-au/cavendish-4"
+  ]
+}

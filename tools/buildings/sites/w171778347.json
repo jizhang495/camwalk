@@ -1,6 +1,43 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Falconhurst",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/294-cherry-hinton-road-falconhurst/",
+      "windows": "One tall canted bay east of the porch. Twin sashes under a cross gable on the west, with red courses continuing around the corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8136031",
+      "photographer": "John Sutton",
+      "date": "2025-08-28",
+      "description": "Lichfield Road approach, including the porch and front hedge. A birch obscures the western openings."
+    },
+    {
+      "url": "https://cms.capturingcambridge.org/wp-content/uploads/2016/08/QE607.jpg",
+      "photographer": "RGL",
+      "date": "2016-08-29",
+      "description": "Western angle showing paired sashes in the main wall, red diamond and triangular gable."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/9892326/1357210555/image-0-1024x1024.jpg",
+      "description": "Sales view from the garden of No 286, with the garage and the west return of Falconhurst on the left, and part of No 284 on the right."
+    }
+  ],
   "photoViews": [
     "commons-176417052#streets-n/nu07",
-    "commons-176417052#streets-n/nu07-4x"
+    "commons-176417052#streets-n/nu07-4x",
+    "ref-62628858fffea1ea#streets-al/falconhurst",
+    "ref-b2c3b9c0bc5bfd93#streets-al/hinton286"
+  ],
+  "issues": [
+    "The central porch, eastern bay, hedge and stacks already matched the recent photograph. Two other angles show a flush western pair in place of the mirrored projecting bay. The collision outline now follows that wall.",
+    "The photographed tablet is unlettered in the model. Roof details, side lights and unseen rear openings are estimates. No change to private access."
   ]
 }

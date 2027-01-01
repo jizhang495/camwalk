@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, right end beside No. 10",
+      "source": "https://www.rightmove.co.uk/house-prices/details/29b5468e-8dee-4f1b-9241-4533f0be8a8b",
+      "windows": "The July 2024 view includes the right half above the hedge, with pale panel work below two white lights. The two canopies on the far return follow the existing paths w1005437488 and w1005437489."
+    },
+    {
+      "name": "Published estate agent brochure",
+      "source": "https://media.onthemarket.com/properties/9750302/1334958911/document-0.pdf",
+      "windows": "The Pocock & Shaw garden view at No. 11 shows the pale rendered field, broad living room opening and narrower service lights."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge reaches 7.6 m on both interior sections. Its centre continues over the shared wall into w1005437504."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph does not show the far side. The side glazing, door colour and garden face are based on the opposing gable and No. 11."
+  ],
+  "photoViews": [
+    "ref-e2035eac6065a9c4#streets-ap/chat10"
+  ]
+}

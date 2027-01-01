@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "53 Milton Road",
+      "address": "53 Milton Road, Cambridge CB4 1XA",
+      "source": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+      "windows": "The cover photograph shows a circular light beside a white panelled door under a bracketed hood, a two-storey canted bay, roughcast apron, yellow stock brick, low rail and a gravel approach beside a planted garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The TL4555 heights support a shared hip with w176773883 despite the detached tag on this outline. The ridge is around 7.4 m and the central stack reaches about 8.9 m."
+    }
+  ],
+  "issues": [
+    "The original stepped roof and two tiers of identical sashes omitted the projecting bay, shared stack and round light. The exterior photo is undated in a brochure produced on 2 August 2019. Current planting, fence positions and details behind the eaves remain approximate. The house stays private."
+  ],
+  "photoViews": [
+    "ref-664ee34c0a02873b#streets-aj/milton53",
+    "ref-664ee34c0a02873b#streets-aj/milton53-4x"
+  ]
+}

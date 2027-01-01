@@ -1,0 +1,94 @@
+{
+  "id": "commons-152448368",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Clarendon_Arms_in_Cambridge_-_geograph.org.uk_-_6698941.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6698941"
+  ],
+  "page": 152448368,
+  "photographer": "Richard Humphrey",
+  "date": "2020-12-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [3705,2779],
+  "sha256": "50c79fef04936441cf5803d5dcd6379be7ed303a40659d7601595c777e647552",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/The_Clarendon_Arms_in_Cambridge_-_geograph.org.uk_-_6698941.jpg/1280px-The_Clarendon_Arms_in_Cambridge_-_geograph.org.uk_-_6698941.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-o/ou06": {
+      "name": "The Clarendon Arms in Cambridge",
+      "targets": [
+        "w170821091"
+      ],
+      "context": [
+        "w3986857",
+        "w147495433",
+        "w145168165"
+      ],
+      "cameraBlock": "B546",
+      "fit": "estimated",
+      "archivePos": [709.84,-78.272],
+      "note": "Look west-southwest from the east pavement of Clarendon Street. The public house at Nos. 35–36 is on the left, its Victoria Street gable in the centre, with the yard wall and Victoria Hall beyond. Clear winter sky, both pub walls shaded. Estimated pose, 6 December 2020. Refer to the October 2026 angle for the later signage and painted wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [708.4,-82.59],
+        "view": [698.2009775997653,-78.46932747242496],
+        "heading": 248,
+        "pitch": 0.149,
+        "vfov": 44.56,
+        "zoom": 1.8727983256409169,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.225658990442753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c57a80616f1634a7279e0a16ad4c4d1fc7e1da3e00f3bb34f798ad2aaca9f459",
+          "elevation": 6.605658990442753
+        },
+        {
+          "version": "after",
+          "sha256": "c5ce867a3210c7c74cb0fa12ead7958f2ae1e79d555510e6a846d2665b30a5b9",
+          "elevation": 6.605659228861331,
+          "absoluteEye": 8.225658990442753
+        }
+      ]
+    },
+    "streets-o/ou06-4x": {
+      "name": "The Clarendon Arms in Cambridge · 4×",
+      "targets": [
+        "w170821091"
+      ],
+      "cameraBlock": "B546",
+      "status": "Zoom control",
+      "archivePos": [709.84,-78.272],
+      "note": "Same east pavement. Inspect the Victoria Street doorway, menu and hanging sign, the corner gutter and the right-hand pub windows on Clarendon Street. The upper roof is intentionally cropped.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [708.4,-82.59],
+        "view": [698.488152765457,-77.81975006953702],
+        "heading": 244.3,
+        "pitch": 0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.225658990442753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb8e8f33c8da7a34ed321d3c8966f651c5405ffb2e6c495a5bc081903bcdf7dd",
+          "elevation": 6.605658990442753
+        },
+        {
+          "version": "after",
+          "sha256": "22bc82e3056920d16c6303ac5ab7184bcc69168cf02f5cce42418816b91055f9",
+          "elevation": 6.605659228861331,
+          "absoluteEye": 8.225658990442753
+        }
+      ]
+    }
+  }
+}

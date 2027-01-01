@@ -123,8 +123,10 @@ export default {
       ],
     },
   ],
-  // Inward returns enclosing the court on the Norfolk Street side.
-  // No inference about the present occupant or the use of the two wings.
+  // 47–51 Norfolk Street. The front court is framed by the returns on
+  // the east and west. Keep the two-storey rear workspace under a metal
+  // ridge and step the café down to a low link under the loading doors.
+  // Operator photographs and the 2011 plan are in the site record.
   blocks: [
     [
       'w225126949',
@@ -134,13 +136,21 @@ export default {
         floors: 2,
         eaves: 5.7,
         ridge: 8.2,
-        overhang: 0.16,
-        wall: 'gault:#baa576',
-        cover: 'concrete:#615852',
-        bands: [[2.88, 0.17, 'brick:#855340']],
+        overhang: 0.13,
+        wall: 'painted:#e4dac7',
+        cover: 'zinc:#b2b4af',
         bars: [
-          { at: [-0.05, 27.4, -0.06, 10.93] },
-          { edge: 1, deep: 11.18, more: [0.46, 0.52] },
+          { at: [-0.05, 27.4, -0.06, 10.93], eaves: 5.318, ridge: 8.2 },
+          { edge: 1, deep: 11.18, more: [0.46, 0.52], roof: 'flat', eaves: 2.62, cover: 'felt:#5b5a55' },
+          {
+            edge: 1,
+            deep: 8.376,
+            more: [0.46, 0.52],
+            roof: 'flat',
+            eaves: 5.526,
+            parapet: 0.108,
+            cover: 'felt:#555253',
+          },
           { edge: 12, deep: 6.8, more: [0.11, 0.22] },
           { edge: 8, deep: 6.63, more: [0.36, 0.58] },
         ],
@@ -148,8 +158,12 @@ export default {
           13: ['WwwWgWwwW', 'WwwWDWwwW'],
           1: ['wnWnww', 'WnDnwW'],
           12: ['WwnwwWw', 'WwnwWwd'],
-          5: ['nwn', 'ndw'],
+          2: ['.n', '..'],
+          3: ['n.', 'd.'],
+          4: ['...', '...'],
+          5: ['WWW', 'WdW'],
         },
+        widths: { 3: [0.956, 4.602] },
         pitch: 3,
         usual: ['wnW'],
         door: '#405363',

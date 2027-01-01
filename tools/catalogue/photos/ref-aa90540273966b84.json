@@ -1,0 +1,52 @@
+{
+  "id": "ref-aa90540273966b84",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/wavell-way.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9c9cc4366/173468609/9c9cc43666316b44747ffa3ba2e52766.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aa90540273966b845b77188dd674976fb7bf35de25bedb3f5607016b65a77555",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ba/wavell7": {
+      "name": "Wavell Way, No. 7 porch and tiled forecourt",
+      "targets": [
+        "w1350943628",
+        "w1350943629"
+      ],
+      "context": [
+        "w171781907"
+      ],
+      "cameraBlock": "B193",
+      "fit": "estimated",
+      "note": "Align both faces of the added brick porch, upper casements, far gable and the checkerboard paving. The side door faces the hedge. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [331.155,-2302.053],
+        "view": [323.5086496954679,-2309.9608016553516],
+        "heading": 315.963,
+        "pitch": 0.0336,
+        "rollDeg": 0,
+        "vfov": 65.2321,
+        "zoom": 1.1990955958048286,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 9.214985504441692
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "171a364a0339be50a4c10f39f97012da49d47d85b3d7e17f61fce6b9ac1187dc",
+          "elevation": 7.594985504441692
+        },
+        {
+          "version": "after",
+          "sha256": "7b5ab2b2f5224d7df9a650c75410bd1987ce067b68bdbf8263863be95fb9a3eb",
+          "elevation": 7.594985504441693,
+          "absoluteEye": 9.214985504441692
+        }
+      ]
+    }
+  }
+}

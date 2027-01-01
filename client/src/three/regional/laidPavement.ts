@@ -45,6 +45,34 @@ export function dashes(k: Kit, line: Vec2[], on = 2, gap = 4, wide = 0.1, finish
 export function mark(k: Kit, line: Vec2[], wide = 0.1) {
   terrain(k, () => stripe(k, line, 0, wide, white))
 }
+/** A 20 mph road marking in metres to the right of and ahead of its centre. */
+export function twenty(k: Kit, point: (right: number, ahead: number) => Vec2) {
+  const oval = (x: number, w: number, h: number, stroke: number) =>
+    mark(
+      k,
+      Array.from({ length: 25 }, (_, i) => {
+        const a = (i * Math.PI) / 12
+        return point(x + w * Math.cos(a), h * Math.sin(a))
+      }),
+      stroke
+    )
+  oval(0, 0.78, 1.48, 0.11)
+  oval(0.25, 0.16, 0.65, 0.092)
+  mark(
+    k,
+    [
+      point(-0.44, 0.34),
+      point(-0.4, 0.56),
+      point(-0.27, 0.66),
+      point(-0.13, 0.57),
+      point(-0.09, 0.3),
+      point(-0.19, -0.07),
+      point(-0.46, -0.63),
+      point(-0.06, -0.63),
+    ],
+    0.1
+  )
+}
 /** Two broken lines across a mouth where traffic gives way, clear of the yellow lines at both kerbs. */
 export function giveWay(k: Kit, [a, b]: [Vec2, Vec2]) {
   const inset = 0.62 / Math.hypot(b[0] - a[0], b[1] - a[1]),

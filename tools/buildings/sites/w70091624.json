@@ -1,0 +1,49 @@
+{
+  "frontages": [
+    {
+      "name": "The Orchard Community Centre",
+      "address": "Central Avenue, Cambridge CB4 2EZ",
+      "source": "https://www.geograph.org.uk/photo/7578171",
+      "windows": "Jeff Gogarty, 20 August 2023. View across the play park to the south-east end of w70091624. A single-storey hall under an asymmetric metal barrel roof. Three pairs of glazed doors face the green beneath the timber pergola. Five high louvres and a television aerial above."
+    },
+    {
+      "name": "Forecourt and main entrance",
+      "address": "Central Avenue, Cambridge CB4 2EZ",
+      "source": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/08/centre-e1787664326628.jpg",
+      "windows": "Orchard Park Community Council, August 2026 upload, capture date unknown. Two glazed pairs return around the corner. A third pair faces the table tennis table. Green panelling, notice case and deeper canopy at the main entrance. Translucent blocks towards the far end."
+    },
+    {
+      "name": "Large Hall",
+      "address": "Central Avenue, Cambridge CB4 2EZ",
+      "source": "https://www.orchardpark.gov.uk/bookings/multipurpose-hall/",
+      "windows": "Council photograph dated 23 October 2025 in the image metadata. The 13.5 by 6.5 m hall has cream walls, pale wood floor, recessed lights, vertical blinds and a clock between the two doors facing the forecourt."
+    },
+    {
+      "name": "Small Hall",
+      "address": "Central Avenue, Cambridge CB4 2EZ",
+      "source": "https://www.orchardpark.gov.uk/bookings/small-hall/",
+      "windows": "Orchard Park Community Council, October 2025. The smaller hall is approximately 6 by 10 m. Two pairs of glazed doors are at right angles to the glass blocks. The room is shown clear for hire."
+    },
+    {
+      "name": "Community Centre Play Park",
+      "address": "Central Avenue, Cambridge CB4 2EZ",
+      "source": "https://www.orchardpark.gov.uk/our-community/play-parks/",
+      "windows": "Council image published September 2026. The view back across the park confirms the steel climbing frames, coloured inlays in the dark safety surface, green railings and yellow gates beside w206275204."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The matched baseline shows a three-storey brick block on grass with no play area. EA TL4060 and TL4560 height samples and the council photographs support a shallow, off-centre arch with an estimated 5.56 m crown. The mapped footprint sets the walls. Alignment, service elevation, roof seams and louvre spacing are estimates.",
+    "The large and small halls stay closed. Their layout follows the two sets of corner windows. Positions of the lobby, service area, kitchenette and inner doors are inferred. The storage and staff rooms are not modelled. The council shows the kitchen at https://www.orchardpark.gov.uk/bookings/kitchen/ and a closer forecourt view at https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/06/Comm-Centre2.jpg",
+    "The playground photograph has a coarse geotag. Gate, rail, safety surface, planting and equipment positions are estimated using both park views. Gates are drawn open and the table set slightly closer to the building to keep w206275201, w206275202, w206275203 and w205970401 clear. No change to playable access."
+  ],
+  "photoViews": [
+    "geograph-7578171#streets-y/orchardhall",
+    "geograph-7578171#streets-y/orchardhall-4x"
+  ]
+}

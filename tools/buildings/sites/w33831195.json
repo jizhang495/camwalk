@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=32",
+      "description": "Place Marque sign survey, November 2025. Photo X010 shows corrugated silver cladding and blue frames on the lower windows of 28. The tenant panel was marked for replacement."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "May 2026 application survey. Existing building schedule lists one storey at both 28 and 31–35. The drawing of future development is not evidence of demolition."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/small-changes-big-difference-what-should-we-do-next/",
+      "description": "Park management reports new wayfinding across the estate in 2026. The installation date of this particular replacement is unknown."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The original brick building had several floors. The 2022 Environment Agency TL4560 composite and the 2026 schedule show a single low roof. Retain the mapped outline. Model the narrow blue casements, horizontal metal folds, guardrail and planted bed from the 2025 view.",
+    "The side facing the walk is visible. The other faces, roof equipment, staff door towards the east and small lobby are estimates. Keep the entrance closed and the workspace private.",
+    "The X010 position is set back to leave w237378904 and w1254005617 clear. Only the unit number identifies the premises. Colours and dimensions of the replacement marker are estimates."
+  ],
+  "photoViews": [
+    "ref-069f259b3857a0c1#streets-at/csp28"
+  ]
+}

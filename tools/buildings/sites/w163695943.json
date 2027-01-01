@@ -1,0 +1,55 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Old Vicarage, Grantchester, from Mill Way",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_Vicarage.jpg",
+      "windows": "Magnus Manske, 17 April 2017 from EXIF. Two leaded dormers above white sashes, shutters below the left sash and a broad three-light window in the ivy-covered gable. The closed iron gates have paired scrolls and ball-topped brick piers."
+    },
+    {
+      "name": "Footpath off Mill Way",
+      "source": "https://www.geograph.org.uk/photo/6978002",
+      "windows": "Hugh Venables, 13 September 2021. A lower brick wall with a broad coping below the tiled return, taller pale brickwork opposite, red bands around two timber posts and a public footpath blade."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127790",
+      "description": "Historic England describes the late seventeenth-century house, altered south wing, canted bay, twelve-pane sashes and diagonal chimney shafts."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Vicarage,_Grantchester_in_2012.jpg",
+      "photographer": "Howard Somerville",
+      "date": "2012-10-07",
+      "description": "Opposite public view of the tiled crosswing and garden wall. The autumn foliage colour varies with season."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3423753",
+      "photographer": "David P Howard",
+      "date": "2013-04-21",
+      "description": "Reverse view towards Mill Way. The wall ties, coping, ivy and overhanging branches continue along the narrower part of the public path."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7753769",
+      "photographer": "Mr Ignavy",
+      "date": "2024-02-11",
+      "description": "Mill Way return of the wall across the footpath. The temporary road closure has been omitted."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface model places the main ridge about 9 m above the ground and the crosswing near 7.4 m. The surveyed west walls stand about 3 m east of the six-point map outline. The original footprint remains closed, with additional collision boundaries where the east and south walls extend beyond it.",
+    "The 2021 and 2024 views cover the path and its walls. The full street elevation follows the 2017 photograph and the listing. Current foliage, ironwork, pier and chimney heights and wall returns are estimates. Surfaces hidden from the road are simplified.",
+    "The current Orchard walking guide describes the walled passage. The model keeps the mapped dirt surface at the Vicarage end as seen in 2021. The guide also describes tarmac near the bridge. The wall ends are estimated from the thinning surface returns near the first bend. https://www.theorchardteagarden.co.uk/walks-maps/",
+    "Private residence. No interior, player destination or route through the gate. Public footpath w24992680 remains open beside the boundary."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-58107807#grantchester-3/vicarage",
+    "commons-58107807#grantchester-3/vicarage-4x"
+  ]
+}

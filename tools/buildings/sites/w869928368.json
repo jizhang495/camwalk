@@ -1,0 +1,25 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. The cover photograph shows the numbered entrance, the shared drive and the facing returns. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928368",
+      "description": "Mapped footprint in the Rosehip Road study w23255062."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 9 Rosehip Road. The right edge of the photograph shows the tall exposed brick return, dark downpipe and meter cabinet at the mouth of the drive. The TL4060 ridge here reaches about 9.5 m, well above the next house.",
+    "Keep the opening under w206134441 clear. The street entrance, upper lights and Juliet guard are inferred."
+  ],
+  "photoViews": [
+    "ref-7df17c7fd663aa40#streets-ar/rose7"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "46 Tavistock Road",
+      "address": "46 Tavistock Road, Cambridge",
+      "source": "https://www.onthemarket.com/details/17955636/",
+      "windows": "The 2025 view of No. 50 shows the adjacent pair’s brick gable and the end of a similarly low, tiled roof."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "There is no fitted catalogue height for this outline. Across the party side the TL4060 crest reaches 6.8–7.1 m. Lower returns behind the main roof indicate an extension about 2.8 m high."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The west door, cladding, garden and rear extension are estimates based on the pair at Nos. 50 and 52."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "180 Gilbert Road",
+      "address": "180 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013965",
+      "windows": "The 16 December 2026 mapped outline spans about 7.5 m along the frontage. The last detached house before the pale pair. A shallow bay and small hood face the gravel approach. The west half continues into a single-storey return."
+    },
+    {
+      "name": "180 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 88 last returns above terrain inside the footprint is 7.3 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 7.3 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.savills.com/properties/GBCARSCAS230172/CAS230172_RPT23060931.PDF",
+      "description": "Savills particulars for 140 Gilbert Road, June 2023. Street comparison for the buff brick, leaded lights, tiled hip and driveway alongside the house."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2855617",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Earlier view of Gilbert Road for comparison. White casements, dark hipped roofs, front walls and drive openings either side of the iron ventilator."
+    }
+  ],
+  "issues": [
+    "The photographs show nearby houses. Door positions, bay shape, wall finishes and garden boundaries are estimates. Rear openings and later alterations remain uncertain. Private interior remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

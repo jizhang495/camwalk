@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Gillian Beer House",
@@ -7,9 +13,34 @@
       "windows": "Photographs of September 2000 and October 2021 show glazed doors of four lights below a roof terrace with a black rail, a wide glazed gallery behind it, and a white gable with a balcony."
     }
   ],
-  "issues": [
-    "The north wing, the yard and the back walls are estimates.",
-    "The map draws one outline for wings of different age."
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:West_Court,_Clare_Hall_2.jpg",
+      "photographer": "Smb1001",
+      "date": "2021-10-16",
+      "description": "View along the terrace showing the clipped shrubs, doors, balcony, wall and steps. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/IMG_4359-1024x768.jpeg",
+      "description": "Clare Hall’s undated photograph of the Richard Eden Suite set for a board meeting. Viewed 31 December 2026 on https://www.clarehall.cam.ac.uk/suites-rooms/."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/05/IMG_1037-1024x683.jpg",
+      "description": "Clare Hall's undated West Court Lawns photograph at https://www.clarehall.cam.ac.uk/facilities/ shows the arch, three grilles and two further grilles beyond the clipped evergreen."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/Gillian-Beer-House-gallery-and-floor-plans.pdf",
+      "description": "College gallery published in September 2022. Undated photographs confirm the east gable above the garden wall, the roof vents and the aluminium frames."
+    }
   ],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The north wing, the yard, the back walls and the low opening behind the garden wall are estimates. The 2021 garden views show ventilators absent in 2000.",
+    "The arch follows w161481410 at the east edge of lawn w161481509. Wall lengths, planting and bench positions are estimates. Some trees east of the house are inferred from separate crowns in the Environment Agency first returns.",
+    "Clare Hall locates the Richard Eden Suite in this house at https://www.clarehall.cam.ac.uk/guest-rooms/. The garden doors, side window and chimney suggest the room below the roof terrace. Its dimensions and internal arrangement are approximate. The meeting room is visible through the closed doors. The residential wing is unmodelled inside."
+  ],
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "commons-111151589#streets-o/ou09",
+    "commons-111151589#streets-o/ou09-4x"
+  ]
 }

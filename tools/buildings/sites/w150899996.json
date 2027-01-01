@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Bidwell House",
+      "source": "https://www.bidwells.co.uk/offices/cambridge/",
+      "windows": "The older brick wing has vertical lights, pale floor bands, a metal upper storey and a large lounge window. The extension wraps a diagonal entrance with dark steel fins, louvres and full-height upper glazing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/offices/bidwell-house/_mg_6302.jpg",
+      "date": "2018-03-14",
+      "description": "Daylight view along the new wing with the sign, concrete bands and louvres."
+    },
+    {
+      "url": "https://www.consarc.co.uk/wp-content/uploads/2020/01/Bidwells-Office_AH8_1605.jpg",
+      "date": "2018-03-19",
+      "description": "Consarc project photograph showing the stair, timber screen, glass rails and high-backed chairs."
+    },
+    {
+      "url": "https://www.consarc.co.uk/wp-content/uploads/2020/01/Consarc_Bidwells-HQ-web-1.pdf#page=1",
+      "description": "The architect’s January 2020 project sheet includes a floor plan, entrance and lounge photographs."
+    }
+  ],
+  "issues": [
+    "The December 2026 operator page still shows the refurbished building. The older footprint omits the glass extension. Its 25 m length and 5 m projection are estimates from the architect’s plan and the Environment Agency 1 m survey. The local collision plan covers the projection and raised approach.",
+    "The entrance, oak stair and lounge can be seen through closed glazing. Furniture, rear openings, ramp gradient and landscaping are approximate. The office is private. Daylight and perspective differ from the operator’s corrected dusk photograph."
+  ],
+  "photoViews": [
+    "ref-f1a55f444d17c7fb#streets-t/bidwellhouse",
+    "ref-f1a55f444d17c7fb#streets-t/bidwellhouse-4x"
+  ]
+}

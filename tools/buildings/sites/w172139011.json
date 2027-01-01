@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Luard Close",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pl.html",
+      "windows": "White casements and a pale upper return break up the brickwork in the garden view. Keep the low ridge parallel to the road, with one taller window group beside the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pl.html",
+      "description": "Rightmove, undated archive photograph for No. 2, attached to the 1 Jul 2016 transaction. The garden elevation shows red brick, a pale boarded upper return, white window frames and a long grey tiled roof. It predates the extension consent."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/20-04640-hful",
+      "date": "2021-02-16",
+      "description": "Cambridge decision 20/04640/HFUL, recorded by PlanIndex. An amended side and rear enlargement included a common ridge line over the side return."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency composite 1 m surface and terrain grids published in 2022. The TL4555 returns give approximate relative heights. They sit several metres south of the mapped walls and still show the smaller houses at Nos. 3 and 5."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s48066/190484FUL%20-%20Report.pdf#page=1",
+      "description": "Cambridge City Council, 19/0484/FUL. The original close dates to the early 1960s. Seven separately designed houses have deep gardens south of Luard Road.",
+      "date": "2019-11-06"
+    }
+  ],
+  "issues": [
+    "The old hipped roof and repeated sashes missed the shallow ridge and pale return. The photograph predates side and rear alterations. The present extension, entrance, street windows and hedge are estimates."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-c88f225925ac5f8b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/124af98a-c55a-4f87-a7bd-c61f6734e2b9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5126dc65d/136546250/5126dc65d04dcb3f9a79e549fd7b5013_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c88f225925ac5f8b145a5b63f5fcd88ee0c32c7d12ce086d67db066d7d549453",
+  "width": 656,
+  "height": 369,
+  "views": {
+    "streets-az/coton-47-porch": {
+      "name": "Coton Road · houses beside the Bridle Way turning",
+      "targets": [
+        "w179316469"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Raised street photograph from the particulars for the September 2023 sale. The actual capture date is not given. The main roof, stacks and porch line up with the survey looking south-west from Coton Road. Compare the closed entrances, pickets, buff brick and white lights.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1963.53065,2483.63529],
+        "view": [-1973.079183643785,2489.0965632264106],
+        "heading": 240.23265,
+        "pitch": -0.22559,
+        "rollDeg": -0.27087,
+        "vfov": 49.94187,
+        "zoom": 1.647719783065974,
+        "viewSize": [656,369],
+        "eyeHeight": 5.699050817412729,
+        "eyeY": 17.05391
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5abf12d0a6e50de8aad2b79ab847428244b544ef99f857c8641a2ec35282917",
+          "elevation": 11.35485918258727,
+          "absoluteEye": 17.05391
+        },
+        {
+          "version": "after",
+          "sha256": "dcf2a4de2b71341491d7cb8ba55408d19d50b233f41d38c31c4a1926d03985e3",
+          "elevation": 11.35485918258727,
+          "absoluteEye": 17.05391
+        }
+      ]
+    }
+  }
+}

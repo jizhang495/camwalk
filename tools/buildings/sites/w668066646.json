@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+      "description": "The public Lane view places the garden thresholds of the northern row beside the paved walking strip.",
+      "photographer": "David Butler"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066646",
+      "description": "Mapped location of 70 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 70 Topper Street keep the darker wall, light frames and short private screen in the rhythm of the shared roof. The front door is on the other side.",
+    "The garden elevation is part of the wider view. The timber entrance, exact photovoltaic layout and finish towards Topper Street are estimates."
+  ],
+  "photoViews": [
+    "ref-b3e2cacabc313aa4#streets-ag/mlplaza"
+  ]
+}

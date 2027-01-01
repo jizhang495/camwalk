@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern half beside the returning building line",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The eastern half of the pair is almost 10 m wide with no mapped return. The 1 m profile indicates a high ridge near 8.2 m running on from the western house. The broad roof is retained above pairs of casements."
+    },
+    {
+      "name": "Neighbour of No. 56",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 56 photograph shows part of a white rendered front with pale small-pane windows, a pitched canopy, and a tall shared stack in brick."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

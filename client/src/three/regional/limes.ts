@@ -1,25 +1,9 @@
-import type { Vec2 } from '../../geo'
-import { region } from '../../geo/region'
 import type { Kit } from '../kit'
 import { broadTree } from './castleEndTrees'
-import { studies } from './streetStudies'
+import { limes } from './vergePlan'
 
-// Limes on the verges of a road beyond the walk, named in its street file. They
-// are only seen from a distance, so a crown is some 600 sprays of leaves.
-// Walkers cannot reach the trunks. Trees inside the walk belong to the map,
-// where navigation knows them as well.
-const planted = new Map([...studies].flatMap(([id, { limes }]) => (limes ? [[id, limes] as const] : [])))
-export const limes = region.roads.flatMap(({ id: way, points }) =>
-  (planted.get(way) ?? []).map(([segment, along, offset, height]) => {
-    const [x, z] = points[segment],
-      [u, v] = points[segment + 1]
-    const d = Math.hypot(u - x, v - z),
-      dx = (u - x) / d,
-      dz = (v - z) / d
-    const at: Vec2 = [x + dx * along - dz * offset, z + dz * along + dx * offset]
-    return { way, segment, at, height }
-  })
-)
+export { limes }
+
 const byWay = new Map<string, typeof limes>()
 for (const tree of limes) byWay.set(tree.way, [...(byWay.get(tree.way) ?? []), tree])
 
@@ -32,7 +16,7 @@ export function paintLimes(k: Kit, way: string, segment: number) {
         h,
         clear: 1.2 + h * 0.1,
         r: h * 0.36,
-        girth: 0.09 + h * 0.013,
+        girth: tree.girth,
         tints: lime,
         bark: '#5d5347',
         limbs: 17,

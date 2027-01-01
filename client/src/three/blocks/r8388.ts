@@ -1,7 +1,10 @@
-import type { Kit } from '../kit'
+import type { Vec2 } from '../../geo'
+import { terrain, type Kit } from '../kit'
+import { cup, disc } from '../regional/shopProps'
 import { panel, reveal, sheet } from '../regional/westCambridgeLabs'
-import type { BuildingDetail } from './types'
+import { bistro } from './displayJoinery'
 import { forecourt, near } from './regionalDetails'
+import type { BuildingDetail } from './types'
 
 // RMJM's three-storey street, gallery and two courts. Use the avenue views
 // for the clay volumes, timber grid and doors either side of the cycle park.
@@ -17,6 +20,9 @@ import { forecourt, near } from './regionalDetails'
 // https://www.cl.cam.ac.uk/newlabphotos/April.2002/CL-viewSW2.jpg
 // https://www.cl.cam.ac.uk/newlabphotos/April.2002/eastside0302.jpg
 // https://www.cl.cam.ac.uk/newlabphotos/WGBJune.2006/index.html
+// Chris Hadley, 13 March 2017. IMG_1622 and 1608 show the corner curtain
+// wall. IMG_1591, 1593 and 1627 show the same room from inside.
+// https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/
 // https://www.cst.cam.ac.uk/maps/gates1.pdf
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=ozbUNpKN9Lc15a5HC3vWfw&heading=88.21&pitch=8
 // https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-computer-science-and-technology-william-s-gates-building
@@ -193,17 +199,19 @@ function terrace(k: Kit) {
   }
 }
 
-// The visible canteen and three-storey street have a darker inner wall,
-// a mezzanine and a shallow layer of furniture behind the outer glazing.
-function galleryGlass(k: Kit, w: number, h: number, door: number[], cafe = false) {
-  const bays = Math.round(w / 1.846)
-  panel(k, 0, h / 2, 0.018, w, h, glass)
+// Keep the established three-storey grid and entrance offsets either side
+// of the open sight lines through the two walls of the café.
+function galleryGlass(k: Kit, left: number, right: number, h: number, door: number[], cafe = false) {
+  const w = right - left,
+    centre = (left + right) / 2,
+    bays = Math.round(w / 1.846)
+  panel(k, centre, h / 2, 0.018, w, h, glass)
   for (const y of [3.116, 5.883, 7.695, 9.658, 10.709]) {
-    k.box(0, y, 0.148, w, 0.067, 0.102, frame)
-    if (y === 3.116 || y === 7.695) panel(k, 0, y + 0.212, 0.048, w, 0.32, 'glass:#465b5b')
+    k.box(centre, y, 0.148, w, 0.067, 0.102, frame)
+    if (y === 3.116 || y === 7.695) panel(k, centre, y + 0.212, 0.048, w, 0.32, 'glass:#465b5b')
   }
   for (let i = 0; i <= bays; i++) {
-    const x = w * (i / bays - 0.5),
+    const x = left + (w * i) / bays,
       bottom = door.some((a) => Math.abs(a - x) < 2.07) ? 3.116 : 0
     k.box(x, (h + bottom) / 2, 0.124, 0.062, h - bottom, 0.147, frame)
     if (i === bays) continue
@@ -214,7 +222,7 @@ function galleryGlass(k: Kit, w: number, h: number, door: number[], cafe = false
       panel(k, u, 6.94, 0.034, w / bays - 0.085, 1.205, 'glass:#475860')
       panel(k, u, 7.381, 0.057, 0.843, 0.036, '#bdbbac')
     }
-    if ((!cafe && (w < 80 || u < w / 2 - 6.3)) || door.some((a) => Math.abs(a - u) < 2.91)) continue
+    if (!cafe || door.some((a) => Math.abs(a - u) < 2.91)) continue
     panel(k, u, 1.497, 0.037, w / bays - 0.05, 2.944, 'glass:#384c4c')
     const table = u + 0.113 * Math.sin(i * 1.53)
     panel(k, table, 2.422, 0.065, 0.012, 0.694, frame)
@@ -241,9 +249,179 @@ function galleryGlass(k: Kit, w: number, h: number, door: number[], cafe = false
 
 const roofBeams = [3.944, 10.035, 16.126, 22.217]
 
+const northCorner: Vec2 = [-1763.4, -817.91],
+  cafeCorner: Vec2 = [-1786.6, -731.71],
+  eastCorner: Vec2 = [-1761.9, -724.9]
+const westLength = Math.hypot(northCorner[0] - cafeCorner[0], northCorner[1] - cafeCorner[1]),
+  southLength = Math.hypot(eastCorner[0] - cafeCorner[0], eastCorner[1] - cafeCorner[1]),
+  cafeWidth = southLength / 2 + 3.96 - 2.094,
+  cafeDepth = westLength / 2 - 37.253,
+  cafeFloor = 0.334,
+  cafeHead = 7.86
+
+// Two tall panes between the tiled return and the short corner light.
+// The four rails turn the corner at the same levels on the south wall.
+function curtain(k: Kit, width: number, h: number, joints: number[]) {
+  const x = width / 2
+  k.box(x, 0.107, 0.043, width, 0.454, 0.159, frame)
+  k.box(x, cafeFloor, 0.132, width, 0.064, 0.107, silver)
+  panel(k, x, (cafeFloor + cafeHead) / 2, 0.098, width, cafeHead - cafeFloor, 'plateGlass:#bcd4da')
+  panel(k, x, (cafeHead + h) / 2, 0.018, width, h - cafeHead, 'glass:#49616d')
+  panel(k, x, 10.183, 0.032, width, 1.002, 'glass:#8f9e99')
+  for (const u of joints) k.box(u, h / 2, 0.092, 0.066, h, 0.19, 'metal:#6f7778')
+  for (const y of [2.162, 4.071, 5.998, cafeHead, 9.658, 10.709])
+    k.box(x, y, 0.115, width, 0.058, 0.122, y > cafeHead ? frame : 'metal:#858d8d')
+}
+
+// Four plywood chairs with square perforations and coloured seat pads.
+function lunchTable(k: Kit, pad: string) {
+  const maple = '#d18b45'
+  k.box(0, 0.742, 0, 1.32, 0.05, 0.769, '#f7eedc')
+  for (const s of [-1, 1]) {
+    k.box(s * 0.426, 0.355, 0, 0.054, 0.715, 0.054, frame)
+    k.box(s * 0.426, 0.026, 0, 0.071, 0.052, 0.657, frame)
+    for (const x of [-0.326, 0.326]) {
+      const z = s * (x < 0 ? 0.565 : 0.622)
+      for (const a of [-0.176, 0.176]) {
+        k.box(x + a, 0.216, z - s * 0.156, 0.035, 0.432, 0.035, maple)
+        k.box(x + a, 0.435, z + s * 0.178, 0.035, 0.87, 0.035, maple)
+      }
+      k.box(x, 0.447, z, 0.423, 0.063, 0.401, pad)
+      k.box(x, 0.727, z + s * 0.179, 0.407, 0.327, 0.038, maple)
+      for (const [dx, y] of [
+        [-0.081, 0.801],
+        [0.047, 0.801],
+        [-0.021, 0.744],
+        [-0.021, 0.681],
+      ])
+        panel(k, x + dx, y, z + s * 0.201, 0.032, 0.032, '#613d26')
+    }
+  }
+  k.box(0.376, 0.865, 0.13, 0.113, 0.197, 0.064, '#e2bb85')
+  k.box(0.376, 0.841, 0.13, 0.116, 0.113, 0.067, '#5298ba')
+  cup(k, -0.324, 0.814, -0.173, 0.047, 0.034, 0.094, '#fbf6ea')
+}
+
+// The low red and charcoal seats face in from the west glazing.
+function lounge(k: Kit, tint: string) {
+  for (const s of [-1, 1]) {
+    k.at(0.701, 0, s * 0.529, Math.PI / 2 + s * 0.278, () => {
+      k.box(0, 0.216, 0, 0.801, 0.432, 0.724, tint)
+      k.box(0, 0.573, -0.332, 0.822, 0.471, 0.12, tint, -0.123)
+      for (const a of [-1, 1]) k.box(a * 0.374, 0.429, 0, 0.096, 0.391, 0.743, tint)
+    })
+  }
+  k.box(1.467, 0.215, 0, 0.068, 0.43, 0.068, frame)
+  cup(k, 1.467, 0.441, 0, 0.344, 0.344, 0.042, '#d39a68', 12)
+}
+
+// From the south-west glass corner, +X runs towards the sliding doors.
+// The room ends at the bridge over the Street. No change to access.
+function diningRoom(k: Kit) {
+  const w = cafeWidth,
+    d = cafeDepth,
+    h = cafeHead - cafeFloor,
+    plaster = 'render:#f9f6ef',
+    concrete = 'castConcrete:#d8d1c2',
+    blue = '#3766ab'
+  k.box(w / 2 - 0.05, -0.114, -d / 2 + 0.04, w + 0.214, 0.228, d + 0.166, '#77726a')
+  k.box(w / 2 - 0.05, h, -d / 2 + 0.04, w + 0.214, 0.159, d + 0.166, plaster)
+  k.box(w / 2 - 0.05, h / 2, -d, w + 0.19, h, 0.103, plaster)
+  k.box(w, h / 2, -d / 2, 0.124, h, d + 0.176, '#936239')
+
+  // Pale round columns stand just inside the curtain wall. The two
+  // closest to the west glass separate the lounge groups.
+  for (const [x, z] of [
+    [0.268, -3.555],
+    [0.268, -0.431],
+    [6.932, -0.283],
+  ])
+    k.cyl(x, h / 2, z, 0.159, 0.159, h, concrete, 10)
+
+  // Servery shutters, returns, notice board and the clock at the west end.
+  k.box(6.207, 1.54, -7.148, 8.31, 3.08, 0.35, blue)
+  for (let i = 1; i < 8; i++) panel(k, 2.052 + 1.039 * i, 1.54, -6.969, 0.021, 3.08, '#233f68')
+  k.box(11.078, 1.464, -7.017, 1.43, 2.928, 0.116, '#372f28')
+  k.box(12.78, 1.54, -6.047, 1.978, 3.08, 2.587, blue)
+  k.box(9.458, 0.464, -6.672, 4.023, 0.928, 0.659, '#c78f54')
+  k.box(9.456, 0.959, -6.672, 4.093, 0.063, 0.732, '#ede4cd')
+  for (const x of [8.153, 10.49, 11.057]) {
+    cup(k, x, 1.122, -6.495, 0.097, 0.098, 0.268, silver, 8)
+    cup(k, x, 1.267, -6.495, 0.061, 0.094, 0.048, black, 8)
+  }
+  for (const x of [3.915, 5.632, 7.27]) panel(k, x, 1.82, -6.952, 0.28, 0.38, '#ebdbbe')
+  panel(k, 1.102, 1.73, -7.315, 1.52, 1.203, '#344455')
+  for (let i = 0; i < 16; i++) {
+    const x = 0.574 + (i % 4) * 0.347,
+      y = 1.309 + Math.floor(i / 4) * 0.276
+    panel(
+      k,
+      x,
+      y + Math.sin(i * 1.7) * 0.063,
+      -7.304 + i * 0.002,
+      i % 3 ? 0.287 : 0.383,
+      0.248,
+      ['#eee4d4', '#a1c9d0', '#ddd8bd', '#b87b69', '#bbcfdb'][i % 5]
+    )
+  }
+  disc(k, 1.104, 2.647, -7.306, 0.192, frame, 12)
+  disc(k, 1.104, 2.647, -7.299, 0.168, '#e9e1d1', 12)
+  k.box(1.104, 2.699, -7.284, 0.013, 0.114, 0.015, frame)
+  k.box(1.058, 2.626, -7.283, 0.095, 0.013, 0.015, frame, 0, 0, 0.41)
+
+  // Glazed offices overlook the double-height hall above a deep white soffit.
+  k.box(5.002, 3.294, -6.272, 10.213, 0.514, 2.128, plaster)
+  k.box(5.002, 5.484, -5.348, 10.213, 4.126, 0.19, plaster)
+  for (const x of [1.621, 4.067, 6.513, 8.959]) {
+    panel(k, x, 5.144, -5.232, 1.181, 1.909, '#a57546')
+    panel(k, x, 5.144, -5.22, 1.034, 1.773, 'glass:#465154')
+  }
+  k.box(12.312, 3.286, -3.633, 4.755, 0.431, 7.422, concrete)
+  for (const z of [-0.437, -3.818, -7.013]) {
+    k.cyl(10.337, 1.542, z, 0.187, 0.187, 3.084, concrete, 10)
+    k.box(12.312, 3.024, z, 4.755, 0.211, 0.219, concrete)
+  }
+  for (let i = 0; i < 6; i++) k.box(9.971, 3.972, -i, 0.069, 1.057, 0.059, frame)
+  for (const y of [3.783, 4.106, 4.473]) k.box(9.971, y, -2.593, 0.076, 0.064, 5.263, wood)
+
+  // Three rows of polished pendant shades hang above the square-backed chairs.
+  for (const z of [-1.101, -2.893, -4.685]) {
+    for (let i = 0; i < 5; i++) {
+      const x = 1.269 + i * 1.879
+      k.box(x, (h + 3.78) / 2, z, 0.014, h - 3.78, 0.014, frame)
+      cup(k, x, 3.701, z, 0.067, 0.067, 0.22, silver, 6)
+      cup(k, x, 3.518, z, 0.066, 0.174, 0.179, silver, 8)
+      k.cyl(x, 3.429, z, 0.162, 0.162, 0.017, 'light:#fcebc5', 8)
+    }
+  }
+  k.at(0, 0, -1.907, 0, () => lounge(k, '#8b3343'))
+  k.at(0, 0, -4.879, 0, () => lounge(k, '#33373b'))
+  for (const x of [3.759, 6.951]) {
+    for (const z of [-1.251, -3.543, -5.692])
+      k.at(x, 0, z, x < 4 ? 1.557 : 1.601, () => lunchTable(k, x < 4 ? '#ab3730' : '#423731'))
+  }
+  for (const x of [9.068, 12.159]) {
+    for (const z of [-1.483, -3.292])
+      k.at(x, 0, z, x < 10 ? 0.279 : -0.328, () => bistro(k, '#d4a361', '#e3ab57'))
+  }
+}
+
 function cafe(k: Kit, w: number, h: number) {
   const door = 3.96
-  galleryGlass(k, w, h, [door], true)
+  galleryGlass(k, door - 2.094, w / 2, h, [door], true)
+  k.at(-w / 2, 0, 0, 0, () => {
+    curtain(k, cafeWidth, h, [0.392, 3.944, 7.01, 10.035, 13.081])
+    k.box(-0.056, h / 2, 0.055, 0.138, h, 0.139, frame)
+    k.at(0, cafeFloor, 0, 0, () => diningRoom(k))
+    // The pavement turns the corner under the canopy. Follow the rise to
+    // the west in short strips, below the paths w37785228 and w359378366.
+    if (k.scope === 'district')
+      terrain(k, () =>
+        k.at(0, 0.014, 0, 0, () => {
+          for (let x = -4; x < 24; x += 2) forecourt(k, x, x + 2, x < 2 ? 3.87 : 3.42)
+        })
+      )
+  })
   // Bring the south columns back to the glass line to keep the footway
   // clear. A short header spans the beam over the sliding doors.
   function support(x: number, top: number) {
@@ -288,15 +466,17 @@ function roofGrid(k: Kit, w: number, h: number) {
 }
 
 function gallery(k: Kit, w: number, h: number) {
-  galleryGlass(k, w, h, [-18.43, 28.63])
+  galleryGlass(k, -w / 2, w / 2 - cafeDepth, h, [-18.43, 28.63])
+  k.at(w / 2 - cafeDepth, 0, 0, 0, () => curtain(k, cafeDepth, h, [cafeDepth - 3.626, cafeDepth - 0.392]))
   roofGrid(k, w, h)
   auditorium(k, -w / 2)
   terrace(k)
   tiles(k, 22.137, 8.301, 5.934)
-  tiles(k, 34.074, 6.359, 5.934)
+  tiles(k, 34.074, 6.359, cafeHead)
   // Continue the two paths either side of the cycle park to the doors.
   // Keep the cycleway and longitudinal footway above these aprons.
-  forecourt(k, -w / 2, w / 2, 5.3)
+  forecourt(k, -w / 2, w / 2 - cafeDepth, 5.3)
+  terrain(k, () => k.at(w / 2, 0.014, 0, 0, () => forecourt(k, -cafeDepth, 0, 5.3)))
   k.at(0, 0, 5.3, 0, () => {
     forecourt(k, -29.9, -12.18, 17.08)
     forecourt(k, 27.15, 40.56, 13.04)
@@ -347,7 +527,7 @@ function offices(k: Kit, start: [number, number], w: number, h: number) {
   // retain their narrow returns, with paired windows beside each landing.
   const stair = near(start, -1713.6, -723.9) || near(start, -1704.9, -757.9) || near(start, -1696.5, -788)
   if (innerGallery) {
-    galleryGlass(k, w, h, [])
+    galleryGlass(k, -w / 2, w / 2, h, [])
     return
   }
   const length = north ? w - 22.73 : w
@@ -388,7 +568,7 @@ function offices(k: Kit, start: [number, number], w: number, h: number) {
   if (!north) return
   // The northern lecture wing has two rows of small landscape lights.
   const x = w / 2 - 6.752
-  k.at(x - 11.361, 0, 0, 0, () => galleryGlass(k, 9.218, h, []))
+  k.at(x - 11.361, 0, 0, 0, () => galleryGlass(k, -4.609, 4.609, h, []))
   k.box(x, 4.859, 0.024, 13.504, 9.735, 0.071, clay)
   for (let i = 1; i < 38; i++) panel(k, x, (i * 9.735) / 38, 0.069, 13.504, 0.014, joint)
   for (let i = 1; i < 12; i++) panel(k, x + 13.504 * (i / 12 - 0.5), 4.874, 0.073, 0.011, 9.707, joint)
@@ -407,20 +587,26 @@ const model: BuildingDetail = {
   roof: 'metal:#8a8780',
   eaves: 11.56,
   roofRise: 0,
+  shopOpenings: [
+    { from: northCorner, to: cafeCorner, span: [1 - cafeDepth / westLength, 1], head: cafeHead },
+    { from: cafeCorner, to: eastCorner, span: [0, cafeWidth / southLength], head: cafeHead },
+  ],
   // The mapped western edge is the outer column line. Set the gallery back
   // into the footprint, leaving the columns inside that collision line.
   shell(b) {
     return {
       ...b,
-      points: b.points.map(([x, z]) =>
-        near([x, z], -1765.6, -818.5) || near([x, z], -1788.8, -732.3) ? [x + 2.2, z + 0.59] : [x, z]
-      ),
+      points: b.points.map((p) => {
+        if (near(p, -1765.6, -818.5)) return northCorner
+        if (near(p, -1788.8, -732.3)) return cafeCorner
+        return p
+      }),
     }
   },
   facade(k, { a, w, h }) {
     if (w > 80) gallery(k, w, h)
     else if (near(a, -1786.6, -731.71)) cafe(k, w, h)
-    else if (near(a, -1761.9, -724.9)) galleryGlass(k, w, h, [])
+    else if (near(a, -1761.9, -724.9)) galleryGlass(k, -w / 2, w / 2, h, [])
     else offices(k, a, w, h)
     return true
   },

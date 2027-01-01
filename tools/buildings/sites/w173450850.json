@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "17 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4ac174c-ed54-4f61-aea7-5b32d812779d",
+      "windows": "Blue entrance below a round head, paired upper sashes above a white bay, and pantiles over the pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/0f35e7766/86085690/0f35e77668783e46cedbca840f714431.jpg",
+      "description": "Rightmove archive at No 17. White painted brick, parapet bays, paired blue entrances and a warm pantiled roof."
+    },
+    {
+      "url": "https://www.bluesproperty.com/assets/files/downloads/project/Hinton-Avenue_1342023.pdf#page=1",
+      "description": "Hinton Avenue sales brochure prepared in March 2023. The cover shows Nos 11 and 13 with the white pair beyond."
+    }
+  ],
+  "issues": [
+    "The previous plain brick front lacked the white paint and a lower bay. The 2019 surface sets the common ridge near 7.9 m and the depth of the return.",
+    "The small garden tree, the iron boundary and exact door shade are estimates. The private entrance remains closed."
+  ],
+  "photoViews": [
+    "ref-dd26de427da7b9f4#streets-ak/hinton17",
+    "ref-dd26de427da7b9f4#streets-ak/hinton17-4x"
+  ]
+}

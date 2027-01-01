@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road, northeast half of the gabled pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The TL4555 last returns show a roof shared with w176773877, near 8.8 m high. Two smaller rear areas step down towards the garden. The front stays close to the line of the first-floor windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.booking.com/hotel/gb/cambridge-bed-and-breakfast.html",
+      "description": "The same-side photograph of 39 gives local context for the yellow brick, white openings and paved entrance."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+      "description": "The 2019 brochure includes another shared roof and planted front plots on this side of the road."
+    }
+  ],
+  "issues": [
+    "The earlier stepped hips divided the pair. The model retains the existing closed doors and private upper glazing. The measured slope and rear step are stronger evidence than the inferred doorway position, sash divisions, bay, colours and garden boundary."
+  ]
+}

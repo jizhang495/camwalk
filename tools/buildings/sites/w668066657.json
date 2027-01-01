@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+      "description": "The residents’ photograph from Starr End places this last narrow frontage immediately beyond the wider white apartment gable."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066657",
+      "description": "Mapped location of 82 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 82 Topper Street keep the entrance facing the street and return the dormer and private screen towards the Lane. The striking upper door and balcony belong to the next footprint, w647065053.",
+    "The neighbouring gable partly masks the frontage. The pale brick tone and the exact entrance details are estimates."
+  ],
+  "photoViews": [
+    "ref-a6452b119fb095fe#streets-ag/mlstore",
+    "ref-b3e2cacabc313aa4#streets-ag/mlplaza"
+  ]
+}

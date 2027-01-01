@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Golden Hind",
+      "address": "355 Milton Road, Cambridge CB4 1SP",
+      "source": "https://www.greeneking.co.uk/pubs/cambridgeshire/golden-hind/find-us",
+      "windows": "The Milton Road elevation has two tall brick gables and a canted stone bay with open roundels over the mullioned windows. Four lower gables face the car park. The two arched doors remain closed in the game. Greene King gallery, viewed December 2026. The exterior image is undated. https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/0fce875323d04f5b9c35c4a757c7dd23?v=06d3b24d"
+    }
+  ],
+  "issues": [
+    "Greene King advertises New Year's Eve into 2027 and shows a refitted pub. Cambridge Folk Club lists events after the November 2026 refurbishment. The gallery has no exposure dates, so the precise refit dates of individual fittings are uncertain. https://www.greeneking.co.uk/pubs/cambridgeshire/golden-hind/christmas/new-years-eve https://cambridgefolkclub.co.uk/pages/programme-at-a-glance",
+    "The local demolition application concerns Lovell Lodge at 365 Milton Road. The Golden Hind remains at 355 Milton Road. https://democracy.cambridge.gov.uk/documents/s41193/171709FUL%20-%20Report.pdf https://ratings.food.gov.uk/business/1473118/the-golden-hind-cambridge",
+    "The gallery shows a green island bar with a timber counter, a central brick pier with three medallions, burgundy dining chairs, hanging lamps and a pool table in the games room. The layout behind the glazing is estimated. Upstairs and the private areas are shells. https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c62b0a858cd34bb481826cb7bf906cae?v=1ca16fff https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/ff06ed6c916c46db986a493fe039c277?v=c690b98e https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/84cf154bcb2f46fda1c42d3479f17c79?v=5ea6c0c2",
+    "The low brick wall, green parasols over circular timber tables and pale planters follow the street and garden photographs. Table positions and the extent of paving are estimates. Temporary menu offers are omitted. https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/170c480ae02a494ebfe4882e51edbc28?v=630b13ea https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/17bf8a39f2f04b28a2910d30d59834c1?v=a59fc9ab",
+    "Mapped edges define the footprint. The 1 m Environment Agency returns indicate a main ridge over 10 m, lower roof ranges on each side, a raised roof light and a largely flat rear. The narrow chimney shafts are poorly sampled. Their heights follow the photograph, as do the finials and shaped gables. Service walls and rear windows are estimates."
+  ],
+  "photoViews": [
+    "ref-988fa492f19f76f5#streets-y/goldenhind",
+    "ref-988fa492f19f76f5#streets-y/goldenhind-4x"
+  ]
+}

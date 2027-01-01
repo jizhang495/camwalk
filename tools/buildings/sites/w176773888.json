@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road, adjoining 39",
+      "source": "https://www.booking.com/hotel/gb/cambridge-bed-and-breakfast.html",
+      "windows": "The edge of the photo of 39 shows this side of the pair with pale brick, a white-framed projecting bay and a low brick boundary. The door faces the shared central approach."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4555 supports a shared hip close to 9 m and lower roofs behind. The front projection starts slightly nearer the street than on w176773878."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s67225/Committee%2BPlans%2BPack%2B6th%2BNovember.pdf#page=44",
+      "description": "The site plan on page 43 of the November 2024 plans pack shows the footprint beside the application site."
+    }
+  ],
+  "issues": [
+    "Formerly a separate roof and a large recessed section of blank wall. Most of this house is screened in the exterior reference. The matching timbered bow, colour of the door, rear wing, gate and amount of planting are inferred. Retain the private frontage."
+  ]
+}

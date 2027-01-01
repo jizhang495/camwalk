@@ -8,9 +8,13 @@ import { classicsLink } from './classicsLink'
 import { regionalDeck, sighsLevel } from './bridgeDecks'
 import { carterCover, carterRamp } from './carterBridge'
 import { fenCausewayBridge } from './fenCausewayBridge'
+import { brasleyAbutments, brasleyParapet, meadowsBridge } from './grantchesterBridges'
+import { greenDragonBridge } from './greenDragonBridge'
 import { hillsRoadBridge } from './hillsRoadBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import { jesusLock } from './jesusLock'
+import { millWayBridge } from './millWayBridge'
+import { walkFinish } from './roadFinish'
 import {
   boardwalkLevel,
   boardwalkOpening,
@@ -105,7 +109,16 @@ function steps(k: Kit, a: Point, b: Point, c: Point, d: Point) {
 // Fit a stone edge and a shaded drainage channel inside the road, leaving
 // the mapped cycle and foot paths at their full widths. Intersect each
 // band with the deck diagonal so a change of crossfall cannot bury it.
-function verge(k: Kit, a: Point, b: Point, c: Point, d: Point, walk: number, median: boolean) {
+function verge(
+  k: Kit,
+  a: Point,
+  b: Point,
+  c: Point,
+  d: Point,
+  walk: number,
+  median: boolean,
+  finish = 'pavement:#cbc5b9'
+) {
   const first = Math.hypot(b[0] - a[0], b[2] - a[2])
   const last = Math.hypot(c[0] - d[0], c[2] - d[2])
   const edge = (width: number, y: number) => {
@@ -125,7 +138,7 @@ function verge(k: Kit, a: Point, b: Point, c: Point, d: Point, walk: number, med
     previous = next
     offset += width
   }
-  if (walk) band(walk - 0.18, 0.009, 'pavement:#cbc5b9')
+  if (walk) band(walk - 0.18, 0.009, finish)
   if (median) band(0.27, 0.034, 'stone:#928d82')
   band(0.16, median ? 0.043 : 0.029, 'stone:#c6bfae')
   band(0.035, 0.006, 'stone:#746e64')
@@ -298,6 +311,10 @@ export function bridgeRibbon(
     rigid(k, sighsLevel - 0.031, () => sighs(k, f.points[index], f.points[index + 1], section.half))
   absolute(k, () => {
     if (f.id === 'w30335817') return jesusLock(k, deck)
+    if (f.id === 'w103994052') return meadowsBridge(k, deck)
+    if (f.id === 'w4079962') brasleyAbutments(k, deck)
+    if (f.id === 'w4008103') greenDragonBridge(k, deck)
+    if (f.id === 'w4159691') millWayBridge(k, deck)
     if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
     if (f.id === 'w3992971') abutments(k, deck)
     const fenLength = fenCausewayBridge(k, deck)
@@ -328,12 +345,12 @@ export function bridgeRibbon(
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
       if (tie & 2) quad(k, d, c, s, t, surface)
-      if (!fen && !ramp && (!gallery || !cover) && rails) {
+      if (!fen && !ramp && f.id !== 'w4159691' && f.id !== 'w4008103' && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
         const cap =
           strip === deck.at(-1) && (f.tags.highway === 'steps' ? index === 0 : !regionalDeck(f, index + 1))
-        const rail = ironRails.has(f.id) ? ironParapet : parapet
+        const rail = f.id === 'w4079962' ? brasleyParapet : ironRails.has(f.id) ? ironParapet : parapet
         if (rails & 1) rail(k, a, d, cap)
         if (rails & 2 && !brickParapet) rail(k, b, c, cap)
         if (rails & 4) parapet(k, b, a, false)
@@ -341,9 +358,10 @@ export function bridgeRibbon(
       // A residential carriageway between separately mapped paths can
       // have kerbs and channels without a dashed centre line.
       if (road || centre) {
-        const left = verge(k, a, b, c, d, walks & 1 ? footWidth(f) : 0, median === 1)
-        const right = verge(k, c, d, a, b, walks & 2 ? footWidth(f) : 0, median === 2)
-        if (!road) continue
+        const path = f.id === 'w4079962' ? walkFinish(f.id, index, 1) : undefined
+        const left = verge(k, a, b, c, d, walks & 1 ? footWidth(f) : 0, median === 1, path)
+        const right = verge(k, c, d, a, b, walks & 2 ? footWidth(f) : 0, median === 2, path)
+        if (!road || f.tags.lane_markings === 'no') continue
         // Centre a stripe in the remaining carriageway. Elizabeth Way
         // has a lane divider on each side of the median.
         const first = Math.hypot(b[0] - a[0], b[2] - a[2])

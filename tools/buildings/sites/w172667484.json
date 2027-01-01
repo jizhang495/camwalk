@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lilac Court garages, southern return",
+      "source": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "windows": "Low green lock-ups with a central store, turning at the end of the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-1-1024x1024.jpg",
+      "description": "Garage agent’s site plan. Three blocks of flats and the original garage banks arranged around a central drive. Numbers describe the plan, not the current leases."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-0-1024x1024.jpg",
+      "description": "Stashbee listing. Green horizontal doors, buff piers and a shallow corrugated eaves line. The exact unit is uncertain."
+    }
+  ],
+  "issues": [
+    "The long east-facing bank is about 26.7 m, with a short return to the street. The location of the cycle store follows the plan and the exact four-door camera position is uncertain.",
+    "The old shell had a blank wall. The door divisions and shade follow the nearby listing. Unit numbers and temporary notices are omitted. The garages stay closed."
+  ],
+  "photoViews": [
+    "ref-3726c0369f24621a#streets-ak/lilaclock",
+    "ref-3726c0369f24621a#streets-ak/lilaclock-4x"
+  ]
+}

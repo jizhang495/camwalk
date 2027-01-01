@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "8 Brimley Road",
+      "address": "8 Brimley Road, Cambridge CB4 2DL",
+      "source": "https://www.openstreetmap.org/way/1350943622",
+      "windows": "Mapped frontage about 7.6 m. A short roof, under five metres front to back, begins a group of three north-facing homes. Match the ridge and the paired long and short windows of the neighbouring houses."
+    },
+    {
+      "name": "8 Brimley Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 36 last returns in the outline is 6.5 m above the terrain."
+    },
+    {
+      "name": "Junction plan",
+      "source": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20090702/Agenda/Item%206.2%20%20-%201%20Brimley%20Road%20Cambridge%20CB4%202DQ.pdf#page=15",
+      "windows": "The 2009 location plan for 09/0283/FUL identifies the terraces facing the junction. Check the side path between the two street groups."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/7354a0065/59039374/7354a0065d9a0eb69582f41e15b88d95.jpg",
+      "description": "Rightmove public archive, 4 Brimley Road. Street comparison. Photograph date unknown. A freestanding white glazed porch, two front drives and a short red wall face the street below the shared tiled ridge. The Carlton Way gable rises at the west end."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/f31626f19/34248228/f31626f1987cf2da69316a2b05864097.jpg",
+      "description": "Rightmove public archive, 3 Brimley Road. Street comparison. Photograph date unknown. Four short tiled roofs line up with the end wall. A conifer partly hides the first white canopy. Black wrought iron and patterned low masonry run across the nearest garden."
+    }
+  ],
+  "issues": [
+    "The roof profile is measured. Materials, entrance hand and hedges beyond the return of No. 6 are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

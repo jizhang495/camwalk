@@ -13,6 +13,56 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Merton Street runs west. The surveyed fronts are only 1.88 m from
+  // the mapped line on the south, 5.7 m on the north. Keep both footways
+  // and a 4.82 m carriageway between them. Ease the kerbs by West View.
+  w3997874: {
+    kerbs: [
+      [0, 0],
+      [2.21, 0.44, -0.54],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [6.5, 1.97, 1.17, -0.06],
+        [14, 2.27, 1.19, -0.07],
+        [40, 2.27, 1.19, -0.07],
+        [49, 2.27, 1.19, -0.51],
+        [86, 2.27, 1.19, -0.51],
+        [96, 2.21, 0.44, -0.54],
+      ],
+    },
+  },
+
+  // Barton Road. No. 1 Millington Road (w174922648) is only 4.36 m
+  // from the mapped centre at the east corner. Leave a 1.42 m walk
+  // there and return to the full width by the drive to St Mark's.
+  w44960951: {
+    kerbs: [undefined, undefined, undefined, [0, 0], [0, 0]],
+    bends: {
+      3: [
+        [21, 0, 0],
+        [35, -0.58, -0.25, -0.46],
+        [45.6, -0.8, -1.12, -0.46],
+        [59, 0, 0],
+      ],
+    },
+  },
+
+  // Mill Way, Grantchester. Keep the first ten metres at the width of
+  // the bridge ramp. The near corner of garage w201277396 is only 3.25 m
+  // from the mapped line. Leave just over a metre for the pavement there,
+  // then widen again past the far corner. See streets/w4159692.
+  w4159692: {
+    kerbs: [
+      [0, 0],
+      [0.42, -0.7, -0.8],
+      [0.36, -0.5, -0.74],
+      [0, 0],
+    ],
+    bends: { 0: [[10, 0, 0]] },
+  },
+
   // Shelly Row, at the bank and rail of w1587154165. Leave 2.75–2.93 m
   // in front of the cottages, then return before the bend at Nos 8–10.
   w141699666: {

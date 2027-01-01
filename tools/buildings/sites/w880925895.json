@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "22 Scotland Road",
+      "address": "22 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.openstreetmap.org/way/880925895",
+      "windows": "The narrow house at the end of the row has a single slope rising towards the rear in the Environment Agency 1 m survey. The party wall and frontage align with No. 24."
+    }
+  ],
+  "issues": [
+    "A neighbouring sale photograph shows pale brick, broad paired casements with top lights and a blue panelled door. It is a reference for the terrace, not direct evidence of this entrance. https://www.rightmove.co.uk/house-prices/details/7f47219f-fc8f-4fa2-a949-e5ccebda5795",
+    "The exact door colour, back windows and roof covering are estimates. The service access beside Wesley Court remains separate and the home remains private."
+  ]
+}

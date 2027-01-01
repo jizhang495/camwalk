@@ -1,0 +1,61 @@
+{
+  "id": "commons-143031139",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_St_-_geograph.org.uk_-_6017269.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6017269"
+  ],
+  "page": 143031139,
+  "photographer": "N Chadwick",
+  "date": "2018-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "72dddeaed44996ac8bbd19718d5695e5e167f5586d19f97d3acc5cb72e087e91",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Merton_St_-_geograph.org.uk_-_6017269.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-ah/merton-entry": {
+      "name": "Merton Street entrance from Grantchester Street",
+      "targets": [
+        "w174752210",
+        "w175664016",
+        "w175664014",
+        "w175664019",
+        "w174759668"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B687",
+      "fit": "estimated",
+      "note": "Looking west over the brick table. Opposite the cycle and bin, the downpipe marks the long wall of The Porch. The gable of the northern cottages, the Derby Street return and the stepped rooflines on the south set the angle. Parking, vegetation and the dropped kerb extents are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-502.64,974.178],
+        "view": [-513.2285175167525,977.1584860002064],
+        "heading": 254.279,
+        "pitch": -0.011885,
+        "rollDeg": 0.126,
+        "vfov": 33.959,
+        "zoom": 2.5130289958101777,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.6319958324432369,
+        "eyeY": 5.755556298792362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "547aef0cb810f0e0eb334f3f4347358f04590891bd7008b83a7ecff37a1ab023",
+          "elevation": 4.123560466349125,
+          "absoluteEye": 5.755556298792362
+        },
+        {
+          "version": "after",
+          "sha256": "5e2ac2582e825835974e31b66a790dbb7ea95f95fd312fad967cccc6e2896372",
+          "elevation": 4.123560466349125,
+          "absoluteEye": 5.755556298792362
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "41 Sedley Taylor Road",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20050303/Agenda/Item%208.3%20-%20Land%20to%20the%20rear%20of%2042%20Sedley%20Taylor%20Road%2C%20Queen%20Edith%E2%80%99s.pdf#page=1",
+      "windows": "An estimated short entry beside a narrow window faces the end of the private drive. A wider group sits below the lower end gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20050303/Agenda/Item%208.3%20-%20Land%20to%20the%20rear%20of%2042%20Sedley%20Taylor%20Road%2C%20Queen%20Edith%E2%80%99s.pdf#page=1",
+      "date": "2005-03-03",
+      "description": "Cambridge City Council report, 05/0029/FUL. Pages 1–2 describe the older detached house, the narrow link to a single-storey annex and a plan to separate them. The reported 4.3 m ridge matches the later surface survey."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/20-04973-hful",
+      "date": "2021-02-10",
+      "description": "Cambridge decision 20/04973/HFUL, reported by PlanIndex. A single-storey extension and enclosed entry to No. 41 were approved. Completion remains unverified."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The annex faced the wrong way for the private drive. The 2022 returns and council description support the longer low roof with a short lower section. The porch position and joinery are estimates."
+  ]
+}

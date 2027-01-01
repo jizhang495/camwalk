@@ -1,0 +1,54 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hardwick Street east terrace",
+      "address": "East side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "Flat-fronted two-storey cottages directly on the pavement. Pale painted brick alternates with exposed gault. The slate roofs step down along the street. White sashes, coloured panelled doors and iron boot scrapers survive. These are private homes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7733679",
+      "photographer": "John Sutton",
+      "date": "2024-03-24",
+      "description": "Facing north across Newnham Croft Street towards Hardwick House. The right edge confirms the pale north end and dark plinth of the terrace. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7023369",
+      "photographer": "John Sutton",
+      "date": "2021-11-20",
+      "description": "South along Hardwick Street towards Merton Street. White frontage with pale green louvres, a green door and red step. Cream brickwork, white lintels, an inset scraper and a window box follow, then exposed gault with a hanging basket. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681769",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Looking south from Newnham Croft Street. The first cottage has creamy yellow brickwork over a dark plinth, a flush white lintel, a narrow recessed door and a dark boot scraper. Taller buff brick fronts adjoin it. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/773770",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "Looking north from Merton Street. The south end has a blank brick gable and a chimney set close to the verge. Used only as a check on the gable profile. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original two-storey shell had an uninterrupted grid of large windows, no front doors and no changes in the roofline. Its north gable stood inside the junction and its west wall narrowed the footway.",
+    "Measured from the centre of w3997882 and its junction with w3997894. The 2022 Environment Agency 1 m composite supports a continuous wall about 5.2 m from the road axis and a north gable about 7.6 m south of the junction. The corrected wall and collision outline coincide.",
+    "Checked the 2018 and 2021 views looking south at walking distance and 4× on 31 December 2026. The changes between cream paint, shutters and unpainted gault line up closely. The first pass needed a second pair of upper shutters, lighter green paint, taller lower windows and a vent below the red step.",
+    "The division into fifteen frontages, doors obscured by cars, chimney details and rear additions are estimates. The lettings board in the 2018 photograph was temporary. No public entrance is indicated."
+  ],
+  "photoViews": [
+    "commons-140152756#streets-ab/newnham-east-corner",
+    "commons-140152756#streets-ab/newnham-east-corner-4x",
+    "commons-155819986#streets-aa/newnham-east",
+    "commons-155819986#streets-aa/newnham-east-4x"
+  ]
+}

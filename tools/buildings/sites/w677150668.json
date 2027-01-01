@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "38 High Street",
+      "address": "38 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. An upper two-light window and the corner chimney mark the east end. The pale doorway sits to the left of the lower light. A parked car partly conceals the sill and step."
+    }
+  ],
+  "issues": [
+    "The earlier generic elevation had a separate roof. The lower casement and doorway are partly obscured. The east gable, rear wall and upper glazing are estimates. The home remains closed. See w677150663 for the survey and conservation appraisal of the row."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "photoViews": [
+    "geograph-7349960#streets-ae/ditton-high",
+    "geograph-7349960#streets-ae/ditton-high-4x"
+  ]
+}

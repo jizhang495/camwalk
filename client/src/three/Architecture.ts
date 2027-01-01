@@ -35,14 +35,15 @@ import { foundationLevel, wallFooting } from './foundations'
 import { buildings, facadeRing, length, nearest, yawOf } from './streetPlan'
 
 type Point = [number, number, number]
-function triangulate(f: Feature, y: number) {
+type Level = number | ((x: number, z: number) => number)
+function triangulate(f: Feature, y: Level) {
   const rings = [f.points, ...(f.holes ?? [])].map((ps) => ps.map((p) => new Vector2(...p)))
   const triangles = ShapeUtils.triangulateShape(rings[0], rings.slice(1))
-  const flat = rings.flat().map((v) => [v.x, y, v.y] as Point)
+  const flat = rings.flat().map((v) => [v.x, typeof y === 'number' ? y : y(v.x, v.y), v.y] as Point)
   return { flat, triangles }
 }
 
-export function plane(k: Kit, f: Feature, y: number, tint: string) {
+export function plane(k: Kit, f: Feature, y: Level, tint: string) {
   const { flat, triangles } = triangulate(f, y)
   for (const [a, b, c] of triangles) k.tri(flat[a], flat[c], flat[b], tint)
 }

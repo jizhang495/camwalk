@@ -1,0 +1,55 @@
+{
+  "id": "ref-d2d842d90deed344",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d85d01e3-77df-4ff3-91f3-4f5a6f1c25c8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1add19e2e/17894720/1add19e2e275173b726f58a66d1b8017_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "28ec293132df50523c5e857f83e079a7208186291ca63d46bb1162bb09cd806d",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-aq/scotland-3": {
+      "name": "3 Scotland Road, Chesterton",
+      "targets": [
+        "w131664709",
+        "w131664708",
+        "w879060152",
+        "w879060151",
+        "w879060150"
+      ],
+      "context": [
+        "w43666130",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Earlier appearance inferred from the young trees. The current hedge may obscure the lower storey. Check the angled entrance and row of gables.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1454.4605,-1568.9902],
+        "view": [1453.3792354047812,-1579.9369285923754],
+        "heading": 354.3589,
+        "pitch": 0.0293,
+        "vfov": 69.152,
+        "zoom": 1.1133012044806359,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.627953152653608
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9edddd7f41f9f86e1b9894cb1cc0a58239c63528679596b4c96837266e98f217",
+          "elevation": 3.0079531526536076
+        },
+        {
+          "version": "after",
+          "sha256": "72ebd95c8d6dcfc51c2d97fbaed49af63e12f5bb517d9e41587de79f8d0894da",
+          "elevation": 3.0079531526536076,
+          "absoluteEye": 4.627953152653608
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "140 High Street, Chesterton",
+      "source": "https://www.hearinghealthcarecentre.co.uk/contact/cambridge-clinic/",
+      "windows": "Off-white fascia, glazed ground floor, buff brick end pier and a blank upper bay beside the access to No. 144."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/rNTu1puhfUiImrkwHQEpPg.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, exterior of 144 High Street, undated. The adjoining clinic has a light fascia and a brick riser beneath the display, with an open passage between the properties."
+    }
+  ],
+  "issues": [
+    "The current clinic website confirms a step-free entrance and parking. Its older illustration gives no reliable record of the present lettering. The visible seating, reception desk and concealed openings are estimates. No consultation rooms are shown and access remains closed."
+  ]
+}

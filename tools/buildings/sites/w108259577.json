@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hill House",
+      "address": "81 High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331847",
+      "windows": "The list entry records two storeys, a slate roof behind a parapet and three windows with glazing bars. An earlier doorway with columns and pediment survives. Jo Edkins’ 2019 photograph shows the black plinth, white paint, iron window guards and projecting porch. https://www.theedkins.co.uk/jo/walks/listed/echest.htm"
+    }
+  ],
+  "issues": [
+    "The undated frontal sale photograph shows the clipped hedge above the old boundary wall, the low tree and the open side drive. The oblique view shows the carport and paired dormer. https://www.rightmove.co.uk/house-prices/details/2c8986eb-d523-4ff1-8e7c-82d35ab6e9fa https://www.rightmove.co.uk/house-prices/details/849efb4d-c82b-4e69-935e-c0c9af6fc015",
+    "The Environment Agency 1 m surface reaches 8.4 m over the old house and around 5.3 m over the side range. The porch mouldings, iron curls, garden wall ends, tree and rear changes of roof are approximations. Keep the entrance private and leave the covered bays open."
+  ],
+  "photoViews": [
+    "ref-d32b4a155c54634c#streets-ak/hill-house",
+    "ref-d32b4a155c54634c#streets-ak/hill-house-4x"
+  ]
+}

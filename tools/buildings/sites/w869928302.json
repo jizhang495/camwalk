@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/3TN9n1NsE0SSrC4W3t031Q.pdf#page=1",
+      "description": "Cheffins. Stanley Avenue, Orchard Park, Cambridge CB4 2EL. The two halves of the undated brochure cover show the principal gable and the return towards Chieftain Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928302",
+      "description": "Mapped apartment outline at the junction of the two arms of Stanley Avenue."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. The return of the apartment range from w869928303 joins a distinctly lower pair of openings. Keep the last curved balcony at the tall end and drop to two floors towards the service entrance.",
+    "The street photograph and measured roof both support the change of height within the single mapped footprint. The rear, opening positions and door colours are estimates. Retain closed entrances and the path along the hedge."
+  ]
+}

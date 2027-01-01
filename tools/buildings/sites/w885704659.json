@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The rendered house beside the passage at no. 36 is the local precedent for the taller side of the court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704659",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 38 Pearl Close. The middle two townhouses each project towards the footway on one side. Keep this return paired with no. 37 and set the door back from the path.",
+    "The exact stone surrounds, roof join and brick colour are inferred. Preserve the mapped frontage and open cross path."
+  ]
+}

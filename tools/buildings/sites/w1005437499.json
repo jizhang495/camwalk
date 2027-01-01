@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Chatsworth Avenue, opposite end of the buff pair",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cf2e26dd-6006-4e11-8bd8-b0af88facf33",
+      "windows": "At right in the November 2022 archive, golden brick, pale panels and a common eave continue behind the hedge. The end doors are aligned to w1005437477 and w1005437478."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Both gable sections rise to 7.5–7.6 m. The horizontal crest and stack are shared with w1005437498."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the facing wall is visible. Entrance hoods, door finish, glazing at the rear and the ends of the hedge are estimated."
+  ],
+  "photoViews": [
+    "ref-ffb05b4f7efece94#streets-ap/chat22"
+  ]
+}

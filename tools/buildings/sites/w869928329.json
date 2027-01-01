@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d81d619-dfa6-4886-80ab-508edaab2003",
+      "description": "51 Chieftain Way, public Rightmove sales archive. First photograph credited to Duncan Andison of takenfromthetop.com, modified 23 September 2020. No exposure date. The buff and white lower houses at the far right give a reference for nearby finishes. Only no. 53 is clearly exposed."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928329",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 55 Chieftain Way. The middle of the lower row is a little over 5 m wide. A pitched roof rises to about 8.1 m over the main front. The rear is poorly resolved in the metre survey.",
+    "Keep the shared ridge and a narrow door on the opposite hand from 53. The exact tint and casement centres are inferred."
+  ]
+}

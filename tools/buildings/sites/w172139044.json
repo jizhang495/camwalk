@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "29 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "Small high windows in the north wall face the side fence. The main street front has an estimated garage opening, grouped casements on the upper floor and a much wider band of glass on the garden side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 29 Sedley Taylor Road. Undated archived lead image listed beside the 2 Sep 2013 transaction. The garden view shows a pale tiled roof with a single stack, brick walls, a gable and glazed lower rooms."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=160",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee, paragraph 8.14. The existing house at No. 29 had a northern gable with only obscure glass to the utility and garage. The proposed house at No. 30 showed a blank wall towards No. 31."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "The bent street wall was present but its garage, taller ridge and low return were absent. The rear gable and broad areas of glass follow the archive view. The position of the garage, open forecourt and entrance are estimates."
+  ]
+}

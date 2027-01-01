@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Crofton Cottages, east house",
+      "address": "1 Merton Street, Newnham, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6013654",
+      "windows": "Three storeys of dark yellow brick. A circular light on the stair and a narrow upper sash sit next to the paired downpipes. The date stone records 1877."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "Looking west along the south side. Winter view of paired doorways, circular windows and a blue plaque, then the pale house with green dressings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6017269",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "From Grantchester Street looking over the raised table. The long return has red pipes, a high white door behind a metal guard, and a timber side gate. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Earlier generic two-storey units obscured the change in height at this end. The east gable and positions of rear lights are estimates. https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=23",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ],
+  "photoViews": [
+    "commons-143008435#streets-ah/merton-west",
+    "commons-143008435#streets-ah/merton-west-4x",
+    "commons-143031139#streets-ah/merton-entry",
+    "commons-150536783#streets-ah/merton-east",
+    "commons-150536783#streets-ah/merton-east-4x"
+  ]
+}

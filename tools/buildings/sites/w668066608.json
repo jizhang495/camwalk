@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+      "description": "The Starr End view shows the opening below the projecting upper floors. The residents credit David Butler and Jonny Anstead, TOWN, for the gallery."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-01.jpg",
+      "description": "The opposite side of the same projecting corner appears beyond the Common House lantern."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-06.jpg",
+      "description": "The garden side shows the recessed balcony rails and dark red infill."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B012. The plain solid corner blocked the covered approach beside the Common House w647065055. Carry the upper brickwork over the square pier and retain the open corner below. Dark frames alternate between single lights and pairs.",
+    "The soffit height and return of the corner are estimates against the columns and map outline. The garden is private. Only its visible red panels and inset balconies inform this elevation."
+  ],
+  "photoViews": [
+    "ref-8ef92f5644d540a4#streets-ag/mlhall",
+    "ref-a6452b119fb095fe#streets-ag/mlstore",
+    "ref-b3e2cacabc313aa4#streets-ag/mlplaza"
+  ]
+}

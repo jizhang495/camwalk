@@ -1,0 +1,86 @@
+{
+  "id": "commons-152861078",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Blue_Ball_Inn_-_geograph.org.uk_-_6735171.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6735171"
+  ],
+  "page": 152861078,
+  "photographer": "John Sutton",
+  "date": "2021-01-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "21897878b87376edeb979d7a7261263bca27c382e51a378253306b25c0b4413c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Grantchester%2C_Blue_Ball_Inn_-_geograph.org.uk_-_6735171.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-p/blueball": {
+      "name": "The Blue Ball Inn, 57 Broadway, Grantchester",
+      "targets": [
+        "w201115621"
+      ],
+      "cameraBlock": "F015",
+      "fit": "estimated",
+      "note": "WSW from the verge opposite the inn. Align the corner at no. 55, the two ends of the cornice and the apex of the north gable. The fitted camera is about 14 m NE of the geotag. Standing eye height, full source frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1577.57,2294.01],
+        "view": [-1587.4915675804248,2298.759999657586],
+        "heading": 244.417,
+        "pitch": 0.06662,
+        "vfov": 54.175,
+        "zoom": 1.5002954448826802,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 9.788202845156203
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56956e5dc106430197dbb91d2ffd31501b55b42cbec7796a486cdd2128f67f98",
+          "elevation": 8.168202845156202
+        },
+        {
+          "version": "after",
+          "sha256": "cbb9b06fb92e9582f079b8ccd9cccf2d498a9b753477c2621f2001e54d59dd2e",
+          "elevation": 8.168200341761121,
+          "absoluteEye": 9.788202845156203
+        }
+      ]
+    },
+    "streets-p/blueball-4x": {
+      "name": "The Blue Ball Inn, 57 Broadway, Grantchester · 4×",
+      "targets": [
+        "w201115621"
+      ],
+      "cameraBlock": "F015",
+      "status": "Zoom control",
+      "note": "Same position. Face the canted bay and central lettering between the two upstairs sashes, with the inn entrance below.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1577.57,2294.01],
+        "view": [-1588.0125946586716,2297.46719782406],
+        "heading": 251.682,
+        "pitch": 0.08713,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 9.788202845156203
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "32dbe3370cc584a5eeabb9f6e9662c4a6ed757d8cb5dc440fed900247a68599a",
+          "elevation": 8.168202845156202
+        },
+        {
+          "version": "after",
+          "sha256": "5cf893d180f89076ff1d0305fc19579a1118c2e7aaf628d4d4988eeb2984afc0",
+          "elevation": 8.168200341761121,
+          "absoluteEye": 9.788202845156203
+        }
+      ]
+    }
+  }
+}

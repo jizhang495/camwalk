@@ -1,0 +1,52 @@
+{
+  "id": "ref-32adfe4f584fa3f1",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b96142565/109803323/b961425658723487f2284ee299a46096.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "32adfe4f584fa3f1efc15557494398138a2f5016857c8d4875c898ddb4037400",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aw-recovery/carlton28green": {
+      "name": "Carlton Way, No. 28, shared white upper apron",
+      "targets": [
+        "w137012800"
+      ],
+      "context": [
+        "w137012796",
+        "w137012791"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Three rooflights and the small room next door align with the complementary view at No. 26. Match the side drive, eaves and near gable from the separate path. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [168.956,-2074.935],
+        "view": [174.13763875491276,-2065.231875770475],
+        "heading": 151.897,
+        "pitch": -0.0595,
+        "rollDeg": 0,
+        "vfov": 62.5519,
+        "zoom": 1.2632253652231449,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 11.37639520138502
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4eb41a9abe4741468a45281bb526061751d229c17c8ca9cd2ef8703db3464d9a",
+          "elevation": 9.756395201385018
+        },
+        {
+          "version": "after",
+          "sha256": "1f81fcf8d05b5f45229814e738fa7b00383aa4027d5de48eb0a45e8d1b1947d1",
+          "elevation": 9.756395201385018,
+          "absoluteEye": 11.37639520138502
+        }
+      ]
+    }
+  }
+}

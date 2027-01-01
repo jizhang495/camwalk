@@ -1,0 +1,12 @@
+{
+  "batch": "streets-ad-details",
+  "note": "Local baseline images were inspected, but the interrupted run has no completed manifest. Only the final views are recorded. Camera positions are estimates.",
+  "versions": {
+    "after": {
+      "status": "exact",
+      "revision": "aa2576bd85f3c7774ec752947b032ab93989d957",
+      "timestamp": "2026-12-31T18:06:44.107Z",
+      "round": "967c985a942c468d8ba54f6ac897524e6525655a64ebc3969feb950e4262e214"
+    }
+  }
+}

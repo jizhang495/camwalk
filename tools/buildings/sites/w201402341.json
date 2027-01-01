@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "9 Coton Road",
+      "address": "9 Coton Road, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1309488",
+      "windows": "A half hip over the east end of the rendered row and a long ridge crossing the junction with the rear wing. The boarded door and sliding sash face Coton Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835263",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "From the Burnt Close junction looking towards the High Street. Three shafts stand above the long thatch. The western gable, lower tiles and corner hedge are visible in silhouette. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6442061",
+      "photographer": "John Sutton",
+      "date": "2020-04-13",
+      "description": "Looking east. Cream stock brick exposed on the gable, a half-round light above the tiled addition, dark pickets, pale garden tree and tall corner hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://plota.co.uk/application/toc6wrpa",
+      "description": "Application 24/03599/CONDC records 2025 details for the floor, frames and glazing bars of No. 9. The installed window profiles are unconfirmed."
+    },
+    {
+      "url": "https://plota.co.uk/application/d18tybrq",
+      "description": "The subsequent variation relating to structural floor work at No. 9 was withdrawn on 4 February 2026."
+    }
+  ],
+  "issues": [
+    "The initial shallow roof and two brick storeys missed the steep half hip. Keep the private entrance and pale frames.",
+    "The 2025 window submission has no verified completion view here. Keep the sash type described by the listing. The side and rear openings are estimates.",
+    "The listing treats the three original cottages as two homes. It describes two stacks along the ridge. Both street photographs also show a third on the gable. All three mapped plots remain private and closed."
+  ],
+  "photoViews": [
+    "geograph-6442061#streets-t/grantcottages",
+    "geograph-6442061#streets-t/grantcottages-4x"
+  ]
+}

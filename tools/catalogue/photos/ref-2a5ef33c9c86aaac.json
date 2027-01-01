@@ -1,0 +1,52 @@
+{
+  "id": "ref-2a5ef33c9c86aaac",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/wavell-way.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f5a9e3cf4/90000071/f5a9e3cf481e850f1262d13e3f6642e9.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2a5ef33c9c86aaaca6608292bcfc182aa0a850489210973abad0168cf68ba8ed",
+  "width": 1024,
+  "height": 679,
+  "views": {
+    "streets-ba/wavell9": {
+      "name": "Wavell Way, the drive at No. 9",
+      "targets": [
+        "w1350943629",
+        "w1350943628"
+      ],
+      "context": [
+        "w1350943627"
+      ],
+      "cameraBlock": "B193",
+      "fit": "estimated",
+      "note": "Second angle on the same porch with the number on the white door immediately beside it. A gravel drive extends to a tall green screen at the far end. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [339.723,-2312.748],
+        "view": [328.7265955804709,-2313.029229163071],
+        "heading": 271.465,
+        "pitch": 0.0856,
+        "rollDeg": 0,
+        "vfov": 43.2277,
+        "zoom": 1.9366788474724697,
+        "viewSize": [1024,679],
+        "eyeHeight": 1.62,
+        "eyeY": 9.174677088856697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b4d113937769986344de3ce13af052c90153a4af01a5e31fd25db41428f3e12f",
+          "elevation": 7.554677088856697
+        },
+        {
+          "version": "after",
+          "sha256": "49dfdb271353a6957d93c00bb05171bb621521e72e0f5ebb502c662a8269f9a9",
+          "elevation": 7.554677088856698,
+          "absoluteEye": 9.174677088856697
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ditton Fields bungalow court",
+      "address": "150 Ditton Fields, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7607477",
+      "windows": "The green entrance sits under a short hood between two white casements. Its narrower window shares a brick gable with No. 152."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7607477",
+      "date": "2023-09-25",
+      "photographer": "Hugh Venables",
+      "description": "Four bungalows with three small front gables, one continuous tiled roof and a central arch. The street plate reads Ditton Fields 140–156."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return surface and terrain composite, TL4555. One ridge near 5 m above ground across the rear of the court."
+    }
+  ],
+  "issues": [
+    "The former two-storey model lacked an entrance on the garden side. The roof now joins Nos. 148 and 152. The boarded central arch is closed. Glazing behind the birch is approximate.",
+    "The branch w3875375 and service arm w4678138 remain open. The sign size, parked car, tree position and planting are estimates from the 2023 view."
+  ],
+  "photoViews": [
+    "geograph-7607477#streets-ad-details/ditton-bungalows",
+    "geograph-7607477#streets-ad-details/ditton-bungalows-4x"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "commons-155297284",
+  "url": "https://commons.wikimedia.org/wiki/File:Footpath_off_Mill_Way_-_geograph.org.uk_-_6978002.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6978002"
+  ],
+  "page": 155297284,
+  "photographer": "Hugh Venables",
+  "date": "2021-09-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6d02ace424b732aecf8922f980cead3db4985fc44eef10312a400a05d82d3c1f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Footpath_off_Mill_Way_-_geograph.org.uk_-_6978002.jpg/500px-Footpath_off_Mill_Way_-_geograph.org.uk_-_6978002.jpg",
+  "width": 500,
+  "height": 333,
+  "views": {
+    "streets-p/vicpath": {
+      "name": "Mill Way, Grantchester · public footpath between brick walls",
+      "targets": [
+        "w24992680"
+      ],
+      "context": [
+        "w163695943",
+        "w4159692"
+      ],
+      "cameraBlock": "B809",
+      "fit": "estimated",
+      "note": "From the public foot of w24992680, looking east along the track between walls. Match the two posts and footpath blade, then the corner of the left wing above the north wall. Lens and position estimated against the mapped path and EA survey. Commons 500 × 333 thumbnail of a 5472 × 3648 original.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1405.52,3063.82],
+        "view": [-1395.1293369445739,3067.4302799432458],
+        "heading": 109.16,
+        "pitch": -0.042,
+        "vfov": 39.34,
+        "zoom": 2.146602030855737,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.372307687699796
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2724e9b5e308056cfdbf0828d7c9310cbcc400158d1f65f7eefc4395c337a4a",
+          "elevation": 3.752307687699796
+        },
+        {
+          "version": "after",
+          "sha256": "8bff68712a700e200633d6b3e27c7f5d09df5467385f0135e1df37b7e9e2b4db",
+          "elevation": 3.7523074492812167,
+          "absoluteEye": 5.372307687699796
+        }
+      ]
+    },
+    "streets-p/vicpath-4x": {
+      "name": "Mill Way, Grantchester · public footpath · 4×",
+      "targets": [
+        "w24992680"
+      ],
+      "context": [
+        "w163695943",
+        "w4159692"
+      ],
+      "cameraBlock": "B809",
+      "status": "Zoom control",
+      "note": "Same public footpath approach. Check coping heights and growth above both boundary walls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1405.52,3063.82],
+        "view": [-1395.3646876117573,3068.047248549258],
+        "heading": 112.6,
+        "pitch": 0.033,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.372307687699796
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6c75115c87a1aa3c17f4ebbc7f61721426e1828d9d0f72b1c1315389dd7c8f8",
+          "elevation": 3.752307687699796
+        },
+        {
+          "version": "after",
+          "sha256": "af43df5de233eac691fe79ba96b99cd923e7ffc8095f9ce1ac448ec5f0d4d6ee",
+          "elevation": 3.7523074492812167,
+          "absoluteEye": 5.372307687699796
+        }
+      ]
+    }
+  }
+}

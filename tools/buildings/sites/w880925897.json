@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "26 Scotland Road",
+      "address": "26 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a46dd219-97bd-420e-9d09-05c2ef548824",
+      "windows": "The middle entrance in the view from No. 28 is blue. A narrow stair light and square ground-floor opening sit beneath a wide casement. Wheeled bins stand on the path beside the lawn."
+    }
+  ],
+  "issues": [
+    "The original hipped form and one sash on the court side conflict with the continuous roof shown here and at No. 24. Eaves and ridge use the EA TL4555 returns. The bins and joinery are estimates. Both listing photos are undated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3b54ef33605bf63b#streets-al/scotland-24",
+    "ref-f8db16397e83f52b#streets-al/scotland-28"
+  ]
+}

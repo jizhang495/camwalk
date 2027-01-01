@@ -1,0 +1,92 @@
+{
+  "id": "ref-e2b42077781365ef",
+  "url": "https://cambridgefoodies.me.uk/2022/02/13/eko-kitchen-norfolk-street/",
+  "photographer": "Simon Tompkins",
+  "date": "2022-02-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "918d21747796f955978873a991b8c11b055a95d73c590b7e2c9b1bd49d8f4060",
+  "width": 4080,
+  "height": 3072,
+  "views": {
+    "grantchester-and-streets/ou04-eko": {
+      "name": "Eko Kitchen, 8 Norfolk Street",
+      "targets": [
+        "w134385097"
+      ],
+      "context": [
+        "w54624704",
+        "w134385096"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "From the Norfolk Street pavement facing the recessed shop at No. 8. Match both white piers, the red window rails and the black transoms below the grooved soffit. No. 4 is visible through the continuous walk at left. Estimated pose from those edges, with a low handheld camera and small roll. The photograph dates the fit-out only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1337.335,-75.859],
+        "view": [1333.0263564905088,-85.98004693735383],
+        "heading": 336.94,
+        "pitch": -0.0899,
+        "rollDeg": -1.96,
+        "vfov": 59.16,
+        "zoom": 1.3518382818974608,
+        "viewSize": [1360,1024],
+        "eyeHeight": 1.346713526219128,
+        "eyeY": 8.118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2b670c495ab44388223e6440a943324e262124f9e52761a2e38b7eabf7bdd384",
+          "elevation": 6.771286473780872,
+          "absoluteEye": 8.118
+        },
+        {
+          "version": "after",
+          "sha256": "14b1d51ef6bf003711e237b4ae8a86f6ef8778376a9d54888fa745c96a902f1f",
+          "elevation": 6.771288977175949,
+          "absoluteEye": 8.118
+        }
+      ]
+    },
+    "grantchester-and-streets/ou04-eko-4x": {
+      "name": "Eko Kitchen, 8 Norfolk Street · 4×",
+      "targets": [
+        "w134385097"
+      ],
+      "context": [
+        "w54624704",
+        "w134385096"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Same pavement and roll. Check the deep red central door, glazing depth, menu in the left bay and the café tables beyond it.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1337.335,-75.859],
+        "view": [1331.5842422351432,-85.23603498606778],
+        "heading": 328.48,
+        "pitch": 0.0212,
+        "rollDeg": -1.96,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1360,1024],
+        "eyeHeight": 1.346713526219128,
+        "eyeY": 8.118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85b73b70bbf3fc45a4a1380fc29ce47df2d301a7180ee40819b49915bcf7cc30",
+          "elevation": 6.771286473780872,
+          "absoluteEye": 8.118
+        },
+        {
+          "version": "after",
+          "sha256": "6c6dbb8013a209094305122d77e7cc33e5b4aa88d9a1f0b562edd5f32cfc5f04",
+          "elevation": 6.771288977175949,
+          "absoluteEye": 8.118
+        }
+      ]
+    }
+  }
+}

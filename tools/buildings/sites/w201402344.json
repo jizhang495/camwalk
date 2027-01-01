@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "3 Coton Road",
+      "address": "3 Coton Road, Grantchester, Cambridge CB3 9NH",
+      "source": "https://media.onthemarket.com/properties/2630718/doc_0_0.pdf#page=1",
+      "windows": "Pale brick finish and a small-paned upper sash on the left of the row. Shrubs conceal most of the ground floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/2630718/doc_0_0.pdf#page=1",
+      "description": "Pocock & Shaw letting particulars for 5 Coton Road, created 7 December 2016. The undated front photograph shows three stacks over a shared shallow slate roof. Two narrow sash windows, a long path and a pale door identify the middle house."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/10354048/",
+      "description": "Savills, Cambridge, undated particulars for 7 Coton Road. The front garden view and description confirm the yellow entrance, triple window and end stack."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=12",
+      "description": "The 1999 South Cambridgeshire appraisal groups Nos. 3–7 with the thatched cottages on either side."
+    }
+  ],
+  "issues": [
+    "The earlier model gave the end house a separate hipped roof, exposed brown brick and a bare lawn. The middle house’s photograph shows a pale narrow front and a stack at the end of the shared ridge.",
+    "The lower sash and the position and colour of the door are estimates from the neighbouring house.",
+    "The Environment Agency surface lies roughly two metres east and three metres south of both this terrace and the east end of Grant Cottages. Use the mapped fronts for alignment and the survey for the heights and roof pitch.",
+    "Window positions at the rear, the front wickets and the hedge heights are estimates. The doors and private gardens remain closed."
+  ],
+  "photoViews": [
+    "ref-6d4c583ea89679c8#streets-aq/grantcoton"
+  ]
+}

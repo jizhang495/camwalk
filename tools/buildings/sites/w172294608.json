@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Homefield, later Ranmore",
+      "address": "12 Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/12-cavendish-avenue-homefieldranmore/",
+      "windows": "Capturing Cambridge identifies the detached house and historic names. The map shows the central projection between two recessed wings. The December 2019 EA surface has its highest ridge about 10 m above the ground, running away from the street. The side roofs rise to about 8 m and the rear crosses the plot."
+    },
+    {
+      "name": "Front garden",
+      "address": "12 Cavendish Avenue, Cambridge",
+      "source": "https://housemetric.co.uk/9725078/CB1-7US/12%2BCavendish%2BAvenue",
+      "windows": "Cambridge application 24/0808/TTPO, indexed in the planning section, records a ginkgo overhanging the drive. The 2023 approval for alterations does not establish the construction date. The sale views for Nos. 4 and 6 nearby show tall white windows, brick garden elevations, deep forecourts and distinct changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "No direct photograph of the street front was identified. The openings, timber and brick colours, stack, driveway and exact roof junctions are estimates. The neighbouring photographs are context only. The house remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

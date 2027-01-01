@@ -1,0 +1,70 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Street west cottages",
+      "address": "West side of Grantchester Street south of Newnham Croft Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9",
+      "windows": "A run of painted two-storey cottages with narrow timber sashes, dark plinths and several colours of brick paint. The two round door heads are at the rose and buff end, with single upper sashes at the blue and white end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7353944",
+      "photographer": "John Sutton",
+      "date": "2022-12-01",
+      "description": "North toward Barton Road in winter. Use the end cottages and chimney positions. The roadworks in the foreground were temporary. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5054749",
+      "photographer": "John Sutton",
+      "date": "2016-07-30",
+      "description": "South along the western row in summer. The walls and stacks determine the fit. Cars obscure much of the ground floor. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9",
+      "description": "South Newnham street appraisal, Area A, 2025. Page 9 distinguishes the early two-storey cottages, the taller Grantchester Terrace and the neo-Gothic gable by Merton Street."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s19664/Newnham%20Croft%20-%20Appendix%202.pdf#page=26",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013. The description records two-over-two sashes, arches over two doorways, pale parapets above the canted bays and an 1874 plaque."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7191671",
+      "photographer": "John Sutton",
+      "date": "2022-06-04",
+      "description": "The blue gable facing Newnham Croft Street, with a narrow white street name near the Grantchester Street corner. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7937201",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "At the left side of the view from Derby Street the blue return continues around the back of the cottage. A white sash and the neighbouring skylight show above the shops. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.barrarchitects.net/portfolio-3/studio",
+      "description": "Barr Architects identifies the separate garage conversion beside the blue cottage. The practice describes the brick shell, north light, glazing and birch ply used for presentation boards."
+    }
+  ],
+  "issues": [
+    "In the view from Derby Street the area beside the cottage was bare grass and the rear wall obscured part of the lower sash. Both sashes share a shallow recess. The adjoining studio stands within private plot w210058370. Its dimensions follow the 2022 Environment Agency roof returns. Its furniture layout is estimated. The door is closed and the alley beside Derby Stores stays open.",
+    "The second comparison from Lammas Court on 31 December 2026 showed a bare buff end wall beyond the Co-op. The blue paint follows the June photograph around the corner. The rear sash spacing, street plate lettering and rooflight dimensions are estimates.",
+    "The original west frontage had no doors. One finish and a row of broad projecting windows continued down the street. The winter photograph shows sky blue, white, cream and green paint above dark plinths, narrow sashes and chimney pots at the north end.",
+    "The north end follows the December 2022 view, including the paired narrow fronts. The summer 2016 view gives the pink and exposed brick colours towards Merton Street, the eaves, roof light and round door heads. Lower windows and door positions hidden by vehicles are estimates. The temporary roadworks are omitted.",
+    "The 2022 Environment Agency 1 m composite was aligned to the bend in the street. The roof peaks and breaks are measured relative to the local ground. Individual threshold levels, pane widths, stack sizes and rear slopes are estimates. These houses remain private.",
+    "The public edge and rear steps follow all 22 corners of w174752197. The frontage colours indicate the visible breaks in the terrace. No internal property boundaries or exact door numbers are inferred."
+  ],
+  "photoViews": [
+    "geograph-5054749#streets-ao/newnham-grantchester-gables",
+    "geograph-5054749#streets-ao/newnham-grantchester-gables-4x",
+    "geograph-7191671#streets-as/newnham-coop",
+    "geograph-7191671#streets-as/newnham-coop-gable-4x",
+    "geograph-7353944#streets-ao/newnham-grantchester-cottages",
+    "geograph-7353944#streets-ao/newnham-grantchester-cottages-4x"
+  ]
+}

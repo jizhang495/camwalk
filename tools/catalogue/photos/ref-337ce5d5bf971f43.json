@@ -1,0 +1,89 @@
+{
+  "id": "ref-337ce5d5bf971f43",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trabarn.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9359b534ead6417bc355e83cfa23b8e811d1b99a1b59866b8805672496b996a2",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ah/ansteybarn": {
+      "name": "Slate and tile roofs behind Anstey Hall Farmhouse",
+      "targets": [
+        "w179316432",
+        "w179316401"
+      ],
+      "cameraBlock": "G004",
+      "fit": "estimated",
+      "note": "EXIF 18 April 2019. The 2025 appraisal shows new entrance gates over this gravel drive. Use the surviving roof profiles, flue, black boards and slate in the older view. The original is tilted. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-699.35,3320.109],
+        "view": [-705.7681737562527,3329.042478921145],
+        "heading": 215.695,
+        "pitch": 0.04787,
+        "rollDeg": 5.889,
+        "vfov": 42.787,
+        "zoom": 1.9586417377187846,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.9528612877130342,
+        "eyeY": 13.186
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c16172363142f27b67f8f054cf869cea274f0baffa6dbf6bc70cd21da57ddd2c",
+          "elevation": 11.233138712286966,
+          "absoluteEye": 13.186
+        },
+        {
+          "version": "after",
+          "sha256": "86bbd0fffc98274641c145146c3e600e1a35aa900fcc0f6b21d3773f02ced6e3",
+          "elevation": 11.233138712286966,
+          "absoluteEye": 13.186
+        }
+      ]
+    },
+    "streets-ah/ansteybarn-4x": {
+      "name": "Slate and tile roofs behind Anstey Hall Farmhouse · 4×",
+      "targets": [
+        "w179316432",
+        "w179316401"
+      ],
+      "cameraBlock": "G004",
+      "status": "Zoom control",
+      "note": "EXIF 18 April 2019. The 2025 appraisal shows new entrance gates over this gravel drive. Use the surviving roof profiles, flue, black boards and slate in the older view. The original is tilted. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-699.35,3320.109],
+        "view": [-704.6749700297951,3329.7342113837453],
+        "heading": 208.95275,
+        "pitch": 0.12827,
+        "rollDeg": 5.889,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.9528612877130342,
+        "eyeY": 13.186
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa585549ed18d30c6701e66ba69c29eadf6aebed1d5c6c5755e64479b1bdee0e",
+          "elevation": 11.233138712286966,
+          "absoluteEye": 13.186
+        },
+        {
+          "version": "after",
+          "sha256": "0911146ae95925dc8fb19328e3c03692c687baf798ab94fc89f6813427d7ae32",
+          "elevation": 11.233138712286966,
+          "absoluteEye": 13.186
+        }
+      ]
+    }
+  }
+}

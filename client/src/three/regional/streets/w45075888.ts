@@ -17,7 +17,10 @@ import { cream, doors, gault, pale, red, stone, victoria, white } from '../victo
 // across the corner (https://indiecambridge.com/indies/bacchanalia/, uploaded in
 // March 2021). The Indie, issue 16 (spring/summer 2025), shows the red joinery.
 // https://indiecambridge.com/wp-content/uploads/2025/07/The-Indie-16-Digital.pdf#page=22
-// The fascia, sash spacing and width of the diagonal doorway are estimates.
+// The operator's 2025 photograph shows a white painted base under the
+// brickwork and the separate name and trade on each window fascia.
+// https://winegod.co.uk/cdn/shop/files/Shop_2025.jpg?v=1764696989
+// The sash spacing, splay and interior dimensions remain estimates.
 //
 // Measured: eaves, ridges, dormers, rear wings and the places of the tall gabled
 // bays and party walls of Beaconsfield Terrace, from the Environment Agency 1 m
@@ -150,25 +153,34 @@ export default {
       eaves: 5.9,
       ridge: 8.5,
       depth: 8.2,
-      wall: gault,
+      wall: white,
+      upper: gault,
+      split: 3.27,
+      band: red,
+      bandAt: [3.58, 4.52, 5.35],
+      bandHigh: [0.17, 0.09, 0.09],
+      bandOn: 'front',
+      dentil: red,
       lintel: stone,
-      panes: [2, 1],
+      panes: [1, 1],
       heads: [2.5, 5.1],
       outrigger: false,
       // Two sashes over the shorter Victoria Road display. The glazed
       // door occupies the cut between that display and Holland Street.
       upperWindows: [
-        [0.41, 0.78, 1],
-        [0.78, 0.98, 1],
+        [0.42, 0.81, 1],
+        [0.68, 0.95, 1],
       ],
-      splay: { end: 'left', size: 1.25, door: true },
+      walls: { left: { upper: [[0.84, 0.9, 1, 5.1, 1.5]] } },
+      splay: { end: 'left', size: 1.24, door: true },
       shop: {
         paint: '#b02a30',
         door: 'none',
-        round: 3,
-        stall: 0.6,
-        text: 'BACCHANALIA',
-        ink: '#efd48a',
+        round: 2.7,
+        high: 3.32,
+        stall: 0.68,
+        text: 'Bacchanalia',
+        ink: '#f1e8de',
       },
       homes: [['w136615543', 'L', { paint: '#b02a30' }]],
     },

@@ -41,6 +41,7 @@ import {
   towerStone,
   traceried,
 } from '../regional/englishMartyrsParts'
+import { olemNave } from '../regional/olemNave'
 import { sheet } from '../regional/placeParts'
 import { deck, face, fronted } from '../regional/trumpingtonRowParts'
 import { part } from '../regional/unionRoadParts'
@@ -161,6 +162,16 @@ function westFront(k: Kit) {
     coping(k, -mid, 4.8, 15.3, 21.2, 1.3)
     figure(k, -mid, 17.2, 2.2)
     for (const s of both) {
+      k.box(-mid + s * 2.24, 16.626, 0.07, 2.91, 0.126, 0.192, mould)
+      k.box(-mid + s * 1.815, 18.124, 0.08, 0.096, 4.982, 0.177, mould, 0, 0, s * 0.709)
+      for (const i of [1, 2, 3]) {
+        const x = -mid + s * (0.535 + (i - 1) * 0.862)
+        const top = 19.606 - i * 0.698
+        k.box(x, top - 1.415, 0.04, 0.112, 2.738, 0.174, mould)
+        k.cyl(x, top + 0.069, 0.04, 0.022, 0.178, 0.431, stone, 5)
+      }
+    }
+    for (const s of both) {
       for (const [x, y, h] of [
         [1.05, 16.7, 1.6],
         [1.9, 16.3, 1.25],
@@ -207,7 +218,9 @@ function westFront(k: Kit) {
       )
   })
   east(k, ante.to, () => {
-    plate(k, slab(0.3, 8.4, foot, ante.eaves), [], 0, stone)
+    // The south aisle passes below this wall into the ante-chapel.
+    plate(k, slab(0.3, 5.18, foot, ante.eaves), [], 0, stone)
+    plate(k, slab(5.18, 8.4, 5, ante.eaves), [], 0, stone)
     plate(k, slab(17.5, 20.8, 5, ante.eaves), [], 0, stone)
   })
   // The west eave crossed the head of the great window, 63 cm behind the face.
@@ -231,8 +244,8 @@ function westFront(k: Kit) {
 }
 
 function naveSides(k: Kit) {
-  const bay = (nave.to - nave.from) / 4
-  const middles = [0, 1, 2, 3].map((i) => nave.from + (i + 0.5) * bay)
+  const bay = (cross0.x - cross0.half - nave.from) / 5
+  const middles = [0, 1, 2, 3, 4].map((i) => nave.from + (i + 0.5) * bay)
   const { half, eaves } = nave
   const sides = [
     { turn: south, s: 1, wall: mid - half, outer: 4.6, from: 12.5, low: 7.2, apex: 6.1 },
@@ -245,11 +258,11 @@ function naveSides(k: Kit) {
       const [a, b] = span(nave.from, cross0.x - cross0.half + 0.05)
       wall(
         k,
-        slab(a, b, low + 1, eaves),
+        slab(a, b, 10.01, eaves),
         middles.map((x): Win => [{ x: s * x, w: 2.5, sill: 11.6, spring: 13.3, apex: 15 }, 3])
       )
       k.box((a + b) / 2, eaves + 0.05, 0.05, b - a, 0.4, 0.3, mould)
-      for (let i = 1; i < 4; i++) k.box(s * (nave.from + i * bay), 13.2, 0.12, 0.6, 4.6, 0.3, stone)
+      for (let i = 1; i < 5; i++) k.box(s * (nave.from + i * bay), 13.2, 0.12, 0.6, 4.6, 0.3, stone)
     })
     turn(k, outer, () => {
       const [a, b] = span(from, cross0.x - cross0.half + 0.1)
@@ -262,7 +275,7 @@ function naveSides(k: Kit) {
       )
       pierced(k, a, b, low, 0.7)
       k.box((a + b) / 2, 0.1, 0.1, b - a, 1.8, 0.24, mould)
-      for (let i = 1; i < 4; i++)
+      for (let i = 1; i < 5; i++)
         buttress(
           k,
           s * (nave.from + i * bay),
@@ -502,12 +515,12 @@ function spireTower(k: Kit) {
       k.at(0, 0, 0, (i * Math.PI) / 2, () =>
         k.at(0, 0, r, 0, () => {
           const [joined, road, street] = [i === 0, i === 2, i === 3]
-          const door: Arch = { x: 0, w: 1.9, sill: 0.05, spring: 2.6, apex: 4.2 }
+          const door: Arch = { x: 0, w: 2.68, sill: 0.151, spring: 3.19, apex: 4.805 }
           const slit: Arch = { x: 0, w: 0.75, sill: 16.2, spring: 18.3, apex: 19 }
           const low: Win[] = street ? [[{ x: -0.2, w: 1, sill: 2.4, spring: 4.4, apex: 5.4 }, 1]] : []
           if (!joined) wall(k, slab(-r, r, foot, 14.9), low, road ? [portalHole(door)] : [])
           else plate(k, slab(-r, r, 8, 14.9), [], 0, stone)
-          if (road) portal(k, door, 6.4)
+          if (road) portal(k, door, 6.85, { open: true })
           if (street) for (const y of [4.6, 7.6, 10.6]) k.box(-2.15, y, 0.01, 0.24, 1.3, 0.03, dark)
           plate(k, slab(-r, r, 14.9, 20), [windowHole(slit)], 0, towerStone)
           pointedWindow(k, slit, undefined, dressed)
@@ -525,7 +538,7 @@ function spireTower(k: Kit) {
           k.box(0, 27.6, 0.12, 0.24, 8.8, 0.24, towerStone)
           for (const y of [14.9, 23, 34.1]) string(k, -r, r, y, 0.2, 0.26)
           // Plinth, broken for the door
-          const gap = road ? 1.95 : 0
+          const gap = road ? 2.09 : 0
           if (!joined) for (const s of both) k.box((s * (r + gap)) / 2, 0.2, 0.12, r - gap, 2.1, 0.28, mould)
           for (let n = 0; n < 6; n++) k.box(-3 + n * 1.2, 33.75, 0.09, 0.36, 0.3, 0.2, mould)
           pierced(k, -r, r, 34.3, 1.15)
@@ -599,7 +612,8 @@ const model: BuildingDetail = {
   id: 'w33167535',
   name: 'Church of Our Lady and the English Martyrs',
   aliases: ['OLEM', 'Our Lady and the English Martyrs', 'Catholic Church, Hyde Park Corner'],
-  view: [662, 536, 667, 566, 14],
+  // Keep the view up the tower, with its target on the wall above the nave entrance.
+  view: [662, 536, 666.5625, 563.375, 12.922],
   wall: stone,
   roof: tile,
   eaves: 15.6,
@@ -613,6 +627,7 @@ const model: BuildingDetail = {
       eastEnd(k)
       spireTower(k)
       baptistery(k)
+      olemNave(k)
     })
     return true
   },

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Old Mill, boarded range",
+      "address": "80 Mill Way, Grantchester, Cambridgeshire CB3 9NB",
+      "source": "https://www.geograph.org.uk/photo/3423726",
+      "windows": "David P Howard, 21 April 2013, CC BY-SA 2.0. Five groups of white casements facing the mill and five rooflights above them. The gable seen from the road is clad in dark horizontal boards and has a broad blue opening at ground level."
+    },
+    {
+      "name": "East wall by Grantchester Road",
+      "source": "https://www.geograph.org.uk/photo/6829495",
+      "windows": "David Howard, 2 May 2021, CC BY-SA 2.0. The east side has a pale brick base and dark horizontal weatherboarding. A slender metal flue and a stag weather vane stand above the gutter line."
+    }
+  ],
+  "issues": [
+    "The current OSM footprint is residential and shares its address with Grantchester Mill w108883420 farther west. There is no confirmed public use or entrance. The boarded building stays closed. The former watermill burned down in 1928. https://capturingcambridge.org/places-in-south-cambridgeshire/grantchester-places-in-south-cambridgeshire/grantchester-watermill/",
+    "The 1 m EA survey supports a ridge around 7 m, offset roughly 2 m east of the mapped centreline. The model follows the OSM footprint and takes the pitch from the survey profile and north gable. The imported brick house had the opposite ridge direction. The upper windows follow the older view, as the 2021 view only confirms the east wall, flue and vane.",
+    "Parked vehicles and boundary walls hide much of the ground floor. Opening widths, lower doors, roof finish and the south gable are estimates. The fitted pond view also covers the uneven arches of Mill Way bridge w4159691."
+  ],
+  "photoViews": [
+    "commons-117263447#streets-q/grantbarn",
+    "commons-117263447#streets-q/grantbarn-4x"
+  ]
+}

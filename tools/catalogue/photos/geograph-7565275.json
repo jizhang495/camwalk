@@ -1,0 +1,90 @@
+{
+  "id": "geograph-7565275",
+  "url": "https://www.geograph.org.uk/photo/7565275",
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fb98fec55cf0e9771fce4e1762b399be571d411d68e393c8415345fd981077af",
+  "download": "https://s0.geograph.org.uk/geophotos/07/56/52/7565275_dcecc3c5.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-p/wisteria": {
+      "name": "Grantchester, No. 44 High Street from the church approach",
+      "targets": [
+        "w179316474"
+      ],
+      "context": [
+        "w48654407",
+        "w56315561"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "West-northwest from the church approach. Fit the east gable, south verge, bay, low gate and hedge. Estimated from the 10 m grid location, camera direction and the 2022 EA surface. The mapped footprint is a few metres north of the measured roof. The wisteria is a temporary dressing seen in summer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1527.43,2766.25],
+        "view": [-1537.9549494246337,2763.052275870419],
+        "heading": 286.9,
+        "pitch": 0.103,
+        "vfov": 43.22,
+        "zoom": 1.9370589253093502,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 12.96135514178356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "da51834b1946dfc8395649374f44cc68c799f128b7142fad8c7db8e9496106db",
+          "elevation": 11.34135514178356
+        },
+        {
+          "version": "after",
+          "sha256": "673a88642f52e1b8d639392b9595e99ed268f7f63c4b51a2d12195f6d8950006",
+          "elevation": 11.34135514178356,
+          "absoluteEye": 12.96135514178356
+        }
+      ]
+    },
+    "streets-p/wisteria-4x": {
+      "name": "Grantchester, No. 44 High Street from the church approach · 4×",
+      "targets": [
+        "w179316474"
+      ],
+      "context": [
+        "w48654407",
+        "w56315561"
+      ],
+      "cameraBlock": "B803",
+      "status": "Zoom control",
+      "note": "Same station. Compare the four-light casements, recessed porch, clipped hedge and strands of wisteria. The 2021 photograph of the north return shows the undressed walls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1527.43,2766.25],
+        "view": [-1537.5099900251846,2761.846160641874],
+        "heading": 293.6,
+        "pitch": 0.117,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 12.96135514178356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c4c5bb278e5f188d06f6b47ce512b2ea0b65afc748b7d4cf284b1bace4fbc634",
+          "elevation": 11.34135514178356
+        },
+        {
+          "version": "after",
+          "sha256": "486d2936f21657ade6c3c5fb1c3941345bf11b2b76b526df8b95ef999721cd9a",
+          "elevation": 11.34135514178356,
+          "absoluteEye": 12.96135514178356
+        }
+      ]
+    }
+  }
+}

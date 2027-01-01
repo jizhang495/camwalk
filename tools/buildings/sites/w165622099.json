@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 80 Gilbert Road. The mapped address confirms this house."
+    }
+  ],
+  "issues": [
+    "OSM identifies 80 Gilbert Road. The sale photograph shows the dark timbered gable, white render, a canted bay and recessed entrance. The precise side outbuilding and rear finish remain uncertain.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

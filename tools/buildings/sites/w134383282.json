@@ -1,19 +1,22 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Soleá",
       "address": "5-7 Norfolk Street, Cambridge",
-      "source": "https://capturingcambridge.org/petersfield/norfolk-street/1-7-norfolk-street/",
-      "windows": "Red painted brick, four sashes under white blocks, the mauve shopfront, the serving hatch and all lettering in the photograph of January 2026. The 2020 photograph on the same page shows the front straight on, and https://www.geograph.org.uk/photo/3983832 the whole street end on 11 March 2014."
+      "source": "https://cambridgefoodies.me.uk/2026/08/16/solea-greek-spanish-on-norfolk-street/",
+      "windows": "The review published on 16 August 2026 shows the coral gable, mauve front, inset green door, projecting sign, side hatch, table terrace and white-curtained dining room. The lettering and the four street sashes are clearer in the January 2026 photograph at https://capturingcambridge.org/petersfield/norfolk-street/1-7-norfolk-street/."
     }
   ],
   "issues": [
     "Heights are scaled from the photographs and agree with the 2019 height survey, which also gives the rear wing and its ridge.",
-    "The walls and windows towards Caroline Place, the furniture behind the glass and the extent of the planter to the south and west are estimates.",
-    "Soleá — The mauve bays, olive sprig fascia and side hatch follow the January 2026 frontage. The arrangement of tables, coloured ceramics, lamps, prints and wine shelves is inferred."
+    "The operator confirms 5–7 Norfolk Street at https://www.soleabistro.com/contact/. Chalkboard wording uses categories from https://www.soleabistro.com/our-story. The front and upper room photographs are undated. The approximate Caroline Place elevation still follows the older survey and photographs.",
+    "The café retains coloured crockery, gallery prints, bottles and a serving counter. The upper room has teal walls, linen, warm pendants and books by an exposed brick wall. Room depths, seating and the view through the return sash are estimates. Both rooms are visible through glass only.",
+    "The front sleeper screen, taller patchy shrubs, outdoor seats, two front posts and reverse of a sign follow the August review. The planter return, paving extent and positions of tables under the measured tree are estimated. The cycle gap and kerb positions follow https://www.geograph.org.uk/photo/3983832 from 11 March 2014."
   ],
   "photoViews": [
+    "ref-4a421fe9133ec8e1#streets-u/ou04-solea",
+    "ref-4a421fe9133ec8e1#streets-u/ou04-solea-4x",
     "ref-f89ac33a36cdfad0#shop-windows-06/solea-365"
   ]
 }

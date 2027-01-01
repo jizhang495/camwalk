@@ -1,0 +1,95 @@
+{
+  "id": "geograph-7565269",
+  "url": "https://www.geograph.org.uk/photo/7565269",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Thatched_gateway,_Grantchester_-_geograph.org.uk_-_7565269.jpg"
+  ],
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9d5f9030e00baf1a8e21dc82e2ad3e229f0fb770c2c9bad9989b8ef9a7d5c6e5",
+  "download": "https://s0.geograph.org.uk/geophotos/07/56/52/7565269_dc099052.jpg",
+  "width": 427,
+  "height": 640,
+  "views": {
+    "streets-ap/grantgate": {
+      "name": "Grantchester, timber gateway on High Street",
+      "targets": [
+        "w200837887"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking southeast at the short thatched gate near Byron’s Lodge. Match the arch, posts, roof skirt and hinge plates. The tree and adjoining timber fence constrain its position but the precise point along that boundary is uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1539.978,2688.301],
+        "view": [-1529.8115822016814,2692.5014701105983],
+        "heading": 112.449,
+        "pitch": -0.0057,
+        "rollDeg": 0.565,
+        "vfov": 54.21,
+        "zoom": 1.4991657929708995,
+        "viewSize": [427,640],
+        "eyeHeight": 1.7084519254565187,
+        "eyeY": 13.169
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3ad0581f933f472125182383cb1b23cc3ed8c6ef6e523bc9ad0eee43828c6b40",
+          "elevation": 11.460548074543482,
+          "absoluteEye": 13.169
+        },
+        {
+          "version": "after",
+          "sha256": "a70def913a34794ad8cb9a92a5fa850534c28bc278607f991611187c94c6a1b3",
+          "elevation": 11.460548074543482,
+          "absoluteEye": 13.169
+        }
+      ]
+    },
+    "streets-ap/grantgate-4x": {
+      "name": "Grantchester, timber gateway on High Street · 4×",
+      "targets": [
+        "w200837887"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1539.978,2688.301],
+        "view": [-1530.1805042996766,2693.3019077178187],
+        "heading": 117.041,
+        "pitch": -0.02821,
+        "rollDeg": 0.565,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [427,640],
+        "eyeHeight": 1.7084519254565187,
+        "eyeY": 13.169
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d06c403912202555af7dcbe627dff6cfc1eadd3c83a97613c806add1331cb738",
+          "elevation": 11.460548074543482,
+          "absoluteEye": 13.169
+        },
+        {
+          "version": "after",
+          "sha256": "089aba6c34640ce4a085981fab463f98bd539ad256fa66b81144b077a1d3acdd",
+          "elevation": 11.460548074543482,
+          "absoluteEye": 13.169
+        }
+      ]
+    }
+  }
+}

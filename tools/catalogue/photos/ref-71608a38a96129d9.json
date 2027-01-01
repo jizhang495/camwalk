@@ -1,0 +1,82 @@
+{
+  "id": "ref-71608a38a96129d9",
+  "url": "https://www.railpen.com/news/2025/starbucks-opens-redesigned-coffeehouse-at-railpens-cambridge-retail-park/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5211c35a985ce6377dbcf65e2fab6e1af043a498da47de2e78703dc9756938cc",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-as/ou04-starbucks": {
+      "name": "New café at the entrance to Cambridge Retail Park",
+      "targets": [
+        "w1454174560"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "Railpen announcement of 15 October 2025. Evening opening photograph, used to check the completed pavilion. Compare brickwork, counter, canopy and garden in the game’s daylight. Lens and the camera’s position in the garden estimated. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1897.202,-643.873],
+        "view": [1906.917576331564,-649.0312532455814],
+        "heading": 62.035,
+        "pitch": -0.00361,
+        "rollDeg": -0.7,
+        "vfov": 58.953,
+        "zoom": 1.3575447218186631,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.137405504345903,
+        "eyeY": 7.062
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ed1d2fb7a367e6a6bb4ab0c48f44a985b61fad3836e7dd89649f01b900bd610",
+          "elevation": 5.924594495654097,
+          "absoluteEye": 7.062
+        },
+        {
+          "version": "after",
+          "sha256": "675f2c946716f69e9ec9f3b66848e12f0894d2c2418a5cd042c867b8ee37d153",
+          "elevation": 5.924594495654097,
+          "absoluteEye": 7.062
+        }
+      ]
+    },
+    "streets-as/ou04-starbucks-4x": {
+      "name": "New café at the entrance to Cambridge Retail Park (4×)",
+      "targets": [
+        "w1454174560"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "note": "Railpen announcement of 15 October 2025. Evening opening photograph, used to check the completed pavilion. Compare brickwork, counter, canopy and garden in the game’s daylight. Lens and the camera’s position in the garden estimated. Local comparison only. Same eye, fourfold detail crop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1897.202,-643.873],
+        "view": [1907.181584789752,-648.4998658316565],
+        "heading": 65.126,
+        "pitch": 0.00804,
+        "rollDeg": -0.7,
+        "vfov": 16.086,
+        "zoom": 5.430241712646774,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.137405504345903,
+        "eyeY": 7.062
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cced994e30090c7d5e14467254869f3b499efab26599c9fe9ab83e699d187ae9",
+          "elevation": 5.924594495654097,
+          "absoluteEye": 7.062
+        },
+        {
+          "version": "after",
+          "sha256": "deb9a3f99192b3e62804fda45d0f8fd6929963e822ed4f4c3b3f3ab0ce828460",
+          "elevation": 5.924594495654097,
+          "absoluteEye": 7.062
+        }
+      ]
+    }
+  }
+}

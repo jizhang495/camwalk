@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+      "description": "The residents’ photograph of the Lane shows the relationship between the garden side of Topper Street and the facing houses.",
+      "photographer": "David Butler"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066643",
+      "description": "Mapped location of 66 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 66 Topper Street the map placed the walls but missed the continuous terrace roof and the transition from glazed doors to a screened threshold on the Lane.",
+    "The photo is a group reference. This house’s red brick, solar modules and narrow upper window are estimates based on the development palette and exposed rear walls."
+  ]
+}

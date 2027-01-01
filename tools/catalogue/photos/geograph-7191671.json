@@ -1,0 +1,130 @@
+{
+  "id": "geograph-7191671",
+  "url": "https://www.geograph.org.uk/photo/7191671",
+  "photographer": "John Sutton",
+  "date": "2022-06-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4227ffcdcf439dc0345d0421f66aa9004233e5b62f3fa87f161624ab2658fa8c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/19/16/7191671_7f2f162f.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-as/newnham-coop": {
+      "name": "Grantchester Street Co-op from Lammas Court",
+      "targets": [
+        "w174752196",
+        "w174752197",
+        "w174752229"
+      ],
+      "context": [
+        "w3997797",
+        "w3997894"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "Looking south across Grantchester Street toward the two projecting dormers and the clover sign. Maitland House at right and the blue end cottage at left locate the viewpoint. The bunting was for the Platinum Jubilee.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-486.78,860.96],
+        "view": [-494.97703608980964,868.295434502629],
+        "heading": 228.175,
+        "pitch": 0.181729,
+        "vfov": 58.0107,
+        "zoom": 1.3839897435211979,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.693057474493978
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2c445eab89f278e7ab9311c5104af856a06043c9a87abbcfe4f3729852a75481",
+          "elevation": 4.073057474493978
+        },
+        {
+          "version": "after",
+          "sha256": "2a42961b3eaeadd6537bbe754a14bc63acbe2f0eb76cb7df1e8ace95ee50f754",
+          "elevation": 4.073057474493978,
+          "absoluteEye": 5.693057474493978
+        }
+      ]
+    },
+    "streets-as/newnham-coop-4x": {
+      "name": "Grantchester Street Co-op from Lammas Court · 4×",
+      "targets": [
+        "w174752196"
+      ],
+      "context": [
+        "w3997797",
+        "w3997894"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Looking south across Grantchester Street toward the two projecting dormers and the clover sign. Maitland House at right and the blue end cottage at left locate the viewpoint. The bunting was for the Platinum Jubilee.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-486.78,860.96],
+        "view": [-493.84776601015346,869.3889194815065],
+        "heading": 219.9803,
+        "pitch": 0.041249,
+        "vfov": 15.7827,
+        "zoom": 5.535966507646952,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.693057474493978
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1762062bcc9df0ae124ce6b19b3e7e7254b0b3f45f73f00eab88e21092f29666",
+          "elevation": 4.073057474493978
+        },
+        {
+          "version": "after",
+          "sha256": "a42ca8802e49d1b64911620677a08689fb4bcc2cd2f742e16b6c509223f8bb03",
+          "elevation": 4.073057474493978,
+          "absoluteEye": 5.693057474493978
+        }
+      ]
+    },
+    "streets-as/newnham-coop-gable-4x": {
+      "name": "Newnham Croft Street blue gable · 4×",
+      "targets": [
+        "w174752197"
+      ],
+      "context": [
+        "w3997797",
+        "w3997894"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "The blank blue return and white street plate on the corner of Newnham Croft Street. The front windows are partly hidden by parked cars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-486.78,860.96],
+        "view": [-491.4101923478088,870.9380418330599],
+        "heading": 204.8931,
+        "pitch": 0.071699,
+        "vfov": 15.7827,
+        "zoom": 5.535966507646952,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.693057474493978
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e690c30385bb60914900afca8849204cc3317e6f505b58690e50b5f28012b060",
+          "elevation": 4.073057474493978
+        },
+        {
+          "version": "after",
+          "sha256": "de9e1864b76f95f37d9e14c2dc4dafb876728e785fd981bfabd361820b320e68",
+          "elevation": 4.073057474493978,
+          "absoluteEye": 5.693057474493978
+        }
+      ]
+    }
+  }
+}

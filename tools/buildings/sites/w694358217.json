@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall Barns, south timber houses",
+      "source": "https://www.cowpergriffith.co.uk/anstey",
+      "windows": "One stair light spans both storeys, divided at the landing. Small upper windows sit high under the garden eaves, aligned with rooflights in the steeper slope."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-New-Builds_02.jpg?fit=768%2C512&ssl=1",
+      "photographer": "Agnese Sanvito",
+      "description": "This photograph across the finished court shows a full-height stair window in the southern pair and the far end of the eastern pair. Small trees in square pots stand at the edge of paving and beds."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075458063-A2OUSBVP7ECKN4LLV7PM/CGA_Anstey+Hall+Barns_IMG_5337.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The 31 October 2018 view from the drive shows the stepped gable, a higher roof to the rear, three short raised sections, inset rooflights and a slatted fence. The tall orange roof on the left belongs to the older barn."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075816829-7Z2NFCR32NLUMGI4RL5E/CGA_Anstey+Hall+Barns_IMG_5372.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "XMP CreateDate and DateCreated agree on 31 October 2018. Two slender stair lights, a bench, planters and grey doors face the stone walk. The gable of Rectory Barn and the church tower rise behind the side screen."
+    },
+    {
+      "url": "https://david-miller.co.uk/projects/anstey-hall-barns/",
+      "description": "David Miller Architects records completion in May 2017 and confirms four new homes alongside the eight conversions."
+    }
+  ],
+  "issues": [
+    "The earlier rectangular shell missed the paired ridges, projecting rear ends and vertical oak battens. The Environment Agency surface grid and church tower behind the gable give the alignment. Sanvito’s photograph shows flowering beds between the pots and a stair behind the tall eastern light. The two flights and landing are a shallow reconstruction. Their depth, the unseen rooms, the western bays and the return fences are uncertain.",
+    "The slatted garden screen and two large planters share their geometry with the navigation plan. Leave the store doors and private stairs closed. Retain the mapped surface of w833775638 between the pale paving and the gardens."
+  ],
+  "photoViews": [
+    "ref-04ad9e47cd4ce7ea#streets-at/timbergable",
+    "ref-04ad9e47cd4ce7ea#streets-at/timbergable-4x",
+    "ref-a4751e08ecf082f5#streets-at/timbercourt",
+    "ref-a4751e08ecf082f5#streets-at/timbercourt-4x"
+  ]
+}

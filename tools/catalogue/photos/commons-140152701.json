@@ -1,0 +1,86 @@
+{
+  "id": "commons-140152701",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_butcher,_delicatessen_and_greengrocer_-_geograph.org.uk_-_5681762.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5681762"
+  ],
+  "page": 140152701,
+  "photographer": "John Sutton",
+  "date": "2018-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ef46fcc718ba94b4008d0e64441193aab1a1230abbdb2c79590122338332c4fe",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Newnham%2C_butcher%2C_delicatessen_and_greengrocer_-_geograph.org.uk_-_5681762.jpg/960px-Newnham%2C_butcher%2C_delicatessen_and_greengrocer_-_geograph.org.uk_-_5681762.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "streets-p/newnham-butcher": {
+      "name": "36 Grantchester Street, Newnham",
+      "targets": [
+        "w174752209"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "Across Grantchester Street at the corner with Chedworth Street. Use the old shop for shell and opening scale only. Clark and Son took over in 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-504.04,979.37],
+        "view": [-494.6625635581539,973.6198968896953],
+        "heading": 58.484,
+        "pitch": 0.12445,
+        "vfov": 63.063,
+        "zoom": 1.2506199768423916,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.755409283936024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fea58ee7c16f3a221bf43b58fc592afa9eae2f8144a972a0212187818578ced5",
+          "elevation": 4.135409283936024
+        },
+        {
+          "version": "after",
+          "sha256": "de4f2599eb5929d3dd1706eb37977623c500e03dbeb393c858646a140c6b661d",
+          "elevation": 4.135409641563893,
+          "absoluteEye": 5.755409283936024
+        }
+      ]
+    },
+    "streets-p/newnham-butcher-4x": {
+      "name": "36 Grantchester Street, Newnham · 4×",
+      "targets": [
+        "w174752209"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "Same position, detail of the street front. Across Grantchester Street at the corner with Chedworth Street. Use the old shop for shell and opening scale only. Clark and Son took over in 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-504.04,979.37],
+        "view": [-494.56724762903883,973.7783130883025],
+        "heading": 59.447,
+        "pitch": 0.12445,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [960,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.755409283936024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a20e0e854eba4c8a01d1d4d479d570d26693d29c547fbdfdf8dd9bf31595ad9",
+          "elevation": 4.135409283936024
+        },
+        {
+          "version": "after",
+          "sha256": "78e4f08535bec9e83c737eee3c0491160934e71f18732dc28de673a1be5e7f96",
+          "elevation": 4.135409641563893,
+          "absoluteEye": 5.755409283936024
+        }
+      ]
+    }
+  }
+}

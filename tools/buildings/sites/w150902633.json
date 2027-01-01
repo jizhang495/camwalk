@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Grantchester Road",
+      "address": "2 Grantchester Road, Trumpington",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "windows": "Right-hand gable, low slated side eaves and a deep navy door in the return. The street sign is fixed to the picket boundary."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6526407",
+      "photographer": "N Chadwick",
+      "date": "2019-02-16",
+      "description": "The pair from across the road, with central chimney, slate valleys, recessed doors, white casements and picket fence."
+    }
+  ],
+  "issues": [
+    "The council’s October 2025 appraisal §4.7.5 confirms two semi-detached pairs in gault with slate roofs set back behind short gardens.",
+    "The existing buff finish and dark entrance matched the photograph. It missed the paired forward gables and central stack. The model follows the Environment Agency ridge and leaves a small garden behind the street sign.",
+    "The private door stays closed. The rear casements and exact garden depth are estimates."
+  ],
+  "photoViews": [
+    "geograph-6526407#streets-ae/grant2",
+    "geograph-6526407#streets-ae/grant2-4x"
+  ]
+}

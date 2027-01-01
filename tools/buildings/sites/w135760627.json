@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "F J & F J Farrington",
+      "address": "2–4 Ferry Lane, Chesterton, Cambridge, CB4 1NT",
+      "source": "https://capturingcambridge.org/chesterton-2/ferry-lane/2-4-ferry-lane-chesterton/",
+      "windows": "Blue timber around the display on Ferry Lane. The transom has a fine central grille above the rods and reels. The central doorway and the former High Street display are covered."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/ferry-lane/2-4-ferry-lane-chesterton/",
+      "description": "Capturing Cambridge, 2–4 Ferry Lane, © RGL 2023. Undated photograph of the chamfered shopfront, covered corner doorway and white houses with pollarded shrubs to the left. Also includes an earlier junction view and the building history."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=58",
+      "description": "The 2009 Chesterton appraisal identifies the former temperance house and describes the closed central entrance, blind window and the remaining door at the north end."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/46f6a059-42b1-4e3c-a01c-08b7702da863",
+      "description": "Rightmove listing 49420502, added 21 March 2015. The view from further west shows the narrow blue opening beside the takeaway. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.alamy.com/fj-farrington-fishing-tackle-shop-has-a-large-drennan-and-esp-advertisment-replacing-its-front-window-chesterton-cambridge-uk-image419088816.html",
+      "description": "GCFitzpatrick Photos, 17 April 2021. The caption confirms a Drennan and ESP board in place of the High Street shop window. The image is not redistributed."
+    },
+    {
+      "url": "https://www.yell.com/biz/f-j-and-f-j-farrington-cambridge-9905553/",
+      "description": "The business directory identifies F J & F J Farrington at 2–4 Ferry Lane."
+    }
+  ],
+  "issues": [
+    "The earlier model carried house windows onto both streets. The shop turns around a boarded entrance below a blind window and chimney. The High Street display carries an advertising board beside the narrow blue door. This door stays shut and the upper floor remains private.",
+    "The corner angles are estimates from the photograph and mapping. The end wall is drawn back with the attached cottages to leave a continuous footway on Ferry Lane. The roof junction, colours of the board and fishing equipment behind the glass are approximate."
+  ],
+  "photoViews": [
+    "ref-511f1a28bb525007#streets-ax/ferrylane",
+    "ref-511f1a28bb525007#streets-ax/ferrylane-4x"
+  ]
+}

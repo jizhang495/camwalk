@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The house beside the church entrance",
+      "address": "44 High Street, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/7565275",
+      "windows": "Chris, 11 August 2023. Cream render and dark tiling. The front gable has two four-light casements with opening lights at both ends. A shallow bay and a recessed porch stand behind a clipped hedge and a dark wooden wicket."
+    },
+    {
+      "name": "North gable",
+      "source": "https://www.geograph.org.uk/photo/6829490",
+      "windows": "2 May 2021. The north return shows the square bay, dark rainwater goods, brick stack, long rear roof slope and another four-light upper window. No flowers in this view."
+    }
+  ],
+  "issues": [
+    "The baseline has a single floor of dark brick, repeated sashes and a hipped roof. The 2022 Environment Agency TL4055 surface returns show a longitudinal ridge about 7 m high, a transverse gable and a lower rear extension. The measured roof lies a few metres south of the December 2026 footprint. The model follows the mapped outline and fits the cross gable to the photograph. Back walls, garden depth and windows out of sight are estimates.",
+    "The season 11 location tour published in 2026 at https://www.pbs.org/wgbh/masterpiece/clips/tessa-peake-jones-tour-of-the-vicarage/ corroborates the wisteria and identifies a separate studio interior. The flowers match the August photograph and may be temporary. This is a private house. The gate and doors stay closed."
+  ],
+  "photoViews": [
+    "geograph-7565275#streets-p/wisteria",
+    "geograph-7565275#streets-p/wisteria-4x"
+  ]
+}

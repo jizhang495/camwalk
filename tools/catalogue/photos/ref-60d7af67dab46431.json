@@ -1,0 +1,93 @@
+{
+  "id": "ref-60d7af67dab46431",
+  "url": "https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/IMG_1601.JPG",
+  "aliases": [
+    "https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/"
+  ],
+  "photographer": "Chris Hadley",
+  "date": "2017-03-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07582aeab3389b653c654628d77951d8de8e95920578b84a9f1a827d897fe84e",
+  "width": 3456,
+  "height": 2304,
+  "views": {
+    "streets-q/gatescycle": {
+      "name": "William Gates cycle park looking south on J J Thomson Avenue",
+      "targets": [
+        "w1104719928"
+      ],
+      "context": [
+        "r8388",
+        "w390253291"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Look south along the west edge of the William Gates cycle park. Align the first three collars and the scalloped edge. The 2017 hedge, fence and avenue layout predate the current route and are uncertain. Original photograph © University of Cambridge. No reuse licence identified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1789.053,-795.637],
+        "view": [-1786.7845661007436,-784.8734407538814],
+        "heading": 168.099,
+        "pitch": 0.081213,
+        "rollDeg": 0.592,
+        "vfov": 39.196,
+        "zoom": 2.155142582898823,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.62,
+        "eyeY": 14.873331341683866
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75a4ca7191d9432af9b7fb9e9a72bb37800af00b405d8e6ce42b62f2ac3f1d24",
+          "elevation": 13.253331341683865
+        },
+        {
+          "version": "after",
+          "sha256": "f82329f36c77cc75efc862f2f26f10707fbdcd8997494e918e6ced9166ddaff1",
+          "elevation": 13.253336586892605,
+          "absoluteEye": 14.873331341683866
+        }
+      ]
+    },
+    "streets-q/gatescycle-4x": {
+      "name": "William Gates cycle park looking south on J J Thomson Avenue · 4×",
+      "targets": [
+        "w1104719928"
+      ],
+      "context": [
+        "r8388",
+        "w390253291"
+      ],
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "Same stance. Inspect the sail seams, raking mast, fence and ranks of parked bicycles below the near collar (558,515 in the 1296 × 864 view). Original photograph © University of Cambridge. No reuse licence identified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1789.053,-795.637],
+        "view": [-1786.003830030928,-785.0680566990021],
+        "heading": 163.907,
+        "pitch": 0.012121,
+        "rollDeg": 0.592,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.62,
+        "eyeY": 14.873331341683866
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70306b5d671e3a2883eb422ab7dcd9d6ed4e661f7597e47bddbdb8ee10b8f69a",
+          "elevation": 13.253331341683865
+        },
+        {
+          "version": "after",
+          "sha256": "9b6cdf9d6d49840ea0afddf9abd95eeb859193c4f120d1d0e2ef07472c8d9f22",
+          "elevation": 13.253336586892605,
+          "absoluteEye": 14.873331341683866
+        }
+      ]
+    }
+  }
+}

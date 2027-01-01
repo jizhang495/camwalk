@@ -1,0 +1,48 @@
+{
+  "id": "ref-d5121a7ea4eae67a",
+  "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Transport-Connectivity-Schemes/Milton-Road/Arbury-Rd-block-paving-March-24.xe2cd7b69.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d5121a7ea4eae67a3c66bc211b4e69bb43e9b214d5187bb1bdf9d30a49cfba89",
+  "width": 986,
+  "height": 740,
+  "views": {
+    "streets-af/milton-viking-return": {
+      "name": "Looking southwest past the Viking from the Union Lane stop",
+      "targets": [
+        "w162796528",
+        "w629906240"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "The new pavement was still being laid in March 2024. Use the chimney, projecting paired gables, Viking side sign and Wilco return as the reference. Exclude temporary barriers and works traffic. Greater Cambridge Partnership, Milton Road project update, 25 March 2024. Photographer not stated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1083.95,-1779.199],
+        "view": [1076.7019605516882,-1770.9245861744946],
+        "heading": 221.217,
+        "pitch": -0.1723,
+        "vfov": 63.727,
+        "zoom": 1.2345146521844579,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.4553118638098255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56ad03e041479f26487cb1a8eb2bdc00389163cbc0455ba4a1fc907de0bacbbc",
+          "elevation": 4.835311863809825
+        },
+        {
+          "version": "after",
+          "sha256": "5570abf985e30cf9910b49b2ee28d107058f895a2f6453b5cbdefc0d3cddb03c",
+          "elevation": 4.835311863809825,
+          "absoluteEye": 6.4553118638098255
+        }
+      ]
+    }
+  }
+}

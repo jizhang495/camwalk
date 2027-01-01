@@ -1,0 +1,53 @@
+{
+  "id": "ref-ce5b93c6e38b6520",
+  "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/109-75-77-high-street-chesterton/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2020/01/Screenshot-2023-03-20-at-22.12.17.jpg"
+  ],
+  "photographer": "RGL",
+  "date": "2023",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7d9852893dffe39899514688922860cd18daafd177299e139ca6e4753af79ab4",
+  "width": 790,
+  "height": 442,
+  "views": {
+    "streets-ar/chesterton117": {
+      "name": "111–117 High Street, Chesterton",
+      "targets": [
+        "w130141744"
+      ],
+      "context": [
+        "w42222553",
+        "w4008113"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "Four hipped terrace homes and low boundaries from the opposite pavement. Perspective fitted to the eaves, stacks and repeated heads. The mapped diagonal road is further from the façade than in the photograph. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1596.1904,-1543.31366],
+        "view": [1600.091441358714,-1553.5986916634224],
+        "heading": 20.77139,
+        "pitch": 0.14209,
+        "vfov": 27.3113,
+        "zoom": 3.1583243716210245,
+        "viewSize": [790,442],
+        "eyeHeight": 1.62,
+        "eyeY": 4.331905746817591
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6385a367cb53a7b926e21dc258fc4a48218074af58d5b71ecf011218555f46d3",
+          "elevation": 2.7119057468175907
+        },
+        {
+          "version": "after",
+          "sha256": "875082a703631734a8070210f7cd11c0164e7a7d34529ea1ff7ea9ee1104d667",
+          "elevation": 2.7119057468175907,
+          "absoluteEye": 4.331905746817591
+        }
+      ]
+    }
+  }
+}

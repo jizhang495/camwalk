@@ -1,0 +1,37 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "108 Grantchester Meadows",
+      "address": "108 Grantchester Meadows, Newnham",
+      "source": "https://owarchitects.com/project/grantchester-meadows-house/",
+      "windows": "Fourteen narrow upper lights between projecting stone fins. The lower windows and timber door stand back from the brick face. A shallow metal-edged canopy shelters the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://owarchitects.com/project/grantchester-meadows-house/",
+      "photographer": "David Valinsky",
+      "date": "2021-06-09",
+      "description": "Owers Warwick Architects, daylight view. The line of stone fins ends at the adjoining lower gable. Two garden trees frame the yellow brick, low fence and drive."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7077336",
+      "photographer": "John Sutton",
+      "date": "2022-01-22",
+      "description": "The west end of the upper window strip, ground-floor casements and gate at the left of this January view mark the junction with South Green Road. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=17",
+      "description": "The street appraisal identifies the new yellow brick and slate house, built in 2019–20."
+    }
+  ],
+  "issues": [
+    "The earlier game view showed a low red brick house under a single hip. For eave and ridge heights the model follows the 2018 committee report at https://democracy.cambridge.gov.uk/documents/s43421/180827FUL%20-%20Report.pdf#page=2.",
+    "The rear lighting and south solar panel layout are estimates. Tree locations follow the photograph and survey returns, with crown heights estimated from the eave. The private house stays closed."
+  ],
+  "photoViews": [
+    "ref-bd019d183a93808d#streets-ai/meadow108",
+    "ref-bd019d183a93808d#streets-ai/meadow108-4x"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Chieftain Way and Circus Drive, four-storey corner",
+      "source": "https://media.rightmove.co.uk/property-brochure/3d1baaab8/164954726/3d1baaab88b55a84631bf98bf663e70e.pdf#page=1",
+      "windows": "Sharman Quinney, page 1. The PDF is dated 9 January 2026. The image shows the cut-away corner below a square parapet, pale render over the stair, small dark casements, French windows behind Juliet rails, vertical timber on the lower walls and the return into buff brick."
+    },
+    {
+      "name": "Chieftain Way, frontage of No. 103",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "windows": "Radcliffe & Rust, page 1. The north-facing elevation has two levels of Juliet rails, weathered boards below the windows and horizontal slits in the recessed stair at the party line with No. 99. The two photographs agree on a clipped hedge over a brick plinth, with a green bin by the corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The 2022 Environment Agency TL4060 last returns are typically 11.5–11.7 m on this flat roof. The slightly higher parapet and the steps to the rear follow the photographs and the mapped outline."
+    }
+  ],
+  "issues": [
+    "The original two-storey shell and low hip missed the two upper levels and unusual change in chamfer. Both image dates are unknown. Possible perspective correction limits the fit. Return depths and entrance positions are estimates.",
+    "The private apartments, entrance doors and stair remain closed. The hedge stops at the entrance paths and before service way w262520976. The blue column beside the hedge in the second view is positioned approximately."
+  ],
+  "photoViews": [
+    "ref-9e149a9f066d5cb8#streets-at/chiefcorner",
+    "ref-9e149a9f066d5cb8#streets-at/chiefcorner-4x",
+    "ref-aa7f711b013e913f#streets-au/chief103"
+  ]
+}
