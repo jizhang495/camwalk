@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "Mace off-licence",
+      "address": "135 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.geograph.org.uk/photo/6754202",
+      "windows": "White render frames three tall upper casements above the blue fascia. Bottle offers, small price cards and a clear strip of glass fill the display to the left of the narrow right-hand entrance."
+    },
+    {
+      "name": "Store and neighbouring pair",
+      "source": "https://www.geograph.org.uk/photo/2794956",
+      "windows": "The wider view shows two stacks on a dark tile hip, a white parapet over a black shutter, blue bins and a broad paved forecourt. Fluorescent strips and loaded shelves are visible through the doorway."
+    }
+  ],
+  "issues": [
+    "The former model showed furnishing samples behind a left-hand entrance. The new closed display has stock, lights and a till. Only the goods and shelving nearest the door are supported by the photographs. The counter position and back shelves are estimates.",
+    "Both photographs show the Mace fascia. The map records it in 2025 and the food register names Athish Food and Wine at this address. The former proprietor’s name, offers and temporary signs have not been reproduced. Current national branding is uncertain.",
+    "The low side store is visible in both views. The surface model supports the lower roof, but its depth is estimated. A parked car and bicycle indicate the scale of the apron. The pedestrian approach remains clear."
+  ],
+  "references": [
+    {
+      "url": "https://ratings.food.gov.uk/business/1883933/athish-food-and-wine-cambridge",
+      "description": "The Food Standards Agency records Athish Food and Wine at 135 Green End Road. This identifies the business address only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The 1 m height returns show a main volume above a much lower side extension."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
