@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c yellow,green \"npm run dev -w server\" \"npm run dev -w client\"",
-    "typecheck": "node --max-old-space-size=5120 ./node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "node --max-old-space-size=7168 ./node_modules/typescript/bin/tsc --noEmit",
     "areas": "tsx tools/blocks/areas.mts",
     "districts": "tsx tools/catalogue/lookup.mts",
     "districts:grid": "tsx tools/region/districts.mts",
