@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "East lawn",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=7",
+      "windows": "A broad family room window sits below a dark dormer on the return. The landing light is smaller than the window above the living room. White boards shelter the entrance."
+    },
+    {
+      "name": "Private drive",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=7",
+      "windows": "The cart lodge opens to the south under a tiled hip. The pedestrian door through the timber side leads to the front lawn."
+    },
+    {
+      "name": "Garden",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=6",
+      "windows": "The dining doors and bay have a row of top lights. Four white-framed windows sit above the shallow rear slope with rooflights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/93934206",
+      "description": "Cheffins, Stukeley Close, listed on 5 October 2026. The description confirms a cart lodge approached from Gough Way with a second drive off Stukeley Close. The photographs are undated."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=7",
+      "description": "Cheffins, front garden and driveway photographs. Braces, open side, hedge and gravel by the cart lodge. The lawn side shows two gables, a projecting porch, yellow brick and mature climbing plants."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=6",
+      "description": "Cheffins, garden photograph. The kitchen bay projects beyond the dining room. Solar modules, rooflights and contrasting roof slopes can be seen above the patio."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=8",
+      "description": "Cheffins, ground and first floor plans. North points right. The family room and cart lodge occupy the return on the south side. The dining and living rooms are linked on the north side."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=2",
+      "description": "Cheffins, kitchen looking towards the rear bay. The worktops are dark, with grey units below and pale cupboards above."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=3",
+      "description": "Cheffins, living room. Pale upholstery, timber table and hearth by the gable wall."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg",
+      "description": "Bidwells, view from 5 Pearce Close. The unequal upper window sizes, chimney and junction establish the corner plot."
+    }
+  ],
+  "issues": [
+    "The listed plan and front windows identify the house. Main roof dimensions follow the Environment Agency 1 m survey of 11 December 2019. The return, projecting breakfast bay, rooflights, module count and window sizes are estimated from the photographs.",
+    "The private service line crosses the mapped lodge. Its two paved approaches follow the observed entrances and retain the public pavement. The precise verge, hedge line and rear garden limits are uncertain.",
+    "Furniture and climbing plants reflect the sales photographs. They may have changed. The dwelling and cart lodge remain private and closed to players."
+  ],
+  "lastVerified": "2027-01-01"
+}
