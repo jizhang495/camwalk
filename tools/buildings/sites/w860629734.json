@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "23 Ploughman Way",
+      "address": "23 Ploughman Way, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "windows": "Tall dark casements beneath stone heads, a slim flat hood and a study light beside the door on the left. A gable rises above the upper pair of windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+      "description": "OnTheMarket, Ploughman Way sales archive. Undated views at Nos. 15 and 23. Tall front gables stand either side of the lower flat parapets at 17 and 19. Upper rooms over recessed dark garage doors. Pale stone heads, small planting beds, block paving, a lamp and collectors on a side slope."
+    },
+    {
+      "url": "https://www.openrent.co.uk/property-to-rent/trumpington-cambridge/4-bed-end-terrace-ploughman-way-cb2/3100404",
+      "description": "OpenRent, 7 Ploughman Way. Undated photograph of the corner house. The dark door and study light are under a thin metal canopy. Two upper pairs of vertical casements sit below a gable. To the left the setback garage has an upper floor and hipped end."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050. Heights use the difference between last-return and ground levels at one-metre resolution. The roof and map edges differ slightly."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets/streets_derivations/",
+      "description": "Trumpington Local History Group, local street names. Ploughman Way is also the spelling used by the local agents."
+    }
+  ],
+  "issues": [
+    "The staggered building line reads clearly. Two storeys, alternating roof profiles and open grass between plots miss the repeated taller gables and lower garage links in the view along the street.",
+    "The oblique view at 23 shows three repeating gables with tall lights, lower garage bays and a dark panel group on the first side roof. The position of the panels on less visible pitches is estimated.",
+    "A two-storey garage link is present in the survey between the taller houses. Door widths, the rear windows and the exact junction between the two roofs are estimates. Private garage and house. The pavement on w650349221 remains clear."
+  ]
+}
