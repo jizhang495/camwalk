@@ -11,7 +11,7 @@ export default {
   tarmac: true,
   footway: 1.85,
   posts: [
-    [0, -1, 9.3, 'lamp'],
+    [0, -1, 13.6, 'lamp'],
     [0, -1, 48.6, 'pole'],
     [0, 1, 92.2, 'lamp'],
   ],

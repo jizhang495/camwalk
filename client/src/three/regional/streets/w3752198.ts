@@ -12,22 +12,20 @@ export default {
   verges: [
     [2, -1, 4.25, 12.75],
     [2, -1, 25.23, 29.33],
-    [2, 1, 17.62, 21.42],
+    [2, 1, 20.18, 21.42],
     [3, 1, 3.14, 5.27],
-    [3, -1, 23.1, 27.28],
     [3, -1, 31.42, 36.76],
-    [3, 1, 31.42, 34.41],
-    [4, -1, 19.91, 22.72],
-    [5, -1, 7.47, 13.1],
+    [3, 1, 33.09, 34.41],
+    [5, -1, 10.04, 13.1],
     [5, 1, 24.66, 29.86],
     [5, 1, 46.81, 50.06],
     [5, -1, 58.7, 61.57],
     [5, -1, 70.31, 71.42],
-    [5, -1, 87.57, 93.02],
+    [5, -1, 87.57, 91.18],
     [5, -1, 99.88, 102.84],
   ],
   posts: [
-    [3, -1, 25.15, 'lamp'],
+    [3, -1, 33.54, 'lamp'],
     [4, 1, 9.02, 'lamp'],
     [5, 1, 34.97, 'lamp'],
     [5, -1, 60.74, 'limit', 0.31],
@@ -129,8 +127,8 @@ export default {
         ],
         ['w430080120', 'R', { paint: chalk, garden: 'picket', drive: 'front', paving: 'block' }],
         ['w430080146', 'L', { paint: '#38503b', garden: 'hedge' }],
-        // 19–25. The opening at the middle of one continuous outline
-        // is a private passage. Keep the pair of front doors to its left.
+        // 19–25. The timber gate at the middle of one continuous outline
+        // closes the private passage. Keep the two front doors to its left.
         [
           'w168706430',
           'RLRL',
@@ -144,8 +142,8 @@ export default {
               0: { paint: '#392720', drive: 'none' },
               1: {
                 paint: chalk,
-                passage: [0.898, 1.17],
-                lower: [],
+                storePaint: '#64432e',
+                lower: [[0.893, 1.15]],
                 bay: {
                   shape: 'square',
                   at: 0.541,

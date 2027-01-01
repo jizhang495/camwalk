@@ -1,8 +1,9 @@
 import type { Kit } from '../../kit'
 import { rigid } from '../../kit'
+import { streetLamp } from '../eddingtonGround'
 import type { Place } from '../placePainters'
 import { paintYard } from '../yardParts'
-import { at, back, sign, steps, street, yard, yaw } from './plans/holyoakeCourt'
+import { at, back, lawnLamp, sign, steps, street, yard, yaw } from './plans/holyoakeCourt'
 
 const zinc = 'metal:#888789'
 const white = 'enamel:#edeae2'
@@ -82,6 +83,7 @@ function approaches(k: Kit) {
 export default {
   *paint(k) {
     approaches(k)
+    streetLamp(k, ...lawnLamp, yaw, 4.73)
     restrictions(k)
     yield* paintYard(k, yard)
   },

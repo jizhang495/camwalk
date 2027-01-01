@@ -152,7 +152,6 @@ export const yard: Yard = {
     { kind: 'palings', line: [eight(9.99, -0.18), eight(10.01, 5.28)], height: 0.87, tint: brown },
     { kind: 'palings', line: [row(-2.18, -0.2), row(-2.08, 6.67)], height: 0.91, tint: '#88735a' },
     { kind: 'board', line: [garage(-5.1, -0.37), garage(-3.85, -0.29)], height: 1.82, tint: '#755240' },
-    { kind: 'board', line: [passage(12.1, -0.6), passage(13.32, -0.6)], height: 1.94, tint: '#64432e' },
     {
       kind: 'privet',
       line: [passage(16.66, 0.56), passage(16.82, 4.26)],

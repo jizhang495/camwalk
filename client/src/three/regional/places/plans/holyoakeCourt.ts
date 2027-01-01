@@ -16,6 +16,8 @@ export const steps = [
 export const sign = at(49.69, 2.69)
 export const street = at(50.05, 1.46)
 export const back = at(43.15, 7.4)
+// The lamp stands on the lawn behind the pavement, at the first steps.
+export const lawnLamp: Vec2 = [2726.9453, -804.0252]
 const cream = '#b2baa2'
 
 export const yard: Yard = {
@@ -81,8 +83,10 @@ export const yard: Yard = {
 }
 const fixed = guards(yard)
 export default {
-  bounds: [2714, -841, 2747, -795],
+  bounds: [2714, -841, 2749, -795],
   trees: [
+    // Young tree in the verge at the Elfleda Road corner.
+    [2746.86, -832.12, 3.58, 2.24],
     [...at(42.53, 3.59), 10.18, 3.77],
     [...at(45.4, 3.18), 10.61, 3.4],
     [...at(47.56, 1.48), 10.84, 3.96],
@@ -98,6 +102,7 @@ export default {
       0.68,
     ]),
     ['restriction', post(sign), 3.44],
+    ['lawn-lamp', post(lawnLamp, 0.16), 4.73],
     ['back', post(back), 2.82],
     ['name-left', post([street[0] - 0.17, street[1] + 0.46]), 1.11],
     ['name-right', post([street[0] + 0.17, street[1] - 0.46]), 1.11],

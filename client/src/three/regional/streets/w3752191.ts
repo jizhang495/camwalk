@@ -83,17 +83,15 @@ export default {
     [2, -1, 53.2, 54.78],
     [2, -1, 60.7, 71.9, 7.46, 67.94],
     [2, -1, 76.7, 80.7],
-    // A narrow verge and a young tree at the Elfleda Road corner.
+    // The young tree on the Elfleda Road corner is in holyoakeCourt.
     // https://www.rightmove.co.uk/properties/160835864
-    [2, 1, 35.46, 44.37, 3.58, 37.41],
+    [2, 1, 35.46, 44.37],
     [2, 1, 90.7, 91.88],
     [2, 1, 99.4, 104.5],
   ],
   posts: [
     [0, -1, 18.93, 'lamp', 0.32, 5.38],
     [0, 1, 52, 'lamp'],
-    // At Holyoake Court the lamp is on the lawn side of the path.
-    [2, 1, 71.7, 'lamp', 3.78, 4.73],
     [2, -1, 92.6, 'pole'],
     [3, 1, 8.1, 'lamp'],
   ],
