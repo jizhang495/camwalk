@@ -1,11 +1,12 @@
 import { rigid, terrain } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { coat, panel } from '../homeFinish'
+import { lamp } from '../kerbPosts'
 import { busStop } from '../madingleyFurniture'
 import type { Place } from '../placePainters'
 import { alongParts, gardenWall, hedge, shrub } from '../placeParts'
 import { noWaiting } from '../yardParts'
-import { at, borders, flags, road } from './plans/causewaysideGarden'
+import { at, borders, flags, road, stopLamp } from './plans/causewaysideGarden'
 
 // N Chadwick, 12 January 2014. The two opposing flags on The Fen
 // Causeway are still recorded as stops. No shelter at n533791445
@@ -53,6 +54,11 @@ export default {
       rigid(k, k.ground(x, z), () => leafyShrub(k, [x, -0.03, z], 1.12, height, foliage('#334322')))
     }
     yield
+    rigid(k, k.ground(...stopLamp), () =>
+      k.at(stopLamp[0], 0, stopLamp[1], east - Math.PI / 2, () =>
+        lamp(k, { side: -1, kind: 'lamp', height: 8.62 })
+      )
+    )
     terrain(k, () => {
       busStop(k, ...flags[0], east + Math.PI)
       busStop(k, ...flags[1], east)

@@ -15,6 +15,9 @@ export const at = (s: number, r: number) => offset(road, s, r)
 // The NaPTAN survey points n533791445 and n533791441 are approximate.
 // Stand both flags at the back of the footway, clear of the cycle path.
 export const flags = [at(45.75, -5.59), at(34.54, 5.61)]
+// Beside the north flag at the back of the walk, well away from the
+// kerb and boarding area. https://www.geograph.org.uk/photo/3837622
+export const stopLamp = at(44.27, -5.57)
 
 // D01 B620. The low wall borders the inner edge of the public verge
 // w373910223. Keep the separate driveways w1491873539 and w1491873538
@@ -50,7 +53,7 @@ export default {
     ['wall-' + i, wall, 0.24, 0.61],
     ['hedge-' + i, hedge, 1.03, height],
   ]),
-  solids: solids.posts('flag', flags, 0.11, 3),
+  solids: [...solids.posts('flag', flags, 0.11, 3), ...solids.posts('lamp', [stopLamp], 0.07, 8.62)],
   // Environment Agency, TL4055 first returns. Trunks estimated inside
   // the crowns, to match the photo pairs and leave both walks clear.
   trees: [

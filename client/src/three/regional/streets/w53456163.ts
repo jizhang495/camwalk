@@ -7,5 +7,4 @@ import type { StreetStudy } from '../streetStudies'
 export default {
   tarmac: true,
   surface: 'asphalt:#7f7d7a',
-  posts: [[1, -1, 44.27, 'lamp', 1.57, 8.62]],
 } satisfies StreetStudy
