@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "24 Deacon Drive",
+      "address": "24 Deacon Drive, Trumpington, Cambridge",
+      "source": "https://www.onthemarket.com/details/19017133/",
+      "windows": "Three floors beneath a front gable. Two tall dark-framed lights on each upper floor, an entrance under a short canopy and a study light beneath the lower stone band."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19017133/",
+      "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/",
+      "description": "haart Cambridge, Deacon Drive. A pale corner house, the linked red gables beyond it, inset private metal rails and change of paving at the crossing. The position at the junction is inferred by comparison with the photographs at 8 and 10."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9b07a5dc-0c91-4158-9e60-304319381930",
+      "description": "Rightmove archive, 24 Deacon Drive. An undated lead image shows a two-storey pair with continuous eaves. The mapped building has a detached three-storey profile. The image is retained only as a note on the conflicting identification."
+    }
+  ],
+  "issues": [
+    "The first street comparison showed separate three-storey houses and space for the park approach. The roofs faced across the plots, grass reached the doors and the open gaps left out the paved drives. The individual elevations are less certain than those at the junction.",
+    "A sale archive associates this address with an image of a two-storey semi-detached pair. The map has an isolated three-storey gable and the image does not establish the plot. The model retains the mapped type pending confirmation.",
+    "The 3.91 m width inside No. 48 exceeds the mapped exterior. Allow about 0.29 m per side for the wall construction, keeping the mapped centre of each front. Rear wall depth and pitch are estimates. The access beside each house is for residents and the doors remain closed."
+  ]
+}

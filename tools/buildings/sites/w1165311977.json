@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "5 Deacon Drive",
+      "address": "5 Deacon Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/eda4a19c-1d4f-42b1-aa13-60187f339082",
+      "windows": "Three floors of tall divided casements with pale heads, a private entrance below the metal hood and a smaller recessed garage with two upper lights per bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/eda4a19c-1d4f-42b1-aa13-60187f339082",
+      "date": "2023-03-03",
+      "description": "Rightmove, 5 Deacon Drive. Exposure date from EXIF. The run of near-identical three-storey gables has slate roofs over lower garage links. Grey paving, an iron railing and short stretches of red blocks form the foreground."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b6001ab0-8fe3-4067-bb20-89f722915cf5",
+      "description": "Rightmove, 3 Deacon Drive. Matching gables, a double pair of doors on the left and single link to the right, stone heads and an iron railing. A slim lamp stands next to the entrance."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/",
+      "description": "haart Cambridge, Deacon Drive. A pale corner house, the linked red gables beyond it, inset private metal rails and change of paving at the crossing. The position at the junction is inferred by comparison with the photographs at 8 and 10."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/249k/248864/150215048/248864_102812008071_DOC_05_0000.pdf#page=2",
+      "description": "Cooke Curtis & Co, Deacon Drive letting particulars, pages 2 and 3. The 2023 townhouse has a room over the garage, a paved patio and space for cycles and bins. Vehicle access is from the street."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19017133/",
+      "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    }
+  ],
+  "issues": [
+    "The first street comparison showed three floors at the right intervals. Side windows across the open gaps, shallow rooflines and narrow grass strips did not account for the lower garage rooms, front gables and enclosed beds.",
+    "The view at 5 fixes the lower single garage, two lights above, solar collectors, door side and short iron return under the front room.",
+    "The documented room dimensions and the matching gables support about 4.5 m across the outer brick faces. The lower garages stand back from the pavement. Their returns, side access and rear openings are estimates. All house and garage doors remain private."
+  ]
+}
