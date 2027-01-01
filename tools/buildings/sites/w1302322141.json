@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, end gable at the crossing",
+      "source": "https://www.presentmade.com/neighbourhoods/eddington",
+      "windows": "The broader window occupies the side nearest the paired gables. The bronze entrance recess is on the outer side of the end house."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.presentmade.com/neighbourhoods/eddington",
+      "description": "Present Made Eddington, summer photograph of the finished street. The operator gives no exposure date. The site also identifies the shared amenities as residents’ spaces."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "The summer photograph shows the lower part of this elevation and the long view along its neighbours. The plan, end gables across the crossing and adjoining window heads inform the portions outside the frame.",
+    "The earlier hedge obscured the lower window. The new verge planting leaves the north–south walk clear. Tree heights and flower spacing are estimates. Access remains private.",
+    "Six narrow end houses bracket the three runs of gables on Milne Avenue, from w1463172892 to w1302322143. Two more, w1302322149 and w1302322148, follow the bend towards Milne Gardens. Their existing ridge heights and path offsets were retained. The summer view covers the middle run most clearly."
+  ]
+}

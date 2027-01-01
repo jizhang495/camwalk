@@ -1,4 +1,4 @@
-import type { HomeChange } from '../homeTypes'
+import { narrow, paired, rightLight, roofTerrace } from '../milneHouses'
 import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
 
@@ -12,118 +12,9 @@ import type { StreetStudy } from '../streetStudies'
 // https://democracy.cambridge.gov.uk/documents/s60042/Eddington%20S1S2%20drawing%20Pack%201.pdf
 // https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf
 // Footprints from the map. No reliable height fit in the EA 2022 regional
-// composite. The allocation of taller houses, sills, openings and planting
-// are estimates. The small service building is left unmarked.
-
-const buff = {
-  wall: 'brick:#cbb796',
-  upper: 'brick:#d5c2a6',
-  split: 3.1,
-  band: 'brick:#bca688',
-  bandAt: [2.69, 2.91],
-  bandHigh: 0.19,
-  trim: '#685344',
-  gutter: '#534b43',
-  sill: '#886746',
-  frame: '#8c633a',
-  paint: '#a2713e',
-  doorStyle: 'tall',
-  porch: 'recess',
-  door: 1.06,
-  sideLight: true,
-  juliet: '#926c46',
-  heads: [2.44, 5.51],
-  tall: [1.74, 2.2],
-  patches: [[0.22, 1.5, 0.13, 2.55, 'zinc:#a17b55']],
-  flatBacks: true,
-  drive: 'none',
-  paving: 'block',
-  garden: 'beds',
-  divider: 'picket',
-  walls: {
-    left: {},
-    right: {},
-    rear: {
-      lower: [[0.5, 3.55, 3, 2.45, 2.33]],
-      upper: [
-        [0.25, 1.35, 1],
-        [0.71, 1.74, 2],
-      ],
-    },
-  },
-} satisfies HomeChange
-
-const pitched = {
-  ...buff,
-  type: 'ownGable',
-  eaves: 6.05,
-  ridge: 8.62,
-  overhang: 0.025,
-  cover: 'slate:#474a50',
-  crest: '#555358',
-  gableWindows: [],
-} satisfies HomeChange & { type: 'ownGable' }
-
-// The narrow houses have just two bays, with the Juliet on the wider one.
-const narrow = {
-  ...pitched,
-  depth: 11,
-  lower: [[0.68, 2.08, 2]],
-  upperWindows: [
-    [0.22, 1.17, 1, 5.51, 1.62],
-    [0.68, 2.08, 2],
-  ],
-} satisfies HomeChange & { type: 'ownGable' }
-
-// Keep each indentation of the footprint. The smaller edge beside each
-// principal front belongs to a two-storey flat wing on the party line.
-const link = {
-  eaves: 5.99,
-  roof: 'flat',
-  cover: 'felt:#79805e',
-  wall: 'brick:#c4b293',
-  trim: '#8f795d',
-  walls: {
-    left: {},
-    right: {},
-    front: { lower: [[0.5, 1.17, 1, 2.44, 1.67]], upper: [[0.5, 1.23, 1, 5.51, 1.75]] },
-    rear: { lower: [[0.5, 1.48, 1, 2.44, 2.31]], upper: [[0.5, 1.24, 1]] },
-  },
-} satisfies HomeChange['side']
-
-const paired = {
-  ...pitched,
-  depth: 10,
-  ridge: 8.5,
-  lower: [[0.685, 1.86, 2]],
-  upperWindows: [
-    [0.226, 1.22, 1],
-    [0.685, 1.86, 2],
-  ],
-  side: link,
-} satisfies HomeChange & { type: 'ownGable' }
-
-const roofTerrace = {
-  ...buff,
-  type: 'cubeTown',
-  eaves: 9.12,
-  ridge: 9.12,
-  parapet: 0.33,
-  depth: 10,
-  cover: 'felt:#757855',
-  overhang: 0.02,
-  side: { ...link, eaves: 6.12, cover: 'felt:#998973' },
-  lower: [[0.7, 1.7, 2]],
-  upperWindows: [
-    [0.235, 1.08, 1, 5.53, 1.74],
-    [0.7, 1.7, 2],
-  ],
-  patches: [
-    [0.24, 1.48, 0.14, 2.57, 'zinc:#956f46'],
-    [0.24, 1.17, 3.18, 5.62, 'zinc:#ac8860'],
-    [0.24, 1.17, 6.04, 8.43, 'zinc:#ac8860'],
-  ],
-} satisfies HomeChange & { type: 'cubeTown' }
+// composite. Built views are cited in milneHouses. Heights, widths of
+// openings and the combinations on unseen plots are estimates.
+// The small service building is left unmarked.
 
 const court = {
   wall: 'brick:#d3c1a4',
@@ -160,59 +51,63 @@ export default {
   homes: [
     // Milne north side, from the Ridgeway to the western arm of Ayrton.
     // The mapped cycleway ends 28 cm short of these paths. Carry just
-    // the paving another 35 cm, leaving the beds on the garden line.
-    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172892', 'R']] },
+    // the paving another 35 cm. Photographs of the finished street show
+    // gravel against the plinths and no hedges between doors.
+    { ...narrow, garden: 'open', edge: 3, crossing: 4.33, homes: [['w1463172892', 'L']] },
     {
       ...paired,
+      garden: 'open',
       crossing: 4.33,
       homes: [
         ['w1463172891', 'R', { edge: 7 }],
-        ['w1463172890', 'L', { edge: 1 }],
+        ['w1463172890', 'L', { edge: 1, walls: rightLight }],
         ['w1463172889', 'R', { edge: 7 }],
-        ['w1463172888', 'L', { edge: 1 }],
+        ['w1463172888', 'L', { edge: 1, walls: rightLight }],
       ],
     },
-    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172887', 'L']] },
+    { ...narrow, garden: 'open', edge: 3, crossing: 4.33, homes: [['w1463172887', 'R']] },
 
     // Two terraces either side of the pedestrian route to the green spine.
-    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1463172883', 'R']] },
+    { ...narrow, garden: 'open', edge: 3, crossing: 4.33, homes: [['w1463172883', 'L']] },
     {
       ...paired,
+      garden: 'open',
       crossing: 4.33,
       homes: [
         ['w1463172884', 'R', { edge: 7 }],
-        ['w1463172885', 'L', { edge: 1 }],
+        ['w1463172885', 'L', { edge: 1, walls: rightLight }],
         ['w1463172886', 'R', { edge: 7 }],
-        ['w1302322140', 'L', { edge: 1 }],
+        ['w1302322140', 'L', { edge: 1, walls: rightLight }],
         ['w1302322138', 'R', { edge: 7 }],
-        ['w1302322139', 'L', { edge: 1 }],
+        ['w1302322139', 'L', { edge: 1, walls: rightLight }],
       ],
     },
     {
       ...narrow,
+      garden: 'open',
       edge: 3,
-      garden: 'hedge',
       road: 'w906215730',
       footway: 2.2,
       crossing: 1.63,
       homes: [
-        ['w1302322141', 'L'],
-        ['w1302322142', 'R'],
+        ['w1302322141', 'R'],
+        ['w1302322142', 'L'],
       ],
     },
     {
       ...paired,
+      garden: 'open',
       crossing: 4.33,
       homes: [
         ['w1302322133', 'R', { edge: 7 }],
-        ['w1302322132', 'L', { edge: 1 }],
+        ['w1302322132', 'L', { edge: 1, walls: rightLight }],
         ['w1302322135', 'R', { edge: 7 }],
-        ['w1302322134', 'L', { edge: 1 }],
+        ['w1302322134', 'L', { edge: 1, walls: rightLight }],
         ['w1302322137', 'R', { edge: 7 }],
-        ['w1302322136', 'L', { edge: 1 }],
+        ['w1302322136', 'L', { edge: 1, walls: rightLight }],
       ],
     },
-    { ...narrow, edge: 3, crossing: 4.33, homes: [['w1302322143', 'L']] },
+    { ...narrow, garden: 'open', edge: 3, crossing: 4.33, homes: [['w1302322143', 'R']] },
 
     // At the bend the fronts continue along the path above Milne Gardens.
     {
@@ -234,9 +129,9 @@ export default {
       homes: [
         // The turn of the path leaves a wider verge at the first gate.
         ['w1302322144', 'R', { edge: 7, crossing: 1 }],
-        ['w1302322145', 'L', { edge: 1 }],
+        ['w1302322145', 'L', { edge: 1, walls: rightLight }],
         ['w1302322146', 'R', { edge: 7 }],
-        ['w1302322147', 'L', { edge: 1 }],
+        ['w1302322147', 'L', { edge: 1, walls: rightLight }],
       ],
     },
 
@@ -250,8 +145,8 @@ export default {
       road: 'w906215676',
       footway: 1.75,
       homes: [
-        ['w1463230894', 'R'],
-        ['w1463230895', 'L'],
+        ['w1463230894', 'R', { walls: rightLight }],
+        ['w1463230895', 'L', { walls: rightLight }],
         ['w1463230891', 'R'],
       ],
     },
@@ -262,13 +157,13 @@ export default {
       footway: 1.75,
       homes: [
         ['w1463230917', 'R', { edge: 3 }],
-        ['w1463230914', 'L', { edge: 5 }],
+        ['w1463230914', 'L', { edge: 5, walls: rightLight }],
         ['w1463230911', 'R', { edge: 3 }],
-        ['w1463230908', 'L', { edge: 5 }],
+        ['w1463230908', 'L', { edge: 5, walls: rightLight }],
         ['w1463230905', 'R', { edge: 3 }],
-        ['w1463230902', 'L', { edge: 5 }],
+        ['w1463230902', 'L', { edge: 5, walls: rightLight }],
         ['w1463230901', 'R', { edge: 3 }],
-        ['w1463230898', 'L', { edge: 5 }],
+        ['w1463230898', 'L', { edge: 5, walls: rightLight }],
       ],
     },
     {
@@ -278,13 +173,13 @@ export default {
       road: 'w906215676',
       footway: 1.75,
       homes: [
-        ['w1463230890', 'R'],
+        ['w1463230890', 'R', { walls: rightLight }],
         ['w1463230893', 'L'],
       ],
     },
 
     // Two short runs looking directly onto the Ridgeway. The walk to the
-    // rear parking court separates them. The far end is outside this study.
+    // rear parking court separates them. The northern end continues in w1370120814.
     {
       ...paired,
       road: 'w1458822967',
@@ -292,9 +187,9 @@ export default {
       footway: 2.2,
       crossing: 1.63,
       homes: [
-        ['w1463172920', 'L', { edge: 6 }],
+        ['w1463172920', 'L', { edge: 6, walls: rightLight }],
         ['w1463172917', 'R', { edge: 4 }],
-        ['w1463172914', 'L', { edge: 6 }],
+        ['w1463172914', 'L', { edge: 6, walls: rightLight }],
       ],
     },
     {
@@ -306,9 +201,9 @@ export default {
       homes: [
         // The Ridgeway bends away beside the walk to the rear court.
         ['w1463172911', 'R', { edge: 4, crossing: 1.08 }],
-        ['w1463172908', 'L', { edge: 6 }],
+        ['w1463172908', 'L', { edge: 6, walls: rightLight }],
         ['w1463172905', 'R', { edge: 4 }],
-        ['w1463172902', 'L', { edge: 6 }],
+        ['w1463172902', 'L', { edge: 6, walls: rightLight }],
       ],
     },
 
@@ -334,7 +229,7 @@ export default {
       crossing: 4.6,
       homes: [
         ['w1463172881', 'R', { edge: 7 }],
-        ['w1463172882', 'L', { edge: 1 }],
+        ['w1463172882', 'L', { edge: 1, walls: rightLight }],
       ],
     },
     {
@@ -342,15 +237,15 @@ export default {
       road: 'w906215734',
       homes: [
         ['w1463172879', 'R', { edge: 7 }],
-        ['w1463172880', 'L', { edge: 1 }],
+        ['w1463172880', 'L', { edge: 1, walls: rightLight }],
         ['w1463172877', 'R', { edge: 7 }],
-        ['w1463172878', 'L', { edge: 1 }],
+        ['w1463172878', 'L', { edge: 1, walls: rightLight }],
         ['w1302322131', 'R', { edge: 7 }],
-        ['w1302322130', 'L', { edge: 1, crossing: 4.52 }],
+        ['w1302322130', 'L', { edge: 1, crossing: 4.52, walls: rightLight }],
         ['w1302322129', 'R', { edge: 7 }],
-        ['w1302322128', 'L', { edge: 1 }],
+        ['w1302322128', 'L', { edge: 1, walls: rightLight }],
         ['w1302322127', 'R', { edge: 7 }],
-        ['w1302322126', 'L', { edge: 1 }],
+        ['w1302322126', 'L', { edge: 1, walls: rightLight }],
       ],
     },
     { ...paired, road: 'w1360908054', homes: [['w1302322125', 'R', { edge: 7, garden: 'paved' }]] },
@@ -442,9 +337,9 @@ export default {
       footway: 4.88,
       crossing: 4.61,
       homes: [
-        ['w1302322156', 'R'],
+        ['w1302322156', 'R', { walls: rightLight }],
         ['w1302322157', 'L'],
-        ['w1302322158', 'R'],
+        ['w1302322158', 'R', { walls: rightLight }],
         ['w1302322159', 'L'],
         ['w1302322160', 'R', { crossing: 4.34 }],
       ],
@@ -452,13 +347,14 @@ export default {
 
     // The eastern return, toward the cut through to Gildenhowe. The first
     // three gates meet the short shared walk in places/ayrtonApproach.
-    // Match the third gate separately as its house stands further back.
+    // The last 1.2 m of the paving is splayed. Carry the third path just
+    // 5 cm across its far corner, on the axis of the door in the link.
     {
       ...narrow,
       road: 'w1360908054',
       edge: 2,
       homes: [
-        ['w1302322112', 'R', { plot: 2.1, crossing: 4.48 }],
+        ['w1302322112', 'R', { plot: 2.1, crossing: 4.48, walls: rightLight }],
         ['w1302322114', 'L', { plot: 2.2, crossing: 4.55 }],
       ],
     },
@@ -466,10 +362,10 @@ export default {
       ...paired,
       road: 'w1360908054',
       homes: [
-        ['w1302322113', 'R', { edge: 4, plot: 2.2, crossing: 3.44 }],
-        ['w1302322115', 'L', { edge: 6 }],
+        ['w1302322113', 'R', { edge: 4, plot: 2.2, crossing: 1.75 }],
+        ['w1302322115', 'L', { edge: 6, walls: rightLight }],
         ['w1302322116', 'R', { edge: 4, crossing: 4.55 }],
-        ['w1302322117', 'L', { edge: 6 }],
+        ['w1302322117', 'L', { edge: 6, walls: rightLight }],
       ],
     },
     {
@@ -480,9 +376,9 @@ export default {
       crossing: 4.61,
       homes: [
         ['w1302322118', 'R', { edge: 4 }],
-        ['w1302322119', 'L', { edge: 6 }],
+        ['w1302322119', 'L', { edge: 6, walls: rightLight }],
         ['w1302322120', 'R', { edge: 4 }],
-        ['w1302322121', 'L', { edge: 6, plot: 2.65 }],
+        ['w1302322121', 'L', { edge: 6, plot: 2.65, walls: rightLight }],
       ],
     },
   ],
@@ -506,18 +402,41 @@ export default {
     ],
     // S2 folds around the raised court. Walls facing the podium have
     // dwelling windows above a closed base, with entrances on the outside.
+    // The fourth floor on the north-east side stands 7 m behind the parapet.
+    // See 21/04036/REM §10.138 and Bennett Construction views 28–30. Keep
+    // the upper roof and its solar panels clear of that terrace.
     [
       'w1463230882',
       'cityFlats',
       {
         ...court,
         front: 5,
-        eaves: 12.55,
-        ridge: 12.55,
-        floors: 4,
+        eaves: 9.06,
+        ridge: 9.06,
+        floors: 3,
+        parapet: 0.3,
+        cover: 'felt:#b7aea2',
+        plant: [
+          [53.62, 4.72, 2.17, 1.32, 0.62],
+          [51.09, 4.76, 0.88, 1.45, 0.53],
+        ],
+        top: {
+          back: 7,
+          keep: [0, 1, 2, 3, 4, 6, 7],
+          high: 3.49,
+          overhang: 0.09,
+          usual: ['FwF'],
+          walls: {
+            2: ['FRFwwRFFFwwRF'],
+            3: ['FwRFPwFJFRFPwFJRF'],
+            4: ['FPFF'],
+            5: ['FFwFFwFFFwFFFwFFwFFFwF'],
+            6: ['FRFPFFgFRFPFFgFRF'],
+          },
+        },
         bands: [
           [3.09, 0.17, 'brick:#dacdb7'],
-          [12.25, 0.14, 'brick:#b3a58d'],
+          [8.92, 0.14, 'brick:#b3a58d'],
         ],
         walls: {
           0: ['F', 'L'],
@@ -534,7 +453,6 @@ export default {
           5: ['...b....m....b.....b..', '...g....m....g.....g..'],
           6: ['...g..m...g..m...g.', '...b..m...b..m...b.'],
         },
-        solar: 22,
       },
     ],
     // A second stair and bronze roof storey mark the approach from the park.
