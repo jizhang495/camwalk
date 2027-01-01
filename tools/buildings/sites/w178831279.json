@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Northern pairs",
+      "address": "Winchmore Drive, Trumpington",
+      "source": "https://media.onthemarket.com/properties/15218892/1528751262/image-0-1024x1024.jpg",
+      "windows": "Two pairs stand at different depths. The tall white-framed windows over the green garage each have a small upper opening light. A charcoal garage door stands on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/15218892/1528751262/image-0-1024x1024.jpg",
+      "description": "Redmayne Arnold & Harris via OnTheMarket, undated. At No. 2 a green up-and-over door stands below two tall casements. The adjacent garage is charcoal, the next pair stands forward and a 20 mph repeater shares the street lamp."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/Jf_aUhRXPk6hVNF8gEGRSQ.pdf",
+      "description": "Redmayne Arnold & Harris sales particulars identify No. 2 as the terrace with the green garage. The property remains private."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=16",
+      "description": "The October 2025 draft conservation area appraisal, section 4.1, identifies the flat roofed, tile hung terraces and their integral garages. The 1 m height grid shows a different roof on the far side of the turning head."
+    }
+  ],
+  "issues": [
+    "The previous hipped pair had one dark doorway and continuous grass. The brochure and the Environment Agency one-metre grid support four flat-roofed fronts with a step between the pairs. The depth and rear glazing are estimates.",
+    "The lamp and repeater face the drive. The planted border and concrete drive widths are estimates. The estate agency board is temporary. No private entrance or garage opens."
+  ]
+}

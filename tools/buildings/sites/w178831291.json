@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "address": "28–30 High Street, Trumpington",
+      "name": "Tiled cottages",
+      "windows": "A brick course steps over the three sliding windows and door, and again over a blank bay. Four pale leaded casements sit under the dark gutter.",
+      "source": "https://commons.wikimedia.org/wiki/File:28_-_30,_High_St_-_geograph.org.uk_-_6531699.jpg"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:28_-_30,_High_St_-_geograph.org.uk_-_6531699.jpg",
+      "date": "2019-02-16",
+      "photographer": "N Chadwick",
+      "description": "Geograph 6531699. The pale stack, rendered upper gable, mature hedge and wide flint boundary dominate the walk from the south. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:28_and_30_High_Street,_Trumpington.jpg",
+      "date": "2016-09-18",
+      "photographer": "Whn64",
+      "description": "The earlier view from across the road shows two stacks, a stepped band, three shallow arches, the filled bay, four upper casements and a single door on this frontage. CC BY-SA 4.0 via Wikimedia Commons."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=18",
+      "description": "The October 2025 draft appraisal, section 4.3.9, identifies No. 30 by its red brick, tiled roof, sliding ground windows and leaded upper lights."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1099182",
+      "description": "Historic England records Nos. 28 and 30 together and dates the enlargement and roof work to the eighteenth century. The mid-level band rises over the openings."
+    }
+  ],
+  "issues": [
+    "The earlier pale brick house had six identical bays and no hedge or end stack. The dated photographs show the pale external flue on a rendered gable, weathered red brick and the taller internal stack. Environment Agency one-metre data supplies the asymmetric roof profile and approximate return.",
+    "The street door and garden gate stay closed. No private rooms are modelled. The exact rear roof, gable light, hedge depth and the positions of the flint panels are estimates. The older front view is across the playable boundary."
+  ]
+}

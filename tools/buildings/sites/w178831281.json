@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Five houses by the bend",
+      "address": "Winchmore Drive, Trumpington",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=9",
+      "windows": "Pale brick piers divide the dark hanging tiles. Two rows of tall white casements sit above a continuous band of garage lintels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=9",
+      "description": "The October 2025 draft conservation area appraisal reproduces an undated photograph of the five houses. It shows tile hanging, pale brick piers, white lintels, altered windows and a tall hedge at the north corner."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=17",
+      "description": "Cambridge City Council, 2010 conservation area appraisal, printed page 13. This older photograph shows a dark central garage door. The more recent appraisal shows a light door and altered glazing."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg",
+      "photographer": "Howard Slatter",
+      "description": "Howard Slatter, Trumpington Local History Group, September 2023. The south end has seven stepped parapets, two tiers of tall windows, a glazed panel in place of the first garage and a white seat. Five more fronts stand beyond the turn."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=16",
+      "description": "The October 2025 draft conservation area appraisal, section 4.1, identifies the flat roofed, tile hung terraces and their integral garages. The 1 m height grid shows a different roof on the far side of the turning head."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:24_and_26_High_Street,_Trumpington.jpg",
+      "photographer": "Whn64",
+      "date": "2016-09-18",
+      "description": "Whn64, CC BY-SA 4.0 via Wikimedia Commons. A pale brick pier, a white parapet and a dark tile field appear just beyond the thatched cottages at the right edge of this older High Street view. The five-house frontage is clearer in the later council appraisal."
+    }
+  ],
+  "issues": [
+    "The previous brick block had a single entrance, horizontal glazing and a continuous lawn. The council photograph and the Environment Agency one-metre heights support five bays, a flat roof and shallow paved drives. The small returns and rear windows are estimates.",
+    "The 2010 photograph helps locate the middle house. The later frontage takes precedence for the garage colour and lower windows. The hedge, car positions and details behind the garages are estimates. All doors stay private."
+  ]
+}

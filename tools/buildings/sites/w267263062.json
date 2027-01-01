@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "address": "26 High Street, Trumpington",
+      "name": "Thatched cottage",
+      "windows": "The ochre plinth beneath three leaded windows stops at a south gable. Two of the three attic windows sit over this half. The flint wall carries a high wooden screen.",
+      "source": "https://commons.wikimedia.org/wiki/File:24_-_26,_High_St_-_geograph.org.uk_-_6531700.jpg"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:24_-_26,_High_St_-_geograph.org.uk_-_6531700.jpg",
+      "date": "2019-02-16",
+      "photographer": "N Chadwick",
+      "description": "Geograph 6531700. The red brick gable, flint wall with tall timber screening, projecting end roof, ochre plinth and continuous thatch come into view walking north. CC BY-SA 2.0 via Geograph and Wikimedia Commons."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:24_and_26_High_Street,_Trumpington.jpg",
+      "date": "2016-09-18",
+      "photographer": "Whn64",
+      "description": "The earlier view across High Street shows five ground casements, three curved dormers, the blue door marked 24 and the rendered outshut at the north end. CC BY-SA 4.0 via Wikimedia Commons."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=18",
+      "description": "The October 2025 draft conservation appraisal, section 4.3.8, places three low thatched red brick cottages beside the street."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1126196",
+      "description": "Historic England identifies Nos. 24 and 26 as a house dating to about 1700, probably divided later. It records leaded casements, brick band and three dormers."
+    }
+  ],
+  "issues": [
+    "The old two-storey gault front and its green door stood back from the pavement. The photographs show three low windows on this half. The blue door belongs to No. 24. Access behind the screen stays private.",
+    "The 2019 approach, the earlier front view from beyond the playable limit and Environment Agency one-metre heights set the thatch profile and end stack. The division between the two homes, upper panes, fence heights and extent of the tiled lean-to are estimates. The mapped kerb remains clear."
+  ]
+}
