@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { collegeArms } from './darwinArms'
 import { edge, strip } from './darwinCollege'
 
 // The exposed bridge end has scattered grey and dark buff headers but
@@ -17,64 +18,6 @@ function courses(k: Kit, l: number, r: number, base: number, left: number, right
   const top = left < 1 ? 1.29 : 1.75
   if (right > base) k.tri([l, base, 0], [r, base, 0], [r, right, 0], stock, undefined, [bottom, bottom, top])
   if (left > base) k.tri([l, base, 0], [r, right, 0], [l, left, 0], stock, undefined, [bottom, top, top])
-}
-
-// The small polychrome relief is read from Geograph 6433827. The two
-// halves, gold edge, helmet, folded mantling and scroll are distinct.
-// Fine charges and the lettering on the ribbon are indistinct.
-function collegeArms(k: Kit) {
-  const gilt = '#dbb360'
-  const red = '#ae3940'
-  const blue = '#3266ac'
-  const silver = '#cdced2'
-  const edge = '#ad915e'
-  function face(z: number, finish: string, ...p: Vec2[]) {
-    for (let i = 2; i < p.length; i++) {
-      const a = p[0],
-        b = p[i - 1],
-        c = p[i]
-      k.tri([a[0], a[1], z], [b[0], b[1], z], [c[0], c[1], z], finish)
-    }
-  }
-  for (const s of [-1, 1]) {
-    // Curl each mantle out around the helmet and down behind the rim.
-    for (let i = 0; i < 3; i++) {
-      const x = s * (0.24 + 0.02 * i),
-        y = 0.31 - 0.18 * i
-      k.rod(0, y - 0.115, 0.019, x, y, 0.019, 0.034, blue, 5)
-      k.rod(x, y, 0.019, x + s * 0.035, y - 0.111, 0.017, 0.025, gilt, 5)
-      k.rod(x * 0.69, y - 0.018, 0.046, x, y + 0.023, 0.034, 0.019, i ? silver : red, 4)
-    }
-    k.box(s * 0.101, -0.396, 0.014, 0.22, 0.079, 0.03, edge, 0, 0, s * 0.242)
-    k.box(s * 0.101, -0.39, 0.032, 0.21, 0.056, 0.017, gilt, 0, 0, s * 0.242)
-  }
-  k.cyl(0, 0.26, 0.006, 0.089, 0.116, 0.24, '#828486', 8)
-  for (let i = -2; i <= 2; i++) k.box(i * 0.033, 0.29, 0.104 - i * i * 0.006, 0.014, 0.086, 0.025, silver)
-  k.rod(-0.084, 0.393, 0.031, 0.084, 0.393, 0.031, 0.026, gilt, 6)
-  const outline: Vec2[] = [
-    [-0.195, 0.121],
-    [-0.181, -0.182],
-    [-0.12, -0.282],
-    [0, -0.369],
-    [0.12, -0.282],
-    [0.181, -0.182],
-    [0.195, 0.121],
-  ]
-  for (let i = 0; i < outline.length; i++) {
-    const a = outline[i],
-      b = outline[(i + 1) % outline.length]
-    k.tri([...a, 0], [...b, 0], [...b, 0.052], edge)
-    k.tri([...a, 0], [...b, 0.052], [...a, 0.052], edge)
-  }
-  face(0.052, gilt, ...outline)
-  face(0.057, silver, [-0.171, 0.095], [-0.158, -0.171], [-0.104, -0.26], [0, -0.334], [0, 0.095])
-  face(0.061, red, [-0.17, 0.087], [-0.168, 0.015], [0, -0.195], [0, -0.12])
-  for (let i = 0; i < 3; i++)
-    k.cyl(-0.134 + i * 0.051, 0.003 - i * 0.062, 0.065, 0.014, 0.014, 0.009, gilt, 6, Math.PI / 2)
-  face(0.057, blue, [0, 0.095], [0, -0.334], [0.104, -0.26], [0.158, -0.171], [0.171, 0.095])
-  face(0.061, red, [0, -0.112], [0, -0.334], [0.104, -0.26], [0.158, -0.171], [0.162, -0.083])
-  k.rod(0.075, -0.272, 0.068, 0.075, 0.07, 0.068, 0.015, gilt, 5)
-  for (const side of [-1, 1]) k.rod(0.075, -0.047, 0.068, 0.075 + side * 0.056, 0.044, 0.068, 0.014, gilt, 5)
 }
 
 function serviceOpening(k: Kit, x: number, door: boolean) {

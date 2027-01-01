@@ -1,7 +1,22 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { masonry, opening, panel, sash, trim, type Opening } from './botolphMasonry'
-import { between, downpipe, edge, gault, iron, lead, light, pitch, slate, stone, wall } from './darwinCollege'
+import { at, sheet, stroke, masonry, opening, panel, sash, trim, type Opening } from './botolphMasonry'
+import {
+  arch,
+  between,
+  downpipe,
+  edge,
+  gault,
+  iron,
+  lead,
+  light,
+  pitch,
+  slate,
+  stone,
+  wall,
+} from './darwinCollege'
+import { columns, depth } from '../regional/places/plans/hermitageVeranda'
+import { hermitageWisteria } from './hermitageWisteria'
 import type { BuildingDetail } from './types'
 
 // The Hermitage. Historic England 1320391 and the Silver Street survey
@@ -11,12 +26,14 @@ const high = 10.42
 const lintel = 'stock:#ab9b83'
 const later = 'stock:#c3b79e'
 
-function course(k: Kit, w: number, top: number, openings: Opening[], brick: string) {
+function course(k: Kit, w: number, top: number, openings: Opening[], brick: string, bow = false) {
   masonry(k, w, -0.46, top, brick, openings)
   for (const o of openings) {
     sash(k, o, o.head > 4 ? '#55616b' : '#424e53')
-    k.box(o.x, o.head + 0.135, 0.012, o.w + 0.16, 0.255, 0.056, lintel)
+    if (bow) arch(k, o.x, o.head - 0.036, o.w, 0.072, 0.19)
+    else k.box(o.x, o.head + 0.135, 0.012, o.w + 0.16, 0.255, 0.056, lintel)
   }
+  if (bow) return
   k.box(0, top - 0.054, 0.041, w + 0.036, 0.162, 0.323, stone)
   k.box(0, top, 0.139, w + 0.084, 0.098, 0.119, iron)
 }
@@ -78,6 +95,41 @@ function front(k: Kit, w: number, west: boolean) {
   }
 }
 
+// The footprint turns in short chords. The pale underside and dark gutter
+// continue smoothly over the corners of the bow, under a single conical roof.
+function bowRoof(k: Kit, centre: Vec2, west: Vec2) {
+  const start = Math.atan2(west[1] - centre[1], west[0] - centre[0])
+  const point = (i: number, r: number): Vec2 => [
+    centre[0] + r * Math.cos(start - (i * Math.PI) / 24),
+    centre[1] + r * Math.sin(start - (i * Math.PI) / 24),
+  ]
+  const bottom = low - 0.171
+  for (let i = 0; i < 24; i++) {
+    const a = point(i, 3.99),
+      b = point(i + 1, 3.99)
+    pitch(k, a, b, low, centre, centre, 9.034, slate)
+    sheet(k, at(point(i, 2.88), bottom), at(point(i + 1, 2.88), bottom), at(b, bottom), at(a, bottom), trim)
+    sheet(k, at(a, bottom), at(b, bottom), at(b, low - 0.103), at(a, low - 0.103), trim)
+    sheet(k, at(a, low - 0.103), at(b, low - 0.103), at(b, low), at(a, low), iron)
+  }
+}
+
+// Four iron supports with winding cast vines and carved feet (HE 1320391).
+function verandaPost(k: Kit, x: number, z: number, head: number) {
+  k.box(x, 0.316, z, 0.244, 0.787, 0.244, stone)
+  k.box(x, 0.71, z, 0.273, 0.072, 0.273, stone)
+  k.cyl(x, (0.727 + head) / 2, z, 0.053, 0.068, head - 0.727, iron, 7)
+  k.cyl(x, 0.822, z, 0.076, 0.105, 0.159, iron, 7)
+  k.cyl(x, head - 0.098, z, 0.113, 0.062, 0.196, iron, 7)
+  for (let i = 0; i < 10; i++) {
+    const y = 0.914 + ((head - 1.19) * i) / 10
+    const next = y + (head - 1.19) * 0.1
+    const r = (i % 2) * 2 - 1
+    stroke(k, x + 0.057 * r, y, x - 0.057 * r, next, z + 0.066, 0.024, iron)
+    stroke(k, x + 0.057 * r, y, x + 0.11 * r, y + 0.09, z + 0.064, 0.034, iron)
+  }
+}
+
 function garden(k: Kit, w: number) {
   const holes = [-4.71, -1.856, 1.844, 4.438].map((x) => opening(x, 1.179, 5.08, 6.9))
   holes.push(opening(1.976, 1.302, 0.724, 3.269), opening(4.481, 1.316, 0.724, 3.269))
@@ -89,15 +141,13 @@ function garden(k: Kit, w: number) {
   k.at(0, 0, 0.098, 0, () => light(k, -1.326, 1.519, 1.639, 2.303, 4, 4))
   k.box(-1.326, 1.477, 0.177, 0.093, 2.567, 0.091, trim)
   k.box(-1.326, 0.096, 0.092, 2.077, 0.142, 0.286, stone)
-  // Keep the ironwork tight to the wall. Carry only the roof and braces
-  // out over the garden path, which has no individual column solids.
+  // The four feet share the garden plan. The first stands inside the bend of w143469266.
   k.box(3.005, 3.794, 0.643, 6.754, 0.151, 1.479, slate, 0.251)
   k.box(3.005, 3.592, 1.297, 6.803, 0.127, 0.136, iron)
-  for (const x of [-0.198, 0.856, 3.225, 5.971]) {
-    k.cyl(x, 1.918, 0.154, 0.053, 0.068, 3.62, iron, 7)
-    k.box(x, 0.389, 0.121, 0.236, 0.641, 0.244, stone)
+  for (const x of columns) {
+    verandaPost(k, x, depth, 3.57)
     k.box(x, 3.621, 0.682, 0.083, 0.117, 1.205, iron)
-    k.rod(x, 2.887, 0.153, x, 3.605, 1.176, 0.044, iron, 5)
+    k.rod(x, 2.97, depth, x, 3.65, 0.57, 0.041, iron, 5)
   }
 }
 
@@ -154,11 +204,12 @@ export default {
         const lights = [6, 7, 9].includes(i)
           ? [opening(0, 1.123, 0.824, 3.323), opening(0, 1.122, 4.828, 6.994)]
           : []
-        course(k, w, low, lights, gault)
+        course(k, w, low, lights, gault, true)
+        if (i === 7) k.at(-w / 2, 0, 0, 0, () => hermitageWisteria(k))
         k.box(0, 3.881, 0.026, w + 0.055, 0.114, 0.151, stone)
       })
-      pitch(k, p[i], p[i + 1], low, bow, bow, 9.034, slate)
     }
+    bowRoof(k, bow, p[5])
     edge(k, p[12], p[13], (w) =>
       course(k, w, low, [opening(0.187, 1.241, 0.752, 3.277), opening(0.187, 1.223, 5.016, 6.966)], gault)
     )

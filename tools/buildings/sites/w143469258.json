@@ -1,4 +1,9 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Newnham Grange",
@@ -14,7 +19,12 @@
     {
       "name": "Former service wing",
       "source": "https://www.geograph.org.uk/photo/6493065",
-      "windows": "John Sutton’s street view of 31 May 2020 shows the step in the parapet east of the main house, lower upper sashes with pale heads and dormers above."
+      "windows": "John Sutton’s street view of 31 May 2020 shows the step in the parapet east of the main house, lower upper sashes with pale heads and dormers above. A low iron rail on a pale plinth follows the street in front of the three clipped standards. The lantern and stonework above the main entrance are now exposed."
+    },
+    {
+      "name": "Entrance railings and cants",
+      "source": "https://www.geograph.org.uk/photo/1131555",
+      "windows": "Sebastian Ballard’s view of 27 December 2008 documents iron bars between the cants, a recessed doorway and high narrow lights. It provides historical context for the planting. The later photograph of May 2020 takes precedence for the cut-back climber and shaped shrubs."
     },
     {
       "name": "Garden veranda",
@@ -29,6 +39,8 @@
   ],
   "issues": [
     "One mapped building includes the house, service wing and later extension. Their internal divisions, parapet and dormer depths, stack heights, obscured return windows and balcony projection are estimated from photographs and the surveyed roof envelope.",
-    "The garden bow is faceted. Steps recess into the house to keep the pavement clear. The door colour follows the 2006 close view. Plaques have no lettering."
-  ]
+    "The garden bow is faceted. Steps recess into the house to keep the pavement clear. The door colour follows the 2006 close view. Plaques have no lettering.",
+    "The height and depth of the Silver Street shrubs and the lines of the railings are estimates. The long bed tapers beside the footway. Keep both sides of the private steps clear. The College’s 2026 works diary describes glazing upgrades. No temporary barriers or conjectural changes to the sash pattern are shown. https://www.darwin.cam.ac.uk/construction-and-degasification-plans/"
+  ],
+  "lastVerified": "2027-01-01"
 }
