@@ -144,7 +144,8 @@ export default {
                   [0.836, 1.12, 2],
                 ],
                 lower: [[0.85, 0.62, 1, 2.09, 0.81]],
-                fences: [['fence', [0.01, 9.63], [1.36, 9.63], 1.77, '#786859']],
+                // Leave room to step out and turn before the private gate.
+                fences: [['fence', [0.01, 10.51], [1.36, 10.51], 1.77, '#786859']],
               },
             },
           },
