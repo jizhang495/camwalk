@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lammas Field, No. 14",
+      "address": "14 Lammas Field, Newnham, Cambridge CB3 9HX",
+      "source": "https://www.openstreetmap.org/way/193303790",
+      "windows": "The entrance is opposite No. 17. The western bedroom wall joins No. 8, while the garden lies on the east side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, cover photograph. The eastern group provides a comparison for the intersecting roofs, door and window finishes and enclosed gardens. The photograph is undated."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/qmdhk1wj/south-newnham-evidence-base-for-development-policies.pdf#page=46",
+      "description": "South Newnham Neighbourhood Plan evidence base, March 2024, pages 26 and 46. Records the courtyard gardens, single-storey homes on the former hockey pitch and a pedestrian route to the Driftway."
+    }
+  ],
+  "issues": [
+    "The previous two-storey elevations obscured the scale of the pedestrian passage. The 2022 Environment Agency 1 m survey, tile TL4055, places the main ridge near 4.6 m with lower cross wings.",
+    "Only the tip of the wing and part of the garden appear at the left edge of the aerial. The entrance details and rooflights are estimates.",
+    "The entrance and gate stay closed. Individual finishes and garden details are estimates."
+  ]
+}

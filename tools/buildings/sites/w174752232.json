@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lammas Field, terrace on the Driftway path",
+      "source": "https://www.openstreetmap.org/way/174752232",
+      "windows": "The north side has low eaves, small white casements and a larger pair of lights between porches. Each narrow porch has dark posts, a shallow canopy and open rails."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=10",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013, PDF page 10. Lammas Field photograph and description of single-storey homes with private courtyard gardens and pedestrian paths on the former hockey field."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68149/Appendix%201%20-%20South%20Newnham%20NP%20-%20Made%20Version%20-%20Feb%202025.pdf#page=44",
+      "description": "South Newnham Neighbourhood Plan, February 2025, page 44. A4 is the through route between the Driftway and Lammas Field."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, cover photograph. The pitched roof and small light at the right edge belong to the terrace. The private garden view on page 4 shows the flues and upper slope from ground level. The photographs are undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/209786206",
+      "description": "OpenStreetMap contributors. The footway follows the front of the terrace, with a bend beside Lammas Court."
+    }
+  ],
+  "issues": [
+    "The previous terrace had two equal bands of sash windows on both sides. The path photograph shows a single low elevation with individual doors and black railings around the thresholds.",
+    "The Environment Agency 2022 height survey, TL4055, shows an asymmetric slope reaching about 6.7 m. Low garden returns on the south side have two gaps opposite the approaches to the bungalows. The mapped house footprint stays closed.",
+    "The camera station is uncertain because the porches repeat. The number of bays, colours behind the nearest porches, lane-facing openings, garden partitions and planting are estimates. The through path remains open."
+  ]
+}
