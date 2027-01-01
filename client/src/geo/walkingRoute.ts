@@ -1011,7 +1011,10 @@ function grid() {
       continue
     // The 80 cm gate at Ditton Meadows and the dogleg between the
     // maisonettes at Lisa Court are both narrower than a grid cell.
-    if (f.id === 'w1190510314' || f.id === 'w781135434') {
+    // The staggered Castle Street refuge also runs diagonally between
+    // two railings. Follow the surveyed crossing rather than rounding
+    // each end to a cell on the opposite side of a rail.
+    if (f.id === 'w1190510314' || f.id === 'w781135434' || f.id === 'w1032682170') {
       graph.guide(f.points)
       continue
     }
