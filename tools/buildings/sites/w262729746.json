@@ -1,0 +1,40 @@
+{
+  "references": [
+    {
+      "url": "https://alliaworkspace.co.uk/wp-content/uploads/2022/06/Untitled-design-5-1.jpg",
+      "description": "Allia, expansion announcement, June 2022. The left photograph shows the ribbed workshop, canopy and projecting office wing. The adjoining interior visualisation and possible digital signage are excluded."
+    },
+    {
+      "url": "https://www.cambridgenetwork.co.uk/news/introducing-allias-cambridge-campus",
+      "description": "Cambridge Network, June 2022. The purchase brought the adjacent Low Carbon Centre into the Allia campus. Its former teaching wing and lower workshop are distinct from the older SmartLIFE facility elsewhere at the college."
+    },
+    {
+      "url": "https://www.cambridgeahead.co.uk/wp-content/uploads/2025/04/22-11-allia-cambridge-campus-new-building-official-opening-final.pdf#page=1",
+      "description": "Allia, 11 November 2022. The official opening notice identifies Building 2 as the former SmartLIFE Low Carbon Centre, refurbished by COEL, with the new conference suite upstairs."
+    },
+    {
+      "url": "https://alliaworkspace.co.uk/cambridge/",
+      "description": "Allia Workspace, Cambridge campus. The operator confirms a two-building site with offices, conferencing, coworking, a café and a sun terrace."
+    },
+    {
+      "url": "https://www.newsteelconstruction.com/wp/smart-building-aims-for-excellence/",
+      "description": "New Steel Construction, June 2011. The original SmartLIFE project description documents three storeys beside a lower workshop with north lights, horizontal glazing and narrow windows."
+    },
+    {
+      "url": "https://www.camsight.org.uk/news/our-new-home-at-the-allia-future-business-centre",
+      "description": "Cam Sight, guidance for visitors to the centre. The walking and parking directions identify the path to Building 1, registration at reception, seating and café."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The former teaching wing and workshop remain distinct in the Environment Agency TL4560 returns. The mapped outline and heights around 11.5 m and 7.5 m inform the two rooflines. Exact sawtooth spacing, side windows, materials and canopy projection are estimates.",
+    "The photographic comparison uses only the left part of the 2022 composite. It supports the structural elements. The former SmartLIFE markings and uncertain newer branding are omitted.",
+    "The workshop, conference suite and private offices stay closed. The arrival court and footways remain open.",
+    "The service court and entrance posts are approximate. The car and short posts sit outside both service routes."
+  ]
+}
