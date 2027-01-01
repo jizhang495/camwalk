@@ -21,7 +21,7 @@ export const screens = [
 
 export default {
   homes: ['w1058191903'],
-  bounds: [1712, 2748, 1777, 2798],
+  bounds: [1712, 2758, 1777, 2798],
   trees: [
     [...villa(7, 9.72), 16.2, 15.1],
     [...villa(-2.32, 4.61), 13.34, 12.45],

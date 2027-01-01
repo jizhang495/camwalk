@@ -64,7 +64,7 @@ export const courts: Yard = {
 }
 const { walls, solids } = guards(courts)
 export default {
-  bounds: [129, 2008, 229, 2206],
+  bounds: [129, 2008, 223, 2202],
   homes: ['w171554475', 'w1280120213'],
   walls: [...walls, ['timber-gate', gate, 0.22, 1.32], ['garage-gate', sideGate, 0.22, 1.22]],
   solids: [

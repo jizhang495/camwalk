@@ -21,7 +21,7 @@ export const screen = [at(-4.1, 3.9), at(-4.3, -1.8), at(-3.87, -5.4), at(-4.35,
 export const bins = [at(-0.4, -0.49), at(-0.4, -1.21), at(-2.1, -7.6)]
 
 export default {
-  bounds: [-1175, -858, -1143, -825],
+  bounds: [-1175, -855, -1143, -823],
   homes: ['w169843788'],
   trees: [[...at(-4.86, 1.42), 5.45, 3.97]],
   walls: [

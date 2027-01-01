@@ -15,7 +15,7 @@ export const beds = [-8.91, 8.91]
 export const railings = [-3.16, -1.18, 1.18, 3.16]
 
 export default {
-  bounds: [-1773, -947, -1630, -845],
+  bounds: [-1773, -936, -1630, -845],
   ways: ['w1236576001'],
   solids: [
     ...piers.map((x, i): [string, Corners, number] => [

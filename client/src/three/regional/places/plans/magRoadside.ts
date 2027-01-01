@@ -99,7 +99,7 @@ const corner: Vec2[] = [
 const north: Vec2[] = [corner.at(-1)!, [-519, -747.1], [-550.6, -754.8], [-561.9, -757.6], [-574, -761.4]]
 
 export default {
-  bounds: [-575, -768, -394, -668],
+  bounds: [-575, -763, -394, -668],
   ways: ['w3373129', 'w1065951994'],
   walls: [
     ['south', south, 1.17, 2.4],

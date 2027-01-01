@@ -56,7 +56,7 @@ for (const { id, u, v, left, depth } of row) {
 }
 stores.forEach((p, i) => solids.push(['cycles-' + i, plot(p, yaw, 1.75, 2.42), 1.62]))
 export default {
-  bounds: [-48, 2508, -11, 2538],
+  bounds: [-48, 2508, -20, 2534],
   homes: row.map((h) => h.id),
   solids,
   walls: rails.map((line, i) => ['wall-' + i, line, 0.25, 1.18]),

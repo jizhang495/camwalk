@@ -37,7 +37,7 @@ export const slope = [
 
 // Forecourt of Westfield House and the chapel entrance.
 export default {
-  bounds: [-600, -1269, -532, -1218],
+  bounds: [-600, -1269, -535, -1218],
   walls: [
     ['fence-left', fence[0], 0.12, 1.34],
     ['fence-right', fence[1], 0.12, 1.34],

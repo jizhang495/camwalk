@@ -9,7 +9,7 @@ export const copse = [on(100.2, 61.3), on(98.9, 54.6), on(97.5, 42.3)]
 export const station = [on(70.7, -18.8), on(70.4, -13.2), cornerHedge[0]]
 
 export default {
-  bounds: [-1908, -2291, -1856, -2197],
+  bounds: [-1901, -2286, -1864, -2200],
   // Lower growth below the existing large crowns. Depth and spread estimated
   // from Geograph 5151517, 1849562 and the Environment Agency 1 m composite.
   trees: [

@@ -186,7 +186,7 @@ const post = ([u, v]: Post, i: number): NonNullable<PlacePlan['solids']>[number]
 }
 
 export default {
-  bounds: [-1681, -2131, -1453, -1925],
+  bounds: [-1681, -2127, -1456, -1929],
   ways,
   unraised: ways,
   // Drop both Whitehouse Lane pavements through crossing n9514692012.

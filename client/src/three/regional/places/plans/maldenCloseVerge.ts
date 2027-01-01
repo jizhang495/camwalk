@@ -124,7 +124,7 @@ export const garden: Yard = {
 
 const { solids, walls } = guards(garden)
 export default {
-  bounds: [2952, -980, 3008, -936],
+  bounds: [2952, -980, 2999, -936],
   walls,
   solids: [
     ...solids,

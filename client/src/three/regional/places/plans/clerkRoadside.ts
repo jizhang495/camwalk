@@ -34,7 +34,7 @@ const post = (name: string, [x, z]: Post, h: number, r = 0.08): Solid => [
 const ways = ['w241704360', 'w241704362', 'w135602857']
 
 export default {
-  bounds: [-1726, -986, -1495, -862],
+  bounds: [-1728, -980, -1495, -862],
   // The two westbound ways and the one eastbound way overlap before
   // merging at w44143174. Keep each kerb flush with its mapped path.
   ways,

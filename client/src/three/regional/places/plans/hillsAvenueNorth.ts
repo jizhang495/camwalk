@@ -41,7 +41,7 @@ export const fencing = [
 
 export default {
   homes: ['w172152119', 'w212737164'],
-  bounds: [1414, 2071, 1565, 2295],
+  bounds: [1424, 2078, 1562, 2295],
   trees: [
     // Break up the planting around the western garden drives. The smaller
     // trees and walls on the plots themselves are in the adjoining plans.

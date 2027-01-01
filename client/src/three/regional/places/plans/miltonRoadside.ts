@@ -24,7 +24,7 @@ export const gardens = [
 ]
 
 export default {
-  bounds: [1608, -2421, 1667, -2363],
+  bounds: [1619, -2421, 1667, -2363],
   walls: [['citygate-border', border, 0.752, 0.352]],
   trees: [
     [...f(31.66, 5.96), 5.62, 3.38],

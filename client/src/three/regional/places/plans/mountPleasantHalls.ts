@@ -162,7 +162,7 @@ const trees: NonNullable<PlacePlan['trees']> = [[...sapling, 5.66, 3.48]]
 youngTrees.forEach((p, i) => trees.push([...p, 5.22 + (i % 3) * 0.59, 2.42 + (i % 4) * 0.37]))
 
 export default {
-  bounds: [-526, -1118, -439, -1019],
+  bounds: [-526, -1121, -439, -1019],
   walls,
   solids,
   trees,

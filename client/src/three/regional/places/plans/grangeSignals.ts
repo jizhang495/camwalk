@@ -39,7 +39,7 @@ export const reflectors: Vec2[] = [
 ]
 export const markers = [at(-11.8, 0), at(-5.28, 0.1)]
 export default {
-  bounds: [-770, -817, -588, -739],
+  bounds: [-770, -817, -596, -752],
   solids: [
     ...solids.posts(
       'signal',
