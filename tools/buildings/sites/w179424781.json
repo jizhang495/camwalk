@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Five houses south of the long footpath",
+      "address": "Sladwell Close, Grantchester",
+      "source": "https://www.scambs.gov.uk/media/8808/grantchester-housing-needs-survey-results-report-2015-09-public1.pdf#page=8",
+      "windows": "The doors face the footpath across lawns of decreasing depth. A shallow canopy sits below each pair of short bedroom windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.scambs.gov.uk/media/8808/grantchester-housing-needs-survey-results-report-2015-09-public1.pdf#page=8",
+      "description": "Cambridgeshire ACRE, Grantchester Housing Need Survey, September 2015, p. 8. The two Rightmove examples distinguish the terraced house sold in August 2014 from a two-bedroom end terrace offered in 2015. These homes are on the same close. The examples inform the treatment of this less visible row."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The north-facing row is 42.35 m long with a ridge about 6.61 m above ground. Five address points set the spacing of the houses."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39np",
+      "description": "A group of five sites faces the south side of the long path."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "Colin Bass, Stulp Field Road archive, images 9940–9943. The earlier forms of the brick houses, slab canopies and chimneys provide local comparisons. The exact doors and gardens may have changed."
+    }
+  ],
+  "issues": [
+    "The existing garage projects west of its surveyed roof. The east bay is shortened to retain its garage access and a clear gap. Window positions, garden boundaries and porches are estimates from neighbouring houses.",
+    "These are private homes with closed entrances."
+  ]
+}

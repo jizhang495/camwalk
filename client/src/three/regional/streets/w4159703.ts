@@ -167,6 +167,15 @@ export default {
     [5, 1, 'asphalt:#79726b'],
     [6, -1, 'asphalt:#817568'],
     [6, 1, 'asphalt:#807668'],
+    // The tarmac walk runs behind the grassy kerb at Sladwell Close.
+    // https://www.onthemarket.com/details/16832257/
+    [8, 1, 'grass:#86904e'],
+    [9, 1, 'grass:#889554'],
+  ],
+  // Illustrative occupancy of the eastern kerb, clear of all four paths.
+  parking: [
+    [7, 10.73, -1.801, 0, true],
+    [8, 9.1, -1.795, 4, true],
   ],
   posts: [
     [1, 1, 10.873, 'lamp', 0.242, 5.45],

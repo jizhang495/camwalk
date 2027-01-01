@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Four houses across from the Sladwell footpath",
+      "address": "Stulpfield Road, Grantchester",
+      "source": "https://www.onthemarket.com/details/16832257/",
+      "windows": "The row seen beyond the Sladwell corner has four two-storey homes. White frames, shallow canopies and individual paths follow the local pattern."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16832257/",
+      "description": "Bidwells, Cambridge, undated. The view north along Stulpfield Road shows the gables and red brick sides of the opposite rows, a grass verge between asphalt paths and cars on the eastern kerb."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The west-facing terrace has a continuous roof about 33.85 m long. The 6.48 m ridge and four address points distinguish this group from the roof behind."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nl",
+      "description": "Four points locate the homes on this section of Stulpfield Road."
+    },
+    {
+      "url": "https://www.michellebullivant.com/cambridgeshirehistory/stulpfield-road-grantchester",
+      "description": "Colin Bass, Stulp Field Road archive, images 9940–9943. The earlier forms of the brick houses, slab canopies and chimneys provide local comparisons. The exact doors and gardens may have changed."
+    }
+  ],
+  "issues": [
+    "The terrace is distant in the corner view. The glazing, porches and planting are estimates. The parked cars illustrate the occupied kerb without assigning them to particular houses.",
+    "These are private homes with closed entrances."
+  ]
+}

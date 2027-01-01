@@ -1,0 +1,62 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The stepped row above Sladwell Close",
+      "address": "Sladwell Close, Grantchester",
+      "source": "https://www.onthemarket.com/details/16832257/",
+      "windows": "Brown casements flank an open brick porch with a boarded gable. A low garden wall with pierced inserts returns across the front. The adjoining house has a wide entrance wing with two rooflights."
+    },
+    {
+      "name": "The neighbouring house from its back garden",
+      "address": "4 Sladwell Close, Grantchester",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/K6P3k9tn_UGlM6Oj9ZBkVA.pdf#page=1",
+      "windows": "Five dark folding door panels span the dining room. The upper cross gable has two white casements. The shorter return beside it has its own window and a metal flue."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16832257/",
+      "description": "Bidwells, Cambridge, undated. The view from the corner shows the two eastern houses, the solar array on the next pair and the path running north past the clipped hedge."
+    },
+    {
+      "url": "https://www.scambs.gov.uk/media/8808/grantchester-housing-needs-survey-results-report-2015-09-public1.pdf#page=8",
+      "description": "Cambridgeshire ACRE, Grantchester Housing Need Survey, September 2015, p. 8. The two Rightmove examples distinguish the terraced house sold in August 2014 from a two-bedroom end terrace offered in 2015."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. Three ridges step back about 2.6 m at a time. A second ridge runs out to the garden above two bedrooms."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39np",
+      "description": "Seven address points span the three stepped sections."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/K6P3k9tn_UGlM6Oj9ZBkVA.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, undated, No. 4. The garden photograph and floor plans show full-width folding doors, an upper cross gable over two bedrooms and a shorter bathroom return. The adjacent bedroom casements show above both fences."
+    },
+    {
+      "url": "https://ukpropertylooker.com/uk/cb-3/cb3-9np/4-sladwell-close-grantchester-cambridge-cb3-9np",
+      "description": "Planning application S/0259/18/FL, March 2018. The granted extension agrees with the photographed entrance wing and surveyed upper storey at the rear."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb3-9np.html",
+      "description": "The 2014 and 2015 sale prices and house types distinguish the mid-terrace from the end house shown in the parish survey."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property",
+      "description": "HM Land Registry records a 7 September 2016 solar roof lease on the next pair, consistent with the panels just visible on the left of the corner photograph."
+    }
+  ],
+  "issues": [
+    "The sales text gives a number at odds with the public address points. The footpath return, stepped ridges, solar panels and low garden screen identify the group. The model does not assign a number to the corner.",
+    "The survey gives the roof heights and the positions of both steps. The western bays and planting are estimates. The furniture follows the sales photograph and can move. The corner garden wall sits slightly farther back to clear the mapped path.",
+    "These are private homes with closed entrances.",
+    "The folding doors remain closed. The view through the glazing stops just behind the table. The dining furniture and finishes are estimates from the brochure."
+  ]
+}

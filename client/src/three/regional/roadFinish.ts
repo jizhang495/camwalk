@@ -25,6 +25,9 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   if (surveyed) return surveyed
   // Cool grey tarmac in front of the Red Bull, Geograph 7846398.
   if (id === 'w44960951' && (index === 3 || index === 4)) return 'asphalt:#a6acb1'
+  // Behind the grass strips at Sladwell Close. https://www.onthemarket.com/details/16832257/
+  if ((id === 'w1143906119' && index === 1) || (id === 'w1143906126' && (index === 2 || index === 3)))
+    return 'asphalt:#77726a'
   if (id === 'w1416242908' && (index === 3 || index === 4)) return walkFinish('w49062879', 1, -1)
   // Brooklands Avenue. One asphalt path along the meadow past the fork.
   if (id === 'w87281292' && index <= 3) return walkFinish('w3997799', 2, -1)
