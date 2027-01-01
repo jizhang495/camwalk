@@ -23,6 +23,17 @@ export const leaves: Vec2[][] = [
   [bowl(6.92, 0), bowl(6.78, -1.831)],
   [bowl(8.9, 0), bowl(10.74, 0)],
 ]
+// The pale gate in the far corner folds along the existing western
+// fence, clear of the opening. The shrub banks lie behind the wire.
+export const returnGate = [bowl(0.047, -36.34), bowl(0.047, -38.15)]
+export const screens: [line: Vec2[], depth: number, height: number][] = [
+  [[bowl(-0.98, -15.32), bowl(-1.13, -22.09), bowl(-0.97, -30.4)], 1.18, 1.17],
+  [[bowl(1.88, -41.02), bowl(3.88, -41.07)], 1.06, 1.38],
+  [[bowl(8.45, -41.35), bowl(13.62, -41.49), bowl(17.97, -41.1)], 1.39, 2.13],
+  [[bowl(18.17, -44.26), bowl(21.73, -44.5), bowl(24.51, -44.14)], 1.88, 2.72],
+  [[bowl(26.92, -41.42), bowl(28.94, -41.12)], 1.23, 1.53],
+  [[bowl(36.1, -41.24), bowl(42.51, -41.55)], 1.51, 1.38],
+]
 export const store = bowl(22.1, -40.85)
 export const barrel = bowl(4.51, -39.26)
 
@@ -71,6 +82,12 @@ export default {
     ...mesh.map((line, i): [string, Vec2[], number, number] => ['bowls-' + i, line, 0.061, 1.47]),
     ['west-leaf', leaves[0], 0.085, 1.438],
     ['east-leaf', leaves[1], 0.085, 1.438],
+    ...screens.map(([line, depth, height], i): NonNullable<PlacePlan['walls']>[number] => [
+      'screen-' + i,
+      line,
+      depth,
+      height,
+    ]),
     ['court', courtWire, 0.079, 2.821],
     ['net', tape, 0.058, 1.028],
   ],
@@ -102,6 +119,9 @@ export default {
     [-287.755, 725.806, 8.82, 8.21],
     [-280.642, 722.012, 13.76, 10.37],
     [-269.618, 721.333, 17.68, 10.34],
+    [-262.68, 723.535, 17.21, 9.05],
+    [-244.224, 708.067, 17.04, 11.36],
+    [-232.317, 711.415, 12.11, 7.92],
     [-257.683, 723.681, 16.75, 10.09],
     [-250.483, 716.888, 13.46, 9.44],
     [-240.604, 721.177, 9.37, 6.18],

@@ -1,9 +1,11 @@
 import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
+import { clip } from '../homePlan'
 import { bench } from '../kiteFurniture'
 import { stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { along, alongParts, shrub } from '../placeParts'
+import { thicket } from '../ruralParts'
 import { surface, wirePanel } from './orchardParkSports'
 import {
   barrel,
@@ -13,6 +15,8 @@ import {
   leaves,
   mesh,
   planting,
+  returnGate,
+  screens,
   seats,
   skew,
   store,
@@ -39,7 +43,7 @@ function* fence(k: Kit, line: Vec2[], height: number, bay: number, steel: string
 
 function wicket(k: Kit) {
   const bare = 'board:#beaa84'
-  for (const leaf of leaves)
+  for (const leaf of [...leaves, returnGate])
     along(k, leaf, 2, (w) => {
       for (const y of [0.347, 1.152]) k.box(0, y, 0, w, 0.089, 0.062, bare)
       k.box(0, 0.752, 0, 1.844, 0.08, 0.058, bare, 0, 0, 0.465)
@@ -90,32 +94,57 @@ function timberStore(k: Kit) {
   })
 }
 
+// The August view shows the cut running diagonally towards the far
+// gate, with a generous uncut margin at the near side. The footprint
+// encloses the benches and grass banks as well as the playing square.
 function* green(k: Kit) {
+  const west = 1.86,
+    east = 37.26,
+    north = -38,
+    south = -2.6
+  const turf: Vec2[] = [
+    [west, north],
+    [east, north],
+    [east, south],
+    [west, south],
+  ]
   const [x, z] = bowl(0, 0)
   terrain(k, () =>
     k.at(x, 0, z, yaw, () => {
-      surface(k, 0, -40.13, 42, 40.13, -0.026, 'grass:#83a75b')
-      // A narrow timber ditch and white rink markers, then the fine
-      // alternating cut inside it. Leave the verge under the benches.
-      for (let i = 0; i < 18; i++)
-        surface(k, 1.74 + i * 2.14, -38.4, 2.14, 36.67, -0.014, i % 2 ? 'grass:#79a74e' : 'grass:#83ae50')
-      for (const side of [-1, 1]) {
-        const x = 21 + side * 19.33,
-          z = -20.065 + side * 18.412
-        k.box(21, 0.045, z, 38.82, 0.167, 0.159, 'board:#504537')
-        k.box(x, 0.045, -20.065, 0.155, 0.167, 36.72, 'board:#493f31')
-        for (let j = 0; j < 6; j++) {
-          k.box(4.95 + j * 6.42, 0.146, z, 0.131, 0.205, 0.065, cream)
-          k.box(x, 0.146, -4.72 - j * 6.115, 0.071, 0.218, 0.133, j % 2 ? cream : '#a44332')
-        }
+      surface(k, 0, -40.13, 42, 40.13, -0.024, 'grass:#81b849')
+      // Clip adjoining swaths to the same surveyed facets, 20 mm
+      // above the underlying lawn. Each cut is about 93 cm across.
+      const step = (east - west + south - north) / 54
+      for (let i = 0; i < 54; i++) {
+        const start = west - south + i * step
+        const strip = clip(clip(turf, [1, -1, -start]), [-1, 1, start + step])
+        k.convexGround(strip, -0.004, i % 2 ? 'grass:#a6c951' : 'grass:#c7e270')
       }
+      // A narrow flush lip separates the close cut from the rough.
+      const rim = 'grass:#b3c989'
+      surface(k, east, north, 0.064, south - north + 0.064, 0.017, rim)
+      surface(k, west, south, east - west, 0.064, 0.017, rim)
       braces(k)
     })
   )
+  yield
+  // Follow the slope along the raised northern and western banks.
+  // The white rink markers stand just above the timber.
+  const corner = bowl(west, north)
+  for (const end of [bowl(east, north), bowl(west, south)])
+    along(k, [corner, end], 5.9, (w, i) => {
+      k.box(0, 0.02, 0, w, 0.237, 0.122, 'board:#5d583e')
+      k.box(0, 0.132, 0, 0.116, 0.15, 0.065, cream)
+      if (i % 2) k.box(0.63, 0.083, 0, 0.048, 0.079, 0.137, '#9c4837')
+    })
   wicket(k)
   yield
   timberStore(k)
   yield
+  for (const [line, depth, height] of screens) {
+    thicket(k, line, depth, height, { sprays: 2.8, rough: 0.19 })
+    yield
+  }
   for (const [i, line] of mesh.entries()) yield* fence(k, line, 1.47, i ? 2.84 : 2.5, 'metal:#759589')
 }
 
