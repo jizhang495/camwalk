@@ -117,11 +117,17 @@ function gates(k: Kit) {
   k.box(1.788, 0.947, 0.111, 0.087, 0.16, 0.086, 'enamel:#c03427')
   k.box(2.137, 1.11, 0.092, 0.091, 0.146, 0.039, '#b4b4ab')
   k.box(2.137, 1.14, 0.113, 0.07, 0.045, 0.01, '#2b3234')
-  for (const [x, d] of [
-    [-1.81, 6.14],
-    [1.81, 5.85],
-  ])
+  // Turn both kerbs along the flare, dropping flush before the public path.
+  for (const [x, d, dx, dz] of [
+    [-1.81, 6.31, -0.11, 1.35],
+    [1.81, 5.73, 1.25, 1.73],
+  ]) {
+    const length = Math.hypot(dx, dz)
     k.box(x, 0.024, d / 2, 0.118, 0.083, d, 'stone:#c8bfae')
+    k.at(x, 0, d, Math.atan2(dx, dz), () => {
+      k.box(0, -0.002, length / 2, 0.118, 0.083, length + 0.036, 'stone:#c8bfae', 0.052 / length)
+    })
+  }
 }
 
 function schoolBoard(k: Kit) {
