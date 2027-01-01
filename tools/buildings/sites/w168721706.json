@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "6 and 8 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a59cb999-b269-45d2-b403-c44506171365",
+      "windows": "Two square gabled bays sit under a shared chimney. The left bay has a white gable over cream panels, with a deep red door to the left and loose stone in front. A mature shrub is set behind a low wall on the right."
+    },
+    {
+      "name": "6 and 8 Whitehill Road",
+      "source": "https://rah.co.uk/property/whitehill-road-cambridge-3/",
+      "windows": "The rearward view towards 8 from 10 shows the dark hipped roof at the corner beside the gate and the unpainted staggered side wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The January 2019 listing identifies 8 on the left of the pair. A second view from 10 supports the stagger and depth of the flank. The garden partly hides 6. Neither photograph is dated."
+  ]
+}

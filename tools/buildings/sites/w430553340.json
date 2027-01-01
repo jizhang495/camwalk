@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "33 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/64a6f6eb-8c76-43a5-80f3-0d9e6dffc822",
+      "windows": "The right end of the row has two unequal upper casements, a white door, three-light window and a timber gate beside the low brick store. The grass between drive and path is patchy."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 1 m Environment Agency survey of 11 December 2019 shows an unbroken ridge around 7.3 m across the four homes. Rear additions and boundaries are less certain."
+  ]
+}

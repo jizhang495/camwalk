@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "108 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9aac38f5-065a-4a2f-b752-21ffb161ef72",
+      "windows": "A white enclosed porch with a tiled slope stands beside the double upper casements. Paving and a low red dividing wall separate the two drives."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The porch is seen at an angle. Its side panels and the adjoining drive are approximate."]
+}

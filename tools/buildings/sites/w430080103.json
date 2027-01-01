@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "142 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8b32b318-c722-4e29-80bd-c9c20851f28a",
+      "windows": "A second white gabled hood stands at the left edge of the photograph. The chimney and red-brown tiles continue across the shared roof."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The angle gives only part of the left entrance. The driveway and garden are estimated."]
+}

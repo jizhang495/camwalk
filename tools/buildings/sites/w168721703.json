@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "35a Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8f7dd76b-3be8-4775-b2f0-9e5ff0699919",
+      "windows": "The completed buff-brick house has three upper openings, two broader lower windows, one narrow light and a red door. The hipped roof turns with the return to the older houses."
+    },
+    {
+      "name": "35a Whitehill Road",
+      "source": "https://democracy.cambridge.gov.uk/Data/East%20Area%20Committee/20080312/Agenda/Agenda.pdf#page=37",
+      "windows": "The 2008 proposal describes the tapering plot beside 35 and the turn into Stanesfield Road. The later marketing photograph establishes that a house was built."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The frontage is wider in the photograph and in the Environment Agency survey of 11 December 2019 than in the 6.1 m map outline. Estimated width is 9.35 m. The junction with the next roof and side store is approximate."
+  ]
+}

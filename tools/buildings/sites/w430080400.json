@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "45 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c6430a8e-93c3-4f99-9a45-221dd03aa1a4",
+      "windows": "A glazed brick porch interrupts two broad low windows. Red roof tiles run to the gable over the side drive. Short brick piers, shrubs and a strip of grass face the road."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The nearest photograph is oblique. The eaves, end store and side-drive clearance are estimates. A shared roof spans the two ways meeting here."
+  ]
+}

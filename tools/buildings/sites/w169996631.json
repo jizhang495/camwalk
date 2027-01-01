@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, west corner of Whitehill Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitehill_Road_-_Newmarket_Road_-_geograph.org.uk_-_7563775.jpg",
+      "windows": "The white-painted end of the pair has a brick arch, tall white bay, deep tiled hip and one large stack. A long brick wing with one upper light faces Whitehill Road."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The upper wing tapers in the Environment Agency survey of 11 December 2019. Its eaves and depth, central chimney pots and the unshown half of the pair are estimated."
+  ],
+  "lastVerified": "2027-01-01"
+}

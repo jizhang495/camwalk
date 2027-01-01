@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "21 Whitehill Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c784cfb2-c5c4-4b9e-9283-cb3a0163aacc",
+      "windows": "The canopy, white casements and tall chimney sit behind a low wall with pale open blocks. The verge tree partly hides this half of the pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The upper lights, entrance and garden division are less visible than the corresponding features of 21a."
+  ]
+}

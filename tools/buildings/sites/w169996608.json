@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Autumn House",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitehill_Road_-_Newmarket_Road_-_geograph.org.uk_-_7563775.jpg",
+      "windows": "A small blue name and address tablet on the brick pier, the right-hand white casements and a pantiled hip are visible from the Whitehill Road junction.",
+      "address": "588 Newmarket Road, Cambridge CB5 8LP"
+    },
+    {
+      "name": "Autumn House",
+      "source": "https://www.accommodation.cam.ac.uk/VisitingCambridge/Enquire.aspx?listing_id=227",
+      "windows": "The University of Cambridge directory identifies the guesthouse and confirms parking at the property."
+    },
+    {
+      "name": "Autumn House",
+      "source": "https://www.oxfordtravels.com/hotels/united-kingdom-hotels/cambridgeshire-hotels/autumn-house",
+      "windows": "A travel agent reports a temporary closure from March 2026 to January 2028. The dates are subject to change. Retain the historical address tablet without a vacancy claim."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2023 image shows only one corner. The rest of the façade and low rear wing use estimates from the 11 December 2019 Environment Agency survey. The lodging remains closed to players. Current booking availability is uncertain."
+  ],
+  "lastVerified": "2027-01-01"
+}
