@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "216–224 Osprey Drive",
+      "address": "216–224 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d77f24cd-f376-44bf-8a4c-2780c5759439",
+      "windows": "A lower wing with a high dark entrance between tall window bays and a recessed upper balcony facing the green."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d77f24cd-f376-44bf-8a4c-2780c5759439",
+      "date": "2026-04-24",
+      "description": "Rightmove · 226 Osprey Drive, Cambridge. Exposure date from EXIF. The taller corner with three tall recessed openings facing the green, slim windows, return wings and the tree outside the entrance. Grey block paving, black lamp and several bollards in the foreground."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/470f73fc-72d8-4f00-945f-76988fe74a54",
+      "date": "2025-06-17",
+      "description": "Rightmove · 224 Osprey Drive, Cambridge. Exposure date from EXIF. View from a balcony towards the path and nearby houses on the green. The balcony position is approximate."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+      "description": "Cheffins, Osprey Drive sales particulars, page 1. Undated. The view across Shepherd’s Green includes the gallery, the glazed entrance between two brick piers, a cycle stand, a small bench and the young trees on the lawn."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The original lower wing continued the red wall at the corner. The two-storey windows above the entrance and the low boundary towards the path were missing. Retain the path and the view across it to the already detailed southern frontage.",
+    "The 2026 view sets the change of height at the corner and the position of the entrance. The 2025 view from an upper balcony looks back across the lawn. Its exact position is uncertain. The wings share an address range. The location of each flat is unknown.",
+    "The black light, low railings and four timber posts follow the view from the crossing. Positions and heights are estimates. The gaps on w1255736806 and the crossing between w500805698 and w1021983267 stay open.",
+    "Private flats. The small hall behind the closed entrance screen, curtains, balcony doors and rear windows are estimates. The entrance does not admit walkers."
+  ]
+}

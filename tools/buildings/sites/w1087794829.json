@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "306–314 Osprey Drive",
+      "address": "306–314 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+      "windows": "Recessed balcony doors, tall divided windows and slim slit windows. Pale stone bands cross the brick between the three storeys. A dark screen closes the centre of the stair hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+      "date": "2025-06-06",
+      "description": "John Sutton, Geograph 8065741, CC BY-SA 2.0. From the grass verge near Deacon Drive. The stepped parapets and loggias run towards the tall corner at Shepherd’s Green. Low front walls and iron railings flank the black footway. Young trees spell out the grassy margin."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9a13bdfb-7290-4da8-9672-251508de7db1",
+      "description": "Rightmove · 306 Osprey Drive, Cambridge. Undated. Three levels of recessed balconies and an adjacent single-storey brick link with a service door. The turf was unfinished at the time of this photograph."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/63c17016-5b09-420a-ad52-75da83435181",
+      "description": "Rightmove · 310 Osprey Drive, Cambridge. Undated. Front elevation of the apartments. Two vertical window bays beside the recessed balconies, thin pale horizontal bands and a low front wall with black railings."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/99ccd411-a02a-47cc-ac8c-71a41434c22f",
+      "description": "Rightmove · 312 Osprey Drive, Cambridge. Undated. Opposite hand of the apartment frontage with a tree at the entrance. The parked-side verge and blank brick store wall abut further buildings beyond this site."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/18630241/",
+      "description": "Bidwells via OnTheMarket, Osprey Drive. Undated. The view of the entrance from the footpath shows the short brick link, pale paving, glazed entrance and the railing on the balcony return. The address is inferred from the same group of openings in the photographs of Nos. 306 and 310."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=17",
+      "date": "2017-03-15",
+      "description": "Cambridge Joint Development Control Committee, phases 10 and 11, section 8.43. Parking courts are specified for the flats. The Bidwells particulars also describe an allocated space."
+    }
+  ],
+  "issues": [
+    "The earlier entrance was in almost the right position. Preserve the glazing and three-storey height. The red wall, two stacks of white grid windows and an open gap to the next block differed from the closer photographs.",
+    "The nearer views locate the door under the black canopy, slim window beside the stair, wider paired windows and tall gallery openings near the outer ends. The ground finishes in these views differ. The June 2025 photograph supplies the planted verge and hedge.",
+    "The grass verge, two pale edge strips and the black footway follow the 2025 view. The tree stations use the visible trunks, with the canopies estimated from the same view.",
+    "Private flats. The small hall behind the closed entrance screen, curtains, balcony doors and rear windows are estimates. The entrance does not admit walkers.",
+    "The view from w1165498599 initially showed uninterrupted grass behind the flats. Estimate the paved court and perpendicular bays on the side nearest the flats. The strip along the wall and the service lane remain clear. Bay count and parked cars are illustrative."
+  ]
+}

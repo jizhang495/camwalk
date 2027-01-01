@@ -1,0 +1,65 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "290–304 Osprey Drive",
+      "address": "290–304 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+      "windows": "Recessed balcony doors, tall divided windows and slim slit windows. Pale stone bands cross the brick between the three storeys. A dark screen closes the centre of the stair hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows,_on_Osprey_Drive_-_geograph.org.uk_-_8065741.jpg",
+      "date": "2025-06-06",
+      "description": "John Sutton, Geograph 8065741, CC BY-SA 2.0. From the grass verge near Deacon Drive. The stepped parapets and loggias run towards the tall corner at Shepherd’s Green. Low front walls and iron railings flank the black footway. Young trees spell out the grassy margin."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9a13bdfb-7290-4da8-9672-251508de7db1",
+      "description": "Rightmove · 306 Osprey Drive, Cambridge. Undated. Three levels of recessed balconies and an adjacent single-storey brick link with a service door. The turf was unfinished at the time of this photograph."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/63c17016-5b09-420a-ad52-75da83435181",
+      "description": "Rightmove · 310 Osprey Drive, Cambridge. Undated. Front elevation of the apartments. Two vertical window bays beside the recessed balconies, thin pale horizontal bands and a low front wall with black railings."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/18630241/",
+      "description": "Bidwells via OnTheMarket, Osprey Drive. Undated. The view of the entrance from the footpath shows the short brick link, pale paving, glazed entrance and the railing on the balcony return. The address is inferred from the same group of openings in the photographs of Nos. 306 and 310."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Meadows_nearer_completion_-_geograph.org.uk_-_7689436.jpg",
+      "date": "2024-01-15",
+      "description": "John Sutton, Geograph 7689436, CC BY-SA 2.0. Approach from Hauxton Road. The western apartment block has two banks of three high openings with a slim stair bay between. The temporary site entrance, machinery and timber are omitted."
+    },
+    {
+      "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "description": "OS OpenMap Local, October 2026. Generalised street and building outlines, used for independent checks. Contains OS data © Crown copyright and database rights 2026."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=17",
+      "date": "2017-03-15",
+      "description": "Cambridge Joint Development Control Committee, phases 10 and 11, section 8.43. Parking courts are specified for the flats. The Bidwells particulars also describe an allocated space."
+    }
+  ],
+  "issues": [
+    "The original corner and service lane were clear. Plain red walls with square windows continued unbroken to the bend and grass ran up to the walls. Retain both road alignments.",
+    "The avenue view shows a blank return at the junction with w864011512 and two groups of balcony fronts. A brick store continues towards No. 306. The original gap of 2.41 m obscured the closed store door in the views of 306 and 310. Shortening the east end of the 290 block by 2.35 m gives 4.76 m between walls and keeps the road clear. The link occupies this gap, set back 3.13 m. The generalised 2026 OS outline joins both blocks and cannot fix the exact spacing. The return is partly visible in the Bidwells photograph.",
+    "The grass verge, two pale edge strips and the black footway follow the 2025 view. The tree stations use the visible trunks, with the canopies estimated from the same view.",
+    "Private flats. The small hall behind the closed entrance screen, curtains, balcony doors and rear windows are estimates. The entrance does not admit walkers.",
+    "The view from w1165498599 initially showed uninterrupted grass behind the flats. Estimate the paved court and perpendicular bays on the side nearest the flats. The strip along the wall and the service lane remain clear. Bay count and parked cars are illustrative."
+  ]
+}
