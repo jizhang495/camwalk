@@ -134,10 +134,53 @@ function flight(link: string, stairs: string, opening: Row, head: Vec2, toe: Vec
 }
 const s = south[gate].corners,
   n = north[gate].corners
+// Backless timber seats n9362240922 and n9362240921. OSM puts both at
+// the downstream lip of the deck. Fit the cap between the end of the
+// sloping cheek and the stair opening, as seen in Geograph 7056787.
+function seat(a: P3, b: P3, side: number) {
+  const dx = b[0] - a[0],
+    dz = b[2] - a[2],
+    d = Math.hypot(dx, dz)
+  const strip = (out: number): Row => {
+    const shift = ([x, y, z]: P3): P3 => [x - (out * side * dz) / d, y, z + (out * side * dx) / d]
+    return [shift(a), shift(b)]
+  }
+  const flat = ([x, , z]: P3): Vec2 => [x, z]
+  // The deck rail already closes the rear. Keep the collision face
+  // just inside its mitred edge so walkHeight at the guard centre
+  // picks up the raised path beneath the front of the plank.
+  const [p, q] = strip(-0.085),
+    [r, t] = strip(-0.055)
+  const points: [Vec2, Vec2, Vec2, Vec2] = [flat(p), flat(q), flat(t), flat(r)]
+  if (side < 0) points.reverse()
+  return { strip, points }
+}
+export const seats = [seat(south[2].corners[0], s[0], -1), seat(north[2].corners[1], n[1], 1)]
+
 export const flights = [
   flight('w1013754913', 'w1013754912', [s[0], s[3]], [2676.3, -1770.89], [2684.5, -1776]),
   flight('w1013754915', 'w1013754914', [n[2], n[1]], [2700.4, -1837.7], [2703.7, -1828.4]),
 ]
+// Five receding beds flank the north steps in Geograph 7064995.
+// Run the curb down the planter side of the stair, just beyond its
+// closed edge. The bottom bed stops short of the turn from w1324475015.
+const westOfSteps = ([x, , z]: P3): Vec2 => [x - 0.113, z + 0.04]
+function curb([x, z]: Vec2, end: Vec2) {
+  return (i: number): Vec2 => [x + ((end[0] - x) * i) / 5, z + ((end[1] - z) * i) / 5]
+}
+const left = curb([2697.68, -1837.18], [2694.16, -1826.93])
+const right = curb(westOfSteps(flights[1][1].corners[1]), westOfSteps(flights[1][1].corners[2]))
+export const beds = Array.from({ length: 5 }, (_, i) => {
+  const points: [Vec2, Vec2, Vec2, Vec2] = [left(i), right(i), right(i + 1), left(i + 1)]
+  return { points, y: 3.53 - i * 0.432 }
+})
+// Each curb has its own top. A single guard would leave an invisible
+// ledge above the lower beds on the way down to the towpath.
+const bedSolids: NonNullable<PlacePlan['solids']> = beds.map(({ points, y }, i) => {
+  const [a, , c] = points
+  const ground = terrainHeight((a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
+  return ['bed-' + i, points, y + 0.07 - ground, 'ground']
+})
 // Beyond the steps the ramps sit on planted banks. Give the outer
 // slopes matching walking surfaces and keep the timber rails on the
 // path edges. The widths are estimates from the downstream elevation.
@@ -176,5 +219,8 @@ export default {
   solids: [
     ['south', outline(-0.65, bearing), 2.6, 'ground'],
     ['north', outline(length - bearing, length + 0.65), 2.4, 'ground'],
+    ['n9362240922', seats[0].points, 0.47, 'deck'],
+    ['n9362240921', seats[1].points, 0.47, 'deck'],
+    ...bedSolids,
   ],
 } satisfies PlacePlan

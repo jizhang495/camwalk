@@ -9,12 +9,14 @@ import {
   banks,
   bays,
   bearing,
+  beds,
   bulge,
   edge,
   flights,
   length,
   north,
   rise,
+  seats,
   soffit,
   south,
 } from './plans/abbeyChestertonBridge'
@@ -327,6 +329,29 @@ function symbols(k: Kit, [a, b, c, d]: Floor['corners'], south: boolean) {
   k.cyl(...at([1, 0.56]), 0.133, 0.133, 0.01, white, 10)
 }
 
+// The seat caps the low concrete cheek. Its rails run along the rear
+// edge so the timber surface remains clear. The 2021 north-landing
+// photograph shows the plank and the post beside it.
+function bench(k: Kit, { strip }: (typeof seats)[number]) {
+  const [a, b] = strip(0.135)
+  beam(k, lift(a, 0.195), lift(b, 0.195), 0.44, 0.44, concrete)
+  for (const offset of [-0.033, 0.076, 0.185, 0.294]) {
+    const [p, q] = strip(offset)
+    beam(k, lift(p, 0.44), lift(q, 0.44), 0.056, 0.104, 'weatheredOak:#b29057')
+  }
+  // Three boards sit against the raking posts on the planter side.
+  // Keep the projecting top edge away from the usable path.
+  const rear = (y: number) => strip(0.337 + 0.191 * y).map((p) => lift(p, y))
+  const foot = rear(0.015),
+    head = rear(1.303)
+  for (let i = 0; i < 2; i++) beam(k, foot[i], head[i], 0.096, 0.096, oak)
+  for (const y of [0.645, 0.921, 1.194]) {
+    const [p, q] = rear(y)
+    beam(k, p, q, 0.096, 0.048, oak)
+    beam(k, q, lift(strip(0)[1], y), 0.096, 0.048, oak)
+  }
+}
+
 function ramp(k: Kit, f: Floor, i: number, south: boolean) {
   const {
     corners: [a, b, c, d],
@@ -369,8 +394,9 @@ function ramp(k: Kit, f: Floor, i: number, south: boolean) {
   const side = (p: P3, q: P3, dir: number) => {
     if (dir > 0) sideWall(k, p, q)
     else sideWall(k, q, p)
-    if (i < 2 && dir === (south ? -1 : 1)) {
-      wing(k, p, q, dir, i === 0)
+    if (i < 4 && dir === (south ? -1 : 1)) {
+      if (i < 2) wing(k, p, q, dir, i === 0)
+      if (i === 2) bench(k, seats[south ? 0 : 1])
       return
     }
     if (i < 2) screen(k, p, q, dir, i === 0)
@@ -382,9 +408,27 @@ function ramp(k: Kit, f: Floor, i: number, south: boolean) {
 
 function stair(k: Kit, link: Floor, flight: Floor) {
   sheet(k, link.corners, asphalt)
+  // Ribbed paving on the landing and ochre nosings on the treads.
+  // The square north-bank view shows the end of the inset (7056787).
+  const [u, v, w, x] = link.corners
+  const inset = (s: number, t: number, y: number) => lift(mix(mix(u, v, s), mix(x, w, s), t), y)
+  sheet(
+    k,
+    [
+      inset(0.035, 0.72, 0.006),
+      inset(0.965, 0.72, 0.006),
+      inset(0.965, 0.96, 0.006),
+      inset(0.035, 0.96, 0.006),
+    ],
+    'castConcrete:#777671'
+  )
+  for (let i = 0; i < 9; i++) {
+    const t = 0.735 + i * 0.026
+    beam(k, inset(0.045, t, 0.008), inset(0.955, t, 0.008), 0.009, 0.032, 'castConcrete:#545451')
+  }
   const [a, b, c, d] = flight.corners
-  // The smooth physical ramp passes through the midpoints of the treads.
-  const n = Math.round((a[1] + b[1] - c[1] - d[1]) / 0.3)
+  // OSM step_count. Keep the smooth physical ramp through the treads.
+  const n = flight.way === 'w1013754912' ? 18 : 12
   let p = a,
     q = b
   for (let i = 0; i < n; i++) {
@@ -412,17 +456,69 @@ function stair(k: Kit, link: Floor, flight: Floor) {
     ]) {
       sideWall(k, p, q)
       if (section === link) {
-        timber(k, p, q)
+        // The rail on the west side of the north landing turns across
+        // the planter. The raised concrete lip closes the stair edge.
+        if (flight.way === 'w1013754914' && p === b)
+          beam(k, lift(p, 0.037), lift(q, 0.037), 0.148, 0.116, concrete)
+        else timber(k, p, q)
         continue
       }
+      // The five raised beds form the western edge of the north flight.
+      // Its rail is on the open side. The south detail in Geograph
+      // 7844169 shows thin cables below the stainless handrail.
+      if (flight.way === 'w1013754914' && p === b) continue
       const posts = Math.ceil(Math.hypot(q[0] - p[0], q[2] - p[2]) / 1.75)
       for (let i = 0; i <= posts; i++) {
         const base = mix(p, q, i / posts)
         line(k, base, lift(base, 1.04), 0.034, steel)
       }
       line(k, lift(p, 1.04), lift(q, 1.04), 0.038, steel)
-      line(k, lift(p, 0.56), lift(q, 0.56), 0.022, steel)
+      for (let i = 1; i <= 5; i++) line(k, lift(p, i * 0.17), lift(q, i * 0.17), 0.006, steel)
     }
+  }
+}
+
+// January 2022 shows the five stepped concrete beds before the plants
+// filled out. The June 2026 downstream view sets the scrub height.
+// https://www.geograph.org.uk/photo/7064995
+function* stepGarden(k: Kit) {
+  for (const [i, { points, y }] of beds.entries()) {
+    const [a, b, c, d] = points.map(([x, z]): P3 => [x, y, z])
+    const tier = (u: number, v: number) => mix(mix(a, d, v), mix(b, c, v), u)
+    absolute(k, () => {
+      const corners = [a, d, c, b]
+      sheet(k, corners, 'grass:#828343')
+      if (!i) {
+        sideWall(k, b, a)
+        // Short three-board return over the first bed. Fit the two post
+        // feet against the stair and the seat in Geograph 7056787.
+        const start = lift(tier(0.35, 0.73), 0.07)
+        const end = lift(tier(0.182, 0.76), 0.07)
+        beam(k, start, end, 0.143, 0.29, concrete)
+        beam(k, lift(b, 0.07), start, 0.14, 0.175, concrete)
+        for (const p of [start, end]) k.box(...lift(p, 0.657), 0.094, 1.39, 0.094, oak)
+        const stop = mix(start, end, 1.119)
+        for (const h of [0.535, 0.888, 1.268]) beam(k, lift(start, h), lift(stop, h), 0.103, 0.053, oak)
+      }
+      for (let j = 0; j < 3; j++) {
+        const p = corners[j],
+          q = corners[j + 1]
+        sideWall(k, p, q)
+        beam(k, p, q, 0.14, j === 2 ? 0.24 : 0.148, 'castConcrete:#c8bfa8')
+      }
+      for (let j = 0; j < 9 + 4 * i; j++) {
+        const p = tier(0.12 + ((j * 0.618) % 0.76), 0.49 + 0.32 * Math.sin(23 * j + 3 * i))
+        clump(k, lift(p, -0.05), 0.22 + 0.12 * Math.sin(j), 0.29, '#89984f', { cards: 3, seed: j })
+      }
+      if (i >= 2) {
+        const p = tier(0.22, 0.55)
+        leafyShrub(k, lift(p, -0.09), 1.64 + 0.23 * i, 0.91 + 0.18 * i, foliage('#607742'), {
+          seed: p[0],
+          cards: 72,
+        })
+      }
+    })
+    yield
   }
 }
 
@@ -442,6 +538,7 @@ function* paint(k: Kit) {
     absolute(k, () => stair(k, link, flight))
     yield
   }
+  yield* stepGarden(k)
   for (const { corners } of banks) {
     absolute(k, () => {
       sheet(k, corners, 'grass:#9f9e6b')
@@ -462,9 +559,6 @@ function* paint(k: Kit) {
     for (const [x, z, w, h] of [
       [2678.55, -1780.7, 2.3, 1.4],
       [2677.8, -1778.5, 2.1, 1.55],
-      [2694.85, -1826.8, 2.8, 1.72],
-      [2695.8, -1829.3, 2.5, 1.96],
-      [2696.75, -1832.7, 2.6, 1.6],
     ])
       leafyShrub(k, [x, k.ground(x, z) - 0.14, z], w, h, leaves, { seed: x, cards: 72 })
   })
