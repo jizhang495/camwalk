@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e83c2f7e-9d55-4d96-b7a5-f83fc6b4ce0a",
+      "description": "8 Cranesbill Close, Cambridge via Rightmove. Undated. The front door, low right window, blank gable and separate store locate this view from the opposite verge. The oblique rear wing is partly concealed and distant houses are context only. The estimated setback and corrected uprights affect the roof alignment."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/552133318",
+      "description": "Mapped footprint of w552133318. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 8 Cranesbill Close. The cream gable turns away from a dark blue entrance and four offset white casements. The low hood, wall cabinet, split ridges, shrub strip and boarded side gate separate the house from a pale freestanding store.",
+    "The turn in the rear wing follows the surveyed outline. Its roof seam, return lights and store depth are approximate. House, side gate and store stay closed."
+  ]
+}

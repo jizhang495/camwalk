@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e4994d2b-11be-4a5f-9103-4e00302c0984",
+      "description": "44 Cranesbill Close, Cambridge via Rightmove. Undated. The blue-grey dormer, high brick verge and green door anchor this portrait looking across the bend. Only the start of No. 42’s covered drive is visible at right. The shrubs hide the side bay sill."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2566bff2-7d6a-48bf-9ae6-93b24141174b",
+      "description": "42 Cranesbill Close, Cambridge via Rightmove. Undated. Interior photograph facing the fenced garden shows the four-part rear glazing. No public interior access."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696713",
+      "description": "Mapped footprint of w868696713. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 42 Cranesbill Close. The edge beside No. 44 shows the covered drive below an upper window and the beginning of the solar roof. The garden photograph confirms four-part glazing looking out to a timber fence.",
+    "The entrance, return bay and gate depth follow nearby paired houses. The covered bay stops at a closed gate. Private rooms and garden stay inaccessible."
+  ]
+}

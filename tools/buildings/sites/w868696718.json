@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/35688c94-b245-4f6d-aec9-277b23b2ba0e",
+      "description": "30 Cranesbill Close, Cambridge via Rightmove. Undated. A lower eaves line and cream projection stand in front of No. 32’s curved dormers. The narrow gap and lamp lead to the next cream bay on the right. The side return is partly hidden by a shrub."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696718",
+      "description": "Mapped footprint of w868696718. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 32 Cranesbill Close. The left-hand house in the No. 30 photograph has the higher brick verge, dark door, shutter and narrow landing light below two curved zinc dormers. The stepped front follows the measured rise in the row.",
+    "The far portion of the projecting bay is cropped. Its lower boards, rear face and exact dormer widths are estimated. Garage stays closed."
+  ]
+}

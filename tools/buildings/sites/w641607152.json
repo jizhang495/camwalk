@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c55af748-1c1e-4457-b4c0-ca76bc2e4a78",
+      "description": "48 Cranesbill Close, Cambridge via Rightmove. Undated. The street lamp, red entrance, dividing pier and cream pair frame No. 48. No. 50 abuts the mesh at left, with No. 46 partly visible at right. The dark rear gates are visible beneath the covered bays."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20250725/179/SZHDL2DXHB200/7u3tmtefl9m16wbr.pdf#page=19",
+      "description": "Padel planning assessment, 2025, page 19. Location of No. 50 beside the playing fields. The assessment gives context for the northern edge only."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/641607152",
+      "description": "Mapped footprint of w641607152. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 50 Cranesbill Close. The left end beside the field fence has a sheltered drive, small upper window and cream return with pale boards. The setback is visible beyond No. 48. The end gable faces the sports grounds.",
+    "The entrance is partly hidden. The rear and gate line are approximate. No unverified extension is modelled. The covered drive ends at a closed private gate."
+  ]
+}

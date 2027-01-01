@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c55af748-1c1e-4457-b4c0-ca76bc2e4a78",
+      "description": "48 Cranesbill Close, Cambridge via Rightmove. Undated. The street lamp, red entrance, dividing pier and cream pair frame No. 48. No. 50 abuts the mesh at left, with No. 46 partly visible at right. The dark rear gates are visible beneath the covered bays."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696710",
+      "description": "Mapped footprint of w868696710. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 46 Cranesbill Close. The right-hand drive in the view of No. 48 continues under a transomed window. Its opening shares a brick pier and drainpipe with the adjacent drive. The solar roof continues to the end gable.",
+    "The outer bay, door colour and garden side fall outside the frame and follow the neighbouring pair. The drive ends at the private timber gate."
+  ]
+}

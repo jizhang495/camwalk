@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/35688c94-b245-4f6d-aec9-277b23b2ba0e",
+      "description": "30 Cranesbill Close, Cambridge via Rightmove. Undated. A lower eaves line and cream projection stand in front of No. 32’s curved dormers. The narrow gap and lamp lead to the next cream bay on the right. The side return is partly hidden by a shrub."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86359942-b417-4250-b268-f23228dc9765",
+      "description": "28 Cranesbill Close, Cambridge via Rightmove. Undated. The white shutter, transoms and blue door locate this frontal view. No. 26's drive appears at right and the narrow path to No. 30 is visible at left. Camera kept on the road edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868696719",
+      "description": "Mapped footprint of w868696719. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B013. 30 Cranesbill Close. A low roof with solar panels steps down from the dormer house to the left. The dark door, white roller, cream corner and brown boards match the view across the drive. The side path ends at a closed garden gate.",
+    "The garden windows and exact projection depth are estimated. The roller stays shut. The small satellite dish is omitted."
+  ]
+}
