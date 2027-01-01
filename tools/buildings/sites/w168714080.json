@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "10 Galfrid Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Barnwell,_Galfrid_Road_-_geograph.org.uk_-_6518384.jpg",
+      "windows": "A white-framed porch has a grey pitched roof. A hedge and concrete garden panels screen the ground floor. The adjacent brick side wall has a small upper window."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the porch, upper front and boundary are clear. The ends and the garage are estimated from the nearby pairs and the 2019 surface model."
+  ]
+}

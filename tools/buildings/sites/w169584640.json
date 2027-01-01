@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "25 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5393da83-b2a1-4239-88dd-7e0c38e4e904",
+      "windows": "The southern half of this pair has one broad white opening below three narrow upper lights and an open entrance canopy. The corner garden is partly visible beyond the divider."
+    },
+    {
+      "name": "25 Rawlyn Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s62788/22-05590-FUL%2025%20Rawlyn%20Road%20Report.pdf",
+      "windows": "Council report justifies positioning one house near the Stanesfield corner. It precedes the later amendment."
+    },
+    {
+      "name": "25 Rawlyn Road",
+      "source": "https://www.plottr.co.uk/application/cambridge/23-04384-s73",
+      "windows": "Amendment includes removal of angled bay and changes to roof lights. No assumption of final build details without a view."
+    },
+    {
+      "name": "25 Rawlyn Road",
+      "source": "https://housemetric.co.uk/30863482/CB5-8NL/25a%2BRawlyn%2BRoad",
+      "windows": "New address transaction 14 March 2025 supports subsequent completion, though transaction class terraced differs from detached proposal."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The March 2018 view of 27 predates a separate housing proposal in the side garden. The council report, later amendment and transaction for 25a support a subsequent change but do not establish its completed appearance."
+  ]
+}

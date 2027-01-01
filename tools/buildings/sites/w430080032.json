@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "11 Rawlyn Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0f6f3fea-05a3-4a23-96fc-81dcccd48164",
+      "windows": "A cream brick gable has a projecting white lower window and an inset door to the left. A narrow gate at the end stands under a long return with a low store behind it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The June 2014 gallery identifies 11a. The two returns and the central set of narrow windows appear in the 2019 survey as one roof line with short projections. The side entrance and use of individual flats are unconfirmed."
+  ]
+}
