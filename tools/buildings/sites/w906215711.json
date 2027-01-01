@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Florey Terrace, middle bay by the lamp",
+      "windows": "No. 6 has a narrow high opening beside a much larger corner pane. A dark perforated guard projects in front of the first-floor doors, below a deeper upper loggia.",
+      "source": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/"
+    },
+    {
+      "name": "Garden side towards the garage court",
+      "windows": "Behind a paved terrace are a tall utility light and a broader opening with sliding panes. The inset above has pale cladding and a masonry guard.",
+      "source": "https://www.bidwells.co.uk/globalassets/reapit/cb3/florey-terrace-cambridge_cal250166/picture-no.-01.jpg?height=900&width=1600"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/reapit/lettings/cb3/florey-terrace-cambridge/",
+      "description": "Bidwells, Florey Terrace, Cambridge, reference CAL250166. Photograph 02 looks along the planted walk towards the east. No exposure date supplied."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/reapit/cb3/florey-terrace-cambridge_cal250166/picture-no.-01.jpg?height=900&width=1600",
+      "description": "Bidwells, Florey Terrace, CAL250166, photograph 01. The undated garden view shows the backs of three similar houses. The exact garden is uncertain."
+    },
+    {
+      "url": "https://www.thinkhouse.org.uk/site/assets/files/3030/cqp0824.pdf#page=55",
+      "description": "Stephen Platt, Cambridgeshire Quality Panel evaluation, 1 June 2024, page 55. The walking route and footbridges across the swale."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, June 2023 brochure, page 6. The site plan distinguishes the two runs of Florey Terrace on either side of Milne Avenue. This illustration is a design reference."
+    }
+  ],
+  "issues": [
+    "The slim light column stands in the planting to the right of the second crossing. Its position follows the first-floor window behind it. The number is visible on the light entrance panel, next to the recessed door.",
+    "The corner pane turns into the loggia. The depth of this return, the upper reveal and the bronze finish of the smaller aperture are estimates. The survey gives 9.6–10.5 m.",
+    "The photograph shows a raised wooden bed against a short fence. The middle garden has the corresponding arrangement of rear bays, but the precise plot, planting and fence lengths are estimates. Keep the rear link past the garages clear and the homes private."
+  ]
+}
