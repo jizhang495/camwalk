@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · paired dormers",
+      "source": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "windows": "The central timbered gable sits between two gabled dormers. White casements in groups of four light the ground floor. The roof continues into three short ridges behind the long hip."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "description": "Bidwells, CAM230514, Long Road, Cambridge. Photograph 23 shows the main roof of the 1929 house at No. 17 and the roofs on either side. Colour is preserved in the central plot only. Photograph 2 identifies the house plots and their relation to the school."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "description": "Rightmove, Long Road CB2 8PP. The lead photograph for the 27 February 2026 transaction at No. 17 matches the agent’s aerial. The exposure date is unknown."
+    }
+  ],
+  "issues": [
+    "Keep the pale brick base and the central entrance. The full-width upper storey previously hid the low garage. The aerial separates the hipped front from three cross ridges at the back.",
+    "The steep roof and dormer positions follow the oblique photograph. Eaves, rear walls, drive edges, hedge heights and garage depth are estimates. The paved entrance and small trees leave the cycleway clear.",
+    "This is a private residence. Keep the street frontage closed and the adjacent paths accessible."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · paired bays",
+      "source": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "windows": "A broad hip sits above the white upper band. Two shallow canted bays flank a central entrance. A low garage stands clear of the drive on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/long-road-cambridge-cambridgeshire2/rps_bid-CAM230514/",
+      "description": "Bidwells, CAM230514, Long Road, Cambridge. Photograph 23 shows the main roof of the 1929 house at No. 17 and the roofs on either side. Colour is preserved in the central plot only. Photograph 2 identifies the house plots and their relation to the school."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pp.html",
+      "description": "Rightmove, Long Road CB2 8PP. The lead photograph for the 27 February 2026 transaction at No. 17 matches the agent’s aerial. The exposure date is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4655. The regional roof estimates give eaves near 6.1 m and ridge near 7.9 m."
+    }
+  ],
+  "issues": [
+    "The hipped front, western stack and dark door were useful. The previous five sash bays put the door at the far left. The photograph shows paired bays framing a central entrance.",
+    "The source desaturates this house. The tints, exact projection of the bay windows, dimensions of the garage and rear openings remain estimates. The garage has a separate guard beside w1562947904.",
+    "This is a private residence. Keep the street frontage closed and the adjacent paths accessible."
+  ]
+}
