@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "63 Green End Road",
+      "address": "63 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d34354e8-b38e-49c2-844b-3f02abe9c22c",
+      "windows": "The gault frontage has a single white casement group on each floor, two narrow red courses and a central black downpipe. The gravel drive runs past the side door to a pale garage."
+    }
+  ],
+  "issues": [
+    "The January to March 2026 letting image shows the side entrance instead of the earlier front door. A 2010 listing from the other side confirms the continuous roof. The garage is visible beyond the house, with lower survey returns on this side. Its footprint, the rear wing and door recess are approximate. https://www.rightmove.co.uk/house-prices/details/2656fb35-9402-4685-9642-c8b28be81cd6"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "29 Green End Road",
+      "address": "29 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/875921340",
+      "windows": "This plot carries the ridge of the terrace towards the end hip. A white door sits to the right of the paired windows facing the hedge."
+    }
+  ],
+  "issues": [
+    "The Environment Agency surface model establishes the roof line. Door handing, paint, planting and paving are estimates. The reference shows the opposite end of the row only at https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

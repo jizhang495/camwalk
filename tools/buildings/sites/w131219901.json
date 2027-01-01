@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "50 Green End Road",
+      "address": "50 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/674a6a39-c1cb-4f9b-9fc1-3046ee19dfc3",
+      "windows": "The glazed door sits in a recess between shallow white projections with divided lights. Pale render continues to the gravel drive. A low concrete tile hip and one buff chimney cross the party wall."
+    }
+  ],
+  "issues": [
+    "The front in the original game had two storeys of brick and a red off-centre door. The image taken on 21 May 2019 and the Environment Agency surface establish the bungalow form. The bows are simplified and the depth of the low back wing is approximate."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

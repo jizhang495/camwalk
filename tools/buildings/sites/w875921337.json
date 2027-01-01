@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "21 Green End Road",
+      "address": "21 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf",
+      "windows": "The white door and two tall sashes stand across the passage from No. 19. The brick side return has no visible windows beneath the hipped roof."
+    }
+  ],
+  "issues": [
+    "The February 2017 and May 2019 photographs both show No. 21 beyond their main subjects. The return beside the footpath is left blind. The driveway surface and hidden rear openings are estimated.",
+    "The second view confirms the narrow entrance at the right end of the front and the large brick stack farther along the ridge. See https://www.rightmove.co.uk/house-prices/details/29643c7d-a11c-422f-b839-6a53d5d46cea"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

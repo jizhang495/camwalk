@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "56 Green End Road",
+      "address": "56 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6e78be45-b2b2-42ce-90c7-b8449e1ea87e",
+      "windows": "Two projecting gables in pale brick flank a dark recessed communal door. Both gables have three-light windows above and below. Smaller pairs of casements face the tarmac on the outer wings."
+    }
+  ],
+  "issues": [
+    "The 2010 archive and council report establish the building as flats. Their frontage faces Green End Road. The previous elevation had no door and repeated grids across both floors. The inner brick mouldings, rear windows and exact planting are uncertain. The private entrance stays shut. https://democracy.cambridge.gov.uk/documents/s2503/Item%203a%2010-0672-FUL%20Report.pdf#page=1"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

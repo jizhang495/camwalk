@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "18 Green End Road",
+      "address": "18 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.openstreetmap.org/way/430251528",
+      "windows": "The surveyed end of the two-storey run has a side hip over the driveway. A projected ground-floor bay sits beneath the shared eaves."
+    }
+  ],
+  "issues": [
+    "The end hip follows the mapped roof and Environment Agency heights. There is no direct photograph of this end. The bay, door, hedge and block paving are estimates informed by https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

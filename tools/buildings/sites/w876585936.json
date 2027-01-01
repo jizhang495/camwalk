@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "66 Green End Road",
+      "address": "66 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/52620ffa-fc72-43f6-ad73-ea702ee5d656",
+      "windows": "This side has a similar white square bay under a continuous clay hip. Pale buff brick and a narrow upper window face a gravel drive beside the low garage."
+    }
+  ],
+  "issues": [
+    "The image in the May to August 2026 listing for No. 64 hides much of the door. The lean-to, shrub heights and garage depth are estimates. The small garage follows the photographed dark opening and lower returns beside the main mass."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

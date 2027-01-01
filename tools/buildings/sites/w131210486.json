@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "10 Green End Road",
+      "address": "10 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2",
+      "windows": "The left end of the rendered terrace has exposed brick corner courses, a low hipped bay, narrow upper window and a tall timber screen with lattice at its head."
+    }
+  ],
+  "issues": [
+    "No. 10 appears at the edge of an undated view of No. 12 listed in 2025. Its lower doorway is obscured by the divider, so the door colour and detail are estimates. The shared roof follows the Environment Agency profile."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

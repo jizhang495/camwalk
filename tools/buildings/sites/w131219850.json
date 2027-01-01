@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "70 Green End Road",
+      "address": "70 Green End Road, Cambridge CB4 1RY",
+      "source": "https://democracy.cambridge.gov.uk/documents/s35144/160560FUL%20-%20Report.pdf#page=1",
+      "windows": "The council describes a detached building on a deep plot with a conifer hedge on the southern boundary. The brick finish, tiles and area for cars follow the earlier survey."
+    }
+  ],
+  "issues": [
+    "The walking check showed a blank entrance elevation. The Environment Agency surface suggests a lower roof than No. 68. No direct current photograph was found. The 2016 proposal for four flats has no confirmed completion date. Door, window spacing and paving are estimates. https://democracy.cambridge.gov.uk/documents/g797/Public%20reports%20pack%2031st-Jan-2013%2018.30%20North%20Area%20Committee.pdf?T=10#page=63"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

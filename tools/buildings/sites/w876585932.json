@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "52 Green End Road",
+      "address": "52 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/674a6a39-c1cb-4f9b-9fc1-3046ee19dfc3",
+      "windows": "A white window, brick flank and warmer tiles appear on the right of the May 2019 image of No. 50. The ridge and central chimney run over both halves."
+    }
+  ],
+  "issues": [
+    "Only the outside edge is clear behind the tree and fence. The common hip and long, low rear wing follow Environment Agency heights. The entrance, remaining casements and garden boundary are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

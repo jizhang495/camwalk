@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "12 Green End Road",
+      "address": "12 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/adcdfb92-03b7-43a6-b611-5f83cb3981e2",
+      "windows": "A three-sided white bay with a shallow tiled hip stands beside a dark blue door under a thin flat hood. Two upper windows, a gravel drive, pots and a low dividing wall distinguish the middle plot."
+    }
+  ],
+  "issues": [
+    "The listing ran from February to November 2025. The image is undated. The common eaves near 5.4 m and ridge near 7.9 m are based on Environment Agency heights. The depth of the bay, wall length and rear are estimates. The house remains private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

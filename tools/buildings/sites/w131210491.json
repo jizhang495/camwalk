@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "24 Green End Road",
+      "address": "24 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.openstreetmap.org/way/131210491",
+      "windows": "The detached plot by Green Park has a shorter front and an offset rear section. The ridge drops below the pair at Nos. 20 and 22. A side entrance leaves two openings on the main face."
+    }
+  ],
+  "issues": [
+    "The setback and wing follow the surveyed outline. Roof levels near 7.2 m and 6.9 m are estimates from Environment Agency returns. The retained side door, render and window groups have no direct photographic confirmation."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

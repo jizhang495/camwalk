@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "25 Green End Road",
+      "address": "25 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/875921338",
+      "windows": "The inner terrace house shares the eaves and ridge of No. 23. Paired ground-floor sashes face a narrow garden and path."
+    }
+  ],
+  "issues": [
+    "The surveyed footprint and Environment Agency roof level constrain this house. There is no direct view of No. 25. The sash pattern, blue door and hedge are inferred from the same terrace seen at https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

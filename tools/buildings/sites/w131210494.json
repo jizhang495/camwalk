@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "20 Green End Road",
+      "address": "20 Green End Road, Cambridge CB4 1RX",
+      "source": "https://www.openstreetmap.org/way/131210494",
+      "windows": "First half of the mapped pair. A return near 8 m and a higher one on the party line indicate a hipped roof and stack. The red brick and left-hand entrance retain the earlier street treatment."
+    }
+  ],
+  "issues": [
+    "The outline and Environment Agency height data establish the massing. No direct image was identified. Window sizes, recessed door and paving are estimates. The photograph at No. 12 shows the adjacent terrace only."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "31 Green End Road",
+      "address": "31 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/875921341",
+      "windows": "The other end of the second terrace has a hip down to eaves near 5.4 m. The door is placed to the left of paired windows, with an opening towards the gravel drive."
+    }
+  ],
+  "issues": [
+    "The footprint and Environment Agency profile support the end of the row. No direct view of this house was identified. The door, end openings and low timber boundary are inferred. The opposite end appears at https://www.rightmove.co.uk/house-prices/details/29643c7d-a11c-422f-b839-6a53d5d46cea"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "60 Green End Road",
+      "address": "60 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cb0df95f-4077-4905-a384-42e3d2b56625",
+      "windows": "Two white square bays of unequal width stand on either side of a brick arch. A single red tiled hip and chimney serve both sides of this pair. The outer drive runs behind the pale brick wall."
+    }
+  ],
+  "issues": [
+    "The three-storey red block in the first view was too tall. The 2018 listing at No. 62 shows the original shared front. The exact bay depths, driveway width and changes since the undated photograph are uncertain. The council records flats and the garden side appears under w615603061. https://democracy.cambridge.gov.uk/documents/s4614/11-0183-FUL.pdf#page=1"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
