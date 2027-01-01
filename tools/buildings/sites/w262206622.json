@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7b921137-5363-4254-9f42-df10c9a34c46",
+      "description": "haart, 6 Foxglove Way, Cambridge via Rightmove. Undated. The pale gable, gate and canopy locate No. 6. Part of No. 4 appears at right and the bins in front of No. 8 mark the bend. The parked car hides part of the lower brickwork. Vertical correction and the cropped right-hand bay leave the roof less precise. A translucent agency mark crosses the wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3325f68e-74fc-4f6e-a867-47d9df5b3b92",
+      "description": "8 Foxglove Way, Cambridge via Rightmove. Undated. The number on the bin, lamp beside the bay and foreground tree align the entrance to No. 8. The right edge catches No. 6’s gate. The dated view at No. 10 gives the more recent weathering of this shared bay."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/96ab948b-feff-463c-ba49-70b3e0aea3dd",
+      "description": "2 Foxglove Way, Cambridge via Rightmove. Undated. The end gable and rail, dark blue boards and the two closed parking gates identify this row. The return of No. 6 appears beyond the car. The archive image for No. 4 depicts a different house type and is excluded. The viewpoint was kept on the clear strip by No. 11."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206622",
+      "description": "OpenStreetMap footprint of w262206622."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The shared residential lane bends past the two timber-faced pairs and the three-house row."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 6 Foxglove Way. No. 6 returns towards the bend at No. 8. Weathered boards separate two sets of three white windows. The slim landing light sits between a brick parking opening and the red door. The high side gate is visible through the gap between the rows.",
+    "The two views disagree about the weathering of the neighbouring bay. The gate and rear arrangement are partly screened. Both drive and side gate stay closed."
+  ]
+}
