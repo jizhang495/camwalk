@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/599f653a-16c2-4a5a-a45b-960b98e85104",
+      "description": "Hockeys, 26 Chariot Way, Cambridge via Rightmove. Undated. The coral stair, white reveal, deep eaves and corner windows locate this view across the junction. The gabled houses at left and first bays behind the stair at right are partial context. The Hockeys mark covers part of the paving."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206602",
+      "description": "OpenStreetMap footprint of w262206602."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066460",
+      "description": "Chariot Way turns towards the pedestrian area at the junction with the path."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 30 Chariot Way. Nearest the apartment balconies, a small cross-gable marks dark French windows and a glass rail. Buff brick projects below the white upper floor.",
+    "The oblique crop shows part of this bay. Its porch and the rear are inferred from adjoining units and the measured ridge. The hedge opens onto the recessed private door only."
+  ]
+}

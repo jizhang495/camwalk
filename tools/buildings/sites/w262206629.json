@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/65acdff5-9928-4800-a168-0e96cb02dad1",
+      "description": "8 Chariot Way, Cambridge via Rightmove. Undated. The upper glass rail, party-wall coping and dark door at No. 8 line up from the inside of the bend. No. 6 is cut off by the right edge. Leaves hide part of the neighbouring bay at left. Wide-angle perspective leaves the nearest porch approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bf8bf8b9-5d86-452a-9651-587eed7552d7",
+      "description": "24 Circus Drive, Cambridge via Rightmove. Undated. The angled entrance, small stair lights and three stacked corner windows place this view across the end of the footway. The existing tree at left and terminal bollards locate the brick projections of Nos. 2 and 4 Chariot Way. The kerb curve, roof pitch and hidden wall joins are approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206629",
+      "description": "OpenStreetMap footprint of w262206629."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26115693",
+      "description": "The pedestrian route follows the curve of the eight house fronts between the two apartment buildings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency one-metre composite tile TL4060. Ground and surface samples constrain the wall offsets, ridge and changes in roof height."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B018. 6 Chariot Way. At the right of the view from No. 8, the dark door and first-floor French windows are flush with the next buff bay. A small alarm box and dark downpipe break the adjoining cream wall.",
+    "Partial view. The roof terrace, rear fenestration and garden line use the surveyed and photographed neighbours. The approach stops at the shut door."
+  ]
+}
