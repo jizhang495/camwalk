@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Bleak Cottages",
+      "address": "195 Cherry Hinton Road, Cambridge",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/195-cherry-hinton-road-1-bleak-cottages/",
+      "windows": "First house of the smaller pair east of Bleak House. The November 2024 view shows a continuous dark slate roof and narrow upper sashes above dense foliage."
+    }
+  ],
+  "issues": [
+    "The hedge screens the ground floor. Retain the estimated round entrance and flat window. Infer the garden path, rear projection and position of the west stack from the adjoining house."
+  ]
+}

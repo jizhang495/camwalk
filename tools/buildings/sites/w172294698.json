@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Flats at 187 Cherry Hinton Road",
+      "address": "187 Cherry Hinton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s8383/11-0664-EXP%20187%20Cherry%20Hinton%20Rd.pdf#page=2",
+      "windows": "The 2021 oblique view shows dark joinery under a slate hip and pale boarding above the brick base. The 2024 view confirms the upper storey standing back. The council design report, sections 2.2, 8.8 and 8.9, describes the glass stair, symmetrical front, horizontal cedar and flat roof behind the lower hip."
+    }
+  ],
+  "issues": [
+    "The former two-storey gabled entrance and contrasting brick bands were inconsistent with both photographs. Retain the mapped footprint and keep the side access open. The proposal informs the shape of the completed building. The stair glazing, setback, window sizes, side and rear openings and planting positions are estimates.",
+    "The council report of 2017, sections 1.1 and 1.2, distinguishes the completed flats from the later houses behind them. https://democracy.cambridge.gov.uk/documents/s40009/170963S73%20-%20Report.pdf"
+  ]
+}
