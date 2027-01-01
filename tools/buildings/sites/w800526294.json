@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "7 Church Street",
+      "address": "7 Church Street, Fen Ditton, Cambridge CB5 8SU",
+      "source": "https://www.openstreetmap.org/way/800526294",
+      "windows": "A low house behind a hedge on the bend. The scale is inferred from the 1 m survey. Glazing and the entrance position are estimates."
+    }
+  ],
+  "issues": [
+    "The previous building was one of a two-storey pair with matching hipped roofs. The 2022 Environment Agency 1 m surface over this footprint agrees with the earlier description of a bungalow. The parapets and returns sit near 3 m and follow the shared wall with No. 9.",
+    "The view from Church Street is a diagnostic control. No individual matched photograph establishes the private frontage. Materials, paths and the height and openings of the hedge are approximate. The house stays closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=18",
+      "description": "Fen Ditton conservation appraisal, paragraph 7.50. Low flat roofs and dense planting behind the earlier hedge line."
+    }
+  ]
+}
