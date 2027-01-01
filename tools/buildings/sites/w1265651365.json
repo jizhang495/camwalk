@@ -1,0 +1,73 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Outspoken Cycles",
+      "address": "3 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://outspokencycles.co.uk/contact/bike-shop-eddington/",
+      "windows": "Red lettering above the display. The entrance is to the left of the wide panes. A repair bench, suspended bicycles and a floor display are visible behind the closed doors."
+    },
+    {
+      "name": "La Pizzica",
+      "address": "4 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://www.lapizzicacambridge.com/",
+      "windows": "White lettering on the bronze fascia and the glazed pergola beside the recessed entrance. Tables, low planters and potted trees separate the dining area from the square."
+    },
+    {
+      "name": "Green Nest",
+      "address": "5 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://www.gnest.co.uk/eddington/",
+      "windows": "The awning covers a stepped fruit and vegetable stand. Inside, a tiled till and chilled wall displays flank the grocery aisle."
+    },
+    {
+      "name": "Western pair",
+      "address": "6–7 Eddington Square, Cambridge",
+      "source": "https://homes.bidwells.co.uk/properties/eddington-cambridge-cb3-0qz/341190/",
+      "windows": "Two full-height display windows with coloured screens. Their present decoration is uncertain. No current tenant was confirmed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://homes.bidwells.co.uk/properties/eddington-cambridge-cb3-0qz/341190/",
+      "description": "Bidwells, reference 341190. Image 3 places the five bays on the north side of Market Square. Images 4–6 show the stepped upper floors, the window jambs and the depth of the portals. The letting photographs show the former shop layout, including Dulcedo at No. 4."
+    },
+    {
+      "url": "https://www.riba.org/explore/awards/uk-awards/regional-awards/2021/east/key-worker-housing-eddington-cambridge/",
+      "description": "RIBA East 2021, Stanton Williams. The ground and typical floor plans show services off Eddington Place and the L-shaped residential floors. A terrace above the shops faces the square."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/2024-highlights-from-eddington",
+      "description": "Eddington Cambridge, 18 December 2024. The neighbourhood update confirms all three new shops and shows the red cycle-shop sign and bicycles hanging inside."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/shops-and-services",
+      "description": "University of Cambridge, Shops and Services. Public views of Green Nest’s awning, produce rack and planters, and of the cycle workshop. The photography is undated."
+    },
+    {
+      "url": "https://www.lapizzicacambridge.com/",
+      "description": "La Pizzica, current exterior on the operator’s website. The clear dining screen, dark header and string of lights are visible with the neighbouring shops. No exposure date is given."
+    },
+    {
+      "url": "https://www.gnest.co.uk/eddington/",
+      "description": "Green Nest, Eddington store. The two photographs show the produce aisle and the service counter with black shelves and a pale tiled front."
+    },
+    {
+      "url": "https://outspokencycles.co.uk/contact/bike-shop-eddington/",
+      "description": "Outspoken Cycles, Eddington shop. The operator gives the unit number and confirms cycle sales, service and parts."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/773370342472481",
+      "description": "Bidwells, listing for the remaining unit at Nos. 6–7. The combined premises are advertised for letting. Their current window dressings are unconfirmed."
+    }
+  ],
+  "issues": [
+    "The earlier rectangular upper floors filled the open amenity terrace. The 2021 plan gives a western arm about 16.3 m wide and a 13.6 m setback over the shops. The EA height of about 18.1 m is retained. Window sizes and rooftop plant positions are estimates.",
+    "Use the present businesses at Nos. 3–5. Dulcedo moved to Nos. 1–2 in the next building, and Green Nest supersedes the Harvest name on earlier plans. The warm and cool window graphics at Nos. 6–7 are interpretations of the panels in the letting photographs. Leave them unlabelled until the tenant is known.",
+    "The shop interiors are partial views through closed glazing. The exact depth of the dining enclosure, furniture locations, aisles, repair stand and rear service doors are estimated. The flats and terrace are private. Preserve the public passage east of the building under Block 2A."
+  ]
+}
