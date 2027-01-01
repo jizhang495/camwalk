@@ -11,7 +11,10 @@ import type { StreetStudy } from '../streetStudies'
 // Seen in photographs:
 // - w176193815 from the path, with its neighbour w176193812 and the garden side of
 //   the flats beyond: red brick, a tiled lean-to over the door, white windows with
-//   glazing bars, dark eaves. https://www.onthemarket.com/details/12823203/ (2022)
+//   glazing bars, dark eaves. https://www.onthemarket.com/details/12823203/ (undated)
+// - w176193814, lobby with sloping roof, two white upper windows and
+//   a red brick stack. Black boards, timber frames and roof panels on the
+//   adjacent w192964748. https://www.onthemarket.com/details/18426324/
 // - w176193819 at the edge of a view of the new houses next to it: buff-orange
 //   brick, brown tiles, white windows.
 //   https://www.nparchitects.co.uk/portfolios/design-four-detached-family-houses/ (2013)
@@ -186,7 +189,58 @@ export default {
         [
           'w176193815',
           'L',
-          { edge: 3, eaves: 5.2, ridge: 7.1, depth: 6.8, rear: [5.2, 6.6, 'gable'], ...porch(0.1, 6.2) },
+          {
+            edge: 3,
+            eaves: 5.2,
+            ridge: 7.1,
+            depth: 6.8,
+            door: 4.758,
+            doorStyle: 'tall',
+            paint: '#382e28',
+            ...porch(0.1, 6.482),
+            lower: [
+              [0.182, 1.887, 3, 2.197, 1.301],
+              [0.556, 0.703, 1, 2.16, 1.542],
+              [0.823, 1.973, 3, 2.197, 1.307],
+            ],
+            upperWindows: [
+              [0.186, 1.724, 2, 4.873, 1.244],
+              [0.462, 1.293, 2, 4.873, 1.244],
+              [0.619, 1.257, 2, 4.873, 1.244],
+              [0.872, 1.433, 2, 4.873, 1.244],
+            ],
+            walls: {
+              rear: {
+                door: 0.119,
+                lower: [[0.38, 1.791, 3, 2.183, 0.99]],
+                upper: [
+                  [0.142, 1.291, 2, 4.842, 1.203],
+                  [0.413, 1.154, 2, 4.835, 1.201],
+                ],
+              },
+              right: {},
+            },
+            rear: {
+              eaves: 5.2,
+              ridge: 6.6,
+              roof: 'gable',
+              walls: {
+                rear: {
+                  lower: [[0.461, 2.436, 4, 2.179, 1.372]],
+                  upper: [
+                    [0.388, 1.263, 2, 4.836, 1.197],
+                    [0.63, 0.635, 1, 4.836, 1.197],
+                  ],
+                },
+                right: { door: 0.505 },
+              },
+            },
+            fences: [
+              ['fence', [11.191, 0], [11.191, 16.737], 1.797, '#83776b'],
+              ['fence', [11.191, 16.737], [0.109, 16.706], 1.792, '#83776b'],
+              ['fence', [0.109, 16.706], [0.098, 9.034], 1.755, '#7b7167'],
+            ],
+          },
         ],
         [
           'w176193812',
@@ -198,7 +252,32 @@ export default {
             depth: 8.8,
             main: [0, 9.2],
             side: [5.2, 6.4, 'cross'],
-            ...porch(0.1, 2.8),
+            porch: 'none',
+            garden: 'none',
+            doorStyle: 'none',
+            add: [
+              {
+                at: [1.485, 4.23, -1.786, 0],
+                wing: {
+                  eaves: 2.341,
+                  ridge: 3.187,
+                  roof: 'lean',
+                  wall: 'render:#e9e7de',
+                  paint: '#40332b',
+                  walls: { front: { door: 0.508 }, left: {}, right: {} },
+                },
+              },
+            ],
+            lower: [
+              [0.622, 2.101, 3, 2.16, 1.263],
+              [0.451, 0.724, 1, 2.16, 1.264],
+            ],
+            upperWindows: [
+              [0.156, 1.485, 2],
+              [0.41, 1.313, 2],
+              [0.671, 1.661, 2],
+            ],
+            walls: { left: { upper: [[0.463, 0.546, 1, 4.224, 0.983]] } },
           },
         ],
       ],
@@ -245,6 +324,19 @@ export default {
             ridge: 7.2,
             ridges: 'each',
             main: [2.2, 9.17],
+            wall: 'board:#2e3333',
+            ribs: [0.178, 5.44],
+            frame: '#b07339',
+            glazing: 'plain',
+            gutter: '#2f302f',
+            walls: {
+              left: {
+                upper: [
+                  [0.315, 1.051, 2, 4.638, 0.581],
+                  [0.51, 1.228, 2, 4.519, 0.997],
+                ],
+              },
+            },
             door: 3.4,
             lower: [[0.45, 1.2, 2]],
             upperWindows: [
@@ -271,9 +363,49 @@ export default {
             ridge: 7.8,
             depth: 8.8,
             main: [-4.2, 3.65],
-            front: { eaves: 2.6, garage: true },
-            plot: 3,
-            drive: 'garage',
+            garden: 'none',
+            porch: 'none',
+            doorStyle: 'none',
+            trim: '#e6e1d7',
+            gutter: '#ece7df',
+            glazing: 'plain',
+            stack: 'right',
+            stackIn: 0.332,
+            stackHigh: 0.914,
+            stackWall: 'brick:#a85441',
+            // The front projection is the entrance and WC. Both the
+            // kitchen and living space open onto the rear terrace.
+            front: {
+              eaves: 2.313,
+              ridge: 3.174,
+              roof: 'lean',
+              wall: 'render:#ccaf90',
+              paint: '#efeee9',
+              walls: { front: { door: 0.436 }, right: { lower: [[0.51, 0.532, 1, 1.945, 0.617]] }, left: {} },
+            },
+            lower: [[0.494, 2.044, 2, 2.171, 1.304]],
+            // The mapped front edge starts at the lobby. The house
+            // continues another 4.18 m to its left, over the entrance.
+            upperWindows: [
+              [0.507, 2.134, 2, 4.814, 1.267],
+              [1.598, 1.237, 1, 4.815, 0.989],
+            ],
+            walls: {
+              left: {},
+              right: {},
+              rear: {
+                lower: [
+                  [0.234, 2.186, 3, 2.209, 2.098],
+                  [0.615, 0.928, 1, 2.206, 2.095],
+                  [0.806, 1.218, 1, 2.211, 0.981],
+                ],
+                upper: [
+                  [0.171, 1.168, 1, 4.775, 1.097],
+                  [0.528, 1.374, 1, 4.79, 1.09],
+                  [0.791, 1.373, 1, 4.79, 1.09],
+                ],
+              },
+            },
           },
         ],
       ],

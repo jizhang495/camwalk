@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "East returns beside the entrance",
+      "source": "https://www.onthemarket.com/details/18426324/",
+      "windows": "Dark boarding wraps the projecting entrance end beside the lighter brick house."
+    },
+    {
+      "name": "Eastern wall from the next garden",
+      "source": "https://media.onthemarket.com/properties/18426324/1638728649/image-22-1024x1024.jpg",
+      "windows": "Small timber-coloured upper casements break the horizontal boards. Dark panels catch the light on the east roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/18426324/",
+      "description": "Hockeys, Spens Avenue. A pale lobby with a tiled roof projects into the path. Black horizontal cladding is visible on the house to the right. Photograph undated."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18426324/1638728649/image-22-1024x1024.jpg",
+      "description": "Hockeys, garden. The kitchen door, broad patio doors, outdoor table, pump and water butts are visible. The neighbouring house has dark boards, timber-coloured windows and solar equipment on its east roof."
+    }
+  ],
+  "issues": [
+    "Roof heights and the position of the ridges follow the Environment Agency 1 m survey of 11 December 2019. Window sizes, frame colours and garden boundaries are estimates.",
+    "The two angles show the east elevation. The front and rear retain the measured outline and the earlier estimates of the windows. The number and dimensions of the solar modules are approximate.",
+    "Private dwelling. The doors and windows stay closed."
+  ],
+  "lastVerified": "2027-01-01"
+}
