@@ -20,14 +20,33 @@ const tile = 'agedClay:#705443'
 
 // A raised arched centre light at each level of the bow.
 function light(k: Kit, x: number, head: number, z: number) {
-  const r = 0.45
-  k.cyl(x, head, z, r, r, 0.036, 'glass:#505651', 18, Math.PI / 2)
-  for (let i = 0; i < 9; i++) {
-    const a = (Math.PI * (i + 0.5)) / 9
-    k.box(x + r * Math.cos(a), head + r * Math.sin(a), z + 0.02, 0.17, 0.068, 0.055, timber, 0, 0, a)
+  const point = (i: number, r: number): [number, number, number] => {
+    const angle = (i * Math.PI) / 12
+    return [x + r * Math.cos(angle), head + r * Math.sin(angle), z]
   }
-  k.box(x, head - 0.051, z + 0.026, 0.917, 0.043, 0.048, cream)
-  k.box(x, head, z + 0.027, 0.035, 0.817, 0.034, cream)
+  for (let i = 0; i < 12; i++) {
+    const a = point(i, 0.392)
+    const b = point(i + 1, 0.392)
+    const rim = point(i + 1, 0.456)
+    k.tri([x, head, z], a, b, 'glass:#505651')
+    k.tri(a, point(i, 0.456), rim, timber)
+    k.tri(a, rim, b, timber)
+  }
+  for (const angle of [Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4]) {
+    k.box(
+      x + 0.2 * Math.cos(angle),
+      head + 0.2 * Math.sin(angle),
+      z + 0.012,
+      0.4,
+      0.027,
+      0.026,
+      cream,
+      0,
+      0,
+      angle
+    )
+  }
+  k.box(x, head, z + 0.012, 0.919, 0.046, 0.041, cream)
 }
 
 function timberBay(k: Kit) {
@@ -35,9 +54,9 @@ function timberBay(k: Kit) {
   k.box(x, 1.221, 0.367, 4.694, 3.242, 0.89, red)
   k.box(x, 4.257, 0.365, 4.694, 2.99, 0.887, render)
   k.at(x, 0, 0.723, 0, () => bay(k, 0, 3.861, 0.663, 2.743, red, 3))
-  light(k, x, 2.224, 0.919)
+  light(k, x, 2.211, 0.981)
   casement(k, x, 3.527, 3.073, 1.222, 0.826, 5, 'plain', timber)
-  light(k, x, 4.656, 0.877)
+  light(k, x, 4.733, 0.915)
   for (const y of [2.815, 3.469, 5.638]) k.box(x, y, 0.861, 4.706, 0.092, 0.119, timber)
   for (const s of [-1, 1]) {
     k.box(x + s * 1.382, 4.824, 0.861, 1.769, 0.092, 0.119, timber)
