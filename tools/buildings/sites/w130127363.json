@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "41 Frank’s Lane",
+      "address": "41 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4b849355-b95b-46f3-9e72-926d56258f4b",
+      "windows": "The left bay stands behind shrubs and a narrow conifer. Its little tiled roof lines up with the less obscured bay next door."
+    }
+  ],
+  "issues": [
+    "The view of No. 43 includes part of this frontage. Planting conceals the door and the lower frames. The outer rear ridge is estimated from the survey."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

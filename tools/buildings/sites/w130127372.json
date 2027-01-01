@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "37 Frank’s Lane",
+      "address": "37 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c81c3b2c-0a46-45ac-b428-5a76963de6e4",
+      "windows": "The right half of the shared garden gable has two small casements, one over the other. The roof appears lower than the long ridge behind it."
+    }
+  ],
+  "issues": [
+    "The exterior photograph was made from the neighbouring garden. The boundary hides part of the lower wall. The bay and front entrance are inferred. The project specification does not show the completed finish."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

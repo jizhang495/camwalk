@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "11 Frank’s Lane",
+      "address": "11 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/15f781d4-53b8-4b4a-908d-25915eb8b10c",
+      "windows": "The door is dark red, with a flat hood. A narrow light sits under the white fascia. There is a broad upper window above the low tiled bay."
+    }
+  ],
+  "issues": [
+    "The archive photograph shows the masonry wall and the hip. The survey suggests two shallow, low roofs at the back. Later planning drawings are useful for the opening widths, but the new loft, solar panels and extensions have no confirmed completion here."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20250424/179/SV7O9YDXKQ200/qu80lldwc6sno1tm.pdf",
+      "description": "The proposed elevations for No. 11 distinguish the canted ground floor bay from the narrower first floor lights. They do not establish completion of the loft conversion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

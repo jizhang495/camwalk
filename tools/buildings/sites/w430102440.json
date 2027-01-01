@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "47 Frank’s Lane",
+      "address": "47 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://rah.co.uk/property/franks-lane-cambridge/",
+      "windows": "A tall gable in pale brick projects into the garden beside No. 45. A white two-light casement fits in its upper wall."
+    }
+  ],
+  "issues": [
+    "The projecting roof is visible from the next garden. Fencing and a tree conceal the lower wall. Its windows, the front entrance and the present surface finish are estimates. The insulation proposal is unconfirmed."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

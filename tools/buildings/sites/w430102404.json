@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "43 Frank’s Lane",
+      "address": "43 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4b849355-b95b-46f3-9e72-926d56258f4b",
+      "windows": "A white panelled door sits below a shallow flat hood. A narrow light reaches towards the fascia. Dark red brick forms the base of the white bay."
+    }
+  ],
+  "issues": [
+    "The sale photograph establishes the proportions and planting along the front. The side screen, hedge depth and lower roof behind the house are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

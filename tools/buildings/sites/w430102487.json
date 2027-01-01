@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "51 Frank’s Lane",
+      "address": "51 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://rah.co.uk/property/franks-lane-cambridge/",
+      "windows": "The roof turns down at the end of the row beside the later dormer at No. 49. Light brick is visible between the branches at the garden end."
+    }
+  ],
+  "issues": [
+    "The rear photograph includes the far hip and part of the upper wall. The front windows, garden paving and the low roof at the back follow the neighbours and survey. No direct entrance photograph was confirmed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cbfd659f-f971-4b8e-b7b5-a162e0b45664",
+      "description": "The older photograph in the property history for No. 49 shows the red entrance beside the canted bay."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

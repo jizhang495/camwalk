@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "49 Frank’s Lane",
+      "address": "49 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cbfd659f-f971-4b8e-b7b5-a162e0b45664",
+      "windows": "The older photograph shows a canted bay, red door and narrow upper light under trailing foliage. A later garden view shows a broad glazed opening beneath a shallow gable and a box dormer high behind it."
+    }
+  ],
+  "issues": [
+    "The 2026 agency pin is near the party line. The dormer, end hip and adjoining return match this side of the survey. The door colour follows the archive photograph and may have changed. Plants, glass divisions and the return depth are estimates. The timber fences follow the garden view. Their lengths are approximate and the unseen rear boundary is omitted. The rear view gives no public access."
+  ],
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/franks-lane-cambridge/",
+      "description": "The September 2026 Redmayne Arnold & Harris listing shows the later garden elevation and the adjoining roofs. The listing pin and measured roofs place the dormer at No. 49."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

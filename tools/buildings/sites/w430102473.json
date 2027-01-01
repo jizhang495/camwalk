@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "5 Frank’s Lane",
+      "address": "5 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "windows": "A teal door and a pale sill face the drive. A darker brick plinth continues around the white bay. The two houses share a large stack above the rainwater pipe."
+    }
+  ],
+  "issues": [
+    "The first photograph on page two places the entrance beside a boarded return. The back of the house is inferred from the roof survey. The photograph gives no evidence that the proposed insulation has been applied."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

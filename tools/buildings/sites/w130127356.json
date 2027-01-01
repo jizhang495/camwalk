@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "17 Frank’s Lane",
+      "address": "17 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge at the next bend has a broad hip over the outside wall. A second, lower ridge extends back into the garden on this side."
+    }
+  ],
+  "issues": [
+    "No direct street photograph was confirmed. The narrow upper light, canted bay and garden hedge are estimates from the earlier pairs. A specification includes this address but does not confirm a new wall finish."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

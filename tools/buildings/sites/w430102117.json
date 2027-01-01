@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "15 Frank’s Lane",
+      "address": "15 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/15f781d4-53b8-4b4a-908d-25915eb8b10c",
+      "windows": "The second canted bay and upper casement sit to the right of a shared pipe. A low red timber screen divides the front gardens."
+    }
+  ],
+  "issues": [
+    "A sale board obscures the doorway in the older photograph of No. 11. Its colour, the length of the screen and the rear windows are estimates. The higher roof on the garden side follows the survey. The sale board is omitted."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

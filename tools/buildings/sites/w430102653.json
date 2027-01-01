@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "9 Frank’s Lane",
+      "address": "9 Frank’s Lane, Cambridge CB4 1RR",
+      "source": "https://www.rightmove.co.uk/house-prices/details/815b43f0-0abc-4887-a73f-4e859de3008a",
+      "windows": "The hedge hides the lower front. The narrow upper light, pale brickwork and continuous hip appear at the right of the photograph of the adjoining house."
+    }
+  ],
+  "issues": [
+    "The bay and door follow the opposite half of the pair. The rear return follows a taller strip on the outer edge of the survey. Neither the shape of its openings nor the outcome of the insulation proposal is confirmed."
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+      "description": "Page two of the PPG specification dated 12 December 2025 includes this stretch of the street and two photographs of exposed brick. The proposed insulation is unconfirmed."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency surface and terrain models give the roof profile. The mapped corners and the survey can differ by a few metres."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
