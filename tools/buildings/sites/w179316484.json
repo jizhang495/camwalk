@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Coton Road at Stulpfield Road, Grantchester",
+      "address": "33 Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/5571211",
+      "windows": "A low slate-coloured gable, white two-light casements, a slim hood and a high hedge in front of pale brick."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5571211",
+      "photographer": "David Howard",
+      "date": "2017-10-05",
+      "description": "Pale gable ends on the approach to Stulpfield Road. The pair nearest the camera has a dark roof, plain casements, a narrow canopy and a tall clipped hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7989c6da-6d19-48f7-82f0-45bdf679715e",
+      "description": "Rightmove sale history. The original pale brick pair without the extension at No. 35. A narrow shaft rises beyond its broader neighbour. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.scambs.gov.uk/media/12355/copy-of-weekly-list-of-planning-decisions-and-appeals-24092018.pdf#page=3",
+      "description": "South Cambridgeshire District Council approved S/2716/18/FL on 19 September 2018 for a side and rear extension and a new porch at No. 35. The later roof profile supports the change in mass."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The pair has a continuous ridge about 7.8 m above the garden. The extended western roof and the lower rear roofs run beyond the earlier outline."
+    }
+  ],
+  "issues": [
+    "The earlier game model had a hipped end and dark sashes. The screened entrance, garden wing and hedge depth are estimates.",
+    "The walls and the walking boundary share the same setback. This is a private home with no public interior."
+  ]
+}

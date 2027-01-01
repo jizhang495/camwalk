@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stulpfield Road at the Coton Road corner",
+      "address": "2 Stulpfield Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/5005671",
+      "windows": "Short upper casements, three lights beside the white door and a single upper light in the north gable. The slate roof carries a single pale stack above the door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5005671",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "View from Coton Road. Pale brick, steep dark roof, two stacks, slim gabled hoods over the doors, pale casements and a low privet hedge with a nameplate. The steep gable behind belongs to Coton Road. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6be58154-ad55-45c8-9e70-cece2f8fd268",
+      "description": "Rightmove sale history, No. 2 Stulpfield Road. The photograph shows three-part lower lights, a pale front door, a flat side roof and trellis above timber boards. Exposure date unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The long slate roof stands roughly 2 m south and 2 m east of the two original plots. The eaves are about 5.2 m high and the ridge about 8 m above the garden."
+    }
+  ],
+  "issues": [
+    "The timber screen and solid side wing follow the sale view. The 2016 photograph shows more glazing beside the house. The garden side remains an estimate.",
+    "The revised walls and garden edges also define the walking boundary. The homes are private with no public interior."
+  ]
+}

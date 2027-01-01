@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stulpfield Road beyond the entrance to Widnall Close",
+      "address": "8 Stulpfield Road, Grantchester",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pFmwxFyU1keP29T4obEXgw.pdf#page=1",
+      "windows": "A broad lower window and upper light under shallow pantiles, continuing the roof of the northern half."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/pFmwxFyU1keP29T4obEXgw.pdf#page=1",
+      "description": "Cheffins, Stulpfield Road, page 1. Undated view of the white door between short brick walls, its flat hood, a single handrail, exposed lawn and paired casements. The front of the terrace is visible across Widnall Close."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. Two low gables, about 6.6 m at the ridge. The northern stack and the roof setback agree with the corner seen across Widnall Close."
+    }
+  ],
+  "issues": [
+    "Only the window beside the party wall and part of the eaves are visible in the brochure. The southern doorway, rear wing and end wall are estimates.",
+    "The revised walls and garden edges also define the walking boundary. The homes are private with no public interior."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Coton Road by Burnt Close, Grantchester",
+      "address": "15 Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/6835263",
+      "windows": "Light brick, a low hipped end, short white casements and a tiled hood behind the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835263",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "Looking east to Burnt Close from Coton Road. Low timber stops, grass, a pole and the hedge of the nearest garden. The houses on the south side are screened. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6835262",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "The crest between three red chimneys, small projecting gable, white casements, low tiled porch, dark hedge and timber stops. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The two mismatched model roofs are replaced by a single hip about 7.3 m high with one central stack. The road-facing eaves are about 5.4 m above the garden."
+    }
+  ],
+  "issues": [
+    "The two photographs establish the setting. Window positions, brick colour, porch and garden entrance follow neighbouring houses and the survey. Neither view establishes the full elevation.",
+    "The walls and the walking boundary share the same setback. This is a private home with no public interior."
+  ]
+}

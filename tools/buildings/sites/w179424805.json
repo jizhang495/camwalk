@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "End of Widnall Close",
+      "address": "3 Widnall Close, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c54fd38c-d88a-4b7b-931b-3b6d4a68b169",
+      "windows": "Two short white casements under the main gutter, a tiled slope over the small outer hall and a broad lower window facing the close."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c54fd38c-d88a-4b7b-931b-3b6d4a68b169",
+      "description": "Rightmove sale history, 3 Widnall Close. Undated frontal view. A broad lean-to, white pipe, pale casements, low brick garden wall and an opening in the hedge at the path."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93d16228-6148-46cb-a1f9-34b494859651",
+      "description": "Rightmove sale history, 1 Widnall Close. Undated oblique view from the path. A short flat roof shelters the white door and a narrow high light in the projecting brick entrance. Mottled gault brick continues round the side window."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m ground and surface models, TL4055. A paired gable with two inset stacks, eaves near 5 m, ridge near 6.7 m and taller rear extensions on the south side."
+    }
+  ],
+  "issues": [
+    "The earlier roof and wall followed a deep rectangle. The lower pair has a shallow ridge, a broad tiled projection and two distinct garden boundaries. Steps meet the opening in the low brick wall. The drive on the west is kept clear.",
+    "The roof plane behind the house follows the survey. Individual back windows, wall depths and the exact number of steps are estimates. No access to private rooms."
+  ]
+}

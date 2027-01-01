@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Pale brick houses on Coton Road, Grantchester",
+      "address": "29 Coton Road, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/069747e5-d786-4f3e-97a5-e014a8d2fa5b",
+      "windows": "Pale brickwork, a dark gabled roof, a two-storey return with wide glazed garden doors and a lower glazed wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5571211",
+      "photographer": "David Howard",
+      "date": "2017-10-05",
+      "description": "Pale gable ends on the approach to Stulpfield Road. The pair nearest the camera has a dark roof, plain casements, a narrow canopy and a tall clipped hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/069747e5-d786-4f3e-97a5-e014a8d2fa5b",
+      "description": "Rightmove sale history. A rear garden view of No. 29 shows light brickwork, a broad glazed opening and two sets of French doors above. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The road-facing wall lies about 2.4 m back from the old outline. A gabled ridge about 7.8 m high runs behind it with a deep return on the eastern half."
+    }
+  ],
+  "issues": [
+    "The garden photograph establishes the materials and rear openings. The front is obscured in the street view. Its openings, porch and rear deck proportions are estimated. The concealed balcony is omitted.",
+    "The walls and the walking boundary share the same setback. This is a private home with no public interior."
+  ]
+}

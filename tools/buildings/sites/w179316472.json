@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Rendered pair on Coton Road, Grantchester",
+      "address": "23 Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/6835262",
+      "windows": "Muted pink render, white divided lights, a tiled entrance projection and a brick chimney above the hip."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835262",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "The crest between three red chimneys, small projecting gable, white casements, low tiled porch, dark hedge and timber stops. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, tile TL4055. The footprint begins about two metres in front of the main wall. Both halves share a ridge about 7.7 m high. A short gable and porch project towards the pavement."
+    }
+  ],
+  "issues": [
+    "The earlier game model used stock brick and repeated sash windows. It missed the wide casement and hipped porch. The side return, path behind the hedge and rear windows are estimates.",
+    "The walls and the walking boundary share the same setback. This is a private home with no public interior."
+  ]
+}
