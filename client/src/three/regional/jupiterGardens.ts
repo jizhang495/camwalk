@@ -35,7 +35,13 @@ function approach() {
     shrubs.push([...offset(lane, 5.73 + i * 0.729, 4.993), 0.864 - 0.042 * (i % 3), '#8c8a43'])
   hedge(parallel(lane, 12.951, 20.66, 5.272), 2.94, 1.861, '#72813e')
   hedge(parallel(lane, 21.1, 36.98, 5.398), 3.648, 2.054, '#626d3b')
-  hedge(parallel(lane, 37.341, 52.34, 5.24), 3.212, 1.887, '#80823f')
+  // The pavement swings past the field on a mitre before the bend.
+  hedge(
+    [offset(lane, 37.341, 5.24), offset(lane, 45, 6.15), offset(lane, 52.34, 6.92)],
+    3.212,
+    1.887,
+    '#80823f'
+  )
   hedge(parallel(tail, 1.286, 17.622, 5.636), 3.518, 1.762, '#687040')
   hedge(parallel(tail, 18.04, 32.155, 5.586), 3.168, 1.739, '#798343')
   hedge(parallel(tail, 32.741, 45.836, 5.461), 2.628, 1.669, '#65713c')
@@ -132,7 +138,7 @@ for (const [i, p] of west.entries()) {
       shrubs.push([...p.at(-2.306 + 0.651 * j, 0.529), 0.732 + 0.092 * (j % 2), '#748347'])
   } else frontage(p, i % 2 === 0, i < 2 ? 1.043 : 1.342)
 }
-for (const [i, p] of all.entries()) frontage(p, i % 2 === 0, 0.809)
+for (const [i, p] of all.entries()) frontage(p, i % 2 === 0, 0.421)
 for (const [p, dir] of [
   [west[4], 1],
   [bend[0], -1],
