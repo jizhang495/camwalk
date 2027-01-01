@@ -226,6 +226,16 @@ def add(layer, uid, t, shape, keys):
             raise ValueError('Recheck the Lammas Field drive against the garden walls')
         path[1] = (-476, 918.9)
         shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w4079891':
+        # Winchmore Drive turns beside the seven bays of w178831284.
+        # Keep its entrances and endpoints. The simplified chord crosses
+        # the corner of the building. Fit the kerbs in H. Slatter's view:
+        # https://trumpingtonlocalhistorygroup.org/wp-content/uploads/WinchmoreDrive_0923.jpg
+        path = list(shape.coords)
+        if path[-3:] != [(-352, 3106.1), (-358.8, 3111.3), (-376.4, 3115.6)]:
+            raise ValueError('Recheck the turn beside the houses on Winchmore Drive')
+        path[-3:-1] = [(-350.2, 3107.2), (-355.7, 3116.5)]
+        shape = s.LineString(path)
     if layer == 'roads' and uid == 'w4159734':
         # Bridle Way, Grantchester. The straight chord passes 1.02 m from
         # the corner of No 3. Follow the curve between the hedge lines
