@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "35 Green End",
+      "address": "35 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724289",
+      "windows": "The pale base and hip continue from No. 33. The white casements on both floors stand to the left of a dark door beside the garden wall at Harvest House."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.64–7.65 identify the former Harvestmen public house at No. 37 and Nos. 33–35 and 39–41 either side. The undated photograph looks back up the road past the brick pair."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "Fen Ditton conservation area appraisal, 2006. The undated photograph at paragraph 7.57 shows the approach to April Cottage, with a tall stack near the centre and a small high window on the gable. The hipped pair stands across the bend."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first comparison showed one low room with a green door in place of the taller second half of a hipped pair.",
+    "The 2006 appraisal image is small. The upper and lower openings, the position of the shared stack and the rear annexe are estimates. The 2022 Environment Agency 1 m surface places the end of the hip slightly south of the mapped party wall, so the model retains the mapped ground outline.",
+    "The house remains private."
+  ]
+}

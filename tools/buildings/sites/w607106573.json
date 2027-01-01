@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "33 Green End",
+      "address": "33 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/607106573",
+      "windows": "The south end of the hipped pair has a light painted base and white casements on both floors. A dark red door occupies the left edge of the street front."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.64–7.65 identify the former Harvestmen public house at No. 37 and Nos. 33–35 and 39–41 either side. The undated photograph looks back up the road past the brick pair."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=19",
+      "description": "Fen Ditton conservation area appraisal, 2006. The undated photograph at paragraph 7.57 shows the approach to April Cottage, with a tall stack near the centre and a small high window on the gable. The hipped pair stands across the bend."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8381249",
+      "photographer": "John Sutton",
+      "date": "2026-08-09",
+      "description": "View southwest from near Wright’s Close. Slate, top-hung vents, dark brick stacks and a low wall in front of a flowering shrub frame the nearest gable. Harvest House has a higher clay roof and a white front. Part of No. 4 can be seen at the bend. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "No. 33 previously ended abruptly beside a single-storey bay. The two houses share a continuous hip with the central stack near their party wall.",
+    "The appraisal photograph shows the hipped roof and replacement windows. The later photograph looks from the opposite direction with the frontage almost entirely hidden. The side return, exact eaves height, window pattern and rear annexe are estimates.",
+    "The house remains private."
+  ]
+}

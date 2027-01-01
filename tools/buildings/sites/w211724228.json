@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "45–47 Green End",
+      "address": "45–47 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "windows": "A broad dark garage door and pale entrance occupy the south end. Four white dormers stand out against the steep lower pitch of the tiled mansard. Ivy climbs between the windows behind a clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=20",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraphs 7.62–7.63. The road photograph is undated. Four white windows interrupt the steep lower part of the tiled roof and three hooded dormers show through the thatch beyond."
+    }
+  ],
+  "issues": [
+    "A two-storey brick block rose almost to the top of the first comparison. The survey image shows a deep tiled roof stepping down to the garage and pale door.",
+    "The map labels this outline No. 45. The council places Nos. 45 and 47 in one range. The 2022 Environment Agency 1 m surface helps estimate the two roof slopes. The photograph is small and undated. The ivy, door finish, rear windows and roof junctions remain approximate.",
+    "The house remains private."
+  ]
+}

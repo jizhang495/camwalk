@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "25 Green End",
+      "address": "25 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/607106572",
+      "windows": "Trees beside the neighbouring forecourt obscure the south gable. The steeper roof rises over a single row of street windows and steps down to a low side bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraph 7.66 identifies the low line of bungalows north of Grassey Cottage. The survey contrasts the short rooflines with the taller stack beside the road."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6169491",
+      "photographer": "John Sutton",
+      "date": "2019-06-01",
+      "description": "Look past the boarded end of the cottage. The lane turns beyond a conifer, garden trees, a low wall and a car. Pale walls and brown roofs can be seen on the distant bend. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original view from the south showed full rows of upper windows beyond Grassey Cottage. The street photograph and the survey show that the roofs drop as the road approaches the bend.",
+    "The 2022 Environment Agency 1 m surface gives the short side roof and steeper pitch. The car and trees can be seen from the south. The frontage is mostly hidden, so the window layout, gable, door, finishes and exact parking position are estimates.",
+    "The house remains private."
+  ]
+}

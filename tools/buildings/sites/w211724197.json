@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "29 Green End",
+      "address": "29 Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.openstreetmap.org/way/211724197",
+      "windows": "A light chimney breaks the shallow roofline above a pale wall with broad casements and a brick base. A lower bay joins the neighbouring house on the north side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+      "description": "Fen Ditton conservation area appraisal, 2006. Paragraph 7.66 identifies the low line of bungalows north of Grassey Cottage. The survey contrasts the short rooflines with the taller stack beside the road."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6169491",
+      "photographer": "John Sutton",
+      "date": "2019-06-01",
+      "description": "Look past the boarded end of the cottage. The lane turns beyond a conifer, garden trees, a low wall and a car. Pale walls and brown roofs can be seen on the distant bend. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original view from the south showed full rows of upper windows beyond Grassey Cottage. The street photograph and the survey show that the roofs drop as the road approaches the bend.",
+    "At 4× the bungalow at the bend has a pale chimney and a dark band below the windows. The photograph is too small to resolve the openings. The 2022 Environment Agency 1 m surface supports a lower extension on the right. The division between Nos. 27 and 29, the position of the vent and entrance, the rear elevation and the treatment of the extension are estimates.",
+    "The house remains private."
+  ]
+}
