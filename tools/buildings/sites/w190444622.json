@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Fontwell Avenue, inset pair beside the covered drive (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 6.5 m frontage ends at a narrow drive beside the forward gable on the next plot. The high point across the main slope is around 4.7 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The drive finish and positions of the windows are estimates."
+  ]
+}

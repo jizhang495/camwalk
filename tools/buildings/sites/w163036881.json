@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, 17/1518/FUL, March 2018",
+      "source": "https://democracy.cambridge.gov.uk/documents/s41971/171518FUL%20-%20Report.pdf#page=5",
+      "windows": "Section 8.2 groups the four earlier detached houses by their stepped gable ends, timber cladding and brick walls."
+    },
+    {
+      "name": "Cambridge City Council, C/02/1115 at 9 Holyrood Close, January 2003",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021115FP%209%20Holyrood%20Close.pdf",
+      "windows": "Section 1.1 places a mature silver birch in the rear garden. The tree is represented by the tall crown measured near the boundary."
+    },
+    {
+      "name": "Fontwell Avenue, stepped gable on the west side of the path (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main ridge comes towards the road over the right half of the broad frontage. The wing on its left has a much lower, nearly flat top around 3 m. A crown roughly 10 m tall stands beyond the rear slope."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The boarding, adjacent windows and use of the side wing follow the recorded building type. Its original setback is uncertain."
+  ]
+}

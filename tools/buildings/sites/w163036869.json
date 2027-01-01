@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, 17/1518/FUL, March 2018",
+      "source": "https://democracy.cambridge.gov.uk/documents/s41971/171518FUL%20-%20Report.pdf#page=5",
+      "windows": "Sections 8.2 and 8.9 record stepped timber and brick fronts and side windows overlooking No. 15."
+    },
+    {
+      "name": "Cambridge City Council, C/02/1115 at 9 Holyrood Close, January 2003",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021115FP%209%20Holyrood%20Close.pdf",
+      "windows": "Section 8.6 describes a conservatory at the back. Later height returns support a shallow rear room but do not establish the extent of its glazing."
+    },
+    {
+      "name": "Fontwell Avenue, detached bungalow across the path from the replacement house (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The crest reaches about 5 m towards the front. Last returns behind the main block form a shelf about 2.7 m high across most of the outline. A separate flat rectangle near the side boundary stands about 2.4 m high."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2018 report describes side windows and a boundary garage. The width of the historic conservatory, garage apron, timber finish and window divisions are estimated."
+  ]
+}

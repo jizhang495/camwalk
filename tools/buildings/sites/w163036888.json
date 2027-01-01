@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Fontwell Avenue, bungalow beside the tavistock corner garden (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge at the far end of the pair reaches about 4.6 m. The final 6.7 m of frontage ends at a garden and a long return beside the drive.",
+      "address": "22 Fontwell Avenue, Cambridge"
+    },
+    {
+      "name": "22 Fontwell Avenue, public property index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3lz",
+      "windows": "The address record identifies UPRN 200004192661."
+    },
+    {
+      "name": "OS Open UPRN 200004192661",
+      "source": "https://uprns.io/uprns/200004192661",
+      "windows": "The public address point falls inside this footprint. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The render colour, shape of the side drive and windows are estimated from neighbouring homes."
+  ]
+}

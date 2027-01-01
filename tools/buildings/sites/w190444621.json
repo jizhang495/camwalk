@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Fontwell Avenue, turning head, ramp to the former garage",
+      "source": "https://www.onthemarket.com/details/16590677/",
+      "windows": "Two white casements sit on a rough grey wall. The doorway and vertical garage shutter are set back together under the high right end of the same tiled roof. Twin pale handrails reach the doorway.",
+      "address": "12 Fontwell Avenue, Cambridge"
+    },
+    {
+      "name": "Fontwell Avenue, neighbouring photograph of the same pair",
+      "source": "https://www.onthemarket.com/details/15384991/",
+      "windows": "The two photographs share the junction of pink and grey render, one chimney, a grey shutter and the same opening pattern on the right."
+    },
+    {
+      "name": "Fontwell Avenue, turning head, ramp to the former garage (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof ridge runs into the side wing. Returns over the narrower rear part peak around 3.5 m and drop towards both sides."
+    },
+    {
+      "name": "12 Fontwell Avenue, public property index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3lz",
+      "windows": "The address record identifies UPRN 200004192650."
+    },
+    {
+      "name": "OS Open UPRN 200004192650",
+      "source": "https://uprns.io/uprns/200004192650",
+      "windows": "The public address point falls inside this footprint. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph is undated. The ramp pitch, exact colour of the shutter and position of the rear conservatory are estimates. The drive and ramp remain private."
+  ]
+}

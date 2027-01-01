@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, 17/1518/FUL, March 2018",
+      "source": "https://democracy.cambridge.gov.uk/documents/s41971/171518FUL%20-%20Report.pdf#page=5",
+      "windows": "Sections 2 and 8 identify a hipped building with a gabled entrance facing north-west and a rear projection facing south-east. The specified finishes are brick, timber and concrete tiles.",
+      "address": "15 Fontwell Avenue, Cambridge"
+    },
+    {
+      "name": "Cambridge City Council, March 2018 drawing pack pp. 40–42",
+      "source": "https://democracy.cambridge.gov.uk/documents/s41993/Drawing%20Pack%20March%202018%20pdf.pdf#page=42",
+      "windows": "The plan turns a long elevation towards the driveway beside No. 14. A gabled porch projects from that wall. The nearer short end has windows below a hipped slope."
+    },
+    {
+      "name": "Fontwell Avenue, hipped replacement near the footpath (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Returns form a long hip at about 5.8 m, with the ridge running from south-west to north-east. The rear slope has a shallower projection."
+    },
+    {
+      "name": "15 Fontwell Avenue, public property index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3lz",
+      "windows": "The address record identifies UPRN 10095474147."
+    },
+    {
+      "name": "OS Open UPRN 10095474147",
+      "source": "https://uprns.io/uprns/10095474147",
+      "windows": "The public address point falls inside this footprint. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The surveyed roof matches the replacement proposal. The exact distribution of rooflights, form of the porch, cladding and paving are estimates. The separate garage still needs independent confirmation."
+  ]
+}

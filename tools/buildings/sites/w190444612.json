@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge application 26/01810/HFUL, No. 4",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-01810-hful",
+      "windows": "The application for an extension and a front rooflight is relevant to this pair. The original survey shape is retained pending evidence of the work."
+    },
+    {
+      "name": "Cambridge planning decisions, 2026 index",
+      "source": "https://planning-records.uk/cambridge/2026/index.html",
+      "windows": "The 26/01810/HFUL entry records consent for the proposed work at No. 4."
+    },
+    {
+      "name": "Fontwell Avenue, chalet beside the projecting bungalow (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The second half has a lower roof over the 3.5 m-wide projection. The crest is continuous with the adjacent chalet."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2026 planning index records permission for a further extension and rooflight. Their construction is unconfirmed. The cladding and dormer colour are estimates."
+  ]
+}
