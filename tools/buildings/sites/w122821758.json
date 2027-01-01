@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "McDonald’s at 639 Newmarket Road",
+      "address": "639 Newmarket Road, Cambridge CB5 8WL",
+      "source": "https://www.mcdonalds.com/gb/en-gb/location/cambridge/cambridge-newmarket-road/639-newmarket-road/8261111.html",
+      "windows": "The operator lists this restaurant on Newmarket Road. The principal public face is on the corner with Wadloes Road."
+    },
+    {
+      "name": "McDonald’s at 639 Newmarket Road",
+      "address": "639 Newmarket Road, Cambridge CB5 8WL",
+      "source": "https://commons.wikimedia.org/wiki/File:McDonald%27s_by_Newmarket_Road_-_geograph.org.uk_-_4995085.jpg",
+      "windows": "The June 2016 west view shows a low brick service range, a projecting terminal, white letters over a dark hipped roof and a full-height glazed dining bay with alternating slatted panels. Clipped hedging screens most of the car park and outdoor tables."
+    },
+    {
+      "name": "McDonald’s at 639 Newmarket Road",
+      "address": "639 Newmarket Road, Cambridge CB5 8WL",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-00442-ful",
+      "windows": "The 2026 permission covers redecorating the elevations, changes to the entrance and crossing, cycle parking and waiting bays. Completion dates and the current finishes are uncertain."
+    },
+    {
+      "name": "McDonald’s at 639 Newmarket Road",
+      "address": "639 Newmarket Road, Cambridge CB5 8WL",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-02174-ful",
+      "windows": "The later 2026 permission concerns rooftop ventilation units and ductwork. The shapes and locations above the flat roof are approximate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The 2019 Environment Agency surface on TL4555 gives the low perimeter and taller structure above the dining room. The west side follows the 2016 image. The rear and Newmarket Road elevations, roof plant, cycle stands and outdoor furniture are estimates. Temporary banners are omitted.",
+    "The mapped building stays closed. The view through the glass includes tables, counters and menu boards in a representative arrangement. The terminal is an exterior detail only.",
+    "The mapped service lane runs into the east wall. The approach from the public footway is clear. The one-way junction geometry, kerb markings and tree positions differ from the photograph."
+  ]
+}

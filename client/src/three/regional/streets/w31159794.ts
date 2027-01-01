@@ -1,0 +1,78 @@
+import type { StreetStudy } from '../streetStudies'
+
+// 641 Newmarket Road beside the former Barnwell Post Office.
+// Keith Edkins, 1 April 2008, https://www.geograph.org.uk/photo/746949.
+// The cream outrigger is visible from the west in June 2016.
+// https://www.geograph.org.uk/photo/4995085
+const red = 'brick:#924e35'
+export default {
+  tarmac: true,
+  homes: [
+    {
+      type: 'bandedRow',
+      homes: [['w1059971366', 'R']],
+      edge: 0,
+      wall: 'gault:#bdb092:#927956:0.39',
+      cover: 'slate:#55565c',
+      eaves: 5.47,
+      ridge: 7.58,
+      depth: 8.26,
+      ridgeAt: 4.05,
+      heads: [2.55, 4.98],
+      tall: [1.83, 1.61],
+      glazing: 'sash',
+      panes: [1, 1],
+      upperWindows: [
+        [0.237, 1.02, 1],
+        [0.746, 1, 1],
+      ],
+      lower: [],
+      bay: {
+        at: 0.655,
+        wide: 2.52,
+        out: 0.61,
+        shape: 'square',
+        lights: 2,
+        storeys: 1,
+        top: 'parapet',
+        paint: '#ac9b78',
+        pier: 0.12,
+        base: 'gault:#8e7e65',
+      },
+      band: red,
+      bandAt: [0.71, 3.26, 4.99],
+      bandHigh: [0.081, 0.096, 0.07],
+      bandOn: 'front',
+      dentil: red,
+      cogged: 'eaves',
+      door: 1.04,
+      paint: '#753633',
+      lintel: 'gault:#c5b48c',
+      doorStyle: 'panel',
+      sill: '#ccc5b2',
+      trim: '#d6d0ba',
+      gutter: '#373536',
+      stack: 'left',
+      stackIn: 0.41,
+      stackRows: 1,
+      stackHigh: 1.19,
+      stackWall: 'gault:#928669',
+      stackBand: red,
+      pots: 3,
+      potColour: '#864530',
+      walls: { left: {}, right: {} },
+      outrigger: false,
+      rear: {
+        eaves: 5.3,
+        ridge: 6.33,
+        roof: 'gable',
+        wall: 'render:#c5b290',
+        cover: 'slate:#555255',
+        walls: { left: { lower: [], upper: [[0.48, 1.01, 2]] }, right: {} },
+      },
+      garden: 'paved',
+      footway: 7.32,
+      bins: false,
+    },
+  ],
+} satisfies StreetStudy
