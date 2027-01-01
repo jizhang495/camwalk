@@ -225,6 +225,20 @@ const profiles: Profile[] = [
     end: 0,
     walks: bridgePavements.w4079962,
   },
+  // Madingley Road over the M11. Use the TL4055 carriageway levels
+  // for both ways. The north path's axis clips the parapet in the DSM.
+  // Clear the shallow ridge at the east tie before the southbound slip.
+  {
+    lanes: [
+      { id: 'w34158503', before: ['w34158502'], after: ['w34158496'], reverse: true },
+      { id: 'w4162061', before: ['w54063090'], after: ['w444184543'] },
+    ],
+    levels: [17.14, 17.15, 17.17, 17.17, 17.14, 17.14, 17.06, 16.99, 16.93],
+    start: 34,
+    end: 24,
+    walks: 2,
+    tie: 0.071,
+  },
   // Railway crossings. Leave the guided busway and cycle path below
   // Hills Road. Keep the mapped side paths and fill the remaining
   // pavement widths from the same section used on the adjoining street.
@@ -500,7 +514,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       // Only the first three bays span the busway. The measured street
       // crown continues climbing towards the railway above this level soffit.
       if (first.way.id === 'w1558210078' && t >= 0 && t <= 3 / 8) return hillsRoadSoffit
-      if (first.way.id === 'w4079962') return y - 0.57
+      if (first.way.id === 'w4079962' || (first.way.id === 'w34158503' && t >= 0 && t <= 1)) return y - 0.57
       if (fen && t > 0 && t < 1) return fenCausewayArch.height(t)
       if (arch !== undefined) {
         const u = (2 * (t - arch)) / (1 - arch) - 1

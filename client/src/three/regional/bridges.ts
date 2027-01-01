@@ -344,7 +344,15 @@ export function bridgeRibbon(
       // Seal the exposed lip at each dry approach without adding a
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
-      if (tie & 2) quad(k, d, c, s, t, surface)
+      if (tie & 2) {
+        quad(k, d, c, s, t, surface)
+        if (f.id === 'w4162061' || f.id === 'w34158503') {
+          // Feather the 71 mm lip of both ways into Madingley Road's
+          // camber. Keep the bevel shorter than the walking radius.
+          const toe = ([x, y, z]: Point): Point => [x + 0.24, y - 0.1, z + 0.067]
+          quad(k, d, c, toe(c), toe(d), surface)
+        }
+      }
       if (!fen && !ramp && f.id !== 'w4159691' && f.id !== 'w4008103' && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
@@ -358,7 +366,8 @@ export function bridgeRibbon(
       // A residential carriageway between separately mapped paths can
       // have kerbs and channels without a dashed centre line.
       if (road || centre) {
-        const path = f.id === 'w4079962' ? walkFinish(f.id, index, 1) : undefined
+        const path =
+          f.id === 'w4079962' ? walkFinish(f.id, index, 1) : f.id === 'w4162061' ? 'asphalt:#b1ada3' : undefined
         const left = verge(k, a, b, c, d, walks & 1 ? footWidth(f) : 0, median === 1, path)
         const right = verge(k, c, d, a, b, walks & 2 ? footWidth(f) : 0, median === 2, path)
         if (!road || f.tags.lane_markings === 'no') continue

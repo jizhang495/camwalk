@@ -226,6 +226,32 @@ test('Mapped road and cycle routes choose the right level at a grade separation'
   }
 })
 
+test('Madingley Road and its cycleway share a deck above both M11 carriageways', () => {
+  const path = regionalDeck(way('w34158503'), 0)!
+  const road = regionalDeck(way('w4162061'), 0)!
+  assert.equal(path.length, road.length)
+  road.forEach(({ a, b, c, d, rails }, i) => {
+    assert.deepEqual(path[i].b, a)
+    assert.deepEqual(path[i].c, d)
+    assert.equal(path[i].rails, 1)
+    assert.equal(rails, 2)
+    // A shallow ridge crosses the eastern tie between the two kerbs.
+    const clear = (...points: XYZ[]) => {
+      for (const [x, y, z] of points) assert.ok(y > terrainHeight(x, z))
+    }
+    clipTerrainPolygon([a, b, c], clear)
+    clipTerrainPolygon([a, c, d], clear)
+  })
+  for (const [x, z, id] of [
+    [-2676, -1145.5, 'w4162061'],
+    [-2689, -1157.2, 'w34158503'],
+  ] as const) {
+    const ground = terrainHeight(x, z)
+    near(roadDeckHeight(x, z, new Set([id])), 17.14, 0.05)
+    near(walkHeight(x, z, ground), ground, 0.1)
+  }
+})
+
 test('Mill Road stair landing connects the two-metre opening to the lower path', () => {
   const landing = regionalDeck(way('w101836400'), 0)![0]
   const stairs = regionalDeck(way('w101848416'), 0)![0]

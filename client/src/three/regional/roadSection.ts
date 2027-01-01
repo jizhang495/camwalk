@@ -168,11 +168,17 @@ type Profile = Partial<KerbFit> & {
   before?: Vec2
   after?: Vec2
 }
-// These footways lie behind a verge. Carry the walking height to the garden
-// line, 6.2 m from the axis in the lidar cited at roadWidth.
-const behindVerge: Record<string, number | undefined> = { w4076056: 2.95, w4076061: 3.5 }
+const footWidths: Record<string, number | undefined> = {
+  // These footways lie behind a verge. Carry the walking height to the
+  // garden line, 6.2 m from the axis in the lidar cited at roadWidth.
+  w4076056: 2.95,
+  w4076061: 3.5,
+  // Madingley Road's paved south verge between the M11 slips. WSP,
+  // CPPF Alternative Scheme Engineering Assessment, July 2025, §2.9.1.
+  w4162061: 3.3,
+}
 export const footWidth = (f: Feature) =>
-  behindVerge[f.id] ??
+  footWidths[f.id] ??
   studies.get(f.id)?.footway ??
   (/^(primary|secondary|tertiary)$/.test(f.tags.highway) ? majorFootway : localFootway)
 const node = ([x, z]: Vec2) => Math.round(x * 10) * 131072 + Math.round(z * 10)
