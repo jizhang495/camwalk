@@ -28,6 +28,32 @@ const flats = {
   sizes: { w: [1.28, 1.27, 2], J: [1.5, 2.05, 2] },
 } satisfies BlockOptions
 
+// Stanley Howe's corner view, 29 June 2013,
+// https://www.geograph.org.uk/photo/3536028. The two projecting ends
+// and the centre of each lower range are buff brick with tall, dark
+// top lights. Estimate the boarding and projection of the oriels from
+// the same view. These stand above the paths, clear of the ground.
+const kings = {
+  ...flats,
+  wall: 'brick:#a28f73:#978e83:0.83',
+  cover: 'plain:#6d4d40',
+  frame: '#363537',
+  sill: '#6e6761',
+  glazing: 'top',
+  sizes: { w: [1.1, 1.91, 1], W: [1.81, 1.89, 2], F: [2.23, 2.1, 3] },
+} satisfies BlockOptions
+const oriel = {
+  type: 'oriel',
+  above: 2.44,
+  floors: 2,
+  eaves: 8.61,
+  wall: 'board:#766a63',
+  trim: '#585553',
+  overhang: 0.05,
+  street: ['.'],
+  sizes: { w: [1.38, 1.88, 1], W: [1.77, 1.93, 2] },
+} satisfies BlockOptions & { type: 'oriel'; above: number }
+
 // John Sutton, 8 May 2022. The two blocks framing Yeoman Drive have pale
 // buff bricks, dark joinery and warm white trim. The left one is in shade.
 // https://www.geograph.org.uk/photo/7167359
@@ -42,31 +68,50 @@ const yeoman = {
 export default {
   tarmac: true,
   blocks: [
-    // The four-storey block turns the corner with a chamfered tower,
-    // pitched wings and a raised centre to the Huntingdon Road front.
+    // The two high gables meet over the chamfer. A short pitch up
+    // from the diagonal gutter joins them below their crossing.
+    // Ridge positions from EA 1 m heights, TL4060.
     [
       'w155192065',
       'gardenCourt',
       {
-        ...flats,
+        ...kings,
         front: 13,
         floors: 4,
-        eaves: 9.9,
-        ridge: 13.9,
+        eaves: 10.62,
+        ridge: 14.12,
         bars: [
-          { at: [-0.1, 12.4, 0, 7.5], ridge: 12.4 },
-          { at: [12.1, 19.7, 3.5, 19.1], ridge: 12.55 },
-          { at: [7.3, 20.7, -1.9, 11.9], roof: 'hip', crown: 3.6, eaves: 10.6, ridge: 13.9 },
+          { at: [-0.1, 12.4, 0, 7.5], eaves: 8.86, ridge: 12.4 },
+          { at: [12.1, 19.52, 3.5, 19.1], eaves: 8.87, ridge: 12.55 },
+          { edge: 1, deep: 13.3, ridges: 'across', ridge: 14.12 },
+          { edge: 3, deep: 13.2, ridges: 'across', ridge: 14.12 },
+          { edge: 2, deep: 5.88, roof: 'mono', ridge: 14.03 },
         ],
         walls: {
-          13: ['JwB', 'wwF'],
-          1: ['JnJ', 'wnw'],
-          2: ['B', 'F'],
-          3: ['wJw', 'www'],
-          5: ['Bgw', 'FDw'],
-          6: ['wnw'],
+          13: ['...', '.ww', 'Fww'],
+          1: ['ww'],
+          2: ['F', '.', 'F'],
+          3: ['ww'],
+          5: ['...', 'ww.', 'wDw'],
+          6: ['...', 'wnw', 'wnw'],
         },
-        clad: { 13: ['..c'], 1: ['c.c'], 2: ['c'], 5: ['.c.'] },
+        add: [
+          { ...oriel, at: [0.55, 3.36, -1.31, 0.18], walls: { 0: ['W'] } },
+          { ...oriel, at: [19.1, 20.88, 15.52, 18.14], walls: { 1: ['W'] } },
+          {
+            ...oriel,
+            at: [16.61, 19.87, -0.92, 2.35],
+            eaves: 7.93,
+            walls: { 0: ['w'], 1: ['w'] },
+          },
+        ],
+        // Meet the surveyed pavement of Lawrence Weaver Road beside the bay.
+        paths: [
+          [
+            [19.8, 13.98],
+            [23.9, 14.04],
+          ],
+        ],
         fences: [['hedge', [0.3, -2.4], [8.4, -2.4], 0.78]],
       },
     ],
@@ -74,11 +119,13 @@ export default {
       'w155192063',
       'gardenCourt',
       {
-        ...flats,
+        ...kings,
         front: 0,
         eaves: 8.8,
         ridge: 11.3,
-        walls: { 0: ['BwnnJB', 'Fwnnww'], 1: ['JgwB', 'wDwF'], 2: ['.'], 4: ['wWnw'] },
+        bars: [{ at: [-0.03, 14.52, 0, 8.08] }, { at: [11.39, 17.8, 0, 10.5], ridges: 'across' }],
+        roofLights: 3.55,
+        walls: { 0: ['Jwwww', 'Fwwww'], 1: ['JgwB', 'wDwF'], 2: ['.'], 4: ['wWnw'] },
         // The side path meets w155192026 just beyond the drive end.
         paths: [
           [
@@ -86,7 +133,7 @@ export default {
             [21.73, 3.96],
           ],
         ],
-        clad: { 0: ['c...cc'], 1: ['.c..'] },
+        clad: { 0: ['.....', 'c....', 'c....'], 1: ['.c..'] },
       },
     ],
     [

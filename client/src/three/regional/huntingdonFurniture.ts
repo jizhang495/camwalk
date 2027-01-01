@@ -63,7 +63,7 @@ export function busShelter(k: Kit, w: number, d: number) {
   k.box(0.9, 2.12, 0.196, 0.58, 0.09, 0.01, '!#d98a2b')
 }
 
-function busStop(k: Kit) {
+export function busStop(k: Kit) {
   k.cyl(0, 1.4, 0, 0.038, 0.038, 3, steel, 8)
   k.box(0.28, 2.6, 0, 0.44, 0.56, 0.025, '#b8232d')
   for (const s of [-1, 1])
