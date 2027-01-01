@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Shed 4",
+      "address": "307 Huntingdon Road, Girton",
+      "windows": "The farther complete gable shows dark paired leaves on a low plinth to the left of Shed 5.",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=670,213,275,205"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=670,213,275,205",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.114, sheet 26, the row of weathered timber sheds. Sheet 26 covers Sheds 3 to 6 as a group of disused timber buildings with closed doors and deflecting roofs. The survey report gives no exposure date."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=106",
+      "description": "MD Ecology, Figure 3. This plan distinguishes the farm buildings from the two houses at 301 and 303 Huntingdon Road."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. A 27 m low roof runs parallel to Shed 5, with a peak near 3.2 m."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=114&viewrect=670,429,277,208",
+      "description": "MD Ecology, sheet 26. The survey records equipment under timber trusses inside this group. No public view through an entrance was established."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/university-of-cambridge-welcomes-approval-for-up-to-3800-new-homes-at-eddington",
+      "description": "University of Cambridge, 16 September 2026. The committee approved an outline scheme for future phases of Eddington, subject to agreement. The survey remains the most recent direct evidence here."
+    }
+  ],
+  "issues": [
+    "The upright boards and shadow under the shallow verge are legible. The height of the field rails and the precise shape of the sag in the roof are estimates. Preserve the gap between the gables and keep the doors closed.",
+    "The interior photograph is a group reference. It does not identify a particular shed. The boards conceal the contents from outdoors."
+  ]
+}
