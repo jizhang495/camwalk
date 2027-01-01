@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "13 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/3fae2990-fd72-4471-bd3e-d49c6fb54546",
+      "windows": "Dark timber crosses a cream gable over the two-storey square bay. A central stile divides two glazed leaves inside the round red brick arch. Buff flags run past the shrub through the side passage, with a low brick wall to the lawn."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.savills.com/properties/GBCARSBTS220384/BTS220384_CAS22004998.PDF",
+      "description": "The brochure confirms the glazed arch, low garden wall and side passage."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/2026/2603274hful/",
+      "description": "Planning record 26/03274/HFUL covers a new porch and a side and rear extension. Permission alone does not show that these were built."
+    },
+    {
+      "url": "https://appeal-planning-decision.service.gov.uk/comment-planning-appeal/appeals/6004511",
+      "description": "The Planning Inspectorate dismissed appeal 6004511 on 14 April 2026. It concerned a separate structure at the rear boundary."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf",
+      "description": "Cambridge City Council tree schedule 2571 identifies Amur maple 424640 at Nos. 13 and 15. The height and position are estimates."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency terrain and last returns in TL4560 show the paired roof near 8.1 m and a shorter rear wall here than next door."
+    }
+  ],
+  "issues": [
+    "Rightmove records a July to October 2023 listing. The date of the photograph is unknown. The proportions of the surround and the rear openings are estimated. The rear garden boundary is outside this study. Preserve the private use."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

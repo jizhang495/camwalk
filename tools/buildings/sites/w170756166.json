@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "14 and 16 Highfield Avenue",
+      "source": "https://www.rightmove.co.uk/properties/96425796",
+      "windows": "A red door with a round pane sits between leaded sidelights at No. 14. The tiled canopy runs over the white doors of the bicycle store and under the timbered gable. A deep hedge screens the central garden boundary."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bc86a25c-1ff4-4b9e-9c15-ebf66f1edcee",
+      "description": "The archive ties property reference 3145093 to No. 14. The 14 December 2026 letting shows the current dark joinery and brick faces."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7021258/982429629/document-0.pdf",
+      "description": "The earlier brochure confirms the pane arrangement, gravelled driveway, bicycle store, conservatory and first-floor balcony."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf",
+      "description": "City Council survey 2571 names river birch 424688 outside Nos. 14 and 16. The size is estimated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The 2022 TL4560 survey places the shared ridge near 8.1 m and the lower end of No. 16 near 5 m. It shows the mass of the tall hedge on the gravel."
+    }
+  ],
+  "issues": [
+    "The letting date does not establish when the photographer visited. Most of No. 16 is hidden, so its opening positions and colours are inferred from the measured return and its neighbour. The store and both homes remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
