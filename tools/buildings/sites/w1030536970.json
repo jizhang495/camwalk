@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "East gable",
+      "address": "One Tree Road at the Charger Road green, Trumpington",
+      "source": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2881_0316-1-1.jpg",
+      "windows": "Two tall narrow lights on each upper floor face the green. Another pair turns the corner above the entrance on the short return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2881_0316-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Trumpington Residents Association. The oblique view from Osprey Drive records the stepped gables, end entrance and beds across the green."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2878_0316-396x260-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Trumpington Residents Association. Looking across the green from Charger Road, four timber canopies stand beside the low garden walls. Slim guard rails protect the taller lights."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The low elevated photograph shows the street plates, low rail, two dormers and the corner of the range to the west."
+    }
+  ],
+  "issues": [
+    "The former generic block on this separate outline had a low hipped roof and gridded windows. It masked the fifth gable and its side door in both views across the green.",
+    "The ridge at the east end of the row belongs to this footprint. The party wall follows the valley between the last two peaks in the Environment Agency surface survey. Its position differs by about one metre from the mapped division.",
+    "The 2016 views show the flank entrance and the later Hereward Road aerial confirms the roofline. The entrance recess, side panes and rear windows are estimates. The front door stays closed."
+  ]
+}

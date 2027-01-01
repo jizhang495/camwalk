@@ -15,6 +15,7 @@ export default {
     w453551418: (k) => court(k, houses.w453551418, bank),
     w453551412: (k) => bend(k, houses.w453551412),
     w389556894: (k) => gables(k, houses.w389556894),
+    w1030536970: (k) => gables(k, houses.w1030536970, true),
   },
   *paint(k) {
     for (const [p, yaw, name] of plates) streetPlate(k, p, yaw, name)

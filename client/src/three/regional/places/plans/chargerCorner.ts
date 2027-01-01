@@ -83,22 +83,25 @@ const terrace: House = {
   doors: courts.map((c) => c.door),
   projections: courts.map((c) => plot(c.bay.at(-1.605, -2.979), y, 0.222, 5.958)),
 }
-// The green has four canopies along it. At the fifth, narrower
-// windows turn the corner and the entrance faces the cross street.
-const peaks = [0, 1, 2, 3, 4].map((i) =>
+// A separate footprint starts at the fifth gable. Keep its party
+// wall in the surveyed roof valley and its door on One Tree Road.
+const peaks = [0, 1, 2, 3].map((i) =>
   range(p(29.184 + 4.747 * i, -17.277), y, 4.747, 9.253, 8.168, 10.653, 0.106 * (i - 2))
 )
+const row: House = {
+  roofs: peaks,
+  doors: peaks.map((wall) => entry(wall, -1.022, -1, 2.283, 0.912)),
+}
+// This plot's foundation is 0.298 m higher than the adjoining row.
+const last = range(p(48.172, -17.277), y, 4.747, 9.253, 8.168, 10.653, -0.086)
 const endDoor = {
-  ...axis(peaks[4].at(2.3735, -7.143), east),
-  lift: peaks[4].lift,
+  ...axis(last.at(last.width / 2, -7.143), east),
+  lift: last.lift,
   side: -1,
   width: 2.326,
   reach: 1.044,
 }
-const row: House = {
-  roofs: peaks,
-  doors: [...peaks.slice(0, 4).map((wall) => entry(wall, -1.022, -1, 2.283, 0.912)), endDoor],
-}
+const oneTree: House = { roofs: [last], doors: [endDoor] }
 
 export const houses = {
   w389554568: house(left, porchA, -2.826),
@@ -109,6 +112,7 @@ export const houses = {
   w453551412: bend,
   w453551418: terrace,
   w389556894: row,
+  w1030536970: oneTree,
 }
 export const garages = [garageA, garageB]
 export const chargerCornerGround = gardenFronts(houses)
@@ -148,7 +152,7 @@ export const plates: [Vec2, number, string][] = [
 ]
 export const yards: Yard = {
   paving: [
-    ...houses.w389556894.doors.map((d) => ({
+    ...[...row.doors, endDoor].map((d) => ({
       ring: plot(d.at(0, 1.985), d.yaw, 1.193, 4.213),
       finish: 'flags:#afa694',
       y: 0.011,

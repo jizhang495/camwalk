@@ -68,7 +68,7 @@ function carport(k: Kit, r: Range, sign: number, brick: string) {
   coveredRoom(k, r, sign, brick, clay, -1, () => {
     panels(k, r, 0, 2, 1, 1)
     light(k, 0, 3.197, 1.312, 1.426)
-    garageDoor(k, 0, 0, w - 0.37, oak, 'wood:#553828')
+    garageDoor(k, 0, 0, w - 0.37, sign > 0 ? 'wood:#754125' : 'wood:#583821', 'wood:#38271d')
     k.box(sign * (w / 2 - 0.096), 2.646, 0.081, 0.074, 5.648, 0.082, iron)
     k.at(0, 0, -d, Math.PI, () => light(k, 0, 3.176, 1.182, 1.246))
   })
@@ -265,7 +265,7 @@ export function court(k: Kit, h: House, bays: Range[], baySide: 1 | -1 = -1) {
 
 // The first four fronts have an upper pair of lights backed by a
 // Juliet guard and a narrower light over the door. The fifth turns.
-export function gables(k: Kit, h: House) {
+export function gables(k: Kit, h: House, east = false) {
   const cream = 'stock:#fffce7:#d6c69f:0.49'
   h.roofs.forEach((r, i) => {
     const { origin, yaw, width, depth, eaves, ridge, lift } = r
@@ -284,7 +284,6 @@ export function gables(k: Kit, h: House) {
           trim: iron,
         })
       )
-      const east = i === 4
       const w = east ? 0.814 : 1.494
       for (const j of [-1, 1]) {
         const x = j * 1.083
