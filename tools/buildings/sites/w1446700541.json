@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "60 Trumpington Road",
+      "source": "https://www.haysomwardmiller.co.uk/projects/residential/copy-of-trumpington-road",
+      "windows": "The northern glazed gable stands furthest back. The square casement on the rendered floor sits over a broad lower light beside the recessed entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2024/P5088233o.html",
+      "date": "2024-05-08",
+      "description": "Cambridge 2000 Project, reference only. Four distinct roof peaks, staggered returns, dark-framed doors and windows, railings and the two sides of the shared drive."
+    },
+    {
+      "url": "https://www.haysomwardmiller.co.uk/projects/residential/copy-of-trumpington-road",
+      "description": "Haysom Ward Miller Architects. The project description and plans show the stair lanterns, zinc roofs, photovoltaic panels and sedum covers on the cycle stores."
+    }
+  ],
+  "issues": [
+    "The mapped footprints cover the main roof volumes. Widths of the links, roof heights, rear glazing, entrance recesses, planting and store positions are estimated. This private house remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  }
+}
