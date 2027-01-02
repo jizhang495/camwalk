@@ -67,6 +67,9 @@ export default {
       const inner = side * lane,
         outer = side * (lane + track)
       const edge = outer + side * 0.144
+      // Keep the full approach asphalt over the dropped Campkin kerbs
+      // until the red tracks begin at the stop line.
+      if (i === 0) strip(k, section, side * half, outer, 'asphalt:#868381', -0.008, 0, t(from))
       strip(k, section, inner, outer, red, -0.006, t(from), t(to))
       if (end > to) {
         const left = Math.min(inner, outer),

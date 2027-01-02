@@ -989,6 +989,12 @@ const gardenWalks = new Set([
   'w1044450259',
   // Behind Arbury Court, between the east shops and the corner of the gurdwara.
   'w1194721199',
+  // Cycleway between the four covered links behind Arbury Road.
+  // Both ends of each approach are recessed between the flats.
+  'w881757782',
+  'w881757760',
+  'w881765392',
+  'w1113762778',
   // The delivery lane passes within 64 cm of the Co-op corner on Milton Road.
   'w764420513',
   // St Mary's, Fen Ditton. Through the churchyard gate to the porch,

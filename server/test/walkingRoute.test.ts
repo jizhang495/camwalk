@@ -65,6 +65,23 @@ test('Routes use the arch in both directions and cross the Cam by bridge', () =>
   assert.ok(passes(walkingRoute(parade, [-251, 27]), bridge))
 })
 
+test('The shared path behind Arbury Road goes through all four covered links in both directions', () => {
+  const links = ['w881298462', 'w881757781', 'w881757759', 'w881765391'].map(
+    (id) => region.roads.find((f) => f.id === id)!
+  )
+  const west = links[0].points[0]
+  const east = links.at(-1)!.points.at(-1)!
+  for (const route of [walkingRoute(west, east), walkingRoute(east, west)]) {
+    for (const { id, points } of links) {
+      const [[x, z], [u, v]] = points
+      assert.ok(
+        route.slice(1).some((b, i) => nearest((x + u) / 2, (z + v) / 2, route[i], b) < 1),
+        `Route missed the passage on ${id}`
+      )
+    }
+  }
+})
+
 test('The directory contains real landmarks and omits invented venues and activities', () => {
   for (const name of [
     'The Lantern Pub',

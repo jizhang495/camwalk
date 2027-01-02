@@ -19,6 +19,7 @@ import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
 import { ansteyGround } from './places/plans/ansteyFarm'
 import { ansteyEastGround } from './places/plans/ansteyEast'
+import { arburyMiddleGround } from './places/plans/arburyCourts'
 import { avalonMeadowsGround } from './places/plans/avalonMeadows'
 import { avalonWayGround } from './places/plans/avalonWay'
 import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
@@ -358,6 +359,7 @@ for (const site of region.buildings)
   else if (site.id === courtId) flats.set(site, courtFloor)
   else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
   else if (ansteyHallGround.has(site.id)) flats.set(site, ansteyHallGround.get(site.id)!)
+  else if (arburyMiddleGround.has(site.id)) flats.set(site, arburyMiddleGround.get(site.id)!)
   else if (churchLaneGround.has(site.id)) flats.set(site, churchLaneGround.get(site.id)!)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (site.id === cromarty.id && cromartyGround) flats.set(site, cromartyGround)
