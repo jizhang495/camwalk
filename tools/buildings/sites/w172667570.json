@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://alto3-alto-media.s3.amazonaws.com/Hc9BvD_P1m36BO2-QHtP1xHU5mI/SqgNf124z7v6SQ83kYcFM5BNnPE/Brochure/%5B0%5D/5gBRSlEzrEOVzrXMQRsVHg.pdf#page=1",
+      "description": "Gray and Toynbee exterior photograph from a Mowbray Road listing for September 2024. Brick lower storey, pale upper walls, white casements, a small porch and a paved forecourt. Date of photography unknown."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7714534",
+      "photographer": "Malcolm Neal",
+      "date": "2024-02-23",
+      "description": "Glebe Road stop looking north with the path behind the limes. The front of the first detached house is hidden."
+    }
+  ],
+  "issues": [
+    "The TL4555 height grid shows a ridge running away from the street with a flat two-storey strip to the south. The listing is a likely match by form and street position. Estimate opening sizes and forecourt limits."
+  ]
+}

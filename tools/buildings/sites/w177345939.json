@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5348397",
+      "photographer": "John Sutton",
+      "date": "2017-04-13",
+      "description": "Looking south. Glazed bays, low front walls, bins and drive crossings beyond the grass strip on the west side. Group evidence only."
+    }
+  ],
+  "issues": [
+    "The first shared hip has a lower strip beyond its north end. Read this as a side garage. The opening, paint and exposed brick are estimates."
+  ]
+}
