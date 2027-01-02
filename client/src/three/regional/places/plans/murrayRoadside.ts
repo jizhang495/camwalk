@@ -34,7 +34,7 @@ bollards.forEach((p, i) => solids.push(['bollard-' + i, plot(p, yaw, 0.132, 0.13
 
 export default {
   solids,
-  bounds: [-522, -1147, -487, -1111],
+  bounds: [-518, -1146, -489, -1114],
   walls: [
     ['fence', fence, 0.1, 1.25],
     ['gate', gate, 0.1, 1.3],

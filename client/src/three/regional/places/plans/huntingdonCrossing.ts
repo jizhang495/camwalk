@@ -18,7 +18,7 @@ export const far = [road(49.52, 27.66), road(52.19, 37.79)]
 export const noses = [road(47.99, 27.09), road(63.35, 29.28), road(29.98, 25.57)]
 
 export default {
-  bounds: [-523, -1160, -438, -1080],
+  bounds: [-515, -1153, -439, -1092],
   solids: [
     ...solids.posts('signal', [...approach, ...near, ...far], 0.16, 3.95),
     ...solids.posts('keep-left', noses, 0.37, 1.07),
