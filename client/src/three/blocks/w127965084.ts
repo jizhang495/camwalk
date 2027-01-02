@@ -16,6 +16,7 @@ import {
 import { pubBar, pubSnug } from '../regional/kiteTaprooms'
 import { pitched, sheet } from '../regional/placeParts'
 import { deck, flush, fronted, wall } from '../regional/regentShopParts'
+import { clockFace } from '../regional/selwynFleche'
 import { opening, panel, type Opening, type Point } from './botolphMasonry'
 import { bistro } from './displayJoinery'
 import { pendant } from './millRoadTaprooms'
@@ -213,6 +214,50 @@ function highGable(k: Kit, x: number, end: number) {
   sheet(k, [[x, plate, -3.833], [inner, plate, -3.833], back], brick)
 }
 
+// The rear clock turret stands on the flat range, separate from
+// the central roof lantern. JThomas, Geograph 5290314. The 1 m EA
+// returns locate the shoulder of the spire but miss the vane.
+function clockTower(k: Kit) {
+  const copper = 'metal:#6b9e92',
+    casing = 'matte:#483a33'
+  k.box(0, 7.477, 0, 2.136, 2.278, 2.136, brick)
+  k.box(0, 8.626, 0, 2.261, 0.116, 2.261, stone)
+  k.box(0, 8.773, 0, 2.018, 0.198, 2.018, casing)
+  k.box(0, 9.635, 0, 1.827, 1.578, 1.827, 'weatheredOak:#584439')
+  k.box(0, 10.478, 0, 1.972, 0.144, 1.972, casing)
+  k.box(0, 10.591, 0, 2.071, 0.092, 2.071, lead)
+  k.box(0, 10.737, 0, 1.713, 0.226, 1.713, casing)
+  k.box(0, 11.645, 0, 1.466, 1.649, 1.466, casing)
+  k.box(0, 12.459, 0, 1.83, 0.104, 1.83, lead)
+  for (let i = 0; i < 4; i++)
+    k.at(0, 0, 0, i * quarter, () => {
+      for (const u of [-0.825, 0, 0.825]) k.box(u, 9.636, 0.935, 0.102, 1.537, 0.084, casing)
+      if (i < 2) k.at(0, 11.658, 0.734, 0, () => clockFace(k, 0.452))
+      sheet(
+        k,
+        [
+          [-0.944, 12.511, 0.944],
+          [0.944, 12.511, 0.944],
+          [0.708, 12.774, 0.708],
+          [-0.708, 12.774, 0.708],
+        ],
+        copper
+      )
+      sheet(
+        k,
+        [
+          [-0.708, 12.774, 0.708],
+          [0.708, 12.774, 0.708],
+          [0, 15.178, 0],
+        ],
+        copper
+      )
+    })
+  k.cyl(0, 15.365, 0, 0.014, 0.023, 0.748, lead, 6)
+  for (const a of [0, quarter]) k.box(0, 15.397, 0, 0.555, 0.027, 0.029, lead, 0, a)
+  k.rod(-0.093, 15.634, 0, 0.229, 15.634, 0, 0.031, lead, 5)
+}
+
 function roofs(k: Kit, ring: Vec2[]) {
   deck(k, ring, eaves - 0.003)
   const a = 3.867,
@@ -296,6 +341,7 @@ function roofs(k: Kit, ring: Vec2[]) {
   )
   k.box(27.108, 5.112, -13.352, 6.421, 2.442, 13.838, brick)
   k.box(27.108, 6.35, -13.352, 6.51, 0.139, 13.91, lead)
+  k.at(28.13, 0, -15.615, 0, () => clockTower(k))
   // Roof lantern above the central island bar.
   k.at(14.611, 0, -9.38, 0, () =>
     pitched(k, {

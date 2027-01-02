@@ -18,10 +18,26 @@
     "The local demolition application concerns Lovell Lodge at 365 Milton Road. The Golden Hind remains at 355 Milton Road. https://democracy.cambridge.gov.uk/documents/s41193/171709FUL%20-%20Report.pdf https://ratings.food.gov.uk/business/1473118/the-golden-hind-cambridge",
     "The gallery shows a green island bar with a timber counter, a central brick pier with three medallions, burgundy dining chairs, hanging lamps and a pool table in the games room. The layout behind the glazing is estimated. Upstairs and the private areas are shells. https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/c62b0a858cd34bb481826cb7bf906cae?v=1ca16fff https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/ff06ed6c916c46db986a493fe039c277?v=c690b98e https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/84cf154bcb2f46fda1c42d3479f17c79?v=5ea6c0c2",
     "The low brick wall, green parasols over circular timber tables and pale planters follow the street and garden photographs. Table positions and the extent of paving are estimates. Temporary menu offers are omitted. https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/170c480ae02a494ebfe4882e51edbc28?v=630b13ea https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/17bf8a39f2f04b28a2910d30d59834c1?v=a59fc9ab",
-    "Mapped edges define the footprint. The 1 m Environment Agency returns indicate a main ridge over 10 m, lower roof ranges on each side, a raised roof light and a largely flat rear. The narrow chimney shafts are poorly sampled. Their heights follow the photograph, as do the finials and shaped gables. Service walls and rear windows are estimates."
+    "Mapped edges define the footprint. The 1 m Environment Agency returns indicate a main ridge over 10 m, lower roof ranges on each side, a raised roof light and a largely flat rear. The narrow chimney shafts are poorly sampled. Their heights follow the photograph, as do the finials and shaped gables. Service walls and rear windows are estimates.",
+    "The original model has detailed front stacks, bar and garden. The separate clock turret stands over the flat rear range. JThomas, 18 February 2017, Geograph 5290314, CC BY-SA 2.0, shows the two dials and flared green spire from near Lovell Road. The Environment Agency surface shows a small cluster up to 13.25 m above ground there. Estimate the narrower point and vane from the roofline. The clock hands are fixed. The function room refurbishment and 2026 signage consent do not establish a roof change. No post-refit photograph of this return was available. Keep the later garden, signs, lighting and access."
   ],
-  "photoViews": [
-    "ref-988fa492f19f76f5#streets-y/goldenhind",
-    "ref-988fa492f19f76f5#streets-y/goldenhind-4x"
-  ]
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Hind_public_house,_Cambridge_-_geograph.org.uk_-_5290314.jpg",
+      "description": "The Lovell Road approach shows a square brick base, panelled upper stage, two clock faces and green roof flared at the eaves. The garden and paving predate the recent work."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Hind_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_7097438.jpg",
+      "description": "David Howard, 13 February 2022, CC BY-SA 2.0. The green spire is just visible behind the three chimney shafts. The recent operator view from the south does not resolve that part of the roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. The highest returns on the rear range centre near E 546640 N 261042. Use the photograph for the narrow upper part of the spire."
+    },
+    {
+      "url": "https://plota.co.uk/application/qi183qee",
+      "description": "The March 2026 consent 26/00276/ADV covers new signs. The application does not provide a date for the tower fittings."
+    }
+  ],
+  "photoViews": ["ref-988fa492f19f76f5#streets-y/goldenhind", "ref-988fa492f19f76f5#streets-y/goldenhind-4x"]
 }
