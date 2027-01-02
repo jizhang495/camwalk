@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Vindis Škoda",
+      "address": "383 Milton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5691822",
+      "windows": "John Sutton, 25 February 2018. A white frame and a dark header with a green strip surround two glazed doors. A low metal shed extends behind the showroom. Short posts separate the displayed cars from the verge."
+    },
+    {
+      "name": "Showroom windows",
+      "source": "https://www.autotrader.co.uk/dealers/cambridgeshire/cambridge/cambridge-skoda-12343",
+      "windows": "The undated dealer photograph shows a freestanding silver sign beside the driveway, a glazed return, broad lights over the doors, pale display floor and cars inside."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5415413",
+      "date": "2017-05-28",
+      "photographer": "Hugh Venables",
+      "description": "The shallow gable and glazed front before the new fascia. The former Motability branding has gone."
+    },
+    {
+      "url": "https://3dimensions.ltd.uk/vindis-koda-cambridge",
+      "description": "3 Dimensions, completed Cambridge Škoda showroom. The refit gallery shows the fascia, posts on the low brick edge, suspended boards, customer seating and a pale floor."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s71036/JDMC%20Drawing%20Pack%2019%20Nov%202025.pdf#page=3",
+      "description": "The November 2025 location plan separates this Škoda building from the adjacent Volkswagen showroom."
+    },
+    {
+      "url": "https://www.vindisgroup.com/skoda/contact-us/%C5%A1koda-cambridge/",
+      "description": "The operator identifies the sales showroom at this address. Servicing takes place elsewhere."
+    }
+  ],
+  "issues": [
+    "The front sales floor is visible through the closed glass. The cars represent the scale of the display. Their positions, furniture layout, lighting, simplified badges, flags and rear cladding are estimates.",
+    "The February 2018 photograph predates reconstruction at the adjacent Volkswagen site. The neighbouring works, cranes and older signs have been left out."
+  ]
+}
