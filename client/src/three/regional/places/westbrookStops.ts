@@ -79,21 +79,26 @@ const centre: Offsets = [
   [0, 0],
   [long, 0],
 ]
+// The rebuilt road tapers around the stops. The track edges lie up to
+// 1.08 m either side of their fitted centre lines, including the white kerb.
+export const carriageway = [...edge(milton, eastKerb, 0, long), ...edge(milton, westKerb, long, 0)]
+export const trackEdge = 1.08
+const bypass = (track: Offsets) => edge(milton, track, track[0][0], track.at(-1)![0])
+export const cycleTracks = { west: bypass(westTrack), east: bypass(eastTrack) }
+
 function band(k: Kit, line: Vec2[], a: number, b: number, y: number, tint: string) {
   strip(k, line, Math.min(a, b), Math.max(a, b), y, y, tint)
 }
 
 function* road(k: Kit) {
-  pave(k, [...edge(milton, eastKerb, 0, long), ...edge(milton, westKerb, long, 0)], -0.007, asphalt)
+  pave(k, carriageway, -0.007, asphalt)
   dashes(k, edge(milton, centre, 21.4, 105.5), 2.76, 2.6, 0.103)
   dashes(k, edge(milton, centre, 111.64, long), 2.84, 2.51, 0.105)
   for (const side of [-1, 1] as const) {
     const west = side > 0
     const kerbs = west ? westKerb : eastKerb
     const track = west ? westTrack : eastTrack
-    const start = track[0][0],
-      end = track.at(-1)![0]
-    const line = edge(milton, track, start, end)
+    const line = west ? cycleTracks.west : cycleTracks.east
     const crossings = west
       ? [0, 15.5, 34.13, 91, 99.8, 104.92, 108.51, 117, 124.57, 126.22, 127.87, 145, 152, 162, long]
       : [0, 16, 40.7, 42.8, 50.17, 108.51, 142.1, 170.94, long]
@@ -122,7 +127,7 @@ function* road(k: Kit) {
             curb,
             crossings.map((s) => at(s, offsetAt(kerbs, s)))
           ),
-          0.41
+          1 / 3
         ),
         side,
         false,
@@ -134,7 +139,7 @@ function* road(k: Kit) {
         band(k, edge(milton, track, 170, 185.2), 1.04, 2.97, -0.0065, path)
       }
       band(k, line, -0.99, 0.99, -0.003, cycleRed)
-      for (const border of [-1, 1]) band(k, line, border * 0.94, border * 1.08, -0.001, stone)
+      for (const border of [-1, 1]) band(k, line, border * 0.94, border * trackEdge, -0.001, stone)
     })
     yield
     for (const s of west ? [14, 49, 81.4, 98] : [14.8, 38.2, 59, 92.4, 114.11]) {
@@ -224,7 +229,7 @@ function* westbrookDrive(k: Kit) {
     terrain(k, () => {
       kerb(
         k,
-        low(dropped(rim, [t(6.88, side * 2.82), t(34.6, side * 2.8), t(64, side * 2.25)]), 0.44),
+        low(dropped(rim, [t(6.88, side * 2.82), t(34.6, side * 2.8), t(64, side * 2.25)]), 1 / 3),
         side,
         false,
         stone

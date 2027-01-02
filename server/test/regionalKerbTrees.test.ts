@@ -4,8 +4,10 @@ import type { Feature, Vec2 } from '../../client/src/geo'
 import { regionalTreePoint } from '../../client/src/geo/centreTrees'
 import { region } from '../../client/src/geo/region'
 import { streetTree } from '../../client/src/geo/streetTrees'
+import { beside } from '../../client/src/three/regional/madingleyRoad'
 import { placeTrees } from '../../client/src/three/regional/places'
 import { farEnd, lamps, pits } from '../../client/src/three/regional/places/plans/brookgate'
+import { carriageway, cycleTracks, trackEdge } from '../../client/src/three/regional/places/westbrookStops'
 import { roadSection } from '../../client/src/three/regional/roadSection'
 import { occupies, regionalFurniture, streetClear } from '../../client/src/three/streetPlan'
 import { clearHeight } from '../../client/src/three/vegetation/headroom'
@@ -42,15 +44,40 @@ test('Constant kerbs leave tree clearance over the Avalon and Hereward lanes and
   }
 })
 
+function checkStems(markers: readonly number[], roads: Feature[]) {
+  for (const marker of markers) {
+    const p = stem(marker)
+    assert.equal(streetTree(...region.trees[marker - 1]), p, 'r' + marker)
+    // A square trunk guard has a 0.22 m half-width and a 0.312 m half-diagonal.
+    for (const road of roads) assert.ok(!occupies(...p, road, 0.32), 'r' + marker + ' on ' + road.id)
+    assert.ok(
+      regionalFurniture.some((g) => g.id.startsWith('tree-') && occupies(...p, g)),
+      'r' + marker
+    )
+  }
+}
+
+test('Westbrook trees and their guards clear the rebuilt road and both cycle bypasses', () => {
+  // The tapered carriageway replaces w1030384246 and w1327071838.
+  // w126946665 follows the old track axis through the new planting strip.
+  const roads: Feature[] = [{ id: 'Milton Road', tags: {}, points: carriageway }]
+  for (const [side, line] of Object.entries(cycleTracks)) {
+    const at = beside(line)
+    for (let i = 1; i < line.length; i++)
+      roads.push({
+        id: side + ' track',
+        tags: {},
+        points: [at(i - 1, -trackEdge), at(i - 1, trackEdge), at(i, trackEdge), at(i, -trackEdge)],
+      })
+  }
+  checkStems([1121, 1122, 1524, 1626], roads)
+})
+
 test('Mapped stems and their walking guards stay off the fitted carriageways and cycle tracks', () => {
   for (const [ids, markers] of [
     [['w143954797'], [2100, 2106, 2108, 2109, 2110]],
     [['w329465080'], [2024, 2025, 2026]],
     [['w54621757'], [1255, 1645, 1646]],
-    [
-      ['w1030384246', 'w1327071838', 'w126946665'],
-      [1121, 1122, 1524, 1626],
-    ],
     [
       ['w45460795', 'w1327071846', 'w45196396'],
       [1118, 1509, 1516, 1538],
@@ -91,17 +118,10 @@ test('Mapped stems and their walking guards stay off the fitted carriageways and
     [['w138996690', 'w3997769'], [268]],
     [['w4072472'], [413]],
   ] as const) {
-    const roads = ids.flatMap((id) => lanes(way(id)))
-    for (const marker of markers) {
-      const p = stem(marker)
-      assert.equal(streetTree(...region.trees[marker - 1]), p, 'r' + marker)
-      // A square trunk guard has a 0.22 m half-width and a 0.312 m half-diagonal.
-      for (const road of roads) assert.ok(!occupies(...p, road, 0.32), 'r' + marker + ' on ' + road.id)
-      assert.ok(
-        regionalFurniture.some((g) => g.id.startsWith('tree-') && occupies(...p, g)),
-        'r' + marker
-      )
-    }
+    checkStems(
+      markers,
+      ids.flatMap((id) => lanes(way(id)))
+    )
   }
 })
 
