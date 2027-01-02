@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "At 1a Brownlow Road the first, detached house has a higher ridge than its neighbours. The front is partly cropped by the photograph. The drive, ground-floor glazing and bins are estimates. Keep the later bus stop layout."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5695017",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "Brownlow Road from the east side of Histon Road. White horizontal boarding above the brick fronts, tiled roofs, birches and cars standing across the drives."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/sustainable-transport-programme/active-travel-projects/histon-road",
+      "description": "Greater Cambridge Partnership records the October 2021 opening of the Histon Road scheme with new cycle lanes and footways."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

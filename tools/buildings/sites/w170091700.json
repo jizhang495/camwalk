@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The survey puts 8 Brownlow Road on the same ridge as No. 6. The door, glazing and paving are estimates from the better documented south side."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5695017",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "Brownlow Road from the east side of Histon Road. White horizontal boarding above the brick fronts, tiled roofs, birches and cars standing across the drives."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2016 photographs show a plain buff gable at 3 Blackhall Road and a paved forecourt. The side windows and exact position of the entrance are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5339775",
+      "date": "2016-10-27",
+      "photographer": "N Chadwick",
+      "description": "Autumn view from the opposite lane. The plain gable by the paved forecourt, broad casements beyond and two low enamel signs are visible."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5223120",
+      "date": "2016-06-18",
+      "photographer": "N Chadwick",
+      "description": "From Histon Road into Blackhall Road. Low gables, white corner windows and drives behind the birches and grass strip."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s56258/2003966FUL%20-%201%20Blackhall%20Road%20-%20Planning%20Report.pdf",
+      "description": "Cambridge City Council report 20/03966/FUL describes the corner bungalow, side parking, planted boundary and hardstanding at No. 3. The proposed conversion and extension are not evidence of construction."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

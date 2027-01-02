@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The pale trim, broad casements, brick gable and low eaves at 5 Blackhall Road are visible behind the first gable. The trees conceal much of the drive and the entrance details are inferred."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5223120",
+      "date": "2016-06-18",
+      "photographer": "N Chadwick",
+      "description": "From Histon Road into Blackhall Road. Low gables, white corner windows and drives behind the birches and grass strip."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5339775",
+      "date": "2016-10-27",
+      "photographer": "N Chadwick",
+      "description": "Autumn view from the opposite lane. The plain gable by the paved forecourt, broad casements beyond and two low enamel signs are visible."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

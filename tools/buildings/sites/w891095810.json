@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The gable has one small window per floor. The width of the return, paired casements and deep brown tiles follow the oblique footpath photograph. The rear door, exact glazing and subsequent replacements are uncertain."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5694983",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "The diagonal footpath and turn beside the pierced screen fit the north court. The photographer's grid reference places it one court farther south, where the same sightline crosses the road and rail."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5936237",
+      "date": "2018-05-28",
+      "photographer": "N Chadwick",
+      "description": "Oblique view along the northern blocks, showing the stepped frontage, tiled roof, windows and planting on the green."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

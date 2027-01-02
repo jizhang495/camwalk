@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The short link above w891095786 has the same height and shape as the link in the next court. It is partly hidden by the gable. The white glazed stair is based on the corresponding west face in the southern court."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5694983",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "The diagonal footpath and turn beside the pierced screen fit the north court. The photographer's grid reference places it one court farther south, where the same sightline crosses the road and rail."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5226725",
+      "date": "2016-06-18",
+      "photographer": "N Chadwick",
+      "description": "Looking east. Pale stair glazing behind the end gable, single white casements, low rail edging and the two zone signs at the mouth of Hazelwood Close."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

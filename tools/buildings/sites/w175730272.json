@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "On the south side the tree partially covers the cream end wall with its two high windows. Widths of the openings on the return and the location of the common door are estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6659050",
+      "date": "2019-09-23",
+      "photographer": "N Chadwick",
+      "description": "East along Gilbert Close. A dark buff block with vertical stair glazing on the north side, pale render behind the tree on the south side and low clipped hedges."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5936242",
+      "date": "2018-05-28",
+      "photographer": "N Chadwick",
+      "description": "Elevated view into Gilbert Close showing white stair mullions, a recessed entrance behind the hedge and small high windows on the opposite gable."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5337274",
+      "date": "2016-12-10",
+      "photographer": "N Chadwick",
+      "description": "Gilbert Close in December. Low paired windows in the rendered gable, white casements on the return and dark wheelie bins beside the stair entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}
