@@ -15,12 +15,11 @@ import { polar, post, radius, signals } from './plans/highworthIsland'
 
 // The new roundabout at Highworth Avenue has a planted island, three
 // split pedestrian and cycle crossings and a zebra across the avenue.
-// Keep the mapped paths and the circulating lane under the paint.
+// The surrounding kerbs, zebra and cycle tracks are in miltonHighworth.
 // https://www.greatercambridge.org.uk/news/milton-road-update-june-2024
 // https://www.greatercambridge.org.uk/news/milton-road-update-september-2024
 const level = 0.076,
-  white = 'marking:#e1dfd4',
-  cycle = 'asphalt:#a36d5e'
+  white = 'marking:#e1dfd4'
 const degree = Math.PI / 180
 
 function island(k: Kit) {
@@ -45,29 +44,10 @@ function island(k: Kit) {
   pave(k, bed, level - 0.003, 'grass:#858843')
 }
 
-// The distance across the carriageway is fixed by the opposite ends of
-// the cycle path. Parallel zebra only at Highworth. Elsewhere the
-// lights control crossing points marked with three rows of studs.
-function crossing(k: Kit, line: Vec2[], parallel = false) {
+// Three rows of studs on each signal-controlled crossing.
+function crossing(k: Kit, line: Vec2[]) {
   terrain(k, () => {
-    if (!parallel) {
-      for (const side of [-3.402, -1.251, 1.211]) stripe(k, line, side, 0.109, white, 0.118, 0.382)
-      return
-    }
-    strip(k, line, -1.163, 1.163, -0.003, -0.003, cycle)
-    stripe(k, line, 0, 0.066, white, 0.938, 0.756)
-    stripe(k, line, -1.171, 0.093, white)
-    stripe(k, line, 1.212, 0.116, white, 0.346, 0.304)
-    const [a, b] = [line[0], line.at(-1)!]
-    const distance = Math.hypot(b[0] - a[0], b[1] - a[1])
-    const count = Math.floor(distance / 0.926)
-    const c = (b[0] - a[0]) / distance,
-      s = (b[1] - a[1]) / distance
-    const at = (u: number, v: number): Vec2 => [a[0] + u * c + v * s, a[1] + u * s - v * c]
-    for (let j = 0; j < count; j++) {
-      const x = ((j + 0.5) * distance) / count
-      stripe(k, [at(x, 1.364), at(x, 3.402)], 0, 0.474, white)
-    }
+    for (const side of [-3.402, -1.251, 1.211]) stripe(k, line, side, 0.109, white, 0.118, 0.382)
   })
 }
 
@@ -258,39 +238,32 @@ export default {
         stripe(k, [polar(t, 14.491), polar(t, 21.819)], 0, 0.209, white)
       }
     })
-    // Crossings of both Milton Road arms, Elizabeth Way and Highworth.
+    // Bring the three rows of studs up to the dropped kerbs. Beyond them
+    // are paved waiting areas, then separate zebras over the tracks.
     crossing(k, [
-      [1011.2, -1718.1],
+      [1012.99, -1713.29],
       [1014.2, -1709.3],
     ])
     crossing(k, [
       [1015.8, -1707.4],
-      [1022.9, -1703],
+      [1020.14, -1704.74],
     ])
     crossing(k, [
-      [976.9, -1665.1],
+      [975.99, -1668.82],
       [975.1, -1672.7],
     ])
     crossing(k, [
       [973.5, -1674.8],
-      [964.5, -1680.9],
+      [967.63, -1678.86],
     ])
     crossing(k, [
-      [1020, -1672.6],
+      [1019.01, -1671.88],
       [1015.6, -1669.4],
     ])
     crossing(k, [
       [1012.5, -1667.1],
-      [1007.6, -1663.6],
+      [1008.76, -1664.29],
     ])
-    crossing(
-      k,
-      [
-        [969.9, -1715.2],
-        [976.9, -1719.8],
-      ],
-      true
-    )
     yield
     planting(k)
     yield

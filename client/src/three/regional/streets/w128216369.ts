@@ -9,7 +9,10 @@ import type { StreetStudy } from '../streetStudies'
 // the parish room behind the link to the presbytery. EA TL4555, 1 m
 // composite, shows its ridge parallel to edge 0 and the flat roof of
 // w27117958 at 7.93–8.06 m. Both heights are above local terrain.
-// Window divisions, door positions and the flats' finishes are estimates.
+// David Howard, 2 May 2021, across the Hurst Park Avenue entrance.
+// https://www.geograph.org.uk/photo/6835260
+// A dark fascia, upper tile hanging and a slim stair window on the
+// Milton Road block. Retain the estimated door on the service drive.
 
 export default {
   blocks: [
@@ -47,14 +50,32 @@ export default {
         ridge: 7.89,
         parapet: 0.14,
         overhang: 0.08,
-        wall: 'gault:#b19871',
+        wall: 'gault:#b39c7f:#917964:0.43',
         cover: 'felt:#6f716f',
-        frame: '#dededc',
-        trim: '#625f5b',
-        gutter: '#48413a',
-        walls: { 0: ['WsWWsW', 'WsWWsW'], 1: ['.ns', '.ns'], 2: ['wWggWw', 'wWgDWw'], 3: ['sw.', 'sw.'] },
-        sizes: { W: [2.12, 1.24, 3], w: [1.44, 1.26, 2], s: [0.94, 0.93, 1] },
-        bands: [[0.16, 0.22, 'brick:#735646']],
+        frame: '#e9e8df',
+        trim: '#302f31',
+        gutter: '#383739',
+        finishes: { t: 'tile:#423a38', p: 'board:#7b9795' },
+        clad: { 0: ['.ttttttt.', '.........'], 1: ['.p.'] },
+        walls: { 0: ['.W.w.w.W.', '.F.w.w.F.'], 1: ['.n.'], 2: ['wWggWw', 'wWgDWw'], 3: ['sw.', 'sw.'] },
+        widths: { 0: [0.55, 3.38, 1.08, 2.81, 2.66, 2.81, 1.08, 3.38, 0.55], 1: [4.95, 1.08, 3.67] },
+        sizes: {
+          W: [2.65, 1.49, 3],
+          F: [2.65, 1.96, 3],
+          w: [2.14, 1.49, 3],
+          n: [0.86, 1.64, 1],
+          s: [0.94, 0.93, 1],
+        },
+        glazing: 'top',
+        sheetFrames: true,
+        bands: [
+          [0.16, 0.22, 'brick:#735646'],
+          [7.59, 0.28, 'board:#25282a'],
+        ],
+        fences: [
+          ['hedge', [3.68, -1.13], [17.56, -1.13], 1.53, '#59403f'],
+          ['hedge', [20.14, 4.62], [20.14, 8.25], 1.33, '#475934'],
+        ],
         head: 2.19,
         canopy: 'slab',
         door: '#424e55',

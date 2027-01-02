@@ -12,7 +12,17 @@
       "windows": "The 2022 Environment Agency height survey shows a flat roof near 8 m. Three floors and a flat roof are mapped. Wide casements alternate with short windows on the two long elevations."
     }
   ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dalegarth,_Flats_-_geograph.org.uk_-_4020854.jpg",
+      "description": "Kim Fyson, 10 June 2014, Geograph 4020854 (CC BY-SA 2.0). The four groups of upper windows sit within a continuous expanse of tile hanging. The two outer ground-floor windows extend nearly to the lawn."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_at_the_junction_of_Hurst_Park_Avenue_-_geograph.org.uk_-_6835260.jpg",
+      "description": "David Howard, 2 May 2021, Geograph 6835260 (CC BY-SA 2.0). The block on the left has a dark fascia, tile hanging, white windows and blue-green panels below the narrow lights on the end wall."
+    }
+  ],
   "issues": [
-    "The roof and height are measured. The stair glazing, brick colour and position of the shared door are estimates pending a direct frontage photograph."
+    "The measured roof and height are retained. The photograph clarifies the earlier estimates of the stair glazing and brick colour. The entrance on the service drive, the planting and precise window divisions remain estimates. The crossing and verges have changed since 2021."
   ]
 }
