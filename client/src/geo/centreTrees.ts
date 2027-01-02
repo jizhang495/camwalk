@@ -87,6 +87,10 @@ export function regionalTree(point: Vec2, index: number): Marker {
   // Broad tree behind the glade, 2022 first returns and the right bank
   // of the same June view. The crown extends about 19 m across.
   if (x === -183.4 && z === 534.7) tags = { height: '15.15', diameter_crown: '19.4' }
+  // Milton Road, n12285718318. The 2024 sapling behind the zebra in
+  // https://www.geograph.org.uk/photo/7980071 (February 2025).
+  // Estimate the summer crown, keeping the mapped stem.
+  if (x === 1910.8 && z === -2632.5) tags = { height: '5.8', diameter_crown: '2.1', trunk_radius: '0.07' }
   return { id: 'r' + (index + 1), point: regionalTreePoint(point), tags }
 }
 

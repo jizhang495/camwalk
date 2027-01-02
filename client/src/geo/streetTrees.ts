@@ -5,6 +5,13 @@ import type { Vec2 } from './index'
 // seed and use one position for rendering, walking and route planning.
 // Each row is the source X and Z, optionally followed by the stem Z and the stem X.
 const positions: [number, number, number?, number?][] = [
+  // Milton Road by Cook Close and Ramsden Square. The mature trees in
+  // https://www.geograph.org.uk/photo/7097441 predate the 2024 works.
+  // Centre the stems in the remaining verge between the road and track.
+  [1785.3, -2496.3, -2495.29, 1786.24], // n8958023637
+  [1804, -2514.2, -2512.76, 1805.33], // n8958023636
+  [1818.5, -2527.8, -2526.47, 1819.73], // n8958023635
+  [1831.5, -2535.4, -2536.66, 1830.34], // n13961953920
   // w3997769 between the college buildings. The planes stand at the kerb here, with the pavement
   // between them and the wall of the library, https://www.geograph.org.uk/photo/5525372 (2017).
   // The kerb follows residentialKerbs.ts.
@@ -81,13 +88,19 @@ const positions: [number, number, number?, number?][] = [
   [1008.2, 41.3, 40.75, 1007.34],
   [1004.2, 46.9, 46.55, 1003.65],
   [1000.5, 52.3, 52.06, 1000.13],
-  // Milton Road, w1327071838 and w1030384246. The segregated cycleway
-  // w126946665 overlaps the footway here. Put the stems beyond both.
-  // https://www.greatercambridge.org.uk/projects/milton-road
-  [569.7, -1319.9, -1321.41, 565.59],
+  // Westbrook Centre, w1327071838 and w1030384246. The new planting
+  // strips sit between the through traffic and the two cycle tracks.
+  // https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update
+  [569.7, -1319.9, -1320.23, 568.79],
   [576.9, -1341.5, -1342.79, 573.37],
-  [584.6, -1358.3, -1359.95, 580.07],
-  [588.9, -1373.1, -1374.37, 585.43],
+  [584.6, -1358.3, -1358.91, 582.95],
+  [588.9, -1373.1, -1373.34, 588.23],
+  [572.6, -1296.5, -1296.93, 571.32],
+  [577.3, -1311.3, -1311.66, 576.21],
+  [581.8, -1322.8, -1323.34, 580.32],
+  [584.6, -1331.2, -1331.65, 583.36],
+  [596.2, -1363.6, -1363.97, 595.18],
+  [599.6, -1369.9, -1370.62, 597.61],
   // Past w179616799 and around the bend on w1327071846 and w45460795.
   // Clear both the entry and the separate cycle tracks.
   [631, -1415.1, -1416.1, 631.23],
