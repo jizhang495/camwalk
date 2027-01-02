@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Long Road · verge and gate",
+      "address": "83 Long Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292173.jpg",
+      "windows": "White frames and broad pale panels on the upper storey face the drive. A tall brick chimney interrupts the eaves to the right of the large window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292173.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292173, CC BY-SA 2.0. The number plate on the timber screen identifies the house. Low brickwork, a thick planted bed and a young street tree frame the drive."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Path_along_Long_Road_-_geograph.org.uk_-_8292175.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292175, CC BY-SA 2.0. The approach farther west has a separate path with low walls on one side and the grass verge and mature trees on the other."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite surface and terrain models, TL4555. Ridge height about 7.8 m and eaves about 5.5 m. The roof position differs slightly from the mapped footprint."
+    }
+  ],
+  "issues": [
+    "The previous model had a hipped slate roof and uniform sashes on an empty lawn. The smaller gabled house now has a projecting chimney and a screened approach from the open driveway.",
+    "The low wall, hedge, fence, number plate and the proportions of the visible upper floor follow the April 2026 view. The lower openings, unseen backs, roof finish and garden planting are estimates. The house remains private."
+  ]
+}
