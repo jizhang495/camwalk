@@ -6,10 +6,11 @@ import { paintWall, type Hole } from '../homeFronts'
 import { dashes, mark } from '../laidPavement'
 import { arrow, bollard, signal } from '../madingleyFurniture'
 import { blisters, kerb } from '../madingleyRoad'
-import { parkedCar } from '../parking'
+import { parkedCar, streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { along, hedge, lampColumn, pave, pitched, sheet, shrub, walls } from '../placeParts'
-import { thicket } from '../ruralParts'
+import { roadFinish } from '../roadFinish'
+import { strip, thicket } from '../ruralParts'
 import {
   at,
   bank,
@@ -550,6 +551,10 @@ function* parking(k: Kit) {
 }
 
 export default {
+  ribbon(k, f, i, section) {
+    streetParking(k, f.id, i)
+    strip(k, section, -section.half, section.half, roadFinish(f, false, i), -0.009)
+  },
   *paint(k) {
     terrain(k, () => nameWall(k))
     along(k, lowWall, 1.38, (w) => {

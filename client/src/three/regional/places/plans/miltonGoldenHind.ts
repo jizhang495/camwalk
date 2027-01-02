@@ -64,10 +64,14 @@ for (const [i, b] of bays.entries())
   solids.push(['car-' + i, plot(b.centre, b.yaw, 1.836, 4.472 * b.scale), 1.548])
 solids.push(['bike', plot(bicycleAt, rackYaw, 0.665, 1.827), 1.066])
 for (const [i, p] of evergreens.entries()) solids.push(['conifer-' + i, post(p, 0.655), 5.738])
+// King's Hedges Road through both halves of the signal junction.
+export const approaches = ['w1327899765', 'w1327899794']
+
 export default {
   bounds: [1829, -2692, 1951, -2608],
   homes: ['w127965068'],
   ways: [
+    ...approaches,
     'w222346397',
     'w1327899762',
     'w1327899763',
@@ -84,7 +88,7 @@ export default {
     'w1327899761',
     'w222385635',
   ],
-  unraised: ['w1327899765', 'w1327899794'],
+  unraised: approaches,
   solids,
   trees: [
     [...flats(1.951, 3.153), 4.831, 2.709],

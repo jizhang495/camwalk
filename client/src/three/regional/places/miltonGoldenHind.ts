@@ -14,6 +14,7 @@ import { plot } from '../yardPlan'
 import { stripe, yellow } from '../yardParts'
 import { garden, yaw } from './plans/goldenHind'
 import {
+  approaches,
   bays,
   bicycleAt,
   blue,
@@ -52,6 +53,8 @@ const crossings = new Set(['w1327899771', 'w1327899772', 'w1327899761', 'w222385
 const inner: [number, number, number] = [1923.569, 0.002, -2636.081]
 const outer: [number, number, number] = [1923.851, 0.002, -2634.139]
 const ribbon: Place['ribbon'] = (k, f, index, s) => {
+  // The stop lines and studded crossings replace the usual centre dashes.
+  if (approaches.includes(f.id)) return strip(k, s, -s.half, s.half, road, -0.009)
   if (f.id === 'w1327899769' && index === 1) {
     const start = s.point(0, -0.969, 0.002)
     k.tri(start, s.point(0, 0.969, 0.002), outer, track)

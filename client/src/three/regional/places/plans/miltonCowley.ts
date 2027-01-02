@@ -47,9 +47,14 @@ export const cars = [
   { at: at(24, 1.75), yaw: yaw - Math.PI / 2, paint: 2 },
   { at: at(29.2, 1.75), yaw: yaw + Math.PI / 2, paint: 3 },
 ]
+// The signal island and toucan crossing share a flush approach across
+// the slip road and both arms of the Cambridge Park entrance.
+const approaches = ['w993676860', 'w366933816', 'w993676858']
+
 export default {
   bounds: [2126, -2981, 2245, -2804],
-  unraised: ['w993676860', 'w366933816', 'w993676858'],
+  ways: approaches,
+  unraised: approaches,
   homes: ['w70520874', 'w62319111', 'w62319117', 'w62319106'],
   trees: [
     [...at(-7.5, -65.43), 8.7, 6.4],
