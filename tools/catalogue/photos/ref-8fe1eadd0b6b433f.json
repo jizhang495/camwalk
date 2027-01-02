@@ -1,0 +1,50 @@
+{
+  "id": "ref-8fe1eadd0b6b433f",
+  "url": "https://www.youtube.com/watch?v=cHiWlnAOqF8&t=160s",
+  "photographer": "Traffic Signal Channel",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "views": {
+    "streets-huntingdon-entrances/hrs-crossing": {
+      "name": "Huntingdon Road Surgery from the opposite end of the crossing",
+      "targets": [
+        "w130065907",
+        "w136023186",
+        "w141699649"
+      ],
+      "context": [
+        "w1032682167",
+        "w1032682168",
+        "w1539062231",
+        "w349325744"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "View across the inbound cycle box and staggered crossing towards the surgery. Check the red surfacing, narrow stop lines and side gate. The source is a cropped moving view. Film published 20 September 2023. Camera and date of recording are estimates. Source credit Traffic Signal Channel · Huntingdon Road at Victoria Road · published 20 September 2023, 160 s. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.371,-1130.216],
+        "view": [-484.93423054244636,-1127.1470978335683],
+        "heading": 253.8,
+        "pitch": -0.05,
+        "vfov": 38.5,
+        "zoom": 2.1972870471486483,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.94228895902634
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ec7f248e952c704ae54e176de12012eb6bd4e1323527e578882fc55dea586cf",
+          "elevation": 15.322288959026338
+        },
+        {
+          "version": "after",
+          "sha256": "6a41e904ea8f26b7bf1099231019f9b4f92b6d099d5f841b26ad6b3a48df062e",
+          "elevation": 15.322288959026338,
+          "absoluteEye": 16.94228895902634
+        }
+      ]
+    }
+  }
+}

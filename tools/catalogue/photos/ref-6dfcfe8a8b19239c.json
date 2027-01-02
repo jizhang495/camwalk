@@ -1,0 +1,124 @@
+{
+  "id": "ref-6dfcfe8a8b19239c",
+  "url": "https://www.google.com/maps/place/Huntingdon+Road+Surgery/@52.2142308,0.1101242,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgID7iL7-eg!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiKl7LGRc4FiLZ7J_81hDllJfcqz1x-rdfbFhIumRUr-yt_B-QXWumNKByhNc53Ywlmz5uhfTFzw1neKvp9iMgtR0tnCTLFDdfftu9HicvipnNqim7B0L8889s98nNM6VFh8jQE%3Dw152-h86-k-no!7i1920!8i1080!4m7!3m6!1s0x47d870c7b8e9ac69:0x2b3cae6fcdb7e64c!8m2!3d52.2141636!4d0.1099778!10e5!16s%2Fg%2F11cs5pf2ry",
+  "photographer": "Huntingdon Road Surgery",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "width": 1920,
+  "height": 1080,
+  "views": {
+    "streets-huntingdon-entrances/hrs-board": {
+      "name": "Huntingdon Road Surgery, entrance from the Buckingham Road side",
+      "targets": [
+        "w130065907"
+      ],
+      "context": [
+        "w1539062231"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "Practice exterior photograph, August 2024. The exact day is unknown. Fit the nameboard beneath the gable window, porch, three posts and centre dormer. The hedge opening and roof pitch are estimated. A later October 2024 street view no longer shows the pink banner. Source credit Huntingdon Road Surgery · practice photo, August 2024 · reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-507.259,-1153.193],
+        "view": [-509.5253674024346,-1142.4290054442051],
+        "heading": 191.89,
+        "pitch": 0.1293,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7683786165714324,
+        "eyeY": 17.02
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f27d1f2c5c472a036a18e4057a2a91ca0fb88333160d1da80f70130b2151cba4",
+          "elevation": 15.251621383428567,
+          "absoluteEye": 17.02
+        },
+        {
+          "version": "after",
+          "sha256": "dec68442540f49a9909f332708a72d5bff8ba032931c9baab94605b232e25730",
+          "elevation": 15.251621383428567,
+          "absoluteEye": 17.02
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/hrs-plaque": {
+      "name": "On the pavement, looking up at the practice name",
+      "targets": [
+        "w130065907"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231"
+      ],
+      "cameraBlock": "B395-09",
+      "status": "Detail control",
+      "note": "Standing on the pavement by the hedge. Check the name under the window at an angle to the porch. Source credit Huntingdon Road Surgery · practice photo, August 2024 · reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-510.399,-1138.259],
+        "view": [-520.5466226047232,-1134.013325086384],
+        "heading": 247.296,
+        "pitch": 0.16,
+        "vfov": 40,
+        "zoom": 2.108213572810322,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.94413398861885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d76d1b30171cb8d379b3a132b73b4187a38e50224799f0abfd845007b0c4ea2",
+          "elevation": 15.32413398861885
+        },
+        {
+          "version": "after",
+          "sha256": "d8844eee02a05851c315c773a6ffc95c7e1e90ef19f5a763ee348fd57fa97547",
+          "elevation": 15.32413398861885,
+          "absoluteEye": 16.94413398861885
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/hrs-arrival": {
+      "name": "1 Huntingdon Road, map arrival at the signed entrance",
+      "targets": [
+        "w130065907"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231"
+      ],
+      "cameraBlock": "B395-09",
+      "status": "Walking control",
+      "note": "Public map arrival. Check the view at standing height when searching for 1 Huntingdon Road. The practice nameboard and working door should both be visible. Source credit Huntingdon Road Surgery · practice photo, August 2024 · reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-506.84,-1138.32],
+        "view": [-516.8159558693109,-1133.685315059946],
+        "heading": 245.0811,
+        "pitch": 0.1041,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.010164372826335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b00b461f9c8ff8c1da3647f7d71a7aceee10c84ff86db758e3912ec962382d78",
+          "elevation": 15.390164372826334
+        },
+        {
+          "version": "after",
+          "sha256": "b20c0aafa9dd751e427c8b6d32cd7ad2ce6f675de3a34e157ea33e8fdc369e56",
+          "elevation": 15.390164372826334,
+          "absoluteEye": 17.010164372826335
+        }
+      ]
+    }
+  }
+}

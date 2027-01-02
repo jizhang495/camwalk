@@ -1,0 +1,50 @@
+{
+  "id": "ref-f071d2dfe89a6ce9",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/f43ecd96-0b8f-4c1f-93ee-578ab1b51f8a",
+  "date": "2025-09-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f2e0b695b9d7c97c102e150b1efb0d09e3200c6043ecac083027e8978f62d709",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-huntingdon-entrances/mph-stands": {
+      "name": "Mount Pleasant Halls, cycle row and covered route into the court",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Looking up the path through the railings towards the covered stair, with the stands on the right. The terrain follows the game survey. Fit the path edges, lights and covered opening. AccessAble, Getting To and Around St Edmund’s College, photograph 5. Camera date 9 September 2025. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 5. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-472.227,-1093.239],
+        "view": [-478.33028870192794,-1084.0875046565648],
+        "heading": 213.7,
+        "pitch": -0.209,
+        "vfov": 51.11,
+        "zoom": 1.6047682467240163,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.7174183802604617,
+        "eyeY": 16.546
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90b50c3c0e95cfea15f2648cd8192d3d3eca424ba6e2a0017bf0a6c44a4d3024",
+          "elevation": 14.828581619739538,
+          "absoluteEye": 16.546
+        },
+        {
+          "version": "after",
+          "sha256": "8c977d70384b91e620cf6df6cb71834106f98cc99518641e95d7b484b8302357",
+          "elevation": 14.853164573287454,
+          "absoluteEye": 16.546
+        }
+      ]
+    }
+  }
+}

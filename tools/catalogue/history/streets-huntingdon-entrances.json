@@ -1,0 +1,18 @@
+{
+  "batch": "streets-huntingdon-entrances",
+  "note": "Daylight comparisons use the same camera position, elevation and lens in both revisions. AccessAble gate and court photographs, the practice exterior and dated links to individual film frames guide the estimates. Film dates are publication dates. The walking and detail controls show the game approaches independently. See the site records for access and changes since the photographs.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "0ca5f3847893187c3ccbfcdfa613737d08f20ba6",
+      "timestamp": "2027-01-02T04:12:53.119Z",
+      "round": "20bcd90ca453092db23440f28e3a8ac4d310b293533223a595362780b19a00d2"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "db7f809b804a475fcaa1432cedc38e028617f688",
+      "timestamp": "2027-01-02T04:14:49.039Z",
+      "round": "d16679194266474185ac7ac336317506d6336a0dbba600236bed98866eb98691"
+    }
+  }
+}

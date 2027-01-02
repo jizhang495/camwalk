@@ -1,0 +1,49 @@
+{
+  "id": "ref-7c591cbcc8b6e171",
+  "url": "https://www.youtube.com/watch?v=cHiWlnAOqF8&t=107s",
+  "photographer": "Traffic Signal Channel",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "views": {
+    "streets-huntingdon-entrances/mph-victoria": {
+      "name": "Mount Pleasant Halls across the junction from Victoria Road",
+      "targets": [
+        "w695857783",
+        "w386908772"
+      ],
+      "context": [
+        "w349325745",
+        "w136023194",
+        "w141699652",
+        "w1539062231"
+      ],
+      "cameraBlock": "B400-04",
+      "fit": "estimated",
+      "note": "Use both parapet ends, the two narrow bays, the dotted crossing and the double signal as landmarks. The film locates the covered stair below the last two central windows. Film published 20 September 2023. Camera and date of recording are estimates. Source credit Traffic Signal Channel · Huntingdon Road at Victoria Road · published 20 September 2023, 107 s. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-451.991,-1114.863],
+        "view": [-457.97075399347085,-1105.630311216251],
+        "heading": 212.93,
+        "pitch": 0.071,
+        "vfov": 46.62,
+        "zoom": 1.7808576963624139,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.14945842595819
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "082660662529b646b4c9878ebbd126426b1b59dc0ca22259aff1f23a588e8560",
+          "elevation": 15.52945842595819
+        },
+        {
+          "version": "after",
+          "sha256": "7a86c3f2da089563d2e0349afb4cca5d6f1dae54dc1d10063a93b8909682862c",
+          "elevation": 15.476671168267725,
+          "absoluteEye": 17.14945842595819
+        }
+      ]
+    }
+  }
+}

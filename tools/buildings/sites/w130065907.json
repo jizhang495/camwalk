@@ -5,17 +5,45 @@
       "address": "1 Huntingdon Road, Cambridge",
       "source": "https://www.greatercambridgeplanning.org/media/td5ddzww/suburbs-and-approaches-huntingdon-road.pdf",
       "windows": "The March 2009 study describes a neo-Georgian house built around 1910. N Chadwick’s photograph of 24 September 2019 shows six upper sashes, two recessed bays, a curved white hood, tall stacks either side of a three-part dormer and a timber gate between clipped hedges."
+    },
+    {
+      "name": "Practice entrance and gable towards Buckingham Road",
+      "source": "https://www.google.com/maps/place/Huntingdon+Road+Surgery/@52.2142308,0.1101242,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgID7iL7-eg!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiKl7LGRc4FiLZ7J_81hDllJfcqz1x-rdfbFhIumRUr-yt_B-QXWumNKByhNc53Ywlmz5uhfTFzw1neKvp9iMgtR0tnCTLFDdfftu9HicvipnNqim7B0L8889s98nNM6VFh8jQE%3Dw152-h86-k-no!7i1920!8i1080!4m7!3m6!1s0x47d870c7b8e9ac69:0x2b3cae6fcdb7e64c!8m2!3d52.2141636!4d0.1099778!10e5!16s%2Fg%2F11cs5pf2ry",
+      "windows": "The name board sits over the hedge below a single dark-framed window. A white half-timbered gable rises above. The lower tiled porch has four rooflights, timber braces and paired glazed doors."
     }
   ],
-  "assessment": { "exterior": "detailed", "materials": "customised" },
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
   "issues": [
     "The recessed bays follow the mapped width. Sash sizes, colours and the modern additions are estimates. The December 2019 Environment Agency survey helps locate the hedges.",
     "The gate stands open along the garden path to preserve access. The 2019 photograph shows it shut. The temporary campaign banner is omitted.",
-    "On 9 December 2026 the practice confirmed the Eddington branch will supplement Huntingdon Road. https://eddington-cambridge.co.uk/news-and-updates/huntingdon-road-surgery-to-provide-nhs-gp-services-at-eddington"
+    "On 9 December 2026 the practice confirmed the Eddington branch will supplement Huntingdon Road. https://eddington-cambridge.co.uk/news-and-updates/huntingdon-road-surgery-to-provide-nhs-gp-services-at-eddington",
+    "The earlier arrival faced the former house door. The practice’s exterior photo, posted August 2024, places the signed entrance to the right of the house. The hedge opening, timber bollards, door fittings, sign dimensions and exact positions of the loops are estimates. The October 2024 street view no longer shows the temporary pink banner. The practice remains exterior only."
   ],
-  "lastVerified": "2026-12-25",
+  "lastVerified": "2027-01-02",
   "photoViews": [
+    "commons-152199237#streets-huntingdon-entrances/hrs-front",
     "commons-152199237#streets-qa-huntingdon/mur-gate",
-    "commons-152199237#streets-qa-huntingdon/mur-surgery"
+    "commons-152199237#streets-qa-huntingdon/mur-surgery",
+    "ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-arrival",
+    "ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-board",
+    "ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-plaque",
+    "ref-8fe1eadd0b6b433f#streets-huntingdon-entrances/hrs-crossing"
+  ],
+  "references": [
+    {
+      "url": "https://www.nhs.uk/services/gp-surgery/huntingdon-road-surgery/X41214",
+      "description": "NHS listing, Huntingdon Road Surgery, 1 Huntingdon Road, Cambridge CB3 0DB."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/9514302593",
+      "description": "OpenStreetMap contributors. Wall loops beside the practice entrance."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cHiWlnAOqF8&t=160s",
+      "description": "Traffic Signal Channel, published 20 September 2023. View across the staggered crossing, cycle box and signals towards the house. Reference only."
+    }
   ]
 }

@@ -1,0 +1,94 @@
+{
+  "id": "ref-a207cd544677869f",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/13b404e7-f49f-4898-9c9e-bbe479d6f8fc",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9affc48a58a1063368c7f6b0260f3609b96f8c6e778760b7944cf7ac814288bd",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-huntingdon-entrances/mph-release": {
+      "name": "Mount Pleasant Halls, exit button and Victoria Road signals",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w386908772",
+        "w141699652",
+        "w136023194",
+        "w349325745"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Inside the gate looking out across Huntingdon Road. Fit the release post, door jambs and sightline into Victoria Road. The image is undated in the September 2025 set. Hoardings and passing traffic are transient. AccessAble, Getting To and Around St Edmund’s College, photograph 4. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 4. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-475.992,-1088.862],
+        "view": [-469.28344577975747,-1097.5795283351456],
+        "heading": 37.58,
+        "pitch": -0.263,
+        "vfov": 54.64,
+        "zoom": 1.485396378680108,
+        "viewSize": [1195,900],
+        "eyeHeight": 2.1791806180477167,
+        "eyeY": 16.677
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a419a8ece54348c4209eee7c7e910d610317f8ed5759a730c9f059a729f1bea",
+          "elevation": 14.497819381952283,
+          "absoluteEye": 16.677
+        },
+        {
+          "version": "after",
+          "sha256": "58918c6b2bbd16ec7fcbdf7950223054baca000a16faf7980af90b38d7c8c748",
+          "elevation": 15.12919697258836,
+          "absoluteEye": 16.677
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/mph-push": {
+      "name": "Button by the garden",
+      "targets": [
+        "w695857783"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231",
+        "w386908772",
+        "w141699652",
+        "w136023194",
+        "w349325745"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Detail control",
+      "note": "The green release control faces into the forecourt. The sign and badge are schematic. This camera is inside the closed gate for review. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 4. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.102,-1090.915],
+        "view": [-464.5591572007827,-1096.3862111373467],
+        "heading": 60.173,
+        "pitch": -0.18,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.62,
+        "eyeY": 16.277999609828
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b14c44c3621759c1ddc78eed303b021d4b519cfdd616ab08ef0ce49ba7e9d93",
+          "elevation": 14.657999609828
+        },
+        {
+          "version": "after",
+          "sha256": "62dbe0fd192ed99fb1cab512cac47b2391b94f9e5ead447ff3d08a0d55896550",
+          "elevation": 14.987041676932524,
+          "absoluteEye": 16.277999609828
+        }
+      ]
+    }
+  }
+}

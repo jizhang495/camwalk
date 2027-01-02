@@ -19,7 +19,12 @@
     {
       "name": "Mount Pleasant Halls, Blocks E and D on Huntingdon Road",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2020/P32119997.html",
-      "windows": "Four street tiers. The paired recessed entrances have ribbed pale infill, ventilation grilles and narrow lights above them. Eight regular room bays separate the two groups. Dark timber and red-brown fins sit back above the brick parapet."
+      "windows": "Four street tiers. The paired recessed entrances have ribbed pale infill, ventilation grilles and narrow lights above them. Eight regular upper room bays separate the two groups. Dark timber and red-brown fins sit back above the brick parapet."
+    },
+    {
+      "name": "Huntingdon Road pedestrian gate opposite Victoria Road",
+      "source": "https://www.accessable.co.uk/st-edmund-s-college/access-guides/mount-pleasant-halls-meeting-room",
+      "windows": "A single metal gate faces the covered passage under the last pair of central windows. The glazed door and sidelight stand in a recess on the left. The cycle stands are inside the fence to the right. The stair descends beside the stepped seating into the court."
     },
     {
       "name": "Mount Pleasant Halls, corner with Mount Pleasant",
@@ -75,7 +80,7 @@
     },
     {
       "url": "https://www.accessable.co.uk/st-edmund-s-college/access-guides/mount-pleasant-halls-meeting-room",
-      "description": "AccessAble describes the card and intercom at the Huntingdon Road gate and the slope inside. Only the text was consulted."
+      "description": "AccessAble, Getting To and Around St Edmund’s College, views 3–6, and Outside Access, Block D. Three images dated 9 September 2025. The other images in this set are undated. The views locate the card reader, release button, gate, cycle stands, covered stair and recessed door. Reference only."
     },
     {
       "url": "https://www.openstreetmap.org/node/9514302590",
@@ -88,6 +93,10 @@
     {
       "url": "https://www.melberry.co.uk/home/project-three-dapah",
       "description": "Melberry, undated elevated view of the mews. The return beside C is visible across the brick side of Block G, and F is at the right. Reference only."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cHiWlnAOqF8&t=107s",
+      "description": "Traffic Signal Channel, published 20 September 2023. The views at 5, 27 and 107 seconds locate the two islands, studs, signals and cycle boxes against the gate. The crossings use white studs. The short centre island next to the gate separates the traffic lanes. Reference only."
     }
   ],
   "issues": [
@@ -96,17 +105,29 @@
     "The arrival board is based on the 2019 view and the badge is schematic. Temporary stakes and bare construction soil are omitted. The planted court uses the 2024 photograph. Rail positions are estimates and the existing service access and sloping paths remain clear.",
     "The unseen elevations and entrance positions are estimates. The accommodation and communal rooms remain closed, with no interior model.",
     "The earlier court study left regular windows and open grass around the street corner. The junction and upward views establish the contrasting stair and entrance bays. The brick colour varies with exposure and the roof setback is estimated from the junction silhouette.",
-    "The 2020 street photograph predates the cycle survey and current college map. The six-space rack is located from n9514302590. Other rack lengths, parked bicycles, tree growth, gate widths and the extent of the planting are estimates. The blue road sign is schematic. The gates remain closed and the ground follows the terrain rather than reproducing individual steps.",
-    "The two service court stair cores are retained within the mapped footprint. The elevated photograph shows some offset between the modelled corner at C and the ends of B and G. The lower paths and handrails use continuous terrain instead of the steps."
+    "The 2020 street photograph predates the cycle survey and current college map. The six-space rack is located from n9514302590. Other rack lengths, parked bicycles, tree growth, gate widths and the extent of the planting are estimates. The blue road sign is schematic. The gates remain closed. The later AccessAble survey supersedes this earlier study inside the Huntingdon Road gate.",
+    "The two service court stair cores are retained within the mapped footprint. The elevated photograph shows some offset between the modelled corner at C and the ends of B and G. The lower paths and handrails use continuous terrain instead of the steps.",
+    "The earlier model had a continuous fence and wall opposite Victoria Road. The cycle stands at the other entrance remain at the surveyed point. The additional stands, bicycles, paving, hardware and planting by Block D are estimated from the gate views. Use the public pavement for the map arrival. The intercom, release control and signals are static.",
+    "The street has four main tiers and the lower court has five. The model fits sixteen treads to the 1.50 m difference in game levels. The photograph shows a steeper flight. The passage and landing are exterior circulation. The gate, lobby and private rooms remain closed."
   ],
   "photoViews": [
     "commons-82682519#streets-bc/pmp-approach",
     "commons-82682519#streets-bc/pmp-approach-4x",
     "ref-03349069fac36e5b#streets-qa-huntingdon/mph-reveals",
+    "ref-197791f2402135d4#streets-huntingdon-entrances/mph-steps",
+    "ref-3ffd7eab1558b7ef#streets-huntingdon-entrances/mph-lobby",
     "ref-42f2ceb56811a09b#streets-bc/pmp-court",
+    "ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-arrival",
+    "ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-gate",
+    "ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-reader",
+    "ref-7c591cbcc8b6e171#streets-huntingdon-entrances/mph-victoria",
     "ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner",
     "ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner-4x",
+    "ref-a207cd544677869f#streets-huntingdon-entrances/mph-push",
+    "ref-a207cd544677869f#streets-huntingdon-entrances/mph-release",
     "ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews",
+    "ref-f071d2dfe89a6ce9#streets-huntingdon-entrances/mph-stands",
     "ref-ffc99d0d20d8d7fc#streets-qa-huntingdon/mph-service"
-  ]
+  ],
+  "lastVerified": "2027-01-02"
 }
