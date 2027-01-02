@@ -1,0 +1,62 @@
+{
+  "id": "commons-191872346",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292185.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292185"
+  ],
+  "page": 191872346,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4bf0a02d372369190470acb8ebb25bf9cff9b79c5c37babf3d9d949a4ff390bb",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/66/Houses_along_Long_Road_-_geograph.org.uk_-_8292185.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-cottages": {
+      "name": "Mill Cottages and east drive, Long Road in April 2026",
+      "targets": [
+        "w171557631",
+        "w769787376",
+        "w769787377",
+        "w769787378",
+        "w3986538",
+        "w4040874"
+      ],
+      "context": [
+        "w171396421",
+        "w765103899",
+        "w171561818"
+      ],
+      "fit": "estimated",
+      "note": "Current reference for the cottage row. The opposite pavement gives an oblique view of five dormers, three stacks, the pale shutters, utility pole and enlarged bin area. The 2018 view checks the side return behind the bins. Lens and position estimated against the eaves, two ends and the Orangery. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.64,2616.36],
+        "view": [49.27100695357212,2608.1931192318184],
+        "heading": 317.94,
+        "pitch": 0.0262,
+        "vfov": 46.6,
+        "zoom": 1.7817133322201817,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.085372061729423
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a1ee0c4e52201ff597bfa365195f9c87bcbc3af736044515d5120968912197c",
+          "elevation": 12.465372061729422,
+          "absoluteEye": 14.085372061729423
+        },
+        {
+          "version": "after",
+          "sha256": "38e162be19ff12b7e3360653ad1c846701b91e9d57d4dcc943e06300d73c80d1",
+          "elevation": 12.465372061729422,
+          "absoluteEye": 14.085372061729423
+        }
+      ]
+    }
+  }
+}

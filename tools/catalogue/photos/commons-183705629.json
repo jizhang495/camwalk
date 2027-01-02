@@ -1,0 +1,61 @@
+{
+  "id": "commons-183705629",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Dutch_Style_Roundabout_-_geograph.org.uk_-_8231311.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8231311"
+  ],
+  "page": 183705629,
+  "photographer": "Sandy Gerrard",
+  "date": "2025-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d0d92db6bf899fac352d0f5d056e6d966ee1351270bc39fbaf82e293190f4526",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Cambridge_Dutch_Style_Roundabout_-_geograph.org.uk_-_8231311.jpg",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-re-south/mws-ring": {
+      "name": "The Dutch roundabout from the west cycle track",
+      "targets": [
+        "w832691534",
+        "w521543292",
+        "w3986537",
+        "w172927800"
+      ],
+      "context": [
+        "w833581034",
+        "w832780893",
+        "w835078947"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Fit to the northeast flats, central chevrons, cycle bend and opposing exits. The ultrawide view has residual edge distortion. Temporary cones omitted. Source credit Sandy Gerrard, Cambridge Dutch Style Roundabout, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2122.42,2740.87],
+        "view": [2133.3976870868455,2740.1697241805523],
+        "heading": 86.35,
+        "pitch": -0.0736,
+        "vfov": 61.25,
+        "zoom": 1.2961879444052322,
+        "viewSize": [1120,630],
+        "eyeHeight": 1.62,
+        "eyeY": 6.015657132565974
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "920dbdf5287b3be953fbaf555e715e7f65630d317bae294bf56ed6214fa7ba7a",
+          "elevation": 4.395657132565974,
+          "absoluteEye": 6.015657132565974
+        },
+        {
+          "version": "after",
+          "sha256": "2aab065df32a48e03c7e0d9df3dd86eb62f9baf12ae7a082aec86fff6357fba9",
+          "elevation": 4.395657132565974,
+          "absoluteEye": 6.015657132565974
+        }
+      ]
+    }
+  }
+}

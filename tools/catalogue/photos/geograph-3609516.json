@@ -1,0 +1,59 @@
+{
+  "id": "geograph-3609516",
+  "url": "https://www.geograph.org.uk/photo/3609516",
+  "photographer": "Keith Evans",
+  "date": "2013-08-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "70150fbf1a8488be2120752f8c0e509817a5789801816d58830c157415303603",
+  "download": "https://s0.geograph.org.uk/geophotos/03/60/95/3609516_b6fa2c79.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-re-south/hro-milestone": {
+      "name": "Perse School drive from the Hills Road crossing",
+      "targets": [
+        "w1418029866",
+        "w566807933",
+        "w566807935"
+      ],
+      "role": "support",
+      "context": [
+        "w4235911",
+        "w1418029863",
+        "w1418029864",
+        "w1418029865",
+        "w463106230"
+      ],
+      "cameraBlock": "B784-07",
+      "status": "Detail control",
+      "note": "Older control facing the entrance. Fit the two brick piers, north verge stone and long hedge beyond the private drive. The cycle route was rebuilt after 2013. Keep the current dropped entrance, two footpaths and crossing signals, with the red cycle strip shown in the May 2025 view. Position of the stone is estimated, see the Milestone Society entry CA_CAHV02. Source credit Keith Evans - Old Milestone - CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1584.35,2493.01],
+        "view": [1584.6264310498766,2504.0065260821166],
+        "heading": 178.56,
+        "pitch": -0.2918,
+        "vfov": 56.28,
+        "zoom": 1.434664250200657,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.301320848303096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7780a449f4b77e5303075b97f926540e44c2dd4773e3fe362e2ac47a7654ba4b",
+          "elevation": 9.681320848303095,
+          "absoluteEye": 11.301320848303096
+        },
+        {
+          "version": "after",
+          "sha256": "10a12c1b0bde8afc8ed1349dfcc68f9da7126b7c9f9cac2973cbb0a2af1ea7d4",
+          "elevation": 9.634096860885613,
+          "absoluteEye": 11.301320848303096
+        }
+      ]
+    }
+  }
+}

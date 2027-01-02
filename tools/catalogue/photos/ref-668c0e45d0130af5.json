@@ -1,0 +1,53 @@
+{
+  "id": "ref-668c0e45d0130af5",
+  "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Cycle-racks-with-bicycles.x06786bad.png",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "58e22fbe3075004ae73d483ca421b81c6d52ba178322768265dfd917243ed24a",
+  "width": 2776,
+  "height": 2082,
+  "views": {
+    "streets-rc-milton/mrs-westbrook-racks": {
+      "name": "Southbound bypass and cycle parking on the way to Mitcham’s Corner",
+      "targets": [
+        "n11933981017",
+        "n11933981006",
+        "w37632868",
+        "w126946587"
+      ],
+      "context": [
+        "w1286884079",
+        "w176772095",
+        "n533791432"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the first stand, shop-side line, eastern lamp and shop row. The far side was under construction. Ignore temporary works and traffic. Monthly update at https://www.greatercambridge.org.uk/news/milton-road-update-november-2023. Exposure date unknown. Source credit Greater Cambridge Partnership · November 2023 Milton Road update · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [561.87,-1267.69],
+        "view": [555.8950810505427,-1258.4541814901215],
+        "heading": 212.9,
+        "pitch": -0.1364,
+        "vfov": 57.36,
+        "zoom": 1.4027136104230389,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 5.310594397932291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "960cb3aa031c9798658aae42374a58246dc68a1a85a976fcbe07a560cd2abd98",
+          "elevation": 3.6905943979322906,
+          "absoluteEye": 5.310594397932291
+        },
+        {
+          "version": "after",
+          "sha256": "32c48ec0d5ab757d47f51333aa5f75061f44e5e0cfeaabed090ad640c90a989e",
+          "elevation": 3.6905943979322906,
+          "absoluteEye": 5.310594397932291
+        }
+      ]
+    }
+  }
+}

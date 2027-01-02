@@ -5805,7 +5805,7 @@
     "type": "Feature",
     "id": "B770",
     "properties": {
-      "photoViews": ["commons-168886143#streets-qe-south/trq-nuffield-pier","commons-170606000#streets-qe-south/trq-nuffield-path","commons-170623669#streets-qe-south/trq-nuffield","ref-3cdcc3ba3d171694#streets-qe-south/trq-balcony","ref-a696bdd58cd4c0e2#streets-qe-south/trq-cedar"],
+      "photoViews": ["commons-138290818#streets-re-south/lrw-rutherford-east","commons-168886143#streets-qe-south/trq-nuffield-pier","commons-170606000#streets-qe-south/trq-nuffield-path","commons-170623669#streets-qe-south/trq-nuffield","ref-3cdcc3ba3d171694#streets-qe-south/trq-balcony","ref-a696bdd58cd4c0e2#streets-qe-south/trq-cedar"],
       "name": "Vicars Brook · Newton Road",
       "category": "residential",
       "buildings": {
@@ -6104,7 +6104,7 @@
     "type": "Feature",
     "id": "B776",
     "properties": {
-      "photoViews": ["commons-176417052#streets-n/nu07","commons-176417052#streets-n/nu07-4x","ref-0988fcd954a8d640#streets-al/lilac21","ref-211ddc7b8ea36d44#streets-ak/hinton11","ref-211ddc7b8ea36d44#streets-ak/hinton11-4x","ref-3726c0369f24621a#streets-ak/lilaclock","ref-3726c0369f24621a#streets-ak/lilaclock-4x","ref-62628858fffea1ea#streets-al/falconhurst","ref-b2c3b9c0bc5bfd93#streets-al/hinton286","ref-b61c92a5e3531799#streets-ak/lilac31","ref-b61c92a5e3531799#streets-ak/lilac31-4x","ref-dd26de427da7b9f4#streets-ak/hinton17","ref-dd26de427da7b9f4#streets-ak/hinton17-4x","ref-eb8e1988c45c1697#streets-al/hinton21"],
+      "photoViews": ["commons-176417052#streets-n/nu07","commons-176417052#streets-n/nu07-4x","geograph-5170523#streets-re-south/mwn-avenue","geograph-5170523#streets-re-south/mwn-west-bays","geograph-7649535#streets-re-south/mwn-gables","geograph-7714534#streets-re-south/mwn-glebe","geograph-7905589#streets-re-south/mwn-bikes","geograph-8052974#streets-re-south/mwn-mander","ref-0988fcd954a8d640#streets-al/lilac21","ref-211ddc7b8ea36d44#streets-ak/hinton11","ref-211ddc7b8ea36d44#streets-ak/hinton11-4x","ref-3726c0369f24621a#streets-ak/lilaclock","ref-3726c0369f24621a#streets-ak/lilaclock-4x","ref-62628858fffea1ea#streets-al/falconhurst","ref-b2c3b9c0bc5bfd93#streets-al/hinton286","ref-b61c92a5e3531799#streets-ak/lilac31","ref-b61c92a5e3531799#streets-ak/lilac31-4x","ref-dd26de427da7b9f4#streets-ak/hinton17","ref-dd26de427da7b9f4#streets-ak/hinton17-4x","ref-eb8e1988c45c1697#streets-al/hinton21"],
       "name": "Glebe Road · Mowbray Road",
       "category": "residential",
       "buildings": {
@@ -6607,7 +6607,7 @@
     "type": "Feature",
     "id": "B784-07",
     "properties": {
-      "photoViews": ["geograph-6336827#streets-qe-south/hlq-long","ref-453734cba15d2bf6#streets-bo/perse-gate","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
+      "photoViews": ["commons-131902069#streets-re-south/hro-perse","geograph-3600211#streets-re-south/lre-adrian","geograph-3609516#streets-re-south/hro-milestone","geograph-5318726#streets-re-south/lre-west","geograph-6336827#streets-qe-south/hlq-long","geograph-7177902#streets-re-south/lre-timber","geograph-766879#streets-re-south/lre-puffin","geograph-766888#streets-re-south/lre-perse","geograph-766898#streets-re-south/lre-east","geograph-8039353#streets-re-south/hro-trees","ref-453734cba15d2bf6#streets-bo/perse-gate","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
       "name": "Sedley Taylor Road and Luard Road",
       "category": "residential",
       "description": "Homes and gardens along Sedley Taylor Road and Luard Road. The gardens reach the edge of The Perse Upper School and Homerton College, both separate blocks.",
@@ -6912,7 +6912,7 @@
     "type": "Feature",
     "id": "B785",
     "properties": {
-      "photoViews": ["ref-0535a651b05adc8e#streets-ay/furness-glass","ref-2a05f81980ac2158#streets-ay/keelson-court","ref-6906f0e2bee689ec#streets-ay/keelson-entrance","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
+      "photoViews": ["commons-131902069#streets-re-south/hro-perse","geograph-7953768#streets-re-south/hro-glebe","ref-0535a651b05adc8e#streets-ay/furness-glass","ref-2a05f81980ac2158#streets-ay/keelson-court","ref-6906f0e2bee689ec#streets-ay/keelson-entrance","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
       "name": "Glebe Road · Hills Avenue",
       "category": "residential",
       "buildings": {
@@ -6988,6 +6988,7 @@
     "type": "Feature",
     "id": "B790",
     "properties": {
+      "photoViews": ["commons-110000736#streets-re-south/mws-return","commons-151800640#streets-re-south/mws-pink","commons-166005700#streets-re-south/mws-lane"],
       "name": "Glebe Road allotments",
       "category": "residential",
       "buildings": {
@@ -7084,7 +7085,7 @@
     "type": "Feature",
     "id": "B791",
     "properties": {
-      "photoViews": ["ref-97634a82e593ca41#streets-qe-south/trq-gables"],
+      "photoViews": ["commons-123449333#streets-re-south/lrw-rutherford","commons-14553185#streets-re-south/lrw-gates-walk","commons-14553185#streets-re-south/lrw-orangery","commons-151093558#streets-re-south/lrw-trunks-front","commons-191872276#streets-re-south/lrw-eighty-three","commons-191872283#streets-re-south/lrw-path","commons-191872288#streets-re-south/lrw-lawn","commons-191872302#streets-re-south/lrw-stack","commons-191872319#streets-re-south/lrw-verge","commons-191872321#streets-re-south/lrw-trunks","commons-191872346#streets-re-south/lrw-cottages","ref-29040f08a7db482a#streets-re-south/lrw-court","ref-8b682980f7e305b0#streets-re-south/lrw-junction","ref-97634a82e593ca41#streets-qe-south/trq-gables","ref-b51652861de540cb#streets-re-south/lrw-mill","ref-b51652861de540cb#streets-re-south/lrw-mill-walk"],
       "name": "Long Road · Rutherford Road",
       "category": "residential",
       "description": "The homes around Long Road and Rutherford Road are grouped separately from The Perse Prep School.",
@@ -7284,6 +7285,7 @@
     "type": "Feature",
     "id": "B793",
     "properties": {
+      "photoViews": ["geograph-4873252#streets-re-south/lre-rail"],
       "name": "Hills Road Sixth Form College sports ground",
       "category": "sportsground",
       "description": "A substantial unnamed 588 m² footprint by the sports ground needs identification before linking it to the college.",
@@ -7297,6 +7299,7 @@
     "type": "Feature",
     "id": "B794",
     "properties": {
+      "photoViews": ["geograph-7953768#streets-re-south/hro-glebe","geograph-8039353#streets-re-south/hro-trees"],
       "name": "Templemore Close · Holbrook Road",
       "category": "residential",
       "description": "The homes around Templemore Close and Holbrook Road are grouped separately from Pelican Pre-preparatory School.",
@@ -7457,7 +7460,7 @@
     "type": "Feature",
     "id": "B801",
     "properties": {
-      "photoViews": ["geograph-6336827#streets-qe-south/hlq-long","geograph-7281215#streets-qe-south/hlq-queen","geograph-7326208#streets-qe-south/hlq-flats","geograph-7326208#streets-qe-south/hlq-flats-4x"],
+      "photoViews": ["commons-129254640#streets-re-south/mws-regency","commons-13439490#streets-re-south/mws-hollies","commons-143467770#streets-re-south/mws-alfred-build","commons-148578331#streets-re-south/mws-alfred","commons-151274869#streets-re-south/mws-east","commons-151278990#streets-re-south/mws-zebra","commons-165900088#streets-re-south/mws-flats","commons-172929790#streets-re-south/mws-approach","commons-183705629#streets-re-south/mws-ring","geograph-6336827#streets-qe-south/hlq-long","geograph-7281215#streets-qe-south/hlq-queen","geograph-7326208#streets-qe-south/hlq-flats","geograph-7326208#streets-qe-south/hlq-flats-4x"],
       "name": "Holbrook Road · Queen Edith's Way",
       "category": "residential",
       "buildings": {

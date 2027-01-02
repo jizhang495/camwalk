@@ -1,0 +1,51 @@
+{
+  "id": "ref-9a4f82dce1f9412b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e548d63e-ca13-4460-9301-8e076f4f428d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/15b3f7040/69023249/15b3f7040084e499f556b604bf8ddd1e.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0bc688c925bfa0ecc5b439a482d519da130e29fb8188520f28d85413aad49e08",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-ra-west/hri-eighty-eight": {
+      "name": "88 Huntingdon Road and neighbours",
+      "targets": [
+        "w158288690"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B342",
+      "fit": "estimated",
+      "note": "Fit to the sashes and dividing wall. The neighbouring image of 86 confirms the low brick walls, shallow slate caps and round-arched doors. Listing photo undated. Source credit Rightmove · 88 Huntingdon Road, Cambridge CB3 0HH.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-738.1639,-1344.2215],
+        "view": [-730.868013477506,-1352.4537560608192],
+        "heading": 41.54916,
+        "pitch": 0.139,
+        "vfov": 55,
+        "zoom": 1.4740214294502016,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.906478978025916
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca0b0878c214a6d0c03b163636e40850bfa3b67eac3f8abfd3c729dfb0472730",
+          "elevation": 13.286478978025915,
+          "absoluteEye": 14.906478978025916
+        },
+        {
+          "version": "after",
+          "sha256": "c4c9948e4655a19eec2144864a63053f1cc1e9f8d5b0067b7ab51cab62434d4c",
+          "elevation": 13.286478978025915,
+          "absoluteEye": 14.906478978025916
+        }
+      ]
+    }
+  }
+}

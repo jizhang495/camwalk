@@ -46,6 +46,50 @@
           "absoluteEye": 9.319999923706057
         }
       ]
+    },
+    "streets-rb-arbury/arw-verge": {
+      "name": "Albemarle Way flats from Arbury Road",
+      "targets": [
+        "w881965827"
+      ],
+      "cameraBlock": "B116",
+      "fit": "estimated",
+      "note": "Reuse the Q Arbury Road view to check the south end of the flats behind the garages and letterbox. Treat 2016 road markings as superseded. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          350.8041162784471,
+          -2769.9912741305056
+        ],
+        "view": [
+          360.4342260754473,
+          -2764.6751679147005
+        ],
+        "heading": 118.9,
+        "pitch": -0.092,
+        "vfov": 23.9,
+        "zoom": 3.625544179187997,
+        "viewSize": [
+          1280,
+          852
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.319999923706057
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c463553fe4db09d551d2897ed15a89dec19e0813d9d3598387fe95ad2d8e1ab3",
+          "elevation": 7.699999923706056,
+          "absoluteEye": 9.319999923706057
+        },
+        {
+          "version": "after",
+          "sha256": "998786412a4f50571d255cfda8e57ea506f26efbab8f6801826ab68a4039dd4a",
+          "elevation": 7.699999923706056,
+          "absoluteEye": 9.319999923706057
+        }
+      ]
     }
   }
 }

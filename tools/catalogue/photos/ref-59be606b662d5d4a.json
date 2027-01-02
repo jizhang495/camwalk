@@ -1,0 +1,50 @@
+{
+  "id": "ref-59be606b662d5d4a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/17c4f5cb-5d0a-4dbc-a824-9ad749b1aaa0",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/aefaf7684/165171089/aefaf768484b181ca4535cbcc875a917.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "461106aba301b0d776c355a52dfef15171a0cb507bad4f51a34e4f1d4125c3ce",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-rb-arbury/arw-beech": {
+      "name": "19 and 21 Ashvale behind the clipped beech",
+      "targets": [
+        "w146483045",
+        "w430051636"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "The property was advertised July to September 2025, no capture date supplied. Use the white screen door, first-floor cladding, hedge gap and gable corner to estimate the camera. The mapped house sits nearer the footway than the EA returns suggest. The road-side pose compensates for that offset. The deciduous hedge and trees in the photo are out of leaf. Source credit 19 Ashvale, Cambridge · Rightmove historical listing · first photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [304.80292,-2825.05753],
+        "view": [307.8720452451618,-2835.62069572953],
+        "heading": 16.20121,
+        "pitch": 0.08844,
+        "rollDeg": 0.2962,
+        "vfov": 48.75291,
+        "zoom": 1.6934123543392832,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.341695344426036
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dc009bb68b596cbf38d43ba7da96c08e7eee40942ecabead11537a055131eb5a",
+          "elevation": 7.721695344426035,
+          "absoluteEye": 9.341695344426036
+        },
+        {
+          "version": "after",
+          "sha256": "b5ad87c6fdef55d7a7bb242f68592e4d56a2ff6286d7bd6a903f50232615f947",
+          "elevation": 7.721695344426035,
+          "absoluteEye": 9.341695344426036
+        }
+      ]
+    }
+  }
+}

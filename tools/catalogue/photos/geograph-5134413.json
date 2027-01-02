@@ -1,0 +1,61 @@
+{
+  "id": "geograph-5134413",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Rd,_A1309_-_geograph.org.uk_-_5134413.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5134413"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f540b70d269332edf309cd6eaf6b96e41bf81d8cb11c998393b98524322ac2db",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Milton_Rd%2C_A1309_-_geograph.org.uk_-_5134413.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rc-milton/mrc-inbound": {
+      "name": "Milton Road towards Birch Close, opposite no. 205",
+      "targets": [
+        "w574888169",
+        "w53162390",
+        "w1286692898"
+      ],
+      "role": "support",
+      "context": [
+        "w104927159",
+        "w176796640",
+        "w176796650",
+        "w176796643"
+      ],
+      "cameraBlock": "B184",
+      "status": "Detail control",
+      "note": "A view back from the west path beside the former Milton Arms. Use the receding roof gables, garden hedge line and verge as checks. Position, pitch and lens are estimates. The lane paving and stop locations predate the recent bus and cycle scheme. Source credit N Chadwick · Milton Rd, A1309 · Geograph 5134413 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1311.13,-2075.17],
+        "view": [1307.445459099729,-2064.805437377572],
+        "heading": 199.57,
+        "pitch": 0.014,
+        "vfov": 39.1,
+        "zoom": 2.160869854190037,
+        "viewSize": [1088,724],
+        "eyeHeight": 1.62,
+        "eyeY": 7.399469453692437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c569ec1b4452a9272d6970b34af8f86c7d8dc64af992c6e428123b839af92c66",
+          "elevation": 5.779469453692437,
+          "absoluteEye": 7.399469453692437
+        },
+        {
+          "version": "after",
+          "sha256": "838c742466a1f5b4e58f9e301f5de89a67ffa00c97f8f2f3f17f7530f21e50c8",
+          "elevation": 5.779469453692437,
+          "absoluteEye": 7.399469453692437
+        }
+      ]
+    }
+  }
+}

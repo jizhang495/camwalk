@@ -1,0 +1,58 @@
+{
+  "id": "commons-151800640",
+  "url": "https://commons.wikimedia.org/wiki/File:Matching_%27semi%27_on_Mowbray_Road_-_geograph.org.uk_-_6610072.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6610072"
+  ],
+  "page": 151800640,
+  "photographer": "Mr Ignavy",
+  "date": "2020-09-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8f896c84574f7d0e247378b2a76596065004951b0cc81999b0e514e7c86c9f0e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/39/Matching_%27semi%27_on_Mowbray_Road_-_geograph.org.uk_-_6610072.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-re-south/mws-pink": {
+      "name": "The striped pair beside the Mowbray cycle lane",
+      "targets": [
+        "w177503122",
+        "w177503127",
+        "w177503133",
+        "w172927746"
+      ],
+      "context": [
+        "w833581035"
+      ],
+      "fit": "estimated",
+      "note": "Outside the walk by a few metres. Fit to the four front corners, party line and the next yellow pair. John Sutton’s 5 March 2024 photograph confirms the colours remained. Source credit Mr Ignavy, Matching 'semi' on Mowbray Road, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2209.92,2540.09],
+        "view": [2220.4944076800034,2537.0598346221564],
+        "heading": 74.01,
+        "pitch": 0.0686,
+        "vfov": 45.08,
+        "zoom": 1.848839419165742,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 5.51400161743164
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fbcf7239b6ce3b17e74469b648e5c14924a17dce71b4ac0f6bfef4218d4ab124",
+          "elevation": 3.8940016174316403,
+          "absoluteEye": 5.51400161743164
+        },
+        {
+          "version": "after",
+          "sha256": "ebdd0a2d8a6e19fa384308b4bbed000a419f040bc84afb21b870d6ab29c19153",
+          "elevation": 3.8940016174316403,
+          "absoluteEye": 5.51400161743164
+        }
+      ]
+    }
+  }
+}

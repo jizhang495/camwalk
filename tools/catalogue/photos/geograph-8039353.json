@@ -1,0 +1,61 @@
+{
+  "id": "geograph-8039353",
+  "url": "https://www.geograph.org.uk/photo/8039353",
+  "photographer": "John Sutton",
+  "date": "2025-05-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "96708a83a5b8bc55bd428bf1b455a1ed3e43c14ee7f8cd6675b0c85a492a78cf",
+  "download": "https://s0.geograph.org.uk/geophotos/08/03/93/8039353_989e8edf.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-re-south/hro-trees": {
+      "name": "Hills Road north between Holbrook Road and the Perse School",
+      "targets": [
+        "w566807933",
+        "w172138966",
+        "w172139058",
+        "w172919371",
+        "w172919394"
+      ],
+      "context": [
+        "w566807934",
+        "w566807935",
+        "w1418029866",
+        "w172139043",
+        "w172919357",
+        "w172138973"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "From the west pavement, facing the school crossing. Fit the cycle-strip edges, footway paint, posts and deep planting on both sides to the vanishing point. Branches obscure the houses. Individual tree locations, rear elevations and focal length remain uncertain. Source credit John Sutton - Early-evening traffic, Hills Road - CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1615.74,2576.06],
+        "view": [1613.5074598122255,2565.2889385708754],
+        "heading": 348.29,
+        "pitch": 0.0632,
+        "vfov": 34.21,
+        "zoom": 2.4934610883995885,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.269939632415767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ea00a90c4905df3bbe12b87dac888b983f469134cf4986b10d357e4a7d3fcde",
+          "elevation": 9.649939632415766,
+          "absoluteEye": 11.269939632415767
+        },
+        {
+          "version": "after",
+          "sha256": "b4cb551ebf2f7aa418d25cf78d1816b283f7859d0046d68334a7a1d0e2fe67bd",
+          "elevation": 9.649939632415766,
+          "absoluteEye": 11.269939632415767
+        }
+      ]
+    }
+  }
+}

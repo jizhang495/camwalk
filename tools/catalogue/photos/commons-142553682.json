@@ -1,0 +1,62 @@
+{
+  "id": "commons-142553682",
+  "url": "https://commons.wikimedia.org/wiki/File:Bus_stop,_Milton_Road,_Chesterton_-_geograph.org.uk_-_5972193.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5972193"
+  ],
+  "page": 142553682,
+  "photographer": "David Smith",
+  "date": "2018-09-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bce7a5ba556872a126735c08d60fb705b8890a5e0afa3376ef08620a5c031a7f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/49/Bus_stop%2C_Milton_Road%2C_Chesterton_-_geograph.org.uk_-_5972193.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-rc-milton/mrn-kendal": {
+      "name": "Milton Road towards Ramsden Square, at the Kendal Way stops",
+      "targets": [
+        "w128398055",
+        "w876586030",
+        "w128398064",
+        "w429955967",
+        "w1030470686",
+        "w53019935"
+      ],
+      "context": [
+        "w128398065",
+        "w429955968"
+      ],
+      "cameraBlock": "B158",
+      "fit": "estimated",
+      "note": "Use the hips, party stacks, wall, side drives and existing frontages in the September 2018 photograph. Camera height about 1.6 m in the nearside lane. The stop flag, old shared pavement and road markings predate the 2024 scheme. Follow the later mapped stops, shelters, crossing and cycle tracks here. Source credit David Smith · Bus stop, Milton Road, Chesterton · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1734.551,-2442.365],
+        "view": [1739.8556732301017,-2452.001412295135],
+        "heading": 28.832,
+        "pitch": 0.149,
+        "vfov": 44.239,
+        "zoom": 1.8878550288755602,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.62,
+        "eyeY": 6.655253585040567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "be902c219ad09ad4a7628bb32c53147cb458c81822f058aedfde50f6cfa6c209",
+          "elevation": 5.035253585040567,
+          "absoluteEye": 6.655253585040567
+        },
+        {
+          "version": "after",
+          "sha256": "e66d73675c004b4d41841b0e1e0329026d239d00bdaf4bb0a28ac565fd04291e",
+          "elevation": 5.035253585040567,
+          "absoluteEye": 6.655253585040567
+        }
+      ]
+    }
+  }
+}

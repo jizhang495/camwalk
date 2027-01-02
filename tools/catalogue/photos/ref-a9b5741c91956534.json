@@ -1,0 +1,52 @@
+{
+  "id": "ref-a9b5741c91956534",
+  "url": "https://media.rightmove.co.uk/property-photo/36661d5a0/121780937/36661d5a0d085e1daf93ed567002c7e7.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/509e9a47-40e3-4582-a7a3-365b01578498"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cda2213eb733cb37496e53e2fe4483de1a231f48e6eea676c686a5656bb8e49b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-rd-east/ctr-h218": {
+      "name": "Chesterton High Street, Nos. 218 and 216, glazed porch and side gate",
+      "targets": [
+        "w135760617",
+        "w135760616"
+      ],
+      "context": [
+        "w42222556"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The gallery for 218 seen with the 2022 sale record shows a brown glazed porch, clipped shrub and a closed gate beside the red return of 216. Fit to the eaves and porch. Exact exposure date unknown. Private comparison only. Source credit haart Cambridge via Rightmove property gallery, 218 High Street, Chesterton, photograph 121780937.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1917.06576,-1657.04236],
+        "view": [1921.0840320523096,-1646.8025606995436],
+        "heading": 158.57411,
+        "pitch": 0.17881,
+        "vfov": 63.68461,
+        "zoom": 1.2355338319492157,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.2323734918160199,
+        "eyeY": 3.5776
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11559bbdad20f3bc55213202b42d509f994fb0c849289d0ddd9aef672202ef3f",
+          "elevation": 2.34522650818398,
+          "absoluteEye": 3.5776
+        },
+        {
+          "version": "after",
+          "sha256": "493e5c0caa7450e9c79131ed2d86a7c249b4742b78e61b5b535bbfe35c37167a",
+          "elevation": 2.3000000667572023,
+          "absoluteEye": 3.5776
+        }
+      ]
+    }
+  }
+}

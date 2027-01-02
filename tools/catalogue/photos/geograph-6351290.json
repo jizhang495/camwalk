@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6351290",
+  "url": "https://www.geograph.org.uk/photo/6351290",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:The_Limehouse,_Arbury_Road,_Cambridge_-_geograph.org.uk_-_6351290.jpg"
+  ],
+  "photographer": "Alan Murray-Rust",
+  "date": "2019-12-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5c1467b8db477e7c8185a2a1312953043a02371381cc08ae1c006acb4e86bb08",
+  "download": "https://s0.geograph.org.uk/geophotos/06/35/12/6351290_4d0c6d9d.jpg",
+  "width": 640,
+  "height": 460,
+  "views": {
+    "streets-rb-arbury/are-lime": {
+      "name": "Arbury Road looking north to the Limehouse balconies",
+      "targets": [
+        "w129890471"
+      ],
+      "context": [
+        "w37632871",
+        "w4047745",
+        "w129889892",
+        "w162261072"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Walking height near the opposite pavement. Matched the cream barrel roof, projecting pair of glass balconies, low store and pole. The 44 mm equivalent Panasonic frame sets the approximate field of view. The foreground planting is seasonal. The current parking scheme came later. Source credit Alan Murray-Rust · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1097.376,-1929.452],
+        "view": [1101.9809084081598,-1939.441735659789],
+        "heading": 24.748,
+        "pitch": 0.12099,
+        "vfov": 32.978,
+        "zoom": 2.5922799606314935,
+        "viewSize": [1152,828],
+        "eyeHeight": 1.69766019499302,
+        "eyeY": 7.96
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b933ecf8b1771897496fa8e424dab312d85e8e83e16ed94b812323b6bb26e53",
+          "elevation": 6.26233980500698,
+          "absoluteEye": 7.96
+        },
+        {
+          "version": "after",
+          "sha256": "1f54f7a63344e5d8715f7a4721bfbde1d4c4ca9ffef3f80f52778bda8db350fa",
+          "elevation": 6.26233980500698,
+          "absoluteEye": 7.96
+        }
+      ]
+    }
+  }
+}

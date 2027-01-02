@@ -1,0 +1,94 @@
+{
+  "id": "geograph-6351755",
+  "url": "https://www.geograph.org.uk/photo/6351755",
+  "photographer": "Alan Murray-Rust",
+  "date": "2019-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "81df04acf1848b02de104466fe389f8a5c350676d9564fbd66e09afc054d9490",
+  "download": "https://s0.geograph.org.uk/geophotos/06/35/17/6351755_a64834ee.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rd-east/nrb-round": {
+      "name": "The Round House, Newmarket Road, looking northwest",
+      "targets": [
+        "w169740918"
+      ],
+      "context": [
+        "w49707553",
+        "w495003024",
+        "w923024319"
+      ],
+      "cameraBlock": "B340",
+      "fit": "estimated",
+      "note": "Estimate the camera on the pavement using the near bay, the hipped eaves, arched door and chimney. Winter photograph predates the Newmarket Road Chisholm Trail works. Omit seasonal lights and retain private access. Source credit Alan Murray-Rust · Geograph 6351755 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2472.08,-1060.2],
+        "view": [2465.583337656181,-1069.076563433582],
+        "heading": 323.8,
+        "pitch": 0.148,
+        "vfov": 43.6,
+        "zoom": 1.918454332120835,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.288755908012396
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5b40a4363d3b184135788521805b2e3bfa8d4cc10ccabaeed7be90f076a02ef",
+          "elevation": 2.668755908012396,
+          "absoluteEye": 4.288755908012396
+        },
+        {
+          "version": "after",
+          "sha256": "2d9388941d952caa4677a8f7ccd4ce8969706ca97a8fe00d0a5259ee4e9f8d4e",
+          "elevation": 2.668755908012396,
+          "absoluteEye": 4.288755908012396
+        }
+      ]
+    },
+    "streets-rd-east/nrb-toll": {
+      "name": "The former turnpike toll house from the kerb",
+      "targets": [
+        "w169740918"
+      ],
+      "context": [
+        "w49707553",
+        "w495003024",
+        "w923024319"
+      ],
+      "cameraBlock": "B340",
+      "fit": "estimated",
+      "note": "Longer lens from the roadside, matching the foreground ironwork and front door to the central chimney. Compare the estimated camera with the closer pavement view. Dated winter setting. Source credit Alan Murray-Rust · Geograph 6351755 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2473.61,-1058.26],
+        "view": [2466.8680224098175,-1066.9517051361327],
+        "heading": 322.2,
+        "pitch": 0.117,
+        "vfov": 33.67,
+        "zoom": 2.5359100013840394,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.385216236518092
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa709c9bae1706278864deccaa9d2b0934ac5adf05f353af479a63caa2c1a630",
+          "elevation": 2.765216236518092,
+          "absoluteEye": 4.385216236518092
+        },
+        {
+          "version": "after",
+          "sha256": "42e6707575ed432227e4deaa3a2b5ddda44b5a2aad8f4d00f0d3b946da07582b",
+          "elevation": 2.765216236518092,
+          "absoluteEye": 4.385216236518092
+        }
+      ]
+    }
+  }
+}

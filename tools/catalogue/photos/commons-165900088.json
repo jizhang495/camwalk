@@ -1,0 +1,57 @@
+{
+  "id": "commons-165900088",
+  "url": "https://commons.wikimedia.org/wiki/File:Modern_Looking_flats_-_geograph.org.uk_-_7714533.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7714533"
+  ],
+  "page": 165900088,
+  "photographer": "Malcolm Neal",
+  "date": "2024-02-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4f5149e48b7f664a091b3dd2cdeb7620d0b711ac13fac8f81592d41e70da730e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/19/Modern_Looking_flats_-_geograph.org.uk_-_7714533.jpg",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-re-south/mws-flats": {
+      "name": "Mowbray Road balconies and the cycle warning sign",
+      "targets": [
+        "w172927800",
+        "w833581035"
+      ],
+      "context": [
+        "w3986537"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Opposite footway. Fit to the balcony corner, end wall and rounded stair tower. The flats are visible scenery beyond the district edge. Source credit Malcolm Neal, Modern Looking flats, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2157.23,2673.24],
+        "view": [2162.3704398702425,2682.96501300464],
+        "heading": 152.14,
+        "pitch": 0.0183,
+        "vfov": 52.84,
+        "zoom": 1.5444163301083467,
+        "viewSize": [1120,747],
+        "eyeHeight": 1.62,
+        "eyeY": 5.802685294449327
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a32fc6fb5300fae9e08595c1319f6e6d3dae843f30c67668bba2af6d2bd9a7ba",
+          "elevation": 4.1826852944493265,
+          "absoluteEye": 5.802685294449327
+        },
+        {
+          "version": "after",
+          "sha256": "e5e8a917c84e244a96c73288efb6c588c700ef146bc7d51d13368f518fa51a9a",
+          "elevation": 4.237770984793007,
+          "absoluteEye": 5.802685294449327
+        }
+      ]
+    }
+  }
+}

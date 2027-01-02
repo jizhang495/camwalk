@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5691822",
+  "url": "https://commons.wikimedia.org/wiki/File:Vindis_Skoda,_Milton_Road_-_geograph.org.uk_-_5691822.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5691822"
+  ],
+  "photographer": "John Sutton",
+  "date": "2018-02-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d85c6d146f9af5ef17ad3959aafa70849d78e98ed42aaed81cf45eb101303e67",
+  "width": 1024,
+  "height": 731,
+  "views": {
+    "streets-rc-milton/mrp-showroom": {
+      "name": "Vindis Škoda opposite Trinity Hall Farm",
+      "targets": [
+        "w135661308",
+        "w53019982"
+      ],
+      "context": [
+        "w131771319",
+        "w131771349",
+        "w167037110"
+      ],
+      "cameraBlock": "B125",
+      "fit": "estimated",
+      "note": "John Sutton, 25 February 2018, after the move to the former Motability showroom. A November 2025 council drawing and the current Vindis operator confirm Škoda on this plot. The Volkswagen site on the right has since been rebuilt. Match the fascia, flag line and the forecourt marker, leave the older adjacent works out. Source credit John Sutton · Vindis Skoda, Milton Road · Geograph 5691822 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2053.126,-2753.822],
+        "view": [2050.420174607677,-2764.4840124247844],
+        "heading": 345.76,
+        "pitch": 0.0484,
+        "vfov": 38.888,
+        "zoom": 2.173613823628582,
+        "viewSize": [1100,785],
+        "eyeHeight": 1.71899979019165,
+        "eyeY": 5.619
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4253bb1de3431ec4212c64fcccc4d6c343d6e51e15869a0bee36fe40f8a42855",
+          "elevation": 3.9000002098083497,
+          "absoluteEye": 5.619
+        },
+        {
+          "version": "after",
+          "sha256": "71ced9c58c6c2f08c9ed68de228d8a364966154e6e1589077d061f2a22de8874",
+          "elevation": 3.9000002098083497,
+          "absoluteEye": 5.619
+        }
+      ]
+    }
+  }
+}

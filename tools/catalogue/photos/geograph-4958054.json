@@ -1,0 +1,50 @@
+{
+  "id": "geograph-4958054",
+  "url": "https://www.geograph.org.uk/photo/4958054",
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d1f0e70b3fc5dd956ed0fca7b8c0a47d874cd4aa9f7e03d41243ec41397cc4ab",
+  "download": "https://s0.geograph.org.uk/geophotos/04/95/80/4958054_8d9faa7c.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rd-east/ger-nuffield": {
+      "name": "The mini-roundabout at Nuffield Road",
+      "targets": [
+        "w53019315",
+        "w49061987"
+      ],
+      "cameraBlock": "B195",
+      "fit": "estimated",
+      "note": "Align the mini-roundabout, traffic island and the bend. The 2019 cycle scheme later realigned the right-hand arm and kerbs. Omit temporary roadworks. Source credit N Chadwick · Roundabout, Green End Rd · 20 February 2016 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2131.7,-2247],
+        "view": [2131.085963445075,-2257.9828484060017],
+        "heading": 356.8,
+        "pitch": -0.11562,
+        "vfov": 35.621,
+        "zoom": 2.3884398258029687,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.491875936985016
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1bc2b09b69b456a60be3d6e46776562bc5172466f542c335a9fc9219a5175c04",
+          "elevation": 2.871875936985016,
+          "absoluteEye": 4.491875936985016
+        },
+        {
+          "version": "after",
+          "sha256": "23070ebecd00af7da831f28e25c696abc6cad29e48666faa8afbc66a1a928d28",
+          "elevation": 2.871875936985016,
+          "absoluteEye": 4.491875936985016
+        }
+      ]
+    }
+  }
+}

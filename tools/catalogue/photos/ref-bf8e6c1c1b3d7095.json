@@ -1,0 +1,52 @@
+{
+  "id": "ref-bf8e6c1c1b3d7095",
+  "url": "https://media.rightmove.co.uk/property-photo/fa2894b3c/165835658/fa2894b3c1ec0208f626bf147d807f93.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/f82829fe-50d3-4bb8-be37-0e130ed641c4"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7361c53b0e9c0e026660be6267e92025f9b2b23dbb155bbe7e2725ad444afa73",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-rd-east/ctr-h204": {
+      "name": "Chesterton High Street, Nos. 204 to 208, split front walls and dark stock brick",
+      "targets": [
+        "w135760629"
+      ],
+      "context": [
+        "w42222556",
+        "w135760630"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Fit the stepped wall and red heads, shoulder of No. 202 and the gap between 204 and 202. Two parked vehicles obscure pavement detail. Private comparison only. Source credit Rightmove property gallery · 204 High Street, Chesterton · photograph 165835658.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1892.09596,-1648.3847],
+        "view": [1896.541235471605,-1638.3229145728728],
+        "heading": 156.16426,
+        "pitch": 0.14078,
+        "vfov": 48.5426,
+        "zoom": 1.7017131256596603,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.63287583954066,
+        "eyeY": 3.93408
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e39364048787eba1579d307a166ea86482bf89923a9ed726d1e1b5f4103105c",
+          "elevation": 2.30120416045934,
+          "absoluteEye": 3.93408
+        },
+        {
+          "version": "after",
+          "sha256": "c1cd637ce7676d3ff3b068811908c4caa36badfce4569fe422608106b9d77633",
+          "elevation": 2.30120416045934,
+          "absoluteEye": 3.93408
+        }
+      ]
+    }
+  }
+}

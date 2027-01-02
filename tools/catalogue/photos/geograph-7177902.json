@@ -1,0 +1,57 @@
+{
+  "id": "geograph-7177902",
+  "url": "https://commons.wikimedia.org/wiki/File:Eastern_end_of_Long_Road_-_geograph.org.uk_-_7177902.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7177902",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bf/Eastern_end_of_Long_Road_-_geograph.org.uk_-_7177902.jpg"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2022-04-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9b4fe3085dc411fcc422703f02306a86669f2c5a77f46081d65d7b4078b27472",
+  "width": 3840,
+  "height": 2739,
+  "views": {
+    "streets-re-south/lre-timber": {
+      "name": "Long Road, the dark timber gates opposite the bend in the cycleway",
+      "targets": [
+        "w52161483"
+      ],
+      "context": [
+        "w49200359",
+        "w215386040",
+        "w222516965"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Commons 157595781. Fitted to the dark fence, brick pier and crown gap using the April 2022 camera direction and the EA elevation survey. The gate is on the unplayable side of Long Road. Source credit Mr Ignavy, Eastern end of Long Road (Geograph 7177902), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1671.055,2797.03],
+        "view": [1662.8707791369009,2804.37972984973],
+        "heading": 228.075,
+        "pitch": 0.02195,
+        "vfov": 45.556,
+        "zoom": 1.8273625796948878,
+        "viewSize": [1200,856],
+        "eyeHeight": 1.5941407715082203,
+        "eyeY": 12.728
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2db23f21d38f172e325fdad088d5c3cfba6357f671f33be8dee162a0022e6683",
+          "elevation": 11.13385922849178,
+          "absoluteEye": 12.728
+        },
+        {
+          "version": "after",
+          "sha256": "3e90b08f3ac322c34508a02ea22f83fbb5678e9c0a655fee903a52c8e855779b",
+          "elevation": 11.13385922849178,
+          "absoluteEye": 12.728
+        }
+      ]
+    }
+  }
+}

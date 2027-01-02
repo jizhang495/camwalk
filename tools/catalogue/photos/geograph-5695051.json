@@ -1,0 +1,51 @@
+{
+  "id": "geograph-5695051",
+  "url": "https://www.geograph.org.uk/photo/5695051",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/69/50/5695051_8eaab74c.jpg"
+  ],
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "afb88deba0f03922cc135d1a5f603641cc04191d0fcd8ac630908927e5cec400",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rb-arbury/arm-walkers-west": {
+      "name": "Walker Court | west end and Nicholson Way parking",
+      "targets": [
+        "w881757787"
+      ],
+      "cameraBlock": "B136",
+      "fit": "estimated",
+      "note": "From across Nicholson Way. Use for the stepped four-storey end, smaller return windows, ventilated brick screens, trees and parking pads. Estimate position from the east gable and setback. Source credit Richard Vince · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [501.5,-2632.7],
+        "view": [511.2393298832986,-2637.8132625029707],
+        "heading": 62.3,
+        "pitch": 0.166,
+        "vfov": 42.75,
+        "zoom": 1.960505311915298,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.069016125224959
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4343a091faf52685eeb1cb134f927c538924881efa2d37a86b4234e8178741e7",
+          "elevation": 8.449016125224958,
+          "absoluteEye": 10.069016125224959
+        },
+        {
+          "version": "after",
+          "sha256": "0d3ce127f40910660dfd88de7d82f9f7d368d950b8fc065f3a1b916e2617364d",
+          "elevation": 8.40999986052513,
+          "absoluteEye": 10.069016125224959
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "geograph-4958049",
+  "url": "https://www.geograph.org.uk/photo/4958049",
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ced87282ce36bd71722f2674afdfba84217adfc240dcd4db3c8c49a24a9cfbe",
+  "download": "https://s0.geograph.org.uk/geophotos/04/95/80/4958049_70aef66f.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rd-east/ger-south-beacon": {
+      "name": "Green End Road near the school crossing",
+      "targets": [
+        "w49061987",
+        "w135919626",
+        "w430102127"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Match both beacon poles, the staggered frontage on the left, trees and the road bend. The 2016 view predates the new yellow lines and later parking changes. The current map confirms the crossing. Source credit N Chadwick · Green End Rd · 20 February 2016 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2010.82,-1911.56],
+        "view": [2015.2941030738336,-1921.6090000340685],
+        "heading": 24,
+        "pitch": -0.02673,
+        "vfov": 25.667,
+        "zoom": 3.3682854167095395,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.009815693199635
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9712155e2347416f628b1385570e0f2d8e58bb33c8c0a9b465225de96f062dc3",
+          "elevation": 2.389815693199635,
+          "absoluteEye": 4.009815693199635
+        },
+        {
+          "version": "after",
+          "sha256": "38931f435ef4b9aee0fba06921a1b48843e73eed491925213025627f93a8c436",
+          "elevation": 2.389815693199635,
+          "absoluteEye": 4.009815693199635
+        }
+      ]
+    }
+  }
+}

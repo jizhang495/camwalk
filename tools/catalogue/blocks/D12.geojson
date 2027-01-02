@@ -214,7 +214,7 @@
     "type": "Feature",
     "id": "B071",
     "properties": {
-      "photoViews": ["geograph-5223120#streets-x/blackhall-birches","geograph-5223120#streets-x/blackhall-birches-4x"],
+      "photoViews": ["geograph-5223120#streets-ra-west/hhr-blackhall","geograph-5223120#streets-x/blackhall-birches","geograph-5223120#streets-x/blackhall-birches-4x"],
       "name": "Histon Road Allotments",
       "category": "green",
       "buildings": {
@@ -249,6 +249,7 @@
     "type": "Feature",
     "id": "B075",
     "properties": {
+      "photoViews": ["ref-006b10391d0e8a77#streets-rb-arbury/arw-art","ref-4a84f4afa6c7e9db#streets-rb-arbury/arw-dykes","ref-ad3870a0973faa05#streets-rb-arbury/arw-entry","ref-ce4e8cfa648bf537#streets-rb-arbury/arw-meadows"],
       "name": "Arbury Road · St Catharine's Road",
       "category": "residential",
       "buildings": {
@@ -673,7 +674,7 @@
     "type": "Feature",
     "id": "B115",
     "properties": {
-      "photoViews": ["ref-4d1aa2fc15be2b7b#streets-u/hazelwood-wide","ref-e48cf33853362046#streets-u/hazelwood","ref-e48cf33853362046#streets-u/hazelwood-4x"],
+      "photoViews": ["geograph-5694983#streets-ra-west/hhr-hazel-footway","geograph-6659047#streets-ra-west/hhr-hazelwood","ref-4d1aa2fc15be2b7b#streets-u/hazelwood-wide","ref-e48cf33853362046#streets-u/hazelwood","ref-e48cf33853362046#streets-u/hazelwood-4x"],
       "name": "Hazelwood Close · Histon Road",
       "category": "residential",
       "buildings": {
@@ -713,7 +714,7 @@
     "type": "Feature",
     "id": "B116",
     "properties": {
-      "photoViews": ["geograph-5108078#streets-qc-north/arq-verge","geograph-5527971#streets-qc-north/arq-gable"],
+      "photoViews": ["geograph-5108078#streets-qc-north/arq-verge","geograph-5108078#streets-rb-arbury/arw-verge","geograph-5108084#streets-rb-arbury/arm-mere-approach","geograph-5527971#streets-qc-north/arq-gable"],
       "name": "Arbury Road · Somerset Close",
       "category": "residential",
       "buildings": {
@@ -1334,7 +1335,7 @@
     "type": "Feature",
     "id": "B147",
     "properties": {
-      "photoViews": ["geograph-5223118#streets-qc-north/hsq-roseford"],
+      "photoViews": ["geograph-5223118#streets-qc-north/hsq-roseford","geograph-5695017#streets-ra-west/hhr-brownlow","geograph-6659047#streets-ra-west/hhr-hazelwood"],
       "name": "Roseford Road · Molewood Close",
       "category": "residential",
       "buildings": {
@@ -1693,7 +1694,7 @@
     "type": "Feature",
     "id": "B153",
     "properties": {
-      "photoViews": ["ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x"],
+      "photoViews": ["geograph-5127223#streets-rb-arbury/arm-campkin-crossing","geograph-5127223#streets-rb-arbury/arm-campkin-heads","geograph-5695053#streets-rb-arbury/arm-semi-roofs","geograph-5713020#streets-rb-arbury/arm-nicholson","geograph-6387298#streets-rb-arbury/arm-walker-stop","ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x"],
       "name": "Arbury Road · Nicholson Way",
       "category": "residential",
       "buildings": {
@@ -3098,7 +3099,7 @@
     "type": "Feature",
     "id": "B218",
     "properties": {
-      "photoViews": ["ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x"],
+      "photoViews": ["geograph-5527969#streets-rb-arbury/are-maio","ref-3e4336f94447093d#streets-rb-arbury/are-academy","ref-5555b184718341c8#streets-rb-arbury/are-gardens","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x"],
       "name": "Leys Avenue · Arbury Road",
       "category": "residential",
       "buildings": {
@@ -3365,7 +3366,7 @@
     "type": "Feature",
     "id": "B233",
     "properties": {
-      "photoViews": ["commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","geograph-5223124#streets-qc-north/hsq-gilbert","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-5936239#streets-qc-north/hsq-green","ref-04e4e052e03647ac#streets-ar/gilbert142front","ref-0e3459fcea01418a#streets-aj/colwynclose","ref-0e3459fcea01418a#streets-aj/colwynclose-4x","ref-1c4c0edd9c4534ad#streets-ar/gilbert136","ref-9a343ba41b1438d9#streets-ar/gilbert134front","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
+      "photoViews": ["commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","geograph-5223124#streets-qc-north/hsq-gilbert","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-5936239#streets-qc-north/hsq-green","geograph-6659050#streets-ra-west/hhr-gilbert","ref-04e4e052e03647ac#streets-ar/gilbert142front","ref-0e3459fcea01418a#streets-aj/colwynclose","ref-0e3459fcea01418a#streets-aj/colwynclose-4x","ref-1c4c0edd9c4534ad#streets-ar/gilbert136","ref-9a343ba41b1438d9#streets-ar/gilbert134front","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
       "name": "Gilbert Road · Thirleby Close",
       "category": "residential",
       "buildings": {
@@ -4140,7 +4141,7 @@
     "type": "Feature",
     "id": "B256",
     "properties": {
-      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","geograph-5415668#streets-ai/arb-barnowl","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","geograph-6835259#streets-ag/milton-coop-end","ref-18112819655f1115#streets-an/highworth-18","ref-1e0d7bc149b945d0#streets-au/leys-11","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-46bcb4e6b3afc7a7#streets-au/leys-16","ref-48c119b8eba2a113#streets-au/leys-2a","ref-4f3533de880e84d0#streets-af/milton-each","ref-51e835c0ae8f10c6#streets-ao/highworth-36","ref-5a446a779ad22bba#streets-af/milton-admiral","ref-5e1cf9cd5cf09303#streets-al/milton-105","ref-6aea2f4035286268#streets-ap/highworth-40","ref-9a5ea9a26728ea43#streets-al/highworth-2","ref-9bde22755d526d54#streets-as/highworth-46","ref-a11ebe166137fbeb#streets-an/highworth-10","ref-a2d5fa06ee13bec7#streets-au/leys-14","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-c8a40c2776beef08#streets-au/leys-10","ref-d1a4ff373d9a8b1e#streets-at/highworth-45","ref-d5121a7ea4eae67a#streets-af/milton-viking-return","ref-d693a35368728b6e#streets-af/milton-camhome","ref-f117e145e7243d29#streets-an/highworth-7"],
+      "photoViews": ["commons-153733788#streets-rc-milton/mrs-stock","commons-181428734#streets-rc-milton/mrs-highworth","commons-181428734#streets-rc-milton/mrs-highworth-close","geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","geograph-5415668#streets-ai/arb-barnowl","geograph-5527969#streets-rb-arbury/are-twenty","geograph-6351290#streets-rb-arbury/are-lime","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","geograph-6835259#streets-ag/milton-coop-end","geograph-7053179#streets-rb-arbury/are-timber","ref-18112819655f1115#streets-an/highworth-18","ref-1e0d7bc149b945d0#streets-au/leys-11","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-46bcb4e6b3afc7a7#streets-au/leys-16","ref-48c119b8eba2a113#streets-au/leys-2a","ref-4ef4002a293f4618#streets-rc-milton/mrs-lights","ref-4f3533de880e84d0#streets-af/milton-each","ref-51e835c0ae8f10c6#streets-ao/highworth-36","ref-5a446a779ad22bba#streets-af/milton-admiral","ref-5e1cf9cd5cf09303#streets-al/milton-105","ref-6aea2f4035286268#streets-ap/highworth-40","ref-9a5ea9a26728ea43#streets-al/highworth-2","ref-9bde22755d526d54#streets-as/highworth-46","ref-a11ebe166137fbeb#streets-an/highworth-10","ref-a2d5fa06ee13bec7#streets-au/leys-14","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-c8a40c2776beef08#streets-au/leys-10","ref-d1a4ff373d9a8b1e#streets-at/highworth-45","ref-d5121a7ea4eae67a#streets-af/milton-viking-return","ref-d693a35368728b6e#streets-af/milton-camhome","ref-f117e145e7243d29#streets-an/highworth-7"],
       "name": "Mulberry Close · Milton Road",
       "category": "residential",
       "buildings": {
@@ -4929,7 +4930,7 @@
     "type": "Feature",
     "id": "B311",
     "properties": {
-      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton","ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton-4x","ref-664ee34c0a02873b#streets-aj/milton53","ref-664ee34c0a02873b#streets-aj/milton53-4x","ref-676852053bdfab78#streets-bq-current/aschamgurney","ref-676852053bdfab78#streets-bq-current/aschamgurney-4x"],
+      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-156717195#streets-rc-milton/mrs-hip","commons-156717198#streets-rc-milton/mrs-gable","ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton","ref-0d5cc593080f6b1c#streets-bq-current/aschamatherton-4x","ref-664ee34c0a02873b#streets-aj/milton53","ref-664ee34c0a02873b#streets-aj/milton53-4x","ref-676852053bdfab78#streets-bq-current/aschamgurney","ref-676852053bdfab78#streets-bq-current/aschamgurney-4x"],
       "name": "Gurney Way · Milton Road",
       "category": "residential",
       "buildings": {
@@ -5154,7 +5155,7 @@
     "type": "Feature",
     "id": "B322",
     "properties": {
-      "photoViews": ["commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-151249306#streets-k/kx05-drive","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","geograph-3104745#streets-au/cambridge-manor","geograph-3104745#streets-au/cambridge-manor-4x","geograph-4475240#streets-ar/house-of-beauty","geograph-4475240#streets-ar/house-of-beauty-4x","geograph-4475240#streets-aw/victoria-homes-west","geograph-4475240#streets-aw/victoria-homes-west-4x","ref-50367e1a513abf26#streets-ap/fellows-sage","ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion","ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion-4x","ref-6dbb344c87d4b949#streets-ay/victoria-7","ref-6dbb344c87d4b949#streets-ay/victoria-7-4x","ref-9102350b2eff1808#streets-az/victoria-homes-lawn","ref-9102350b2eff1808#streets-az/victoria-homes-lawn-4x","ref-add55027e7c32036#streets-au/cambridge-manor-entry","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x","ref-db7dbedd990ae3c9#streets-ay/victoria-15","ref-db7dbedd990ae3c9#streets-ay/victoria-15-4x","ref-fa132fa41f34195b#streets-aq/student-castle","ref-fa132fa41f34195b#streets-aq/student-castle-4x"],
+      "photoViews": ["commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-151249306#streets-k/kx05-drive","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","geograph-3104745#streets-au/cambridge-manor","geograph-3104745#streets-au/cambridge-manor-4x","geograph-4475240#streets-ar/house-of-beauty","geograph-4475240#streets-ar/house-of-beauty-4x","geograph-4475240#streets-aw/victoria-homes-west","geograph-4475240#streets-aw/victoria-homes-west-4x","ref-50367e1a513abf26#streets-ap/fellows-sage","ref-53b282412add2d16#streets-rc-milton/mrs-westbrook-pairs","ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion","ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion-4x","ref-6dbb344c87d4b949#streets-ay/victoria-7","ref-6dbb344c87d4b949#streets-ay/victoria-7-4x","ref-6ff432d12fe8e1af#streets-rc-milton/mrs-westbrook-doors","ref-75a571151317a40e#streets-rc-milton/mrs-westbrook-flat","ref-9102350b2eff1808#streets-az/victoria-homes-lawn","ref-9102350b2eff1808#streets-az/victoria-homes-lawn-4x","ref-add55027e7c32036#streets-au/cambridge-manor-entry","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x","ref-d99d299d99fd665e#streets-rc-milton/mrs-westbrook-north","ref-db7dbedd990ae3c9#streets-ay/victoria-15","ref-db7dbedd990ae3c9#streets-ay/victoria-15-4x","ref-fa132fa41f34195b#streets-aq/student-castle","ref-fa132fa41f34195b#streets-aq/student-castle-4x"],
       "name": "Gilbert Road and Victoria Park",
       "category": "residential",
       "description": "Housing on Victoria Park, Lilywhite Drive and Garden Walk surrounds two distinct sites, Chesterton Community College and the Westbrook Centre offices.",

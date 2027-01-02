@@ -1,0 +1,64 @@
+{
+  "id": "commons-131902069",
+  "url": "https://commons.wikimedia.org/wiki/File:Floating_bus_stop,_Hills_Road_-_geograph.org.uk_-_4759607.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4759607"
+  ],
+  "page": 131902069,
+  "photographer": "Hugh Venables",
+  "date": "2015-11-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fd7ab0dc04f105f69787a869f1246720e16c05d9fc7d09cab499771580a06f5f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/93/Floating_bus_stop%2C_Hills_Road_-_geograph.org.uk_-_4759607.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-re-south/hro-perse": {
+      "name": "Perse School stop on the Hills Road inbound cycle track",
+      "targets": [
+        "w566807933",
+        "w566807935",
+        "w1548726711",
+        "w172919271",
+        "w172919388"
+      ],
+      "context": [
+        "w172919311",
+        "w172919392",
+        "w178351577",
+        "w172139007",
+        "w3292166"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Camera on the boundary of the west cycle track and pavement, fitted to the mapped pedestrian crossing, taper, stop shelter and lamp. November 2015 view predates traffic changes. Compare the island with the January 2025 photo. Vehicle and passenger positions are transient. Source credit Hugh Venables - Floating bus stop, Hills Road - CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1569.2,2457.5],
+        "view": [1567.448888025673,2446.6402759310668],
+        "heading": 350.84,
+        "pitch": -0.0494,
+        "vfov": 35.8,
+        "zoom": 2.375690079274753,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.275312682390215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e7d962fbb6b2f03d65d3bf7fbafcd1ed3f3c80c91074e6e3999468396940ee6",
+          "elevation": 9.655312682390214,
+          "absoluteEye": 11.275312682390215
+        },
+        {
+          "version": "after",
+          "sha256": "f7daa301d0fb2faf61bb50556984a278ae53436af5e585b9bad03aab6f53984a",
+          "elevation": 9.655312682390214,
+          "absoluteEye": 11.275312682390215
+        }
+      ]
+    }
+  }
+}

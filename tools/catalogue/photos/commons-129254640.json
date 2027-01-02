@@ -1,0 +1,58 @@
+{
+  "id": "commons-129254640",
+  "url": "https://commons.wikimedia.org/wiki/File:Queen_Edith%27s_Way_-_geograph.org.uk_-_4483196.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4483196"
+  ],
+  "page": 129254640,
+  "photographer": "Hugh Venables",
+  "date": "2015-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "af91b68db7e33530beecc453c36ff1c2177c41cb653dff9ec5fbe196b0fcb5a4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/78/Queen_Edith%27s_Way_-_geograph.org.uk_-_4483196.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-re-south/mws-regency": {
+      "name": "Queen Edith’s Way by the roundabout warning sign",
+      "targets": [
+        "w723653652"
+      ],
+      "context": [
+        "w1113730572",
+        "w1113730573",
+        "w833581034"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Estimated from the cylindrical apartment bay, road edge and vanishing point. This 2015 photograph predates the Dutch roundabout. Use only the near approach, opposite hedgerow and tree positions where consistent with TL4555, and keep the modern roundabout layout. Source credit Hugh Venables, Queen Edith's Way, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2015.88,2761.51],
+        "view": [2026.7686311982507,2763.071316953244],
+        "heading": 98.16,
+        "pitch": -0.0772,
+        "vfov": 51.74,
+        "zoom": 1.5823556018952334,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.336575786136663
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a95e1e873ad840027f94359b04352f03d7073a0f69ea518a1880a19457927907",
+          "elevation": 4.716575786136663,
+          "absoluteEye": 6.336575786136663
+        },
+        {
+          "version": "after",
+          "sha256": "b3ab3b9e83aed3a7ad1ae44d3a9d46bdcf57d58804db943ab404b2a714bfaa4a",
+          "elevation": 4.716575786136663,
+          "absoluteEye": 6.336575786136663
+        }
+      ]
+    }
+  }
+}

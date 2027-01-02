@@ -1,0 +1,56 @@
+{
+  "id": "geograph-5695053",
+  "url": "https://www.geograph.org.uk/photo/5695053",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/69/50/5695053_160273b9.jpg"
+  ],
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aa4d183b5cacd7250d15664c3313001b636b6bf94bd33f0b773d4782af3b8006",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rb-arbury/arm-semi-roofs": {
+      "name": "Arbury Road from Nicholson Way towards Campkin Road",
+      "targets": [
+        "w37632870",
+        "w146378439",
+        "w146378450",
+        "w146378442",
+        "w146378440",
+        "w881757769"
+      ],
+      "cameraBlock": "B136",
+      "fit": "estimated",
+      "note": "Before cycle tracks and crossing removal. Use for roof profiles, hedge interruptions, mature trees and the three-storey estate only. Fit across opposite frontages and road vanishing point. Source credit Richard Vince · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [506.47,-2630.01],
+        "view": [513.5288912200454,-2621.5736468338764],
+        "heading": 140.08,
+        "pitch": 0.0435,
+        "vfov": 36.1,
+        "zoom": 2.354596077510928,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.992559443116175
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d4bf2204649c4919d62854de308dbdff7a87707a7a2532469923d6ec0ce205a",
+          "elevation": 8.372559443116174,
+          "absoluteEye": 9.992559443116175
+        },
+        {
+          "version": "after",
+          "sha256": "5a03a09bbd29388b1486cb01fd12d504c2e3173b1acc86e09e6665b28b9b3747",
+          "elevation": 8.372559443116174,
+          "absoluteEye": 9.992559443116175
+        }
+      ]
+    }
+  }
+}

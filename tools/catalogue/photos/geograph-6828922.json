@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6828922",
+  "url": "https://commons.wikimedia.org/wiki/File:Office_blocks_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_6828922.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6828922"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cd81d58dbbdd61aa69244f4323b886fd7669adaa9062e3a52de941fb71a2c569",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-rc-milton/mrp-unit": {
+      "name": "Unit 1 from Milton Road",
+      "targets": [
+        "w128399155",
+        "w53019982"
+      ],
+      "context": [
+        "w1327899784"
+      ],
+      "cameraBlock": "B070",
+      "fit": "estimated",
+      "note": "David Howard, 2 May 2021. Fit the sloping roof and street windows opposite the guardrail. The newer entrance view takes precedence for planting and notices. Source credit David Howard · Office blocks on Milton Road, Cambridge · Geograph 6828922 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2045.964,-2770.7],
+        "view": [2056.924905662418,-2769.7734218545797],
+        "heading": 94.832,
+        "pitch": 0.1712,
+        "vfov": 42.674,
+        "zoom": 1.9643428551762554,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.5700369365215305,
+        "eyeY": 5.506
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcc324e8a1357e2d5f667ceee95ac715be175ccb196fee105555362f626253fe",
+          "elevation": 3.9359630634784697,
+          "absoluteEye": 5.506
+        },
+        {
+          "version": "after",
+          "sha256": "3e8ba2a891060c8c70e54790197aa0ed37fe6ea5e41d34f95dcde22ea360cd54",
+          "elevation": 3.9359630634784697,
+          "absoluteEye": 5.506
+        }
+      ]
+    }
+  }
+}

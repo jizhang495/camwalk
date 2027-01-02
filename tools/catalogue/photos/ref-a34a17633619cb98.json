@@ -1,0 +1,51 @@
+{
+  "id": "ref-a34a17633619cb98",
+  "url": "https://www.rightmove.co.uk/house-prices/details/747e05e0-176a-472f-bab6-ad0cada5470a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/112a4a2b9/77680939/112a4a2b9b096bdde4ff6d1e0713a4fa.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a841fef73c110c08f9f85197614d707ab43f2f68ac2c73b808cf15ab8fcb5403",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ra-west/hri-parterre": {
+      "name": "108 Huntingdon Road and neighbours",
+      "targets": [
+        "w158285898"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B312",
+      "fit": "estimated",
+      "note": "The middle of the frame is between the paired gables over 110 and 108, with a clipped box garden in front. Wide-angle perspective and camera height estimated. Listed February to September 2020. No capture date. Source credit Rightmove · 108 Huntingdon Road, Cambridge CB3 0HL.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-842.4761,-1443.8962],
+        "view": [-836.7446548426163,-1453.285051708697],
+        "heading": 31.40207,
+        "pitch": 0.021,
+        "vfov": 79.8,
+        "zoom": 0.9177127809471487,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.476599056011437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e339b2b43091360c886953289a437be6c9a31f74f3f11c03508365ccd93d150",
+          "elevation": 12.856599056011436,
+          "absoluteEye": 14.476599056011437
+        },
+        {
+          "version": "after",
+          "sha256": "5caf57fef3fa3063f2b5e1f804a78f3acbcf89de5bb58ad30d50a69b368ac32c",
+          "elevation": 12.856599056011436,
+          "absoluteEye": 14.476599056011437
+        }
+      ]
+    }
+  }
+}

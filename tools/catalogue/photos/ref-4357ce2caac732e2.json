@@ -1,0 +1,51 @@
+{
+  "id": "ref-4357ce2caac732e2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bb413f32-5474-46cc-a3d3-f2b83203039e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/aa6cb8749/35917868/aa6cb874997f7a93bddc930ac87a2322.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b6730a4195074612ce07f8ddb1823fb290ae65776fa7bcbdfba5e816e6137037",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ra-west/hri-richmond": {
+      "name": "116 Huntingdon Road and neighbours",
+      "targets": [
+        "w158284473"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B312",
+      "fit": "estimated",
+      "note": "Older view from the garden entrance. Fit to the central light blue door, slate and twin bays. Listing November 2011 to August 2012, photo undated. Later colours, planting and alterations uncertain. Source credit Rightmove · 116 Huntingdon Road, Cambridge CB3 0HL.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-871.0782,-1467.4619],
+        "view": [-863.1787719790631,-1475.1169007800154],
+        "heading": 45.90029,
+        "pitch": 0.029,
+        "vfov": 61.2,
+        "zoom": 1.2974790784640775,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.478906703102588
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a996625b09624a0823101a2272e2b74e585376d0d4a52f3bf88f01cf20a98be0",
+          "elevation": 12.858906703102587,
+          "absoluteEye": 14.478906703102588
+        },
+        {
+          "version": "after",
+          "sha256": "dd9231e0cbdcb723e291722bcb21de9f3b20d6f31e92ed6311b7fa6ab590612a",
+          "elevation": 12.858906703102587,
+          "absoluteEye": 14.478906703102588
+        }
+      ]
+    }
+  }
+}

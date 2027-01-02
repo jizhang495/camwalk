@@ -1,0 +1,58 @@
+{
+  "id": "commons-172929790",
+  "url": "https://commons.wikimedia.org/wiki/File:Mowbray_Road_closed_-_geograph.org.uk_-_8077624.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8077624"
+  ],
+  "page": 172929790,
+  "photographer": "John Sutton",
+  "date": "2025-06-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a851259d7036dd9694ad4c31f4d0460b9a5218b5a62a2884b3a56ff551969d41",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Mowbray_Road_closed_-_geograph.org.uk_-_8077624.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-re-south/mws-approach": {
+      "name": "South along Mowbray Road to the crossing",
+      "targets": [
+        "w833581035",
+        "w3986537",
+        "w172927800"
+      ],
+      "context": [
+        "w835078947",
+        "w833579573"
+      ],
+      "fit": "estimated",
+      "note": "Fit to the corner balcony, approach and beacon positions. June 2025 roadworks are transient. Exclude temporary blocks, cones and closure signs. Source credit John Sutton, Mowbray Road closed, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2168.05,2674.04],
+        "view": [2167.087461775218,2684.99780635738],
+        "heading": 185.02,
+        "pitch": 0.1285,
+        "vfov": 49.18,
+        "zoom": 1.6767606281704315,
+        "viewSize": [1120,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.794844532907009
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edce2ebf139c5de16ff950d1bcb151a05c8f12b9c119e257c0e87c99f61a541c",
+          "elevation": 4.1748445329070085,
+          "absoluteEye": 5.794844532907009
+        },
+        {
+          "version": "after",
+          "sha256": "6e7e3c6db2fe195daad238e48c6e51c8e1e715ef4f4c481a5d85ad1b842c24e2",
+          "elevation": 4.1748445329070085,
+          "absoluteEye": 5.794844532907009
+        }
+      ]
+    }
+  }
+}

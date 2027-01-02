@@ -1,0 +1,50 @@
+{
+  "id": "geograph-8052974",
+  "url": "https://www.geograph.org.uk/photo/8052974",
+  "photographer": "John Sutton",
+  "date": "2025-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6e0161b56dd7cdf28e49d62a261c7313c280ca4106c461cd202e688348f0f107",
+  "download": "https://s0.geograph.org.uk/geophotos/08/05/29/8052974_4d56d940.jpg",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-re-south/mwn-mander": {
+      "name": "South along Mowbray Road from the roundabout splitter",
+      "targets": [
+        "w80432415",
+        "w56213864"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Between the roundabout and splitter tip. Match the crossing signals, Mander Way stop, hedged west verge and opposing kerbs. Exclude the temporary May 2025 restriction, cones and works signage. Compare the clear approach in John Sutton’s 2024 Geograph 7781379. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2395.491,1923.428],
+        "view": [2394.27667142544,1934.3607675413414],
+        "heading": 186.338,
+        "pitch": -0.0641,
+        "vfov": 62.81,
+        "zoom": 1.2568367595276302,
+        "viewSize": [896,1120],
+        "eyeHeight": 1.62,
+        "eyeY": 5.573769121423365
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7811e2043252502515119976563c8bf2c1ed64cce719b56cac05b02730ef3df7",
+          "elevation": 3.953769121423365,
+          "absoluteEye": 5.573769121423365
+        },
+        {
+          "version": "after",
+          "sha256": "d81606be518160e57a7e508a69c28f08261614e4106ecfc57edcceed10e2977d",
+          "elevation": 3.953769121423365,
+          "absoluteEye": 5.573769121423365
+        }
+      ]
+    }
+  }
+}

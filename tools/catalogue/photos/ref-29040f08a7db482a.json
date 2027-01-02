@@ -1,0 +1,52 @@
+{
+  "id": "ref-29040f08a7db482a",
+  "url": "https://www.onthemarket.com/details/10627267/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/10627267/1373094906/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "61481b6da17d4395e48bf31afe601d5bd788562e84716333bd5665b5fa33fea5",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-re-south/lrw-court": {
+      "name": "Old Mill House north elevation, courtyard control",
+      "targets": [
+        "w43509474"
+      ],
+      "role": "support",
+      "context": [
+        "w1460468863"
+      ],
+      "cameraBlock": "B791",
+      "status": "Detail control",
+      "note": "External elevation shown in the 2021 Savills particulars. Diagnostic from the forecourt only. North orientation and corrected lens estimated from the arch span, projecting bay, western shutters and the heights of the three wings. Retain restricted access, no visitor pin or public entrance. Source credit Savills Cambridge · OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-51.1,2549.18],
+        "view": [-48.72478763411719,2559.9205012088337],
+        "heading": 167.53,
+        "pitch": 0.038,
+        "vfov": 49.26,
+        "zoom": 1.6736716537207026,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.596133309602749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b4721a2985d529491054fe83dfb0d582c3255ac3f8e937805eec1c060dd7598",
+          "elevation": 12.976133309602748,
+          "absoluteEye": 14.596133309602749
+        },
+        {
+          "version": "after",
+          "sha256": "0729748dac6a09a88f4449c7926b86d42d7ba10f79d7675d69a66fc01b7ed400",
+          "elevation": 12.976133309602748,
+          "absoluteEye": 14.596133309602749
+        }
+      ]
+    }
+  }
+}

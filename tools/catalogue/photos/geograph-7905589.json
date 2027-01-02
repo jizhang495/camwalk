@@ -1,0 +1,49 @@
+{
+  "id": "geograph-7905589",
+  "url": "https://www.geograph.org.uk/photo/7905589",
+  "photographer": "John Sutton",
+  "date": "2024-10-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7f0d9d3737632d3c93f4cbb2ab05e7d53429d0a94a03a5c28bcabf1297d1150c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/90/55/7905589_2e382c7d.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-re-south/mwn-bikes": {
+      "name": "Glebe Road stop looking towards Perne Road",
+      "targets": [
+        "w56213864"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Fit the shelter end, flag, hire cycles and pavement to the station of the tall house opposite. Narrower field on the same approach in October 2024. The parked cars, flags and bicycles can change. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2256.772,2354.249],
+        "view": [2262.1980974668327,2344.6804334260332],
+        "heading": 29.5565,
+        "pitch": 0.0587,
+        "vfov": 33.5537,
+        "zoom": 2.545225800819368,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 5.510560633182527
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "527d28c3f41cb5603af3843e262a612de48a1b1d70a3d6c82be0f639bbcebe63",
+          "elevation": 3.8905606331825267,
+          "absoluteEye": 5.510560633182527
+        },
+        {
+          "version": "after",
+          "sha256": "44c2b31ab68167e57a7ee50ac365f5810fd1d3f70654c69615250ea4c81ea233",
+          "elevation": 3.8905606331825267,
+          "absoluteEye": 5.510560633182527
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "geograph-1614407",
+  "url": "https://www.geograph.org.uk/photo/1614407",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/01/61/44/1614407_2af30549.jpg"
+  ],
+  "photographer": "Richard Humphrey",
+  "date": "2009-12-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a8ba6adab8ae11df786b0774e4603fc36578f70f7938f71a820d6b8bc422cdd1",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/mdr-lansdowne": {
+      "name": "Lansdowne Road, east towards the conduit",
+      "targets": [
+        "w135602861",
+        "w176205059"
+      ],
+      "context": [
+        "w4195875",
+        "w75894526"
+      ],
+      "cameraBlock": "B357-04",
+      "fit": "estimated",
+      "note": "Estimate from the mouth of Lansdowne Road looking along the north path. Match the low street sign and louvred cabinet, rounded hedge, cedar and lamp line. The 100 m grid reference is approximate. The 2009 view predates The Redwoods and possible changes to the cycle track. Preserve the current mapped crossing and access. Source credit Lansdowne Road, Richard Humphrey, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2091.8,-1052.94],
+        "view": [-2081.084092743332,-1055.4238139355602],
+        "heading": 76.95,
+        "pitch": -0.029,
+        "vfov": 44.8,
+        "zoom": 1.861674817166933,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.501123524904251
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6939164fd8493322cc8875b23101e45c6b8a84ae5000e070ab8d041ef355d9c6",
+          "elevation": 13.88112352490425,
+          "absoluteEye": 15.501123524904251
+        },
+        {
+          "version": "after",
+          "sha256": "eae3932fcdecea2b9faaa26a9e8ca30ae35c2c1acc29cd4cc839b4acac530aa5",
+          "elevation": 13.88112352490425,
+          "absoluteEye": 15.501123524904251
+        }
+      ]
+    }
+  }
+}

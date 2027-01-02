@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6293880",
+  "url": "https://commons.wikimedia.org/wiki/File:Vindis_Cambridge_Volkswagen_-_geograph.org.uk_-_6293880.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6293880"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-07-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fb7f112aa83732ef321cdae0a255d85e6e4fe9bf216f44efaca11608d808268c",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "streets-rc-milton/mrp-volkswagen": {
+      "name": "Vindis Volkswagen from the guided busway",
+      "targets": [
+        "w860342655"
+      ],
+      "context": [
+        "w93272882",
+        "w131771343",
+        "w48659789",
+        "w53019982"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Hugh Venables, 21 July 2019. This is the rebuilt Volkswagen showroom. The 2014 and 2016 photographs from Milton Road show the earlier building. Fit the glazed corner, cladding and busway transition. Source credit Hugh Venables · Vindis Cambridge Volkswagen · Geograph 6293880 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2111.737,-2860.449],
+        "view": [2100.741385767428,-2860.7595924153193],
+        "heading": 271.618,
+        "pitch": -0.0413,
+        "vfov": 41.515,
+        "zoom": 2.0245250400255643,
+        "viewSize": [1100,734],
+        "eyeHeight": 1.6740173244327297,
+        "eyeY": 5.451
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19f5ecd8003e3d67ceaf97747eae6dcf06c6ea2ae08207338c8ade1a3a52b25d",
+          "elevation": 3.77698267556727,
+          "absoluteEye": 5.451
+        },
+        {
+          "version": "after",
+          "sha256": "38545c3297875f69c7e003c3dd447f62c00e05162d0ac2fdddb1035ae4cc0e2d",
+          "elevation": 3.77698267556727,
+          "absoluteEye": 5.451
+        }
+      ]
+    }
+  }
+}

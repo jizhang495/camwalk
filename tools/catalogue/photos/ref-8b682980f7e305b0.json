@@ -1,0 +1,54 @@
+{
+  "id": "ref-8b682980f7e305b0",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/LongRoad_5083_1011-500x332-1.jpg",
+  "photographer": "Andrew Roberts",
+  "date": "2011-10-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6753da87a7b8570a1af24998f2547a6e4806c7cae0458d6615a5628d67030522",
+  "width": 500,
+  "height": 332,
+  "views": {
+    "streets-re-south/lrw-junction": {
+      "name": "Long Road from Trumpington Road, Old Mill House corner",
+      "targets": [
+        "w43509474",
+        "w3986538"
+      ],
+      "context": [
+        "w171561818",
+        "w171557631",
+        "w1460468863",
+        "w898731283"
+      ],
+      "cameraBlock": "G036",
+      "fit": "estimated",
+      "note": "The opening of Long Road seen across the junction. Aim at the roundel in the boundary wall, the white house and the distant line of Mill Cottages. Position and lens are inferred. Use the 2011 photograph for the surviving buildings only, not current traffic layout. See https://trumpingtonlocalhistorygroup.org/streets/streets_longroad_west/ Source credit Andrew Roberts · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-98.013,2601.64],
+        "view": [-87.6982213392856,2597.818306503594],
+        "heading": 69.67,
+        "pitch": 0.17465,
+        "vfov": 39.95,
+        "zoom": 2.111079172081573,
+        "viewSize": [1125,747],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.311059095799923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "367894d584e6b20c9a64cb0721e08e8a8c80a658fb3a73da39adf62ef326cadd",
+          "elevation": 12.691059095799922,
+          "absoluteEye": 14.311059095799923
+        },
+        {
+          "version": "after",
+          "sha256": "322466e2130b86b38d5fba912f1ef02778f288521137f8e517e5e4bf90f7b39f",
+          "elevation": 12.691059095799922,
+          "absoluteEye": 14.311059095799923
+        }
+      ]
+    }
+  }
+}

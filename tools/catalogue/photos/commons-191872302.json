@@ -1,0 +1,60 @@
+{
+  "id": "commons-191872302",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292179.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292179"
+  ],
+  "page": 191872302,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "97178220223693bb427c2ae0baa85e7588b3207078f4756ff38dfad2d71f3f58",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292179.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-stack": {
+      "name": "Cambridge Trunks Telephone Exchange, east gate and chimney",
+      "targets": [
+        "w172275061",
+        "w818102391"
+      ],
+      "context": [
+        "w169132025",
+        "w808102764",
+        "w818102393",
+        "w818102392"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Current eastern approach matched to the tall brick stack and the front and corner of the rear hall. The black entrance gates stand open. Vehicles, shadows and the distant service equipment vary. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [221.04,2618.88],
+        "view": [215.18811162096887,2609.565741983424],
+        "heading": 327.86,
+        "pitch": -0.021,
+        "vfov": 52.95,
+        "zoom": 1.5407029942821246,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7802520990371686,
+        "eyeY": 12.76
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "be1f5d9199bd7f91d986eca7b11b1718ad4e4e0763c34fc70177137bcd8a62d8",
+          "elevation": 10.979747900962831,
+          "absoluteEye": 12.76
+        },
+        {
+          "version": "after",
+          "sha256": "97478a2cbbfaf02fbe707760b34e6489c26172604d452bc2b4a3f16881f36d5e",
+          "elevation": 10.979747900962831,
+          "absoluteEye": 12.76
+        }
+      ]
+    }
+  }
+}

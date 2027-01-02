@@ -1,0 +1,60 @@
+{
+  "id": "commons-138290818",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Road_-_Rutherford_Road_-_geograph.org.uk_-_5506781.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5506781"
+  ],
+  "page": 138290818,
+  "photographer": "Mr Ignavy",
+  "date": "2017-04-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "441b61736cbfb63e1f55105e0d529d70868d4d7dcc20084be14a40f6480fd268",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Long_Road_-_Rutherford_Road_-_geograph.org.uk_-_5506781.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-re-south/lrw-rutherford-east": {
+      "name": "Long Road eastwards past Rutherford Road",
+      "targets": [
+        "w148830912",
+        "w24270502"
+      ],
+      "context": [
+        "w171642002",
+        "w171642005",
+        "w171642003",
+        "w459241873",
+        "w171273439"
+      ],
+      "fit": "estimated",
+      "note": "The south-side viewpoint is estimated from the junction mouth, cycle lane and vanishing point. The original geotag appears too far west for this view. Main evidence for the mature tree screen and drive openings, with the houses obscured. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [467.5,2673.75],
+        "view": [477.5722885267352,2669.3285744567843],
+        "heading": 66.3,
+        "pitch": -0.032,
+        "vfov": 57.1,
+        "zoom": 1.4103041776689693,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.959062224030497
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "141cda2ddbd534029dd226b960359d34d5385c8c6e5045fe9306ce8f46b00256",
+          "elevation": 7.339062224030496,
+          "absoluteEye": 8.959062224030497
+        },
+        {
+          "version": "after",
+          "sha256": "0643c73e0090897b433cb1457f57eefbf779abb626a33c251b17dc330b4a82ba",
+          "elevation": 7.339062224030496,
+          "absoluteEye": 8.959062224030497
+        }
+      ]
+    }
+  }
+}

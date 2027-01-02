@@ -1,0 +1,51 @@
+{
+  "id": "ref-d41f2458df644efe",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d8b24d66-948f-48df-9f0a-d1df56973d69",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e080fd5eb/78407621/e080fd5eb4c73509eb4246f590897932.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6e004f59e59c146fd0f1ea405e6f50248cf772eefdf419249b53f84f8497f1ec",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ra-west/hri-gable": {
+      "name": "106 Huntingdon Road and neighbours",
+      "targets": [
+        "w158285898"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B312",
+      "fit": "estimated",
+      "note": "Compare the canted bays, low iron cresting, paired doors and tall hedges along the path. Listed January to April 2019. Capture date unknown. The same roofs and bays appear in the later image of 108. Source credit Rightmove · 106 Huntingdon Road, Cambridge CB3 0HL.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-839.8047,-1440.0718],
+        "view": [-833.092788336474,-1448.7867435925325],
+        "heading": 37.60207,
+        "pitch": 0.168,
+        "vfov": 58.4,
+        "zoom": 1.3729699837741753,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.467108474248654
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b7ca78364f81e4014dcdc7ae4564f4b07256c50c9a6a30fbf9d41030ec5d8e3",
+          "elevation": 12.847108474248653,
+          "absoluteEye": 14.467108474248654
+        },
+        {
+          "version": "after",
+          "sha256": "912291678afb1ecaa5fb5ff5e04bf238dd30c508f55c70ba94d81fceb9f0ef2f",
+          "elevation": 12.847108474248653,
+          "absoluteEye": 14.467108474248654
+        }
+      ]
+    }
+  }
+}

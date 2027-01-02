@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6402252",
+  "url": "https://www.geograph.org.uk/photo/6402252",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/40/22/6402252_f3d56f0f.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1a5f93f59b009d08ec99b79842d14cb8efcfddd5e25d7d829cdcd062357934f8",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-ra-west/mdr-path": {
+      "name": "North path from Lansdowne Road towards The Redwoods",
+      "targets": [
+        "w135602861",
+        "w75894526"
+      ],
+      "context": [
+        "w860345525"
+      ],
+      "cameraBlock": "B357-04",
+      "fit": "estimated",
+      "note": "Estimate the corner of the path and the first low hedge from the evergreens and roof plates. This is the construction period in March 2020. The site fencing, crane and blue site office are no longer expected, and the finished drive crosses the path. Keep the current shared path passable. Source credit New housing on Madingley Road, John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2053.6,-1050.83],
+        "view": [-2043.5354436536518,-1055.2689982598763],
+        "heading": 66.2,
+        "pitch": -0.02,
+        "vfov": 65.6,
+        "zoom": 1.1906584168613616,
+        "viewSize": [832,1040],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.159387714857441
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e8fa11b1cf0ef00e0e845fcb2739e07e64d8d803bb012893c1d28f2ab573084",
+          "elevation": 13.53938771485744,
+          "absoluteEye": 15.159387714857441
+        },
+        {
+          "version": "after",
+          "sha256": "8d12802d2b9e9c68a94b4accae4b48e1a5bbbbc8dd8451e02c3716c3de56b78b",
+          "elevation": 13.53938771485744,
+          "absoluteEye": 15.159387714857441
+        }
+      ]
+    }
+  }
+}

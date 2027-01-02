@@ -1,0 +1,55 @@
+{
+  "id": "geograph-766898",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Road_approaching_Hills_Road_traffic_lights_-_geograph.org.uk_-_766898.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/766898",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Long_Road_approaching_Hills_Road_traffic_lights_-_geograph.org.uk_-_766898.jpg"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6a9df5ac8ecab73b9d3ce8a4cbe0599ea786a82e9765bb2d99ed9ef880096ce3",
+  "width": 640,
+  "height": 474,
+  "views": {
+    "streets-re-south/lre-east": {
+      "name": "Long Road towards Hills Road, screened north gardens",
+      "targets": [
+        "w52161483"
+      ],
+      "context": [
+        "w49200359",
+        "w215386040"
+      ],
+      "fit": "estimated",
+      "note": "Commons 13437625. The April 2008 view locates the canopy, lamp and hatched approach. The camera is on the southern pavement outside playable bounds. The verge signs, details of the hatch and wider road layout may have changed. Source credit Sebastian Ballard, Long Road approaching Hills Road traffic lights (Geograph 766898), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1608.349,2801.049],
+        "view": [1617.349529948614,2794.725198876933],
+        "heading": 54.908,
+        "pitch": 0.03324,
+        "vfov": 42.799,
+        "zoom": 1.958037994815694,
+        "viewSize": [1088,806],
+        "eyeHeight": 1.6684149199724185,
+        "eyeY": 12.815
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed5666c6147097de0a4c790b3e1a1a63dcdb8b326269f42c24f944d9180ec0bd",
+          "elevation": 11.146585080027581,
+          "absoluteEye": 12.815
+        },
+        {
+          "version": "after",
+          "sha256": "48139f1cf25caac7b72c59673092cc48ee68ee80918325b9251d2b32dffeac0c",
+          "elevation": 11.146585080027581,
+          "absoluteEye": 12.815
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "ref-a74eb2ec3ec30495",
+  "url": "https://media.onthemarket.com/properties/3964296/doc_0_0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f4819148172b6359376cb954be70a0ed6ac82a976e8708ff6f19e0205f048902",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-rb-arbury/arw-ash": {
+      "name": "15 and 17 Ashvale from the Arbury Road side",
+      "targets": [
+        "w146483046",
+        "w430051591"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "No. 15 is the right-hand dwelling. The brochure was created in July 2017. No capture date is supplied. Camera estimated from the eaves, door and shared downpipe. Treat cladding, openings, recesses and the garden access as evidence, planting and finishes may differ today. Source credit Pocock & Shaw · 15 Ashvale · OnTheMarket particulars, page 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [316.572394,-2818.979832],
+        "view": [320.92499994922,-2829.0820506400223],
+        "heading": 23.309105,
+        "pitch": 0.101734,
+        "rollDeg": 0.262626,
+        "vfov": 58.701109,
+        "zoom": 1.3645380800598432,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 9.36068846154642
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a16114fc9cc36a74b56b5d2ad5acfc1f82820b7385820b8d13f0e4260431587",
+          "elevation": 7.740688461546421,
+          "absoluteEye": 9.36068846154642
+        },
+        {
+          "version": "after",
+          "sha256": "4f43f2364c708b46e12049e8f5117d5c3d54ad2c327a1405a3244cf5defd0b1e",
+          "elevation": 7.740688461546421,
+          "absoluteEye": 9.36068846154642
+        }
+      ]
+    },
+    "streets-rb-arbury/arw-ash-4x": {
+      "name": "15 Ashvale · casements and weatherboarding · 4×",
+      "targets": [
+        "w146483046",
+        "w430051591"
+      ],
+      "role": "support",
+      "cameraBlock": "B081",
+      "status": "Zoom control",
+      "note": "Diagnostic of the horizontal boarding and the top-hung upper lights at no. 15. Same position as the full 2017 brochure view. Source credit Pocock & Shaw · 15 Ashvale · OnTheMarket particulars, page 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [316.572394,-2818.979832],
+        "view": [321.2747306510569,-2828.924078076004],
+        "heading": 25.308067,
+        "pitch": 0.272804,
+        "rollDeg": 0.262626,
+        "vfov": 16.004811,
+        "zoom": 5.4581524830545565,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 9.36068846154642
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "819ad03bbe7b149d6888f8dea09d3f216e03dcfee975d26a59fb442822847adc",
+          "elevation": 7.740688461546421,
+          "absoluteEye": 9.36068846154642
+        },
+        {
+          "version": "after",
+          "sha256": "9c9644b0fe738b63c4df6f7471e5a99a7848c03e486625b69c77ec1dfa0b7de6",
+          "elevation": 7.740688461546421,
+          "absoluteEye": 9.36068846154642
+        }
+      ]
+    }
+  }
+}

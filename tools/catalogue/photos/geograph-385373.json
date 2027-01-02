@@ -1,0 +1,58 @@
+{
+  "id": "geograph-385373",
+  "url": "https://www.geograph.org.uk/photo/385373",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/38/53/385373_634b1854.jpg"
+  ],
+  "photographer": "Mark Hurn",
+  "date": "2007-04-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f45b34fb87eba3d758471b2d50d4d003e4c264fd02350fe528410702a0445c76",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/mdr-observatory": {
+      "name": "Madingley Road towards Clerk Maxwell from Observatory Drive",
+      "targets": [
+        "w44143174",
+        "w1453868082"
+      ],
+      "context": [
+        "w1113776304",
+        "w4195852",
+        "w3997919",
+        "w923185430"
+      ],
+      "cameraBlock": "G052",
+      "fit": "estimated",
+      "note": "East from the shared path. Fit the two pedestrian refuges against the entrance on the right, the lamp line and turn taper. The 2007 picture shows older bollards. WSP July 2025 section 2.11.7 records the turn lane hatching, pedestrian islands and tactile drops. November 2025 map tags agree on a refuge and disagree on signals. Source credit Madingley Road looking east, Mark Hurn, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1534.7,-939.8],
+        "view": [-1525.1025439221992,-934.4251663435334],
+        "heading": 119.25,
+        "pitch": 0.012,
+        "vfov": 51.7,
+        "zoom": 1.5837634927954878,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.57878495097161
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c041f9eccc2060bbaf6f3e3b7824cf9e42f118fb82be99b424c8648464e2625c",
+          "elevation": 12.958784950971609,
+          "absoluteEye": 14.57878495097161
+        },
+        {
+          "version": "after",
+          "sha256": "118c6c19cde9313170828b9116b78457ea2506ec5b824e5a76205d10dd982001",
+          "elevation": 12.958784950971609,
+          "absoluteEye": 14.57878495097161
+        }
+      ]
+    }
+  }
+}

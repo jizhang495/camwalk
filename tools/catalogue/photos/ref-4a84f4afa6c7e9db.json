@@ -1,0 +1,47 @@
+{
+  "id": "ref-4a84f4afa6c7e9db",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P6033256o.html",
+  "date": "2023-06-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c3a131f68b338d47947cdcd71875a088b941a4e87fd2a4c97fa65b900ba6d370",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-rb-arbury/arw-dykes": {
+      "name": "Dykes Bower Court from across Arbury Road",
+      "targets": [
+        "w1186889587"
+      ],
+      "cameraBlock": "B060",
+      "fit": "estimated",
+      "note": "East-facing facades, split plan, balconies and entrance court, matched to the parapet corners. Ignore the temporary lifting equipment beside the entrance to the community centre. Source credit Cambridge 2000 · Arbury Road, Dykes Bower Court · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [127.588731,-2995.728211],
+        "view": [117.13998290093805,-2992.289655611127],
+        "heading": 251.784256,
+        "pitch": 0.25031,
+        "rollDeg": -1.611277,
+        "vfov": 40.773862,
+        "zoom": 2.0647214821703153,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 8.68761917503777
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93e049385b4b081552e948c0520c4572fa0f4755d512b0b5243f0cc4f7d95313",
+          "elevation": 7.0676191750377715,
+          "absoluteEye": 8.68761917503777
+        },
+        {
+          "version": "after",
+          "sha256": "47bdd5e06ce6c3c203035f9703f8fe9d223c32be30c2dd150e7d8ee0848d4117",
+          "elevation": 7.0676191750377715,
+          "absoluteEye": 8.68761917503777
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "geograph-5127223",
+  "url": "https://www.geograph.org.uk/photo/5127223",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/12/72/5127223_d5836f68.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "157239932db3d3186de39892bce588cf4515e42ce315679ab3fb351174d57a84",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rb-arbury/arm-campkin-crossing": {
+      "name": "Arbury Road west from Campkin Road towards the Mansel Way turn",
+      "targets": [
+        "w70296988",
+        "w1572011569",
+        "w881765398",
+        "w146378423",
+        "w146378454"
+      ],
+      "cameraBlock": "B157",
+      "fit": "estimated",
+      "note": "Fit to the flat blocks and lawns before changes to the intersection. The Geograph position and heading appear transposed. The westward view matches the Nicholson Way returns and Mansel Way corner, and the paired eastward view is Geograph 5950348. Follow current mapped crossings and the completed 2021 cycle improvement in place of the old lights and hatching. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [687.48,-2445.95],
+        "view": [680.0061456531233,-2454.0210285095313],
+        "heading": 317.2,
+        "pitch": -0.0209,
+        "vfov": 27.59,
+        "zoom": 3.1251731837500416,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.0555634444952
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "327a70baa3fff215dc09eae385b6ed72aa49af8b65c33b53d55901e993a5a92d",
+          "elevation": 8.435563444495198,
+          "absoluteEye": 10.0555634444952
+        },
+        {
+          "version": "after",
+          "sha256": "96185293b14cdb8dd6ffb51caba9cc830c4f45c28cbe0ff591c1d62cd6037166",
+          "elevation": 8.435563444495198,
+          "absoluteEye": 10.0555634444952
+        }
+      ]
+    },
+    "streets-rb-arbury/arm-campkin-heads": {
+      "name": "Campkin Road cycle approach with signal heads at Mansel Way",
+      "targets": [
+        "w70296988",
+        "w1572011569",
+        "w881765398",
+        "w146378423",
+        "w146378454"
+      ],
+      "role": "support",
+      "cameraBlock": "B184-R2",
+      "status": "Detail control",
+      "note": "Auxiliary framing along the current westbound cycle track to show the signal after the junction was rearranged. Moved about 21 m east from the first control to bring the far-side head into frame. The original traffic island and old heads predate the 2021 changes. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [704.19,-2432.66],
+        "view": [696.7585077162278,-2440.7700507049112],
+        "heading": 317.5,
+        "pitch": -0.021,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.062307795882216
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4feb8c0776fe864f55de758f6a5c413cccc4ae8483e02393ef5841f9b9852912",
+          "elevation": 8.442307795882215,
+          "absoluteEye": 10.062307795882216
+        },
+        {
+          "version": "after",
+          "sha256": "0d1e26b62c9fda75831a3bb08362e67884128e482c31b388d088d85840a0b922",
+          "elevation": 8.442307795882215,
+          "absoluteEye": 10.062307795882216
+        }
+      ]
+    }
+  }
+}

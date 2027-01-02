@@ -97,6 +97,59 @@
           "absoluteEye": 10.571842846274379
         }
       ]
+    },
+    "streets-rd-east/nre-toucan": {
+      "name": "Newmarket Road crossing from south of the central refuge",
+      "targets": [
+        "w31159794",
+        "w834727229",
+        "w834731383",
+        "w190072480"
+      ],
+      "context": [
+        "w1059971366",
+        "w122821421",
+        "w122821758",
+        "w492220678"
+      ],
+      "fit": "estimated",
+      "note": "Match the northern signal and short kerb sections in front of 641 and 643 from the same estimated long-lens position used for the earlier shell study. The source is from 2008. Both stages are recorded as a Toucan crossing on 9 June 2026. The road median lies beyond the playable edge and the shop has since changed. Source credit Keith Edkins · Former Barnwell Post Office - geograph.org.uk - 746949 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          3192.71,
+          -923.34
+        ],
+        "view": [
+          3184.6078658344195,
+          -930.7801224427379
+        ],
+        "heading": 312.561,
+        "pitch": 0.05309,
+        "rollDeg": -0.586,
+        "vfov": 20.178,
+        "zoom": 4.312544514582861,
+        "viewSize": [
+          640,
+          480
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.468043159246449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1e418d730c0dc30ae963094e7dbc6ce7e6b08ceed1ff03f1a0d6e498f1f3c11",
+          "elevation": 8.848043159246448,
+          "absoluteEye": 10.468043159246449
+        },
+        {
+          "version": "after",
+          "sha256": "83ddad77d7c64b46e2a45f26c1e1ecde908e63b1ab2e22381f8fc21548474ec9",
+          "elevation": 8.848043159246448,
+          "absoluteEye": 10.468043159246449
+        }
+      ]
     }
   }
 }

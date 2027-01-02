@@ -1,0 +1,96 @@
+{
+  "id": "commons-164081451",
+  "url": "https://commons.wikimedia.org/wiki/File:The_2-mile_milestone_-_geograph.org.uk_-_7577192.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7577192"
+  ],
+  "page": 164081451,
+  "photographer": "Mike W Hallett",
+  "date": "2023-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "77d9deada78ab501c4a75dc1ade62544d8ef273d4028d9c1b571008ff022c2d5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/The_2-mile_milestone_-_geograph.org.uk_-_7577192.jpg/500px-The_2-mile_milestone_-_geograph.org.uk_-_7577192.jpg",
+  "width": 500,
+  "height": 667,
+  "views": {
+    "streets-rd-east/nrb-mile": {
+      "name": "Two-mile stone on Newmarket Road, facing east",
+      "targets": [
+        "w54202529"
+      ],
+      "context": [
+        "w169996641",
+        "w169996606"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Street perspective east along the south pavement near Ditton Fields. The milestone and lamp are set between the zigzag markings and an inset parking area. The location is estimated from the geotag and verge. No reliable inscription in this view. Source credit Mike W Hallett · Geograph 7577192 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2679.943,-990.248],
+        "view": [2690.202721805376,-986.2808715074625],
+        "heading": 111.14,
+        "pitch": -0.212,
+        "vfov": 62.52,
+        "zoom": 1.2640182580536146,
+        "viewSize": [800,1067],
+        "eyeHeight": 1.62,
+        "eyeY": 7.9113985504354485
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1239be94f2c40f07445e8ee5ecaa6d97fa8973102cdeadc538b0a0736466af2",
+          "elevation": 6.291398550435448,
+          "absoluteEye": 7.9113985504354485
+        },
+        {
+          "version": "after",
+          "sha256": "8efcaee31544e528b87e5cf6417e3751553f795a4070052af41b2701b18af4d5",
+          "elevation": 6.293094250297122,
+          "absoluteEye": 7.9113985504354485
+        }
+      ]
+    },
+    "streets-rd-east/nrb-stone": {
+      "name": "Newmarket Road milestone, wider view",
+      "targets": [
+        "w54202529"
+      ],
+      "context": [
+        "w169996641",
+        "w169996606"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Alternate fit to the horizon, pavement edge and wear at the foot of the milestone. Source credit Mike W Hallett · Geograph 7577192 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2680.246,-990.11],
+        "view": [2690.4529147225717,-986.0089157718778],
+        "heading": 111.89,
+        "pitch": -0.255,
+        "vfov": 71.12,
+        "zoom": 1.0733733807748274,
+        "viewSize": [800,1067],
+        "eyeHeight": 1.62,
+        "eyeY": 7.914889347468449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "679e71f89fee92ad56ecaeae9cecd29e322d3e445d5eb74f6790bfe4c0c79d81",
+          "elevation": 6.294889347468449,
+          "absoluteEye": 7.914889347468449
+        },
+        {
+          "version": "after",
+          "sha256": "3386cb49967b5288b8cc1ce00775881ef55fb26a68dacfe39002e52ace9a9c11",
+          "elevation": 6.296097599430351,
+          "absoluteEye": 7.914889347468449
+        }
+      ]
+    }
+  }
+}

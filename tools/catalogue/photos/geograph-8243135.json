@@ -1,0 +1,56 @@
+{
+  "id": "geograph-8243135",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Hall_Farm_Industrial_Estate_-_geograph.org.uk_-_8243135.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8243135"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2026-01-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f4141a323547147b89275ac57541ce90dd02364b2cdafb3e1c463a0eaa0bedd1",
+  "width": 5472,
+  "height": 3648,
+  "views": {
+    "streets-rc-milton/mrp-estate-fit": {
+      "name": "Trinity Hall Farm Industrial Estate entrance",
+      "targets": [
+        "w128399155",
+        "w53019982"
+      ],
+      "context": [
+        "w4013773",
+        "w1327899784"
+      ],
+      "cameraBlock": "B125",
+      "fit": "estimated",
+      "note": "The sign, brick end and curved metal roof remained in place in Hugh Venables’s photograph of 29 January 2026. Estimate the setback from the southwest corner. Redevelopment application 25/00016/FUL is not proof of completion. Fit the sign to the edge of the existing footpath. The game path runs diagonally across the yard, which changes the angle and reach of the return wall. Source credit Hugh Venables · Trinity Hall Farm Industrial Estate · Geograph 8243135 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2051.335,-2761.17],
+        "view": [2062.3278218773235,-2760.7726749775757],
+        "heading": 92.07,
+        "pitch": 0.0313,
+        "vfov": 51.904,
+        "zoom": 1.576604374290331,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.75099979019165,
+        "eyeY": 5.651
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ed3fa58a6ca3f750a7ba93c08c1b4ec21e7e5f0e63b3f065ecae4b9d845c9be",
+          "elevation": 3.9000002098083497,
+          "absoluteEye": 5.651
+        },
+        {
+          "version": "after",
+          "sha256": "5048a2503f6c442f1e2d898045d76d457488f145f8ac519af2f5928be2dc6707",
+          "elevation": 3.9000002098083497,
+          "absoluteEye": 5.651
+        }
+      ]
+    }
+  }
+}

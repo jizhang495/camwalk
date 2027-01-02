@@ -1,0 +1,57 @@
+{
+  "id": "commons-166005700",
+  "url": "https://commons.wikimedia.org/wiki/File:On_the_Mowbray_Road_cycle_lane_-_geograph.org.uk_-_7723221.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7723221"
+  ],
+  "page": 166005700,
+  "photographer": "John Sutton",
+  "date": "2024-03-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "56d80e27e2a13844b50ccaf192993eb28ce85d1f9125b0648d17b2a06ac2bce2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/On_the_Mowbray_Road_cycle_lane_-_geograph.org.uk_-_7723221.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-re-south/mws-lane": {
+      "name": "Mowbray Road cycle lane looking north",
+      "targets": [
+        "w833581035"
+      ],
+      "context": [
+        "w172927721",
+        "w177513213"
+      ],
+      "cameraBlock": "B790",
+      "fit": "estimated",
+      "note": "Estimate from the cycle lane, vanishing point and roofline on the eastern side. Context across the carriageway is outside the district. Source credit John Sutton, On the Mowbray Road cycle lane, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2199.56,2552.4],
+        "view": [2205.1759720970276,2542.9416250124345],
+        "heading": 30.7,
+        "pitch": 0.092,
+        "vfov": 43.8,
+        "zoom": 1.908785840451054,
+        "viewSize": [1120,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.516593877155595
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "45c7d8f8a8d175be46cae6d718bbb8f9f0f4f8af6aa3cab6a50d696d711a54c0",
+          "elevation": 3.8965938771555946,
+          "absoluteEye": 5.516593877155595
+        },
+        {
+          "version": "after",
+          "sha256": "3cff6856470aa2fa99858c6c0983408fff86d332c6913198fd47f851360dbf3d",
+          "elevation": 3.8999088587023927,
+          "absoluteEye": 5.516593877155595
+        }
+      ]
+    }
+  }
+}

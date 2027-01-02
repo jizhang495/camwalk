@@ -1,0 +1,57 @@
+{
+  "id": "ref-d2dd96cce7696b48",
+  "url": "https://content.govdelivery.com/accounts/UKGCP/bulletins/38786f0",
+  "aliases": [
+    "https://content.govdelivery.com/attachments/fancy_images/UKGCP/2024/01/8892303/5228906/mitchams-corner_crop.png"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b586653f2802c276eacb7480192ee02f3f3e9ec5c48d5cf7320faeaf20b3071",
+  "width": 540,
+  "height": 405,
+  "views": {
+    "streets-rc-milton/mrs-westbrook": {
+      "name": "Milton Road shops at the southbound Westbrook Centre stop",
+      "targets": [
+        "w37632868",
+        "w126946587",
+        "n533791432",
+        "n11933981017",
+        "n12277564373"
+      ],
+      "context": [
+        "w485473186",
+        "w1286884079",
+        "w439772853"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Photo in the Greater Cambridge Partnership bulletin issued 1 February 2024. Fit to the bypass, stop roof, racks, footway and far flats. The image predates completion on the opposite kerb. The temporary red site fencing has gone. Shifted 1.5 m toward the track to stay clear of the shop frontage. This affects the nearest tactile strip. Source credit Greater Cambridge Partnership · Milton Road January update, issued 1 February 2024 · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [568.31,-1280.94],
+        "view": [561.7901211576982,-1272.080475188719],
+        "heading": 216.35,
+        "pitch": -0.036,
+        "vfov": 61.56,
+        "zoom": 1.288225182715548,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 5.427812440097332
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2cf2d1aa190274c50298c4c82e342e4d78f287b04a6909173498d326ed549460",
+          "elevation": 3.807812440097332,
+          "absoluteEye": 5.427812440097332
+        },
+        {
+          "version": "after",
+          "sha256": "c473797ae2f98f4f066bfa2b9a79ad3738bcd9366b4d26f0196dd1cc1bc69329",
+          "elevation": 3.807812440097332,
+          "absoluteEye": 5.427812440097332
+        }
+      ]
+    }
+  }
+}

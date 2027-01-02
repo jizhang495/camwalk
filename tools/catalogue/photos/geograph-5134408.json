@@ -1,0 +1,59 @@
+{
+  "id": "geograph-5134408",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Rd,_A1309_-_geograph.org.uk_-_5134408.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5134408"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8e566e6b6de37a77fc54868688df713c1fa13ff2620ee7b0569c620aedb43cc7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Milton_Rd%2C_A1309_-_geograph.org.uk_-_5134408.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rc-milton/mrc-middleton": {
+      "name": "Looking southwest from Middleton Close towards Downham’s Lane",
+      "targets": [
+        "w574888169",
+        "w1327354576",
+        "w1286692898"
+      ],
+      "context": [
+        "w128504783",
+        "w430102270",
+        "w1023394527"
+      ],
+      "cameraBlock": "B191",
+      "fit": "estimated",
+      "note": "Match the white paired gables, western garden line and street vanishing point. Estimate the lens and position near Middleton Close. The old shared path, parking layout and sapling sizes in April 2016 predate the new cycle lanes, crossing and bus stops. Source credit N Chadwick · Milton Rd, A1309 · Geograph 5134408 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1497.02,-2238.22],
+        "view": [1492.863751344997,-2228.0354235670898],
+        "heading": 202.2,
+        "pitch": 0.026,
+        "vfov": 48.77,
+        "zoom": 1.6927407792463403,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.62,
+        "eyeY": 6.64818712592125
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57c49dc7c960c4f41659799448f813f998ae97ca7c2f30455a77b02773c8d768",
+          "elevation": 5.02818712592125,
+          "absoluteEye": 6.64818712592125
+        },
+        {
+          "version": "after",
+          "sha256": "e370f33a17f8706461fa66d8c9bef879efb767256af33f99ef5e351b9bba5557",
+          "elevation": 5.02818712592125,
+          "absoluteEye": 6.64818712592125
+        }
+      ]
+    }
+  }
+}

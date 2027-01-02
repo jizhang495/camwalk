@@ -1,0 +1,51 @@
+{
+  "id": "geograph-6712148",
+  "url": "https://www.geograph.org.uk/photo/6712148",
+  "photographer": "Hugh Venables",
+  "date": "2017-05-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6491e447c4e42f930790a29b7098237f64286f87a621d68a0e027e50274956fc",
+  "download": "https://s0.geograph.org.uk/geophotos/06/71/21/6712148_300ff6cd.jpg",
+  "width": 640,
+  "height": 467,
+  "views": {
+    "streets-rd-east/ger-franks-return": {
+      "name": "Green End Road north across Kendal Way",
+      "targets": [
+        "w49061987",
+        "w130125950",
+        "w430102097"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Align the postbox, signal heads, cream end house and cycle by-pass behind the bus island. This May 2017 photograph shows works in progress. Geograph 6754198 from December 2019 shows the completed island, without the red works barriers. Source credit Hugh Venables · Green End Road, Chesterton · 9 May 2017 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2076.25,-2011.2],
+        "view": [2078.1979321435156,-2022.0261516876617],
+        "heading": 10.2,
+        "pitch": -0.01779,
+        "vfov": 31.974,
+        "zoom": 2.6782805630561195,
+        "viewSize": [1280,934],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0317203791439535
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3186823387e140f24b44fd424b475a501e089ca42f8ec7abb9ca3a05aaadb811",
+          "elevation": 2.4117203791439534,
+          "absoluteEye": 4.0317203791439535
+        },
+        {
+          "version": "after",
+          "sha256": "797e9e3032d92cd48b35a6e418e97f2167de216094a5fb898a598933d3e30fe2",
+          "elevation": 2.4117203791439534,
+          "absoluteEye": 4.0317203791439535
+        }
+      ]
+    }
+  }
+}

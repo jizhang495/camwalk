@@ -1,0 +1,58 @@
+{
+  "id": "commons-156717198",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_7098171.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7098171"
+  ],
+  "page": 156717198,
+  "photographer": "David Howard",
+  "date": "2022-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2c37d11e8e91b17c1abbce8b46ba91102622fde98da1bcd14bccb6b055862869",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Houses_on_Milton_Road%2C_Cambridge_-_geograph.org.uk_-_7098171.jpg",
+  "width": 1856,
+  "height": 1176,
+  "views": {
+    "streets-rc-milton/mrs-gable": {
+      "name": "Gable and cross wing at 37 Milton Road",
+      "targets": [
+        "w166075629"
+      ],
+      "context": [
+        "w1327071846",
+        "w166075651",
+        "w176773878"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the bay, cross wing and gable using the 2024 committee drawings. The left neighbour is more oblique than in the photograph. Check current construction status before changing historic frontage detail. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [623.96,-1413.23],
+        "view": [617.286494138978,-1421.9743878872625],
+        "heading": 322.65,
+        "pitch": 0.182,
+        "vfov": 44.06,
+        "zoom": 1.8963415999507487,
+        "viewSize": [1152,730],
+        "eyeHeight": 1.62,
+        "eyeY": 7.384742149412633
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16b5956a696e51409c12e4b2bad965d165d523e7bb9ae4ab3864bb211dbcdd81",
+          "elevation": 5.7647421494126325,
+          "absoluteEye": 7.384742149412633
+        },
+        {
+          "version": "after",
+          "sha256": "3cb0e71b71a20fa987e90770066304a49ca11dada9e00387815d31a1c7ed3f52",
+          "elevation": 5.7647421494126325,
+          "absoluteEye": 7.384742149412633
+        }
+      ]
+    }
+  }
+}

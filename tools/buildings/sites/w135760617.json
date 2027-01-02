@@ -32,5 +32,9 @@
   "issues": [
     "Neither porch view is dated. The frontal view at 218 supplies the timber finish, the other photograph supplies the side light and the path at 220. Gate width is constrained by the mapped gap and the rear is estimated. The gate and both homes stay private.",
     "Crossing markings, beacon positions and the lengths of the approaches are estimated from the mapped centre and measured road profile. The raised table is represented by a flush crossing."
+  ],
+  "photoViews": [
+    "ref-a9b5741c91956534#streets-rd-east/ctr-h218",
+    "ref-e3e9c0a1e57ab040#streets-rd-east/ctr-h220"
   ]
 }

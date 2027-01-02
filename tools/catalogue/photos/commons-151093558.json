@@ -1,0 +1,59 @@
+{
+  "id": "commons-151093558",
+  "url": "https://commons.wikimedia.org/wiki/File:BT_Telephone_Exchange_-_geograph.org.uk_-_6531757.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6531757"
+  ],
+  "page": 151093558,
+  "photographer": "N Chadwick",
+  "date": "2019-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b6b2c610f17b9b4e401402e04e962e3e37e0727ac2c9d31c06e4f9ab33a764d6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/66/BT_Telephone_Exchange_-_geograph.org.uk_-_6531757.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-re-south/lrw-trunks-front": {
+      "name": "Telephone exchange, front elevation and gate across Long Road",
+      "targets": [
+        "w172275061",
+        "w818102389",
+        "w808102764"
+      ],
+      "role": "support",
+      "context": [
+        "w169132025",
+        "w818102391"
+      ],
+      "status": "Detail control",
+      "note": "Straight-on diagnostic beyond the south kerb. The earlier image clarifies the stairwell, structural frame, approach and brick plinth. Prefer April 2026 for gate position, signage and landscaping. Source credit N Chadwick · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [153.95,2634.32],
+        "view": [156.69860353720648,2623.668935330435],
+        "heading": 14.47,
+        "pitch": 0.0789,
+        "vfov": 43.34,
+        "zoom": 1.9311502474406728,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.242155299782759
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9ce46cbf35e3da9d0e6a9d338c4d58a944db3d97fd458289f050e3bed599ed7",
+          "elevation": 11.622155299782758,
+          "absoluteEye": 13.242155299782759
+        },
+        {
+          "version": "after",
+          "sha256": "930ec88f575b9ce240efaa54e5d63a2b54be31e3e5d856c9de500c5bb7bee42d",
+          "elevation": 11.622155299782758,
+          "absoluteEye": 13.242155299782759
+        }
+      ]
+    }
+  }
+}

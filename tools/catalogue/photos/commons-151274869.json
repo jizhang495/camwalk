@@ -1,0 +1,60 @@
+{
+  "id": "commons-151274869",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge%27s_Dutch-style_roundabout_-_geograph.org.uk_-_6563290.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6563290"
+  ],
+  "page": 151274869,
+  "photographer": "John Sutton",
+  "date": "2020-08-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ca18e394a9790a92ad4a6c424012292baad4ff69c8b97e4da92704758a7962f6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Cambridge%27s_Dutch-style_roundabout_-_geograph.org.uk_-_6563290.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-re-south/mws-east": {
+      "name": "Queen Edith’s Way towards the roundabout from the east",
+      "targets": [
+        "w833581036",
+        "w437192879",
+        "w834764701",
+        "w832780895"
+      ],
+      "role": "support",
+      "context": [
+        "w832691534",
+        "w521543291"
+      ],
+      "status": "Detail control",
+      "note": "Narrow field of view estimated from focal length and beacon positions. This is context beyond the eastern edge of the walk, immediately after opening. Source credit John Sutton, Cambridge's Dutch-style roundabout, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2193.3,2747.02],
+        "view": [2182.360661177914,2745.866368284241],
+        "heading": 276.02,
+        "pitch": -0.002,
+        "vfov": 28.65,
+        "zoom": 3.0048651648687525,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 6.001471517181937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09b6e70b4f0815737781bae2a4ec2976b9790b23d7e48452e0061ab475874ce8",
+          "elevation": 4.381471517181937,
+          "absoluteEye": 6.001471517181937
+        },
+        {
+          "version": "after",
+          "sha256": "b611cf33172114f4dc9a98b7d5d5b2e28d39deb92ac38683be9ff52855095da2",
+          "elevation": 4.3073729783296635,
+          "absoluteEye": 6.001471517181937
+        }
+      ]
+    }
+  }
+}

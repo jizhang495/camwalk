@@ -1,0 +1,18 @@
+{
+  "batch": "streets-rd-east",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "14ce691cef783d396c8c0589aa0c16aed1a0ac58",
+      "timestamp": "2027-01-02T00:35:06.214Z",
+      "round": "9ba23e6a91982e0f85afb1de2c036bcb11577d23bbc5199e9e8db358e8e7ed0e"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "c1acde8cb479fb7616fba49de7692683df4c225a",
+      "timestamp": "2027-01-02T00:40:36.496Z",
+      "round": "594d5ac35e800c51fcbbaa1ab095b513926d5adb216f1fb1b1a263922cb1ff47"
+    }
+  }
+}

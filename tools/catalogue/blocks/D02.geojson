@@ -1074,7 +1074,7 @@
     "type": "Feature",
     "id": "B357-04",
     "properties": {
-      "photoViews": ["commons-116063430#finishes/f12","commons-116063430#finishes/f12-4x","commons-116063431#streets-k/kx08","commons-116063431#streets-k/kx08-4x","commons-116063432#architecture/a10","commons-133542927#heldout-100/r-w21-support-3","commons-13375292#streets-qb-madingley/wmq-transport","commons-140583388#photo-first/p097","ref-41149898586ce1b6#streets-qb-madingley/wmq-dean2","ref-51193cca68b8928f#streets-qb-madingley/wmq-fray2","ref-5793e2524e07c885#heldout-100/r-w21","ref-a52d68fc7265a93d#heldout-100/r-w21-support-1","ref-f0873dfda623d054#heldout-100/r-w21-support-2"],
+      "photoViews": ["commons-116063430#finishes/f12","commons-116063430#finishes/f12-4x","commons-116063431#streets-k/kx08","commons-116063431#streets-k/kx08-4x","commons-116063432#architecture/a10","commons-133542927#heldout-100/r-w21-support-3","commons-13375292#streets-qb-madingley/wmq-transport","commons-140583388#photo-first/p097","geograph-1614407#streets-ra-west/mdr-lansdowne","geograph-6402252#streets-ra-west/mdr-path","ref-41149898586ce1b6#streets-qb-madingley/wmq-dean2","ref-51193cca68b8928f#streets-qb-madingley/wmq-fray2","ref-5793e2524e07c885#heldout-100/r-w21","ref-a52d68fc7265a93d#heldout-100/r-w21-support-1","ref-f0873dfda623d054#heldout-100/r-w21-support-2"],
       "name": "Lansdowne Road and Conduit Head Road",
       "category": "residential",
       "description": "Houses along Lansdowne Road, Conduit Head Road and Bradrushe Fields, including the cottages on Madingley Road.",
@@ -1341,7 +1341,7 @@
     "type": "Feature",
     "id": "B395-02",
     "properties": {
-      "photoViews": ["commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-200442792#streets-n/nu04","commons-200442792#streets-n/nu04-4x"],
+      "photoViews": ["commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-200442792#streets-n/nu04","commons-200442792#streets-n/nu04-4x","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-3x","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-low","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-low-3x","ref-410e0f8dba6efb99#streets-ra-west/hri-dormer"],
       "name": "Murray Edwards College",
       "category": "college",
       "description": "College buildings including Pearl House and Buckingham House.",
@@ -1417,7 +1417,7 @@
     "type": "Feature",
     "id": "B395-04",
     "properties": {
-      "photoViews": ["commons-163893382#streets-n/nu03","commons-163893382#streets-n/nu03-4x"],
+      "photoViews": ["commons-163893382#streets-n/nu03","commons-163893382#streets-n/nu03-4x","ref-2552a1483335547a#streets-ra-west/hri-eighty-two","ref-2552a1483335547a#streets-ra-west/hri-eighty-two-3x"],
       "name": "Fitzwilliam College",
       "category": "college",
       "description": "Fitzwilliam’s college buildings, Wilson Court, lecture theatre and squash courts.",
@@ -1935,6 +1935,7 @@
     "type": "Feature",
     "id": "G052",
     "properties": {
+      "photoViews": ["geograph-372585#streets-ra-west/mdr-drive","geograph-372588#streets-ra-west/mdr-pillar","geograph-385373#streets-ra-west/mdr-observatory"],
       "name": "Grassland near Madingley Road",
       "category": "green",
       "description": "Mapped here as grassland and woodland.",

@@ -1,0 +1,58 @@
+{
+  "id": "commons-156717195",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_7098170.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7098170"
+  ],
+  "page": 156717195,
+  "photographer": "David Howard",
+  "date": "2022-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5a5d37d12d44c712740d7d5733e7e46e54eb9f33110b21a10e46749120fe9ff7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Houses_on_Milton_Road%2C_Cambridge_-_geograph.org.uk_-_7098170.jpg",
+  "width": 1872,
+  "height": 1204,
+  "views": {
+    "streets-rc-milton/mrs-hip": {
+      "name": "The hipped pair at 47 and 49 Milton Road",
+      "targets": [
+        "w176773887",
+        "w176773881"
+      ],
+      "context": [
+        "w45460795",
+        "w176773875"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the shared chimney, wide upper bays and Harry’s sign. The Commons camera point is approximate. The operator and guest photographs identify the eastern half as 49. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [664.91,-1444.1],
+        "view": [657.0979608681438,-1451.8441619690157],
+        "heading": 314.75,
+        "pitch": 0.228,
+        "vfov": 32.75,
+        "zoom": 2.611359676543333,
+        "viewSize": [1152,741],
+        "eyeHeight": 1.62,
+        "eyeY": 7.4201946610212355
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08c741fe0ed5c10ff3efa0e1d39e1bc906aa0805786c7d1e513bb41e296ca772",
+          "elevation": 5.800194661021235,
+          "absoluteEye": 7.4201946610212355
+        },
+        {
+          "version": "after",
+          "sha256": "f34ca1ed24349b3b4514e8ea65ec100c34fd98dff863d5b3de7aec551bd37268",
+          "elevation": 5.800194661021235,
+          "absoluteEye": 7.4201946610212355
+        }
+      ]
+    }
+  }
+}

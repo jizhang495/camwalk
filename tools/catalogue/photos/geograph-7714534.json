@@ -1,0 +1,49 @@
+{
+  "id": "geograph-7714534",
+  "url": "https://www.geograph.org.uk/photo/7714534",
+  "photographer": "Malcolm Neal",
+  "date": "2024-02-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b5af796854d95fb002acc06091e5d9f1add990f56b84911a952a28083ea4bbd4",
+  "download": "https://s0.geograph.org.uk/geophotos/07/71/45/7714534_e12c9887.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-re-south/mwn-glebe": {
+      "name": "Mowbray Road from the Glebe Road mouth",
+      "targets": [
+        "w56213864"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Near the northwest corner of the junction, matching the shelter roof and kerb to the white gable and brick house opposite. February 2024. The hire vehicles move, and the trees are bare. Source credit Malcolm Neal, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2256.908,2353.778],
+        "view": [2264.4247824718746,2345.7469364794865],
+        "heading": 43.1055,
+        "pitch": -0.0067,
+        "vfov": 47.0663,
+        "zoom": 1.7619427937260712,
+        "viewSize": [1224,817],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5116067989468585
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c5da940028d077911e20a9807c5b27a6f6e45c5ca7221961747aa5e6c6472203",
+          "elevation": 3.8916067989468583,
+          "absoluteEye": 5.5116067989468585
+        },
+        {
+          "version": "after",
+          "sha256": "22f5cc751d33540037e5340b2a095152f6315e9cde02dfa539415e53431d1159",
+          "elevation": 3.8916067989468583,
+          "absoluteEye": 5.5116067989468585
+        }
+      ]
+    }
+  }
+}

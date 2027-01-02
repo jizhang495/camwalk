@@ -1,0 +1,59 @@
+{
+  "id": "commons-191872276",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292173.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292173"
+  ],
+  "page": 191872276,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ac6273f833d1dc8b11e8d82a20ecc6e10b524a8afbaf719fa5675026d1f40a31",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Houses_along_Long_Road_-_geograph.org.uk_-_8292173.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-eighty-three": {
+      "name": "83 Long Road and the gate next to the grass verge",
+      "targets": [
+        "w171642010",
+        "w565064570",
+        "w1134821399"
+      ],
+      "context": [
+        "w171642009",
+        "w171642004"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Current view between the large street tree and the open drive, looking across a young verge tree towards the dark timber gate. Position estimated from the visible upper floor, distant gable, low wall and paving. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [409.8,2654.4],
+        "view": [406.27325710355757,2643.980686944794],
+        "heading": 341.3,
+        "pitch": 0.0553,
+        "vfov": 52.81,
+        "zoom": 1.5454315493884048,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.301872982978814
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7957a0e34ec5cf8c0c8ae8618ed21c858138cef803b3109fd65fd0b93c3c7e60",
+          "elevation": 7.681872982978813,
+          "absoluteEye": 9.301872982978814
+        },
+        {
+          "version": "after",
+          "sha256": "f49dbe3f458ed46321bb5791124f619f01858f35a6d6a14997728af0ab3f63c8",
+          "elevation": 7.681872982978813,
+          "absoluteEye": 9.301872982978814
+        }
+      ]
+    }
+  }
+}

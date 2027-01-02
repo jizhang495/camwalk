@@ -1,0 +1,51 @@
+{
+  "id": "ref-489ce88f9bd78d88",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d80ca8e6-e28d-42ff-80ce-dd374474ab70",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/daade864f/165419945/daade864ff5d57fe2b4ac4ecc36fcb6e.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "94325a686e6ffe3d5b3372da5fc3251b3ed08fbd2575f2533cd0fc35ee7b2206",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-rb-arbury/arw-corner": {
+      "name": "Ashvale at the Arbury Road cut-through, looking east from above the cycle path",
+      "targets": [
+        "w146483048",
+        "w146483056",
+        "w430051680"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "The listing ran from August to October 2025. The capture date is unknown. Fitted to the three frontages, eaves, gable and pitched porch at 27, from about 17 m above terrain. The side fence, public path w146483050 and the Arbury Road frontage hedge meet at the corner. Source credit 27 Ashvale, Cambridge · Rightmove historical listing · first photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [259.75756,-2868.21725],
+        "view": [270.6660513056342,-2866.801334241594],
+        "heading": 97.39561,
+        "pitch": -0.61031,
+        "rollDeg": 0.0515,
+        "vfov": 36.79061,
+        "zoom": 2.3073012607247865,
+        "viewSize": [1200,799],
+        "eyeHeight": 17.028257108137606,
+        "eyeY": 24.54
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "32c5b6f0398e4ff3a5f4d8e72f0871aa2f78309e687953e6e637c16d5cb2d691",
+          "elevation": 7.511742891862394,
+          "absoluteEye": 24.54
+        },
+        {
+          "version": "after",
+          "sha256": "8bb55cf277c19817ed9a9d232e9a57c6635dc838f369aa0367e04d48a2b1b7d7",
+          "elevation": 7.511742891862394,
+          "absoluteEye": 24.54
+        }
+      ]
+    }
+  }
+}

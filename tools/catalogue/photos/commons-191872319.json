@@ -1,0 +1,60 @@
+{
+  "id": "commons-191872319",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Road_(A1134)_-_geograph.org.uk_-_8292180.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292180"
+  ],
+  "page": 191872319,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5e6b8554292c5b624e8734097ba5415dc44941f5c0265116c2b0036a05e3f231",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Long_Road_%28A1134%29_-_geograph.org.uk_-_8292180.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-verge": {
+      "name": "Long Road and separate path, west from the eastern exchange gate",
+      "targets": [
+        "w169132025",
+        "w808102764",
+        "w818102391"
+      ],
+      "context": [
+        "w172275061",
+        "w818102389",
+        "w1134821400"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Heading set by the near kerb, separated asphalt path and vanishing point on Long Road. The opposite houses and hedge lie south of the approved boundary and are context only. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [217.04,2620.87],
+        "view": [206.38415433720996,2623.60000974555],
+        "heading": 255.63,
+        "pitch": 0.0016,
+        "vfov": 55.11,
+        "zoom": 1.4705730951840803,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 12.655906988382341
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6bd06afb0dcde9f6fb7659c9d7d3f7204eed756bfa9d36cea0a5b6014dda346c",
+          "elevation": 11.03590698838234,
+          "absoluteEye": 12.655906988382341
+        },
+        {
+          "version": "after",
+          "sha256": "3b75e40a16115d3628e8f55c1ca6f0a0873d119c7e830011f3453172e9c0e4ec",
+          "elevation": 11.03590698838234,
+          "absoluteEye": 12.655906988382341
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-006b10391d0e8a77",
+  "url": "https://pollardthomasedwards.net/what-we-do/index/meadows-community-centre/",
+  "photographer": "Douglas Atfield",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1a06d0f436da8cb3dad2293971beed737ec107e063c15edd528eac07a3f607da",
+  "width": 1000,
+  "height": 660,
+  "views": {
+    "streets-rb-arbury/arw-art": {
+      "name": "Meadows Community Centre from the west, looking across the cycle lane",
+      "targets": [
+        "w1186889586"
+      ],
+      "cameraBlock": "B060",
+      "fit": "estimated",
+      "note": "The architect’s completed view shows the coloured artwork turning the corner, both sets of letters, planted beds and paving. Fit from the opposite pavement. Uprights are perspective-corrected in the source. Source credit Douglas Atfield · Meadows Community Centre · Pollard Thomas Edwards.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [119.383808,-3001.941618],
+        "view": [120.04354607203331,-2990.961420111241],
+        "heading": 176.561554,
+        "pitch": 0.172155,
+        "rollDeg": 0.040262,
+        "vfov": 33.597054,
+        "zoom": 2.5417457597670707,
+        "viewSize": [1200,792],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.73267025847666
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de1b05a8ee069ec2da64dee8ce387494c1bbda4d220dfd852b0cd4dfda20226d",
+          "elevation": 7.112670258476658,
+          "absoluteEye": 8.73267025847666
+        },
+        {
+          "version": "after",
+          "sha256": "bf9ba4598bad60f88c4a09f3e0e21f1276a82754c1569ce3ac9b0ac0aff7db41",
+          "elevation": 7.112670258476658,
+          "absoluteEye": 8.73267025847666
+        }
+      ]
+    }
+  }
+}

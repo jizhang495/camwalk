@@ -1,0 +1,61 @@
+{
+  "id": "commons-191872283",
+  "url": "https://commons.wikimedia.org/wiki/File:Path_along_Long_Road_-_geograph.org.uk_-_8292175.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292175"
+  ],
+  "page": 191872283,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b78a368977ad4a51de15268470e3d1fe6aeb5b383716ff21cd81f2ec92b4fe00",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Path_along_Long_Road_-_geograph.org.uk_-_8292175.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-path": {
+      "name": "Separate path, westwards along Long Road",
+      "targets": [
+        "w1134821399",
+        "w171273436"
+      ],
+      "context": [
+        "w171641696",
+        "w171641697",
+        "w171641700",
+        "w171641699",
+        "w565064573"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Centre of the northern path near the old drive. Matched the path and road vanishing points, the lamp and the large tree at the verge. The houses behind the hedges are almost entirely screened. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [324,2632.04],
+        "view": [313.08082662764804,2633.371034509139],
+        "heading": 263.05,
+        "pitch": 0.0183,
+        "vfov": 56.44,
+        "zoom": 1.4298600910314523,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.870498921871185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d64023e66e5cfd9b309289a241cdbb7c770ca70549c4664526f46a79ede23d5",
+          "elevation": 9.250498921871184,
+          "absoluteEye": 10.870498921871185
+        },
+        {
+          "version": "after",
+          "sha256": "1df5959ba9fdc75fca31dfa887143e0204b4e6a1388a7125d3f121c7f0cbab52",
+          "elevation": 9.250498921871184,
+          "absoluteEye": 10.870498921871185
+        }
+      ]
+    }
+  }
+}

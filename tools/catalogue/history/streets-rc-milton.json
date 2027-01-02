@@ -1,0 +1,18 @@
+{
+  "batch": "streets-rc-milton",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "14ce691cef783d396c8c0589aa0c16aed1a0ac58",
+      "timestamp": "2027-01-02T00:32:10.909Z",
+      "round": "3af0b50418fc1fd26d45d791b6ebf0b0b990a0e8bfbf89b66f9fe97fcfcbe3d3"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "c1acde8cb479fb7616fba49de7692683df4c225a",
+      "timestamp": "2027-01-02T00:37:50.804Z",
+      "round": "7230b6a8851997821648ce7d3d0d6fe3a843e4b490efc667447dcac36c155ce1"
+    }
+  }
+}

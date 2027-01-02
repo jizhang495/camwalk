@@ -1,0 +1,57 @@
+{
+  "id": "geograph-1994255",
+  "url": "https://commons.wikimedia.org/wiki/File:Entrance_to_Cambridge_Business_Park_-_geograph.org.uk_-_1994255.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1994255"
+  ],
+  "photographer": "Sandy B",
+  "date": "2010-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "78e33bdd03f430ca0e13057c867e716d258fe3fc28425373181904ca437c0f3a",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rc-milton/mrp-entry-fit": {
+      "name": "Cambridge Business Park · approach from Milton Road",
+      "targets": [
+        "w993676860",
+        "w366933816",
+        "w70520874"
+      ],
+      "context": [
+        "w62319111",
+        "w366933815"
+      ],
+      "cameraBlock": "B126",
+      "fit": "estimated",
+      "note": "Sandy B, August 2010. Older view of the turn lane towards the security lodge. Match the canopy, island and kerb. Widened paths and newer crossing equipment have priority where later evidence differs. Source credit Sandy B · Entrance to Cambridge Business Park · Geograph 1994255 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2210.105,-2972.594],
+        "view": [2208.58436293018,-2961.699613238833],
+        "heading": 187.946,
+        "pitch": 0.03,
+        "vfov": 28.745,
+        "zoom": 2.9945073542869016,
+        "viewSize": [1100,825],
+        "eyeHeight": 1.7955094029307341,
+        "eyeY": 5.043
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83be19c27e1c3c8935ed6cffe161d925f14ae1053b6270446844a36c7545ef7d",
+          "elevation": 3.247490597069266,
+          "absoluteEye": 5.043
+        },
+        {
+          "version": "after",
+          "sha256": "3015b5b624d01dc074e936b66ee83cbb85ab9539df799b95cda061fb6276d3eb",
+          "elevation": 3.247490597069266,
+          "absoluteEye": 5.043
+        }
+      ]
+    }
+  }
+}

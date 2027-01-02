@@ -2100,7 +2100,7 @@
     "type": "Feature",
     "id": "B340",
     "properties": {
-      "photoViews": ["geograph-7052722#streets-cf/trailbend","geograph-7052722#streets-cf/trailbend-4x"],
+      "photoViews": ["commons-148468103#streets-rd-east/nrb-globe","commons-148468106#streets-rd-east/nrb-mill","commons-148468106#streets-rd-east/nrb-paper","geograph-6351755#streets-rd-east/nrb-round","geograph-6351755#streets-rd-east/nrb-toll","geograph-7052722#streets-cf/trailbend","geograph-7052722#streets-cf/trailbend-4x"],
       "name": "Beadle Trading Estate",
       "category": "residential",
       "buildings": {
@@ -2783,7 +2783,7 @@
     "type": "Feature",
     "id": "B359",
     "properties": {
-      "photoViews": ["geograph-2800130#streets-ad/leper","geograph-2800130#streets-ad/leper-4x"],
+      "photoViews": ["commons-183349369#streets-rd-east/nrb-island","commons-183349369#streets-rd-east/nrb-rail","geograph-2800130#streets-ad/leper","geograph-2800130#streets-ad/leper-4x"],
       "name": "Barnwell Meadows Wildlife Site",
       "category": "green",
       "buildings": {
@@ -3810,7 +3810,7 @@
     "type": "Feature",
     "id": "B402",
     "properties": {
-      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-13412614#streets-qd-east/abq-post","commons-13412614#streets-qd-east/abq-post-lane"],
+      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-13412614#streets-qd-east/abq-post","commons-13412614#streets-qd-east/abq-post-lane","commons-13412614#streets-rd-east/nre-toucan","commons-152146398#streets-rd-east/nre-technopark","commons-154304273#streets-rd-east/nre-ditton","commons-154304273#streets-rd-east/nre-ditton-path","commons-188153071#streets-rd-east/nre-island","commons-188153071#streets-rd-east/nre-island-4x"],
       "name": "Cambridge Technopark",
       "category": "residential",
       "buildings": {

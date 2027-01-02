@@ -1,0 +1,96 @@
+{
+  "id": "geograph-5788369",
+  "url": "https://www.geograph.org.uk/photo/5788369",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/78/83/5788369_b2c14373.jpg"
+  ],
+  "photographer": "HelenK",
+  "date": "2018-05-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d65e9dc124f42c3cea8aec1b91ea14c52cddefe1e73176c13ea3439179d79494",
+  "width": 640,
+  "height": 403,
+  "views": {
+    "streets-ra-west/mdr-clerk": {
+      "name": "Clerk Maxwell Road looking east over the junction",
+      "targets": [
+        "w44143174"
+      ],
+      "context": [
+        "w3997919",
+        "w33721886",
+        "w923185430"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "At the western lip of the junction looking across the road mouth. Check refuge, trunk spacing and kerbs against the 2018 photograph. The sign in the reference stands on the far side of the mouth. The earlier game study already includes a sign on the near side and two refuge markers. Source credit The end of Clerk Maxwell Road, HelenK, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1507.36,-917.85],
+        "view": [-1497.5157220223775,-912.9418240557922],
+        "heading": 116.5,
+        "pitch": -0.151,
+        "vfov": 46.3,
+        "zoom": 1.794631630024997,
+        "viewSize": [1200,756],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.356807681877083
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dfa6d6a40abd0bb810f74c83c84badb9fb37a0450d329559e958cf5e3c34e30",
+          "elevation": 12.736807681877082,
+          "absoluteEye": 14.356807681877083
+        },
+        {
+          "version": "after",
+          "sha256": "50f57e03da7a5a19ecfdd2558c5d24f149afcc025e59491a0b0ad4468502306e",
+          "elevation": 12.739793437081687,
+          "absoluteEye": 14.356807681877083
+        }
+      ]
+    },
+    "streets-ra-west/mdr-rise": {
+      "name": "Clerk Maxwell Road, reverse crossing control",
+      "targets": [
+        "w44143174"
+      ],
+      "role": "support",
+      "context": [
+        "w1453868082",
+        "w4195852"
+      ],
+      "cameraBlock": "B449",
+      "status": "Detail control",
+      "note": "Reverse control only, west towards Observatory Drive from the same position. Confirm whether the second refuge at w1453868082 exists and check the transition to the divided junction. Source photograph is looking east and does not show this reverse view. Source credit The end of Clerk Maxwell Road, HelenK, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1507.36,-917.85],
+        "view": [-1517.5875413447707,-921.8993700795315],
+        "heading": 291.6,
+        "pitch": -0.023,
+        "vfov": 36.3,
+        "zoom": 2.340720711884258,
+        "viewSize": [1200,756],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.356807681877083
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64e6ea6ebb9115ce0aa663cf0e6e80ff235bd2cafc14c6d777bb7feedcb97798",
+          "elevation": 12.736807681877082,
+          "absoluteEye": 14.356807681877083
+        },
+        {
+          "version": "after",
+          "sha256": "998516bcb0fb5e06844236f38e5b3389ee5eeee3f12598f7861957167d12ef61",
+          "elevation": 12.739793437081687,
+          "absoluteEye": 14.356807681877083
+        }
+      ]
+    }
+  }
+}

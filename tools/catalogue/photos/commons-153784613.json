@@ -1,0 +1,60 @@
+{
+  "id": "commons-153784613",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_at_the_junction_of_Hurst_Park_Avenue_-_geograph.org.uk_-_6835260.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6835260"
+  ],
+  "page": 153784613,
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "82e57a7d64ff41839c2d4523d9dc64a088c9e87467d6b8dc03f1bc1db445fa03",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Milton_Road_at_the_junction_of_Hurst_Park_Avenue_-_geograph.org.uk_-_6835260.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-rc-milton/mrs-hurst": {
+      "name": "Hurst Park Avenue from Milton Road",
+      "targets": [
+        "w43341810",
+        "w4075970",
+        "w1113776310",
+        "w1328155619"
+      ],
+      "context": [
+        "w27117958",
+        "w191235193"
+      ],
+      "cameraBlock": "B323",
+      "fit": "estimated",
+      "note": "Fit to the two flat-roofed blocks and the avenue. The 2021 kerbs predate the raised crossing and separate cycle tracks. Use current mapped crossings for the ground. Source credit David Howard · Milton Road at the junction of Hurst Park Avenue · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [900.41,-1611.94],
+        "view": [889.7166258374567,-1614.5190984897542],
+        "heading": 283.56,
+        "pitch": 0.014,
+        "vfov": 42.8,
+        "zoom": 1.957987697471682,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.653129461005086
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fda16531361e49b66763f2b40ef62c89a725131c09fe9b519d3720e27d77fbfc",
+          "elevation": 5.033129461005086,
+          "absoluteEye": 6.653129461005086
+        },
+        {
+          "version": "after",
+          "sha256": "ee35c192884677c9dcbaa25458ce50c1f0919f83d914016993421d0a22daf664",
+          "elevation": 4.954985888600353,
+          "absoluteEye": 6.653129461005086
+        }
+      ]
+    }
+  }
+}

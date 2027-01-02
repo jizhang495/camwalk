@@ -1,0 +1,107 @@
+{
+  "id": "commons-114976341",
+  "url": "https://commons.wikimedia.org/wiki/File:Farm_buildings_by_Huntingdon_Road_-_geograph.org.uk_-_3185413.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3185413"
+  ],
+  "page": 114976341,
+  "photographer": "Hugh Venables",
+  "date": "2012-10-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "604d58959222428f53d60e063811632c39283592754564d423763971a15f0c09",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Farm_buildings_by_Huntingdon_Road_-_geograph.org.uk_-_3185413.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-ra-west/hrl-farm": {
+      "name": "Farm drive from the north footway",
+      "targets": [
+        "w103805134",
+        "w103805125",
+        "w822294667"
+      ],
+      "context": [
+        "w4195894",
+        "w656852421",
+        "w155194977",
+        "w500946414",
+        "w500946415"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Fit the private drive, low island, paired cottages and first gable with the 12.845 mm EXIF focal length. The 2012 scene predates the widened cycleway, while the former university facilities are disused in the 2025 Eddington surveys. Check the current crossing position separately. Source credit Hugh Venables · Geograph 3185413 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2647.354,-2911.282],
+        "view": [-2654.216675563803,-2902.685274803393],
+        "heading": 218.6,
+        "pitch": -0.017,
+        "vfov": 24.98,
+        "zoom": 3.46404942593749,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.238361592285194
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd2ac22c3c488cb517bbf27e0135e0673b2ff790a1fdd72f647fd9e6a842ae20",
+          "elevation": 11.618361592285193,
+          "absoluteEye": 13.238361592285194
+        },
+        {
+          "version": "after",
+          "sha256": "290f52f575ad68561bd058b391cb57866ebe07359f31183fb7d9256ab5ac77df",
+          "elevation": 11.549909449458116,
+          "absoluteEye": 13.238361592285194
+        }
+      ]
+    },
+    "streets-ra-west/hrl-farm-4x": {
+      "name": "Farm drive and the line to the former research station",
+      "targets": [
+        "w103805134",
+        "w103805125",
+        "w822294667"
+      ],
+      "role": "support",
+      "context": [
+        "w4195894",
+        "w656852421",
+        "w155194977",
+        "w500946414",
+        "w500946415"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "4× inspection of the driveway gap and route into the research station. Historic context, not evidence for current signs. Source credit Hugh Venables · Geograph 3185413 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2647.354,-2911.282],
+        "view": [-2654.216675563803,-2902.685274803393],
+        "heading": 218.6,
+        "pitch": -0.017,
+        "vfov": 6.34,
+        "zoom": 13.854804160891645,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.238361592285194
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4d150223efa5d918b6aaee6d9dc0985d30d89002232e254f3e1b549ca286e65d",
+          "elevation": 11.618361592285193,
+          "absoluteEye": 13.238361592285194
+        },
+        {
+          "version": "after",
+          "sha256": "c91d3f27013ead3482535b566888f8d36c03d39852397b6f20f98ece1743095d",
+          "elevation": 11.549909449458116,
+          "absoluteEye": 13.238361592285194
+        }
+      ]
+    }
+  }
+}

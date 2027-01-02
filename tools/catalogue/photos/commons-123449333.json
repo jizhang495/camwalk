@@ -1,0 +1,59 @@
+{
+  "id": "commons-123449333",
+  "url": "https://commons.wikimedia.org/wiki/File:Rutherford_Road_-_Long_Road_-_geograph.org.uk_-_3854376.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3854376"
+  ],
+  "page": 123449333,
+  "photographer": "Fernweh",
+  "date": "2014-01-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "896fd05aac2b7cee4e67a494ce596ffbf5e67c63b6149fa358d73026f7d59456",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/Rutherford_Road_-_Long_Road_-_geograph.org.uk_-_3854376.jpg",
+  "width": 4912,
+  "height": 3264,
+  "views": {
+    "streets-re-south/lrw-rutherford": {
+      "name": "Long Road at the entrance to Rutherford Road",
+      "targets": [
+        "w565064570",
+        "w171642006",
+        "w1134821399"
+      ],
+      "context": [
+        "w459241873",
+        "w4040882",
+        "w171642235"
+      ],
+      "fit": "estimated",
+      "note": "Earlier view from south of Long Road. Matched to the corner house, eastern gable, low wall and junction. Use the current road markings and tree positions where better evidence is available. Source credit Fernweh · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [497.36,2680.48],
+        "view": [493.3642364647973,2670.231396496559],
+        "heading": 338.7,
+        "pitch": 0.023,
+        "vfov": 29.1,
+        "zoom": 2.9563878219356403,
+        "viewSize": [1204,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.97425051212311
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fce4fde2debf980887b15a9a334d7d5b38ae78ff42448e241aadb23056bf016e",
+          "elevation": 7.354250512123109,
+          "absoluteEye": 8.97425051212311
+        },
+        {
+          "version": "after",
+          "sha256": "9809ef84ae7f733b31587178f295e4d4df0622072450cd1bc1866017534e59e6",
+          "elevation": 7.354250512123109,
+          "absoluteEye": 8.97425051212311
+        }
+      ]
+    }
+  }
+}

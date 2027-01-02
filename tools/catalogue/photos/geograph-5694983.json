@@ -1,0 +1,60 @@
+{
+  "id": "geograph-5694983",
+  "url": "https://www.geograph.org.uk/photo/5694983",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Footpath_off_Histon_Road,_Arbury_-_geograph.org.uk_-_5694983.jpg"
+  ],
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0a055de77834f50221699697a74a723e88ae87b96dd166525627616108e085b9",
+  "download": "https://s0.geograph.org.uk/geophotos/05/69/49/5694983_cb601520.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/hhr-hazel-footway": {
+      "name": "Through the green off Histon Road to the north Hazelwood court",
+      "targets": [
+        "w891095810",
+        "w891095823",
+        "w891095797"
+      ],
+      "context": [
+        "w891095813",
+        "w891095832",
+        "w891095794",
+        "w971155027"
+      ],
+      "cameraBlock": "B115",
+      "fit": "estimated",
+      "note": "Follow the diagonal walk to the turn beside the perforated enclosure. Match the single windows and low ridge on the stepped gable across the grass. The estate repeats the same gable in two courts. The photographer's grid reference points to the southern one, but there the line of sight crosses a road, railing and zone sign. The north court fits the path, enclosure and gable edges. Source credit Richard Vince · Footpath off Histon Road, Arbury · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-378.33,-2747.08],
+        "view": [-370.6611838685998,-2754.9660166841554],
+        "heading": 44.2,
+        "pitch": 0.02484,
+        "vfov": 40.69,
+        "zoom": 2.069358054177205,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.9278496730327621,
+        "eyeY": 9.42
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a9d7b657fbb14532c35daca8b8ea95bcb73abd85c74abeeac3cf3ed40a760fd0",
+          "elevation": 7.492150326967238,
+          "absoluteEye": 9.42
+        },
+        {
+          "version": "after",
+          "sha256": "4651efcb111f6296df6e10eb211b8e4f27c96d108bf4b01d0e2fe289e8f0ab52",
+          "elevation": 7.492150326967238,
+          "absoluteEye": 9.42
+        }
+      ]
+    }
+  }
+}

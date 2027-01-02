@@ -1,0 +1,58 @@
+{
+  "id": "geograph-5134785",
+  "url": "https://commons.wikimedia.org/wiki/File:Parisian_House_-_geograph.org.uk_-_5134785.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5134785"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5f85d1695879f2d86f8e000736b5a0269423f753e496f2dc622ebbef39297504",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Parisian_House_-_geograph.org.uk_-_5134785.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rc-milton/mrc-parisian-house": {
+      "name": "Parisian House, Milton Road",
+      "targets": [
+        "w171882992"
+      ],
+      "context": [
+        "w171883057",
+        "w171883030",
+        "w574888169",
+        "w53162390"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The Geograph grid point is about 26 m southwest of this fit. The high gabled front and adjoining lower pair correspond to the EA roof heights and ridge directions. Match the front corners, gable tip and returned side wall. The 2016 photograph predates the current public paths. Source credit N Chadwick · Parisian House · Geograph 5134785 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1358.14,-2114.16],
+        "view": [1347.7029700335293,-2117.6339610646905],
+        "heading": 288.41,
+        "pitch": 0.184,
+        "vfov": 43.02,
+        "zoom": 1.946976457744881,
+        "viewSize": [1088,724],
+        "eyeHeight": 1.62,
+        "eyeY": 7.151622667908672
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef34ff32b165148b812e569520adf701e1eab934b59c834ff1b3e2aa414defc6",
+          "elevation": 5.531622667908672,
+          "absoluteEye": 7.151622667908672
+        },
+        {
+          "version": "after",
+          "sha256": "a1c05a911a9c4ff62cd26ee34cb7d6a929ea30039f79b7a354c21beb91e6c07c",
+          "elevation": 5.531622667908672,
+          "absoluteEye": 7.151622667908672
+        }
+      ]
+    }
+  }
+}

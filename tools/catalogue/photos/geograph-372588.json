@@ -1,0 +1,54 @@
+{
+  "id": "geograph-372588",
+  "url": "https://www.geograph.org.uk/photo/372588",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/37/25/372588_9205c373.jpg"
+  ],
+  "photographer": "Mark Hurn",
+  "date": "2007-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5212f9fc7943a403906c16b6d3e10e0a9b5b35b3999218fba702bdd91131c565",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/mdr-pillar": {
+      "name": "Observatory Drive, Victorian pillar box and University entrance sign",
+      "targets": [
+        "w4195852"
+      ],
+      "context": [
+        "w44143174"
+      ],
+      "cameraBlock": "G052",
+      "fit": "estimated",
+      "note": "North from the Observatory Drive apron, with the post box near the right edge. Refine the coarse 100 m grid location from VR pillar box CB3 123, recorded in the December mapping, and the brick sign wall. The plate style, white markings and tree growth may have changed since March 2007. Source credit Victorian pillar box on Madingley Road, Mark Hurn, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1513.49,-935.16],
+        "view": [-1510.7878965168834,-945.8229562864399],
+        "heading": 14.22,
+        "pitch": -0.262,
+        "vfov": 47.4,
+        "zoom": 1.748019669614039,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.814360482692713
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7234c394189adabaa8941a6a82bf5e54790a6adaff18d207107f88ca9c0c8bc2",
+          "elevation": 13.194360482692712,
+          "absoluteEye": 14.814360482692713
+        },
+        {
+          "version": "after",
+          "sha256": "001a7c630b5a9edb3269cda96695ae1bcd6aa360fe98cf7eec730370a6598dfd",
+          "elevation": 13.194360482692712,
+          "absoluteEye": 14.814360482692713
+        }
+      ]
+    }
+  }
+}

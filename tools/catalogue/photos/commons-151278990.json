@@ -1,0 +1,61 @@
+{
+  "id": "commons-151278990",
+  "url": "https://commons.wikimedia.org/wiki/File:New_zebra_crossing_on_Queen_Edith%27s_Way,_Cambridge_-_geograph.org.uk_-_6564545.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6564545"
+  ],
+  "page": 151278990,
+  "photographer": "David Howard",
+  "date": "2020-08-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "59755f177a0b88d089a9b10b6169943c1b96d7e29b267b856632951202317b33",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3a/New_zebra_crossing_on_Queen_Edith%27s_Way%2C_Cambridge_-_geograph.org.uk_-_6564545.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-re-south/mws-zebra": {
+      "name": "Queen Edith’s Way west arm parallel crossings",
+      "targets": [
+        "w833581034",
+        "w834776085",
+        "w1292054827",
+        "w832691534"
+      ],
+      "context": [
+        "w521543293",
+        "w832780898",
+        "w3904050"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Estimated from the crossing alignment and houses across Fendon Road. The published geotag falls away from the zebra. The 2020 photograph documents the surfacing just after opening. Source credit David Howard, New zebra crossing on Queen Edith's Way, Cambridge, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2116.94,2746.75],
+        "view": [2122.58895377264,2756.1887139629603],
+        "heading": 149.1,
+        "pitch": -0.061,
+        "vfov": 43.3,
+        "zoom": 1.9331163425216762,
+        "viewSize": [1120,747],
+        "eyeHeight": 1.62,
+        "eyeY": 6.120980742892929
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3229a8918fcc8ec17a3950e7ea0c53ad2247b55ee937f44a8db119d7bb08fc77",
+          "elevation": 4.500980742892929,
+          "absoluteEye": 6.120980742892929
+        },
+        {
+          "version": "after",
+          "sha256": "cec3e746f317978fcc28e3f6fa0985652c8f37f4ead9142013e7c106c1bf4ed9",
+          "elevation": 4.4326226297020925,
+          "absoluteEye": 6.120980742892929
+        }
+      ]
+    }
+  }
+}

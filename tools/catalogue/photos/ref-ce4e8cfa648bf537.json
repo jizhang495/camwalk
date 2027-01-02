@@ -1,0 +1,48 @@
+{
+  "id": "ref-ce4e8cfa648bf537",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P6033258o.html",
+  "date": "2023-06-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d101982c461dda9d4e9ce29cb3f44ab1ecc9523dae5a4e54d19d424f28e93d77",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-rb-arbury/arw-meadows": {
+      "name": "Meadows Community Centre from the school side of Arbury Road",
+      "targets": [
+        "w1186889586",
+        "w1186889587"
+      ],
+      "cameraBlock": "B060",
+      "fit": "estimated",
+      "note": "Corner and parapet fit from the north-east pavement. The new building opened in 2023. Compare tall dark windows, brick bands, lettering, the small trees and zebra beacon. The housing beyond was still under construction. Source credit Cambridge 2000 · Arbury Road, Meadows Community Centre · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [153.271175,-2971.408039],
+        "view": [142.52696327158503,-2969.0496678809877],
+        "heading": 257.619825,
+        "pitch": 0.157766,
+        "rollDeg": -1.312793,
+        "vfov": 45.899583,
+        "zoom": 1.8121225344158245,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 8.705377797412932
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d61b4421dbf8ce96a3adf73c20451c382d61deac020b83c5494f1204fafc3f30",
+          "elevation": 7.085377797412933,
+          "absoluteEye": 8.705377797412932
+        },
+        {
+          "version": "after",
+          "sha256": "eb0be58c3bf115044c20ed298a5157c7e8d3bbb8614c8a10437c000ee04f02be",
+          "elevation": 7.085377797412933,
+          "absoluteEye": 8.705377797412932
+        }
+      ]
+    }
+  }
+}

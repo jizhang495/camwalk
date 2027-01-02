@@ -1,0 +1,57 @@
+{
+  "id": "commons-150405997",
+  "url": "https://commons.wikimedia.org/wiki/File:Sign_for_Cut_Throat_Lane_-_geograph.org.uk_-_6488797.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6488797"
+  ],
+  "page": 150405997,
+  "photographer": "Tiger",
+  "date": "2020-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c9a6f375e62483a29df427591962ddff9d13f7cb5503ce0d69ed86a08711080c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Sign_for_Cut_Throat_Lane_-_geograph.org.uk_-_6488797.jpg/960px-Sign_for_Cut_Throat_Lane_-_geograph.org.uk_-_6488797.jpg",
+  "width": 960,
+  "height": 643,
+  "views": {
+    "streets-rd-east/nrb-lane": {
+      "name": "Cut Throat Lane plate at Newmarket Road",
+      "targets": [
+        "w3875548"
+      ],
+      "context": [
+        "w54202529",
+        "w169996633"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The camera faces the timber fence at the end of Cut Throat Lane. Estimate the sign position and framing from the picket spacing and pavement edge. Screened drive kept private. Source credit Tiger · Geograph 6488797 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2647.726,-995.33],
+        "view": [2636.7541513877595,-996.1164718876596],
+        "heading": 274.1,
+        "pitch": -0.365,
+        "vfov": 33.67,
+        "zoom": 2.5359100013840394,
+        "viewSize": [1160,777],
+        "eyeHeight": 1.62,
+        "eyeY": 7.547478044629101
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "612b81e03d9a0de425f748d2d7668a6abb2728154c0e077f027be2dd1082127a",
+          "elevation": 5.927478044629101,
+          "absoluteEye": 7.547478044629101
+        },
+        {
+          "version": "after",
+          "sha256": "2399bc12b9a36ea83153ad1ce3608e3ce08c0647b270976cc0afb0cf4ccf7a3e",
+          "elevation": 5.927478044629101,
+          "absoluteEye": 7.547478044629101
+        }
+      ]
+    }
+  }
+}
