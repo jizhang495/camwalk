@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Mill Cottages · east return",
+      "address": "127 Long Road, Cambridge",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets/streets_longroad_west/",
+      "windows": "A low dormer and ground-floor casement face the road. A second pair of lights and a green door under a tiled hood face the side drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292185.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292185, CC BY-SA 2.0. The four visible front doors, stepped eastern entrance, three chimney stacks, shutters, timber pole and bins are particularly clear."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/LongRoad_MillCottages_2018-352x257-1.jpg",
+      "photographer": "Howard Slatter",
+      "description": "Trumpington Local History Group, 2018. View across Long Road from the east. The exact date is unknown."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/hwbb4mep/suburbs-and-approaches-long-road.pdf#page=27",
+      "description": "Cambridge City Council, Suburbs and Approaches, Long Road, PDF pages 27 and 28. Five original doors, an additional entrance at 127A, half hips, dormers, shutters, gravel drives and bicycle storage."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite surface and terrain models, TL4055. The main roof rises to about 5.3 m with a break near 4.8 m."
+    }
+  ],
+  "issues": [
+    "The former separate hipped roofs hid the continuous low mansard and five dormers. The 2026 photograph shows four green doors facing Long Road although the older survey mentions five. The newer view determines their arrangement.",
+    "The map combines the eastern end in one footprint. The setback of 127A, depth of the tiled hood, rear additions and bin positions are estimates. Both entrances remain private."
+  ]
+}
