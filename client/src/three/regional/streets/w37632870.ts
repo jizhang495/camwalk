@@ -143,7 +143,8 @@ export default {
             stack: 'middle',
             porch: 'recess',
             paving: 'gravel',
-            drive: 'full',
+            garden: 'open',
+            drive: 'front',
             paint: '#9c332b',
             fences: [
               ['hedge', [0.05, -9.43], [2.23, -9.46], 1.39],

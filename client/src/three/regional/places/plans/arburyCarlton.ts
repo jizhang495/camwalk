@@ -80,9 +80,10 @@ export const cars = parkedRow(street, right, [
   [83.6, 3, true, 'saloon'],
   [90.5, 0, false, 'hatch'],
   [116.9, 1, true, 'estate'],
-  [155.1, 5, true, 'hatch'],
-  [171.6, 0, true, 'estate'],
-  [178.2, 6, true, 'saloon'],
+  // Park between the paired paths to the five houses opposite Arbury Lodge.
+  [158.7, 5, true, 'hatch'],
+  [169.3, 0, true, 'estate'],
+  [181.1, 6, true, 'saloon'],
   [226.7, 2, false, 'hatch'],
   [253, 4, true, 'saloon'],
   [369.5, 5, true, 'hatch'],
@@ -104,7 +105,7 @@ export const lamps = [
   ...posts(1, [222.9], 1.86),
 ]
 export const plates = [...posts(1, [13.5, 321.4, 367, 438.5]), ...posts(1, [194.3, 242.4], 1.86)]
-export const poles = [behind(street, left, 288.9, 2.18), behind(street, left, 435.7, 1.97)]
+export const poles = [behind(street, left, 291.4, 2.18), behind(street, left, 435.7, 1.97)]
 
 // The white gabled garage, rendered wall and dark boards in Geograph
 // 7053179, 2021. Leave the w4047745 cycle path west of the gateposts.
