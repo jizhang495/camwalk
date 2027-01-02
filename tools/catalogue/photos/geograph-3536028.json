@@ -1,0 +1,52 @@
+{
+  "id": "geograph-3536028",
+  "url": "https://www.geograph.org.uk/photo/3536028",
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fed73a276eb5fbd927a87cc09032d0881763d62f8abdcccb47db09eb912e3d2a",
+  "download": "https://s0.geograph.org.uk/geophotos/03/53/60/3536028_21f57b98.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qa-huntingdon/how-court": {
+      "name": "King’s Court corner, Huntingdon Road",
+      "targets": [
+        "w155192065",
+        "w155192063",
+        "w1032682148",
+        "w1032682150"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Match the chamfered brick corner, two projecting clad bays, front cross-gable and the red crossing. Approximate lens and position from the verge. The photograph predates the protected cycle lane. Source credit Stanley Howe · King’s Court residential flats · Geograph 3536028 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1523.4,-1979.1],
+        "view": [-1523.204184401418,-1990.0982569642354],
+        "heading": 1.02,
+        "pitch": -0.0177,
+        "vfov": 38.8,
+        "zoom": 2.178943084074767,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.08000294208527
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ded5e90a8287c71544168d958b8db0e523d2b69c59acbc961d05f7713f27ec7",
+          "elevation": 18.460002942085268,
+          "absoluteEye": 20.08000294208527
+        },
+        {
+          "version": "after",
+          "sha256": "0e6dbf8699eba63dff3eeac51ae0bd508e8099c0808cab55d68305a17a6bbb0e",
+          "elevation": 18.460002942085268,
+          "absoluteEye": 20.08000294208527
+        }
+      ]
+    }
+  }
+}

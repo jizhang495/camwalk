@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The inner wing faces a paved path and grass court behind the first row. The height survey gives the steps in the roof. The shared entrance, rear windows and colours are inferred from the neighbouring wing."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6659047",
+      "date": "2019-09-23",
+      "photographer": "N Chadwick",
+      "description": "Along Hazelwood Close. Brick ranges to either side of the green verge, low post and rail edging and the approach to the hump."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5936237",
+      "date": "2018-05-28",
+      "photographer": "N Chadwick",
+      "description": "Oblique view along the northern blocks, showing the stepped frontage, tiled roof, windows and planting on the green."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

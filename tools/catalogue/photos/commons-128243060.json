@@ -1,0 +1,56 @@
+{
+  "id": "commons-128243060",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Road_-_geograph.org.uk_-_4350461.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4350461"
+  ],
+  "page": 128243060,
+  "photographer": "Hugh Venables",
+  "date": "2014-12-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cfdeaad9210c93acafc1d3470a45c900f85c303d2de58288b059b50868979d15",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-qb-madingley/chu-verge-fit": {
+      "name": "Madingley Road · the verge and Wilberforce Road approach",
+      "targets": [
+        "w33721886"
+      ],
+      "context": [
+        "r1999562",
+        "w169842506"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "West from the straighter section. Align the cycle path, tree row, backs of road signs and 31 Madingley Road. The 2024 photograph shows the newer short lamp heads and changes in vegetation. Trees in the game are in leaf. Source credit Hugh Venables · Madingley Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1035.7,-830.64],
+        "view": [-1046.1442829172317,-834.0920941969799],
+        "heading": 288.29,
+        "pitch": 0.03,
+        "vfov": 56.55,
+        "zoom": 1.4265717083891607,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.777281007766721
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8723ecec857aa7ad155e9f99d8ef2c4b2fc44e9c5a25db81604d8725b531a047",
+          "elevation": 8.15728100776672,
+          "absoluteEye": 9.777281007766721
+        },
+        {
+          "version": "after",
+          "sha256": "01960ff5d15c28467509e6aa04d13341829b32cfa531e83cc9d9a6d3882868b1",
+          "elevation": 8.15728100776672,
+          "absoluteEye": 9.777281007766721
+        }
+      ]
+    }
+  }
+}

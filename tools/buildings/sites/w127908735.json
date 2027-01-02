@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "North half of the tile-hung corner pair",
+      "address": "1 King’s Hedges Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Suburban_house_-_Cambridge_-_geograph.org.uk_-_5505720.jpg",
+      "windows": "Upper tile hanging, white frames and a small ground-floor bay continue from 353. The northward view shows little of this frontage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 shows a shared hip rising to about eight metres and a much lower flat outbuilding on the neighbouring drive."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-september-2024",
+      "description": "The updated junction includes separate cycling routes and a rain garden at the south-west corner. Planting and kerb positions are estimates within the mapped crossings."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/cyclops-junction-marks-significant-step-forward-for-safer-and-better-journeys",
+      "description": "GCP records the completion of the junction and its two rain gardens in 2024. The road layout supersedes the older photograph."
+    }
+  ],
+  "issues": [
+    "A second generic roof and contrasting walls interrupted the shared hip. The adjoining end and surveyed roof fix the massing. The entrance, north wall, planting and window proportions are estimates.",
+    "The photograph by Mr Ignavy (20 February 2017, CC BY-SA 2.0) predates the new crossings. The present garden boundaries and surviving fittings are uncertain. The house stays private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

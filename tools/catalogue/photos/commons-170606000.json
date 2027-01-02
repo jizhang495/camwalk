@@ -1,0 +1,57 @@
+{
+  "id": "commons-170606000",
+  "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7947788.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7947788",
+    "https://upload.wikimedia.org/wikipedia/commons/c/cc/Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7947788.jpg"
+  ],
+  "page": 170606000,
+  "photographer": "Mr Ignavy",
+  "date": "2024-12-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0005888981d95c193c1bf16d3fb73b9328283e408c22d82c065ad7be31838863",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-qe-south/trq-nuffield-path": {
+      "name": "Nuffield Hospital, Newton Road pedestrian entrance",
+      "targets": [
+        "w672500309",
+        "w672500291"
+      ],
+      "context": [
+        "w4040839"
+      ],
+      "cameraBlock": "B761-S1",
+      "fit": "estimated",
+      "note": "The 2024 view locates the low chain, yellow lines and path opening relative to the square bay and drop in parapet height. Source credit Mr Ignavy, Nuffield Health - Cambridge (Geograph 7947788), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [428.65,1607.57],
+        "view": [422.97586169277366,1598.1464043767537],
+        "heading": 328.947,
+        "pitch": 0.0058,
+        "vfov": 45.784,
+        "zoom": 1.8172251988683221,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 6.490972331762311
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f0d4e8751b501721de54587897c2e0f652d411787fa93f4207f3b64235b7a825",
+          "elevation": 4.870972331762311,
+          "absoluteEye": 6.490972331762311
+        },
+        {
+          "version": "after",
+          "sha256": "19c0d4bd781c9e26a3bf01cc871a11142798eb0fecbb507bbae26a73341068f1",
+          "elevation": 4.870972331762311,
+          "absoluteEye": 6.490972331762311
+        }
+      ]
+    }
+  }
+}

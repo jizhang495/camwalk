@@ -157,9 +157,15 @@ export default {
       {
         front: 5,
         floors: 2,
-        eaves: 5.8,
+        eaves: 5.55,
         ridge: 7.1,
-        roof: 'hip',
+        // The ridge runs right through to the Oxford Road gable. The return
+        // dies into its slope. Geograph 8297952 and EA TL4055, 1 m DSM/DTM.
+        roof: 'gable',
+        bars: [
+          { edge: 5, deep: 9.45 },
+          { edge: 0, deep: 9.5, roof: 'hip', gableEnd: 'right' },
+        ],
         wall: 'brick:#a47b5d',
         frame: '#edeae1',
         slab: '#b4aea2',

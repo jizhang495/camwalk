@@ -1,0 +1,48 @@
+{
+  "id": "ref-0d57cb2815637e8e",
+  "url": "https://cdn.hotels.uk.com/image/189568/0780e638c6e5ae909d2c86f2e7517d8b/1920/600/c/92af2a8b8ed2638f33a4d43432c6fdc3.jpg",
+  "aliases": [
+    "https://sorrentohotel.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8aab9714c9e57aa6de19268b841067d378a893b8c93b7f737517b119511b240b",
+  "width": 1920,
+  "height": 600,
+  "views": {
+    "streets-qd-east/crq-hotel": {
+      "name": "Sorrento Hotel courtyard entrance",
+      "targets": [
+        "w172294635"
+      ],
+      "cameraBlock": "B765",
+      "fit": "estimated",
+      "note": "A close, wide crop to match the canvas arch, palm, urns, white projecting bays and pale boundary wall. Compare the 2021 westbound view for the entrance opening, pavement edge and right-hand terrace. Source credit Sorrento Hotel, Cambridge, entrance photograph. Photographer uncredited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1969.714,1810.496],
+        "view": [1967.108780393278,1821.1830403199742],
+        "heading": 193.7,
+        "pitch": 0.05,
+        "vfov": 21.23931,
+        "zoom": 4.092410711451061,
+        "viewSize": [1200,375],
+        "eyeHeight": 1.62,
+        "eyeY": 5.902141586606862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a94b187ad6a337f589d1a5477eb0b147cdbd79de878d471a7ed921ad4a53054d",
+          "elevation": 4.282141586606862,
+          "absoluteEye": 5.902141586606862
+        },
+        {
+          "version": "after",
+          "sha256": "daaae0a1fe3fd98641d6dd37fabe2af7ec173f807bfc2c476bc81c146bf7472b",
+          "elevation": 4.282141586606862,
+          "absoluteEye": 5.902141586606862
+        }
+      ]
+    }
+  }
+}

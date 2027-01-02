@@ -1,0 +1,59 @@
+{
+  "id": "commons-191872288",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_along_Long_Road_-_geograph.org.uk_-_8292176.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292176"
+  ],
+  "page": 191872288,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "01e41cb71a2d3882ebfef4d1797ca2c745db50aa16db79fea68a5b240f5f0e32",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/60/Houses_along_Long_Road_-_geograph.org.uk_-_8292176.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-lawn": {
+      "name": "Lawn and shrubs behind the low Long Road wall",
+      "targets": [
+        "w1134821399",
+        "w171273436"
+      ],
+      "context": [
+        "w171641696",
+        "w171641698",
+        "w171641697"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Estimated from the corner and return of the low buff wall and the visible ridges. Dense shrubs hide most of the houses and the precise plot division is uncertain. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [335.9,2634.1],
+        "view": [332.06570747946,2623.789898115589],
+        "heading": 339.6,
+        "pitch": 0.0119,
+        "vfov": 56.27,
+        "zoom": 1.4349653429339448,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.634998258352283
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a44d2f0244cc9ac8967fde02537aa743fafeb353ae826a5065b8cd329a151e65",
+          "elevation": 9.014998258352282,
+          "absoluteEye": 10.634998258352283
+        },
+        {
+          "version": "after",
+          "sha256": "d08e9f20c9ca804884cfc855c5d92f1e2a8a36a1debf7373c0a886d35b51c356",
+          "elevation": 9.014998258352282,
+          "absoluteEye": 10.634998258352283
+        }
+      ]
+    }
+  }
+}

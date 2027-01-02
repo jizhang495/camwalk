@@ -1,0 +1,53 @@
+{
+  "id": "geograph-6754197",
+  "url": "https://www.geograph.org.uk/photo/6754197",
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3262754791afdfe92477554e74d7606b9f9b3d414ad3cb5f8db54522ac9f2f5c",
+  "download": "https://s0.geograph.org.uk/geophotos/06/75/41/6754197_8cb1c7da.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-rd-east/ger-signal": {
+      "name": "Green End Road looking towards Kendal Way",
+      "targets": [
+        "w49061987",
+        "w130125960",
+        "w876585876",
+        "w876585875",
+        "w876585874"
+      ],
+      "cameraBlock": "B195",
+      "fit": "estimated",
+      "note": "Look along the roadside hedge to the crossing lights. Align paired houses on the right and the painted cycle lane on the left. Long lens and footway location estimated from the curve. Source credit N Chadwick · Green End Rd · 1 December 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2131.65,-2203.5],
+        "view": [2128.3239312017454,-2193.0149026542776],
+        "heading": 197.6,
+        "pitch": -0.02926,
+        "vfov": 19.739,
+        "zoom": 4.41044611361982,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.62,
+        "eyeY": 4.466714504441193
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99b00da818ae98f5fbdab30beb484bb6625b391ae8d89bdc0d94a073fcd3323b",
+          "elevation": 2.8467145044411932,
+          "absoluteEye": 4.466714504441193
+        },
+        {
+          "version": "after",
+          "sha256": "0945879ec741472e52c5434578a57399a3973930f819f544eecfe4fc302393b3",
+          "elevation": 2.8467145044411932,
+          "absoluteEye": 4.466714504441193
+        }
+      ]
+    }
+  }
+}

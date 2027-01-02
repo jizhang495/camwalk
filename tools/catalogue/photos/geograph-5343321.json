@@ -1,0 +1,105 @@
+{
+  "id": "geograph-5343321",
+  "url": "https://www.geograph.org.uk/photo/5343321",
+  "photographer": "Ben Harris",
+  "date": "2017-04-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0d2ce359723dff3a73ef3cc939030ba7a4e81031bda1a0aaabec047f49d39053",
+  "download": "https://s0.geograph.org.uk/geophotos/05/34/33/5343321_78acd62f.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-qa-huntingdon/hbq-path": {
+      "name": "Huntingdon Road over the Girton interchange",
+      "targets": [
+        "w4162126",
+        "w4195895",
+        "w791135413"
+      ],
+      "context": [
+        "w779123967",
+        "w779123969",
+        "w4195894",
+        "w4195896",
+        "w656852421",
+        "w719356685"
+      ],
+      "cameraBlock": "G048",
+      "fit": "estimated",
+      "note": "Northwest from the shared path towards the divided highway and paired lamp columns. Fit the crest and rail vanishing point in daylight. The cycle route changed during the later A14 works, so retain current access and use the later roadside view for physical details. Both views use the surveyed deck height for the observer. The original path lay below that level. Source credit Ben Harris · Geograph 5343321 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2830.33,-3039.63],
+        "view": [-2837.503082442134,-3047.969477698174],
+        "heading": 319.3,
+        "pitch": 0.051,
+        "vfov": 36.97,
+        "zoom": 2.295295437797712,
+        "viewSize": [1280,856],
+        "eyeHeight": 6.638795018390397,
+        "eyeY": 16.315363293484427
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dc58011ca60b59a0b8625720b59575da861b6d872215859de031c0074427267",
+          "elevation": 9.67656827509403,
+          "absoluteEye": 16.315363293484427
+        },
+        {
+          "version": "after",
+          "sha256": "e45d057e31a9f045ccc18cbf38b8fc20f5071ed740246ef86be62836beaf878e",
+          "elevation": 14.695363293484426,
+          "absoluteEye": 16.315363293484427
+        }
+      ]
+    },
+    "streets-qa-huntingdon/hbq-path-4x": {
+      "name": "Huntingdon Road median and upper parapet",
+      "targets": [
+        "w4162126",
+        "w4195895",
+        "w791135413"
+      ],
+      "role": "support",
+      "context": [
+        "w779123967",
+        "w779123969",
+        "w4195894",
+        "w4195896",
+        "w656852421",
+        "w719356685"
+      ],
+      "cameraBlock": "G048",
+      "status": "Zoom control",
+      "note": "Four times closer from the same position to check the median, deck crest and side of the rail. Both views use the surveyed deck height for the observer. The original path lay below that level. Source credit Ben Harris · Geograph 5343321 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2830.33,-3039.63],
+        "view": [-2837.9435749125746,-3047.569362509082],
+        "heading": 316.2,
+        "pitch": -0.021,
+        "vfov": 9.555,
+        "zoom": 9.181090351212688,
+        "viewSize": [1280,856],
+        "eyeHeight": 6.638795018390397,
+        "eyeY": 16.315363293484427
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6fe46da7a2d937a8d652eca3a08261583027420e2f1ffd99bf29ec2edf073949",
+          "elevation": 9.67656827509403,
+          "absoluteEye": 16.315363293484427
+        },
+        {
+          "version": "after",
+          "sha256": "b3a78d89d8aa474a9170e29ab57e8f984165f7ab070f392719fd473e3b8cf6bc",
+          "elevation": 14.695363293484426,
+          "absoluteEye": 16.315363293484427
+        }
+      ]
+    }
+  }
+}

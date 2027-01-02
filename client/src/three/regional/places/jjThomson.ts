@@ -3,6 +3,7 @@ import { rng } from '../../../art/pixel'
 import { rigid, terrain, type Kit } from '../../kit'
 import { leafCard } from '../../plants'
 import { yawOf } from '../../streetPlan'
+import { cycle } from '../madingleyFurniture'
 import type { Place } from '../placePainters'
 import { along, cycleStand } from '../placeParts'
 import { grid } from '../rayDolbyPlan'
@@ -23,8 +24,7 @@ import { at, flags, frontLights, frontRuns, lamps, limes, shelters, type UV } fr
 // The paving, planting, hoops and light posts before the Ray Dolby Centre were seen in
 // two photographs of 2025. Their run north of the second crossing is an estimate.
 // https://www.concretecentre.com/Case-Studies/Ray-Dolby-Centre,-Cambridge.aspx
-// Lamp spacing, table lengths, lane arrows, drain positions and the surface of
-// the rebuilt east path north of William Gates are estimates.
+// Lamp spacing, table lengths, lane arrows and drain positions are estimates.
 // The road has no raised pavement beside it, so all of these levels stay
 // within 2 cm of the ground on which people walk.
 const road = -0.0185,
@@ -364,9 +364,25 @@ function paths(k: Kit) {
     path,
     tarmac
   )
-  band(k, [[4.7, -29.2], north, end], -2, 2, path, blocks)
+  band(k, [[4.7, -29.2], north], -2, 2, path, blocks)
+  // Reinstated red cycleway and the pale footway outside the new Whittle,
+  // seen in the completed building aerial and display-window photograph.
+  // https://grimshaw.global/projects/education-and-science/whittle-laboratory/
+  const lab: UV[] = [north, end]
+  band(k, lab, -3, -1.05, path, buff)
+  band(k, lab, -1.05, -0.94, path, edge)
+  band(k, lab, -0.94, 2, path, 'asphalt:#be8174')
+  for (let u = 82; u < 161; u += 3) box(k, u, -29.36 - (u - 79) * 0.0034, 1.08, 0.072, path + 0.005, white)
+  for (const [u, v, angle] of [
+    [159.2, -28.94, -0.255],
+    [159.2, -30.36, 2.887],
+  ]) {
+    const [x, z] = at([u, v])
+    terrain(k, () => cycle(k, x, z, angle))
+  }
   for (const s of [-1.6, 1.6]) band(k, [south, [-71, -28.72]], s, s + 0.1, path + 0.003, edge)
-  for (const s of [-2.1, 2]) band(k, [[-58, -28.75], ...eastPath.slice(2)], s, s + 0.1, path + 0.003, edge)
+  for (const s of [-2.1, 2]) band(k, [[-58, -28.75], ...eastPath.slice(2, -1)], s, s + 0.1, path + 0.003, edge)
+  for (const s of [-3.1, 2]) band(k, lab, s, s + 0.1, path + 0.003, edge)
 }
 
 function links(k: Kit) {
@@ -395,15 +411,14 @@ function links(k: Kit) {
   lay(k, [...a, [14.4, -31.4], [14.6, -45.8], [20, -45.8], [20.2, -31.4], ...b], path - 0.004, 'setts:#aaa297')
   const [c, d] = service
   lay(k, [...c, [76.2, -32.4], [81.2, -32.4], ...d], path - 0.004, tarmac)
-  // Paved path to the Whittle Laboratory, on its mapped line.
+  // The link now bends towards the west front, clear of the propulsion hall.
   band(
     k,
     [
       [110.4, -25],
       [111.5, -30],
       [111.3, -33.9],
-      [112, -50.9],
-      [110.6, -54.1],
+      [113.57, -36.47],
     ],
     -1.1,
     1.1,

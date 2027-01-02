@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "585 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+      "windows": "The stepped brown brick house to the left of the bungalows has a deep tiled hip, broad white front casements, narrow side windows and a recessed entrance in the east wing."
+    },
+    {
+      "name": "585 Newmarket Road",
+      "source": "https://democracy.cambridge.gov.uk/ieDecisionDetails.aspx?ID=4845",
+      "windows": "The council granted permission for demolition and three replacements on 5 December 2018. The decision does not establish that the work was carried out."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The stepped house is still visible in the 11 December 2019 Environment Agency survey on TL4555. Retain that footprint pending evidence of completed replacement buildings. The 2017 view omits the far end and rear."
+  ],
+  "photoViews": [
+    "commons-138108952#streets-qd-east/abq-bungalows"
+  ]
+}

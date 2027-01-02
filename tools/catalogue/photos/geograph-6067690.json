@@ -1,0 +1,54 @@
+{
+  "id": "geograph-6067690",
+  "url": "https://www.geograph.org.uk/photo/6067690",
+  "photographer": "Jim Barton",
+  "date": "2019-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4dd7510cfb7f82085aa218a520bd445b3dfa593ab81f17756560110552b34828",
+  "download": "https://s0.geograph.org.uk/geophotos/06/06/76/6067690_dce3cd3d.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/clm-verge": {
+      "name": "Clerk Maxwell Road, looking across to the Park and Cycle",
+      "targets": [
+        "w3997919",
+        "w521551274",
+        "w1453868083"
+      ],
+      "context": [
+        "w44143174"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "Fit the small signposted junction and the end of the east locker bank from the opposite footway on Madingley Road. Soft-verge levels, field of view, camera height and stem positions estimated. February leaf cover predates the current map. Source credit Jim Barton · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1486.15,-920.08],
+        "view": [-1493.94173821497,-912.3154127225346],
+        "heading": 225.1,
+        "pitch": 0.018,
+        "vfov": 20.2,
+        "zoom": 4.307749118548495,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.875321209603626
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6cc0126081de4d1814cf915c25a11b87fd7363558d6c1f5af71a5ea1e3aed6d",
+          "elevation": 13.255321209603625,
+          "absoluteEye": 14.875321209603626
+        },
+        {
+          "version": "after",
+          "sha256": "9f3c3286bf68ce3d27af1a383d728dec3458098bed4e1b6f638723b0c424b6dc",
+          "elevation": 13.255321209603625,
+          "absoluteEye": 14.875321209603626
+        }
+      ]
+    }
+  }
+}

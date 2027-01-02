@@ -1,0 +1,52 @@
+{
+  "id": "commons-111151595",
+  "url": "https://commons.wikimedia.org/wiki/File:35_Madingley_Road,_Cambridge.jpg",
+  "page": 111151595,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "8093fdb105a82977ddd7eb75c56c7b1dcf076cb2371b6337ba3927ebe4ffd6dd",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-qb-madingley/chu-house": {
+      "name": "35 Madingley Road · north front and canted bays",
+      "targets": [
+        "w169843788"
+      ],
+      "context": [
+        "w33721886"
+      ],
+      "cameraBlock": "B438",
+      "fit": "estimated",
+      "note": "From the gravel drive looking south. Align the two ends of the eaves, central pediment, two polygonal bays and the ground level. Distances and eye height are estimated from the known outline and 2019 EA survey. Source credit Smb1001 · 35 Madingley Road, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1160.15,-852.16],
+        "view": [-1160.5031939243997,-841.165671732581],
+        "heading": 181.84,
+        "pitch": 0.1737,
+        "vfov": 51.84,
+        "zoom": 1.5788447256079081,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.8301353407215188,
+        "eyeY": 10.16
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79f6e3b8f6f8579e86d8714d237f3992c81309431adba2a7895118059394971c",
+          "elevation": 8.329864659278481,
+          "absoluteEye": 10.16
+        },
+        {
+          "version": "after",
+          "sha256": "09920d16008da2b1332b538ece9905554b95005e8fcdc57d1f6e417b9837d11c",
+          "elevation": 8.329864659278481,
+          "absoluteEye": 10.16
+        }
+      ]
+    }
+  }
+}

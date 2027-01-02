@@ -1,0 +1,98 @@
+{
+  "id": "commons-14553185",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Orangery_-_geograph.org.uk_-_644073.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/644073"
+  ],
+  "page": 14553185,
+  "photographer": "Sebastian Ballard",
+  "date": "2007-12-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0142007632cfdf18215af22735c940f0c1fd1cb50d78e5e1bd0131984f4012a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/11/The_Orangery_-_geograph.org.uk_-_644073.jpg",
+  "width": 640,
+  "height": 485,
+  "views": {
+    "streets-re-south/lrw-orangery": {
+      "name": "The Orangery on Long Road, gate and balconies",
+      "targets": [
+        "w171561818",
+        "w941385313"
+      ],
+      "context": [
+        "w3986538",
+        "w4040874"
+      ],
+      "fit": "estimated",
+      "note": "Estimate the left and right cornices and gate from the opposite pavement. Earlier photograph, compare the standing block, carport and gate against current evidence. The gate line, surface and planting may have changed. Source credit Sebastian Ballard · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.82,2613.27],
+        "view": [6.570879653204464,2602.7608032194635],
+        "heading": 342.82,
+        "pitch": 0.0957,
+        "vfov": 36.41,
+        "zoom": 2.3331520598074973,
+        "viewSize": [1152,873],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.45637424111366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "119285ee8e2bb2ae8c27eda5b0b1862c666a44c7c53d79486669fb3039c82d6a",
+          "elevation": 12.83637424111366,
+          "absoluteEye": 14.45637424111366
+        },
+        {
+          "version": "after",
+          "sha256": "828918cdbecab5588b06f4ad2f3ff721e80eeffc7e68b0120e5ac43c1aaf9dc2",
+          "elevation": 12.83637424111366,
+          "absoluteEye": 14.45637424111366
+        }
+      ]
+    },
+    "streets-re-south/lrw-gates-walk": {
+      "name": "Orangery gates from the north side of Long Road",
+      "targets": [
+        "w171561818",
+        "w941385313"
+      ],
+      "role": "support",
+      "context": [
+        "w3986538",
+        "w4040874"
+      ],
+      "cameraBlock": "B791",
+      "status": "Walking control",
+      "note": "Inside the playable perimeter. Wider angle, closer to the gate and carport than Geograph 644073. Check passage and balcony visibility. Control only. Source credit Sebastian Ballard · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [9.24,2603.35],
+        "view": [5.459743359558226,2593.019963226958],
+        "heading": 339.9,
+        "pitch": 0.151,
+        "vfov": 59.9,
+        "zoom": 1.3317318610006341,
+        "viewSize": [1152,873],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.534718136191366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e48d8a597c901a2fe18a772e2821ed3e541b192c82affee369d12b23788a972",
+          "elevation": 12.914718136191365,
+          "absoluteEye": 14.534718136191366
+        },
+        {
+          "version": "after",
+          "sha256": "ce750bdd03889d55ed85d47529d81814766a7c4d53b52a8251ef5394e9a00775",
+          "elevation": 12.914718136191365,
+          "absoluteEye": 14.534718136191366
+        }
+      ]
+    }
+  }
+}

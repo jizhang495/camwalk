@@ -1,4 +1,30 @@
 import type { StreetStudy } from '../streetStudies'
+import type { HomeChange } from '../homeTypes'
+
+// The GCP walk-through towards the Westbrook Centre and the companion
+// view south put a row of shops below the first-floor sashes. FSA
+// locations at 6, 8, 16, 18, 20, 22 and 26 identify the matching bays.
+// https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update
+// https://www.greatercambridge.org.uk/news/milton-road-update-november-2023
+const parade: HomeChange = {
+  garden: 'none',
+  divider: undefined,
+  bins: false,
+  bay: false,
+  drive: 'none',
+  lower: [],
+  porch: 'none',
+  scraper: false,
+  doorLintel: false,
+  heads: [2.63, 5.36],
+  doorStyle: 'none',
+  keystone: false,
+  glazing: 'sash',
+  upperWindows: [
+    [0.26, 1.02, 1],
+    [0.72, 1.04, 1],
+  ],
+}
 
 // Milton Road at Mitcham’s Corner. The larger houses step up beside Herbert Street.
 // Cambridge City Council, Mitcham’s Corner Development Framework (2017), p19
@@ -262,22 +288,131 @@ export default {
               '3': { paint: '#272d31', panes: [1, 1] },
               '4': { paint: '#374953', loft: ['lights'], garden: 'privet' },
               '5': { paint: '#78413c', garden: 'rail' },
-              '6': { coat: 'painted:#dfd8c7', paint: '#30413a' },
-              '7': { paint: '#2c4255', garden: 'beds', outrigger: { two: 3.9, one: 2.2 } },
-              '8': { paint: '#644033', panes: [1, 1], garden: 'privet' },
-              '9': { paint: '#763432', loft: ['light'] },
-              '10': { paint: '#2c403a', garden: 'rail' },
-              '11': { paint: '#3a4558', frame: '#d2cfbf' },
-              '12': { paint: '#732e29', garden: 'hedge' },
-              '13': { paint: '#2d3339', coat: 'painted:#eeeadd' },
-              '14': { paint: '#29413f', garden: 'privet', loft: ['lights'] },
-              '15': { paint: '#303335', panes: [1, 1] },
-              '16': { paint: '#42535e', garden: 'beds' },
-              '17': { paint: '#4d3531', garden: 'hedge' },
-              '18': { paint: '#294841', loft: ['light'] },
-              '19': { paint: '#32465b', garden: 'none', bins: false },
-              '20': { paint: '#753831', garden: 'none', panes: [1, 1], bins: false },
-              '21': { paint: '#353936', coat: 'painted:#e0dfd5', garden: 'none', bins: false },
+              // The separate grocery at No. 36 retains a side door.
+              '6': {
+                ...parade,
+                paint: '#30413a',
+                coat: 'painted:#dfd8c7',
+                doorStyle: 'panel',
+                shop: { paint: '#3d4742', door: 'right', stall: 0.38 },
+              },
+              '7': { paint: '#2c4255', garden: 'open', outrigger: { two: 3.9, one: 2.2 } },
+              '8': { paint: '#644033', panes: [1, 1], garden: 'wall', footway: 10.17 },
+              '9': { paint: '#763432', loft: ['light'], garden: 'open', divider: undefined },
+              '10': { ...parade, paint: '#2d3035', shop: { paint: '#343336', door: 'left', stall: 0.31 } },
+              // No. 26 down to No. 6, ending at the café. No. 24 was
+              // advertised vacant in 2026. Leave its blue fascia blank.
+              '11': {
+                ...parade,
+                paint: '#333433',
+                frame: '#514938',
+                shop: {
+                  paint: '#334348',
+                  fascia: '#903633',
+                  door: 'right',
+                  text: 'Renu’s',
+                  ink: '#efe3d0',
+                  stall: 0.37,
+                },
+              },
+              '12': {
+                ...parade,
+                paint: '#2f3b5d',
+                coat: 'painted:#e6e4dc',
+                loft: ['dormer'],
+                upperWindows: [[0.49, 2.05, 3]],
+                shop: { paint: '#34384d', fascia: '#283959', door: 'left', stall: 0.26 },
+              },
+              '13': {
+                ...parade,
+                paint: '#2a2d33',
+                shop: { paint: '#ac3030', fascia: '#a2261b', door: 'right', stall: 0.42 },
+              },
+              '14': {
+                ...parade,
+                // No. 20 has a separate door for the flat, then three
+                // red brick arches. The party stacks keep their pairing.
+                door: 4.44,
+                doorStyle: 'panel',
+                paint: '#392b28',
+                porch: 'round',
+                porchSize: [0.98, 0.16],
+                ring: 'portland:#dfc89f',
+                upperLintel: 'portland:#e6cd9e',
+                frame: '#f8f4ea',
+                panes: [1, 1],
+                tall: [1.35, 1.94],
+                heads: [2.63, 5.4],
+                shop: {
+                  paint: '#442c25',
+                  fascia: '#8abd54',
+                  ink: '#fffad8',
+                  text: 'Banana Leaf',
+                  door: 'middle',
+                  stall: 0.82,
+                  high: 3.12,
+                },
+              },
+              '15': {
+                ...parade,
+                paint: '#2d332f',
+                shop: {
+                  paint: '#393d3e',
+                  fascia: '#efefe4',
+                  ink: '#27754e',
+                  text: 'SUBWAY',
+                  door: 'right',
+                  stall: 0.34,
+                },
+              },
+              '16': {
+                ...parade,
+                paint: '#363937',
+                coat: 'painted:#ebe8dc',
+                shop: { paint: '#494848', fascia: '#81514c', door: 'middle', stall: 0.28 },
+              },
+              '17': {
+                ...parade,
+                paint: '#3b3b3c',
+                shop: { paint: '#383d47', fascia: '#434657', door: 'left', stall: 0.35 },
+              },
+              '18': {
+                ...parade,
+                paint: '#303036',
+                coat: 'painted:#e4dfd2',
+                loft: ['light'],
+                shop: { paint: '#3a3b42', door: 'right', stall: 0.55 },
+              },
+              '19': {
+                ...parade,
+                paint: '#454047',
+                shop: { paint: '#5b555a', fascia: '#484148', door: 'middle', stall: 0.42 },
+              },
+              '20': {
+                ...parade,
+                paint: '#3b3531',
+                shop: {
+                  paint: '#f0e8d7',
+                  fascia: '#eee5d7',
+                  ink: '#9e3229',
+                  door: 'right',
+                  text: 'FOUR SEASONS',
+                  stall: 0.37,
+                },
+              },
+              '21': {
+                ...parade,
+                paint: '#343332',
+                loft: ['dormer'],
+                shop: {
+                  paint: '#232321',
+                  fascia: '#262523',
+                  text: 'café bread & butter',
+                  ink: '#efe7db',
+                  door: 'left',
+                  stall: 0.12,
+                },
+              },
             },
           },
         ],

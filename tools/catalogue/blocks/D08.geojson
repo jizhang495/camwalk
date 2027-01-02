@@ -2100,7 +2100,7 @@
     "type": "Feature",
     "id": "B340",
     "properties": {
-      "photoViews": ["geograph-7052722#streets-cf/trailbend","geograph-7052722#streets-cf/trailbend-4x"],
+      "photoViews": ["commons-148468103#streets-rd-east/nrb-globe","commons-148468106#streets-rd-east/nrb-mill","commons-148468106#streets-rd-east/nrb-paper","geograph-6351755#streets-rd-east/nrb-round","geograph-6351755#streets-rd-east/nrb-toll","geograph-7052722#streets-cf/trailbend","geograph-7052722#streets-cf/trailbend-4x"],
       "name": "Beadle Trading Estate",
       "category": "residential",
       "buildings": {
@@ -2783,7 +2783,7 @@
     "type": "Feature",
     "id": "B359",
     "properties": {
-      "photoViews": ["geograph-2800130#streets-ad/leper","geograph-2800130#streets-ad/leper-4x"],
+      "photoViews": ["commons-183349369#streets-rd-east/nrb-island","commons-183349369#streets-rd-east/nrb-rail","geograph-2800130#streets-ad/leper","geograph-2800130#streets-ad/leper-4x"],
       "name": "Barnwell Meadows Wildlife Site",
       "category": "green",
       "buildings": {
@@ -3121,6 +3121,7 @@
     "type": "Feature",
     "id": "B374",
     "properties": {
+      "photoViews": ["commons-140402919#streets-qd-east/abq-pairs","commons-140402919#streets-qd-east/abq-pairs-4x"],
       "name": "Ditton Fields · Ditton Walk",
       "category": "residential",
       "buildings": {
@@ -3466,7 +3467,7 @@
     "type": "Feature",
     "id": "B397",
     "properties": {
-      "photoViews": ["geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
+      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-138108952#streets-qd-east/abq-bungalows","commons-154304252#streets-qd-east/abq-east","commons-177052518#streets-qd-east/abq-malden","geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
       "name": "Newmarket Road · Ditton Fields",
       "category": "residential",
       "buildings": {
@@ -3809,6 +3810,7 @@
     "type": "Feature",
     "id": "B402",
     "properties": {
+      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-13412614#streets-qd-east/abq-post","commons-13412614#streets-qd-east/abq-post-lane","commons-13412614#streets-rd-east/nre-toucan","commons-152146398#streets-rd-east/nre-technopark","commons-154304273#streets-rd-east/nre-ditton","commons-154304273#streets-rd-east/nre-ditton-path","commons-188153071#streets-rd-east/nre-island","commons-188153071#streets-rd-east/nre-island-4x"],
       "name": "Cambridge Technopark",
       "category": "residential",
       "buildings": {

@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "White gable above the Golden Hind car park",
+      "address": "6 King’s Hedges Road, Cambridge CB4 2PA",
+      "source": "https://commons.wikimedia.org/wiki/File:The_junction_with_Kings_Hedges_Road_-_geograph.org.uk_-_7980071.jpg",
+      "windows": "A white projecting gable frames a dark door onto a glazed balcony. A slim pair of lower lights and an external stair face the pub, next to a dark dormer and red roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 resolves the low end and the two-storey rear range. Use the later photograph for the loft."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s54709/2002954FUL%20-%20Report.pdf",
+      "description": "Section 1.1 of the report for the neighbouring property identifies flats above and behind the Post Office at no. 6."
+    },
+    {
+      "url": "https://evyve.co.uk/locations/east-of-england/cambridgeshire/milton-road-355/",
+      "description": "The operator confirms rapid charging at the Golden Hind opposite. Charging cabinets and bays follow the photograph. Their dimensions and car positions are estimates."
+    }
+  ],
+  "issues": [
+    "The old business block had rows of uniform grid windows. Geograph shows the external stair, a glazed balustrade, pale rendered gable and upper entrance. The service return, street-facing glazing and rear windows are estimates.",
+    "Malcolm Neal, 21 February 2025, CC BY-SA 2.0. The car park wall and charging equipment predate the pub’s 2026 refit. Keep the later pub garden and entrances. No new business sign or public access is assumed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-171104467#streets-rc-milton/mrn-cyclops"
+  ]
+}

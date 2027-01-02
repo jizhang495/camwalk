@@ -1,0 +1,87 @@
+{
+  "id": "geograph-6916737",
+  "url": "https://www.geograph.org.uk/photo/6916737",
+  "photographer": "John Sutton",
+  "date": "2021-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "94a2f521263cfaad8ec1ed97aed7d851450842ea4c1ba1652ceabda4c5d9973f",
+  "download": "https://s0.geograph.org.uk/geophotos/06/91/67/6916737_85e07be5.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-qd-east/crq-sorrento": {
+      "name": "The Sorrento Hotel terrace looking towards the city",
+      "targets": [
+        "w172294635",
+        "w436110096"
+      ],
+      "cameraBlock": "B765",
+      "fit": "estimated",
+      "note": "West along the hotel forecourt wall, palms and white bays. Match the converging pavement, facing hipped building and 20 roundel. The sign and foliage are subject to later changes. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1976.672,1814.925],
+        "view": [1966.3419632269581,1811.144743359558],
+        "heading": 290.1,
+        "pitch": 0.025,
+        "vfov": 37.4419,
+        "zoom": 2.2642433987929045,
+        "viewSize": [1080,721],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8212583177983745
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a4616bcaa9ec980986d42a4d9868d7bf7ec9d2a1f10f9f5c6cb0e635110fdd6",
+          "elevation": 4.201258317798374,
+          "absoluteEye": 5.8212583177983745
+        },
+        {
+          "version": "after",
+          "sha256": "18c087bf29e8ba352abcf0d66065a8909e42ac05e325717841f37316e058a7c6",
+          "elevation": 4.201258317798374,
+          "absoluteEye": 5.8212583177983745
+        }
+      ]
+    },
+    "streets-qd-east/crq-court": {
+      "name": "Modern hipped corner and frontage west of Bleak House",
+      "targets": [
+        "w172294698",
+        "w171768709"
+      ],
+      "role": "support",
+      "cameraBlock": "B765",
+      "status": "Detail control",
+      "note": "Center the modern hipped apartment building and the recessed approach beside its east return. Diagnostic of the far right side of the 2021 image, full road and palm in crq-sorrento. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1976.672,1814.925],
+        "view": [1967.9334391741104,1808.243865763044],
+        "heading": 307.4,
+        "pitch": 0.066,
+        "vfov": 14.05,
+        "zoom": 6.226913783320548,
+        "viewSize": [1080,721],
+        "eyeHeight": 1.62,
+        "eyeY": 5.8212583177983745
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85c67a68b2e2574269b998f1be054403593ac5003715d4e354dd912e3866a2d7",
+          "elevation": 4.201258317798374,
+          "absoluteEye": 5.8212583177983745
+        },
+        {
+          "version": "after",
+          "sha256": "671ae849576a6dcba792b24a846d4708b6f3380b28f2f4186bf169d8e1515caf",
+          "elevation": 4.201258317798374,
+          "absoluteEye": 5.8212583177983745
+        }
+      ]
+    }
+  }
+}

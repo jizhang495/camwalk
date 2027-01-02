@@ -1,0 +1,106 @@
+{
+  "id": "commons-183349369",
+  "url": "https://commons.wikimedia.org/wiki/File:Crossing_the_railway_on_Newmarket_Road_-_geograph.org.uk_-_8227733.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8227733"
+  ],
+  "page": 183349369,
+  "photographer": "John Sutton",
+  "date": "2026-01-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5901fe13ae0822607d6d0c3d643e47db4764869cf13216c9a88b398f21ca4ade",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Crossing_the_railway_on_Newmarket_Road_-_geograph.org.uk_-_8227733.jpg/960px-Crossing_the_railway_on_Newmarket_Road_-_geograph.org.uk_-_8227733.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-rd-east/nrb-island": {
+      "name": "Newmarket Road at the railway approaches by the Leper Chapel",
+      "targets": [
+        "w4188083",
+        "w9678055",
+        "w1239392099",
+        "w1239392100"
+      ],
+      "context": [
+        "w4188080",
+        "w4188081",
+        "w49707553",
+        "w1012633545"
+      ],
+      "cameraBlock": "B359",
+      "fit": "estimated",
+      "note": "January 2026 left-hand view from the north pavement. Estimate the line of the divided carriageway and keep-left bollard. Snow cover and crane are temporary. Source credit John Sutton · Geograph 8227733 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2424.3,-1069.3],
+        "view": [2413.3000670157644,-1069.3383971655674],
+        "heading": 270.2,
+        "pitch": 0.037,
+        "vfov": 49.5,
+        "zoom": 1.6644609064241709,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.263681940334361
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3da82e5ed2953520441e7f0a321744af35ad20546c9d4209ed643cdff8b08c56",
+          "elevation": 3.6436819403343605,
+          "absoluteEye": 5.263681940334361
+        },
+        {
+          "version": "after",
+          "sha256": "1de02d26c90d26e59a4c4107f80b6206b345f8e5c375413319629228ad685f0c",
+          "elevation": 3.6436819403343605,
+          "absoluteEye": 5.263681940334361
+        }
+      ]
+    },
+    "streets-rd-east/nrb-rail": {
+      "name": "Newmarket Road looking west towards Barnwell Junction",
+      "targets": [
+        "w4188083",
+        "w9678055",
+        "w1239392099",
+        "w1239392100"
+      ],
+      "context": [
+        "w4188080",
+        "w4188081",
+        "w49707553",
+        "w1012633545"
+      ],
+      "cameraBlock": "B359",
+      "fit": "estimated",
+      "note": "Alternative longer-lens fit on the northern pavement, looking west. Retain the modern cycle lane and pedestrian routes. Source credit John Sutton · Geograph 8227733 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2429.8,-1068.63],
+        "view": [2418.8150751177,-1069.2056955186724],
+        "heading": 273,
+        "pitch": 0.042,
+        "vfov": 42.5,
+        "zoom": 1.9731780761644686,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.041814172666819
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d44fc5e1f93aa1f7bd55447b5843617adbe7a4ccf414841a50afdb53900000f",
+          "elevation": 3.421814172666819,
+          "absoluteEye": 5.041814172666819
+        },
+        {
+          "version": "after",
+          "sha256": "5955704df772be77fbd3b8792b60e2c89ebf452d6d380f7f5a4623ced78d95e5",
+          "elevation": 3.421814172666819,
+          "absoluteEye": 5.041814172666819
+        }
+      ]
+    }
+  }
+}

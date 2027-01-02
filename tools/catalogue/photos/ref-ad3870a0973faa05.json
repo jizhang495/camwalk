@@ -1,0 +1,46 @@
+{
+  "id": "ref-ad3870a0973faa05",
+  "url": "https://www.cfci.org.uk/awards/awards-winners/2025-2/the-meadows-community-centre-2/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "db80f53a2e2d8a4e29d33e6fec238c44290c293ac9dab4de5bd97d6ae1d72922",
+  "width": 1320,
+  "height": 990,
+  "views": {
+    "streets-rb-arbury/arw-entry": {
+      "name": "Meadows Community Centre entrance from Dykes Bower Court",
+      "targets": [
+        "w1186889586"
+      ],
+      "cameraBlock": "B075",
+      "fit": "estimated",
+      "note": "The shared forecourt, entrance recess and stepped roofline in the CFCI awards photograph. The ceremony year is known, the photograph date is not. Estimated wide-angle fit. Source credit Cambridge Forum for the Construction Industry · The Meadows Community Centre · 2025 awards.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [107.081224,-2990.300322],
+        "view": [111.41002939340329,-2980.187881944996],
+        "heading": 156.825814,
+        "pitch": 0.029169,
+        "rollDeg": -0.609249,
+        "vfov": 69.841284,
+        "zoom": 1.099093385019235,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 8.607951305802406
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "95d44abcdd7b740148ee145a686417bf4243cbf9078df3df171aee1763a12bcd",
+          "elevation": 6.987951305802406,
+          "absoluteEye": 8.607951305802406
+        },
+        {
+          "version": "after",
+          "sha256": "ab084a9f087b4e2e57a21600e6f3faf2c9ba62642fbdbee8ac2e610cc2ed9920",
+          "elevation": 6.987951305802406,
+          "absoluteEye": 8.607951305802406
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "commons-177052518",
+  "url": "https://commons.wikimedia.org/wiki/File:Rainclouds_over_Newmarket_Road_-_geograph.org.uk_-_8147646.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8147646"
+  ],
+  "page": 177052518,
+  "photographer": "John Sutton",
+  "date": "2025-09-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7055d52627d77c56c2b03b0d6fe5612eaa7293799a6eef0d667def4286107608",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/74/Rainclouds_over_Newmarket_Road_-_geograph.org.uk_-_8147646.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-qd-east/abq-malden": {
+      "name": "Newmarket Road · looking east past Malden Close",
+      "targets": [
+        "w31278731",
+        "w169707454",
+        "w169707450",
+        "w169707442"
+      ],
+      "context": [
+        "w3752189",
+        "w31278732"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "September 2025 traffic view. Match the Malden Close turn, left pavement, graded grass verge, pair of lamp columns and 621–625 Newmarket Road. Lens, offset and post locations estimated. Construction on the right is transient. Source credit John Sutton · Rainclouds over Newmarket Road - geograph.org.uk - 8147646 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2948.61,-935.996],
+        "view": [2959.608009522273,-935.7867476451798],
+        "heading": 91.09,
+        "pitch": 0.1361,
+        "rollDeg": -0.13,
+        "vfov": 45.63,
+        "zoom": 1.8240618670319093,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.48438631266356
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0501350fb6cc2246ced1256dc386dc22d5772491985f889f1303529de192a7bf",
+          "elevation": 7.864386312663559,
+          "absoluteEye": 9.48438631266356
+        },
+        {
+          "version": "after",
+          "sha256": "ff36db567d59d9033a3846f475675fc0131c9f0b6a3b2d2db8eb93a3ecf031c2",
+          "elevation": 7.864386312663559,
+          "absoluteEye": 9.48438631266356
+        }
+      ]
+    }
+  }
+}

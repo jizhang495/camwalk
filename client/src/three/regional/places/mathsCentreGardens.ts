@@ -1,13 +1,15 @@
 import type { Vec2 } from '../../../geo'
 import type { Place } from '../placePainters'
-import { hedge, pave } from '../placeParts'
-import { front, sides } from './plans/mathsCentreGardens'
+import { along, hedge, pave } from '../placeParts'
+import { front, gate, sides } from './plans/mathsCentreGardens'
 
 // Front gardens on the south side of Madingley Road, from the cycle way to
 // No. 31. Trees: Environment Agency 1 m first return survey, 11 December 2019.
-// No open photograph shows this stretch, so the hedges, gateways and gravel
-// drives are estimates in the manner of the gardens to the east. The house
-// behind has no way in on the map. It shares the western drive here.
+// John Sutton's westward photograph of 7 January 2024 records the pale
+// gate and hedge. Estimate the width and positions of the other openings.
+// https://www.geograph.org.uk/photo/7685495
+// The house behind shares the western drive. No. 25 has a wider gravel
+// apron in madingleyVilla, reaching the revised gap in the hedge here.
 const drives: Vec2[][] = [
   [
     [-971.7, -812.3],
@@ -19,17 +21,6 @@ const drives: Vec2[][] = [
     [-981, -801.7],
     [-982, -807.4],
     [-973, -807.6],
-  ],
-  [
-    [-1001.7, -813.5],
-    [-998.3, -813.3],
-    [-996.9, -806],
-    [-997.2, -798.2],
-    [-1001.8, -799.1],
-    [-1001.9, -802.2],
-    [-1008, -803.5],
-    [-1008.2, -807.5],
-    [-1002.4, -807],
   ],
   [
     [-1032.7, -815.9],
@@ -56,6 +47,10 @@ const drives: Vec2[][] = [
     [-1075, -807.6],
     [-1078.6, -808.2],
     [-1079.3, -813.4],
+    [-1072.1, -813.9],
+    [-1069.8, -824.1],
+    [-1065.3, -823],
+    [-1067.3, -814.3],
     [-1058, -814.9],
   ],
 ]
@@ -70,6 +65,16 @@ export default {
       hedge(k, line, 1.9, 1)
       yield
     }
+    along(k, gate, 5, (width) => {
+      for (const side of [-1, 1]) {
+        const post = side * (width / 2 - 0.17)
+        k.box(post, 0.85, 0, 0.34, 1.93, 0.34, 'render:#ded9cd')
+        k.box(post, 1.86, 0, 0.41, 0.1, 0.41, 'stone:#cfcac1')
+        k.box((side * (width - 0.68)) / 4, 0.9, 0, (width - 0.7) / 2, 1.69, 0.09, 'plank:#e2dfd6')
+        for (const y of [0.2, 1.65])
+          k.box((side * (width - 0.68)) / 4, y, 0.045, (width - 0.7) / 2, 0.11, 0.044, '#d4d3c8')
+      }
+    })
     for (const line of sides) {
       hedge(k, line, 1.7, 0.8)
       yield

@@ -1,0 +1,94 @@
+{
+  "id": "ref-5555b184718341c8",
+  "url": "https://media.onthemarket.com/properties/8878348/1305359323/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "deb718965a2e1ce2f1fc5b802008de9bd04624c6236425061613c0ecf6ed3529",
+  "width": 1248,
+  "height": 883,
+  "views": {
+    "streets-rb-arbury/are-pair": {
+      "name": "The two halves of the pair at 100 and 98",
+      "targets": [
+        "w162277046",
+        "w176655750"
+      ],
+      "context": [
+        "w162277045",
+        "w37632871"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "Full cover of the undated sales brochure. Estimated eye height and wide-angle perspective from the left driveway, gable end, outer corner and return. Keep the brick lower storey, pebble-dash panels, plain openings, tiled sills and clipped front hedge. The branding covers the lower part of the lawn. Source credit Redmayne Arnold & Harris, 100 Arbury Road, sales brochure cover via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [880.025,-2245.4],
+        "view": [890.9058429935103,-2247.0146998948962],
+        "heading": 81.559,
+        "pitch": 0.0186,
+        "vfov": 52.7,
+        "zoom": 1.549163198477294,
+        "viewSize": [1248,883],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.783492146140915
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd0aefade9d692bbd0cfc65b85dea832d0ac42b19652c35bc8e494aafc5077be",
+          "elevation": 8.163492146140914,
+          "absoluteEye": 9.783492146140915
+        },
+        {
+          "version": "after",
+          "sha256": "10fbdd77546f5ff5ed81989d6e3723f448775b018908fd0e5f9d3b5f333a672c",
+          "elevation": 8.115937068760399,
+          "absoluteEye": 9.783492146140915
+        }
+      ]
+    },
+    "streets-rb-arbury/are-gardens": {
+      "name": "Facing the north paired gardens from the south pavement",
+      "targets": [
+        "w162277046",
+        "w176655750"
+      ],
+      "role": "support",
+      "context": [
+        "w37632871",
+        "w162277044",
+        "w176655751",
+        "w162274348",
+        "w176655754"
+      ],
+      "cameraBlock": "B218",
+      "status": "Detail control",
+      "note": "Diagnostic view of the paired houses in context. The source is the full brochure cover looking across the driveway of number 100. Source credit Redmayne Arnold & Harris, 100 Arbury Road, sales brochure cover via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [860.499,-2255.25],
+        "view": [870.8131114922696,-2251.4265062933187],
+        "heading": 110.34,
+        "pitch": 0.023,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1248,883],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.775465819478033
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00d6d35f569150056c898b8dc16ef6af00f54c9b174d573d124271a69a2c4837",
+          "elevation": 8.155465819478032,
+          "absoluteEye": 9.775465819478033
+        },
+        {
+          "version": "after",
+          "sha256": "aa7b9f82f9419d64c3457777f5c2d6bdb6cd8513ddc6c4939a67df03aa33c885",
+          "elevation": 8.155465819478032,
+          "absoluteEye": 9.775465819478033
+        }
+      ]
+    }
+  }
+}

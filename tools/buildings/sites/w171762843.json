@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4 Bleak Cottages",
+      "address": "201 Cherry Hinton Road, Cambridge",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/201-cherry-hinton-road/",
+      "windows": "Corner of Coniston Road. The November 2024 view shows a white canted bay with a little dark roof, two narrow sashes, slate rooflights and a plain end wall. Low pale timber palings turn the corner."
+    }
+  ],
+  "issues": [
+    "Retain the paired entrances and bay. Replace the solid front wall with open pickets. The fence alignment, gate width, planting, bins, extent of the side return and rear roofs are estimates."
+  ],
+  "photoViews": [
+    "geograph-7913576#streets-qd-east/crq-cottages"
+  ]
+}

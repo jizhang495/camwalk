@@ -1,0 +1,54 @@
+{
+  "id": "geograph-4811603",
+  "url": "https://www.geograph.org.uk/photo/4811603",
+  "photographer": "N Chadwick",
+  "date": "2016-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a2d4e16cf1997b024792431c79123710fb71afe8bee1ac9a4655048ccd040920",
+  "download": "https://s0.geograph.org.uk/geophotos/04/81/16/4811603_d702f47d.jpg",
+  "width": 640,
+  "height": 395,
+  "views": {
+    "streets-qb-madingley/mbq-south": {
+      "name": "M11 southbound approaching the A1303 bridge",
+      "targets": [
+        "w4162061",
+        "w34158503"
+      ],
+      "context": [
+        "w140192815",
+        "w99027437"
+      ],
+      "cameraBlock": "G076",
+      "fit": "estimated",
+      "note": "Southbound vehicle estimate from the opening, outer rail and central support. Winter photograph. Ignore moving traffic. The playable edge follows the eastern carriageway. Compare support geometry only. First capture has the lifted deck installed. Source credit N Chadwick · Geograph 4811603 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2664.63,-1239],
+        "view": [-2667.3655887588134,-1228.3455852275852],
+        "heading": 194.4,
+        "pitch": 0.118,
+        "vfov": 31.5,
+        "zoom": 2.7207362720613406,
+        "viewSize": [1280,790],
+        "eyeHeight": 1.8318270295858472,
+        "eyeY": 12.76
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "982ccecd27a184c70e867a58acb01cbde4e56bb26889d862004b65535a68ae62",
+          "elevation": 10.928172970414153,
+          "absoluteEye": 12.76
+        },
+        {
+          "version": "after",
+          "sha256": "a37a91fd916e67693a491f3d49b40057f8e0a18cfc1d71ce7a8af0d771b277b5",
+          "elevation": 10.928172970414153,
+          "absoluteEye": 12.76
+        }
+      ]
+    }
+  }
+}

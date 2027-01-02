@@ -3,7 +3,7 @@ import { region } from '../../geo/region'
 import { terrain, type Kit } from '../kit'
 import { beam, type Plan } from '../regional/conduitShell'
 import { framed, on, saddle, shell, step, windows } from '../regional/huntingdonShell'
-import { along, pave } from '../regional/placeParts'
+import { along, gravelUV, pave } from '../regional/placeParts'
 import { bollards, frames, spot } from '../regional/places/plans/huntingdonHomes'
 import type { BuildingDetail } from './types'
 
@@ -16,13 +16,13 @@ import type { BuildingDetail } from './types'
 // of the flat block were not seen. They repeat its panels and glazing.
 // The notice plates stay blank. Local +X follows the front from its south-east
 // corner and +Z faces the road.
-const brick = 'stock:#c4b3a6',
-  red = 'brick:#cfb0aa',
-  mossy = 'slate:#e6c3a6',
-  bright = 'slate:#ffa58e',
+const brick = 'stock:#f5e7c9:#c5b8a0:0.64',
+  red = 'brick:#e6c1a3:#b5ac9b:0.82',
+  mossy = 'plainClay:#8c7560',
+  bright = 'plainClay:#b96947',
   panel = 'matte:#dcdedb',
   coping = '#4b4c4a',
-  blue = '#2a4a9c',
+  blue = 'enamel:#3a5494',
   white = '#eceae3',
   plate = '#f3f3ef'
 
@@ -41,10 +41,11 @@ function deck(k: Kit, [x0, x1, z0, z1]: Plan, y: number) {
 function door(k: Kit, y: number, w: number, h: number, louvres: boolean) {
   k.box(0, y + h / 2 + 0.03, 0.015, w + 0.16, h + 0.1, 0.05, white)
   k.box(0, y + h / 2, 0.045, w, h, 0.03, blue)
-  if (louvres)
-    for (let i = 0; i < 14; i++)
-      k.box(0, y + 0.25 + (i * (h - 0.45)) / 13, 0.065, w - 0.18, 0.05, 0.03, '#203a80', -0.5)
-  else k.box(w / 2 - 0.09, y + 1, 0.075, 0.05, 0.12, 0.04, 'metal:#b9b4a6')
+  if (louvres) {
+    k.box(0, y + h / 2, 0.061, w - 0.14, h - 0.32, 0.01, '#172345')
+    for (let i = 0; i < 21; i++)
+      k.box(0, y + 0.2 + (i * (h - 0.4)) / 20, 0.083, w - 0.15, 0.068, 0.03, blue, -0.55)
+  } else k.box(w / 2 - 0.09, y + 1, 0.075, 0.05, 0.12, 0.04, 'metal:#b9b4a6')
 }
 
 /** Weathered fascia panels over a glazed strip and a dwarf wall. */
@@ -74,8 +75,11 @@ const kerb: Vec2[] = [
   [0, 3.9],
   [2, 4.3],
   [10.4, 4.3],
+  [11.6, 4.18],
   [12.4, 3.8],
+  [13.15, 3.22],
   [13.6, 2.4],
+  [13.84, 1.54],
   [13.9, 0.6],
   [13.9, -8.6],
   [13.2, -9.9],
@@ -84,13 +88,19 @@ const kerb: Vec2[] = [
 /** Apron and bollards in map coordinates. The road draws the tarmac round them. */
 function apron(k: Kit) {
   const map = (ring: Vec2[]) => ring.map(([x, z]) => spot('exchange', x, z))
-  pave(k, map([[-1.4, -0.3], ...kerb, [13.2, -20.4], [8, -20.4], [8, -0.3]]), -0.022, 'flags:#b3b0a6')
+  pave(
+    k,
+    map([[-1.4, -0.3], ...kerb, [13.2, -20.4], [8, -20.4], [8, -0.3]]),
+    -0.022,
+    'aggregate:#98958b',
+    gravelUV
+  )
   along(k, map(kerb), 0.92, (size) => k.box(0, -0.02, 0, size + 0.01, 0.1, 0.13, 'stone:#bdb9ae'))
   terrain(k, () => {
     for (const [x, z] of bollards) {
       const [u, v] = spot('exchange', x, z)
-      k.cyl(u, 0.4, v, 0.1, 0.115, 0.92, 'stone:#b9b4a5', 12)
-      k.cyl(u, 0.89, v, 0.05, 0.1, 0.07, 'stone:#b9b4a5', 12)
+      k.cyl(u, 0.4, v, 0.078, 0.095, 0.92, 'stone:#deded6', 10)
+      k.cyl(u, 0.89, v, 0.046, 0.078, 0.06, 'stone:#e9e8de', 10)
     }
   })
 }
@@ -122,7 +132,7 @@ const model: BuildingDetail = {
         eaves: 3.4,
         ends: ['joined', 'gable'],
       })
-      k.rod(8.4, 5.5, -7, 8.4, 6.5, -7, 0.13, 'metal:#a6a8a6', 10)
+      k.rod(8.4, 3.5, -7, 8.4, 6.5, -7, 0.13, 'metal:#a6a8a6', 10)
       k.cyl(8.4, 6.56, -7, 0.2, 0.2, 0.08, 'metal:#a6a8a6', 10)
 
       // Pale mortar under the brick verge, corbelled red corners and a plinth.
@@ -144,14 +154,14 @@ const model: BuildingDetail = {
       shell(k, porch, 2.2, brick, ['front', 'left', 'right'])
       saddle(k, porch, {
         ...roof,
-        wall: 'matte:#77806a',
-        finish: 'slate:#f2b69f',
+        wall: 'matte:#534f40',
+        finish: 'plainClay:#9e6c53',
         axis: 'z',
         ridge: [3.82, 3.3],
         eaves: 2.2,
         over: 0.14,
         verge: 0.12,
-        trim: 'matte:#8b8672',
+        trim: 'matte:#a1987e',
         ends: ['gable', 'joined'],
       })
       on(k, porch, 'front', 3.82, () => {
@@ -161,24 +171,29 @@ const model: BuildingDetail = {
           k.box(
             0,
             y + 0.1,
-            0.02 + (i % 2) * 0.008,
+            0.131 + (i % 2) * 0.008,
             half * 2,
             0.2,
             0.03,
-            i % 2 ? 'matte:#7f8872' : 'matte:#727b65',
+            i % 2 ? 'matte:#acaf8b' : 'matte:#9b9f7e',
             0,
             0,
             (i % 3) * 0.012 - 0.012
           )
         }
         const y = step(k, site)
-        door(k, Math.max(y, 0) + 0.04, 0.92, 2, false)
+        const threshold = Math.max(y, 0) + 0.04
+        door(k, threshold, 0.92, 2, false)
+        k.box(-0.08, threshold + 1.4, 0.065, 0.18, 0.046, 0.02, 'metal:#c49f65')
+        for (const h of [0.3, 1, 1.73])
+          k.box(-0.472, threshold + h, 0.069, 0.038, 0.122, 0.038, 'metal:#98958d')
         k.box(0, y - 0.03, 0.12, 1.3, 0.16, 0.3, 'stone:#a7a196')
         k.box(-0.86, 1.98, 0.08, 0.24, 0.16, 0.14, '#d9dad5')
       })
 
       const steel = { frame: white, sill: 'stock:#b39f90' }
       windows(k, hall, 'right', steel, [-1.2, 1.75, 1, 1.4, 2], [-11.5, 1.5, 1.6, 1.5, 3])
+      on(k, hall, 'right', -1.2, () => k.box(0, 2.46, 0.041, 0.94, 0.033, 0.034, white))
       windows(
         k,
         hall,
@@ -197,6 +212,7 @@ const model: BuildingDetail = {
       on(k, wing, 'front', 11, () => {
         k.rod(-0.2, 3.24, 0.24, -0.02, 2.98, 0.08, 0.045, white, 8)
         k.rod(-0.02, 2.98, 0.08, -0.02, 0, 0.08, 0.045, white, 8)
+        for (const y of [0.4, 1.5, 2.8]) k.cyl(-0.02, y, 0.08, 0.056, 0.056, 0.043, '#c3c3b9', 8)
       })
       on(k, wing, 'right', -5.2, () => {
         const y = step(k, site) + 0.1

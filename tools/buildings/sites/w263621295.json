@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Red House, St Catharine's College",
+      "address": "29 Barton Road, Cambridge",
+      "source": "https://www.caths.cam.ac.uk/sites/default/files/accom%20bits/2024-25%20Handbook.pdf#page=19",
+      "windows": "Two stepped gables above single sashes. The two-storey stone bay has white transomed windows and a date plaque. A glazed octagonal turret stands over the narrow west corner. The left window offers a glimpse of a study."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Newnham,_architectural_variety_-_geograph.org.uk_-_8078141.jpg",
+      "photographer": "John Sutton",
+      "date": "2025-06-21",
+      "description": "View east, showing the two stepped parapets, glazed corner and carved stone bay beside the converted flats at no. 31. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Postbox_On_Barton_Road_-_geograph.org.uk_-_3609567.jpg",
+      "photographer": "Keith Evans",
+      "date": "2013-08-18",
+      "description": "Front from across the road. Hood, three first-floor sashes, cream bands, garden wall and foreground pillar box. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Barton_Rd_-_geograph.org.uk_-_3837678.jpg",
+      "photographer": "N Chadwick",
+      "date": "2014-01-12",
+      "description": "Gault return and stack seen from the east before the construction of Stephen Taylor Court. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Elizabeth_II_postbox_on_Barton_Road,_Newnham_-_geograph.org.uk_-_5216324.jpg",
+      "photographer": "JThomas",
+      "date": "2016-05-21",
+      "description": "Elizabeth II pillar box on the opposite side, facing west between the kerb and cycle track. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cycle_path_beside_Barton_Road,_Newnham_-_geograph.org.uk_-_5216330.jpg",
+      "photographer": "JThomas",
+      "date": "2016-05-21",
+      "description": "Cycle track west towards Grange Road, with a slatted bench just east of the pillar box on the paved strip. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original plain block had a hipped roof and blank bay. Gable heights and ridge directions use the Environment Agency TL4055 surface survey. Carved relief is simplified. Rear openings and the present positions of the bench and pillar box are estimates.",
+    "The private rooms remain closed. The study furniture illustrates the student use given in the college accommodation schedule.",
+    "The shared path furniture follows two photographs from 2016. The proposed Barton Greenway changes at the bus stop are outside this study. The crossing signal partly screens the gables in the 2025 camera match."
+  ],
+  "photoViews": [
+    "commons-119673706#streets-qe-south/brv-red",
+    "commons-123319636#streets-qe-south/brv-east",
+    "commons-172937437#streets-qe-south/brv-pair",
+    "commons-172937437#streets-qe-south/brv-pair-4x"
+  ]
+}

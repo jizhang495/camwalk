@@ -1,0 +1,58 @@
+{
+  "id": "geograph-766879",
+  "url": "https://commons.wikimedia.org/wiki/File:Pedestrian_crossing_on_Long_Road_-_geograph.org.uk_-_766879.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/766879",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Pedestrian_crossing_on_Long_Road_-_geograph.org.uk_-_766879.jpg"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ac1d1cac035a56cd5bdbc07bda36261f10a1921c21aa1d3afa5e58c685c8c8c",
+  "width": 640,
+  "height": 476,
+  "views": {
+    "streets-re-south/lre-puffin": {
+      "name": "Long Road from Sedley Taylor Road to the refuge",
+      "targets": [
+        "w690156445",
+        "w1292067893"
+      ],
+      "context": [
+        "w117314074",
+        "w49200359",
+        "w3291976"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Commons 13439116. Fitted to the crossing island, double signal heads and mouth of Sedley Taylor Road. The photograph dates to April 2008. Current mapped signals, island and dropped crossing at n4540003223 are retained. Source credit Sebastian Ballard, Pedestrian crossing on Long Road (Geograph 766879), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1127.593,2732.738],
+        "view": [1137.9039715923961,2736.5699531339515],
+        "heading": 110.387,
+        "pitch": 0.03344,
+        "vfov": 37.291,
+        "zoom": 2.2740904962670627,
+        "viewSize": [1088,809],
+        "eyeHeight": 1.6625127052068809,
+        "eyeY": 11.309
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7efb7e9348a446b264602db6a9771803be094c676b384be20f63886e4345a75",
+          "elevation": 9.646487294793118,
+          "absoluteEye": 11.309
+        },
+        {
+          "version": "after",
+          "sha256": "e55b43a126c1bc1e9b89609cf9bccf79bbd8ba52a0361c8049ca8517d60cea97",
+          "elevation": 9.646487294793118,
+          "absoluteEye": 11.309
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-db433e12a0ce070b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/752fdb10-14e2-4ebb-ad07-104eca823e6c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/724f3db8f/23642117/724f3db8f208df94be139325876a813e.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "47865522b3944169a3090d760956ffa8d09570c480e4beac8d4709da1ec95767",
+  "width": 1024,
+  "height": 680,
+  "views": {
+    "streets-rb-arbury/arw-no21": {
+      "name": "21 Ashvale from the west along the Arbury Road verge",
+      "targets": [
+        "w430051636",
+        "w146483045"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "The property was advertised from October 2008 to October 2016, no capture date given. Use the left return, white cladding, split casements and eaves for comparison. The later marketing of 19 confirms the cladding. Planting and fixtures may have changed. Source credit 21 Ashvale, Cambridge · Rightmove historical listing · first photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [297.37083,-2837.88233],
+        "view": [308.28024052033277,-2839.2911458498725],
+        "heading": 82.64168,
+        "pitch": 0.10182,
+        "rollDeg": 0.739,
+        "vfov": 48.93611,
+        "zoom": 1.6862362014566186,
+        "viewSize": [1152,765],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.280903084342778
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e1d1a2bad26e3cf677afd828e24a49affc4bb768fdc7efb6f413ddc453af9fa",
+          "elevation": 7.6609030843427774,
+          "absoluteEye": 9.280903084342778
+        },
+        {
+          "version": "after",
+          "sha256": "d960ac56106e1fbfd41e40d1ad6a6926895a610fdb2027688b8c0a2c8a1ff57a",
+          "elevation": 7.6609030843427774,
+          "absoluteEye": 9.280903084342778
+        }
+      ]
+    }
+  }
+}

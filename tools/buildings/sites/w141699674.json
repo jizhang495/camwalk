@@ -1,0 +1,25 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "102 Castle Street",
+      "source": "https://www.geograph.org.uk/photo/6674874",
+      "windows": "N Chadwick’s 24 September 2019 photograph shows three dark sashes on each floor, a blind opening over the blue door and a lower wall with a boarded gate to the left. The matching views from the crossing also show the position of the two stacks and the shallow hip."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070643.html",
+      "date": "2000-04-07",
+      "description": "Earlier view of the fanlight, door panels and brickwork at the gate. The 2019 photograph supersedes its signs and gate colour."
+    }
+  ],
+  "issues": [
+    "The rear and the depth of the side passage are estimates. The door and side gate remain closed.",
+    "The 2019 photograph predates the Babbage House rebuild. Its left stair tower belonged to that former office."
+  ],
+  "photoViews": [
+    "geograph-6674874#streets-qa-huntingdon/cas-allways",
+    "geograph-6674874#streets-qa-huntingdon/cas-allways-4x"
+  ]
+}

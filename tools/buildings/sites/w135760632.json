@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "222 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/40bd79d6-5d0d-4b11-81e9-b0a31ddad663",
+      "windows": "Deeply set back from 220. Paired white sashes at ground level, separate sashes with white heads above, weathered buff brick, and the glazed entrance tucked into a lower return on the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40bd79d6-5d0d-4b11-81e9-b0a31ddad663",
+      "description": "Rightmove gallery for No. 222. The exterior view facing the front identifies the two sash widths, pale lintels, narrow side entry and bins against the return of 220."
+    }
+  ],
+  "issues": [
+    "The photograph is undated. The entrance is fitted to the narrow gap in the map. The foreground gate, side store and bins are simplified. The obscured rear is estimated and private access is unchanged."
+  ],
+  "photoViews": [
+    "ref-6bdc65285712cb6e#streets-rd-east/ctr-h222"
+  ]
+}

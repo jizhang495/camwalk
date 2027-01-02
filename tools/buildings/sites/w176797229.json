@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Pale gabled pair, south-west half",
+      "address": "240 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road_-_geograph.org.uk_-_5505739.jpg",
+      "windows": "A pale gable with white joinery sits between a lower entrance and the shared stack. Only part of the front wall is visible through planting."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 confirms the lower front eaves and steep cross gables on this stretch. Ridges are roughly eight metres above ground."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-december-2023",
+      "description": "Later works on the eastern approach supersede the road edge in the photograph."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-february-2024",
+      "description": "The project uses red for cycling and black for walking. Follow the mapped track, with estimated weathering."
+    }
+  ],
+  "issues": [
+    "The former hipped box missed the pair of low eaves with high window gables. The nearer pair informs the estimated doorway and ground-floor casement.",
+    "The 20 February 2017 view by Mr Ignavy (CC BY-SA 2.0) predates the road scheme. Garden limits, planting, drive openings, rear details and hidden windows are estimates. The home stays private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-138284383#streets-qc-north/mtr-firs",
+    "commons-138284383#streets-qc-north/mtr-firs-4x"
+  ]
+}

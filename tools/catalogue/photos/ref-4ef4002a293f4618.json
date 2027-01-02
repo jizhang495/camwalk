@@ -1,0 +1,60 @@
+{
+  "id": "ref-4ef4002a293f4618",
+  "url": "https://www.bbc.co.uk/news/articles/cd7x02qy9gwo",
+  "aliases": [
+    "https://ichef.bbci.co.uk/ace/standard/3840/cpsprodpb/4d53/live/844f0350-8585-11ef-addc-5556603eb4c1.jpg"
+  ],
+  "photographer": "Jozef Hall",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2d27348f1c39d1277afc7f5af8cf66a122bef66ec361f77070020581b84770d4",
+  "width": 3840,
+  "height": 2160,
+  "views": {
+    "streets-rc-milton/mrs-lights": {
+      "name": "Milton Road north arm from the first signal post on the Highworth side",
+      "targets": [
+        "w53019939",
+        "w768799138",
+        "w1286884087",
+        "w1327239731",
+        "w1327239732"
+      ],
+      "context": [
+        "w26986892",
+        "w1001491284",
+        "w430319367",
+        "w430319366",
+        "w430319363"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "BBC News lead image published 9 October 2024. Fitted to the crossing crease, end gable, corner houses and opposite lamp. Unconfirmed capture date. Check the pair of tactile runs, post positions, waiting island and spacing of the houses. Omit the temporary van, ladders and workers. Source credit Jozef Hall · BBC News · 9 October 2024 (publication) · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1006.92,-1715.99],
+        "view": [1016.056554891154,-1709.86436821863],
+        "heading": 123.84,
+        "pitch": 0.0784,
+        "vfov": 44.83,
+        "zoom": 1.8602923240827398,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.170914958417413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d50e2c5712596e72a54abec68444dbc7ead71d81946fd8b19f817db0cb9dd732",
+          "elevation": 4.550914958417413,
+          "absoluteEye": 6.170914958417413
+        },
+        {
+          "version": "after",
+          "sha256": "508fd88da5e2c29576814a2efcc515e10b5b1a233eb9620f29cc5028abb92dab",
+          "elevation": 4.550914958417413,
+          "absoluteEye": 6.170914958417413
+        }
+      ]
+    }
+  }
+}

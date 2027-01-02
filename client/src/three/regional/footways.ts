@@ -30,6 +30,65 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  // Beyond Girton College the two walks meet the tapered, flush paths
+  // and crossing at n7683157986 and n24655042 on the bridge approach.
+  w4195894: [
+    [0, 932],
+    [0, 932],
+  ],
+  w656852421: [
+    [1774, 2725],
+    [1774, 2725],
+  ],
+  // Madingley Road refuge n13333546542. Keep the separate drive drop
+  // at the Observatory entrance from the side-road survey.
+  w44143174: [
+    [387, 419],
+    [387, 419],
+  ],
+  // The other side of Observatory Drive. Footway w923185430
+  // crosses Madingley Road through the island at n4226400778.
+  w33721886: [
+    [7417, 7449],
+    [7417, 7449],
+  ],
+  // The Hills Road toucan at n7592091614 is flush on both sides.
+  w566807933: [
+    [8039, 8071],
+    [8039, 8071],
+  ],
+  // Chesterton High Street zebra n1490375659.
+  w42222556: [
+    [566, 598],
+    [566, 598],
+  ],
+  // Newmarket Road at Ditton Fields (n19850742), the cycle crossing
+  // w8302401 spanning the way joint, then Ditton Walk (n8805343057).
+  w54202529: [
+    [1425, 1457, 3308, 3327],
+    [1425, 1457, 3308, 3327],
+  ],
+  w923024319: [
+    [0, 18],
+    [0, 18],
+  ],
+  w3875366: [
+    [4008, 4037],
+    [4008, 4037],
+  ],
+  // Both legs of the Newmarket Road toucan and its central refuge.
+  w31159794: [
+    [454, 472],
+    [454, 472],
+  ],
+  w834727229: [
+    [0, 17],
+    [0, 17],
+  ],
+  w834731383: [
+    [783, 818],
+    [783, 818],
+  ],
   // n20962817. The shared path crosses the east kerb at Lammas Land.
   w3997872: [[], [166, 218]],
   // Barton Road. Level entrance to Newnham College sports ground

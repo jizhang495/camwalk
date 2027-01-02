@@ -1,0 +1,58 @@
+{
+  "id": "commons-170623669",
+  "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7950096.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7950096",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7950096.jpg"
+  ],
+  "page": 170623669,
+  "photographer": "Mr Ignavy",
+  "date": "2024-12-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "769c02957d7df98817ddbaa1a5ffb923feab34c3b8b12a48d3dae3415ecb7044",
+  "width": 3800,
+  "height": 2792,
+  "views": {
+    "streets-qe-south/trq-nuffield": {
+      "name": "Nuffield Hospital from Newton Road",
+      "targets": [
+        "w672500309"
+      ],
+      "context": [
+        "w4040839",
+        "w672500293",
+        "w672500301"
+      ],
+      "cameraBlock": "B761",
+      "fit": "estimated",
+      "note": "Fit to the rounded corner, the change in roof level and the glazed lift shaft to the west. The December photograph shows the south boundary in winter. Source credit Mr Ignavy, Nuffield Health - Cambridge (Geograph 7950096), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [356.76,1593.158],
+        "view": [365.7860622006173,1586.870695239565],
+        "heading": 55.14,
+        "pitch": -0.013,
+        "vfov": 40.009,
+        "zoom": 2.1076984944773267,
+        "viewSize": [1144,840],
+        "eyeHeight": 1.62,
+        "eyeY": 7.041238045837872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79d1397b9327b5a6f972523fe2ce464a0dcb614b40e449d28ef067b2d8ae0515",
+          "elevation": 5.421238045837872,
+          "absoluteEye": 7.041238045837872
+        },
+        {
+          "version": "after",
+          "sha256": "4d2d2a58708fd8a2135d1b812fa48ddf86d61889c2b87a9f6fd2ec87a00b08e4",
+          "elevation": 5.421238045837872,
+          "absoluteEye": 7.041238045837872
+        }
+      ]
+    }
+  }
+}

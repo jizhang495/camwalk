@@ -1,0 +1,52 @@
+{
+  "id": "ref-96b7b652fe2d84ad",
+  "url": "https://media.rightmove.co.uk/property-photo/ed4f83660/171886973/ed4f836602dc636aca7410d8177d67ea.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/03721eab-1632-4f77-acef-c0062c983dfd"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b8f92e6543276888704f33368e6241670acd36a0ca8457dc7897909615f22842",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-rd-east/ctr-h210": {
+      "name": "Chesterton High Street, Nos. 210 and 212, street doors and wall-mounted services",
+      "targets": [
+        "w135760616"
+      ],
+      "context": [
+        "w42222556",
+        "w135760629"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The 2026 sale record has no exposure date. Fit the back edge of the pavement, blue and burgundy doors, lamp, gutter and red brick heads. Use the blue door at 208 visible in this view in preference to older red. Private comparison only. Source credit Rightmove property gallery · 210 High Street, Chesterton · photograph 171886973.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1902.40402,-1650.91035],
+        "view": [1909.561628202835,-1642.5575872944812],
+        "heading": 139.40623,
+        "pitch": 0.12396,
+        "vfov": 54.96922,
+        "zoom": 1.474988614155014,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.9170925004991886,
+        "eyeY": 4.22208
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65fd4b787934f11eb2f059abdf07829110a750c906961f9172aa34299c55f21b",
+          "elevation": 2.3049874995008115,
+          "absoluteEye": 4.22208
+        },
+        {
+          "version": "after",
+          "sha256": "217c7d973d9955d51b654a1debc0ca79764c07de9e299e23767564ad43fa46bd",
+          "elevation": 2.3049874995008115,
+          "absoluteEye": 4.22208
+        }
+      ]
+    }
+  }
+}

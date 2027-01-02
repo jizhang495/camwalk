@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "204–208 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f82829fe-50d3-4bb8-be37-0e130ed641c4",
+      "windows": "Cambridge brick under slate, with contrasting pale brick at 206. The door pairs have half-round fanlights and orange-red arches. White joinery, stone sills and a low wall to the pavement."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f82829fe-50d3-4bb8-be37-0e130ed641c4",
+      "description": "Rightmove gallery for No. 204. Three fronts with the two parked vehicles, black bin and stepped wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7a0e6baa-5cfb-4205-a710-805510403106",
+      "description": "Small frontal view from the Rightmove gallery for 206 confirms the wall and changing stock brick."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03721eab-1632-4f77-acef-c0062c983dfd",
+      "description": "The gallery associated with the July 2026 sale at 210 shows the adjacent blue door at 208 behind the privet."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/154d4789-1f38-46b9-9f53-11b004d4e126",
+      "description": "An undated Rightmove view shows a previous red door at 208 and the lamp just outside 210."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/42222556",
+      "description": "OSM High Street. Environment Agency 1 m terrain windows at TL4555 and TL4560 put the low edge of the carriageway around 6 m south of its centre line."
+    }
+  ],
+  "issues": [
+    "The photographs have no camera dates. Parking positions are illustrative. The garden copings and bins are simplified, and the rear elevations are inferred. No private entrance is public."
+  ],
+  "photoViews": [
+    "ref-bf8e6c1c1b3d7095#streets-rd-east/ctr-h204"
+  ]
+}

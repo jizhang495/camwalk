@@ -1,0 +1,57 @@
+{
+  "id": "geograph-4873252",
+  "url": "https://commons.wikimedia.org/wiki/File:Cycle_path_beside_Long_Road_(A1134)_-_geograph.org.uk_-_4873252.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4873252",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8b/Cycle_path_beside_Long_Road_%28A1134%29_-_geograph.org.uk_-_4873252.jpg"
+  ],
+  "photographer": "JThomas",
+  "date": "2016-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3d2cf52e7f6353308fdf4a6f3c62061bf2b2810fab69fcbe01010079dac3fe35",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-re-south/lre-rail": {
+      "name": "Cycleway on the eastern descent from Long Road rail bridge",
+      "targets": [
+        "w27048415",
+        "w117314074"
+      ],
+      "context": [
+        "w117314071",
+        "w49200359"
+      ],
+      "cameraBlock": "B793",
+      "fit": "estimated",
+      "note": "Commons 132669040. The rail bridge is in the foreground. The 2016 view shows the rails beyond its parapet and path markings. Camera fit follows the kerb, cycleway and verge. The game terrain smooths the slope. Source credit JThomas, Cycle path beside Long Road (A1134) (Geograph 4873252), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [913.721,2707.524],
+        "view": [924.5929766151454,2709.197357248089],
+        "heading": 98.75,
+        "pitch": -0.07379,
+        "vfov": 31.163,
+        "zoom": 2.7516863888906626,
+        "viewSize": [1088,816],
+        "eyeHeight": 2.1024265974760254,
+        "eyeY": 11.2
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e264b747a4de4530e4e386929e883e4476c1a8fc970e8760292373240f6cab4d",
+          "elevation": 9.097573402523974,
+          "absoluteEye": 11.2
+        },
+        {
+          "version": "after",
+          "sha256": "f7896e1d0afa6454962bd4caec90babdcf339af999fb04b5fdfea8f45cdaa5a0",
+          "elevation": 9.097573402523974,
+          "absoluteEye": 11.2
+        }
+      ]
+    }
+  }
+}

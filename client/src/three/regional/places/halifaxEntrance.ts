@@ -69,7 +69,7 @@ export default {
       yield
     }
 
-    // Fold both pairs of iron gates back beside the existing gravel drives.
+    // Fold the iron gates back beside the path at 102 and the cottage drive.
     const paint = 'metal:#37433f'
     for (const {
       pier: [a, b],

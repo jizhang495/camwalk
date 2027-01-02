@@ -1,0 +1,55 @@
+{
+  "id": "commons-128243108",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Road_-_geograph.org.uk_-_4350472.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4350472"
+  ],
+  "page": 128243108,
+  "photographer": "Hugh Venables",
+  "date": "2014-12-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "062907d941a50b07b5a780b5809393e65b5ccafc70c341137c14814ce87838f2",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-qb-madingley/chu-bend": {
+      "name": "Madingley Road · shared path near Bulstrode Gardens",
+      "targets": [
+        "w33721886"
+      ],
+      "context": [
+        "r6656412"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "Look east with the cycle track bending slightly right, fitting the path edges, ditch, hedge, bank and gateway behind the trees. Cowan Court was completed after this photograph, and the game shows trees in summer. Source credit Hugh Venables · Madingley Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1239.53,-891.17],
+        "view": [-1228.538330524126,-890.7419788169486],
+        "heading": 92.23,
+        "pitch": -0.0598,
+        "vfov": 56.207,
+        "zoom": 1.4368644894765081,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.941587181687357
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09edaff89afb8a380d4588fcaf8121779c2eeeb07f7c2cc6ca253493e19c45b0",
+          "elevation": 9.321587181687356,
+          "absoluteEye": 10.941587181687357
+        },
+        {
+          "version": "after",
+          "sha256": "39c43a5a81d53c864284ee16dd2c5de023e8b098c70c74f7bb0d80d2fe2801ad",
+          "elevation": 9.321587181687356,
+          "absoluteEye": 10.941587181687357
+        }
+      ]
+    }
+  }
+}

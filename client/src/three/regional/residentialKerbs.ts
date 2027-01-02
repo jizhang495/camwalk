@@ -12,7 +12,97 @@ export type KerbFit = {
   bends?: Record<number, [metres: number, ...offsets: Offsets][]>
 }
 
+// Carriageway fits where a place draws its own flush footways. These
+// have no raised pavement profile or walking lift.
+export const flushKerbs: Record<string, KerbFit | undefined> = {
+  // Huntingdon Road, the south-west kerb beyond Eddington Avenue. The
+  // 11 December 2019 survey (EA TL4060) puts it 7.2 m off the axis at
+  // the end of w1032682140, returning to 4 m in the next 21 m.
+  w1032682138: { kerbs: [[0, 3.2]], fade: 21 },
+}
+
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Chesterton High Street, Nos. 194–220. The EA TL4555 and TL4560
+  // crossfalls bottom out about 6 m south of the mapped axis. The
+  // photographs at 204 and 212 show a parking lane against that kerb.
+  // Return to the existing line before the Water Lane stop.
+  w42222556: {
+    kerbs: [undefined, undefined, [0, 0], [-3.38, 0], [-3.55, 0]],
+    fade: 12.6,
+    bends: {
+      3: [
+        [18.2, -3.36, 0],
+        [34.6, -3.22, 0],
+        [42, -3.49, 0],
+      ],
+    },
+  },
+  // At Benson Place the mapped centre line passes 2.28 m from the
+  // corner of w166456176. The footway follows the flats round the
+  // turn into Westfield Lane. Both roads share the same mitre there.
+  w4076095: {
+    kerbs: [
+      [0, 0],
+      [1.55, 0.05],
+      [1.94, 0.04],
+    ],
+  },
+
+  // Westfield Lane from Benson Place. The chapel corner is just 2.50 m
+  // from the mapped line, and the shed opposite the steps is 3.59 m
+  // from it. Retain the footway visible in Geograph 836621. Continue
+  // past the fronts of w166456169 and w161768100 (2.65 and 2.50 m).
+  // The next pinch is between w161764281 and w161768124 (2.25 and
+  // 3.57 m). Keep a metre each side. Carry the last offset round the
+  // 2.38 m turn at St Stephen's Place to keep the inside paving
+  // from folding across itself. Widen on the final approach.
+  w108508527: {
+    kerbs: [
+      [1.94, 0.04],
+      [1.21, -0.42],
+      [1.73, 0.16],
+      [0.56, 0],
+      [1.12, -0.46],
+      [0.64, 0],
+      [1.16, 0],
+      [1.16, 0],
+    ],
+    bends: {
+      0: [
+        [7.9, 1.75, 0.1],
+        [15.8, 1.75, 0.1],
+        [23.5, 1.49, 0.24],
+        [28.5, 1.41, 0.09],
+      ],
+      1: [
+        [10.7, 1.21, -0.42],
+        [16.45, 1.61, 0.15],
+        [33.5, 1.65, 0.16],
+      ],
+      2: [
+        [5.1, 1.73, 0.23],
+        [18.5, 1.4, 0.18],
+        [35.7, 0.73, 0.08],
+      ],
+      3: [
+        [6.3, 0.56, 0],
+        [17.85, 0.93, -0.35],
+        [28.9, 1.02, -0.45],
+      ],
+      4: [
+        [5, 1.74, -0.42],
+        [18.5, 1.33, -0.36],
+        [29.4, 0.44, -0.15],
+      ],
+      5: [
+        [8, 0.82, 0],
+        [21.5, 0.89, 0],
+        [30.6, 1.17, 0],
+        [39.6, 1.16, 0],
+      ],
+    },
+  },
+
   // At Tabrum Close the lane runs about 3.7 m from the western front
   // walls. The lamp posts and the brick screen put both kerbs west of
   // the mapped centre line. Keep the old turn into the short spur.
@@ -39,21 +129,6 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
         [49, 2.27, 1.19, -0.51],
         [86, 2.27, 1.19, -0.51],
         [96, 2.21, 0.44, -0.54],
-      ],
-    },
-  },
-
-  // Barton Road. No. 1 Millington Road (w174922648) is only 4.36 m
-  // from the mapped centre at the east corner. Leave a 1.42 m walk
-  // there and return to the full width by the drive to St Mark's.
-  w44960951: {
-    kerbs: [undefined, undefined, undefined, [0, 0], [0, 0]],
-    bends: {
-      3: [
-        [21, 0, 0],
-        [35, -0.58, -0.25, -0.46],
-        [45.6, -0.8, -1.12, -0.46],
-        [59, 0, 0],
       ],
     },
   },
@@ -493,11 +568,6 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
       ],
     },
   },
-
-  // Huntingdon Road, the south-west kerb beyond Eddington Avenue. The
-  // 11 December 2019 survey (EA TL4060) puts it 7.2 m off the axis at
-  // the end of w1032682140, returning to 4 m in the next 21 m.
-  w1032682138: { kerbs: [[0, 3.2]], fade: 21 },
 
   // Clifton Road. The west wall of the Clifton Court workshop w135859537
   // is 3.76–3.79 m from the centre. Fit the east kerb past the wall while

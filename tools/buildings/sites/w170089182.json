@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The second pale pair rises slightly above its neighbour. The roof and stack positions follow the silhouette past Chancellors Walk. Front glazing and the drive are inferred under the trees."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5223118",
+      "photographer": "N Chadwick",
+      "date": "2016-06-18",
+      "description": "Looking south at Roseford Road before the cycle scheme. Paired hips and stacks behind a screen of mature trees."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

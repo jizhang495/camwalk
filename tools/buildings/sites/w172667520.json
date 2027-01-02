@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5693007",
+      "photographer": "John Sutton",
+      "date": "2018-02-27",
+      "description": "Looking north along the west verge. White-framed tall bays, brick corners, low walling and timber panels. The trees obscure parts of the row."
+    }
+  ],
+  "issues": [
+    "The front and back slopes are visible on this side of the shared roof. Glazing, brick quoins, door colour and privet follow the street pattern."
+  ]
+}

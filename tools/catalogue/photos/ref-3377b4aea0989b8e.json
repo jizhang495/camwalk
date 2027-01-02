@@ -1,0 +1,51 @@
+{
+  "id": "ref-3377b4aea0989b8e",
+  "url": "https://media.rightmove.co.uk/property-photo/50b2459cc/33887502/50b2459ccfebdd9d3815856a5ea4b7f2.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/ecdb9d2e-1f7f-435b-8566-2b928595227a"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c3add65d9797365c30657d442af523cdc80812885a819ab50482b16e52be7fb",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-rd-east/ctr-h196": {
+      "name": "Chesterton High Street, Nos. 194 and 196, brick arches and iron gate",
+      "targets": [
+        "w135760630"
+      ],
+      "context": [
+        "w42222556"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "Fit the paired fanlights, shared upper eaves, tiled paths and stepped front walls. Allow for perspective correction. The gallery carries no camera date. Private comparison only. Source credit Rightmove property gallery · 196 High Street, Chesterton · photograph 33887502.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1877.11243,-1633.31857],
+        "view": [1884.0133338477472,-1624.752501702108],
+        "heading": 141.14476,
+        "pitch": 0.12761,
+        "vfov": 57.78397,
+        "zoom": 1.3904701355255915,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.4439267796715134,
+        "eyeY": 3.84307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "962aee379f53389b89f1484855a244e34c43589717f886046c791574906f7b94",
+          "elevation": 2.3991432203284866,
+          "absoluteEye": 3.84307
+        },
+        {
+          "version": "after",
+          "sha256": "9ef7990a2356859de4226048941bdb225ae24293ee7f1edaa05a57aeefa1cf9a",
+          "elevation": 2.3500000190734864,
+          "absoluteEye": 3.84307
+        }
+      ]
+    }
+  }
+}

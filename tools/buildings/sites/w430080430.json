@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, white-capped bay opposite the Abbey Stadium",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The second half of the nearest hip has a much lighter bay apron, a projecting white cap and red brickwork at the doorway. The low front wall stops beside the drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The far side of the bay, entrance recess and lower windows are partly hidden by the parked vehicles and letting sign. The roof levels use the 11 December 2019 Environment Agency surface on TL4555."
+  ],
+  "photoViews": [
+    "commons-140402919#streets-qd-east/abq-pairs",
+    "commons-140402919#streets-qd-east/abq-pairs-4x"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Behind the street range the lower wing continues the roof of its adjoining block. The shared court and private entrances are not shown in the street view. Glazing and brick colour are approximate."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6659047",
+      "date": "2019-09-23",
+      "photographer": "N Chadwick",
+      "description": "Along Hazelwood Close. Brick ranges to either side of the green verge, low post and rail edging and the approach to the hump."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

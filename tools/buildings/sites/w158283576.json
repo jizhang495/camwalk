@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Australia Court, Huntingdon Road and Oxford Road",
+      "source": "https://www.geograph.org.uk/photo/8297952",
+      "windows": "Mr Addlepated, 9 April 2026, CC BY-SA 2.0. The two-storey brick flats have pale frames, a shallow tiled roof and an end gable facing Oxford Road. The clipped hedge returns beside the speed sign. Four cabinets and a tall lamp stand in front of it. The 1 m Environment Agency surface and terrain composites for TL4055 support a continuous ridge about 7.1 m high along the Huntingdon Road wing."
+    }
+  ],
+  "issues": [
+    "The foreground hedge hides most of the ground floor. Window spacing, balcony details and the rear elevations remain estimates. The hedge openings on Huntingdon Road follow the existing paths to the flats. The private interiors remain closed.",
+    "Cabinet dimensions, plant species and kerb positions are estimated. The photograph shows early spring foliage."
+  ],
+  "photoViews": [
+    "geograph-8297952#streets-qa-huntingdon/sty-junction"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "geograph-5505723",
+  "url": "https://commons.wikimedia.org/wiki/File:Ey_-_Milton_Road-Cowley_Park_-_geograph.org.uk_-_5505723.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5505723"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "19da73e1e669f15ba50545fca69c4e8f70d5edfdd255c07b60be6e52457a4a2e",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rc-milton/mrp-robinson": {
+      "name": "Robinson House across Milton Road",
+      "targets": [
+        "w62319117",
+        "w993676860"
+      ],
+      "context": [
+        "w152437681",
+        "w131739896"
+      ],
+      "cameraBlock": "B126",
+      "fit": "estimated",
+      "note": "Fit the Milton Road hip and fascia, the dark first-floor ribbon and the hedge. Former tenant photographed on 20 February 2017. The 2025 refurbishment approval 25/02022/FUL is insufficient evidence of completion. Source credit Mr Ignavy · Ey - Milton Road-Cowley Park · Geograph 5505723 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2203.467,-2968.472],
+        "view": [2214.415600935125,-2967.409861796479],
+        "heading": 95.541,
+        "pitch": 0.023,
+        "vfov": 44.91,
+        "zoom": 1.8566142405562467,
+        "viewSize": [1100,825],
+        "eyeHeight": 1.6484740735292442,
+        "eyeY": 4.922
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "04a74b7d198bf10d704102fbfe7431017b16f7e0b7fabce91f9660c69fd49886",
+          "elevation": 3.2735259264707555,
+          "absoluteEye": 4.922
+        },
+        {
+          "version": "after",
+          "sha256": "28be8001c698b5e4de1e28de33880583a2af96e16e53f8e9ef919da17cb30816",
+          "elevation": 3.2735259264707555,
+          "absoluteEye": 4.922
+        }
+      ]
+    }
+  }
+}

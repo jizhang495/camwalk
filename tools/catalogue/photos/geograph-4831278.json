@@ -1,0 +1,59 @@
+{
+  "id": "geograph-4831278",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_-_geograph.org.uk_-_4831278.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4831278"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-02-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f54bf55f7b7b2370fbce27e8dc423e8ecb63dea9bede7852a1b29330286ec41b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Milton_Road_-_geograph.org.uk_-_4831278.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-rc-milton/mrc-birches": {
+      "name": "From the east footway towards 205 Milton Road",
+      "targets": [
+        "w574888169",
+        "w1286692898",
+        "w53162390"
+      ],
+      "context": [
+        "w104927159",
+        "w104927157",
+        "w176796640"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "Match the gables at 205, the near brick flank at 203 and the east-side garages and garden edge. The 2016 pub, verges and lanes have since changed. Keep the later Hickory’s frontage and built transport scheme. Source credit Hugh Venables · Milton Road · Geograph 4831278 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1281.16,-2019.79],
+        "view": [1286.1880771976457,-2029.5735801062042],
+        "heading": 27.2,
+        "pitch": 0.128,
+        "vfov": 56.4,
+        "zoom": 1.431058784881836,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.1156965357065225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "888880c237b376e0e2316e4cb8f15420aa84bf6ff6dbc557ec2621a57b7477bd",
+          "elevation": 5.495696535706522,
+          "absoluteEye": 7.1156965357065225
+        },
+        {
+          "version": "after",
+          "sha256": "8709d93844f8a0a72cacdb7f231cfe4c5da9cd4387107b36a5b7c8a3c874f26a",
+          "elevation": 5.495696535706522,
+          "absoluteEye": 7.1156965357065225
+        }
+      ]
+    }
+  }
+}

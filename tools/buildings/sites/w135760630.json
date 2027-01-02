@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "194–202 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ecdb9d2e-1f7f-435b-8566-2b928595227a",
+      "windows": "Two upper sashes of different widths above each ground-floor sash and panelled door. Red brick heads and round fanlights continue across the row, with the front at 200 painted white."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ecdb9d2e-1f7f-435b-8566-2b928595227a",
+      "description": "Rightmove gallery for No. 196. Paired fanlights, blue joinery, weathered brick, low walls and checkered paths."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6b27b0d9-e20f-4a45-822d-ef2e5278e564",
+      "description": "Rightmove gallery for No. 198. Oblique view of the clipped hedge, painted frontage of 200 and rail above the wall at 196."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f82829fe-50d3-4bb8-be37-0e130ed641c4",
+      "description": "Rightmove gallery for No. 204 shows the shared alley, first stack and burgundy door of 202."
+    }
+  ],
+  "issues": [
+    "The images are undated. The later sale record at 198 supports the rail and planting at 196. Garden depths, upper sash widths and the partly hidden front of 194 are estimates. The rear is inferred and the houses remain private."
+  ],
+  "photoViews": [
+    "ref-3377b4aea0989b8e#streets-rd-east/ctr-h196"
+  ]
+}

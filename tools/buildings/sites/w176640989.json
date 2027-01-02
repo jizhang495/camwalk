@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "White semi-detached pair south of Birch Close, north-east half",
+      "address": "Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5562428.jpg",
+      "windows": "The deep clay-tiled returns and three-light dormer stand behind a low bay. A narrow side window lights the upper room."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_6835256.jpg",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. Second view of the rendered pair and the high hedge beyond the trellis."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. A main hip rising from roughly 5.3 to 7.7 m, two shared chimney stacks and lower returns."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-july-2024",
+      "description": "The western walking and cycling surfaces were renewed after the photographs. Retain the mapped track and omit temporary works."
+    }
+  ],
+  "issues": [
+    "The previous full-height red front covered the side entrance. The new lower roof, dormer and side stack follow the 2017 view. Timber and open trellis by the entrance are weathered in the 2021 view.",
+    "The positions of garden boundaries and hidden entrances, rear wings, window depths and planting sizes are estimated. The house stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-139117347#streets-qc-north/mtr-berry-bays",
+    "commons-139117347#streets-qc-north/mtr-berry-bays-4x",
+    "commons-153784597#streets-qc-north/mtr-berry-gardens"
+  ]
+}

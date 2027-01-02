@@ -1,0 +1,47 @@
+{
+  "id": "ref-f8f1ad738705368e",
+  "url": "https://transport-initiatives.com/wp-content/uploads/2023/12/180929af-huntingdon-road-at-oxford-road-cambridge.jpg",
+  "date": "2018-09-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c25fe268de005eadd3a9207cbabbc75e64fe1a3ba4c13fd82e7b1b75c580090e",
+  "width": 4288,
+  "height": 2848,
+  "views": {
+    "streets-qa-huntingdon/fzh-approach": {
+      "name": "Approach from Richmond Road towards Oxford Road",
+      "targets": [
+        "w1032682162",
+        "w1434602140"
+      ],
+      "cameraBlock": "B341",
+      "fit": "estimated",
+      "note": "Out of town along the red lane. The 24 mm equivalent lens and exposure date come from the photograph. Align the bollard, left-hand kerb and two beacons. Junction survey at https://transport-initiatives.com/huntingdon-road-parallel-cycle-pedestrian-crossing/. Source credit Transport Initiatives · Huntingdon Road Parallel Cycle Pedestrian Crossing · photo byline unspecified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-921.3358,-1490.3833],
+        "view": [-930.189631770915,-1496.9109077526407],
+        "heading": 306.4,
+        "pitch": -0.093,
+        "vfov": 52.91,
+        "zoom": 1.542051640487091,
+        "viewSize": [1152,765],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.591449300432206
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ead45a94d1330dfd419bf5207ec562d67f08ff07ff6a2dfe973f005f9d1a9134",
+          "elevation": 12.971449300432205,
+          "absoluteEye": 14.591449300432206
+        },
+        {
+          "version": "after",
+          "sha256": "4a098e5f3e08f846000cae668d52c7a09c1d7e6804d8cb113e5538ffcfb0ab86",
+          "elevation": 12.971449300432205,
+          "absoluteEye": 14.591449300432206
+        }
+      ]
+    }
+  }
+}

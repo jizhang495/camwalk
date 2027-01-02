@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6336827",
+  "url": "https://www.geograph.org.uk/photo/6336827",
+  "photographer": "Rod Allday",
+  "date": "2019-11-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e67a2469c6f0df533e11f0b1d1e9a3a13c038baf8663a6f9698ae36981a847b5",
+  "download": "https://s0.geograph.org.uk/geophotos/06/33/68/6336827_94c85843.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qe-south/hlq-long": {
+      "name": "Hills Road south towards Long Road and Queen Edith’s Way",
+      "targets": [
+        "w1392352803",
+        "w172919302",
+        "w172139042",
+        "w172919383"
+      ],
+      "context": [
+        "w1058191903",
+        "w566807935",
+        "w566807934"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Raised view above the outbound traffic queue. Match the kerb, lamp, leafy boundaries and lights. The 2019 photograph predates 291 and may predate part of the Cross City Cycling works. The completed GCP scheme takes precedence for the central cycle strip and advanced stop box. Traffic, roadworks and temporary signs are omitted. Source credit Rod Allday · Queuing at traffic lights on Hills Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1688.39,2732.41],
+        "view": [1693.845047563819,2741.962091712105],
+        "heading": 150.27,
+        "pitch": -0.074,
+        "vfov": 47.1,
+        "zoom": 1.760528269602342,
+        "viewSize": [1200,900],
+        "eyeHeight": 3.4948752188682572,
+        "eyeY": 14.97
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4fe26f2fd9e10793bf252185e6bf66c07155668e484dec42a4c05397303c5dbf",
+          "elevation": 11.475124781131743,
+          "absoluteEye": 14.97
+        },
+        {
+          "version": "after",
+          "sha256": "d8d059c0a713fe4557a621b37e11cd865de3930aeb7ec676ec2df545fcf3c8e6",
+          "elevation": 11.475124781131743,
+          "absoluteEye": 14.97
+        }
+      ]
+    }
+  }
+}

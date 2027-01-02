@@ -1,0 +1,51 @@
+{
+  "id": "ref-e3e9c0a1e57ab040",
+  "url": "https://media.rightmove.co.uk/property-photo/cce6ea089/95794770/cce6ea0895a330bac79240029c34195e.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/2e2081d9-3e64-4313-af99-cb6282c8eb68"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3e1fbd4d787755ab428906427965ed58ab5f9660da4fe63716fc12073ebea76f",
+  "width": 1024,
+  "height": 771,
+  "views": {
+    "streets-rd-east/ctr-h220": {
+      "name": "Chesterton High Street, The blue-green porch at 218 and cream painted wall at 220",
+      "targets": [
+        "w135760617"
+      ],
+      "context": [
+        "w42222556"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "Fit to the tall hedge, set-back door, shared upper wall and slate porch. The bright wall hides part of the eastern return. The date of the image is unknown. Private comparison only. Source credit Rightmove property gallery · 220 High Street, Chesterton · photograph 95794770.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1917.33307,-1657.6716],
+        "view": [1926.4541158817542,-1651.5228991597464],
+        "heading": 123.98479,
+        "pitch": 0.14787,
+        "vfov": 53.81098,
+        "zoom": 1.5121250007187665,
+        "viewSize": [1024,771],
+        "eyeHeight": 1.2978884643852329,
+        "eyeY": 3.63554
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afa7f167f4ea7a3035b197823c4e58f594e4a36f40ef09928f79824813179a72",
+          "elevation": 2.3376515356147674,
+          "absoluteEye": 3.63554
+        },
+        {
+          "version": "after",
+          "sha256": "75b1bbef2d1cfd7eebe1fc068ba3d0f4ead494916b425f126e1f5f7af118803c",
+          "elevation": 2.3000000667572023,
+          "absoluteEye": 3.63554
+        }
+      ]
+    }
+  }
+}

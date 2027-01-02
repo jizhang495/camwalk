@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-02",
+  "frontages": [
+    {
+      "name": "Dencora Business Centre",
+      "address": "Trinity Hall Farm Industrial Estate, Nuffield Road",
+      "source": "https://www.geograph.org.uk/photo/7818168",
+      "windows": "Hugh Venables, 23 June 2024. A low line of broad pale metal frames with horizontal transoms and deep blue blinds runs below a blue corrugated roof. The pale double doors have a navy and gold Trinity Harper board over them. A fitness sign and a letting board rise above the parapet closer to Milton Road."
+    },
+    {
+      "name": "Milton Road frontage",
+      "source": "https://www.geograph.org.uk/photo/4747427",
+      "windows": "Hugh Venables, 25 October 2015. The angled view from further south shows the window spacing, flue and the long run of metal rails. Use the 2024 view for signs and the road surface."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trinityharpercleaning.co.uk/pages/contact",
+      "description": "Trinity Harper lists Suite 4 at the Dencora Business Centre."
+    },
+    {
+      "url": "https://www.eddisons.com/property-search/dencora-business-centre-trinity-hall-farm-industrial-estate-nuffield-road-cambridge-cambridgeshire-cb4-1tg",
+      "description": "The agent lists office suites within Dencora and parking on the estate."
+    },
+    {
+      "url": "https://rpfitness.co.uk/contact-us/",
+      "description": "RP Fitness identifies the passage across from Volkswagen and gives its location as Unit C. The red board advertises the nearby gym."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s71031/25.00016.FUL%20Trinity%20Hall%20Farm%20Industrial%20Estate%20Committee%20Report.pdf",
+      "description": "November 2025 committee papers for redevelopment of Trinity Hall Farm. No evidence of a completed replacement."
+    }
+  ],
+  "issues": [
+    "The Environment Agency TL4560 survey supports the continuous low ridge. Rear windows, door positions, cars, sign offsets and parapet details are estimates. The temporary boards and occupants may change.",
+    "The rooms remain closed. The cycleways and service road continue to use their mapped widths."
+  ],
+  "photoViews": [
+    "geograph-7818168#streets-rc-milton/mrp-dencora"
+  ]
+}

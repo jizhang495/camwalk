@@ -1,0 +1,52 @@
+{
+  "id": "geograph-3536629",
+  "url": "https://www.geograph.org.uk/photo/3536629",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/03/53/66/3536629_c576d612.jpg"
+  ],
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c8e29df0c53464fd816d4f75bd1b04b0952658d7e859a883c2fe2c27374eed29",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/gtr-thornton": {
+      "name": "Finches and the boarded gable above the Thornton Road hedges",
+      "targets": [
+        "w171753914",
+        "w171753917"
+      ],
+      "cameraBlock": "B188",
+      "fit": "estimated",
+      "note": "Facing north-west from the Thornton Road footway near Huntingdon Road. Fit the street plate, clipped corner hedge and Finches stack to the 2013 photograph. Lower storeys are obscured. Source credit Stanley Howe · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1833.0001,-2253.4691],
+        "view": [-1837.9509599785927,-2263.2919807115004],
+        "heading": 333.2513,
+        "pitch": -0.0729,
+        "vfov": 44.3749,
+        "zoom": 1.8814553098052893,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.623513509130483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47d1324794ac63eaa2898902426e98090b8b31ca6f99165db44c26d36cc7ac9e",
+          "elevation": 17.00351350913048,
+          "absoluteEye": 18.623513509130483
+        },
+        {
+          "version": "after",
+          "sha256": "aa46c59c92c1d0b678ed8629534f6a3225cfd8ecebf6d2ac58325d47e1de030c",
+          "elevation": 17.00351350913048,
+          "absoluteEye": 18.623513509130483
+        }
+      ]
+    }
+  }
+}

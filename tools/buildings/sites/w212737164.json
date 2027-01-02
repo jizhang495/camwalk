@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Avenue · three houses on the former 241 Hills Road site",
+      "source": "https://democracy.cambridge.gov.uk/documents/s24067/131685FUL%20-%20Drawing%206.pdf",
+      "windows": "Each house has a pair of doors and windows in the brick end, a broad first-floor opening behind a rendered balcony, and a long glazed dormer above the shallow zinc pitch."
+    },
+    {
+      "name": "Hills Road · west gable and boarded garden",
+      "source": "https://www.geograph.org.uk/photo/7650129",
+      "windows": "The main road view is screened by a timber fence, hedges and trees. The windows behind the screen are based on the west elevation drawing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7650129",
+      "date": "2023-10-22",
+      "photographer": "Tim Heaton",
+      "description": "Hills Road, Cambridge. Timber fence, young staked tree, grass strips, patched footway and reddish cycle track in the foreground. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/mgAi.aspx?ID=11288",
+      "description": "South Area Committee minutes, 23 April 2014. The committee voted to approve 13/1685/FUL for a semi-detached pair and a detached house, overturning the recommendation to refuse."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24060/131685FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, 13/1685/FUL, sections 2.2–3 and 6.9–11. Shallow zinc and steeper clay roofs, rendered balconies, cycle and bin stores, close boarding, gardens and car spaces."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24067/131685FUL%20-%20Drawing%206.pdf",
+      "description": "Gary Johns Architects, P19 revision C. Hills Avenue and east elevations of the proposed houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24066/131685FUL%20-%20Drawing%205.pdf",
+      "description": "Gary Johns Architects, P18 revision C. Rear and Hills Road elevations of the proposed houses, including the west balcony, two-storey rear wall and small rooflights."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s62237/22.02657.FUL%20237%20Hills%20Road%20Cambridge%20Final.pdf",
+      "description": "Cambridge City Council, 22/02657/FUL, section 2.1. The later application at 237 identifies three completed three-storey houses on this corner."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, 2019 local returns. The three high roofs reach about 9.8 m and a narrow break separates the eastern house."
+    }
+  ],
+  "issues": [
+    "The former single generic house missed all three Hills Avenue entrances, the contrasting roof pitches and the screened garden towards Hills Road.",
+    "The detailed elevations are proposals. The 2023 road view establishes the garden edge and cycling environment. The final colours, openings, driveway widths, exact roof breaks and treatment of the side passage remain estimates.",
+    "The private stores and houses remain closed. The side passage within the single mapped footprint is screened to match that restriction."
+  ],
+  "photoViews": [
+    "geograph-7650129#streets-qe-south/hlq-avenue"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Pale horizontal bands, red gable and grey roof on the second pair along Brownlow Road. At No. 5 parked vehicles obscure the smaller windows and doorstep."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5695017",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "Brownlow Road from the east side of Histon Road. White horizontal boarding above the brick fronts, tiled roofs, birches and cars standing across the drives."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ],
+  "photoViews": [
+    "geograph-5695017#streets-ra-west/hhr-brownlow"
+  ]
+}

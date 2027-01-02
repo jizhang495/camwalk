@@ -1,0 +1,56 @@
+{
+  "id": "ref-3e4336f94447093d",
+  "url": "https://arera.org.uk/the-bid-for-new-zebra-crossing-is-simply-the-latest-effort-to-get-safety-improved-on-arbury-road-east/",
+  "aliases": [
+    "https://arera.org.uk/wp-content/uploads/2024/01/CamInd082021.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "39228ec89248c5d7f4176286b25b4401019fc0ab970856f27bdc3abb3b4e9f34",
+  "width": 640,
+  "height": 439,
+  "views": {
+    "streets-rb-arbury/are-academy": {
+      "name": "Arbury Road southeast towards the terrace beyond 127",
+      "targets": [
+        "w37632871",
+        "w162274346"
+      ],
+      "context": [
+        "w170756186",
+        "w176654192",
+        "w162277044",
+        "w176655751",
+        "w162277046"
+      ],
+      "cameraBlock": "B218",
+      "fit": "estimated",
+      "note": "Reference reproduced by ARERA from the August 2021 Cambridge Independent report. Exposure unknown. Estimated position between traffic at walking height. Fit the stepped stacks, gable and opposite pale pairs. Use the 2025 road scheme and 2026 council updates for the current road edges. Do not recreate the jam. Source credit Cambridge Independent, August 2021 report, reproduced by Arbury Road East Residents Association.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [853.976,-2273.951],
+        "view": [859.1818398508217,-2264.260838419944],
+        "heading": 151.754,
+        "pitch": -0.208,
+        "vfov": 53.2,
+        "zoom": 1.5323165871501736,
+        "viewSize": [1152,790],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.825715547859673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80f4d17a2208452c4c79e5ea16515c15ef15b25731d0a3e52b9c991c785a38dc",
+          "elevation": 8.205715547859672,
+          "absoluteEye": 9.825715547859673
+        },
+        {
+          "version": "after",
+          "sha256": "02560fa096222a0fcc0a3dc0ab6ca4eeff127990d9cdbb488930160da671adb7",
+          "elevation": 8.205715547859672,
+          "absoluteEye": 9.825715547859673
+        }
+      ]
+    }
+  }
+}

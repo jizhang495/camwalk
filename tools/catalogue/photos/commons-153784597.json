@@ -1,0 +1,60 @@
+{
+  "id": "commons-153784597",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_6835256.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6835256"
+  ],
+  "page": 153784597,
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6c37bb0a0162309ff7826b5255b816c90c3b58346da99df5c8ecfbd48093d5ae",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Houses_on_Milton_Road%2C_Chesterton_-_geograph.org.uk_-_6835256.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-qc-north/mtr-berry-gardens": {
+      "name": "Two pairs of semi-detached houses on Milton Road",
+      "targets": [
+        "w176640988",
+        "w176640989",
+        "w176640993",
+        "w176640994"
+      ],
+      "context": [
+        "w43666126",
+        "w574888169"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "Match the two low hips, chimney stacks and tall hedge dividing the drives. Right-hand foreground enlarged by perspective. Camera position and field of view are estimated. Use the current mapped cycle track and road layout after the 2024 public works. Source credit David Howard · Houses on Milton Road, Chesterton · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1175.76,-1913.57],
+        "view": [1165.092718686044,-1916.2549784671246],
+        "heading": 284.128,
+        "pitch": 0.0134,
+        "vfov": 36.931,
+        "zoom": 2.297895967682287,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 7.415383896231647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a58251c0c5cfa51f5be648186ff4a4536673137d0de477a8b6c2a23e2cdd514d",
+          "elevation": 5.795383896231647,
+          "absoluteEye": 7.415383896231647
+        },
+        {
+          "version": "after",
+          "sha256": "e6f6615551ac829b85d9ad40ef1901c3bb0beb17fec1746b743bde2efe3353a7",
+          "elevation": 5.795383896231647,
+          "absoluteEye": 7.415383896231647
+        }
+      ]
+    }
+  }
+}

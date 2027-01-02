@@ -19,7 +19,7 @@ import lawrenceWeaver from '../../client/src/three/regional/places/lawrenceWeave
 import marshallEnds from '../../client/src/three/regional/places/marshallEnds'
 import { bank } from '../../client/src/three/regional/places/plans/riversideBank'
 import windsorVerges from '../../client/src/three/regional/places/windsorVerges'
-import { residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
+import { flushKerbs, residentialKerbs } from '../../client/src/three/regional/residentialKerbs'
 import { footWidth, profiles, roadSection } from '../../client/src/three/regional/roadSection'
 import { kerbPosts, verges } from '../../client/src/three/regional/vergePlan'
 import { nearest, streetClear } from '../../client/src/three/streetPlan'
@@ -228,11 +228,14 @@ function checkPavement(id: string, side: number, tracks: number[]) {
 test('The fitted kerbs leave room for a car and keep the inside of each bend from folding over', () => {
   // Later corrections include streets outside the original 128 batches.
   const ways = new Map(region.roads.map((way) => [way.id, way]))
-  for (const [id, fit] of Object.entries(residentialKerbs)) {
+  for (const [id, fit] of [...Object.entries(residentialKerbs), ...Object.entries(flushKerbs)]) {
     const way = ways.get(id)!
     assert.ok(way && fit, id)
     assert.ok(fit.kerbs.length <= way.points.length, id)
-    assert.deepEqual(profiles.get(way)?.kerbs, fit.kerbs, id)
+    if (flushKerbs[id]) {
+      assert.ok(!residentialKerbs[id] && !profiles.has(way), id)
+      assert.ok(roadSection(way, 0).fade > 0, id + ' missing carriageway taper')
+    } else assert.deepEqual(profiles.get(way)?.kerbs, fit.kerbs, id)
     for (const key of Object.keys(fit.bends ?? {})) {
       const i = Number(key)
       assert.ok(fit.kerbs[i] && fit.kerbs[i + 1], id)

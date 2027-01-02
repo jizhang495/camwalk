@@ -1,0 +1,87 @@
+{
+  "id": "geograph-6754198",
+  "url": "https://www.geograph.org.uk/photo/6754198",
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "057a9f40b7d0662d0cddc39373a4b5d10316e94847e8e3e0b9ccfefbdc5a631e",
+  "download": "https://s0.geograph.org.uk/geophotos/06/75/41/6754198_e39f8842.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-rd-east/ger-franks": {
+      "name": "Green End Road at Frank’s Lane and Kendal Way",
+      "targets": [
+        "w49061987",
+        "w135922238",
+        "w879060066"
+      ],
+      "cameraBlock": "G063",
+      "fit": "estimated",
+      "note": "Match the floating bus stop, red postbox and crossing by Frank’s Lane with the cream fronts beyond Kendal Way. Position and lens estimated. Use the 2019 photograph for street layout, not business names or times. Source credit N Chadwick · Green End Rd · 1 December 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2104.8,-2081.7],
+        "view": [2099.0934941602345,-2072.2959694225974],
+        "heading": 211.25,
+        "pitch": 0.00909,
+        "vfov": 27.336,
+        "zoom": 3.1553595467836173,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.62,
+        "eyeY": 4.258086056342425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e422e0a320efb1ffe2bc25dd8b4d27bbf1af63eb2ef9dca67dc8ef9bbc3e2859",
+          "elevation": 2.6380860563424253,
+          "absoluteEye": 4.258086056342425
+        },
+        {
+          "version": "after",
+          "sha256": "f2d633f813059646f8d5411cf3b5410bcbc350ae70a359a64e4e91af0c170180",
+          "elevation": 2.6380860563424253,
+          "absoluteEye": 4.258086056342425
+        }
+      ]
+    },
+    "streets-rd-east/ger-franks-detail": {
+      "name": "Floating bus stop from Frank’s Lane",
+      "targets": [
+        "w49061987"
+      ],
+      "role": "support",
+      "cameraBlock": "G063",
+      "status": "Detail control",
+      "note": "Control of the passenger island and cycle bypass from the same point. Check the bollard and crossing sit clear of travel routes. Source credit N Chadwick · Green End Rd · 1 December 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2104.8,-2081.7],
+        "view": [2100.229641067695,-2071.694410600574],
+        "heading": 204.55,
+        "pitch": 0.00373,
+        "vfov": 11.395,
+        "zoom": 7.691020622502901,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.62,
+        "eyeY": 4.258086056342425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "938becab2de75f14b1dd0a6cd9fd9f143298af4eaa08b1ad9917af1ff07db8b1",
+          "elevation": 2.6380860563424253,
+          "absoluteEye": 4.258086056342425
+        },
+        {
+          "version": "after",
+          "sha256": "92cb0296dabc70f2cd79d0a870b95a16de86695374b468af12aee64c011f91a8",
+          "elevation": 2.6380860563424253,
+          "absoluteEye": 4.258086056342425
+        }
+      ]
+    }
+  }
+}

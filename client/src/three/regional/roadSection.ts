@@ -3,7 +3,7 @@ import { region } from '../../geo/region'
 import { gateAxis, length, majorFootway, roadWidth } from '../roadPlan'
 import { pathJoints } from './pathJoints'
 import { unraised } from './places'
-import { residentialKerbs, type KerbFit } from './residentialKerbs'
+import { flushKerbs, residentialKerbs, type KerbFit } from './residentialKerbs'
 import { studies } from './streetStudies'
 
 type Point = [number, number, number]
@@ -119,10 +119,11 @@ export function roadSection(f: Feature, index: number, rail = false) {
   }
   // Fit the kerbs first and interpolate the carriageway between them,
   // including the low crossing at Hooper St.
-  const start = profile?.kerbs?.[index]
-  const end = profile?.kerbs?.[index + 1]
+  const fit = profile ?? flushKerbs[f.id]
+  const start = fit?.kerbs?.[index]
+  const end = fit?.kerbs?.[index + 1]
   if (!start && !end) return { point, d, half, exit, gate, taper: 0, fade: 0, bends: undefined }
-  const fade = start && !end && profile.fade ? Math.min(1, profile.fade / d) : 0
+  const fade = start && !end && fit.fade ? Math.min(1, fit.fade / d) : 0
   const taper = !start && (end?.[0] || end?.[1]) ? Math.max(0, 1 - clearance / d) : fade
   // The offsets at a bend use the same mitre as the original section.
   // Interpolate their displacement vectors, so the kerb between bends is
@@ -134,7 +135,7 @@ export function roadSection(f: Feature, index: number, rail = false) {
     return { t, left, right, rightExtra, x, z }
   }
   const interior =
-    profile?.bends?.[index]?.map(([s, l, r, extra]) => edge(s / d, l, r, extra)) ??
+    fit?.bends?.[index]?.map(([s, l, r, extra]) => edge(s / d, l, r, extra)) ??
     (taper > 0 && taper < 1 ? [edge(taper)] : undefined)
   const row = [
     edge(0, start?.[0], start?.[1], start?.[2]),
@@ -168,11 +169,17 @@ type Profile = Partial<KerbFit> & {
   before?: Vec2
   after?: Vec2
 }
-// These footways lie behind a verge. Carry the walking height to the garden
-// line, 6.2 m from the axis in the lidar cited at roadWidth.
-const behindVerge: Record<string, number | undefined> = { w4076056: 2.95, w4076061: 3.5 }
+const footWidths: Record<string, number | undefined> = {
+  // These footways lie behind a verge. Carry the walking height to the
+  // garden line, 6.2 m from the axis in the lidar cited at roadWidth.
+  w4076056: 2.95,
+  w4076061: 3.5,
+  // Madingley Road's paved south verge between the M11 slips. WSP,
+  // CPPF Alternative Scheme Engineering Assessment, July 2025, §2.9.1.
+  w4162061: 3.3,
+}
 export const footWidth = (f: Feature) =>
-  behindVerge[f.id] ??
+  footWidths[f.id] ??
   studies.get(f.id)?.footway ??
   (/^(primary|secondary|tertiary)$/.test(f.tags.highway) ? majorFootway : localFootway)
 const node = ([x, z]: Vec2) => Math.round(x * 10) * 131072 + Math.round(z * 10)

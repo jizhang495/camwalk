@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_6828561.jpg",
+      "description": "David Howard, 2 May 2021, Geograph 6828561 (CC BY-SA 2.0). The red glazed door, deep lintel, projecting brick course and upper lights are visible beside the newer pale brickwork."
+    }
+  ],
+  "issues": [
+    "The front stands about a metre ahead of its mapped edge to meet the straight eaves in the photograph. The back, exact heights and hedge are estimates. The 2021 road layout has since changed."
+  ],
+  "photoViews": [
+    "commons-153733788#streets-rc-milton/mrs-stock"
+  ]
+}

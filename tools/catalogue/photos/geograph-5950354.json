@@ -1,0 +1,53 @@
+{
+  "id": "geograph-5950354",
+  "url": "https://www.geograph.org.uk/photo/5950354",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/95/03/5950354_1476628c.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "22364e0b0545da659f961647d8949382ae600312b1a95ff546674a70d4d8f3f3",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/arq-school": {
+      "name": "Arbury Road approach towards the school crossing",
+      "targets": [
+        "w945552393",
+        "w4072494",
+        "w28594251"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "Fitted to the two beacons and cycle lanes. The 2018 misty view documents the red tracks, crossing and school markings after the first stage of works. Road furniture and trees may have changed. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [243.1017,-2890.2896],
+        "view": [233.3729573068097,-2895.4229776024854],
+        "heading": 297.8184,
+        "pitch": -0.05624,
+        "vfov": 30.5434,
+        "zoom": 2.810328111542329,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.14179943654355
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5f603c078abc2ca83822b544ab6f758c6dd98654771d8818516c2fe6a761389",
+          "elevation": 7.521799436543549,
+          "absoluteEye": 9.14179943654355
+        },
+        {
+          "version": "after",
+          "sha256": "08568c61bc3e43a5e12e604acc89f7e85d432f6daa6c90be16e397775c36edd0",
+          "elevation": 7.459692892390489,
+          "absoluteEye": 9.14179943654355
+        }
+      ]
+    }
+  }
+}

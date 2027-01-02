@@ -1,0 +1,57 @@
+{
+  "id": "commons-166032426",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_Southfield_-_geograph.org.uk_-_7725407.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7725407",
+    "https://upload.wikimedia.org/wikipedia/commons/2/27/St_Faith%27s_School_-_Southfield_-_geograph.org.uk_-_7725407.jpg"
+  ],
+  "page": 166032426,
+  "photographer": "Mr Ignavy",
+  "date": "2023-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d6097a8ca4016f944dd7968e98e4ebacc19508507220c07af254b2eb6205829a",
+  "width": 3968,
+  "height": 2976,
+  "views": {
+    "streets-qe-south/trq-southfield": {
+      "name": "St Faith’s, Southfield seen from the gate",
+      "targets": [
+        "w151769618",
+        "w135510564"
+      ],
+      "context": [
+        "w44848305"
+      ],
+      "cameraBlock": "B761",
+      "fit": "estimated",
+      "note": "Set back from the road for the oblique view with both gables, the cream stone arched surround and the school board at the corner of the enclosure. Source credit Mr Ignavy, St Faith’s School, Southfield (Geograph 7725407), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [267.491,1763.144],
+        "view": [276.89263941688193,1768.8544444901368],
+        "heading": 121.274,
+        "pitch": 0.0249,
+        "vfov": 56.06,
+        "zoom": 1.4413110768037043,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.28835472652316
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "106ce79ac68a209579bc17f6d3d1a367254a33b618519df0192a5cd4cf0551e4",
+          "elevation": 6.668354726523159,
+          "absoluteEye": 8.28835472652316
+        },
+        {
+          "version": "after",
+          "sha256": "447a2ffb02b4de11260cdda04bde6c53400ace421bc7aa8b134dda112807e115",
+          "elevation": 6.668354726523159,
+          "absoluteEye": 8.28835472652316
+        }
+      ]
+    }
+  }
+}

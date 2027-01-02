@@ -1,0 +1,52 @@
+{
+  "id": "ref-d99d299d99fd665e",
+  "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Westbrook-BS.xf75924ea.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cb0d03fdf64b685e948d58ceab56017c83c0503a65460c39719eeb9affbe8cff",
+  "width": 822,
+  "height": 495,
+  "views": {
+    "streets-rc-milton/mrs-westbrook-north": {
+      "name": "Westbrook Centre northbound from Milton Road",
+      "targets": [
+        "n533791428",
+        "n12277122899",
+        "w126946665",
+        "w1327071838"
+      ],
+      "context": [
+        "w96443924",
+        "w694577791"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "Angle set by the near stop corner, double-banded bollard, terminal glass and crossing. The new shelter is in place, the display and bus flag followed later. Monthly update at https://www.greatercambridge.org.uk/news/milton-road-update-november-2023. Exposure date unknown. Source credit Greater Cambridge Partnership · November 2023 Milton Road update · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [573.35,-1323],
+        "view": [571.2831482539402,-1333.8040790380212],
+        "heading": 349.17,
+        "pitch": -0.0232,
+        "vfov": 37.24,
+        "zoom": 2.277435940399493,
+        "viewSize": [1152,694],
+        "eyeHeight": 1.62,
+        "eyeY": 5.697656131684777
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08316ed687b74ff44cdea28bd2ee0536365d447a05ebe9f7135b3a4f63062643",
+          "elevation": 4.077656131684777,
+          "absoluteEye": 5.697656131684777
+        },
+        {
+          "version": "after",
+          "sha256": "b31287973bdab7a7ad9bcae203a3ed9eb53e390d3f7071a702b111b5f00789cc",
+          "elevation": 4.077656131684777,
+          "absoluteEye": 5.697656131684777
+        }
+      ]
+    }
+  }
+}

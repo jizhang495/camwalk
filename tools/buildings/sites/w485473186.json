@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/21-23-milton-road/",
+      "description": "NP Architects, 21–23 Milton Road, 2016–2017 project. Six flats on the corner and four houses facing Westbrook Drive. Dates of the photographs are unstated."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/MR01_EDITEDa.jpg",
+      "description": "Front elevation from across Milton Road. A narrow light stands beside each full-height bronze bay. The top floor is set behind a parapet."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/MR02_EDITEDb.jpg",
+      "description": "The oblique view shows the low garden wall turning the corner towards Westbrook Drive."
+    },
+    {
+      "url": "https://content.govdelivery.com/accounts/UKGCP/bulletins/38786f0",
+      "description": "Greater Cambridge Partnership, bulletin issued 1 February 2024. The same roof, bays and parapet face the new southbound bypass. Temporary construction equipment is omitted."
+    }
+  ],
+  "issues": [
+    "The photographs show a recessed glazed storey above two floors of brickwork. The camera match uses the building in the architect’s view and the later road layout in the GCP update.",
+    "The entry on the side street, exact wall returns, rear openings and roof details are estimates. The private interior remains closed."
+  ],
+  "photoViews": [
+    "ref-75a571151317a40e#streets-rc-milton/mrs-westbrook-flat"
+  ]
+}

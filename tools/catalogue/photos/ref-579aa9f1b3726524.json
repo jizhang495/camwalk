@@ -1,0 +1,105 @@
+{
+  "id": "ref-579aa9f1b3726524",
+  "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Milton-Rd-Oct-23-Mitchams-2.xfae542ac.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a9439a54c9c9dd41aa1aee65572268bdb480e1713096b6ccb8e44a89f68b38b",
+  "width": 1126,
+  "height": 633,
+  "views": {
+    "streets-rc-milton/mrs-westbrook-cafe": {
+      "name": "Café at the southern end of the long terrace",
+      "targets": [
+        "w1286884079",
+        "w126946587",
+        "n11933981006"
+      ],
+      "context": [
+        "w27116986",
+        "w485473186",
+        "n533791432",
+        "w37632868"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the clinic, café, shopfronts and lamps in the October 2023 comparison. Bypass works underway and temporary barriers, signs and paint excluded. Actual exposure date unknown. Source page https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update. The FSA locations in the long terrace identify no. 6 as the last unit. The clinic is on the separate, red-banded return to its right. Source credit Greater Cambridge Partnership · October 2023 Milton Road update · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [540.38,-1209.15],
+        "view": [546.6578492445287,-1218.1826413004708],
+        "heading": 34.8,
+        "pitch": -0.0768,
+        "vfov": 49.8,
+        "zoom": 1.6530644884669907,
+        "viewSize": [1126,633],
+        "eyeHeight": 1.62,
+        "eyeY": 4.81587826550007
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdf7c1caf8372ebfd84cf43fe8c8bd2040436207d76f266bd7a90e7e858b790d",
+          "elevation": 3.1958782655000695,
+          "absoluteEye": 4.81587826550007
+        },
+        {
+          "version": "after",
+          "sha256": "2ce8e50040b9f24d80b1f5ad72a12b5dea51e874effa0c1158734d25ae2141df",
+          "elevation": 3.1958782655000695,
+          "absoluteEye": 4.81587826550007
+        }
+      ]
+    },
+    "streets-sf-westbrook/wbs-cafe": {
+      "name": "Café at the southern end of the long terrace",
+      "targets": [
+        "w1286884079",
+        "w126946587",
+        "n11933981006"
+      ],
+      "context": [
+        "w27116986",
+        "w485473186",
+        "n533791432",
+        "w37632868"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the clinic, café, shopfronts and lamps in the October 2023 comparison. Bypass works underway and temporary barriers, signs and paint excluded. Actual exposure date unknown. Source page https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update. The FSA locations in the long terrace identify no. 6 as the last unit. The clinic is on the separate, red-banded return to its right. The visible room depths are estimates. Individual tenants follow the site record. Source credit Greater Cambridge Partnership · October 2023 Milton Road update · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          540.38,
+          -1209.15
+        ],
+        "view": [
+          546.6578492445287,
+          -1218.1826413004708
+        ],
+        "heading": 34.8,
+        "pitch": -0.0768,
+        "vfov": 49.8,
+        "zoom": 1.6530644884669907,
+        "viewSize": [
+          1126,
+          633
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 4.81587826550007
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "064af342011515a5945dfc1bab3e2b3b568effe7fdf159e3784d3fb3bee39c5d",
+          "elevation": 3.1958782655000695,
+          "absoluteEye": 4.81587826550007
+        },
+        {
+          "version": "after",
+          "sha256": "491ace54888ad524bb7f62b431b6d3a7bdfc836aa077a0c4d0db09a4928996f2",
+          "elevation": 3.1958782655000695,
+          "absoluteEye": 4.81587826550007
+        }
+      ]
+    }
+  }
+}

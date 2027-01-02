@@ -1,0 +1,60 @@
+{
+  "id": "geograph-6659047",
+  "url": "https://www.geograph.org.uk/photo/6659047",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Hazelwood_Close_-_geograph.org.uk_-_6659047.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-09-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ada7f17e6f577c8cea5e65dc3aec91b9eda35de913c62921caa222bd5055e3bc",
+  "download": "https://s0.geograph.org.uk/geophotos/06/65/90/6659047_d2749339.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-ra-west/hhr-hazelwood": {
+      "name": "Looking east into Hazelwood Close from Histon Road",
+      "targets": [
+        "w136504613",
+        "w891095815",
+        "w176130530"
+      ],
+      "context": [
+        "w51772501",
+        "w891095789",
+        "w176130537",
+        "w176130528"
+      ],
+      "cameraBlock": "B147",
+      "fit": "estimated",
+      "note": "Elevated view. Match the start of the straight, further eaves, kerbs and central marking. The phone box, end signs and crossing furniture predate the improvements at this junction. Check the present condition before reinstating any of them. Source credit N Chadwick · Hazelwood Close · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-386.81,-2716.63],
+        "view": [-375.8197294317885,-2717.0925503621274],
+        "heading": 87.59,
+        "pitch": -0.11391,
+        "vfov": 43.81,
+        "zoom": 1.908304619678552,
+        "viewSize": [1280,856],
+        "eyeHeight": 2.245809012055396,
+        "eyeY": 9.93
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2b1ade53a2ca99ed96dd703666ce42b5a10b5f77ebab112b9423259d6a6a844d",
+          "elevation": 7.6841909879446035,
+          "absoluteEye": 9.93
+        },
+        {
+          "version": "after",
+          "sha256": "0a0e10d1f2e8b47fa3c76a956b6287bf022b2cd771b4feea43ead6f630a8bd57",
+          "elevation": 7.6841909879446035,
+          "absoluteEye": 9.93
+        }
+      ]
+    }
+  }
+}

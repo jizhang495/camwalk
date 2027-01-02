@@ -1,10 +1,10 @@
 import type { Vec2 } from '../../../geo'
-import { rigid, terrain, type Kit } from '../../kit'
+import { rigid, terrain } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
-import { entry, mark } from '../laidPavement'
+import { entry, miniRoundabout } from '../laidPavement'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
-import { noWaiting, paintYard, stand } from '../yardParts'
+import { miniRoundel, noWaiting, paintYard, stand } from '../yardParts'
 import { offset } from '../yardPlan'
 import { axis, barberries, bed, bollards, pole, roundabout, signs, yard } from './plans/newStreetGround'
 
@@ -14,36 +14,11 @@ import { axis, barberries, bed, bollards, pole, roundabout, signs, yard } from '
 // https://www.geograph.org.uk/photo/4583222 (22 July 2015). Red barberries, pole and posts at the end
 // of Young Street: https://www.geograph.org.uk/photo/5810766 and https://www.geograph.org.uk/photo/5810763
 // (17 June 2018). Estimated: where each line ends and the sizes of the marks, within half a metre.
-const kerb = 2.95,
-  white = 'marking:#dddbd1'
-
-function circle(k: Kit, [x, z]: Vec2) {
-  const at = (t: number, r: number): Vec2 => [x + Math.cos(t) * r, z + Math.sin(t) * r]
-  pave(k, Array.from({ length: 24 }, (_, i) => at((-i * Math.PI) / 12, 1.55)), 0.004, white)
-  for (let i = 0; i < 3; i++) {
-    const turn = 0.5 + (i * Math.PI * 2) / 3
-    mark(k, Array.from({ length: 7 }, (_, j) => at(turn + j * 0.17, 2.45)), 0.16)
-    pave(k, [at(turn + 1.02, 2.1), at(turn + 1.02, 2.8), at(turn + 1.36, 2.45)], 0.0005, white)
-  }
-}
-
-/** Three white arrows on a blue disc, here as three short bars round the middle. */
-function roundel(k: Kit) {
-  const grey = 'metal:#8d9292'
-  k.cyl(0, 1.25, 0, 0.038, 0.038, 2.6, grey, 8)
-  k.cyl(0, 2.32, 0.05, 0.3, 0.3, 0.012, 'enamel:#1f58a5', 20, Math.PI / 2)
-  k.cyl(0, 2.32, 0.043, 0.3, 0.3, 0.012, grey, 20, Math.PI / 2)
-  for (let i = 0; i < 3; i++) {
-    const t = Math.PI / 2 + (i * Math.PI * 2) / 3
-    k.at(0.155 * Math.cos(t), 2.32 + 0.155 * Math.sin(t), 0.06, 0, () =>
-      k.box(0, 0, 0, 0.15, 0.045, 0.006, 'enamel:#eceae4', 0, 0, t + Math.PI / 2)
-    )
-  }
-}
+const kerb = 2.95
 
 export default {
   *paint(k) {
-    circle(k, roundabout)
+    miniRoundabout(k, roundabout)
     // Lanes that enter it: New Street from the west and the east, Sturton Street and Occupation Road.
     entry(k, offset(axis, 146.4, -0.1), offset(axis, 146.4, -kerb))
     entry(k, offset(axis, 159.9, 0.1), offset(axis, 159.9, kerb))
@@ -87,6 +62,6 @@ export default {
         k.cyl(x, 0.86, z, 0.057, 0.057, 0.05, 'matte:#3c4042', 12)
       }
     })
-    for (const [at, [x, z]] of signs) stand(k, at, Math.atan2(x - at[0], z - at[1]), () => roundel(k))
+    for (const [at, [x, z]] of signs) stand(k, at, Math.atan2(x - at[0], z - at[1]), () => miniRoundel(k))
   },
 } satisfies Place

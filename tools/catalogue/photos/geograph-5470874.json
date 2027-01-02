@@ -1,0 +1,62 @@
+{
+  "id": "geograph-5470874",
+  "url": "https://www.geograph.org.uk/photo/5470874",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Speed_camera_on_Histon_Road_-_geograph.org.uk_-_5470874.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2017-07-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "af02b01812dfa06b39d2e3e62b171f02a55e5ffbccb062d408fec5772415a713",
+  "download": "https://s0.geograph.org.uk/geophotos/05/47/08/5470874_98fbde72.jpg",
+  "width": 640,
+  "height": 465,
+  "views": {
+    "streets-qc-north/hsq-carisbrooke": {
+      "name": "From the west verge towards Carisbrooke Road",
+      "targets": [
+        "w993329353",
+        "w1556409907",
+        "w993329352",
+        "w993329349",
+        "w993329350"
+      ],
+      "context": [
+        "w44143179",
+        "w121300361",
+        "w175730279",
+        "w126289969"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Match the view along the grass verge by the wall. The former shelters and trees predate the works. Use the later mapped cycle bypasses for the width of the islands and position of the stops. Eye and lens estimated from the centre line and verges. Source credit Hugh Venables · Speed camera on Histon Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-374.26,-2223.17],
+        "view": [-374.52107673849423,-2234.166901333404],
+        "heading": 358.64,
+        "pitch": -0.04563,
+        "vfov": 46.18,
+        "zoom": 1.7998433431888747,
+        "viewSize": [1280,930],
+        "eyeHeight": 1.684815489053726,
+        "eyeY": 10.59
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ba05d862a3d099d2e67ff72608609e375174a19ab46c36c10e9621f793157b56",
+          "elevation": 8.905184510946274,
+          "absoluteEye": 10.59
+        },
+        {
+          "version": "after",
+          "sha256": "26cb375ff6e78d278077fe244a542c43821846ba55ee4f8e96ba19381a0e05f2",
+          "elevation": 8.905184510946274,
+          "absoluteEye": 10.59
+        }
+      ]
+    }
+  }
+}

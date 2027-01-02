@@ -1,0 +1,69 @@
+{
+  "frontages": [
+    {
+      "name": "Nuffield Health Cambridge Hospital",
+      "source": "https://www.nuffieldhealth.com/hospitals/cambridge/about",
+      "windows": "The curved brick corner connects the tall recessed windows on the Trumpington side with narrow openings and a projecting metal-framed window on Newton Road. A glazed stair and a flat canopy mark the western entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7950096.jpg",
+      "date": "2024-12-28",
+      "photographer": "Mr Ignavy",
+      "description": "CC BY-SA 2.0. The corner seen from Newton Road in December 2024. The centre of the near wall steps down to two storeys. Low shrubs and a chain separate the car park from the roadside."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_Cambridge_-_geograph.org.uk_-_7947788.jpg",
+      "date": "2024-12-27",
+      "photographer": "Mr Ignavy",
+      "description": "CC BY-SA 2.0. Opposite view along the Newton Road boundary. The chain and hedge break at the public footway, with a lamp just beyond it."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_geograph.org.uk_-_7856848.jpg",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "CC BY-SA 2.0. The driveway from Trumpington Road passes paired brick piers, a parking board and a speed limit sign. Raised white letters curve round the tall blank corner."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Nuffield_Hospital_-_geograph.org.uk_-_6427618.jpg",
+      "date": "2020-03-29",
+      "photographer": "John Sutton",
+      "description": "CC BY-SA 2.0. The March 2020 view exposes the stair and canopy, stacked window recesses and metal surround of the square bay."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_new_Nuffield_Health_hospital_-_geograph.org.uk_-_6651204.jpg",
+      "date": "2018-04-05",
+      "photographer": "Mr Ignavy",
+      "description": "CC BY-SA 2.0. The red brick rear wing has pitched roofs and dark glazed panels. The treatment of its obscured elevations is approximate."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s16990/12-1496-FUL%20Drawings.pdf",
+      "description": "P+HS planning drawings for the site layout and elevations. Later photographs and mapped footprints determine the built form."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite TL4555. Last returns above local terrain indicate a roof near 13 m, lower wings around 8.5 m, screened plant up to 16 m and pitched roof ridges near 10 m."
+    },
+    {
+      "url": "https://camnews.co.uk/cambridge-planning-applications-week-23-november/",
+      "date": "2026-11-30",
+      "description": "Cambridge Local News identifies the radiotherapy extension in 26/03560/S73 as a proposal. The model omits this extension pending evidence of construction."
+    }
+  ],
+  "issues": [
+    "The previous clinic repeated the same shallow windows across the approach and omitted the driveway piers and planted boundary. The depth of the window recesses, tower radius, parking layout, low branches, plant screens and rear glazing are estimated.",
+    "The service drive, the through paths and the Newton Road opening stay clear. The hospital doors remain shut. Winter photographs show less foliage than the game."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-168886143#streets-qe-south/trq-nuffield-pier",
+    "commons-170606000#streets-qe-south/trq-nuffield-path",
+    "commons-170623669#streets-qe-south/trq-nuffield"
+  ]
+}

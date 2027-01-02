@@ -1,0 +1,59 @@
+{
+  "id": "commons-191872321",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292181.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292181"
+  ],
+  "page": 191872321,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5198fa8fe41d527f871ecf4d40c967a9cd4dd7332868fe97da3c97c99b0ecfc6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292181.jpg",
+  "width": 5712,
+  "height": 4284,
+  "views": {
+    "streets-re-south/lrw-trunks": {
+      "name": "Cambridge Trunks Telephone Exchange, western entrance",
+      "targets": [
+        "w172275061",
+        "w818102389"
+      ],
+      "context": [
+        "w169132025",
+        "w808102764",
+        "w818102393"
+      ],
+      "cameraBlock": "B791",
+      "fit": "estimated",
+      "note": "Current view from the north side of Long Road. Matched to the near brick end, white bands and entrance behind the two open gate leaves. Exact gate positions and service-yard levels are estimates. Source credit Mr Ignavy · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [163.95,2618.97],
+        "view": [160.90322812656103,2608.400365136334],
+        "heading": 343.92,
+        "pitch": 0.0522,
+        "vfov": 60.8,
+        "zoom": 1.3078771868768404,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7199080425500934,
+        "eyeY": 13.22
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e68976e3caf880ebeefbfb0fb5aacfc15deb9801fd43851bf71820cb45966a06",
+          "elevation": 11.500091957449907,
+          "absoluteEye": 13.22
+        },
+        {
+          "version": "after",
+          "sha256": "c03d9586a930e0615ca4d85d7a60d21ce3554d4af393754fca79daa5fb623323",
+          "elevation": 11.500091957449907,
+          "absoluteEye": 13.22
+        }
+      ]
+    }
+  }
+}

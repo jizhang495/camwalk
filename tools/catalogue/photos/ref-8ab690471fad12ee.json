@@ -1,0 +1,52 @@
+{
+  "id": "ref-8ab690471fad12ee",
+  "url": "https://capturingcambridge.org/coleridge/cherry-hinton-road/bleak-house-193-cherry-hinton-road/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2016/08/QE612.jpg"
+  ],
+  "photographer": "RGL",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "94e260ba1a2c6ba9736bdcc51a9d0dfc6356ccdee56db97a555528de61aabbcc",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qd-east/crq-bleak": {
+      "name": "Bleak House opposite the Sorrento Hotel",
+      "targets": [
+        "w171768709"
+      ],
+      "context": [
+        "w172294698"
+      ],
+      "cameraBlock": "B765",
+      "fit": "estimated",
+      "note": "The 2016 caption dates the image only to the year. Frame the stepped eaves, two-storey battlement oriel, gable, tall flanking stack and green hedge. The 2021 and 2024 street views take precedence for later changes. Recent trading status unconfirmed. Source credit RGL, Capturing Cambridge. Captioned 2016 without an exact date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1951.527,1807.172],
+        "view": [1955.114057989304,1796.773297437595],
+        "heading": 19.032,
+        "pitch": 0.163728,
+        "vfov": 24.8045,
+        "zoom": 3.489349921766597,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 5.971330638377581
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "29b6ffb48b324f787fae176345345994f347300eff5bdf9cc97f252496c4809e",
+          "elevation": 4.351330638377581,
+          "absoluteEye": 5.971330638377581
+        },
+        {
+          "version": "after",
+          "sha256": "7ed7d3ce5fd2fdebe71a6ae0f61eb9d1fd662cf2028ca1f7537d3c1335af76cf",
+          "elevation": 4.351330638377581,
+          "absoluteEye": 5.971330638377581
+        }
+      ]
+    }
+  }
+}

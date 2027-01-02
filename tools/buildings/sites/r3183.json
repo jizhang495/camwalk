@@ -1,9 +1,9 @@
 {
   "frontages": [
     {
-      "name": "Storey’s Way",
+      "name": "South lawn and Storey’s Way return",
       "source": "https://commons.wikimedia.org/wiki/File:Churchill_College_from_Madingley_Road.jpg",
-      "windows": "Photograph of 16 October 2021: three storeys of brown brick panels on concrete lips, corner windows in timber and strips of copper."
+      "windows": "Smb1001, 16 October 2021. Looking north from Madingley Road, the long south elevation has three storeys of brown brick panels on concrete lips, corner windows in timber and strips of copper. Young specimen trees on the open lawn stand behind the grass banks of a drainage ditch."
     },
     {
       "name": "Courts",
@@ -17,12 +17,15 @@
     }
   ],
   "issues": [
+    "The Madingley Road view matches the corner, copper parapet and tower. The western study windows differ in spacing and some curtains are paler than in the photograph. Tree species, sizes and the depth of the ditch are estimates.",
     "The south lawn photo fixes the near group of studies. Their offsets, reveal depths, the vent and gravel width are estimates. Curtain positions vary. Elsewhere the sequence of panels follows the other court photographs by analogy.",
     "The four modelled links have estimated widths. The covered paths at the outer corners stop at the range. The 2025 assessment records a room in part of the undercroft.",
     "Environment Agency 1 m lidar of December 2019 gives heights and set-backs. The stair towers are placed from it."
   ],
-  "lastVerified": "2026-12-29",
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination" },
+  "lastVerified": "2027-01-01",
   "photoViews": [
+    "commons-111150192#streets-qb-madingley/chu-east-fit",
     "commons-152636712#cambridgewalks/jx05",
     "commons-152636712#cambridgewalks/jx05-4x"
   ]

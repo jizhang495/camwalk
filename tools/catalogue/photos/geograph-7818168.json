@@ -1,0 +1,57 @@
+{
+  "id": "geograph-7818168",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Hall_Farm_Industrial_Estate_-_geograph.org.uk_-_7818168.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818168"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2024-06-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "71697a36427c916a38aa422d55993b6e42e08c23cecb6665612ad77b0b7164b2",
+  "width": 5472,
+  "height": 3648,
+  "views": {
+    "streets-rc-milton/mrp-dencora": {
+      "name": "Dencora Business Centre on Milton Road",
+      "targets": [
+        "w1472134140",
+        "w53019982"
+      ],
+      "context": [
+        "w131769618",
+        "w49061986",
+        "w366452750"
+      ],
+      "cameraBlock": "B070",
+      "fit": "estimated",
+      "note": "Hugh Venables, 23 June 2024. Match the long window rhythm, entrance behind the metal parapet and blue pitched roof. The photograph shows a letting board. Check current tenancy separately. Source credit Hugh Venables · Trinity Hall Farm Industrial Estate · Geograph 7818168 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2088.989,-2834.027],
+        "view": [2095.9487586141877,-2825.508680915096],
+        "heading": 140.75,
+        "pitch": 0.0162,
+        "vfov": 48.33,
+        "zoom": 1.7101732443688207,
+        "viewSize": [1100,733],
+        "eyeHeight": 1.6126269976347594,
+        "eyeY": 5.466
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7c365b34d1ab38b55f5be093040f165a2a10001003d9a08ffee9e76499f650e1",
+          "elevation": 3.853373002365241,
+          "absoluteEye": 5.466
+        },
+        {
+          "version": "after",
+          "sha256": "60ab1a3b34ea9d21b31fbb2fbe2f657395536c22dbac0b10cd25db1ff5fce1df",
+          "elevation": 3.853373002365241,
+          "absoluteEye": 5.466
+        }
+      ]
+    }
+  }
+}

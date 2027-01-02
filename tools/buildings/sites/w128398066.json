@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "329 Milton Road",
+      "address": "329 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Milton_Road,_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+      "windows": "Two slim windows over the rendered base and a shallow ground-floor bay. A low hedge sits behind the separate path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 gives a shared roof ridge close to eight metres and eaves near 5.4 m. Roof separations and changes of height inform the returns."
+    }
+  ],
+  "issues": [
+    "The paired roof and hanging tiles were missing. Hedging conceals part of this frontage in the 2022 view. The drive and porch are estimated from the adjoining house.",
+    "David Howard, 13 February 2022, CC BY-SA 2.0. The photograph predates the 2024 road works. Keep the newer paths and crossings. Rear windows are estimated and the house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-156713567#streets-rc-milton/mrn-cook"
+  ]
+}

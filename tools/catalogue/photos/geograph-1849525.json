@@ -1,0 +1,51 @@
+{
+  "id": "geograph-1849525",
+  "url": "https://www.geograph.org.uk/photo/1849525",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/01/84/95/1849525_9e8e8677.jpg"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2010-05-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "419c4aed66d7c2bd75d02a0b61e0a97907285e1594df3b2015cd166d8162a104",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/gtr-wash": {
+      "name": "Looking along Huntingdon Road past Girton service station",
+      "targets": [
+        "w171753909"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Look southeast from the opposite pavement. Fit the car wash opening, nearest corner of the canopy, fascia ends and price pylon. Older markings and tenants are not taken as current. Source credit Keith Edkins · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1922.8704,-2298.1335],
+        "view": [-1911.974497938,-2296.623758878051],
+        "heading": 97.8887,
+        "pitch": 0.07141,
+        "vfov": 45.1085,
+        "zoom": 1.8475414310736917,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.014773047304153
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cd2f35bd8c17e12825a4d767b31baf3862d505a4b34f84e21c8732c77f97024",
+          "elevation": 16.394773047304152,
+          "absoluteEye": 18.014773047304153
+        },
+        {
+          "version": "after",
+          "sha256": "5d57d9a7cd7f8dafab03416188e03396b87e2ca69c6a6bd05c56faad3f896447",
+          "elevation": 16.394773047304152,
+          "absoluteEye": 18.014773047304153
+        }
+      ]
+    }
+  }
+}

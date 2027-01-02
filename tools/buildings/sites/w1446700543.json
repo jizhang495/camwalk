@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "64 Trumpington Road",
+      "source": "https://www.haysomwardmiller.co.uk/projects/residential/copy-of-trumpington-road",
+      "windows": "The third gable has a dark four-light screen and low guard above a rendered first floor. The stair and inset door face the forecourt just behind the shared drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2024/P5088233o.html",
+      "date": "2024-05-08",
+      "description": "Cambridge 2000 Project, reference only. Four distinct roof peaks, staggered returns, dark-framed doors and windows, railings and the two sides of the shared drive."
+    },
+    {
+      "url": "https://www.haysomwardmiller.co.uk/projects/residential/copy-of-trumpington-road",
+      "description": "Haysom Ward Miller Architects. The project description and plans show the stair lanterns, zinc roofs, photovoltaic panels and sedum covers on the cycle stores."
+    }
+  ],
+  "issues": [
+    "The mapped footprints cover the main roof volumes. Widths of the links, roof heights, rear glazing, entrance recesses, planting and store positions are estimated. This private house remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-97634a82e593ca41#streets-qe-south/trq-gables"
+  ]
+}

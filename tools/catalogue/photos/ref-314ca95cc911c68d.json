@@ -1,0 +1,167 @@
+{
+  "id": "ref-314ca95cc911c68d",
+  "url": "https://www.primelocation.com/for-sale/details/72133406/",
+  "aliases": [
+    "https://lid.zoocdn.com/u/1024/768/36a0e1c544e659473a1b42523e0f4099a804a70b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4df43932d02d5bf767192d67d122961fa0f7a87e973d103ce4e809f92e5e3e92",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ra-west/hri-sixty-two": {
+      "name": "62 Huntingdon Road and the adjoining steps",
+      "targets": [
+        "w158289742"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B395-02",
+      "fit": "estimated",
+      "note": "Elevated view of No. 62, between the painted 60 on its right and the steps up to 64. Fit to the party walls and pavement edge. Exact camera elevation and photo date are unknown. Source credit PrimeLocation · Huntingdon Road, Cambridge · Listing 72133406.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-678.3859,-1284.2622],
+        "view": [-671.3397798016564,-1292.7092225612635],
+        "heading": 39.83332,
+        "pitch": 0.024,
+        "vfov": 45.1,
+        "zoom": 1.8479283876122488,
+        "viewSize": [1200,900],
+        "eyeHeight": 5.339730586934095,
+        "eyeY": 19.6
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e7c24d5696900a45f2f358330b9ac6ff7c72e7f804dcfa0cd03454499227b50",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        },
+        {
+          "version": "after",
+          "sha256": "c59f782ba65208b52cd8245e7ac83ea463796466553b117c909d03db8cc3ed3a",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        }
+      ]
+    },
+    "streets-ra-west/hri-sixty-two-3x": {
+      "name": "62 Huntingdon Road and the adjoining steps at triple zoom",
+      "targets": [
+        "w158289742"
+      ],
+      "role": "support",
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B395-02",
+      "status": "Zoom control",
+      "note": "Elevated view of No. 62, between the painted 60 on its right and the steps up to 64. Fit to the party walls and pavement edge. Exact camera elevation and photo date are unknown. Source credit PrimeLocation · Huntingdon Road, Cambridge · Listing 72133406.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-678.3859,-1284.2622],
+        "view": [-671.3397798016564,-1292.7092225612635],
+        "heading": 39.83332,
+        "pitch": 0.024,
+        "vfov": 15.760720778744275,
+        "zoom": 5.5437851628367465,
+        "viewSize": [1200,900],
+        "eyeHeight": 5.339730586934095,
+        "eyeY": 19.6
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc64cdc7bcac0da71d19e1759f59939e7fbf46cff19417eb8cb7bcc282feb882",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        },
+        {
+          "version": "after",
+          "sha256": "753c81addc3b1aac358c534e5be33530930c1eb35cb41ab7c16ef2a0d105a9b1",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        }
+      ]
+    },
+    "streets-ra-west/hri-sixty-two-low": {
+      "name": "62 Huntingdon Road and the adjoining steps",
+      "targets": [
+        "w158289742"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B395-02",
+      "fit": "estimated",
+      "note": "Elevated view of No. 62, between the painted 60 on its right and the steps up to 64. Fit to the party walls and pavement edge. Exact camera elevation and photo date are unknown. Lower pitch after verifying the rendered threshold and roof on this slope. Source credit PrimeLocation · Huntingdon Road, Cambridge · Listing 72133406.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-678.3859,-1284.2622],
+        "view": [-671.3397798016564,-1292.7092225612635],
+        "heading": 39.83332,
+        "pitch": -0.078,
+        "vfov": 46.85,
+        "zoom": 1.7710674622075206,
+        "viewSize": [1200,900],
+        "eyeHeight": 5.339730586934095,
+        "eyeY": 19.6
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "978bfc359538a0bf27342fe5f57653a0dc03370114b1c042c054328bccd8ea60",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        },
+        {
+          "version": "after",
+          "sha256": "803ae4686ee0ce1e4ea86fc2c9be6d7068a06507283f207f267f947e73c08007",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        }
+      ]
+    },
+    "streets-ra-west/hri-sixty-two-low-3x": {
+      "name": "62 Huntingdon Road and the adjoining steps at triple zoom",
+      "targets": [
+        "w158289742"
+      ],
+      "role": "support",
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B395-02",
+      "status": "Zoom control",
+      "note": "Elevated view of No. 62, between the painted 60 on its right and the steps up to 64. Fit to the party walls and pavement edge. Exact camera elevation and photo date are unknown. Lower pitch after verifying the rendered threshold and roof on this slope. Source credit PrimeLocation · Huntingdon Road, Cambridge · Listing 72133406.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-678.3859,-1284.2622],
+        "view": [-671.3397798016564,-1292.7092225612635],
+        "heading": 39.83332,
+        "pitch": -0.078,
+        "vfov": 16.43,
+        "zoom": 5.315023385427857,
+        "viewSize": [1200,900],
+        "eyeHeight": 5.339730586934095,
+        "eyeY": 19.6
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "43e48802ce822ec8b3294f9abe84db85dd784a1c66522195b27f9b6ba6ffbbcf",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        },
+        {
+          "version": "after",
+          "sha256": "134f1697261426f66c2facef1898ee270bc9d6f52044cfa4a6ebb6e169d4e0eb",
+          "elevation": 14.260269413065906,
+          "absoluteEye": 19.6
+        }
+      ]
+    }
+  }
+}

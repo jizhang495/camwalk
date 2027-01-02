@@ -67,6 +67,108 @@
           }
         }
       }
+    },
+    "streets-qa-huntingdon/nwh-crossing": {
+      "name": "Huntingdon Road heading northwest over the Girton Corner island",
+      "targets": [
+        "w1552970674",
+        "w1037522444",
+        "w10566429"
+      ],
+      "context": [
+        "w1037522443",
+        "w31476855",
+        "w67028487",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "N Chadwick, 3 June 2016, photographed looking northwest over the staggered lights. Raised eye consistent with a bus, fitted from the lane perspective, stop line and direction sign. December 2026 OSM still shows the island, a signal-controlled cycle crossing and one-way cycle lanes. Local repairs, filters and vegetation may have changed. Source credit N Chadwick · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2076.025,
+          -2423.11
+        ],
+        "view": [
+          -2086.270112640014,
+          -2427.1147056063373
+        ],
+        "heading": 291.35,
+        "pitch": -0.035,
+        "vfov": 46.5,
+        "zoom": 1.7860019363513442,
+        "viewSize": [
+          1120,
+          826
+        ],
+        "eyeHeight": 3.4757640945911383,
+        "eyeY": 22.33
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9af38a4faf452b002ac602bd9d626e438d1a90e1d69cafec29b3e89e4316fea2",
+          "elevation": 18.85423590540886,
+          "absoluteEye": 22.33
+        },
+        {
+          "version": "after",
+          "sha256": "4b44d0d1f69767ea2e9f889eb2df9366e92253ebf09d7565aca8b4eda72e4115",
+          "elevation": 18.85423590540886,
+          "absoluteEye": 22.33
+        }
+      ]
+    },
+    "streets-qa-huntingdon/nwh-approach": {
+      "name": "Girton Corner, approach along the shared path at walking height",
+      "targets": [
+        "w1552970674",
+        "w396911690"
+      ],
+      "role": "support",
+      "context": [
+        "w1037522444",
+        "w10566429"
+      ],
+      "cameraBlock": "B084",
+      "status": "Walking control",
+      "note": "Walking control on the shared route, turned across the near lights towards the refuge. N Chadwick’s 2016 high viewpoint is the reference for the traffic signals and railings. No exact photographic match is claimed. Source credit N Chadwick · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2086.178,
+          -2438.814
+        ],
+        "view": [
+          -2096.8371730454755,
+          -2441.53098913995
+        ],
+        "heading": 284.3,
+        "pitch": -0.079,
+        "vfov": 58,
+        "zoom": 1.3842945302226262,
+        "viewSize": [
+          1120,
+          826
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.570103232180536
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcaeca5dfd88ee3dd4556d20fc18ef904f3f4d6d926b737dde9f04bc09392f08",
+          "elevation": 18.950103232180535,
+          "absoluteEye": 20.570103232180536
+        },
+        {
+          "version": "after",
+          "sha256": "37d99fe7a154aa1ff0d5d22123426f2db0b38dff7498ab39dc6f372ba6399c78",
+          "elevation": 18.905422212362293,
+          "absoluteEye": 20.570103232180536
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "2 Bleak Cottages",
+      "address": "197 Cherry Hinton Road, Cambridge",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/197-cherry-hinton-road-2-bleak-cottages/",
+      "windows": "The November 2024 view shows a narrow upper sash, a tall plain gault return and a dark slate roof behind weathered timber palings."
+    }
+  ],
+  "issues": [
+    "Ground-floor openings and the boundary with No. 195 are partly hidden. Keep the paired arched entrances. The garden, extent of paving and rear elevation are estimates."
+  ],
+  "photoViews": [
+    "geograph-7913576#streets-qd-east/crq-cottages"
+  ]
+}

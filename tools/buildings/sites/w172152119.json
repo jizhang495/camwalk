@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Homerton Court · Hills Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s24068/131685FUL%20-%20Drawing%207.pdf",
+      "windows": "Three storeys of windows follow the brick wings. The wider living-room bays have splayed sides and a ground-floor pair of French doors opens towards the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7650129",
+      "date": "2023-10-22",
+      "photographer": "Tim Heaton",
+      "description": "Hills Road, Cambridge. The east gardens are largely concealed by mature planting. The view shows the split between the footway and the red cycle strip and the gap for access. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24060/131685FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, 13/1685/FUL, section 1.3. Homerton Court is a three-storey block with red brick faces and projecting bay windows."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24068/131685FUL%20-%20Drawing%207.pdf",
+      "description": "Homerton Court flat layouts submitted with the neighbouring application, A9317. The projecting bays are indicated on the west, south and east faces. The drawing is not to scale."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/14559577/",
+      "description": "OnTheMarket, 3 Homerton Court, undated property description. French doors in the bay window open to a lawn with established shrub borders."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite. Regional roof survey estimates 8.6 m eaves and a 10.6 m ridge."
+    }
+  ],
+  "issues": [
+    "A generic house occupied the whole mapped block. The replacement uses three levels, projecting bays and intersecting hipped roofs behind a garden screen.",
+    "The road photographs show the garden edges. Roof junctions, window divisions, the shared entrance and bay depths remain estimates. The private flats are closed and the neighbouring access drive stays clear."
+  ],
+  "photoViews": [
+    "geograph-7650129#streets-qe-south/hlq-avenue"
+  ]
+}

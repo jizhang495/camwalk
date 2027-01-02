@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "116 Huntingdon Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bb413f32-5474-46cc-a3d3-f2b83203039e",
+      "windows": "The November 2011 to August 2012 sale listing shows a pale painted cottage with two tall white canted bays flanking a blue-green door. At right a lower addition continues the frontage beyond the eaves. A narrow path approaches the door between hedges and a low box border."
+    }
+  ],
+  "issues": [
+    "The listing photograph is undated and old. Current paint, planting and any later alterations are uncertain. Width of the low extension and back elevations are estimated within the mapped outline. Keep the corner footway clear and the home closed."
+  ],
+  "photoViews": [
+    "ref-4357ce2caac732e2#streets-ra-west/hri-richmond"
+  ]
+}

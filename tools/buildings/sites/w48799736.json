@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Croft Lodge, west block",
+      "address": "Croft Lodge, Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=16",
+      "windows": "Three storeys behind a beech hedge, with broad white windows, a white brick base and concrete bands. The opening pattern is estimated from the east block."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=16",
+      "description": "Cambridge City Council, Suburbs and Approaches, Barton Road, printed page 12. The text describes the height, hedge and grounds. The nearby photograph shows the former Croft Gardens farther west."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+      "description": "South Newnham street appraisal, Area B. The text describes the common materials and roof treatment of both 1970s blocks. The photograph shows only the Millington Road side of the east block."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/5244039/634835075/document-0.pdf#page=2",
+      "description": "Sales details for no. 3 describe a secure communal entrance and glazed living room doors to shared gardens. The precise flat location is uncertain."
+    }
+  ],
+  "issues": [
+    "The measured flat roof is about 8.3 m above ground. Bay counts, entrances, canopies, garden windows and paths need a direct photograph of this block.",
+    "The flats stay closed. The drive and turning circle remain open."
+  ]
+}

@@ -1,10 +1,16 @@
 {
   "frontages": [
     {
-      "name": "House beside 201A Milton Road",
+      "name": "The gable beside 201A Milton Road",
       "address": "203 Milton Road, Cambridge",
       "source": "https://www.tripadvisor.co.id/Hotel_Review-g186225-d2225636-Reviews-The_Cambridge_Guest_House_by_Tas-Cambridge_Cambridgeshire_England.html",
-      "windows": "The high gable to the right in the undated grey guesthouse photograph shows warm buff brick, a stack and a pale filled opening under a red brick arch. The five upper sashes along Milton Road are retained from the earlier model."
+      "windows": "The undated guesthouse view shows warm buff brick, a stack and a filled opening under a red brick arch on the south-west gable. This side remains blind."
+    },
+    {
+      "name": "Cottage front beside the former Milton Arms",
+      "address": "203 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:House_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_5560763.jpg",
+      "windows": "Two broad white upper casements with small panes under segmental red brick heads. The brick front has a white gabled porch with sidelights. A narrow window lights the opposite gable beside the pub."
     }
   ],
   "references": [
@@ -18,12 +24,17 @@
     }
   ],
   "issues": [
-    "The old hipped roof and rendered walls do not match the side elevation. Retain the blue door on the right, the front window spacing and private use. The filled opening is simplified to a recessed panel. The red lintels on the front, chimney positions and rear openings are estimates."
+    "David Howard’s view of 5 October 2017 (CC BY-SA 2.0) resolves the road-facing windows and central porch. The previous five sashes and door at the right were estimates. The slate ridge, chimney stacks, return and filled window on the opposite side remain in place.",
+    "The camera position is estimated from both roof pitches and the grey guesthouse beyond. The photo predates the pub conversion and cycle scheme. Keep the current neighbours, cycle track and service road. Hedge limits, gate positions and hidden elevations remain approximate. The home is private."
   ],
   "assessment": {
-    "exterior": "basic",
+    "exterior": "detailed",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-139111493#streets-qc-north/mtr-cottage",
+    "commons-139111493#streets-qc-north/mtr-cottage-4x"
+  ]
 }

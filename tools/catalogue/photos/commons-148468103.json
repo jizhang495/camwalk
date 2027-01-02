@@ -1,0 +1,61 @@
+{
+  "id": "commons-148468103",
+  "url": "https://commons.wikimedia.org/wiki/File:The_former_Globe_public_house,_Newmarket_Road_-_geograph.org.uk_-_6351751.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6351751"
+  ],
+  "page": 148468103,
+  "photographer": "Alan Murray-Rust",
+  "date": "2019-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "afaf36e85982db0cfc03338fdc142a1dc6615abfce6125428bc744a8771f8652",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_former_Globe_public_house%2C_Newmarket_Road_-_geograph.org.uk_-_6351751.jpg/960px-The_former_Globe_public_house%2C_Newmarket_Road_-_geograph.org.uk_-_6351751.jpg",
+  "width": 960,
+  "height": 668,
+  "views": {
+    "streets-rd-east/nrb-globe": {
+      "name": "The former Globe at Ditton Walk from Newmarket Road",
+      "targets": [
+        "w169741628",
+        "w1418683482",
+        "w54202529"
+      ],
+      "context": [
+        "w43923510",
+        "w3875366",
+        "w951297732",
+        "w226419710"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "Estimate the lens and position from the pub gable, corner entrance and west end at the gault-brick wall. The December 2019 photo is a guide to the shell. Verify current traders independently. Source credit Alan Murray-Rust · Geograph 6351751 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2553.7,-1035.84],
+        "view": [2544.6849249582015,-1042.1430486267157],
+        "heading": 304.96,
+        "pitch": 0.108,
+        "vfov": 30.91,
+        "zoom": 2.7753543448930453,
+        "viewSize": [1280,891],
+        "eyeHeight": 1.62,
+        "eyeY": 5.177889295816417
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7aa54108e703db4d57e1d68b7088200f5d515167ad2ce9aaa777d16ebb90ef8e",
+          "elevation": 3.557889295816417,
+          "absoluteEye": 5.177889295816417
+        },
+        {
+          "version": "after",
+          "sha256": "c58d553d9de2f6aa955e8953a4d33290e134465765f33a1a2e07a6ed8b2a0ffb",
+          "elevation": 3.557889295816417,
+          "absoluteEye": 5.177889295816417
+        }
+      ]
+    }
+  }
+}

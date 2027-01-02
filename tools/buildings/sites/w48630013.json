@@ -1,0 +1,24 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Titan House",
+      "address": "3 Journey Campus, Castle Park, Castle Street, Cambridge CB3 0AY",
+      "source": "https://teeslaw.com/offices/cambridge/",
+      "windows": "The tenant’s undated street photograph shows the round Tees sign, staggered openings, three arched glazed bays, a continuous top row and the low black rail around the beds. The bay beside the drive to Castle Park projects. There is no entrance on this elevation."
+    },
+    {
+      "name": "Stair beside 102 Castle Street",
+      "source": "https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=18",
+      "windows": "The conservation appraisal shows the long curved lead cap and the two rows of blue metal frames. N Chadwick’s 2019 photograph from the crossing shows the upper louvres and the tall central stile."
+    }
+  ],
+  "issues": [
+    "The stair depth, garden boundary and projections are estimates from the two street views. The rear entrance and the shorter sides remain approximate."
+  ],
+  "photoViews": [
+    "geograph-6674874#streets-qa-huntingdon/cas-allways",
+    "geograph-6674874#streets-qa-huntingdon/cas-allways-4x",
+    "ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees"
+  ]
+}

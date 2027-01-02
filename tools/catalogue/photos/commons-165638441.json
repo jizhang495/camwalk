@@ -1,0 +1,56 @@
+{
+  "id": "commons-165638441",
+  "url": "https://commons.wikimedia.org/wiki/File:Winter_sunlight,_Madingley_Road_-_geograph.org.uk_-_7685495.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7685495"
+  ],
+  "page": 165638441,
+  "photographer": "John Sutton",
+  "date": "2024-01-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5ebf2cef0ea97d028c78d499bee0bfe7ff026a8231796ac48ed2cc447e87fd84",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-qb-madingley/chu-ditch-fit": {
+      "name": "Madingley Road · ditch west of Storey’s Way",
+      "targets": [
+        "w33721886"
+      ],
+      "context": [
+        "r1999562",
+        "w169842506"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "Look west from the curve of the shared path. Fit the rear of the two signs, ditch, lamp and tall tree in the grass verge. The position of the stream is an estimate. The photograph shows bare winter trees. Source credit John Sutton · Winter sunlight, Madingley Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1020.5,-829.22],
+        "view": [-1030.823423250355,-833.0182801889839],
+        "heading": 290.2,
+        "pitch": 0.097,
+        "vfov": 51.84,
+        "zoom": 1.5788447256079081,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 9.530541309118274
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d06de2f8675240ca65d4eb613b6a145038ef0c7e19187653cf0ed04287caac6",
+          "elevation": 7.910541309118274,
+          "absoluteEye": 9.530541309118274
+        },
+        {
+          "version": "after",
+          "sha256": "5d3834d5c2987c39a86cfe54b5095a7c3823160a5a93f1ba743011f95d2245d8",
+          "elevation": 7.910541309118274,
+          "absoluteEye": 9.530541309118274
+        }
+      ]
+    }
+  }
+}

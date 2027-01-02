@@ -1,0 +1,56 @@
+{
+  "id": "geograph-5527971",
+  "url": "https://www.geograph.org.uk/photo/5527971",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/52/79/5527971_891d2893.jpg"
+  ],
+  "photographer": "Malcolm Neal",
+  "date": "2017-09-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "be01d797b7e1bd40e065b621bd743385005926f509617d8a36b22ceb0ff3d6de",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-qc-north/arq-gable": {
+      "name": "Arbury Road looking southeast past St Albans Road",
+      "targets": [
+        "w945552393",
+        "w146378445"
+      ],
+      "context": [
+        "w430051668",
+        "w146378446"
+      ],
+      "cameraBlock": "B060",
+      "fit": "estimated",
+      "note": "Gable and road-axis fit. The 2017 view records the detached gable near St Albans Road, hedge line and roof silhouette. Use current cycleways and the surviving parallel crossing in the foreground. Source credit Malcolm Neal · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [194.7433062716315,-2935.227537780941],
+        "view": [203.08904048888024,-2928.061735636377],
+        "heading": 130.65,
+        "pitch": -0.047,
+        "vfov": 53,
+        "zoom": 1.5390198426587935,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 8.63509759196284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c20a290228d0e1069cca10f89b7a01d75560e4282d54e6d75cfb3a0b88668bf5",
+          "elevation": 7.01509759196284,
+          "absoluteEye": 8.63509759196284
+        },
+        {
+          "version": "after",
+          "sha256": "3a08a5b2a5df350b2408033ebbbee095295acac72560d48d683307d33f1f4c0a",
+          "elevation": 7.01509759196284,
+          "absoluteEye": 8.63509759196284
+        }
+      ]
+    }
+  }
+}

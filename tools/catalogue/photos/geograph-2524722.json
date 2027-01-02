@@ -1,0 +1,57 @@
+{
+  "id": "geograph-2524722",
+  "url": "https://www.geograph.org.uk/photo/2524722",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Tudor_Cottage_Guest_House,_Histon_Road_-_geograph.org.uk_-_2524722.jpg"
+  ],
+  "photographer": "Josie Campbell",
+  "date": "2011-07-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b18603ecaee5a23cdc00f3740b45e4fdde6e70a68a5ca40ae044507719030beb",
+  "download": "https://s0.geograph.org.uk/geophotos/02/52/47/2524722_a4aaf35c.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/hsq-tudor": {
+      "name": "292 Histon Road, Tudor Cottage across the drive",
+      "targets": [
+        "w170089187"
+      ],
+      "context": [
+        "w176175834",
+        "w997290746",
+        "w969274106"
+      ],
+      "cameraBlock": "B180",
+      "fit": "estimated",
+      "note": "Use the layered gable, side lights and broad gravel-coloured block drive. The EA surface still shows a matching projecting wing. The guest house use and advertising in this older photograph are unconfirmed today. Gate positions, eye and framing estimated. Source credit Josie Campbell · Tudor Cottage Guest House, Histon Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-376.14,-2350.41],
+        "view": [-365.18881838936613,-2349.374808553496],
+        "heading": 95.4,
+        "pitch": -0.0065,
+        "vfov": 41.3,
+        "zoom": 2.0360436919325604,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.8843772368895753,
+        "eyeY": 10.33
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd6910ec3144d290e5e57b3ecb4575754b21112b725ea29b3ee23ec14df0bbf5",
+          "elevation": 8.445622763110425,
+          "absoluteEye": 10.33
+        },
+        {
+          "version": "after",
+          "sha256": "bf7c5cdbec3a17e6ad2f9f3a75d21eef97b26b39158aef3612072d8c96767e3f",
+          "elevation": 8.41081002533436,
+          "absoluteEye": 10.33
+        }
+      ]
+    }
+  }
+}

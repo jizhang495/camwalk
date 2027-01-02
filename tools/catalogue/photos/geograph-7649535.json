@@ -1,0 +1,50 @@
+{
+  "id": "geograph-7649535",
+  "url": "https://www.geograph.org.uk/photo/7649535",
+  "photographer": "John Sutton",
+  "date": "2023-11-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c018e5fa9b56f7f9f373e2e2c364edcfbe4d8d29cf71337acb26e4f115deeb91",
+  "download": "https://s0.geograph.org.uk/geophotos/07/64/95/7649535_818421f0.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-re-south/mwn-gables": {
+      "name": "The completed gabled flats at the north end of Mowbray Road",
+      "targets": [
+        "w177351283",
+        "w172667454",
+        "w56213864"
+      ],
+      "fit": "estimated",
+      "note": "From the east edge. Match the gabled end, front porch, pale brick corner and the two dark entrances. The tree lies further along the mapped verge. Photograph after completion in November 2023 replaces the older scaffold views. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2374.858,2010.056],
+        "view": [2370.455919999085,1999.975241513381],
+        "heading": 336.41,
+        "pitch": 0.1161,
+        "vfov": 34.219,
+        "zoom": 2.49276462324694,
+        "viewSize": [1160,928],
+        "eyeHeight": 1.62,
+        "eyeY": 5.422725192069726
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1053c3590ee7d2a5b8e2a548558ac5957fd88a5e08785d2c488595961703bc0",
+          "elevation": 3.802725192069726,
+          "absoluteEye": 5.422725192069726
+        },
+        {
+          "version": "after",
+          "sha256": "fd5a812e01ba387cdbdb4547641a96e9ca3d03cd36f69843300b47fd6e42b608",
+          "elevation": 3.802725192069726,
+          "absoluteEye": 5.422725192069726
+        }
+      ]
+    }
+  }
+}

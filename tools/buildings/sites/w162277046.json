@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/8878348/1305359323/document-0.pdf#page=1",
+      "description": "Redmayne Arnold & Harris sales brochure for 100 Arbury Road. The cover shows the two adjoining houses, the tiled sills, the clipped garden between them and the pale garage door at the end of the drive. The exposure date is unknown."
+    },
+    {
+      "url": "https://arera.org.uk/the-bid-for-new-zebra-crossing-is-simply-the-latest-effort-to-get-safety-improved-on-arbury-road-east/",
+      "description": "The Cambridge Independent approach image reproduced by Arbury Road East Residents’ Association in coverage of the August 2021 crossing campaign. Pale pairs and regularly clipped hedges line the north side. The photograph is undated."
+    }
+  ],
+  "issues": [
+    "The original model gave the pair three sashes per upper floor, dark brick throughout and an unbroken lawn. The new pair shares a pitched roof. Pebble-dash above buff brick, wider casements and the small flat door canopy follow the cover photograph.",
+    "The two houses share the setting with garage w162277045. Its left opening, the exact drive width, the rear elevations and the door details of neighbouring houses are estimates. The houses and garage remain private."
+  ],
+  "photoViews": [
+    "ref-5555b184718341c8#streets-rb-arbury/are-gardens",
+    "ref-5555b184718341c8#streets-rb-arbury/are-pair"
+  ]
+}

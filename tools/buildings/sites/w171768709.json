@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Bleak House",
+      "address": "193 Cherry Hinton Road, Cambridge",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/bleak-house-193-cherry-hinton-road/",
+      "windows": "RGL’s 2016 view shows a pale brick gable over a two-storey canted bay. A narrow attic casement, stepped stone coping and tall flanking stack break the skyline. The November 2024 view from the east confirms the pitched front behind the garden hedge."
+    }
+  ],
+  "issues": [
+    "The 2016 photograph still has lettering on the entrance canopy. Section 1.4 of the council’s 2017 report records residential use. Keep the entrance private and omit the former guest house name. https://democracy.cambridge.gov.uk/documents/s40009/170963S73%20-%20Report.pdf",
+    "The older photograph establishes the entrance position, low lean-to and exposed upper timberwork. The hedge opening, survival of the canopy, rear extension roofs, secondary windows, chimney heights and stone mouldings are estimates."
+  ],
+  "photoViews": [
+    "geograph-6916737#streets-qd-east/crq-court",
+    "ref-8ab690471fad12ee#streets-qd-east/crq-bleak"
+  ]
+}

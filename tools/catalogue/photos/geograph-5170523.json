@@ -1,0 +1,92 @@
+{
+  "id": "geograph-5170523",
+  "url": "https://www.geograph.org.uk/photo/5170523",
+  "photographer": "John Sutton",
+  "date": "2016-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bc3bb0c44b79146b420c31b00a19313c81a942a818fbffc419c9bbf1d3515f77",
+  "download": "https://s0.geograph.org.uk/geophotos/05/17/05/5170523_504b3300.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-re-south/mwn-avenue": {
+      "name": "Mowbray Road limes and the west row near the link to Courtland Avenue",
+      "targets": [
+        "w56213864",
+        "w177345936",
+        "w172667494",
+        "w177345957",
+        "w172667478"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "Looking north along the west kerb. Match the first lime, grass verge, panel fencing, paired bays and cycle line. October 2016. Use older evidence for enduring fabric only. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2302.647,2215.888],
+        "view": [2307.1110160046146,2205.834514976858],
+        "heading": 23.9425,
+        "pitch": 0.0906,
+        "vfov": 30.5669,
+        "zoom": 2.808061644925351,
+        "viewSize": [1224,817],
+        "eyeHeight": 1.62,
+        "eyeY": 5.351595962436236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a35b0c1d5a6c08497373ad014a08391c4c3424816149c96465a3cb2b1494a4f",
+          "elevation": 3.731595962436236,
+          "absoluteEye": 5.351595962436236
+        },
+        {
+          "version": "after",
+          "sha256": "8a16a3afef9216663538d0836eacd73f1a3e8933e6ce7cb4877afbb142629899",
+          "elevation": 3.731595962436236,
+          "absoluteEye": 5.351595962436236
+        }
+      ]
+    },
+    "streets-re-south/mwn-west-bays": {
+      "name": "Paired bays and drive walls beyond the west kerb",
+      "targets": [
+        "w177345936",
+        "w172667494",
+        "w177345957",
+        "w172667478"
+      ],
+      "role": "support",
+      "cameraBlock": "B776",
+      "status": "Detail control",
+      "note": "West-frontage control from the same position. Turn to the houses on the left of the source to check upper bays and drives. An estimate where foliage and the old viewing angle conceal a bay. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2302.647,2215.888],
+        "view": [2303.2607490244154,2204.9051355223223],
+        "heading": 3.1985,
+        "pitch": 0.047,
+        "vfov": 19.4769,
+        "zoom": 4.470979879746187,
+        "viewSize": [1224,817],
+        "eyeHeight": 1.62,
+        "eyeY": 5.351595962436236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57fa68299f4beb8d94ff49fc0b566d6f13c404cf23b67b4153ec95580396075f",
+          "elevation": 3.731595962436236,
+          "absoluteEye": 5.351595962436236
+        },
+        {
+          "version": "after",
+          "sha256": "abb16e9d6214bdc7f8ac64cd3708fba01115f45afef70c8f3c1f370e3e93d9ef",
+          "elevation": 3.731595962436236,
+          "absoluteEye": 5.351595962436236
+        }
+      ]
+    }
+  }
+}

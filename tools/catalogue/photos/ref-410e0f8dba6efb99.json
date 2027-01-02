@@ -1,0 +1,51 @@
+{
+  "id": "ref-410e0f8dba6efb99",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e8046ac6-3dc9-4bcd-817f-3c8764c4de4b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c716b35d8/64438248/c716b35d8d4f35eb8d6dc1c9baee0119.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0b37d0002d1b83b02aad314c999ee5fc110ed0a68249db7908ae8d8677ea9e03",
+  "width": 800,
+  "height": 533,
+  "views": {
+    "streets-ra-west/hri-dormer": {
+      "name": "48 Huntingdon Road and neighbours",
+      "targets": [
+        "w158289742"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B395-02",
+      "fit": "estimated",
+      "note": "Fit to the party lines either side of 48 and the flat parapet of the dormer. The adjoining white house is also visible at left in the view of No. 44. Listing photo undated. Source credit Rightmove · 48 Huntingdon Road, Cambridge CB3 0HH.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-647.676,-1260.9894],
+        "view": [-640.6594083402899,-1269.4609666485535],
+        "heading": 39.63332,
+        "pitch": 0.131,
+        "vfov": 39.4,
+        "zoom": 2.1430611655618166,
+        "viewSize": [1120,746],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.443053457880023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80910568fba6699306cb378837136932b3755641205f457ff54b90484c1ce6e1",
+          "elevation": 14.823053457880022,
+          "absoluteEye": 16.443053457880023
+        },
+        {
+          "version": "after",
+          "sha256": "b1bad3758a5dceaf73403174eef1a2c75ed83d0bb42576758e007c446cb88544",
+          "elevation": 14.823053457880022,
+          "absoluteEye": 16.443053457880023
+        }
+      ]
+    }
+  }
+}

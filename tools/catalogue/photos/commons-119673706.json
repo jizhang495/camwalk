@@ -1,0 +1,56 @@
+{
+  "id": "commons-119673706",
+  "url": "https://commons.wikimedia.org/wiki/File:Postbox_On_Barton_Road_-_geograph.org.uk_-_3609567.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3609567"
+  ],
+  "page": 119673706,
+  "photographer": "Keith Evans",
+  "date": "2013-08-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a49f60385e1259cd4c71ce2525d614aa1e5e92dd41e3fc2a0766d5dbb381f417",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/12/Postbox_On_Barton_Road_-_geograph.org.uk_-_3609567.jpg",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-qe-south/brv-red": {
+      "name": "Red House behind the Elizabeth II pillar box",
+      "targets": [
+        "w263621295"
+      ],
+      "context": [
+        "w44960951"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "2013 portrait looking south-east across Barton Road. The 2025 photograph confirms the two stepped gables, white hood and turret. Fitted to buildings. The foreground van and scale of the postbox are incidental. Source credit Keith Evans, Geograph 3609567 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-852.46,788.52],
+        "view": [-847.7938063498008,798.4812567891225],
+        "heading": 154.9,
+        "pitch": 0.0788,
+        "vfov": 48.68,
+        "zoom": 1.6962824266361345,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.975745722055436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ee1928b9603e1dccebe85088009f86d35eb971b6e40537390d810d02d7807fc",
+          "elevation": 5.355745722055436,
+          "absoluteEye": 6.975745722055436
+        },
+        {
+          "version": "after",
+          "sha256": "01cdc28632587707cf325cb95d53f11e4c9110b38542930bf06c35e71d0eb925",
+          "elevation": 5.355745722055436,
+          "absoluteEye": 6.975745722055436
+        }
+      ]
+    }
+  }
+}

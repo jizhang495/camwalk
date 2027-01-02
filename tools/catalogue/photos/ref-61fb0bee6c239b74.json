@@ -1,0 +1,51 @@
+{
+  "id": "ref-61fb0bee6c239b74",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9b55d09b-bc49-40c8-b8de-aee2604bec5d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/00231f5eb/90122520/00231f5eb0495844bba931955ef42fbb.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1dd5e0ffffe4ac4e559f90c6d9f98883d36df24a7cf8246a4c54cea203af54d1",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ra-west/hri-red-door": {
+      "name": "104 Huntingdon Road and neighbours",
+      "targets": [
+        "w158280924"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B312",
+      "fit": "estimated",
+      "note": "Fit to the first three red courses, gault and stone bay beside the garden wall. Listing July to September 2026, capture date unknown. The older rental image of 102a confirms the red door and basement steps. Source credit Rightmove · 104 Huntingdon Road, Cambridge CB3 0HL.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-834.4071,-1435.6772],
+        "view": [-825.1413123053866,-1441.605536899869],
+        "heading": 57.38851,
+        "pitch": 0.196,
+        "vfov": 68.8,
+        "zoom": 1.1206528019096709,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.454127479702233
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4740f89bfd29624beacf03848d5511ad20d67c301ec14b4986aa5689d33938d4",
+          "elevation": 12.834127479702232,
+          "absoluteEye": 14.454127479702233
+        },
+        {
+          "version": "after",
+          "sha256": "c390543923f2bd70336d38472e5949523a60b8ced91f7393d418ff4c22c39579",
+          "elevation": 12.834127479702232,
+          "absoluteEye": 14.454127479702233
+        }
+      ]
+    }
+  }
+}

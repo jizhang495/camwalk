@@ -94,6 +94,58 @@
           "absoluteEye": 11.04
         }
       ]
+    },
+    "streets-ra-west/hhr-blackhall": {
+      "name": "Blackhall Road west from Histon Road",
+      "targets": [
+        "w170091639",
+        "w170091664",
+        "w4076128"
+      ],
+      "context": [
+        "w170091667",
+        "w997290745",
+        "w176167312",
+        "w170091677"
+      ],
+      "cameraBlock": "B071",
+      "fit": "estimated",
+      "note": "Elevated view from the southbound lane towards the bend. Fit to the broken line, green strip, tree stems and low eaves. The 2016 photo predates the Histon Road works. Keep the grass by the mouth and the current footway lines. The nearest southern house is to the left outside this crop. Source credit N Chadwick · Blackhall Rd · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -400.07,
+          -2823.16
+        ],
+        "view": [
+          -410.9384481015784,
+          -2824.8561237759363
+        ],
+        "heading": 278.87,
+        "pitch": -0.03016,
+        "vfov": 42.41,
+        "zoom": 1.9777751439835127,
+        "viewSize": [
+          1280,
+          852
+        ],
+        "eyeHeight": 3.1128093743324268,
+        "eyeY": 10.69
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6b5b013065ac1270fa846e358cc3da345e7f9d709a9d39376aa07475059beba",
+          "elevation": 7.577190625667573,
+          "absoluteEye": 10.69
+        },
+        {
+          "version": "after",
+          "sha256": "51f00d39437e298ca97c1de6ba0553e7449caf0f1740feed379b13f062948ffc",
+          "elevation": 7.577190625667573,
+          "absoluteEye": 10.69
+        }
+      ]
     }
   }
 }

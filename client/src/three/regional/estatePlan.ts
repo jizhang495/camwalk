@@ -19,6 +19,7 @@ import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
 import { ansteyGround } from './places/plans/ansteyFarm'
 import { ansteyEastGround } from './places/plans/ansteyEast'
+import { arburyMiddleGround } from './places/plans/arburyCourts'
 import { avalonMeadowsGround } from './places/plans/avalonMeadows'
 import { avalonWayGround } from './places/plans/avalonWay'
 import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
@@ -40,6 +41,7 @@ import { huntingdonYardGround } from './places/plans/huntingdonYard'
 import { johnLewisDepotGround } from './places/plans/johnLewisDepot'
 import { mrcChaucerGround } from './places/plans/mrcChaucer'
 import { oldHouseGround } from './places/plans/oldHouse'
+import { redwoodsGround } from './places/plans/westRoadside'
 import { researchStationGround } from './places/plans/researchStation'
 import { ryleGround } from './places/plans/ryleYard'
 import { shellTrumpingtonGround } from './places/plans/shellTrumpington'
@@ -357,6 +359,7 @@ for (const site of region.buildings)
   else if (site.id === courtId) flats.set(site, courtFloor)
   else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
   else if (ansteyHallGround.has(site.id)) flats.set(site, ansteyHallGround.get(site.id)!)
+  else if (arburyMiddleGround.has(site.id)) flats.set(site, arburyMiddleGround.get(site.id)!)
   else if (churchLaneGround.has(site.id)) flats.set(site, churchLaneGround.get(site.id)!)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (site.id === cromarty.id && cromartyGround) flats.set(site, cromartyGround)
@@ -406,6 +409,7 @@ for (const site of region.buildings)
   else if (huntingdonYardGround.has(site.id)) flats.set(site, huntingdonYardGround.get(site.id)!)
   else if (johnLewisDepotGround.has(site.id)) flats.set(site, johnLewisDepotGround.get(site.id)!)
   else if (oldHouseGround.has(site.id)) flats.set(site, oldHouseGround.get(site.id)!)
+  else if (site.id === 'w860345525' && site.points.length === 8) flats.set(site, redwoodsGround)
   else if (shellTrumpingtonGround.has(site.id)) flats.set(site, shellTrumpingtonGround.get(site.id)!)
   else if (sloaneCourtGround.has(site.id)) flats.set(site, sloaneCourtGround.get(site.id)!)
   else if (soleDuckGround.has(site.id)) flats.set(site, soleDuckGround.get(site.id)!)

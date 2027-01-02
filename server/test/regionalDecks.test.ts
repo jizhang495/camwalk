@@ -226,6 +226,55 @@ test('Mapped road and cycle routes choose the right level at a grade separation'
   }
 })
 
+test('Madingley Road and its cycleway share a deck above both M11 carriageways', () => {
+  const path = regionalDeck(way('w34158503'), 0)!
+  const road = regionalDeck(way('w4162061'), 0)!
+  assert.equal(path.length, road.length)
+  road.forEach(({ a, b, c, d, rails }, i) => {
+    assert.deepEqual(path[i].b, a)
+    assert.deepEqual(path[i].c, d)
+    assert.equal(path[i].rails, 1)
+    assert.equal(rails, 2)
+    // A shallow ridge crosses the eastern tie between the two kerbs.
+    const clear = (...points: XYZ[]) => {
+      for (const [x, y, z] of points) assert.ok(y > terrainHeight(x, z))
+    }
+    clipTerrainPolygon([a, b, c], clear)
+    clipTerrainPolygon([a, c, d], clear)
+  })
+  for (const [x, z, id] of [
+    [-2676, -1145.5, 'w4162061'],
+    [-2689, -1157.2, 'w34158503'],
+  ] as const) {
+    const ground = terrainHeight(x, z)
+    near(roadDeckHeight(x, z, new Set([id])), 17.14, 0.05)
+    near(walkHeight(x, z, ground), ground, 0.1)
+  }
+})
+
+test('Huntingdon Road carries both carriageways and the shared path across the Girton interchange', () => {
+  const inbound = regionalDeck(way('w4162126'), 0)!
+  const outbound = regionalDeck(way('w4195895'), 0)!
+  const path = regionalDeck(way('w791135413'), 0)!
+  outbound.forEach(({ a, b, c, d, rails }, i) => {
+    assert.deepEqual([a, d], [inbound[i].b, inbound[i].c])
+    assert.deepEqual([b, c], [path[i].a, path[i].d])
+    assert.equal(rails, 0)
+    assert.equal(inbound[i].rails, 3) // Northern parapet and the only median guard.
+    assert.equal(path[i].rails, 2)
+  })
+  // The A428 and the M11 link remain separate from the deck above.
+  for (const [x, z] of [
+    [-2861, -3071.35],
+    [-2836.9, -3051.57],
+  ]) {
+    const ground = terrainHeight(x, z)
+    assert.ok(regionalDeckHeight(x, z)! > ground + 5)
+    assert.equal(regionalDeckHeight(x, z, ground + 4), undefined)
+  }
+  near(roadDeckHeight(-2840, -3047.3, new Set(['w791135413'])), 14.96, 0.06)
+})
+
 test('Mill Road stair landing connects the two-metre opening to the lower path', () => {
   const landing = regionalDeck(way('w101836400'), 0)![0]
   const stairs = regionalDeck(way('w101848416'), 0)![0]

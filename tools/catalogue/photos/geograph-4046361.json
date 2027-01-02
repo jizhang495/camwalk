@@ -1,0 +1,49 @@
+{
+  "id": "geograph-4046361",
+  "url": "https://www.geograph.org.uk/photo/4046361",
+  "photographer": "John Sutton",
+  "date": "2014-06-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dc255b3ae44c9eb4a8798774b466fc29fdb0e660e098c06f2c127688a7cf45dd",
+  "download": "https://s0.geograph.org.uk/geophotos/04/04/63/4046361_33d04bdd.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-qd-east/crq-rock": {
+      "name": "The Rock across the mouth of Blinco Grove",
+      "targets": [
+        "w172294607"
+      ],
+      "cameraBlock": "B765",
+      "fit": "estimated",
+      "note": "Look east from the Sorrento corner to the pub bay, freestanding sign post and patio rail. Fit the crossover and line of the south footway. Use the 2024 view and current operator for later changes to planting and signs after refurbishment. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1982.568,1817.351],
+        "view": [1992.5292567891224,1822.0171936501995],
+        "heading": 115.1,
+        "pitch": 0.115,
+        "vfov": 46.49,
+        "zoom": 1.7864317550542053,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 5.795252636939285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89e23d3832c8ee9d00ebfb7f719cd352c0bb346e89448f5d674ff03d3476ba70",
+          "elevation": 4.175252636939285,
+          "absoluteEye": 5.795252636939285
+        },
+        {
+          "version": "after",
+          "sha256": "6dba27ea44f82aaade90fafc9472ae415d576589bccb3e6b5e617b9d200d613d",
+          "elevation": 4.175252636939285,
+          "absoluteEye": 5.795252636939285
+        }
+      ]
+    }
+  }
+}

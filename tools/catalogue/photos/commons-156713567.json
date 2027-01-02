@@ -1,0 +1,64 @@
+{
+  "id": "commons-156713567",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road,_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7097441"
+  ],
+  "page": 156713567,
+  "photographer": "David Howard",
+  "date": "2022-02-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "494b80687efbfe306ec2d3dabebb7f947cc9546046bbf4964d37dc3ae0c947ee",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Milton_Road%2C_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+  "width": 1892,
+  "height": 1236,
+  "views": {
+    "streets-rc-milton/mrn-cook": {
+      "name": "Milton Road looking back past Cook Close towards Ramsden Square",
+      "targets": [
+        "w128398056",
+        "w429955975",
+        "w128398066",
+        "w876586031",
+        "w53019935",
+        "w128398065",
+        "w429955968"
+      ],
+      "context": [
+        "w222385637",
+        "w4008218",
+        "w4047586"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "February 2022. Estimate position in the carriageway from the two stacks, nearest end wall and verge tree. Strong fit for the houses, fence and driveways. For the newer pavement and cycle tracks follow the completed 2024 scheme. Source credit David Howard · Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1839.628,-2535.948],
+        "view": [1829.3592346505864,-2532.004339492466],
+        "heading": 248.991,
+        "pitch": 0.006,
+        "vfov": 36.718,
+        "zoom": 2.312192936351853,
+        "viewSize": [1248,815],
+        "eyeHeight": 1.62,
+        "eyeY": 6.371163572549821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "710a355f5b53e626d3a97a05fd87610b7bf8bff2977b83bdef02d51dddf387ed",
+          "elevation": 4.751163572549821,
+          "absoluteEye": 6.371163572549821
+        },
+        {
+          "version": "after",
+          "sha256": "d4dd1d7aa21c811ba714161235e23b0673f69a7db4c09c9adeee3ffe8b84046d",
+          "elevation": 4.751163572549821,
+          "absoluteEye": 6.371163572549821
+        }
+      ]
+    }
+  }
+}

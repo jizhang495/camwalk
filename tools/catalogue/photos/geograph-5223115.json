@@ -1,0 +1,60 @@
+{
+  "id": "geograph-5223115",
+  "url": "https://www.geograph.org.uk/photo/5223115",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Histon_Rd_-_geograph.org.uk_-_5223115.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2ee3ed9792f750b5644c1c653f6b4848d4b6bb8a71818f15183c0a6ac1573c2c",
+  "download": "https://s0.geograph.org.uk/geophotos/05/22/31/5223115_d0d1c53e.jpg",
+  "width": 640,
+  "height": 511,
+  "views": {
+    "streets-qc-north/hsq-blackhall": {
+      "name": "Histon Road south from Blackhall Road to Hazelwood Close",
+      "targets": [
+        "w4679010",
+        "w997290745",
+        "w51772501"
+      ],
+      "context": [
+        "w4076128",
+        "w170091667",
+        "w170091664",
+        "w891095794"
+      ],
+      "cameraBlock": "B080",
+      "fit": "estimated",
+      "note": "Elevated historical view. Keep the open grass around Blackhall Road and dense vegetation to the east. Signed speeds and junction treatments have changed. Use the later survey and scheme for the cycle lanes. Heading and lens estimated from the curve and side street. Source credit N Chadwick · Histon Rd · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-407.49,-2867.68],
+        "view": [-405.10166741237384,-2856.9424086755507],
+        "heading": 167.46,
+        "pitch": -0.02397,
+        "vfov": 24.53,
+        "zoom": 3.5296369939745733,
+        "viewSize": [1280,1022],
+        "eyeHeight": 3.1498085185885394,
+        "eyeY": 10.48
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f172b5f58f7739929952e629ae32a6cfd986bb1d55df98f12c75685f0b9cca1e",
+          "elevation": 7.330191481411461,
+          "absoluteEye": 10.48
+        },
+        {
+          "version": "after",
+          "sha256": "d6d37e8052589f9060ec2a666f19036e83d1ee191a5f596edce8239fb2b66cc4",
+          "elevation": 7.330191481411461,
+          "absoluteEye": 10.48
+        }
+      ]
+    }
+  }
+}

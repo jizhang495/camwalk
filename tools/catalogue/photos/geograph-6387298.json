@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6387298",
+  "url": "https://www.geograph.org.uk/photo/6387298",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/38/72/6387298_617e4446.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-07-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c1d953fb97878c74e48bd8b034f694e1ebdd2b21281c2877b226863192a0bc6c",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-rb-arbury/arm-walker-stop": {
+      "name": "Arbury Road east past the Walker Court bus stop",
+      "targets": [
+        "w37632870",
+        "w128796351",
+        "w881757774",
+        "w881757773",
+        "w881757772",
+        "w881757771",
+        "w881757770",
+        "w881757769"
+      ],
+      "cameraBlock": "B153",
+      "fit": "estimated",
+      "note": "After the cycle tracks. Fit from bus flag, red lanes, Walker Court eaves, exposed three-storey return and the further end block. Footway camera position estimated. Hedges partly screen the fronts. Source credit Hugh Venables · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [493.9,-2626.71],
+        "view": [503.3040305774024,-2621.0034941602344],
+        "heading": 121.25,
+        "pitch": -0.0395,
+        "vfov": 33.3,
+        "zoom": 2.5657668259484097,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.021906347870829
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3d50f574576def02a80c1aa80133a5bb24a686864974ffe8482f80a313be5ab",
+          "elevation": 8.401906347870828,
+          "absoluteEye": 10.021906347870829
+        },
+        {
+          "version": "after",
+          "sha256": "6b964ade536c4ef2fa3eb60e80abef1a6239444ae7b7e6e97a3f5959c3a2030b",
+          "elevation": 8.401906347870828,
+          "absoluteEye": 10.021906347870829
+        }
+      ]
+    }
+  }
+}

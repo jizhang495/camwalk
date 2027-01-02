@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, west of Leeland Gardens",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The house is at the far end of the paired roofs seen along the north pavement."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The silhouette uses the 2019 Environment Agency roof sample and the shared outline. The openings, materials and hedge by the corner are inferred from the nearer houses."
+  ]
+}

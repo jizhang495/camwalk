@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Old Mill House · Trumpington Road corner",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets/streets_longroad_west/",
+      "windows": "Pale sashes and white painted brick above the curved gault wall. A mature beech screens the west side."
+    },
+    {
+      "name": "Old Mill House · private court",
+      "source": "https://assets.savills.com/properties/GBCARSCAS200364/CAS200364_CAS21000517.PDF#page=5",
+      "windows": "Three white arches carry the upper bay. Sage shutters and window frames pick out the side elevation and the recessed porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/LongRoad_5083_1011-500x332-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2011-10-15",
+      "description": "Trumpington Local History Group. The junction view shows a raised roundel, metal lattice, planted edging and a broad tree crown."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/Media/2948/suburbs-and-approaches-trumpington-road.pdf#page=24",
+      "description": "Cambridge City Council, Suburbs and Approaches, Trumpington Road. Describes the gault wall and beech. The list on PDF page 35 identifies the two storeys and hipped slate roofs."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARSCAS200364/CAS200364_CAS21000517.PDF#page=5",
+      "description": "Savills particulars, 2021. The court elevation, shutters, gravel, arched porch and flower beds. The photograph date is unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite surface and terrain models, TL4055. The stepped ridges reach about 8.5 m on the north and 6.3 m on the south range."
+    }
+  ],
+  "issues": [
+    "The previous model was a three-storey brown brick house on an open plot. The corner wall, beech, painted two-storey ranges and sheltered entrance give the junction its distinctive profile.",
+    "The 2011 street view predates the mapped toucan. Use n13394803105 and n13394803102 for the crossing and approach. Pole offsets, secondary roof junctions, concealed windows and garden planting are estimates. The conservatory is omitted. Court access and doors remain private."
+  ],
+  "photoViews": [
+    "ref-29040f08a7db482a#streets-re-south/lrw-court",
+    "ref-8b682980f7e305b0#streets-re-south/lrw-junction"
+  ]
+}

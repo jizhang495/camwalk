@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The ground plan meets the other wing at the north end. The EA surface puts both long ridges below 7 m. The shelter has moved to the island since the photograph. Window widths and the stair recess are approximate."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5470874",
+      "date": "2017-07-14",
+      "photographer": "Hugh Venables",
+      "description": "Towards Carisbrooke Road. Brick boundaries, grass and buff flats. The former shelter location and verge trees have changed since this view."
+    },
+    {
+      "url": "https://content.govdelivery.com/accounts/UKGCP/bulletins/2e5d99b",
+      "description": "The June 2021 project bulletin shows a new shelter and explains the floating arrangement. Mapped cycle and pedestrian links give the later positions."
+    }
+  ]
+}

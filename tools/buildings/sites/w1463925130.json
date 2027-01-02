@@ -1,0 +1,16 @@
+{
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "ordinary" },
+  "frontages": [
+    {
+      "name": "Old Swiss lane shelter",
+      "source": "https://www.geograph.org.uk/photo/7946496",
+      "windows": "John Sutton, 26 December 2024. A black flat cap over a vertical timber screen faces the central court, west of the main route."
+    }
+  ],
+  "issues": [
+    "The northward view shows cycles and an open mesh enclosure on the other side. Retain the mapped footprint and closed access. The length of each slatted section, the gates and the contents are uncertain. https://www.geograph.org.uk/photo/7768186"
+  ],
+  "photoViews": [
+    "geograph-7946496#streets-qd-east/crq-laundry"
+  ]
+}

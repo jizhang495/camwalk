@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "28 Trumpington Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272464o.html",
+      "windows": "A wide garage and a row of dark-framed lights are set into a rounded stone base on either side of a sheltered door. Folded brown cladding meets the pale upper wall at the tall stair window. Glazing turns the upper corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272464o.html",
+      "date": "2023-03-27",
+      "description": "Cambridge 2000 Project, reference only. Completed house in the former garden of 2 Barrow Road. The oblique view records the stone facing, warm metal panels, entrance canopy, gravel and staggered roofline."
+    }
+  ],
+  "issues": [
+    "The mapped rectangle gives the main mass. Ground floor projections, roof slopes, gravel extent, garden edges, planting and unseen windows are estimates. The flint finish approximates the smaller rounded stones. No public entrance."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-ec9bf4025a8380f2#streets-qe-south/trq-pebble"
+  ]
+}

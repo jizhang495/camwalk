@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-02",
+  "frontages": [
+    {
+      "name": "Vindis Cambridge Volkswagen",
+      "address": "383 Milton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6293880",
+      "windows": "Hugh Venables, 21 July 2019. Two white frames stand in front of a double-height glazed sales hall. Horizontal silver cladding wraps the end facing the busway. The display cars are parked behind a low rail and paired lamps."
+    },
+    {
+      "name": "Sales floor",
+      "source": "https://3dimensions.ltd.uk/vindis-volkswagen-cambridge",
+      "windows": "The contractor’s gallery of the completed fit-out shows clear double-height panes, dark mullions, white columns, upper glazing and cars under recessed lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.vindisgroup.com/volkswagen/contact-us/cambridge-volkswagen/",
+      "description": "The operator confirms the Cambridge Volkswagen showroom is still on Milton Road."
+    },
+    {
+      "url": "https://www.autotrader.co.uk/dealers/cambridgeshire/cambridge/cambridge-volkswagen-785976",
+      "description": "Undated dealer photograph from the other side of the drive, showing horizontal fluting, glazed doors and the two white surrounds."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s71036/JDMC%20Drawing%20Pack%2019%20Nov%202025.pdf#page=3",
+      "description": "The November 2025 plan identifies the larger of the two showrooms at this address as Volkswagen."
+    }
+  ],
+  "issues": [
+    "Views from 2014 and 2016 show the former building. The sales displays, simplified badge, parking and rear walls are estimates based on the newer building. Only the front of the interior can be seen through the closed doors.",
+    "The guide kerbs follow the existing busway beyond the junction. Their taper and length are estimated from the 2019 photograph. Routes and restrictions remain unchanged."
+  ],
+  "photoViews": [
+    "geograph-6293880#streets-rc-milton/mrp-volkswagen"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_roundabout_-_geograph.org.uk_-_8208434.jpg",
+      "description": "Hugh Venables, 26 July 2024, Geograph 8208434 (CC BY-SA 2.0), facing the low brick house from Highworth Avenue. The upper level is within a steep roof above a lower return, with a small gable light and a box dormer."
+    }
+  ],
+  "issues": [
+    "The proportions of the gable, pale doors and cupboards, chimney, opening widths and rear roof slopes are estimates. The orange covers on the traffic lights were temporary."
+  ],
+  "photoViews": [
+    "commons-181428734#streets-rc-milton/mrs-highworth-close"
+  ]
+}

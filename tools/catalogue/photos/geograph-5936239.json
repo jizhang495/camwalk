@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5936239",
+  "url": "https://www.geograph.org.uk/photo/5936239",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Open_space_by_Histon_Rd_-_geograph.org.uk_-_5936239.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7bed20b029579ca67184822cbdeab6b279e0e5c825a84def150f177324a4171e",
+  "download": "https://s0.geograph.org.uk/geophotos/05/93/62/5936239_5e668a3c.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/hsq-green": {
+      "name": "Shared green and glazed galleries off Histon Road",
+      "targets": [
+        "w175730290",
+        "w175730277"
+      ],
+      "context": [
+        "w44143179",
+        "w969274106"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "View east over the hedge from Histon Road towards the green. Align the paired stairway recesses, far corner and low roofline. Elevated eye and focal length estimated. Source credit N Chadwick · Open space by Histon Rd · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-362.55,-2197.44],
+        "view": [-351.5553676991059,-2197.7835994297657],
+        "heading": 88.21,
+        "pitch": -0.03428,
+        "vfov": 50.48,
+        "zoom": 1.6277022899838067,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.3370005941391003,
+        "eyeY": 12.37
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac1710604299be0905eca86ffc63582dd9700ec4580e7db3c61511a285aa1aab",
+          "elevation": 9.032999405860899,
+          "absoluteEye": 12.37
+        },
+        {
+          "version": "after",
+          "sha256": "e5a39827c6940e1e1321109bc7a45b7f7bf6e368e3fec02ceb0d103a4d35bcbe",
+          "elevation": 9.032999405860899,
+          "absoluteEye": 12.37
+        }
+      ]
+    }
+  }
+}

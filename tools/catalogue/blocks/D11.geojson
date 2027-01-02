@@ -2741,6 +2741,7 @@
     "type": "Feature",
     "id": "B060",
     "properties": {
+      "photoViews": ["geograph-5527971#streets-qc-north/arq-gable","ref-006b10391d0e8a77#streets-rb-arbury/arw-art","ref-4a84f4afa6c7e9db#streets-rb-arbury/arw-dykes","ref-ce4e8cfa648bf537#streets-rb-arbury/arw-meadows"],
       "name": "Callander Close and Strathcarron Court",
       "category": "residential",
       "description": "The homes around Callander Close and Strathcarron Court are grouped separately from St Laurence Catholic Primary School.",
@@ -2820,6 +2821,7 @@
     "type": "Feature",
     "id": "B060-S1",
     "properties": {
+      "photoViews": ["commons-124263936#streets-qc-north/arq-st-laurence","geograph-5238338#streets-qc-north/arq-crossing","geograph-5950354#streets-qc-north/arq-school"],
       "name": "St Laurence Catholic Primary School",
       "category": "school",
       "description": "The mapped school grounds on Arbury Road form a separate site.",
@@ -3057,6 +3059,7 @@
     "type": "Feature",
     "id": "B070",
     "properties": {
+      "photoViews": ["geograph-5691822#streets-rc-milton/mrp-showroom","geograph-6293880#streets-rc-milton/mrp-volkswagen","geograph-6828922#streets-rc-milton/mrp-unit","geograph-7818168#streets-rc-milton/mrp-dencora"],
       "name": "Lovell Road · Garry Drive",
       "category": "residential",
       "buildings": {
@@ -3652,6 +3655,7 @@
     "type": "Feature",
     "id": "B081",
     "properties": {
+      "photoViews": ["geograph-5950354#streets-qc-north/arq-school","ref-489ce88f9bd78d88#streets-rb-arbury/arw-corner","ref-59be606b662d5d4a#streets-rb-arbury/arw-beech","ref-96d28cced0f20eaa#streets-rb-arbury/arw-porch","ref-a20cb830e380283b#streets-rb-arbury/arw-court","ref-a74eb2ec3ec30495#streets-rb-arbury/arw-ash","ref-a74eb2ec3ec30495#streets-rb-arbury/arw-ash-4x","ref-db433e12a0ce070b#streets-rb-arbury/arw-no21"],
       "name": "Abbots Close & Ashvale",
       "category": "residential",
       "description": "Pairs of houses are common around Abbots Close. Median house footprints range from 45 to 48 m² across the original blocks.",
@@ -4293,7 +4297,7 @@
     "type": "Feature",
     "id": "B102",
     "properties": {
-      "photoViews": ["ref-988fa492f19f76f5#streets-y/goldenhind","ref-988fa492f19f76f5#streets-y/goldenhind-4x","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte-4x"],
+      "photoViews": ["commons-136219936#streets-rc-milton/mrn-hind","commons-136219936#streets-rc-milton/mrn-hind-4x","commons-139111486#streets-rc-milton/mrn-lovell","commons-171104467#streets-rc-milton/mrn-cyclops","commons-171104467#streets-rc-milton/mrn-cyclops-4x","ref-988fa492f19f76f5#streets-y/goldenhind","ref-988fa492f19f76f5#streets-y/goldenhind-4x","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte-4x"],
       "name": "Kings Hedges Road · Milton Road",
       "category": "residential",
       "buildings": {
@@ -4553,6 +4557,7 @@
     "type": "Feature",
     "id": "B106",
     "properties": {
+      "photoViews": ["geograph-5108078#streets-rb-arbury/arw-verge","ref-a20cb830e380283b#streets-rb-arbury/arw-court","ref-c7c4191f897343f0#streets-rb-arbury/arw-albemarle","ref-c7c4191f897343f0#streets-rb-arbury/arw-albemarle-4x"],
       "name": "Albemarle Way",
       "category": "residential",
       "buildings": {
@@ -5161,6 +5166,7 @@
     "type": "Feature",
     "id": "B120",
     "properties": {
+      "photoViews": ["geograph-5108084#streets-rb-arbury/arm-mere-approach"],
       "name": "Nicholson Way · Hanson Court",
       "category": "residential",
       "buildings": {
@@ -5280,6 +5286,7 @@
     "type": "Feature",
     "id": "B136",
     "properties": {
+      "photoViews": ["geograph-5108084#streets-rb-arbury/arm-mere-approach","geograph-5695051#streets-rb-arbury/arm-walkers-west","geograph-5695053#streets-rb-arbury/arm-semi-roofs","geograph-6387298#streets-rb-arbury/arm-walker-stop"],
       "name": "Nicholson Way · Montrose Close",
       "category": "residential",
       "buildings": {
@@ -5342,6 +5349,7 @@
     "type": "Feature",
     "id": "B140",
     "properties": {
+      "photoViews": ["geograph-5127223#streets-rb-arbury/arm-campkin-crossing","geograph-5127223#streets-rb-arbury/arm-campkin-heads","geograph-5713020#streets-rb-arbury/arm-nicholson"],
       "name": "Windlesham Close · Tredegar Close",
       "category": "residential",
       "buildings": {
@@ -5390,6 +5398,7 @@
     "type": "Feature",
     "id": "B141",
     "properties": {
+      "photoViews": ["geograph-5695053#streets-rb-arbury/arm-semi-roofs","geograph-6387298#streets-rb-arbury/arm-walker-stop","geograph-774797#streets-rb-arbury/arm-walkers-east"],
       "name": "Windlesham Close · Montrose Close",
       "category": "residential",
       "buildings": {
@@ -5440,6 +5449,7 @@
     "type": "Feature",
     "id": "B142",
     "properties": {
+      "photoViews": ["commons-138284276#streets-qc-north/mtr-tiles","commons-138284276#streets-qc-north/mtr-tiles-4x","commons-156713567#streets-rc-milton/mrn-cook","commons-171104467#streets-rc-milton/mrn-cyclops","commons-171104467#streets-rc-milton/mrn-cyclops-4x"],
       "name": "Ramsden Square · Kings Hedges Road",
       "category": "residential",
       "buildings": {
@@ -5743,6 +5753,7 @@
     "type": "Feature",
     "id": "B157",
     "properties": {
+      "photoViews": ["geograph-5127223#streets-rb-arbury/arm-campkin-crossing"],
       "name": "Arbury Community Centre",
       "category": "civic",
       "description": "The community centre is at the corner of Campkin Road and Arbury Road.",
@@ -5759,6 +5770,7 @@
     "type": "Feature",
     "id": "B158",
     "properties": {
+      "photoViews": ["commons-142553682#streets-rc-milton/mrn-kendal"],
       "name": "Hopkins Close · Woodhead Drive",
       "category": "residential",
       "description": "The houses around Hopkins Close and flats on Wilson Close form a coherent residential area despite 231 footprint IDs.",
@@ -6304,7 +6316,7 @@
     "type": "Feature",
     "id": "B184",
     "properties": {
-      "photoViews": ["ref-0d6581fbf1172268#streets-ax/birch15","ref-0d6581fbf1172268#streets-ax/birch15-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-6140e254e50ff94e#streets-aw-recovery/marfield","ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x","ref-6d40e832551648e1#streets-ar/arbury82-porch","ref-6d40e832551648e1#streets-ar/arbury82-porch-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x","ref-f108a8d198c696b9#streets-ar/milton201-grey","ref-f108a8d198c696b9#streets-ar/milton201-grey-4x"],
+      "photoViews": ["commons-139111493#streets-qc-north/mtr-cottage","commons-139111493#streets-qc-north/mtr-cottage-4x","geograph-5134413#streets-rc-milton/mrc-inbound","geograph-5134785#streets-rc-milton/mrc-parisian-house","geograph-5527969#streets-rb-arbury/are-maio","ref-0d6581fbf1172268#streets-ax/birch15","ref-0d6581fbf1172268#streets-ax/birch15-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-5555b184718341c8#streets-rb-arbury/are-gardens","ref-5555b184718341c8#streets-rb-arbury/are-pair","ref-6140e254e50ff94e#streets-aw-recovery/marfield","ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x","ref-6d40e832551648e1#streets-ar/arbury82-porch","ref-6d40e832551648e1#streets-ar/arbury82-porch-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x","ref-f108a8d198c696b9#streets-ar/milton201-grey","ref-f108a8d198c696b9#streets-ar/milton201-grey-4x"],
       "name": "Woodhead Drive and Arbury Road",
       "category": "residential",
       "description": "Houses around Woodhead Drive, College Fields and Hawkins Road extend towards Arbury Road and its local services.",
@@ -7087,7 +7099,7 @@
     "type": "Feature",
     "id": "B184-R2",
     "properties": {
-      "photoViews": ["ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x"],
+      "photoViews": ["geograph-5127223#streets-rb-arbury/arm-campkin-heads","ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x"],
       "name": "Campkin Road",
       "category": "residential",
       "description": "The homes on Campkin Road form a separate frontage beyond the school grounds.",
@@ -7279,6 +7291,7 @@
     "type": "Feature",
     "id": "B191",
     "properties": {
+      "photoViews": ["commons-13501842#streets-qc-north/mtr-citygate","commons-13501842#streets-qc-north/mtr-citygate-4x","geograph-5134408#streets-rc-milton/mrc-middleton"],
       "name": "Robert Jennings Close · Woodhead Drive",
       "category": "residential",
       "buildings": {
@@ -7442,7 +7455,7 @@
     "type": "Feature",
     "id": "B246",
     "properties": {
-      "photoViews": ["geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
+      "photoViews": ["commons-138284383#streets-qc-north/mtr-firs","commons-138284383#streets-qc-north/mtr-firs-4x","commons-139117347#streets-qc-north/mtr-berry-bays","commons-139117347#streets-qc-north/mtr-berry-bays-4x","commons-153784597#streets-qc-north/mtr-berry-gardens","geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","geograph-6351290#streets-rb-arbury/are-lime","geograph-7053179#streets-rb-arbury/are-timber","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
       "name": "Berrylands · Birch Close",
       "category": "residential",
       "buildings": {

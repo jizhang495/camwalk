@@ -1,0 +1,91 @@
+{
+  "id": "geograph-7326208",
+  "url": "https://www.geograph.org.uk/photo/7326208",
+  "photographer": "John Sutton",
+  "date": "2022-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2fe310be4efb8bd6acfb192eb11202fa2fcaecea41e43c7dec3c9eb7970e6753",
+  "download": "https://s0.geograph.org.uk/geophotos/07/32/62/7326208_fb7dbab5.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-qe-south/hlq-flats": {
+      "name": "291 Hills Road from the drive on Queen Edith’s Way",
+      "targets": [
+        "w1058191903"
+      ],
+      "context": [
+        "w1183793330"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Fitted the two high gables and low eastern wing above the entry from Queen Edith’s Way. The temporary sales board, builder’s mesh, portable toilet and scaffolding relate to October 2022 construction. The gate and paving may have changed. Heights, setback and lens estimated. Source credit John Sutton · New flats closer to completion · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1771.27,2792.72],
+        "view": [1760.8506869447936,2789.1932571035572],
+        "heading": 288.7,
+        "pitch": 0.04957,
+        "vfov": 47.68,
+        "zoom": 1.7364788477218434,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.337347791790968
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d79b8f2d9d81c35b0b13e6bbc10f01db54a8cfd8109782bd944055b1f9243ea7",
+          "elevation": 9.717347791790967,
+          "absoluteEye": 11.337347791790968
+        },
+        {
+          "version": "after",
+          "sha256": "829f617d171743004b62f88784792f7f705c2f1d1e0b04844586833badeb8bf2",
+          "elevation": 9.717347791790967,
+          "absoluteEye": 11.337347791790968
+        }
+      ]
+    },
+    "streets-qe-south/hlq-flats-4x": {
+      "name": "291 Hills Road · hung tile and balcony detail",
+      "targets": [
+        "w1058191903"
+      ],
+      "role": "support",
+      "context": [
+        "w1183793330"
+      ],
+      "cameraBlock": "B801",
+      "status": "Zoom control",
+      "note": "Same station and axis as the October 2022 view with fourfold magnification to check the recessed terrace, parapet and window returns. Source credit John Sutton · New flats closer to completion · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1771.27,2792.72],
+        "view": [1760.8506869447936,2789.1932571035572],
+        "heading": 288.7,
+        "pitch": 0.04957,
+        "vfov": 12.608,
+        "zoom": 6.945915021548454,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.337347791790968
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1fa47b8dd196c8e1a88bd0852ab9a5803acf68f0a5c2bd964fbf473aeb1dcda9",
+          "elevation": 9.717347791790967,
+          "absoluteEye": 11.337347791790968
+        },
+        {
+          "version": "after",
+          "sha256": "5b7bdf6af8e940d5e3026f22746480cbc48f6c04fb9f81d0de63cbcc133f7871",
+          "elevation": 9.717347791790967,
+          "absoluteEye": 11.337347791790968
+        }
+      ]
+    }
+  }
+}

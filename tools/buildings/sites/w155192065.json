@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "King’s Court, Huntingdon Road and Lawrence Weaver Road corner",
+      "source": "https://www.geograph.org.uk/photo/3536028",
+      "windows": "Paired tall dark frames under each brick gable. A square timber bay hangs over the chamfered ground floor with a glass balustrade above. Two further bays project from the lower ranges."
+    }
+  ],
+  "issues": [
+    "The street photograph dates from June 2013. The ridge lines follow the later Environment Agency 1 m surface survey. The bay depths, joinery, colours, roof junctions and rear windows are estimates.",
+    "The photograph predates changes to the cycle routes and the development beyond Lawrence Weaver Road. The crossing positions follow the December 2026 map. The model represents the exterior of private flats."
+  ],
+  "photoViews": [
+    "geograph-3536028#streets-qa-huntingdon/how-court"
+  ]
+}

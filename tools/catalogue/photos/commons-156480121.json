@@ -1,0 +1,100 @@
+{
+  "id": "commons-156480121",
+  "url": "https://commons.wikimedia.org/wiki/File:Building_for_King%27s_College_on_Barton_Road_-_geograph.org.uk_-_7059665.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7059665"
+  ],
+  "page": 156480121,
+  "photographer": "John Sutton",
+  "date": "2022-01-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "46f1d2e2d5ac8979084c951e6d4dfcf7306c10372039301517515cc9e48f2a70",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Building_for_King%27s_College_on_Barton_Road_-_geograph.org.uk_-_7059665.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-qe-south/bri-hedge": {
+      "name": "Barton Road, clipped hedge west of St Marks Court",
+      "targets": [
+        "w175292538"
+      ],
+      "context": [
+        "w44960951",
+        "w997797827",
+        "w209354823"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "Winter 2022, looking west. Fitted to the two new gables, side chimney, low stone wall and nearly leafless hedge at no. 21. The construction hoardings have gone. Source credit John Sutton, Geograph 7059665 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-759.6991,799.397],
+        "view": [-769.2157367411914,804.9136679378231],
+        "heading": 239.8997,
+        "pitch": 0.0712,
+        "vfov": 50.26,
+        "zoom": 1.6358374632009034,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.640296016925572
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9da6a2ed452a0e91f751084037cb9f8c5273d36c2e048edeed18c094cffb830c",
+          "elevation": 5.020296016925572,
+          "absoluteEye": 6.640296016925572
+        },
+        {
+          "version": "after",
+          "sha256": "6bc9757e590ded0640f74de3fd16794fbf24f05c5c5bc9911338e523c4a85675",
+          "elevation": 5.020296016925572,
+          "absoluteEye": 6.640296016925572
+        }
+      ]
+    },
+    "streets-qe-south/bri-pair": {
+      "name": "Barton Road, opposite St Marks Court",
+      "targets": [
+        "w175292538",
+        "w175292552"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w997797827",
+        "w209354823"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Detail control",
+      "note": "Same eye turned to the pair. Estimates of the entrances and lower windows behind the garden hedges. Source credit John Sutton, Geograph 7059665 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-759.6991,799.397],
+        "view": [-761.0587162441454,810.3126513167405],
+        "heading": 187.1,
+        "pitch": 0.11,
+        "vfov": 38.4,
+        "zoom": 2.2034629625084845,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.640296016925572
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b783f01ea5d208c27e288a386f688424c7c3ee047ce6f821824ed6745903c682",
+          "elevation": 5.020296016925572,
+          "absoluteEye": 6.640296016925572
+        },
+        {
+          "version": "after",
+          "sha256": "37d825c1710f3499f905082b8ecc3ce706c1fe837344a48c02f49248ba356605",
+          "elevation": 5.020296016925572,
+          "absoluteEye": 6.640296016925572
+        }
+      ]
+    }
+  }
+}

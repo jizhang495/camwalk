@@ -1,0 +1,47 @@
+{
+  "id": "ref-96d28cced0f20eaa",
+  "url": "https://media.rightmove.co.uk/property-photo/62f269f3f/165419945/62f269f3f4dbc9f30db9c178e7de2918.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ae61c32f58a791e17fb83bd74d1316c0e0ddb12a4cf50ea05dddb8f00763024",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-rb-arbury/arw-porch": {
+      "name": "Pitched porch at 27 Ashvale beside the cycle lane",
+      "targets": [
+        "w146483048",
+        "w146483056"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "Alternative view of the front garden, clipped hedge, porch and adjacent house. The listing ran from August to October 2025. The capture date is unknown. The image is published at https://www.rightmove.co.uk/house-prices/details/d80ca8e6-e28d-42ff-80ce-dd374474ab70 Source credit 27 Ashvale, Cambridge · Rightmove historical listing · frontal view of the entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [268.84951,-2877.54391],
+        "view": [276.64113573453346,-2869.7792098504156],
+        "heading": 134.90083,
+        "pitch": -0.61304,
+        "rollDeg": 0.0057,
+        "vfov": 46.9336,
+        "zoom": 1.767531368863311,
+        "viewSize": [1200,799],
+        "eyeHeight": 14.155462234224078,
+        "eyeY": 21.5657
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0cb91a15b044c2e9ddb349be6bb253d45e42ddceed2bc15b056a370ce89cfb06",
+          "elevation": 7.410237765775921,
+          "absoluteEye": 21.5657
+        },
+        {
+          "version": "after",
+          "sha256": "52f7e7b2d31f75500116ef9c19e5b1b7ae7182aefad785f2dfe191ea79f5b577",
+          "elevation": 7.410237765775921,
+          "absoluteEye": 21.5657
+        }
+      ]
+    }
+  }
+}

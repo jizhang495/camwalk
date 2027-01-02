@@ -1,0 +1,58 @@
+{
+  "frontages": [
+    {
+      "name": "Former Globe public house",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126146",
+      "windows": "The listed former pub has a rendered upper floor, a tiled roof, sash windows and a canted two-storey bay. Three businesses share the ground floor."
+    },
+    {
+      "name": "Newmarket Road Store",
+      "address": "529A Newmarket Road, Cambridge CB5 8PA",
+      "source": "https://ratings.food.gov.uk/business/1736539",
+      "windows": "The Food Standards Agency lists a food shop at this address, which had a blue betting-shop front in the 2019 photograph. Retain the canted frontage with a glazed door and put shelves and a till behind the windows."
+    },
+    {
+      "name": "The Grill Brothers",
+      "address": "529B Newmarket Road, Cambridge CB5 8PA",
+      "source": "https://ratings.food.gov.uk/business/1472800",
+      "windows": "The January 2026 inspection identifies The Grill Brothers at this takeaway."
+    },
+    {
+      "name": "The Wing Brothers",
+      "address": "529B Newmarket Road, Cambridge CB5 8PA",
+      "source": "https://thewingbrothers.co.uk/about/",
+      "windows": "The operator gives the same location opposite the ground. The two names share a single takeaway frontage in this model."
+    },
+    {
+      "name": "The Grill Brothers",
+      "source": "https://cambridgefoodies.me.uk/2023/09/01/the-grill-brothers-newmarket-road/",
+      "windows": "The 2023 interior view shows a wood-finished counter, seats by the window and menu boards."
+    },
+    {
+      "name": "Pipasha",
+      "address": "529C Newmarket Road, Cambridge CB5 8PA",
+      "source": "https://pipasha-restaurant.co.uk/",
+      "windows": "The operator confirms the restaurant opposite the stadium. The 2019 view shows low dark awnings, a painted gable sign and the entrance from Ditton Walk."
+    },
+    {
+      "name": "Pipasha",
+      "source": "https://www.booknbook.uk/restaurant/pipasha/profile",
+      "windows": "The undated dining room gallery suggests dark wood, upholstered chairs and lit screens. Their positions in the windows are estimated."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "partial",
+    "priority": "destination"
+  },
+  "issues": [
+    "The 2019 views show the earlier tenant at 529A. Current fascia colours, lettering and three separate interiors are estimates. The display rooms stop behind the public-facing windows and stay closed to players.",
+    "Roof geometry follows the Environment Agency 1 m survey. The rear returns and the depth of the store bay are estimated."
+  ],
+  "photoViews": [
+    "commons-148468103#streets-rd-east/nrb-globe",
+    "commons-148468106#streets-rd-east/nrb-mill",
+    "commons-148468106#streets-rd-east/nrb-paper"
+  ]
+}

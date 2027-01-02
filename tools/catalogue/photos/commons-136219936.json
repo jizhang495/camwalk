@@ -1,0 +1,101 @@
+{
+  "id": "commons-136219936",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Hind_public_house,_Cambridge_-_geograph.org.uk_-_5290314.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5290314"
+  ],
+  "page": 136219936,
+  "photographer": "JThomas",
+  "date": "2017-02-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9f60eedb73369a5d276f71cce3db590b911337f90e319b62c07156d06ed87d63",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f0/The_Golden_Hind_public_house%2C_Cambridge_-_geograph.org.uk_-_5290314.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rc-milton/mrn-hind": {
+      "name": "The Golden Hind and its clock tower from Milton Road",
+      "targets": [
+        "w127965084"
+      ],
+      "context": [
+        "w1024609794",
+        "w222346397",
+        "w128399156",
+        "w430251591"
+      ],
+      "cameraBlock": "B125",
+      "fit": "estimated",
+      "note": "Estimate the eye across Milton Road near Lovell Road from the main stacks, gable peaks and the clock dial. The February 2017 photograph predates the 2024 cycle track and the pub’s 2026 refit. Retain the newer paving, beer garden, signs, lighting and private access. The February 2022 photograph from the south-east confirms a green roof behind the three stacks. The narrower EA peak stands on the rear range. Source credit JThomas · The Golden Hind public house, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1971.25,-2659.13],
+        "view": [1960.290860367563,-2660.0772373075165],
+        "heading": 274.94,
+        "pitch": 0.112,
+        "vfov": 35.74,
+        "zoom": 2.3799499713985655,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.62,
+        "eyeY": 5.939908847808837
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7c16094958bf6457899273c59df7c6f5888f3769eb304af4cfe94aceece88cef",
+          "elevation": 4.319908847808837,
+          "absoluteEye": 5.939908847808837
+        },
+        {
+          "version": "after",
+          "sha256": "37652490f701a8add8201e84a44bb2708e4e19c4fdcf68c27eca3eb8362c0a0f",
+          "elevation": 4.319908847808837,
+          "absoluteEye": 5.939908847808837
+        }
+      ]
+    },
+    "streets-rc-milton/mrn-hind-4x": {
+      "name": "Golden Hind clock tower and rear parapet",
+      "targets": [
+        "w127965084"
+      ],
+      "role": "support",
+      "context": [
+        "w1024609794",
+        "w222346397",
+        "w128399156",
+        "w430251591"
+      ],
+      "cameraBlock": "B125",
+      "status": "Zoom control",
+      "note": "Fourfold control from the same estimated eye with the camera turned towards the clock. Compare the square brick shaft, projecting cornice, pale clock faces and weathered green spire. Source credit JThomas · The Golden Hind public house, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1971.25,-2659.13],
+        "view": [1961.0674559094095,-2663.2912252814745],
+        "heading": 292.228,
+        "pitch": 0.196,
+        "vfov": 9.216529101284594,
+        "zoom": 9.519799885594262,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.62,
+        "eyeY": 5.939908847808837
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ea65f0c17ed1366eec494a0f9e94f859ce00e820e2e76b363598ebb68dacf58",
+          "elevation": 4.319908847808837,
+          "absoluteEye": 5.939908847808837
+        },
+        {
+          "version": "after",
+          "sha256": "15a5515a3f0bda88e4d3441f93f876ef312002e8ffbcf4b3ad26516e4cdd6e3a",
+          "elevation": 4.319908847808837,
+          "absoluteEye": 5.939908847808837
+        }
+      ]
+    }
+  }
+}

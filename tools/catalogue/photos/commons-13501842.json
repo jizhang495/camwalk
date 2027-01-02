@@ -1,0 +1,97 @@
+{
+  "id": "commons-13501842",
+  "url": "https://commons.wikimedia.org/wiki/File:Citygate,_Woodhead_Drive_-_geograph.org.uk_-_823260.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/823260"
+  ],
+  "page": 13501842,
+  "photographer": "Keith Edkins",
+  "date": "2008-05-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3981a69a624a0e8b867e608008687f5a56139e32da8a0c6a93028a03f482a97c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Citygate%2C_Woodhead_Drive_-_geograph.org.uk_-_823260.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/mtr-citygate": {
+      "name": "Citygate from Milton Road at Woodhead Drive",
+      "targets": [
+        "w128504288"
+      ],
+      "context": [
+        "w53019935",
+        "w53019940"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The western view matches the two outer eaves and corner glazing of Citygate. Estimated from the mapped wings and the 2008 Geograph station. Use this older image for the building. Junction, cycle tracks and planting have changed since the Greater Cambridge Partnership works. Source credit Keith Edkins · Citygate, Woodhead Drive · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1685.04,-2389.44],
+        "view": [1674.0400402513596,-2389.41024217255],
+        "heading": 269.845,
+        "pitch": 0.0419,
+        "vfov": 39.336,
+        "zoom": 2.1468384573783155,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 6.721999238063583
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "003843d0be3c4e92880989685e9c75c31e613c631655ee73130738eb5fd14b8a",
+          "elevation": 5.101999238063583,
+          "absoluteEye": 6.721999238063583
+        },
+        {
+          "version": "after",
+          "sha256": "4ee704e61e224188483c231a9653418cd3d90aa703cebe69e0b2a57e6eb6fe93",
+          "elevation": 5.101999238063583,
+          "absoluteEye": 6.721999238063583
+        }
+      ]
+    },
+    "streets-qc-north/mtr-citygate-4x": {
+      "name": "Citygate corner lights and projecting windows",
+      "targets": [
+        "w128504288"
+      ],
+      "role": "support",
+      "context": [
+        "w53019935",
+        "w53019940"
+      ],
+      "cameraBlock": "B225",
+      "status": "Zoom control",
+      "note": "Fourfold control from the same eye. Check the tall dark green stair glazing, low eaves and finishes. Roadside cues have changed since the photograph. Source credit Keith Edkins · Citygate, Woodhead Drive · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1685.04,-2389.44],
+        "view": [1674.0400402513596,-2389.41024217255],
+        "heading": 269.845,
+        "pitch": 0.0419,
+        "vfov": 10.212259997224402,
+        "zoom": 8.587353829513262,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 6.721999238063583
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38064907070a82b2f160cce1051e50d159fc4a5eb39c028453741ba90cc2b9e6",
+          "elevation": 5.101999238063583,
+          "absoluteEye": 6.721999238063583
+        },
+        {
+          "version": "after",
+          "sha256": "9de5665c642fe86a338d2e2ad92441f0eaed9f2bd2b8a13f0350f49a5b8d7533",
+          "elevation": 5.101999238063583,
+          "absoluteEye": 6.721999238063583
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-97634a82e593ca41",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2024/P5088233o.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2024/P5088233o.jpg"
+  ],
+  "date": "2024-05-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e6a81d5f7fed281521b44c5f4dc0238ae6a98c6dc1026605fa5eb66691d9a1fc",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qe-south/trq-gables": {
+      "name": "Nos. 60–66, four staggered glazed gables, Trumpington Road",
+      "targets": [
+        "w1446700541",
+        "w1446700542",
+        "w1446700543",
+        "w1446700544"
+      ],
+      "context": [
+        "w898731283"
+      ],
+      "cameraBlock": "G036",
+      "fit": "estimated",
+      "note": "Fit to all four gable peaks opposite the cycle track, the stagger in plan and the opening in the brick boundary. Parapet levels and the road camber are estimates. Source credit © cambridge2000.com, Cambridge 2000 Project, Nos. 60–66, four staggered glazed gables, Trumpington Road. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-51.149,2505.987],
+        "view": [-42.931001010557786,2513.2989417810545],
+        "heading": 131.661,
+        "pitch": 0.01862,
+        "vfov": 45.794,
+        "zoom": 1.8167827640093404,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.667989757120612
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed78ff5d72846481683cf424c8d5d9856d589741fd8572daf1ce6abd56acb305",
+          "elevation": 12.047989757120611,
+          "absoluteEye": 13.667989757120612
+        },
+        {
+          "version": "after",
+          "sha256": "caf173bf9ce09965ab521a513a988475cf523b19875e1d48d456468beed08788",
+          "elevation": 12.047989757120611,
+          "absoluteEye": 13.667989757120612
+        }
+      ]
+    }
+  }
+}

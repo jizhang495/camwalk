@@ -1,0 +1,58 @@
+{
+  "id": "geograph-3600211",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Road_(A1134)_-_geograph.org.uk_-_3600211.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3600211",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Long_Road_%28A1134%29_-_geograph.org.uk_-_3600211.jpg"
+  ],
+  "photographer": "ad acta",
+  "date": "2013-08-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "74d74cea485bf8988c7c93a2795cc06fc846ae0cb168c615550ee95b3879c2c0",
+  "width": 640,
+  "height": 425,
+  "views": {
+    "streets-re-south/lre-adrian": {
+      "name": "Long Road from the north footway to Adrian Way",
+      "targets": [
+        "w1183791621",
+        "w52161483"
+      ],
+      "context": [
+        "w215386040",
+        "w49200359",
+        "w1414530619"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Commons 119584130. Position estimated by the turning arrows, clearance of the Adrian Way mouth from the dark gate and the more distant Hills Road lights. The 2013 advance view predates recent improvements to the junction. Source credit ad acta, Long Road (A1134) (Geograph 3600211), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1527.187,2781.143],
+        "view": [1537.6978399619136,2784.386800748356],
+        "heading": 107.151,
+        "pitch": -0.02624,
+        "vfov": 21.397,
+        "zoom": 4.06154616414761,
+        "viewSize": [1088,723],
+        "eyeHeight": 1.74938657283783,
+        "eyeY": 13.118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "830758f4cc1d2055e70c730f58f6750388dea8abf0736cf050ef7899ba52f63f",
+          "elevation": 11.36861342716217,
+          "absoluteEye": 13.118
+        },
+        {
+          "version": "after",
+          "sha256": "3d35b1586c1def04684ff10b55dd7967862cb07d9dfcb50effcd00288ebf73af",
+          "elevation": 11.36861342716217,
+          "absoluteEye": 13.118
+        }
+      ]
+    }
+  }
+}

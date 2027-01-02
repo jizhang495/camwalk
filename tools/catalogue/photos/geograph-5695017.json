@@ -1,0 +1,64 @@
+{
+  "id": "geograph-5695017",
+  "url": "https://www.geograph.org.uk/photo/5695017",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Brownlow_Road,_Arbury_-_geograph.org.uk_-_5695017.jpg"
+  ],
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "81f99b6c54a1bfb7554484f25c72f8de593cca5eb61209e71e658ec6b66792ad",
+  "download": "https://s0.geograph.org.uk/geophotos/05/69/50/5695017_80f2f7b2.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/hhr-brownlow": {
+      "name": "From the east side of Histon Road into Brownlow Road",
+      "targets": [
+        "w4076156",
+        "w176167758",
+        "w176167757",
+        "w170091699",
+        "w176167759",
+        "w170091658",
+        "w176167764",
+        "w170091665"
+      ],
+      "context": [
+        "w993329362",
+        "w176167844",
+        "w170091644"
+      ],
+      "cameraBlock": "B147",
+      "fit": "estimated",
+      "note": "From the pavement facing the white upper walls. Fit the eaves of the first four properties and centre line. The east stop came later and may change the foreground. Retain the new crossing and cycleway over the 2018 layout. Source credit Richard Vince · Brownlow Road, Arbury · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-382.11,-2627.54],
+        "view": [-392.89070015971265,-2625.3544785367394],
+        "heading": 258.54,
+        "pitch": 0.08228,
+        "vfov": 56.86,
+        "zoom": 1.417367260918868,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.759535951614378,
+        "eyeY": 9.53
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce7fd7fbb9d93e83b1db97503548bfb5165722b7de98b2f1a03286d9a902f90d",
+          "elevation": 7.770464048385621,
+          "absoluteEye": 9.53
+        },
+        {
+          "version": "after",
+          "sha256": "f4f03cbfc63fcb9600e498a9e4f3b900c7c32b72064603c28d406a3b0320a5ba",
+          "elevation": 7.770464048385621,
+          "absoluteEye": 9.53
+        }
+      ]
+    }
+  }
+}

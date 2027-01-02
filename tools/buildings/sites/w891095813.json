@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two-storey block faces the turn in w891095797. A separate low perforated screen stands beside the path. The two upper windows are visible. Foliage and the screen conceal the doors. Later proposals for the stores may have altered the foreground."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5694983",
+      "date": "2018-02-03",
+      "photographer": "Richard Vince",
+      "description": "The diagonal footpath and turn beside the pierced screen fit the north court. The photographer's grid reference places it one court farther south, where the same sightline crosses the road and rail."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s48921/Estate%20Improvement%20Scheme%20Briefing%20Note%201.pdf",
+      "description": "Cambridge City Council listed upgrades to Hazelwood Close bin stores and secure cycle storage as proposals. The scope and date of any built changes remain uncertain."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

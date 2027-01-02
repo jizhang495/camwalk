@@ -1,0 +1,110 @@
+{
+  "id": "geograph-7188249",
+  "url": "https://www.geograph.org.uk/photo/7188249",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Histon_Road_-_geograph.org.uk_-_7188249.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2022-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d01d95457f010c3c6d6e35dd9bd64460368cfac348ef8c9e4acca0e7a4039a6e",
+  "download": "https://s0.geograph.org.uk/geophotos/07/18/82/7188249_ad80e483.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-qc-north/hsq-aingers": {
+      "name": "Histon Road north from Aingers Lane",
+      "targets": [
+        "w993329351",
+        "w176175843",
+        "w176175842",
+        "w176175836",
+        "w176175839",
+        "w176175835",
+        "w176175830"
+      ],
+      "context": [
+        "w4076111",
+        "w176175834",
+        "w176175837"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "Pair the three double gables with the intervening drives, low brick walls and tapering red cycle lanes in the 2022 view. Eye and lens estimated from footprint corners, ridges and the dropped crossing. Source credit Hugh Venables · Histon Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-388.25,-2358.72],
+        "view": [-385.3733305318539,-2369.337192320526],
+        "heading": 15.16,
+        "pitch": -0.0806,
+        "vfov": 44.18,
+        "zoom": 1.8906450604954441,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.8442808461189255,
+        "eyeY": 10.26
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68c3ee5d8f3b1af0295e9d1d1800ac7c83618d8956fc9284586c3981a8cc6591",
+          "elevation": 8.415719153881074,
+          "absoluteEye": 10.26
+        },
+        {
+          "version": "after",
+          "sha256": "b5e2fb5509cd54ba776d7376abb6fa260c0d5ac5c4f6c881a991c681c4fd76a3",
+          "elevation": 8.415719153881074,
+          "absoluteEye": 10.26
+        }
+      ]
+    },
+    "streets-qc-north/hsq-aingers-4x": {
+      "name": "Paired gables and drives, 4× control",
+      "targets": [
+        "w993329351",
+        "w176175843",
+        "w176175842",
+        "w176175836",
+        "w176175839",
+        "w176175835",
+        "w176175830"
+      ],
+      "role": "support",
+      "context": [
+        "w4076111",
+        "w176175834",
+        "w176175837"
+      ],
+      "cameraBlock": "B168",
+      "status": "Zoom control",
+      "note": "Pair the three double gables with the intervening drives, low brick walls and tapering red cycle lanes in the 2022 view. Eye and lens estimated from footprint corners, ridges and the dropped crossing. Source credit Hugh Venables · Histon Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-388.25,-2358.72],
+        "view": [-385.3733305318539,-2369.337192320526],
+        "heading": 15.16,
+        "pitch": -0.0806,
+        "vfov": 11.58722331767891,
+        "zoom": 7.5625802419817765,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.8442808461189255,
+        "eyeY": 10.26
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e40aad9485d4203127011f6816cf7c19b3aebe2074bac6be531be123281b372e",
+          "elevation": 8.415719153881074,
+          "absoluteEye": 10.26
+        },
+        {
+          "version": "after",
+          "sha256": "90f0016b4c6a3e2402334422559eac5711094028c33b75b98a7f056d64faa2a6",
+          "elevation": 8.415719153881074,
+          "absoluteEye": 10.26
+        }
+      ]
+    }
+  }
+}

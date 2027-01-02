@@ -126,6 +126,9 @@ export default {
     ],
     // Constitutional Club. Its old villa continues into the other half
     // as a separate footprint at no. 146. Keep their shared wall blind.
+    // Edge 5 retains the square-headed club windows. The arched villa,
+    // stone entrance, pediment and projecting bay are in w172228374.ts.
+    // https://www.geograph.org.uk/photo/7831969
     [
       'w172228374',
       'store',
@@ -140,21 +143,23 @@ export default {
           { at: [6.05, 17.73, 0, 20.05], roof: 'flat', eaves: 6.64, parapet: 0.48 },
           { at: [0, 3.38, 8.4, 19.07], eaves: 4.56, ridge: 6.1, ridges: 'across' },
         ],
-        wall: 'gault:#c8b080',
-        cover: 'slate:#615e5c',
+        wall: 'gault:#a99472',
+        cover: 'slate:#626062',
         trim: '#d8cdb6',
         door: '#34494c',
         usual: ['w'],
         street: ['.'],
         canopy: 'none',
-        walls: { 5: ['Wwnwwww', 'Ww.D...'], 8: ['wwwW', 'wwLw'], 0: ['nnn', 'nww'], 3: ['w', 's'] },
-        widths: { 5: [3.6, 2.72, 2.08, 2.16, 2.19, 2.22, 2.39] },
-        paths: [
-          [
-            [9.48, 0],
-            [9.48, -9.48],
-          ],
-        ],
+        head: 2.85,
+        ground: 3.23,
+        glazing: 'top',
+        frame: '#dfdace',
+        sizes: { w: [1.056, 1.607, 2] },
+        walls: { 5: ['..wwwww', '..w.www'], 8: ['wwwW', 'wwLw'], 0: ['nnn', 'nww'], 3: ['w', 's'] },
+        widths: { 5: [2.67, 3.66, 2.39, 2.47, 2.57, 1.76, 1.85] },
+        // The whole yard is paved. Keep the straight approach clear
+        // between the cycle stands and the street-food trailer.
+        paths: false,
       },
     ],
     [

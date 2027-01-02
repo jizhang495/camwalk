@@ -1,0 +1,53 @@
+{
+  "id": "geograph-5238338",
+  "url": "https://www.geograph.org.uk/photo/5238338",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/23/83/5238338_f16eca9e.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-12-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a6b0bc3b39adcd9725bfb07a60ccdb29bb954e718be90c12b0f8d05991e8704f",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/arq-crossing": {
+      "name": "St Laurence school from across Arbury Road",
+      "targets": [
+        "w945552393",
+        "w4072494",
+        "w28594251"
+      ],
+      "cameraBlock": "G043",
+      "fit": "estimated",
+      "note": "Aligned to the two beacon posts, zebra and adjacent cycle crossing. The 2016 photograph predates later road changes. Use it for the school, fence line and play area. Source credit Hugh Venables · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [205.5546,-2905.7785],
+        "view": [211.20510880980285,-2915.21628311842],
+        "heading": 30.90944,
+        "pitch": 0.00477,
+        "vfov": 56.8848,
+        "zoom": 1.4166348792679457,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.300397494927049,
+        "eyeY": 8.574
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "76380fadaf46e3ff21605e99dc6fee42d10c7b29d34ac52e87a2a27a0a83db01",
+          "elevation": 7.273602505072951,
+          "absoluteEye": 8.574
+        },
+        {
+          "version": "after",
+          "sha256": "65c070d6020f8b1452484ee1a76901200bf5e25d0a01335f17f079288af6d58a",
+          "elevation": 7.273602505072951,
+          "absoluteEye": 8.574
+        }
+      ]
+    }
+  }
+}

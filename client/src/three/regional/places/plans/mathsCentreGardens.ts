@@ -12,10 +12,10 @@ export const front: Vec2[][] = [
   [
     [-973.6, -811.3],
     [-986.2, -811.6],
-    [-996.4, -812.2],
+    [-1000.4, -811.8],
   ],
   [
-    [-1003.6, -812.6],
+    [-1004.9, -812.1],
     [-1016.6, -813.3],
     [-1027.4, -814.3],
   ],
@@ -27,18 +27,26 @@ export const front: Vec2[][] = [
   [
     [-1059.1, -820.1],
     [-1063.7, -821.1],
+    [-1065.3, -821.1],
+  ],
+  [
+    [-1069.8, -822.2],
     [-1082.4, -826.2],
   ],
 ]
-/** Between the gardens. */
+export const gate: Vec2[] = [front[4].at(-1)!, front[5][0]]
+/** The eastern and western boundaries of No. 25 follow the sale plan
+ * in madingleyVilla. Keep the two western outbuildings inside them. */
 export const sides: Vec2[][] = [
   [
     [-990.6, -811],
-    [-988.8, -786],
+    [-992.86, -803.24],
+    [-995.9, -784.6],
   ],
   [
     [-1021.4, -812.8],
-    [-1019.8, -786],
+    [-1021.3, -807.4],
+    [-1025.1, -788.8],
   ],
   [
     [-1050, -817.2],
@@ -49,6 +57,7 @@ export default {
   bounds: [-1084, -828, -957, -776],
   walls: [
     ...front.map((line, i): [string, Vec2[], number, number] => ['front' + i, line, 1, 1.9]),
+    ['gate', gate, 0.24, 1.8],
     ...sides.map((line, i): [string, Vec2[], number, number] => ['side' + i, line, 0.8, 1.7]),
   ],
   // Tops in the survey of December 2019. Their kinds are not known.
@@ -57,9 +66,7 @@ export default {
     [-1042.5, -811.4, 9.4, 5],
     [-1049.6, -793.4, 9.4, 4.8],
     [-961.4, -802.4, 8.5, 5],
-    [-1003.5, -783.4, 8.2, 4.8],
-    [-1009.5, -776.6, 12, 6.5],
-    [-1003, -773.4, 9.8, 5.5],
+    // The open lawn and trees behind No. 25 follow the garden view in madingleyVilla.
     [-991.5, -770.6, 7.8, 4.6],
     [-1060, -776, 7.9, 4.4],
     [-1060.6, -768.6, 7.8, 4.4],

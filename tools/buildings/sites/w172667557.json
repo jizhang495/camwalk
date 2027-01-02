@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5693007",
+      "photographer": "John Sutton",
+      "date": "2018-02-27",
+      "description": "Looking north along the west verge. White-framed tall bays, brick corners, low walling and timber panels. The trees obscure parts of the row."
+    }
+  ],
+  "issues": [
+    "A narrow projection fronts the wider house. Align the cross-ridge with the step in the mapped outline. The rear falls away in the TL4555 grid. Estimate the height of the front gable, the plaster finish and the low wing at the back."
+  ]
+}

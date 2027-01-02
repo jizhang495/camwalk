@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/21-23-milton-road/",
+      "description": "NP Architects, 21–23 Milton Road, 2016–2017 project. Six flats on the corner and four houses facing Westbrook Drive. Dates of the photographs are unstated."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/0S7A0548A.jpg",
+      "description": "Both pairs on Westbrook Drive. This is the right half of the pair nearest the bend, as seen from the street."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/0S7A0552A.jpg",
+      "description": "Front view of the pair near the bend. The dark panels connect the lower windows to the taller upper lights. Low planting beds flank the paths to the doors."
+    }
+  ],
+  "issues": [
+    "The front door sits on the left of this half, beneath the single upper light. The architect’s photographs show a glazed storey behind the parapet where the earlier model had roof lights.",
+    "The roof setback, side and rear elevations, planting and door recess are estimates. The private interior remains closed."
+  ],
+  "photoViews": [
+    "ref-53b282412add2d16#streets-rc-milton/mrs-westbrook-pairs",
+    "ref-6ff432d12fe8e1af#streets-rc-milton/mrs-westbrook-doors"
+  ]
+}

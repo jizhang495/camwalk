@@ -1,0 +1,51 @@
+{
+  "id": "ref-8eeeb6e14d2607c8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/db4fa9ee-77ee-4f81-9f0c-c003e1d56c93",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d4552ff41/144061814/d4552ff4138d5c704bba27b0c1cc1865.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d5c7343951f78f769d322eecf8a512315a4485f79ec4f2e2a9efcdcb5834550c",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ra-west/hri-pastel": {
+      "name": "44 Huntingdon Road and neighbours",
+      "targets": [
+        "w158289742"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B351",
+      "fit": "estimated",
+      "note": "Oblique fit to the eaves and door positions at 46, 44 and 42. The house price series dates transactions, not the listing photo. Source credit Rightmove · 44 Huntingdon Road, Cambridge CB3 0HH.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-642.4524,-1262.974],
+        "view": [-631.4858092819649,-1263.8306726464093],
+        "heading": 85.53332,
+        "pitch": 0.091,
+        "vfov": 38.9,
+        "zoom": 2.1728889023510756,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.428367060685154
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5e376d80f5945f771d7599b3cf8372d86c92ecf6f761146a99e5e3926e22777d",
+          "elevation": 14.808367060685153,
+          "absoluteEye": 16.428367060685154
+        },
+        {
+          "version": "after",
+          "sha256": "3c717faf36c58bb6ccc6332525ec33bb20ebf50b22a50faf46a06a0b1923d296",
+          "elevation": 14.808367060685153,
+          "absoluteEye": 16.428367060685154
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "ref-2552a1483335547a",
+  "url": "https://a474e529956d3f647bbe-176bf680c52b8eef039a9b1f404db0cb.ssl.cf3.rackcdn.com/production/120741/image/1660x1110_CAM250105_20.jpg",
+  "aliases": [
+    "https://www.struttandparker.com/properties/huntingdon-road-1"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2f75f2b5fb9289cc68ec9a906280ead20966900905b4965a522ab4e68b1fb950",
+  "width": 1600,
+  "height": 1066,
+  "views": {
+    "streets-ra-west/hri-eighty-two": {
+      "name": "82 Huntingdon Road and the gate to Priory Terrace",
+      "targets": [
+        "w158288690"
+      ],
+      "context": [
+        "w128541167",
+        "w158289155"
+      ],
+      "cameraBlock": "B395-04",
+      "fit": "estimated",
+      "note": "End of the short terrace, including the shared gate, the double-height bays of 82 and 84 and the side of 80. Fit to the fascia, party step, wall and kerb. The original listing has expired so use the public agent image link. Date unknown. Source credit Strutt & Parker · 82 Huntingdon Road, Cambridge · CAM250105, photo 20.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-738.1464,-1332.1133],
+        "view": [-728.968450129548,-1338.1767343548415],
+        "heading": 56.54916,
+        "pitch": 0.132,
+        "vfov": 37.6,
+        "zoom": 2.2540082180249277,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.973190817801399
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea36363771adf36508850d7b0045e33a5779a68719e9408ffc930174aa8adaa7",
+          "elevation": 13.353190817801398,
+          "absoluteEye": 14.973190817801399
+        },
+        {
+          "version": "after",
+          "sha256": "2577e5920566cd27ad78148f13e2ee452d57b9c3f8fe201c1aa02beb515d5b46",
+          "elevation": 13.353190817801398,
+          "absoluteEye": 14.973190817801399
+        }
+      ]
+    },
+    "streets-ra-west/hri-eighty-two-3x": {
+      "name": "82 Huntingdon Road and the gate to Priory Terrace at triple zoom",
+      "targets": [
+        "w158288690"
+      ],
+      "role": "support",
+      "context": [
+        "w128541167",
+        "w158289155"
+      ],
+      "cameraBlock": "B395-04",
+      "status": "Zoom control",
+      "note": "End of the short terrace, including the shared gate, the double-height bays of 82 and 84 and the side of 80. Fit to the fascia, party step, wall and kerb. The original listing has expired so use the public agent image link. Date unknown. Source credit Strutt & Parker · 82 Huntingdon Road, Cambridge · CAM250105, photo 20.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-738.1464,-1332.1133],
+        "view": [-728.968450129548,-1338.1767343548415],
+        "heading": 56.54916,
+        "pitch": 0.132,
+        "vfov": 12.947996284791826,
+        "zoom": 6.762024654074782,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.973190817801399
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "741f5c6d317b148a489e1ed41dd850f4acc89205235b4a9ecd130bab24654503",
+          "elevation": 13.353190817801398,
+          "absoluteEye": 14.973190817801399
+        },
+        {
+          "version": "after",
+          "sha256": "649ac29a4cd8aec3c09be7cd3b022c877fc6b54fd5754a5677e9d4a3d50f6c2f",
+          "elevation": 13.353190817801398,
+          "absoluteEye": 14.973190817801399
+        }
+      ]
+    }
+  }
+}

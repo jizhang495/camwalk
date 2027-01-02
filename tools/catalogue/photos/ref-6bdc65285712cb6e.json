@@ -1,0 +1,52 @@
+{
+  "id": "ref-6bdc65285712cb6e",
+  "url": "https://media.rightmove.co.uk/property-photo/8afad1740/31523408/8afad1740e4ca5e4c1952cbacf636011.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/40bd79d6-5d0d-4b11-81e9-b0a31ddad663"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "801a58eb022f2b7a1b1ee8315df0bbdce606c15157f9c9f90d15c7a12323aa77",
+  "width": 694,
+  "height": 520,
+  "views": {
+    "streets-rd-east/ctr-h222": {
+      "name": "Chesterton High Street, No. 222, paired sashes beside the narrow return",
+      "targets": [
+        "w135760632"
+      ],
+      "context": [
+        "w135760617",
+        "w42222556"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "Fit to the set-back stock front, sash spacing, hedge and side wall of 220. The image date is unknown. This is a secondary check of the mapped return. Private comparison only. Source credit Rightmove property gallery, 222 High Street, Chesterton, photograph 31523408.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1924.15033,-1660.86644],
+        "view": [1928.94280978779,-1650.965322008398],
+        "heading": 154.17143,
+        "pitch": 0.18513,
+        "vfov": 45.86108,
+        "zoom": 1.8138196307587517,
+        "viewSize": [694,520],
+        "eyeHeight": 1.4491877486590807,
+        "eyeY": 3.79371
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0c421210255f2a96644607669fa1fb029fa226e30eaed418e582a8713fa78802",
+          "elevation": 2.344522251340919,
+          "absoluteEye": 3.79371
+        },
+        {
+          "version": "after",
+          "sha256": "8ce3f065c1d2a221e19594bdc1d762a6347983fa6540b89ca3ac16687ad9940f",
+          "elevation": 2.2870310131318856,
+          "absoluteEye": 3.79371
+        }
+      ]
+    }
+  }
+}

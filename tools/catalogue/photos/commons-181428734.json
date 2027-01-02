@@ -1,0 +1,107 @@
+{
+  "id": "commons-181428734",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_roundabout_-_geograph.org.uk_-_8208434.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8208434"
+  ],
+  "page": 181428734,
+  "photographer": "Hugh Venables",
+  "date": "2024-07-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eb5c015850581df52f0eae9906c0c617bc9d430e9553ac9402ba5c286d605d42",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Milton_Road_roundabout_-_geograph.org.uk_-_8208434.jpg",
+  "width": 5398,
+  "height": 3510,
+  "views": {
+    "streets-rc-milton/mrs-highworth": {
+      "name": "Milton Road roundabout from the Highworth Avenue parallel crossing",
+      "targets": [
+        "w3994631",
+        "w768799134",
+        "w567520622",
+        "w1113776310"
+      ],
+      "context": [
+        "w1327239737",
+        "w26986874",
+        "w26986875",
+        "w31478873",
+        "w768799144"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Fit from the crossing alignment, opposite end gable, terrace and two splitter bollards. The rebuilt ring and Highworth crossing are in place. Signal hoods were still covered. Use the current live arrangement for the signal crossings. Source credit Hugh Venables · Milton Road roundabout · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [974.17,-1726.32],
+        "view": [975.2357688386157,-1715.3717518852268],
+        "heading": 174.44,
+        "pitch": -0.019,
+        "vfov": 41.8,
+        "zoom": 2.0094307497502077,
+        "viewSize": [1152,749],
+        "eyeHeight": 1.62,
+        "eyeY": 6.671885743737215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2c6765e6ac044c4399fc83ec1cf53d3036b66126e54e2f21cd2c58b9febd13b",
+          "elevation": 5.051885743737215,
+          "absoluteEye": 6.671885743737215
+        },
+        {
+          "version": "after",
+          "sha256": "b8603b12b5d29e3f82ad0811342a33d8696dc871078d8977a4dd8df44c8f413b",
+          "elevation": 5.051885743737215,
+          "absoluteEye": 6.671885743737215
+        }
+      ]
+    },
+    "streets-rc-milton/mrs-highworth-close": {
+      "name": "The splitter and the homes south of the roundabout",
+      "targets": [
+        "w26986874",
+        "w26986875",
+        "w3994631",
+        "w768799134"
+      ],
+      "role": "support",
+      "context": [
+        "w31478873",
+        "w768799144",
+        "w1113776310"
+      ],
+      "cameraBlock": "B256",
+      "status": "Detail control",
+      "note": "Fourfold from the same camera. Check the angled gable, side of the terrace, splitter tips and signal positions. Source credit Hugh Venables · Milton Road roundabout · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [974.17,-1726.32],
+        "view": [975.2357688386157,-1715.3717518852268],
+        "heading": 174.44,
+        "pitch": -0.019,
+        "vfov": 10.906512563601662,
+        "zoom": 8.037722999000831,
+        "viewSize": [1152,749],
+        "eyeHeight": 1.62,
+        "eyeY": 6.671885743737215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e07009f48edf4a2705c5fe71d400cb1d787808d8c1932f65795c1b57460391a6",
+          "elevation": 5.051885743737215,
+          "absoluteEye": 6.671885743737215
+        },
+        {
+          "version": "after",
+          "sha256": "ea38d1c183e8633f49ba46b342ab5aa91f4f40f3f8eed99b1bbda2580dd9c815",
+          "elevation": 5.051885743737215,
+          "absoluteEye": 6.671885743737215
+        }
+      ]
+    }
+  }
+}

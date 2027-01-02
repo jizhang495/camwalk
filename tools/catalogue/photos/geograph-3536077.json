@@ -1,0 +1,50 @@
+{
+  "id": "geograph-3536077",
+  "url": "https://www.geograph.org.uk/photo/3536077",
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ba5016fae0c2a1b258a5fc42b736721093f12bda7ca24a7da16f76be352b3612",
+  "download": "https://s0.geograph.org.uk/geophotos/03/53/60/3536077_154df45d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qa-huntingdon/how-lane": {
+      "name": "Whitehouse Lane entrance from Huntingdon Road",
+      "targets": [
+        "w1032682147",
+        "w4076068"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Match the flared entrance and path under the avenue, with the two timber boundaries. Lens estimated from 38 mm equivalent. Hotel Felix has since closed. The old signs are historical only. Source credit Stanley Howe · Whitehouse Lane from A1307 · Geograph 3536077 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1629.75,-2050.65],
+        "view": [-1623.153056456942,-2059.4522915135612],
+        "heading": 36.85,
+        "pitch": 0.082,
+        "vfov": 37.7,
+        "zoom": 2.2475770784090043,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.5534354531765
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7f3c982a7d6d57119390b645a5b1f922d4ad1e7f12298040b7f0e2589334f0b6",
+          "elevation": 18.9334354531765,
+          "absoluteEye": 20.5534354531765
+        },
+        {
+          "version": "after",
+          "sha256": "d311a64cac2b5847c6b500845d68aaedbf4078248c93aebe8a748701fdc61bf2",
+          "elevation": 18.9334354531765,
+          "absoluteEye": 20.5534354531765
+        }
+      ]
+    }
+  }
+}

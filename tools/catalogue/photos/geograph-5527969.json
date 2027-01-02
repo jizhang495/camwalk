@@ -1,0 +1,103 @@
+{
+  "id": "geograph-5527969",
+  "url": "https://www.geograph.org.uk/photo/5527969",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Arbury_Road_Cambridge_-_geograph.org.uk_-_5527969.jpg"
+  ],
+  "photographer": "Malcolm Neal",
+  "date": "2017-09-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "32c591354d51dcadadcdce4fee85918e5185c43427d4d307912fdfd18c1957bd",
+  "download": "https://s0.geograph.org.uk/geophotos/05/52/79/5527969_938021e4.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-rb-arbury/are-twenty": {
+      "name": "Arbury Road looking northwest towards Leys Road",
+      "targets": [
+        "w37632871"
+      ],
+      "context": [
+        "w877217067",
+        "w877217072",
+        "w162273093",
+        "w176646726",
+        "w176646729",
+        "w764392138"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Walking height. The 24 mm Canon EOS 7D frame fixes the approximate vertical angle. Fit the sight line along the roadway, stepped chimney stacks on the right, garden openings and speed roundels. The parking layout has changed since 2017. Source credit Malcolm Neal · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1037.224,-2017.806],
+        "view": [1030.8276739887906,-2026.7551347938406],
+        "heading": 324.445,
+        "pitch": 0.0172,
+        "vfov": 34.433,
+        "zoom": 2.4763082737594573,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.669385768210091
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "755bc2c595af60f08f58d0b8986fc96c25a2014228d0722ed2e11f8a847baa95",
+          "elevation": 7.04938576821009,
+          "absoluteEye": 8.669385768210091
+        },
+        {
+          "version": "after",
+          "sha256": "f34f9fd84b63d1c7f035dae0bc000b593537c04430cd3cd8e953eb50167cde19",
+          "elevation": 7.017349621057509,
+          "absoluteEye": 8.669385768210091
+        }
+      ]
+    },
+    "streets-rb-arbury/are-maio": {
+      "name": "Approach towards Maio Road from Leys Road",
+      "targets": [
+        "w37632871",
+        "w162274055"
+      ],
+      "role": "support",
+      "context": [
+        "w1544324058",
+        "w723918744",
+        "w162274054",
+        "w877217077"
+      ],
+      "cameraBlock": "B184",
+      "status": "Detail control",
+      "note": "Diagnostic at pavement level along the narrower portion west of Leys Road. The photograph references the wider approach, not the same optical position. Source credit Malcolm Neal · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [999.313,-2080.984],
+        "view": [992.3830182696125,-2089.526561279645],
+        "heading": 320.95,
+        "pitch": -0.046,
+        "vfov": 54,
+        "zoom": 1.5059640077651322,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.106375245988371
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "41014def6778e096b3615954516b6fdae0fe9cd5098105dae1a485b878f3a351",
+          "elevation": 7.48637524598837,
+          "absoluteEye": 9.106375245988371
+        },
+        {
+          "version": "after",
+          "sha256": "c28b965b497d5f606d4e7338bed90dd1581b9b3df6ad4da9c739a0826f2ee68a",
+          "elevation": 7.48637524598837,
+          "absoluteEye": 9.106375245988371
+        }
+      ]
+    }
+  }
+}

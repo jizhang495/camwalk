@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "3 Bleak Cottages",
+      "address": "199 Cherry Hinton Road, Cambridge",
+      "source": "https://capturingcambridge.org/coleridge/cherry-hinton-road/199-cherry-hinton-road-3-bleak-cottages/",
+      "windows": "West half of the taller pair. The November 2024 view shows narrow white upper sashes over a canted bay with a small pitched cap. The rooflight and stack are seen beyond the palings."
+    }
+  ],
+  "issues": [
+    "Retain the original paired entrances and canted bay. The slate cap, chimney grouping and timber garden boundary follow the oblique view. The exact rooflight position, door colour, planting and rear roofs remain estimates."
+  ],
+  "photoViews": [
+    "geograph-7913576#streets-qd-east/crq-cottages"
+  ]
+}

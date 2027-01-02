@@ -1,0 +1,52 @@
+{
+  "id": "ref-a3115f19a30e1785",
+  "url": "https://media.rightmove.co.uk/property-photo/c5a940c8d/119742353/c5a940c8dc59ce152149706c3307e867.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/826018f6-b881-4d03-af70-41529f034d6d"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "edc6098f5774819dd46844beb47e4e8de6f561eca6dc57fdae15987e69231e7f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-rd-east/ctr-h212": {
+      "name": "Chesterton High Street, The boarded passage beside No. 212 and its neighbours",
+      "targets": [
+        "w135760616"
+      ],
+      "role": "support",
+      "context": [
+        "w42222556"
+      ],
+      "cameraBlock": "B298",
+      "status": "Detail control",
+      "note": "The sales picture gives a wider control on the shared brick courses and narrow timber gate. Fit the white end wall and adjacent door heads, ignoring the lower corner watermark. Private comparison only. Source credit Rightmove property gallery · 212 High Street, Chesterton · photograph 119742353.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1907.2084,-1654.8309],
+        "view": [1911.9731843135717,-1644.9164241971578],
+        "heading": 154.33159,
+        "pitch": 0.14715,
+        "vfov": 56.34271,
+        "zoom": 1.4327783351992744,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7888199332427979,
+        "eyeY": 4.08882
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "95f51eb34817c23fd6ea8cec1f1affcf25bc26b0d8195850f2c4204923ba68ef",
+          "elevation": 2.3000000667572023,
+          "absoluteEye": 4.08882
+        },
+        {
+          "version": "after",
+          "sha256": "c6e7f4171b0191de255df55d50b5896f9e8ffdcf41fdf7f40ede161e1d4e4972",
+          "elevation": 2.3000000667572023,
+          "absoluteEye": 4.08882
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "commons-152146398",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Technopark_on_Newmarket_Road_-_geograph.org.uk_-_6655199.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6655199"
+  ],
+  "page": 152146398,
+  "photographer": "Hugh Venables",
+  "date": "2020-10-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "812757fe178b1608fb6bb30718fa5f2da37031eede3457116c4966efc9959c67",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/26/Cambridge_Technopark_on_Newmarket_Road_-_geograph.org.uk_-_6655199.jpg",
+  "width": 1600,
+  "height": 1158,
+  "views": {
+    "streets-rd-east/nre-technopark": {
+      "name": "Across the cycle lane towards Cambridge Technopark",
+      "targets": [
+        "w834727229",
+        "w834731383",
+        "w492220678",
+        "w169740928"
+      ],
+      "context": [
+        "w169740924",
+        "w31278728"
+      ],
+      "fit": "estimated",
+      "note": "Estimate looking northwest from the southern pavement beyond the play limit, fitted to the raised median, opposing kerb and west return of Cambridge Technopark. Photograph taken October 2020. Current tenants and utility equipment may differ. Source credit Hugh Venables · Cambridge Technopark on Newmarket Road - geograph.org.uk - 6655199 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3239.24,-919.38],
+        "view": [3232.7046683080775,-928.228131987971],
+        "heading": 323.55,
+        "pitch": 0.08322,
+        "rollDeg": -0.758,
+        "vfov": 28.182,
+        "zoom": 3.0568889754324666,
+        "viewSize": [1600,1158],
+        "eyeHeight": 1.8221095483921008,
+        "eyeY": 10.719
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0dd96f011906dd5c90841a9834027aadeee1912d8c2f1c80f2d3d9b3105d867b",
+          "elevation": 8.896890451607899,
+          "absoluteEye": 10.719
+        },
+        {
+          "version": "after",
+          "sha256": "057d8d304ac8b25e2a65ca02ca202e92312c7a46e47ac8c6436fbffd469b5cb6",
+          "elevation": 8.896890451607899,
+          "absoluteEye": 10.719
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "geograph-4831282",
+  "url": "https://commons.wikimedia.org/wiki/File:Blossom_on_Milton_Road_-_geograph.org.uk_-_4831282.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4831282"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-02-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5603c65df731b99d35da6a7a41ebe07d16a42d505e32f870835a171c0bc413e6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Blossom_on_Milton_Road_-_geograph.org.uk_-_4831282.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-rc-milton/mrc-blossom": {
+      "name": "Towards the Downham’s Lane stops opposite 209 Milton Road",
+      "targets": [
+        "w574888169",
+        "w53162390",
+        "w1286692898"
+      ],
+      "context": [
+        "w171883057",
+        "w171882992",
+        "w171883021",
+        "w4047753"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "Match the gables at 207 and 209, the red postbox behind the verge and the distant vanishing point. This 2016 view predates the new floating bus stops and the rebuilt cycle tracks. Tree size, street furniture and the precise spot are estimates. Source credit Hugh Venables · Blossom on Milton Road · Geograph 4831282 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1341.6,-2079.06],
+        "view": [1346.8352435890095,-2088.734307446207],
+        "heading": 28.42,
+        "pitch": 0.085,
+        "vfov": 56.4,
+        "zoom": 1.431058784881836,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.094454624056809
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "55cb05a6d8baf950aa4d9f36b59eaa7149a612dbc1fdab763d1c7dda65d1eb68",
+          "elevation": 5.474454624056809,
+          "absoluteEye": 7.094454624056809
+        },
+        {
+          "version": "after",
+          "sha256": "11999e86bf509f068c6a1c8a66d312b4b394ee62f1467c0fa93abe797cfe3f2b",
+          "elevation": 5.474454624056809,
+          "absoluteEye": 7.094454624056809
+        }
+      ]
+    }
+  }
+}

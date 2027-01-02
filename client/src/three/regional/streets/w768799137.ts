@@ -94,26 +94,124 @@ export default {
         ],
       ],
     },
-    // A separate gabled house between the terrace and the cream-painted
-    // bend. The passage by the end of the terrace runs along its left side.
+    // The pale end gable, dark edging and boarding opposite the new
+    // crossings. Take the ground-floor openings behind the screen from
+    // the earlier view. Retain the passage along the left end.
+    // https://www.bbc.co.uk/news/articles/cd7x02qy9gwo
+    // https://www.geograph.org.uk/photo/4600152
     {
       type: 'councilPlain',
       edge: 2,
       roof: 'gable',
+      ridges: 'across',
       eaves: 5.917,
       ridge: 8.034,
-      cover: 'plain:#554b46',
+      cover: 'slate:#4e5258',
       wall: 'render:#ebe7d9',
       sides: 'painted:#e4dfd3',
-      garden: 'hedge',
+      trim: '#2e3135',
+      garden: 'open',
+      fences: [
+        ['fence', [0.05, -5.91], [2.22, -5.91], 1.95, '#55483f'],
+        ['fence', [3.91, -5.91], [6.13, -5.91], 1.95, '#55483f'],
+        ['fence', [6.13, -5.91], [6.13, -0.14], 1.95, '#55483f'],
+      ],
+      frame: '#888c8a',
+      lower: [
+        [0.2, 1.17, 2, 2.19, 1.07],
+        [0.81, 0.82, 1, 2.19, 0.81],
+      ],
+      upperWindows: [
+        [0.29, 1.78, 3, 5.08, 1.25],
+        [0.78, 0.82, 1, 5.03, 0.79],
+      ],
       drive: 'none',
       plot: 6.323,
-      glazing: 'top',
+      glazing: 'plain',
       paint: '#576868',
-      porch: 'hood',
-      stack: 'left',
-      stackWall: red,
+      porch: 'none',
+      door: 3.07,
+      sideLight: false,
+      stack: 'none',
       homes: [['w1001491284', 'R']],
+    },
+    // David Howard, 2 May 2021. Pale new brick against the older,
+    // weathered pair. The middle house is set back on the imported
+    // outline but the three eaves and the front roof slope are continuous.
+    // https://www.geograph.org.uk/photo/6828561
+    {
+      type: 'councilPlain',
+      edge: 2,
+      eaves: 6.19,
+      ridge: 8.32,
+      depth: 7.9,
+      roof: 'hip',
+      cover: 'pantile:#504d48',
+      wall: 'gault:#b7a782:#887354:0.39',
+      stackWall: 'gault:#b49870',
+      stack: 'far',
+      pots: 2,
+      gutter: '#282826',
+      frame: '#e9e9e3',
+      glazing: 'top',
+      doorStyle: 'half',
+      porch: 'hood',
+      porchSize: [1.76, 0.61],
+      hood: '#56534f',
+      door: 1.61,
+      sideLight: false,
+      garden: 'hedge',
+      leaves: '#51633a',
+      band: 'gault:#96805f',
+      bandAt: [3.05],
+      bandHigh: 0.12,
+      drive: 'none',
+      footway: 12.28,
+      paving: 'flags',
+      upperWindows: [
+        [0.218, 1.5, 1, 5.85, 1.87],
+        [0.613, 1.61, 1, 5.85, 1.87],
+      ],
+      lower: [[0.62, 1.46, 2, 2.46, 1.37]],
+      homes: [
+        [
+          'w430319385',
+          'R',
+          {
+            wall: 'brick:#d5bd94:#dac9a4:0.47',
+            band: 'brick:#c7a77e',
+            stack: 'none',
+            paint: '#eae8dc',
+            door: 2.39,
+            upperWindows: [
+              [0.22, 1.07, 2, 5.85, 1.54],
+              [0.715, 2.06, 3, 5.85, 1.54],
+            ],
+            lower: [[0.724, 2.06, 3]],
+            loft: ['light'],
+            roofLights: [0.864],
+            leaves: '#657239',
+            flank: 'privet',
+          },
+        ],
+        [
+          'w1286884086',
+          'L',
+          {
+            stretch: [0, 0, 1.01],
+            door: 1.95,
+            paint: '#8c2221',
+            doorStyle: 'stained',
+            garden: 'open',
+            // The narrow path opens out just before the boundary hedge.
+            fences: [
+              ['hedge', [0.24, -6.93], [0.24, -0.89], 1.52, '#47613d'],
+              ['hedge', [2.61, -7.15], [8.72, -7.61], 1.68, '#395339'],
+            ],
+          },
+        ],
+        ['w26986895', 'R', { edge: 4, paint: '#2e4e44', rear: 2.59 }],
+      ],
     },
     // The 2025–26 listing shows the returning arch, flared upper bay,
     // fine bowed lights and stone strip beside the gravel drive at 105.

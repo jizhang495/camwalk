@@ -1,0 +1,58 @@
+{
+  "id": "geograph-7053179",
+  "url": "https://www.geograph.org.uk/photo/7053179",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Arbury_Road,_Cambridge_-_geograph.org.uk_-_7053179.jpg"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6defa0bfc5f1403d5077960a27d40ef44081b2f82345e3c63fd61274ccf5a4fd",
+  "download": "https://s0.geograph.org.uk/geophotos/07/05/31/7053179_772b3d2b.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-rb-arbury/are-timber": {
+      "name": "Arbury Road looking across to the Limehouse garages",
+      "targets": [
+        "w162261072",
+        "w37632871"
+      ],
+      "context": [
+        "w129890471",
+        "w129889892",
+        "w1544324058"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Walking height at the southeast service entrance. Fit the white garage, dark timber fence and brick gateposts beneath trees. Estimated from a Canon EOS 750D 18 mm frame and the mapped gable line. The 2025 parking works postdate the photograph. Source credit David Howard · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1110.317,-1916.451],
+        "view": [1111.104046371231,-1927.4228074176287],
+        "heading": 4.103,
+        "pitch": 0.12931,
+        "vfov": 44.88,
+        "zoom": 1.8579920645951262,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.62,
+        "eyeY": 7.649121578007937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47f75c2ae29e074f967ce7c5986ee30e65d0a48d7678ed3a0167f6199596960f",
+          "elevation": 6.029121578007937,
+          "absoluteEye": 7.649121578007937
+        },
+        {
+          "version": "after",
+          "sha256": "055f71d4bb26fb601a93f7b7895cf8b56acd155e064fec43502ff45ac93f2f07",
+          "elevation": 6.029121578007937,
+          "absoluteEye": 7.649121578007937
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "commons-172605438",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_8059094.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8059094",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d4/St_Faith%27s_School_-_geograph.org.uk_-_8059094.jpg"
+  ],
+  "page": 172605438,
+  "photographer": "Mr Ignavy",
+  "date": "2025-05-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "25fa2e3d1512a6d6335ac21f442bc2585347decfb45fe1be65bec84fc0c21659",
+  "width": 3906,
+  "height": 2929,
+  "views": {
+    "streets-qe-south/trq-porch": {
+      "name": "St Faith’s, School House porch and gable",
+      "targets": [
+        "w151769611"
+      ],
+      "context": [
+        "w151769620",
+        "w44848305"
+      ],
+      "cameraBlock": "B761-S1",
+      "fit": "estimated",
+      "note": "Fitted to the end walls and the four-light porch in the May 2025 view. The camera favours the left gable, standing just beyond the gate to clear the ironwork. Source credit Mr Ignavy, St Faith's School (Geograph 8059094), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [340.912,1600.83],
+        "view": [350.91023786532145,1605.416419037599],
+        "heading": 114.642,
+        "pitch": 0.0647,
+        "vfov": 56.385,
+        "zoom": 1.431508697529232,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 7.312549830436711
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ed65cd399a3a29936448ffff69f4a16d567e441e5732b596047e093b8e9843d",
+          "elevation": 5.692549830436711,
+          "absoluteEye": 7.312549830436711
+        },
+        {
+          "version": "after",
+          "sha256": "63385be9d2611e6468b11eb12e84f7e5421bcecc8274c38d1819fbf656729ce0",
+          "elevation": 5.692549830436711,
+          "absoluteEye": 7.312549830436711
+        }
+      ]
+    }
+  }
+}

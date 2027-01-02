@@ -1,0 +1,51 @@
+{
+  "id": "geograph-4958057",
+  "url": "https://www.geograph.org.uk/photo/4958057",
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d5596c4d836b9ff5f97abafc53896eb76ff046ccf83fca724fd7deb041935bb0",
+  "download": "https://s0.geograph.org.uk/geophotos/04/95/80/4958057_5fc35276.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rd-east/ger-beacon": {
+      "name": "Green End Road near the zebra crossing and salon",
+      "targets": [
+        "w53019315",
+        "w131219885",
+        "w876585770"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Match the near beacon, kerb and the line of houses to the west. The mapped crossing remains. The photograph predates segregated cycle tracks and changes to parking outside the salon. Source credit N Chadwick · Green End Rd · 20 February 2016 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2077.94,-2387.57],
+        "view": [2071.9650810505427,-2396.805818509879],
+        "heading": 327.1,
+        "pitch": -0.0417,
+        "vfov": 30.142,
+        "zoom": 2.8495740229511077,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 5.382878320813176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc63f75bc39361c809faf5f74db7b04f79692ad02bf09aa84c048fac7458c693",
+          "elevation": 3.7628783208131757,
+          "absoluteEye": 5.382878320813176
+        },
+        {
+          "version": "after",
+          "sha256": "567f37d01a1fd0de819a3bbd9e44b66f466bcec0d2773a84927a64b9f88273b7",
+          "elevation": 3.7628783208131757,
+          "absoluteEye": 5.382878320813176
+        }
+      ]
+    }
+  }
+}

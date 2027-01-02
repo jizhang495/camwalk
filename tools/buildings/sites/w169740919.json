@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, fourth pair, west half",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "The line of central stacks, tiled hips and forward bays continues uphill towards Leeland Gardens."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The roofline and division into paired houses are visible. The ground floor, garden and individual window patterns use the nearer houses as a guide."
+  ],
+  "photoViews": [
+    "commons-140402919#streets-qd-east/abq-pairs",
+    "commons-140402919#streets-qd-east/abq-pairs-4x"
+  ]
+}

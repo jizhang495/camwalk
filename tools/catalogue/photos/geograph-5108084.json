@@ -1,0 +1,54 @@
+{
+  "id": "geograph-5108084",
+  "url": "https://www.geograph.org.uk/photo/5108084",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/10/80/5108084_22598f9d.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9a5a38b896efa974702b384d240d474f0aa27d648574f452568a9a1df5373550",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rb-arbury/arm-mere-approach": {
+      "name": "Arbury Road across the Mere Way junction towards Nicholson Way",
+      "targets": [
+        "w1572011765",
+        "w37632870",
+        "w881298460",
+        "w881757787"
+      ],
+      "cameraBlock": "B116",
+      "fit": "estimated",
+      "note": "Pre-scheme approach for the flats, parking edge and bus shelter down the road. The mini-roundabout is superseded by a raised T-junction. Approximate fit using road axis, tower ends and bus position. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [416.55,-2705],
+        "view": [426.2306962812025,-2699.7765797114234],
+        "heading": 118.35,
+        "pitch": -0.0335,
+        "vfov": 29.6,
+        "zoom": 2.904216083603745,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.56718768119812
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "620d9c16f8bc735df43c2167de0bf3fc9e623192f496d17bf10c40ed192d6444",
+          "elevation": 7.94718768119812,
+          "absoluteEye": 9.56718768119812
+        },
+        {
+          "version": "after",
+          "sha256": "6cc6d5bbfd46b7e8e166ccb68697f79f34417f4eae2d069185f2a6c221cbccde",
+          "elevation": 7.94718768119812,
+          "absoluteEye": 9.56718768119812
+        }
+      ]
+    }
+  }
+}

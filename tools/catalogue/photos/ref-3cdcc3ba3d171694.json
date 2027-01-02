@@ -1,0 +1,52 @@
+{
+  "id": "ref-3cdcc3ba3d171694",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272465o.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2023/P3272465o.jpg"
+  ],
+  "date": "2023-03-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ece95f5f39c42c8d739c8268439c364917d25b9676484d50175f437727a04182",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-qe-south/trq-balcony": {
+      "name": "No. 20, garage and timber gates, Trumpington Road",
+      "targets": [
+        "w171554475"
+      ],
+      "context": [
+        "w44848305"
+      ],
+      "cameraBlock": "B770",
+      "fit": "estimated",
+      "note": "Later oblique control to the glass balcony and the timber screens. The mapped lobby projects further than the roof in the EA survey. Camera fit favours the garage and rising verge over the gate position. Source credit © cambridge2000.com, Cambridge 2000 Project, No. 20, garage and timber gates, Trumpington Road. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [211.7,2007.12],
+        "view": [218.32762908354923,2015.899210256674],
+        "heading": 142.95,
+        "pitch": 0.023,
+        "vfov": 54.57,
+        "zoom": 1.4876242529308492,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.03905762970448
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac541188daf279c0ddc8c03d1e2da4eaf1eda9f983515d2163b6c8c617c83828",
+          "elevation": 7.419057629704479,
+          "absoluteEye": 9.03905762970448
+        },
+        {
+          "version": "after",
+          "sha256": "c84e66f2556c0d488b8a324233d7bc6cb9114a1fa5a7d60650b29fa017c9a04f",
+          "elevation": 7.419057629704479,
+          "absoluteEye": 9.03905762970448
+        }
+      ]
+    }
+  }
+}

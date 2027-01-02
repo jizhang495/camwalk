@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/3536629",
+      "photographer": "Stanley Howe",
+      "date": "2013-06-29",
+      "description": "From the opposite footway on Thornton Road, the hipped roof, tall outside stack with sloping shoulders and three groups of white upper windows agree with the existing model. A low roof shows above the laurel."
+    }
+  ],
+  "issues": [
+    "The hedge hides the ground floor and gate. The open porch, drive, rear windows and exact verge widths are estimates. The modelled lamp does not appear in the 2013 view."
+  ],
+  "photoViews": [
+    "geograph-3536629#streets-qc-north/gtr-thornton"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "commons-139117347",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5562428.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5562428"
+  ],
+  "page": 139117347,
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f613d099c1399c834d8b7f4658f30941f3ce7995b6dae819dd021c541059854f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Houses_on_Milton_Road%2C_Cambridge_-_geograph.org.uk_-_5562428.jpg",
+  "width": 1970,
+  "height": 1440,
+  "views": {
+    "streets-qc-north/mtr-berry-bays": {
+      "name": "White semi-detached pair and side dormer south of Birch Close",
+      "targets": [
+        "w176640988",
+        "w176640989"
+      ],
+      "context": [
+        "w43666126",
+        "w574888169",
+        "w176640993",
+        "w176640994"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "Match to the paired tiled bays, party stacks and right-hand extension. Eye estimated from the mapped houses and Environment Agency roof survey. The view predates the Milton Road upgrades and informs the buildings and gardens only. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1167.79,-1907.61],
+        "view": [1157.1817958099246,-1910.5196398164833],
+        "heading": 285.338,
+        "pitch": 0.0344,
+        "vfov": 49.018,
+        "zoom": 1.6830447604664394,
+        "viewSize": [1152,842],
+        "eyeHeight": 1.62,
+        "eyeY": 7.441253503561018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ab812a9f6896461cf71abc25794421f36276fdb2e9bd00a6e8e6734d75caf74",
+          "elevation": 5.821253503561018,
+          "absoluteEye": 7.441253503561018
+        },
+        {
+          "version": "after",
+          "sha256": "92e6b00a3278a41f6de4c15eef384ab22a66ffafa8d1278fa3cd18484b725934",
+          "elevation": 5.821253503561018,
+          "absoluteEye": 7.441253503561018
+        }
+      ]
+    },
+    "streets-qc-north/mtr-berry-bays-4x": {
+      "name": "Milton Road bow windows and side lights",
+      "targets": [
+        "w176640988",
+        "w176640989"
+      ],
+      "role": "support",
+      "context": [
+        "w43666126",
+        "w574888169",
+        "w176640993",
+        "w176640994"
+      ],
+      "cameraBlock": "B239",
+      "status": "Zoom control",
+      "note": "Fourfold control of the tiled bay roof, recessed side entrance and small stair dormer. Same eye as the wider 2017 match. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1167.79,-1907.61],
+        "view": [1157.1817958099246,-1910.5196398164833],
+        "heading": 285.338,
+        "pitch": 0.0344,
+        "vfov": 13.004907787935858,
+        "zoom": 6.732179041865757,
+        "viewSize": [1152,842],
+        "eyeHeight": 1.62,
+        "eyeY": 7.441253503561018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b9d9ddb87fd5eae40c48579472180009d7d56526c362dba6cd67e49fc9d2557",
+          "elevation": 5.821253503561018,
+          "absoluteEye": 7.441253503561018
+        },
+        {
+          "version": "after",
+          "sha256": "aedf5cc800988b56d7ed23ef8708c9f896350ead42c551be3302bb85aad150ab",
+          "elevation": 5.821253503561018,
+          "absoluteEye": 7.441253503561018
+        }
+      ]
+    }
+  }
+}

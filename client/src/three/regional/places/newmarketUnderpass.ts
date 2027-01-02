@@ -25,6 +25,9 @@ import {
 // https://www.geograph.org.uk/photo/7052722
 // https://www.geograph.org.uk/photo/7072165
 const road = 'asphalt:#c6c1b7'
+// North cycle lane seen from the Leper Chapel, 5 January 2026.
+// https://www.geograph.org.uk/photo/8227733
+const cycle = 'asphalt:#a5665c'
 const walk = 'asphalt:#a9a69f'
 const trail = 'asphalt:#aba5a0'
 const shoulder = 'aggregate:#b29979'
@@ -79,7 +82,10 @@ const ribbon: NonNullable<Place['ribbon']> = (k, f, i, section) => {
     outside(k, [point(0, from, y), point(0, to, y), point(1, to, y), point(1, from, y)], finish)
   }
   if (f.tags.highway === 'primary') {
-    band(-half, half, -0.009, road)
+    if (f.id === 'w4188083') {
+      band(-half, -half + 1.25, -0.009, cycle)
+      band(-half + 1.25, half, -0.009, road)
+    } else band(-half, half, -0.009, road)
     band(-half - 0.14, -half, -0.018, kerb)
     band(-half - 2.1, -half - 0.14, -0.02, walk)
     band(-half + 1.25, -half + 1.4, -0.004, white)
@@ -238,7 +244,7 @@ const finishes = [
   'grass:#869354',
   walk,
   kerb,
-  road,
+  cycle,
   white,
   road,
   road,

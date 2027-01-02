@@ -1,0 +1,49 @@
+{
+  "id": "ref-3d58e6ed1d910a57",
+  "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d58e6ed1d910a573f410e4a4ed2ea6ca8d2bd8ef07926c1c01c14880cec0c07",
+  "width": 216,
+  "height": 167,
+  "views": {
+    "streets-qe-south/brq-return": {
+      "name": "Ramsey House from the Barton Road corner",
+      "targets": [
+        "w174922648"
+      ],
+      "context": [
+        "w3997854",
+        "w44960951"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Top photograph, row 1 of the Millington Road survey. The fence corner, high north stack and dormer line locate this oblique approach. Estimated lens and eye. Source credit South Newnham Neighbourhood Plan, Street Appraisal Area B, page 13. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-685.3,820.25],
+        "view": [-676.1272559572611,826.3213068384326],
+        "heading": 123.5,
+        "pitch": 0.146,
+        "vfov": 38.9,
+        "zoom": 2.1728889023510756,
+        "viewSize": [1008,779],
+        "eyeHeight": 1.62,
+        "eyeY": 6.565154174864292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa2cec22e1aafe1c359f41567c782ece8aa2fe33ca8f69459960b7011829aa55",
+          "elevation": 4.9451541748642915,
+          "absoluteEye": 6.565154174864292
+        },
+        {
+          "version": "after",
+          "sha256": "74d21f2b3f5dce9107db3fce5cc1d19f9fd086c389704aa388404972eb3e6773",
+          "elevation": 4.9451541748642915,
+          "absoluteEye": 6.565154174864292
+        }
+      ]
+    }
+  }
+}

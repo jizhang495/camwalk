@@ -1,0 +1,60 @@
+{
+  "id": "commons-143467770",
+  "url": "https://commons.wikimedia.org/wiki/File:Queen_Edith%27s_Way,_%27an_exclusive_development%27_-_geograph.org.uk_-_6056882.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6056882"
+  ],
+  "page": 143467770,
+  "photographer": "John Sutton",
+  "date": "2019-02-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "13a7be3e94e155e67351c5db5f182324d5d1398dee01389cf8af17b6f2c07966",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Queen_Edith%27s_Way%2C_%27an_exclusive_development%27_-_geograph.org.uk_-_6056882.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "streets-re-south/mws-alfred-build": {
+      "name": "Alfred Close gables from across Queen Edith’s Way",
+      "targets": [
+        "w723653652",
+        "w997208006",
+        "w997208007",
+        "w997208008"
+      ],
+      "role": "support",
+      "context": [
+        "w802704970",
+        "w997208012"
+      ],
+      "status": "Detail control",
+      "note": "Control beyond the playable edge. This 2019 photograph predates completion. Use only for the street edge, established trees and gable alignment. The January 2020 view takes priority for paving, openings, garages and planting. Temporary construction signs, scaffolds and cabins omitted. Source credit John Sutton, Queen Edith's Way, 'an exclusive development', Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1833.75,2798.29],
+        "view": [1832.9367212031686,2787.320105852898],
+        "heading": 355.76,
+        "pitch": 0.1225,
+        "vfov": 54.48,
+        "zoom": 1.4904964285529974,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 9.166921552419662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "541312f3cd38ea61f8192d02d81d8f5c6ec179947cb17a515d9edb8a03421754",
+          "elevation": 7.546921552419663,
+          "absoluteEye": 9.166921552419662
+        },
+        {
+          "version": "after",
+          "sha256": "11ec4755ff498aa7aba26f27d6235f1f1879bb1416f20f07fd3af3eba3ed8925",
+          "elevation": 7.546921552419663,
+          "absoluteEye": 9.166921552419662
+        }
+      ]
+    }
+  }
+}

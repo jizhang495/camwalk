@@ -1,0 +1,60 @@
+{
+  "id": "geograph-4831268",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_-_geograph.org.uk_-_4831268.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4831268"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-02-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6ca43190fb8604933cafb9d26fd6193e8a26873eb752bf897a8bb0e72ea45a4d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Milton_Road_-_geograph.org.uk_-_4831268.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-rc-milton/mrc-birch": {
+      "name": "Milton Road towards Birch Close from the east pavement",
+      "targets": [
+        "w574888169",
+        "w53162390",
+        "w1286692898"
+      ],
+      "context": [
+        "w4047749",
+        "w176640986",
+        "w877217063",
+        "w28410582"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "Align the end of Berrylands and the Birch Close row, using the 5.2 mm PowerShot frame. The 2016 view gives the corridor and garden context. The tree line, parking and track layout predate the Greater Cambridge Partnership reconstruction. Source credit Hugh Venables · Milton Road · Geograph 4831268 / Wikimedia Commons · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1227.36,-1968.83],
+        "view": [1231.656275105476,-1978.956303383667],
+        "heading": 22.99,
+        "pitch": 0.025,
+        "vfov": 56.4,
+        "zoom": 1.431058784881836,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.428000893592839
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e59f035f9ad72f0b5d9e3421c8d0a251eae88910f0531e059d37b9ce78d3e24",
+          "elevation": 5.808000893592839,
+          "absoluteEye": 7.428000893592839
+        },
+        {
+          "version": "after",
+          "sha256": "f3c9ee46ddb5a200c253a40d56877abb9d56f3cc4fc3fae494d21345619fb073",
+          "elevation": 5.808000893592839,
+          "absoluteEye": 7.428000893592839
+        }
+      ]
+    }
+  }
+}

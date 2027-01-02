@@ -1,0 +1,56 @@
+{
+  "id": "geograph-4965803",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Business_Park_-_geograph.org.uk_-_4965803.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4965803"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bfc8c4e2baf18a30ee6107c117b65edc6da78044e61894d3659e43994dcd7cba",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-rc-milton/mrp-name": {
+      "name": "Cambridge Business Park entrance wall",
+      "targets": [
+        "w70520874",
+        "w1251694642"
+      ],
+      "context": [
+        "w366933816",
+        "w62319117"
+      ],
+      "cameraBlock": "B126",
+      "fit": "estimated",
+      "note": "N Chadwick on 20 February 2016. Fit the corner and six pale panels behind the metallic lettering. The planting and signal equipment may have changed since. Source credit N Chadwick · Cambridge Business Park · Geograph 4965803 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2188.756,-2929.763],
+        "view": [2199.604538969951,-2927.9438787238196],
+        "heading": 99.519,
+        "pitch": 0.0019,
+        "vfov": 39.04,
+        "zoom": 2.164463141464355,
+        "viewSize": [1100,732],
+        "eyeHeight": 1.979036222823833,
+        "eyeY": 5.396
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e411b930c3829b47cb9add05198f2ffc44f3edc230ca376d72bb07d92ee3928e",
+          "elevation": 3.416963777176167,
+          "absoluteEye": 5.396
+        },
+        {
+          "version": "after",
+          "sha256": "c8d6cc0ccf9dbadf2cdf7e46c00e4ea0242bf33d788ebd857ee67b97672269fc",
+          "elevation": 3.416963777176167,
+          "absoluteEye": 5.396
+        }
+      ]
+    }
+  }
+}

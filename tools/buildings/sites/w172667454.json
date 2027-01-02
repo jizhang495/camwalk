@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7649535",
+      "photographer": "John Sutton",
+      "date": "2023-11-12",
+      "description": "Completed pale-brick flats with open forecourt, two post boxes and two wall units on the flank. Supersedes the scaffold photographs of October 2022 and March 2023."
+    }
+  ],
+  "issues": [
+    "Keep the original shared roof and north rooflight. Use the open forecourt in the completed view. Vehicle and bin locations vary. The entrances remain private."
+  ],
+  "photoViews": [
+    "geograph-7649535#streets-re-south/mwn-gables"
+  ]
+}

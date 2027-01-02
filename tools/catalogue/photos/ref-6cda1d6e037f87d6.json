@@ -1,0 +1,48 @@
+{
+  "id": "ref-6cda1d6e037f87d6",
+  "url": "https://images.cdn.inapub.co.uk/photos/4114d326-79c6-447e-bb74-2fd207222bf4.jpg?width=500",
+  "aliases": [
+    "https://www.therockcambridge.co.uk/gallery"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "beeb59e5270a9b69bb350750923186df64b0c7d8874cac23875d2f762c83bf51",
+  "width": 500,
+  "height": 334,
+  "views": {
+    "streets-qd-east/crq-rock-east": {
+      "name": "Three gables and the patio from the east",
+      "targets": [
+        "w172294607"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "An oblique fit to the terrace rail, windows, roof peaks and tree. The pub gallery shows the navy finish, red benches, and fish and chip shop next door. The station and lens are estimates. Source credit The Rock, Cambridge, operator gallery. Photographer uncredited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2012.675,1816.825],
+        "view": [2003.528834264672,1822.9362725632157],
+        "heading": 236.25,
+        "pitch": 0.1513,
+        "vfov": 38.66586,
+        "zoom": 2.1871114419263495,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.62,
+        "eyeY": 5.633913207948204
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ae83bcf0fc64bab1526f0ececf253b6f64ee2c8609e3729e7926f8067b8620c7",
+          "elevation": 4.013913207948204,
+          "absoluteEye": 5.633913207948204
+        },
+        {
+          "version": "after",
+          "sha256": "b9c708d3968a10d15e4532466c2ae5d974ccf075ca052be5aae4234a0589c959",
+          "elevation": 4.013913207948204,
+          "absoluteEye": 5.633913207948204
+        }
+      ]
+    }
+  }
+}

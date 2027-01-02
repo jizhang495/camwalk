@@ -1,0 +1,55 @@
+{
+  "id": "commons-134850952",
+  "url": "https://commons.wikimedia.org/wiki/File:Switching_the_lights_on_Madingley_Road_-_geograph.org.uk_-_5158451.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5158451"
+  ],
+  "page": 134850952,
+  "photographer": "Hugh Venables",
+  "date": "2016-09-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d6207d83584c29ecc1a39af0976eb7301c13ac5b47c04d2ee4a4d4aa9d2e1737",
+  "width": 1200,
+  "height": 1600,
+  "views": {
+    "streets-qb-madingley/chu-lamp": {
+      "name": "Madingley Road · looking across to the flats by Storey’s Way",
+      "targets": [
+        "w33721886"
+      ],
+      "context": [
+        "w148315471"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "Match the end gable, kerbs and cycle track. September 2016 photograph during lamp replacement. Keep the new column and omit the old one, the temporary barriers and the road works. Tree heights estimated from the December 2019 EA return survey. Source credit Hugh Venables · Switching the lights on Madingley Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-858.5,-813.38],
+        "view": [-864.9205123155912,-822.3117983410589],
+        "heading": 324.29,
+        "pitch": 0.1023,
+        "vfov": 68.912,
+        "zoom": 1.1183065191275583,
+        "viewSize": [810,1080],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.038223529499994
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "27443c4f6e0e325c8fbf4f6281f430ad6cbad9a2ea80ebff4f844d742f364c51",
+          "elevation": 6.418223529499993,
+          "absoluteEye": 8.038223529499994
+        },
+        {
+          "version": "after",
+          "sha256": "d8cf70e9ffc2d5f8ccb593d768010ccd55f332ef5b5a87cab4253a6f47120518",
+          "elevation": 6.418223529499993,
+          "absoluteEye": 8.038223529499994
+        }
+      ]
+    }
+  }
+}

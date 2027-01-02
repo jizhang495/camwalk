@@ -1,0 +1,125 @@
+{
+  "id": "commons-188153071",
+  "url": "https://commons.wikimedia.org/wiki/File:Building_new_homes_in_East_Barnwell_-_geograph.org.uk_-_8264198.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8264198"
+  ],
+  "page": 188153071,
+  "photographer": "John Sutton",
+  "date": "2026-03-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e3a5ec8d0c41518f10a0d41207b4e27148f6fef963bb49828c8c779c8f5beafa",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Building_new_homes_in_East_Barnwell_-_geograph.org.uk_-_8264198.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-rd-east/nre-island": {
+      "name": "Newmarket Road and Barnwell Road roundabout looking west-southwest",
+      "targets": [
+        "w31159794",
+        "w834731383",
+        "w83632359",
+        "w1054288217",
+        "w83632379",
+        "w83632367",
+        "w1474576002",
+        "w3702190",
+        "w387182347",
+        "w1474576001"
+      ],
+      "context": [
+        "w973535428",
+        "w1037776615",
+        "w1059876823",
+        "w973535430",
+        "w4188084",
+        "w31278732"
+      ],
+      "cameraBlock": "B402",
+      "fit": "estimated",
+      "note": "March 2026 approach beside the shared path at the restaurant. Estimate fitted to the planted island, east splitter and far pavement. The reference includes construction to the southwest beyond the current playable edge. Source credit John Sutton · Building new homes in East Barnwell - geograph.org.uk - 8264198 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3143.62,-941.3],
+        "view": [3133.7845612989704,-936.3741350446553],
+        "heading": 243.397,
+        "pitch": 0.07771,
+        "rollDeg": 0.267,
+        "vfov": 37.867,
+        "zoom": 2.236910057733388,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.470000495910647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5110bd521b40dadde4e057ddc3e48d1e27680cf0a136131aaedaeb3d4ea4434a",
+          "elevation": 8.850000495910646,
+          "absoluteEye": 10.470000495910647
+        },
+        {
+          "version": "after",
+          "sha256": "24924a6fc67f0d2e47fac8f8fc95f77865ca677fb6673c73bc3897b55aed58f8",
+          "elevation": 8.850000495910646,
+          "absoluteEye": 10.470000495910647
+        }
+      ]
+    },
+    "streets-rd-east/nre-island-4x": {
+      "name": "Newmarket Road centre island and reflector",
+      "targets": [
+        "w31159794",
+        "w834731383",
+        "w83632359",
+        "w1054288217",
+        "w83632379",
+        "w83632367",
+        "w1474576002",
+        "w3702190",
+        "w387182347",
+        "w1474576001"
+      ],
+      "role": "support",
+      "context": [
+        "w973535428",
+        "w1037776615",
+        "w1059876823",
+        "w973535430",
+        "w4188084",
+        "w31278732"
+      ],
+      "cameraBlock": "B402",
+      "status": "Zoom control",
+      "note": "Fourfold control from the same position. Inspect the planted island rim, keep-left sign and low branches. Source credit John Sutton · Building new homes in East Barnwell - geograph.org.uk - 8264198 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3143.62,-941.3],
+        "view": [3133.0048185608043,-938.4159190349504],
+        "heading": 254.8,
+        "pitch": 0.00312,
+        "rollDeg": 0.267,
+        "vfov": 9.806,
+        "zoom": 8.944978687614078,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.470000495910647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18f43a36ffa3f8eaaeeaf488581a1f79e95a746db2dd72b6010c04db9bfc6bac",
+          "elevation": 8.850000495910646,
+          "absoluteEye": 10.470000495910647
+        },
+        {
+          "version": "after",
+          "sha256": "da1a76fb3510075595e3022536b6b9f7c015a4ea9314d9f1d82b0893741d80db",
+          "elevation": 8.850000495910646,
+          "absoluteEye": 10.470000495910647
+        }
+      ]
+    }
+  }
+}

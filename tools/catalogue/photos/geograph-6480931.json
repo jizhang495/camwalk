@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6480931",
+  "url": "https://www.geograph.org.uk/photo/6480931",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/48/09/6480931_c1cf2f8d.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "214de9ef25559870394b71947792c21ec3c175aee0591a36950bb956d5e76fb0",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ra-west/mdr-cedars": {
+      "name": "The paired conifers opposite Transport House",
+      "targets": [
+        "w135602861"
+      ],
+      "context": [
+        "w860345525",
+        "w164365630"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Looking across Madingley Road just east of the Transport House drive, near the service gate. Fit the conifers and pair of roof plates. Position and heading refine the approximate grid direction. Site hoardings and scaffolds are temporary, and the finished car park ramp has different planting. Source credit A building site on Madingley Road, John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2015.68,-1028.62],
+        "view": [-2015.7183971655675,-1039.6199329842357],
+        "heading": 359.8,
+        "pitch": 0.14,
+        "vfov": 49.2,
+        "zoom": 1.675987501437173,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.08143271803856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e5a0d5e45f55d4c0272756614dc2837e428f643d1e104d0fd6c5511c48cb99c",
+          "elevation": 13.461432718038559,
+          "absoluteEye": 15.08143271803856
+        },
+        {
+          "version": "after",
+          "sha256": "3e3dd99f95fd3af0cf9a741c6213de5e39ab583f40c7c1444e5be51c7303975e",
+          "elevation": 13.461432718038559,
+          "absoluteEye": 15.08143271803856
+        }
+      ]
+    }
+  }
+}

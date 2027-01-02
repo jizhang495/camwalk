@@ -11,6 +11,7 @@ import { fenCausewayBridge } from './fenCausewayBridge'
 import { brasleyAbutments, brasleyParapet, meadowsBridge } from './grantchesterBridges'
 import { greenDragonBridge } from './greenDragonBridge'
 import { hillsRoadBridge } from './hillsRoadBridge'
+import { huntingdonRail } from './huntingdonBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import { jesusLock } from './jesusLock'
 import { millWayBridge } from './millWayBridge'
@@ -294,13 +295,15 @@ export function bridgeRibbon(
   }
   const gallery = f.id === 'w172186487'
   const carterEast = f.id === 'w3709356' && index === 0
-  // Both Elizabeth Way carriageways are built north to south. Their
-  // adjacent edges form one median between the opposing directions.
-  const median = f.id === 'w23207128' ? 2 : f.id === 'w397798560' ? 1 : 0
+  // At Elizabeth Way and Girton the lanes run in opposite directions
+  // on one deck. Their adjacent edges form the central reservation.
+  const girton = f.id === 'w4162126' || f.id === 'w4195895' || f.id === 'w791135413'
+  const median =
+    f.id === 'w23207128' || f.id === 'w4162126' ? 2 : f.id === 'w397798560' || f.id === 'w4195895' ? 1 : 0
   const road = dashed || median !== 0
   // Magdalene Bridge has the dark asphalt of Bridge Street.
   const surface =
-    road && !deck[0]?.centre
+    road && (!deck[0]?.centre || girton)
       ? median === 1
         ? 'asphalt:#8d8b87'
         : 'asphalt:#93918d'
@@ -344,7 +347,19 @@ export function bridgeRibbon(
       // Seal the exposed lip at each dry approach without adding a
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
-      if (tie & 2) quad(k, d, c, s, t, surface)
+      if (tie & 2) {
+        quad(k, d, c, s, t, surface)
+        if (f.id === 'w4162061' || f.id === 'w34158503') {
+          // Feather the 71 mm lip of both ways into Madingley Road's
+          // camber. Keep the bevel shorter than the walking radius.
+          const toe = ([x, y, z]: Point): Point => [x + 0.24, y - 0.1, z + 0.067]
+          quad(k, d, c, toe(c), toe(d), surface)
+        }
+        if (girton) {
+          const toe = ([x, y, z]: Point): Point => [x + 0.19, y - 0.14, z + 0.16]
+          quad(k, d, c, toe(c), toe(d), surface)
+        }
+      }
       if (!fen && !ramp && f.id !== 'w4159691' && f.id !== 'w4008103' && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
@@ -352,13 +367,19 @@ export function bridgeRibbon(
           strip === deck.at(-1) && (f.tags.highway === 'steps' ? index === 0 : !regionalDeck(f, index + 1))
         const rail = f.id === 'w4079962' ? brasleyParapet : ironRails.has(f.id) ? ironParapet : parapet
         if (rails & 1) rail(k, a, d, cap)
-        if (rails & 2 && !brickParapet) rail(k, b, c, cap)
+        if (rails & 2 && girton) huntingdonRail(k, strip, cap, f.id === 'w4162126')
+        else if (rails & 2 && !brickParapet) rail(k, b, c, cap)
         if (rails & 4) parapet(k, b, a, false)
       }
       // A residential carriageway between separately mapped paths can
       // have kerbs and channels without a dashed centre line.
       if (road || centre) {
-        const path = f.id === 'w4079962' ? walkFinish(f.id, index, 1) : undefined
+        const path =
+          f.id === 'w4079962'
+            ? walkFinish(f.id, index, 1)
+            : f.id === 'w4162061' || girton
+              ? 'asphalt:#b1ada3'
+              : undefined
         const left = verge(k, a, b, c, d, walks & 1 ? footWidth(f) : 0, median === 1, path)
         const right = verge(k, c, d, a, b, walks & 2 ? footWidth(f) : 0, median === 2, path)
         if (!road || f.tags.lane_markings === 'no') continue

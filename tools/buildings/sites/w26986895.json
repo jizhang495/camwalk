@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_6828561.jpg",
+      "description": "David Howard, 2 May 2021, Geograph 6828561 (CC BY-SA 2.0). The far right of the photograph shows the continuation of the roof and brickwork beneath a tree."
+    }
+  ],
+  "issues": [
+    "The upper brickwork and roof continue behind the tree. The window pattern, door, roof level, garden and rear wing are estimated from the neighbouring house and the mapped outline. The pavement in the picture predates the new cycle track."
+  ],
+  "photoViews": [
+    "commons-153733788#streets-rc-milton/mrs-stock"
+  ]
+}

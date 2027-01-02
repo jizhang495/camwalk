@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://arera.org.uk/the-bid-for-new-zebra-crossing-is-simply-the-latest-effort-to-get-safety-improved-on-arbury-road-east/",
+      "description": "The Cambridge Independent photograph reproduced by Arbury Road East Residents’ Association. Looking towards Milton Road past timbered gables to a row with pale end brickwork, slate, rooflights and grouped chimney pots. The report is from August 2021. The photograph is undated."
+    },
+    {
+      "url": "https://arera.org.uk/wp-content/uploads/2025/06/MRA-RPS-190625.pdf#page=2",
+      "description": "WSP general arrangement, sheet 1, February 2025. The plot divisions and the kerb through the wider part of Arbury Road inform the setting."
+    }
+  ],
+  "issues": [
+    "The original row lacked the projecting bays, garden edges and grouped chimney pots. Its five divisions and rear wings are inferred from the plot lines and surface heights. Traffic hides the lower openings. The door colours, bays and garden edges are estimates.",
+    "These are private houses. The neighbouring timbered pair w170756186 and w176654192 is part of the same view. The permit scheme postdates the traffic photograph."
+  ],
+  "photoViews": [
+    "ref-3e4336f94447093d#streets-rb-arbury/are-academy"
+  ]
+}

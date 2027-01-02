@@ -1,8 +1,14 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Girton Service Station",
-      "address": "Huntingdon Road, Girton, Cambridge",
+      "address": "13 Huntingdon Road, Girton, Cambridge CB3 0LQ",
       "source": "https://www.geograph.org.uk/photo/3536623",
       "windows": "Photographed on 29 June 2013: a white canopy with a green band on four clad columns, pumps on their long sides, a white fascia with a thin red line, shop windows under a white awning, and red-brown brick piers."
     },
@@ -10,13 +16,34 @@
       "name": "Car wash and price sign",
       "source": "https://www.geograph.org.uk/photo/1849525",
       "windows": "Photographed on 9 May 2010: an open wash bay beside a brick room with two small high windows, a door and poster frames, below a green band with a yellow line. The price sign stands by the hedge at the south-east end."
+    },
+    {
+      "name": "Roadside pylon",
+      "source": "https://www.geograph.org.uk/photo/1849562",
+      "windows": "The 9 May 2010 close view shows the slightly rounded crown, panel joints, projecting sunburst and dark green price inset. Two poster cases stand against the hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://ratings.food.gov.uk/business/1433814/bp-garage-londis-girton",
+      "description": "The Food Standards Agency inspection of 11 January 2026 identifies BP Garage (Londis) at 13 Huntingdon Road, superseding the SPAR signage in the older views."
+    },
+    {
+      "url": "https://www.haywards.co.uk/coffee.html",
+      "description": "Haywards of Cambridge places its motorcycle workshop behind the BP station and identifies the Londis Foodmart and Costa Express."
     }
   ],
   "issues": [
     "The canopy outline comes from OpenStreetMap way 171753913 and its 5.2 m height from open lidar with no established flight date. The clear height below it is estimated.",
-    "The shop has traded under other names since the photographs. Its sign only reads SHOP, and fuel brand marks and prices are left out.",
-    "The board by the hedge named the motorcycle business behind in 2010. The board and the workshop only read MOTORCYCLES here, without its name.",
-    "Pumps, goods, rear doors, the inside of the wash bay and the position of the price sign are estimated."
+    "The green fascia stripe, sign layouts and return of the roadside hedge are estimates. The price board uses the earlier outline with updated shop and coffee names, simplified posters and dashes in place of changing prices. The temporary works shown in 2013 are omitted.",
+    "The Haywards board follows the 2010 view. Its current position and the dimensions of the forecourt displays are uncertain.",
+    "The sliding doors stay closed. The shelf layout, stock, till, coffee machine and chiller are inferred behind the glass. The rear rooms are omitted. Pumps and rear doors are estimates. The wash bay follows the older photographs and its current equipment is unknown."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "geograph-1849525#streets-qc-north/gtr-wash",
+    "geograph-1849562#streets-qc-north/gtr-pylon",
+    "geograph-3536623#streets-qc-north/gtr-forecourt",
+    "geograph-3536623#streets-qc-north/gtr-zoom"
+  ]
 }

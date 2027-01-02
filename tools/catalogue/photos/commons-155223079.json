@@ -48,6 +48,57 @@
           "when": "2026-12-27T18:46:53.033Z"
         }
       ]
+    },
+    "streets-qa-huntingdon/nwh-mouth": {
+      "name": "Huntingdon Road at Girton Road facing southeast towards the shelter",
+      "targets": [
+        "w1458612065",
+        "w4076067",
+        "w10566429",
+        "w1037522444"
+      ],
+      "context": [
+        "n533795999",
+        "w67028487"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "David Howard, 12 September 2021, looking across Girton Road from beside the shared path. Fit to the Give Way, shelter, road axis and distant pale gable. Later Cambridgeshire highways works on the junction and the separate Girton Road crossing change the cycle entry. Prefer the December 2026 mapped bend for the current route. Source credit David Howard · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2073.455,
+          -2432.408
+        ],
+        "view": [
+          -2068.7367135325653,
+          -2422.4713117785036
+        ],
+        "heading": 154.6,
+        "pitch": -0.004,
+        "vfov": 40.5,
+        "zoom": 2.0799308130606713,
+        "viewSize": [
+          1120,
+          747
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.545717476964
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0061b8f8b31d0bf8da2067af1bad8a4432a0359e72b7cf874a29a6b30aff4879",
+          "elevation": 18.925717476964,
+          "absoluteEye": 20.545717476964
+        },
+        {
+          "version": "after",
+          "sha256": "edda786d4e8bda720466d7cc51ff3394e368fab215f161c6da286929c1eccce1",
+          "elevation": 18.925717476964,
+          "absoluteEye": 20.545717476964
+        }
+      ]
     }
   }
 }

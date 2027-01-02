@@ -1,0 +1,60 @@
+{
+  "id": "geograph-6659050",
+  "url": "https://www.geograph.org.uk/photo/6659050",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Gilbert_Close_-_geograph.org.uk_-_6659050.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-09-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5eed483d13d73269b319eaa124f7e054b3f8215221ab2f7aa9985cf9ef3a5623",
+  "download": "https://s0.geograph.org.uk/geophotos/06/65/90/6659050_ad039e0a.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-ra-west/hhr-gilbert": {
+      "name": "Junction of Gilbert Close and Histon Road",
+      "targets": [
+        "w4076002",
+        "w121176527",
+        "w175730272"
+      ],
+      "context": [
+        "w44143179",
+        "w175730282",
+        "w175730268",
+        "w163147177"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Elevated view. Fit the street corners, white stair glazing and offset ends of the buff and cream blocks. Before the 2021 treatment of the main road. Do not assume the signs and parked cars remain. Source credit N Chadwick · Gilbert Close · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-362.88,-2119.08],
+        "view": [-351.89294558895546,-2118.546487705158],
+        "heading": 92.78,
+        "pitch": -0.07422,
+        "vfov": 43.48,
+        "zoom": 1.9242960318508342,
+        "viewSize": [1280,856],
+        "eyeHeight": 2.456380479335783,
+        "eyeY": 11.99
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75904ac5c41bf3b75b50a22fe45ea5f8aad3a80f22e0ebd21a43012bde5ed32b",
+          "elevation": 9.533619520664217,
+          "absoluteEye": 11.99
+        },
+        {
+          "version": "after",
+          "sha256": "d0ed27211a69daccc769b5102341763aa0d957becafa59632f7239f4e5aa686f",
+          "elevation": 9.533619520664217,
+          "absoluteEye": 11.99
+        }
+      ]
+    }
+  }
+}

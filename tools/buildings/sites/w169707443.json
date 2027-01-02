@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "589 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+      "windows": "A cream bungalow with two wide white casements, red ridge tiles over slate and a short buff chimney. The red garden wall stops before the left-hand driveway."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 roof survey confirms the low hip. The side entrance, chimney position and planting are estimates. The higher roofs beyond the right-hand tree belong to another property."
+  ],
+  "photoViews": [
+    "commons-138108952#streets-qd-east/abq-bungalows"
+  ]
+}

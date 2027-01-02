@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Orangery · Long Road entrance",
+      "source": "https://www.nparchitects.co.uk/portfolios/long-road/",
+      "windows": "The higher wing has glazing wrapping around its outer corner. Dark frames, narrow full-height lights and glazed balcony ends break up the lower brick wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Orangery_-_geograph.org.uk_-_644073.jpg",
+      "date": "2007-12-27",
+      "photographer": "Sebastian Ballard",
+      "description": "Geograph 644073, CC BY-SA 2.0. The view shows the slate carport, retained garden wall, metal gate and stepped blocks behind."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/long-road/",
+      "description": "NP Architects, Long Road. The scheme steps up to four storeys, with buff brickwork and cantilevered balconies. The address on this page differs from later listings."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/6032641/",
+      "description": "Residential listing for The Orangery on Long Road, describing the gated entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite surface and terrain models, TL4055. The roof steps from about 11.5 m down to 8.6 m and 5.8 m. The carport ridge is about 3.9 m."
+    }
+  ],
+  "issues": [
+    "The former two-storey block had uniform grid windows and an open lawn. The upper levels, glass balconies, carport, wall and gate are visible in the street photograph.",
+    "The gate corresponds to n11142474097. It stands open to keep w941385313 clear. Its current finish, the carport supports, rear openings and the paving are estimates. The flats stay private."
+  ],
+  "photoViews": [
+    "commons-14553185#streets-re-south/lrw-gates-walk",
+    "commons-14553185#streets-re-south/lrw-orangery"
+  ]
+}

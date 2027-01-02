@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The six original flats have a long, two-storey road elevation. Survey and planning evidence agree on the flat roof. The pale finish and horizontal bands follow the Art Deco description. Individual openings are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33954/152378FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council report 15/2378/FUL, paragraph 1.2. The original 1930s flats have two storeys and a flat roof. The later neighbour has a third level set back from the road."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0012/PC283030.html",
+      "date": "2000-12-28",
+      "description": "Cambridge 2000 identifies Langham House, flats 1–6, and records the later replacement of adjacent garages."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

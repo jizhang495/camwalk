@@ -171,6 +171,20 @@ export function column(k: Kit, tall: number, paint: string) {
   k.box(0, tall + 0.085, 1.22, 0.18, 0.015, 0.5, '#e8e4d2', 0.08)
 }
 
+/** Three white arrows on a blue disc, here as three short bars round the middle. */
+export function miniRoundel(k: Kit) {
+  const grey = 'metal:#8d9292'
+  k.cyl(0, 1.25, 0, 0.038, 0.038, 2.6, grey, 8)
+  k.cyl(0, 2.32, 0.05, 0.3, 0.3, 0.012, 'enamel:#1f58a5', 20, Math.PI / 2)
+  k.cyl(0, 2.32, 0.043, 0.3, 0.3, 0.012, grey, 20, Math.PI / 2)
+  for (let i = 0; i < 3; i++) {
+    const t = Math.PI / 2 + (i * Math.PI * 2) / 3
+    k.at(0.155 * Math.cos(t), 2.32 + 0.155 * Math.sin(t), 0.06, 0, () =>
+      k.box(0, 0, 0, 0.15, 0.045, 0.006, 'enamel:#eceae4', 0, 0, t + Math.PI / 2)
+    )
+  }
+}
+
 /** A painted line to the right of an axis: solid, or dashes with gaps between them. */
 export function stripe(
   k: Kit,

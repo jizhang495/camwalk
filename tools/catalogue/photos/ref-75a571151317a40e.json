@@ -1,0 +1,50 @@
+{
+  "id": "ref-75a571151317a40e",
+  "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/MR01_EDITEDa.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4a2d21937a065318b43f5ef9a80636952acf0107508918ba04014c0d7196c18d",
+  "width": 1920,
+  "height": 1080,
+  "views": {
+    "streets-rc-milton/mrs-westbrook-flat": {
+      "name": "The apartment block at 21–23 Milton Road from the opposite pavement",
+      "targets": [
+        "w485473186"
+      ],
+      "context": [
+        "w37632868",
+        "w439772853",
+        "w176772095"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Look for two deep metal bays under a recessed glazed top floor and a boundary stepped down beneath them. The architecture remains visible across the bypass in the later 2024 scheme photograph. The road predates the rebuild. Project and other photographs at https://www.nparchitects.co.uk/portfolios/21-23-milton-road/ Construction years only. Actual exposure date unknown. Source credit Nicholas Phillips Architects Ltd · 21–23 Milton Road, Cambridge (2016–2017 project) · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [560.83,-1256.75],
+        "view": [550.7584833110043,-1261.1731834218444],
+        "heading": 293.71,
+        "pitch": 0.0904,
+        "vfov": 37.27,
+        "zoom": 2.275466962624123,
+        "viewSize": [1152,648],
+        "eyeHeight": 1.62,
+        "eyeY": 5.232470211237668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c32ff68646f03ef8a484936a155f9a8eb410d0680dc769037b76fdea752e3e7b",
+          "elevation": 3.6124702112376683,
+          "absoluteEye": 5.232470211237668
+        },
+        {
+          "version": "after",
+          "sha256": "05dd6d2e33aba276b5f9d5aaa4d1236f045310514da3a53a0fba1ae7090d9f44",
+          "elevation": 3.6124702112376683,
+          "absoluteEye": 5.232470211237668
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-a20cb830e380283b",
+  "url": "https://www.hockeys.co.uk/properties/sale/uncategorized/cambridge/albemarle-way-cambridge-cb4/",
+  "aliases": [
+    "https://tpjcdn.co.uk/wp-hockeys.iomart.thepropertyjungle.com/resize/9771933d-64d8-485f-9c9d-9f6e87d6856a/0/0.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "debd256adf7937ad5674e3c8ec3a0f46945844b15a3576519afc3594fa982d2d",
+  "width": 2000,
+  "height": 1333,
+  "views": {
+    "streets-rb-arbury/arw-court": {
+      "name": "Albemarle Way across the green towards 19–24",
+      "targets": [
+        "w881965827"
+      ],
+      "cameraBlock": "B081",
+      "fit": "estimated",
+      "note": "The listing was posted 11 September 2026, with no photograph date supplied. Fit the two cut-away gables around the 19–24 address plate and footway w881965796. The roofline, four window levels, cream balcony panels and perforated low walls are the key evidence. Source credit Hockeys · Albemarle Way, Cambridge · exterior, first photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [416.38949,-2820.0307],
+        "view": [420.4587645438454,-2809.8110618123333],
+        "heading": 158.28845,
+        "pitch": 0.10967,
+        "vfov": 44.57611,
+        "zoom": 1.872048101879158,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.120833990014496
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "91248f39331cd0c550bb51a28343fb609b5bc0d9e7be747df5c87ffdabd8426e",
+          "elevation": 7.500833990014495,
+          "absoluteEye": 9.120833990014496
+        },
+        {
+          "version": "after",
+          "sha256": "1fbdcad9affcb1de12e2124b527e2d5877ecd32339fdc2401452a7b98fb0036e",
+          "elevation": 7.500833990014495,
+          "absoluteEye": 9.120833990014496
+        }
+      ]
+    }
+  }
+}

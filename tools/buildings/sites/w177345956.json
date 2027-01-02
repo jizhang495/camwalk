@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5693007",
+      "photographer": "John Sutton",
+      "date": "2018-02-27",
+      "description": "Looking north along the west verge. White-framed tall bays, brick corners, low walling and timber panels. The trees obscure parts of the row."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/b41c1a0c-d351-4058-98ec-eb975f338fd6/1505769d2f40eab462eb452ba42f0f76/BROCHURE_CAH250303.pdf#page=1",
+      "description": "Carter Jonas CAH250303 on Mowbray Road. Two-storey bays, red brick and roughcast, a round arch, gravel and a side garage. Architectural comparison only."
+    }
+  ],
+  "issues": [
+    "The height grid shows a flat patch at ridge level on the rear slope of the wider half. Modelled as a box dormer. The garage and entrance detailing are estimates."
+  ]
+}

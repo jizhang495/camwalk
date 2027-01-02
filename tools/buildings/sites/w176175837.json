@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The northern half of the fourth pair falls behind the 2022 camera. The EA surface and footprint repeat the twin projections. Glazing, porch and hedge follow the group."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5339771",
+      "photographer": "N Chadwick",
+      "date": "2016-10-27",
+      "description": "Earlier autumn view towards Aingers Lane with clipped hedges, tiled roofs and the tall buff gable beyond."
+    }
+  ]
+}

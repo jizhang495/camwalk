@@ -1,0 +1,55 @@
+{
+  "id": "geograph-372585",
+  "url": "https://www.geograph.org.uk/photo/372585",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/37/25/372585_3f0633ce.jpg"
+  ],
+  "photographer": "Mark Hurn",
+  "date": "2007-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "654735d116e0f3d3e67e1e41dae983cd4e28e40a900c8cefe68f336b2e3dbf74",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ra-west/mdr-drive": {
+      "name": "Observatory Drive along the entrance avenue",
+      "targets": [
+        "w4195852"
+      ],
+      "context": [
+        "w44143174",
+        "w23439371"
+      ],
+      "cameraBlock": "G052",
+      "fit": "estimated",
+      "note": "North from the roadside approach. Match the observatory door in the gap above the speed stop, the right-hand sign and near hedges. The 2007 photograph documents a rising kerb also recorded in the current map. Detailed setbacks and present signage are estimates. Keep the walking route open. Source credit Cambridge Observatory Driveway, Mark Hurn, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1515.29,-936.22],
+        "view": [-1515.0250846347737,-947.2168095304623],
+        "heading": 1.38,
+        "pitch": -0.054,
+        "vfov": 44.13,
+        "zoom": 1.8930150415177147,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.801172066926966
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2cf3273ab7f99c059c284d2c4ab0e7dc970685c2f9e3e7cb0cf8a118a47e1c41",
+          "elevation": 13.181172066926965,
+          "absoluteEye": 14.801172066926966
+        },
+        {
+          "version": "after",
+          "sha256": "88e0af2659fef17884265d0837cd7e6c0d28b203d16556cdf2f96981aa4068fe",
+          "elevation": 13.181172066926965,
+          "absoluteEye": 14.801172066926966
+        }
+      ]
+    }
+  }
+}

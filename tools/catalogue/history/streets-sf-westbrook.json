@@ -1,0 +1,18 @@
+{
+  "batch": "streets-sf-westbrook",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "c3a29da467f202f43517e1b393ccbb77b06bd213",
+      "timestamp": "2027-01-02T01:15:32.567Z",
+      "round": "a311e84cb15621db58d17c298f56e061cd78e038d37c7d7b1ed739f580d97592"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "0a0b87fd85c9ac632b76d0e57cdff3291339f81e",
+      "timestamp": "2027-01-02T01:17:02.506Z",
+      "round": "c5ae2e196ead7044e7a470a62faaf782f47f72395b05f15f44037354c1751607"
+    }
+  }
+}

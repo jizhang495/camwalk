@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Citygate, north-west block",
+      "address": "Citygate, Woodhead Drive, Cambridge",
+      "source": "https://www.citystayliving.com/apartments/citygate",
+      "windows": "The operator describes flats with balconies facing the landscaped court. The 2008 Milton Road view shows the neighbouring block in pale brick and green joinery, used to estimate the palette of this much less visible wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 resolves a three-storey range with eaves near 8 m and a roof reaching approximately 11 m. The mapped one-storey tag made a low house interrupt the roofline."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Citygate,_Woodhead_Drive_-_geograph.org.uk_-_823260.jpg",
+      "description": "Keith Edkins, 30 May 2008, CC BY-SA 2.0. The main Citygate block hides most of this range in the street view."
+    }
+  ],
+  "issues": [
+    "The height and hipped roof are survey-led. Openings, balconies and entrance positions are inferred from the development. The flats stay private and the mapped footway between the two blocks remains clear."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

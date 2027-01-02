@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Hedged pair on Milton Road, south-west half",
+      "address": "Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_6835256.jpg",
+      "windows": "Pale roughcast above a bay with a small tiled roof. A climber frames the white first-floor window. The privet at the front partly conceals the lower lights and the side entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5562428.jpg",
+      "description": "David Howard, 5 October 2017, CC BY-SA 2.0. The edge of this pair and its high hedge are visible beyond the neighbouring drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. A main hip rising from roughly 5.3 to 7.7 m, two shared chimney stacks and lower returns."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-july-2024",
+      "description": "The western walking and cycling surfaces were renewed after the photographs. Retain the mapped track and omit temporary works."
+    }
+  ],
+  "issues": [
+    "The previous model had a plain gault façade, central door and empty lawn. A recessed entrance, bowed ground-floor projection, hip roof and tall clipped hedge give the drive its profile.",
+    "The positions of garden boundaries and hidden entrances, rear wings, window depths and planting sizes are estimated. The house stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-153784597#streets-qc-north/mtr-berry-gardens"
+  ]
+}

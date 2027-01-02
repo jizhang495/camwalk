@@ -1,0 +1,18 @@
+{
+  "batch": "streets-qd-east",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "4a4798c7222d4f65b47ff0d72d0632e2716216ba",
+      "timestamp": "2027-01-01T22:42:26.298Z",
+      "round": "c9fb55d9db48f2c10ffe15e846313608df0e3e34e90a0c5574e85c692e708348"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "685da98f498f797ec787bdb185caa22d3571b3dc",
+      "timestamp": "2027-01-01T22:48:06.416Z",
+      "round": "db8b42044233c7242d6d58c36453a123fb97a34eecce082bee6d7b722b6a5c14"
+    }
+  }
+}

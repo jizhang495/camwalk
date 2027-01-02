@@ -1,0 +1,50 @@
+{
+  "id": "geograph-6754034",
+  "url": "https://www.geograph.org.uk/photo/6754034",
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "11188560e96d8662f21f350d1372be8233f5fded99ae347e9588ff9719be506f",
+  "download": "https://s0.geograph.org.uk/geophotos/06/75/40/6754034_f8a28241.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-rd-east/ger-scarsdale": {
+      "name": "Green End Road past Scarsdale Close",
+      "targets": [
+        "w53019315",
+        "w131201727"
+      ],
+      "cameraBlock": "B148",
+      "fit": "estimated",
+      "note": "Match the terrace beyond Scarsdale Close, the young street trees, traffic islands, bus flags and east cycle track. Position and lens estimated. This part of the cycle scheme opened in 2019. The more distant Milton Road junction has since changed. Source credit N Chadwick · Green End Rd · 1 December 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1970.6,-2543.6],
+        "view": [1974.8095177560158,-2533.437325142376],
+        "heading": 157.5,
+        "pitch": -0.01555,
+        "vfov": 26.751,
+        "zoom": 3.227021860671339,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.62,
+        "eyeY": 6.248126503229138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2eae7020193b0011a303870c8fe57a1a1a3187acfa28ae1680c04f0a0ec8534",
+          "elevation": 4.628126503229138,
+          "absoluteEye": 6.248126503229138
+        },
+        {
+          "version": "after",
+          "sha256": "9d3a7a9ea5915cf40105f0c3bcc59c7fcbb10489a3cff639f8f2450544390178",
+          "elevation": 4.628126503229138,
+          "absoluteEye": 6.248126503229138
+        }
+      ]
+    }
+  }
+}

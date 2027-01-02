@@ -1,0 +1,120 @@
+{
+  "id": "commons-171104467",
+  "url": "https://commons.wikimedia.org/wiki/File:The_junction_with_Kings_Hedges_Road_-_geograph.org.uk_-_7980071.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7980071"
+  ],
+  "page": 171104467,
+  "photographer": "Malcolm Neal",
+  "date": "2025-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6eeb0e92cb2d73e9401acec18c6b2ef4ce63e2576f74c73cd14533b04f77e4e5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7b/The_junction_with_Kings_Hedges_Road_-_geograph.org.uk_-_7980071.jpg",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-rc-milton/mrn-cyclops": {
+      "name": "Milton Road cycle junction outside the Golden Hind",
+      "targets": [
+        "w1327899769",
+        "w1327899773",
+        "w1327899765",
+        "w121300423",
+        "w127908731",
+        "w429956067",
+        "w127908732",
+        "w429956185",
+        "w127965068"
+      ],
+      "context": [
+        "w127965084",
+        "w127908735",
+        "w1024609794",
+        "w222346397"
+      ],
+      "cameraBlock": "B102",
+      "fit": "estimated",
+      "note": "February 2025, after the new junction opened. Match the high view from the carriageway looking west towards the King’s Hedges Road crossing, cycle zebra and pub car park. Estimate the eye from both brick gateposts and the crossing islands. The photograph predates the pub’s 2026 refit, so retain the later pub details. Source credit Malcolm Neal · The junction with Kings Hedges Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1932.04,-2633.828],
+        "view": [1921.2589566723816,-2636.0118280078837],
+        "heading": 281.451,
+        "pitch": 0.0235,
+        "vfov": 52.193,
+        "zoom": 1.5665514698035419,
+        "viewSize": [1248,832],
+        "eyeHeight": 3.3951599786281585,
+        "eyeY": 7.963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "05c079c30902e9f7aeff15272aab28fd73d994baaab9b3bf800b0068f84243ae",
+          "elevation": 4.5678400213718415,
+          "absoluteEye": 7.963
+        },
+        {
+          "version": "after",
+          "sha256": "2083d0c36144d723685091d10eacf8f91c441a913d32511b594e1905aa8665c9",
+          "elevation": 4.5678400213718415,
+          "absoluteEye": 7.963
+        }
+      ]
+    },
+    "streets-rc-milton/mrn-cyclops-4x": {
+      "name": "Zebra crossing, forecourt chargers and King’s Hedges houses",
+      "targets": [
+        "w1327899769",
+        "w1327899773",
+        "w1327899765",
+        "w121300423",
+        "w127908731",
+        "w429956067",
+        "w127908732",
+        "w429956185",
+        "w127908733",
+        "w429955834",
+        "w127908734",
+        "w429955868"
+      ],
+      "role": "support",
+      "context": [
+        "w127965084",
+        "w127908735",
+        "w1024609794",
+        "w222346397"
+      ],
+      "cameraBlock": "B102",
+      "status": "Zoom control",
+      "note": "Fourfold control from the same estimated high eye. Check the car park wall and chargers, signals and the cream and brick pairs on the far side. Source credit Malcolm Neal · The junction with Kings Hedges Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1932.04,-2633.828],
+        "view": [1921.2589566723816,-2636.0118280078837],
+        "heading": 281.451,
+        "pitch": 0.0235,
+        "vfov": 13.962771935256272,
+        "zoom": 6.2662058792141675,
+        "viewSize": [1248,832],
+        "eyeHeight": 3.3951599786281585,
+        "eyeY": 7.963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "943f03971b5d9f2cdda75ddfeca454283ad88d7afb6d19d9243fbf98d014a36c",
+          "elevation": 4.5678400213718415,
+          "absoluteEye": 7.963
+        },
+        {
+          "version": "after",
+          "sha256": "5113c4c725cbbaccddf2a8baa50ed2f2ba34bc8ac226452c8cc66c9b99ecce41",
+          "elevation": 4.5678400213718415,
+          "absoluteEye": 7.963
+        }
+      ]
+    }
+  }
+}

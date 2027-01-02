@@ -1,0 +1,62 @@
+{
+  "id": "commons-154304252",
+  "url": "https://commons.wikimedia.org/wiki/File:Newmarket_Rd_-_geograph.org.uk_-_6891199.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6891199"
+  ],
+  "page": 154304252,
+  "photographer": "N Chadwick",
+  "date": "2020-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "666631baa8fb453661c5a04925c13b04892bcc2223ee3ddd4bfe46d854dd998e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/53/Newmarket_Rd_-_geograph.org.uk_-_6891199.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qd-east/abq-east": {
+      "name": "Newmarket Road · the entrance to 617 and Malden Close opposite",
+      "targets": [
+        "w169707438",
+        "w169707440",
+        "w31278731"
+      ],
+      "context": [
+        "w3752189",
+        "w169994348",
+        "w169707454",
+        "w31278732"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "2020 view along Newmarket Road towards Barnwell. Match the broad drive, hedge, verge strips and junction at Malden Close. The geotag is approximate. Camera, grade and lens are estimated from the kerbs and frontages. The road layout notice is temporary. Chartwell House on the right has since been converted. Source credit N Chadwick · Newmarket Rd - geograph.org.uk - 6891199 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2943.91,-936.83],
+        "view": [2954.8611816106336,-935.7948085534964],
+        "heading": 95.4,
+        "pitch": 0.00233,
+        "rollDeg": 0.256,
+        "vfov": 29.97,
+        "zoom": 2.8667051012140528,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.47491043537855
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aacfc283351f3f5a7b8652c7d28118b1a5108a882bb44fc573db2d063fd77cc3",
+          "elevation": 7.8549104353785495,
+          "absoluteEye": 9.47491043537855
+        },
+        {
+          "version": "after",
+          "sha256": "ea49391008a7aa3c4ebd28099e298f4b8eb3af8746ea7166cdcadbad9aa7350b",
+          "elevation": 7.8549104353785495,
+          "absoluteEye": 9.47491043537855
+        }
+      ]
+    }
+  }
+}

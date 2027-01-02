@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Tile-hung end house beside the cycle junction",
+      "address": "353 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Suburban_house_-_Cambridge_-_geograph.org.uk_-_5505720.jpg",
+      "windows": "A single tall stair light breaks the red tile hanging. Two dishes and a service box sit above the side garden. A square bay and covered door face the junction."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 shows a shared hip rising to about eight metres and a much lower flat outbuilding on the neighbouring drive."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-september-2024",
+      "description": "The updated junction includes separate cycling routes and a rain garden at the south-west corner. Planting and kerb positions are estimates within the mapped crossings."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/cyclops-junction-marks-significant-step-forward-for-safer-and-better-journeys",
+      "description": "GCP records the completion of the junction and its two rain gardens in 2024. The road layout supersedes the older photograph."
+    }
+  ],
+  "issues": [
+    "Three false windows on each floor and unbroken grass made the long flank hard to recognise. Model the one stair window, both stacks, stepped fence, gravel entrance, private gate and garden. The side return is much better documented than the front or back.",
+    "The photograph by Mr Ignavy (20 February 2017, CC BY-SA 2.0) predates the new crossings. The present garden boundaries and surviving fittings are uncertain. The house stays private.",
+    "The low white outbuilding lies against w876586032. Its width and depth follow the survey, with joinery estimated from the visible portion. The house at 351 was outside the frame."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-138284276#streets-qc-north/mtr-tiles",
+    "commons-138284276#streets-qc-north/mtr-tiles-4x"
+  ]
+}

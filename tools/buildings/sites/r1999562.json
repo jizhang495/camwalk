@@ -1,6 +1,11 @@
 {
   "frontages": [
     {
+      "name": "Madingley Road approach",
+      "source": "https://commons.wikimedia.org/wiki/File:Winter_sunlight,_Madingley_Road_-_geograph.org.uk_-_7685495.jpg",
+      "windows": "John Sutton, 7 January 2024. Only the upper strip of the brick ranges and the copper roof edge can be seen above the bank in this westward view. A ditch, grass verges and trees separate the court from the street."
+    },
+    {
       "name": "South lawn",
       "source": "https://commons.wikimedia.org/wiki/File:Churchill_College_from_Madingley_Road.jpg",
       "windows": "Photograph of 16 October 2021: brick panels on concrete lips, corner windows in timber and strips of copper."
@@ -12,6 +17,7 @@
     }
   ],
   "issues": [
+    "The street view records the approach only. The December 2019 survey locates the ditch, with its width, bank planting and the trees below the court estimated from the winter photographs.",
     "The order of the panels is a pattern in the manner of the photographs, not a survey of each window.",
     "The east entrance is fitted to the mouth of w148248063 and the covered walk w148247946. The exact width and the positions of the inner passages are estimates.",
     "Environment Agency 1 m lidar of December 2019 gives heights and set-backs. The stair towers are placed from it."

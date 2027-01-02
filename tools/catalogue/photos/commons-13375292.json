@@ -1,0 +1,56 @@
+{
+  "id": "commons-13375292",
+  "url": "https://commons.wikimedia.org/wiki/File:Transport_House,_Madingley_Road_-_geograph.org.uk_-_703838.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/703838"
+  ],
+  "page": 13375292,
+  "photographer": "Keith Edkins",
+  "date": "2008-02-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fac79233e70e7141d45fb0a804c5c737221ee90304bfa0afbcf415ffed0e7c7a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Transport_House%2C_Madingley_Road_-_geograph.org.uk_-_703838.jpg",
+  "width": 640,
+  "height": 465,
+  "views": {
+    "streets-qb-madingley/wmq-transport": {
+      "name": "Madingley Road looking south-west at Transport House",
+      "targets": [
+        "w164365630"
+      ],
+      "context": [
+        "w135602861"
+      ],
+      "cameraBlock": "B357-04",
+      "fit": "estimated",
+      "note": "Matched gable, front eaves and porch from the opposite cycle path. The Geograph camera point and mapped building corners differ by several metres. The 2025 council plan confirms the footprint and access, while planting, signage and railings may have changed. Source credit Keith Edkins · Transport House, Madingley Road · Geograph 703838 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2007.05,-1045.38],
+        "view": [-2014.6288605426778,-1037.407492685821],
+        "heading": 223.55,
+        "pitch": 0.0664,
+        "vfov": 31.84,
+        "zoom": 2.6901579391112755,
+        "viewSize": [1280,930],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.81751775860786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a6d72f441a259b557deeeab02e359d8397565bf65ed03414f9165595b7557bb",
+          "elevation": 13.197517758607859,
+          "absoluteEye": 14.81751775860786
+        },
+        {
+          "version": "after",
+          "sha256": "5de5fab1e333c35278dee3220d82fe74553be40f41dcce9bf0e15d4112a561b1",
+          "elevation": 13.197517758607859,
+          "absoluteEye": 14.81751775860786
+        }
+      ]
+    }
+  }
+}

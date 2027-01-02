@@ -1,0 +1,84 @@
+{
+  "id": "ref-8ab2bb42127b6dc7",
+  "url": "https://www.yourstir.co.uk/pages/old-swiss",
+  "aliases": [
+    "https://www.yourstir.co.uk/cdn/shop/files/20251113-DSC01851_2.png?v=1768220377&width=1200"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b8c3b496b74bd8fdd364abb66b15551f15decc7e81debb72e6da663a1ba72a83",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-qd-east/crq-stir": {
+      "name": "Stir terrace and the three sloping roofs of Old Swiss",
+      "targets": [
+        "w172294733"
+      ],
+      "cameraBlock": "B762",
+      "fit": "estimated",
+      "note": "After Stir opened. Match three roof peaks, five upper windows, brick steps above the shop, west return and kerb. The camera stands clear of the mobile kitchen on the opposite side. Foliage and furniture vary. Source credit Stir Cambridge, Old Swiss location page. Current operator photograph, date unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1782.877,1766.04],
+        "view": [1790.5726520258886,1758.1801692196054],
+        "heading": 44.3953,
+        "pitch": 0.115455,
+        "vfov": 30.6073,
+        "zoom": 2.804173192183323,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.103308201968662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e22b935f79f2377d93005afd1b7cdc45f83c13faa8228e09474496c18fba632e",
+          "elevation": 6.483308201968661,
+          "absoluteEye": 8.103308201968662
+        },
+        {
+          "version": "after",
+          "sha256": "9f43ada4e6401b5627faeb6d9e2369094af8ee23de90f11286f723b32641e5cf",
+          "elevation": 6.483308201968661,
+          "absoluteEye": 8.103308201968662
+        }
+      ]
+    },
+    "streets-qd-east/crq-stir-detail": {
+      "name": "Stir corner and the Old Swiss lettering, close detail",
+      "targets": [
+        "w172294733"
+      ],
+      "role": "support",
+      "cameraBlock": "B762",
+      "status": "Detail control",
+      "note": "Close check of the active café corner and sign at the same position. Source credit Stir Cambridge, Old Swiss location page. Current operator photograph, date unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1782.877,1766.04],
+        "view": [1790.816362509082,1758.4264250874255],
+        "heading": 46.2,
+        "pitch": 0.0391,
+        "vfov": 12.16,
+        "zoom": 7.203857101904483,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.103308201968662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c4f5c320d00c7c1cf208d4fecb1e7aec41835dccf94fb64387bbafda7688e18a",
+          "elevation": 6.483308201968661,
+          "absoluteEye": 8.103308201968662
+        },
+        {
+          "version": "after",
+          "sha256": "cf48488c64f4493234d678eff30def4749a810e16925564faa618a3dff17c03b",
+          "elevation": 6.483308201968661,
+          "absoluteEye": 8.103308201968662
+        }
+      ]
+    }
+  }
+}

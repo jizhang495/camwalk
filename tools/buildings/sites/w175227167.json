@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Barton House",
+      "address": "31 Barton Road, Cambridge",
+      "source": "https://cam-prop.com/project/31-barton-road/",
+      "windows": "Two tiers of sashes in a canted stone bay, with a projecting white gable and paired windows above. A furnished flat is visible through one ground-floor sash."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Newnham,_architectural_variety_-_geograph.org.uk_-_8078141.jpg",
+      "photographer": "John Sutton",
+      "date": "2025-06-21",
+      "description": "After conversion. The pale gable, upper projecting window, dark entrance and iron railings supersede the earlier view. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Barton_Road,_Newnham_-_geograph.org.uk_-_5214503.jpg",
+      "photographer": "JThomas",
+      "date": "2016-05-21",
+      "description": "Earlier view from across the cycle track. Three storeys, tall chimney stacks, cut stone around the bay and a narrow drive beside no. 29. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s44795/181150FUL%20-%20Report.pdf",
+      "description": "Planning report for the flats and rear mews. The passage between the houses remains clear."
+    }
+  ],
+  "issues": [
+    "The original model had two storeys and a flat front. The Environment Agency TL4055 survey predates the new upper bay. Its projection, side and rear windows, railings and garden depths are estimates.",
+    "Camprop describes 11 flats and studios in the converted villa. The rooms remain private and the window furniture is illustrative. Rear mews are outside this frontage study."
+  ],
+  "photoViews": [
+    "commons-123319636#streets-qe-south/brv-east",
+    "commons-135438641#streets-qe-south/brv-barton",
+    "commons-172937437#streets-qe-south/brv-pair",
+    "commons-172937437#streets-qe-south/brv-pair-4x"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "geograph-3185401",
+  "url": "https://www.geograph.org.uk/photo/3185401",
+  "photographer": "Hugh Venables",
+  "date": "2012-10-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3c57d3d84958b6f799f3495e7617a4ea2cfc00023d7b2f8afb08e2f8e2d5e09a",
+  "download": "https://s0.geograph.org.uk/geophotos/03/18/54/3185401_ae0dd8e0.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qa-huntingdon/hbq-approach": {
+      "name": "Approach to the Huntingdon Road dual carriageway",
+      "targets": [
+        "w4162126",
+        "w4195895",
+        "w791135413"
+      ],
+      "context": [
+        "w779123967",
+        "w779123969",
+        "w4195894",
+        "w4195896",
+        "w656852421",
+        "w719356685"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Northwest from the footway on the inbound side. Aim towards the bridge crest and wider median. Historic 2012 layout predates the later path works. The distant bridge approach is the focus. Source credit Hugh Venables · Geograph 3185401 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2672.77,-2932.37],
+        "view": [-2682.932674857624,-2936.579517756016],
+        "heading": 292.5,
+        "pitch": -0.016,
+        "vfov": 33.86,
+        "zoom": 2.5208244274302944,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 12.62358053714092
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a126432f86d1d60fea956eaac2845c4e0faa66de33ed5f9e984bd23d34b8b1a",
+          "elevation": 11.00358053714092,
+          "absoluteEye": 12.62358053714092
+        },
+        {
+          "version": "after",
+          "sha256": "823bb38e4dbb027749e6530ed7411f1710d9a6eb113708fe533958de3f6d9ce4",
+          "elevation": 11.00358053714092,
+          "absoluteEye": 12.62358053714092
+        }
+      ]
+    }
+  }
+}

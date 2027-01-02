@@ -30,7 +30,7 @@ export const perimeter = cityBoundary.flatMap((a, i) => {
   })
 })
 
-type Stop = 'centre' | 'crossing' | 'pavement' | 'verge' | 'green' | 'field' | 'covered'
+type Stop = 'street' | 'pavement' | 'verge' | 'green' | 'field' | 'covered'
 
 // These are cues for the extent of the playable streets, not surveyed
 // street furniture. Classify at painting time only for resident edge tiles.
@@ -42,7 +42,7 @@ function sections([a, b]: Edge, cells: Iterable<Context>, draw: (x: number, d: n
   const dx = b[0] - a[0],
     dz = b[1] - a[1],
     d = length(a, b)
-  const ways: { p: Vec2; q: Vec2; half: number; cuts: boolean; centre: boolean }[] = []
+  const ways: { p: Vec2; q: Vec2; half: number; cuts: boolean }[] = []
   const lawns: Feature[] = []
   for (const c of cells) {
     if (c.right < left || c.left > right || c.forward < back || c.back > forward) continue
@@ -59,16 +59,7 @@ function sections([a, b]: Edge, cells: Iterable<Context>, draw: (x: number, d: n
         continue
       const cross = Math.abs(dx * (q[1] - p[1]) - dz * (q[0] - p[0]))
       const cuts = cross > d * length(p, q) * 0.28
-      // The approved outline sometimes runs down a two-way street, e.g.
-      // Trumpington High Street. Keep the lane markings visible on these
-      // stretches. A central reservation between divided roads is different.
-      const centre =
-        !cuts &&
-        /^(primary|secondary|tertiary)$/.test(f.tags.highway) &&
-        f.tags.oneway !== 'yes' &&
-        f.tags.junction !== 'roundabout' &&
-        f.tags.lane_markings !== 'no'
-      ways.push({ p, q, half: roadWidth(f) / 2, cuts, centre })
+      ways.push({ p, q, half: roadWidth(f) / 2, cuts })
     }
     for (const g of c.grass) if (g.tags.leisure || g.tags.landuse === 'grass') lawns.push(g)
   }
@@ -78,20 +69,18 @@ function sections([a, b]: Edge, cells: Iterable<Context>, draw: (x: number, d: n
     // Building shells, fenced railway land and the Cam already stop a
     // walker. A bridge across the water remains an ordinary road here.
     if (!streetClear(x, z, 0)) return 'covered'
-    let crossing = false,
-      verge = false,
+    let verge = false,
       pavement = false
-    for (const { p, q, half, cuts, centre } of ways) {
+    for (const { p, q, half, cuts } of ways) {
       const dist = nearest(x, z, p, q)
-      // Give the through road priority over a driveway ending at its axis.
-      if (centre && dist < 0.8 ** 2) return 'centre'
-      if (cuts && dist < (half + 0.33) ** 2) crossing = true
+      // The map edge can cut a cycle track or run along a traffic lane.
+      // Keep the whole surfaced width free, including a small kerb margin.
+      if (dist < (half + 0.33) ** 2) return 'street'
       if (dist < (half + 2.15) ** 2) {
         verge = true
         if (!cuts && half >= 2.3 && half < 5) pavement = true
       }
     }
-    if (crossing) return 'crossing'
     if (pavement) return 'pavement'
     if (verge) return 'verge'
     return lawns.some((g) => occupies(x, z, g)) ? 'green' : 'field'
@@ -110,25 +99,6 @@ function sections([a, b]: Edge, cells: Iterable<Context>, draw: (x: number, d: n
 }
 
 const iron = 'metal:#323735'
-function bollards(k: Kit, d: number) {
-  const bays = Math.ceil(d / 1.77),
-    step = d / bays
-  for (let i = 0; i <= bays; i++) {
-    const x = step * i
-    k.cyl(x, 0.477, 0, 0.074, 0.093, 1.079, iron, 12)
-    k.cyl(x, 0.088, 0, 0.119, 0.119, 0.229, iron, 12)
-    k.cyl(x, 0.816, 0, 0.082, 0.082, 0.098, '#efeee1', 12)
-    k.cyl(x, 0.94, 0, 0.095, 0.095, 0.044, 'metal:#c0a46e', 12)
-    k.ball(x, 1.009, 0, 0.091, 0.072, 0.091, iron)
-    if (!i) continue
-    const height = (t: number) => 0.73 - 0.38 * step * t * (1 - t)
-    for (let j = 0; j < 6; j++) {
-      const a = j / 6,
-        b = (j + 1) / 6
-      k.rod(x - step * a, height(a), 0, x - step * b, height(b), 0, 0.017, iron, 6)
-    }
-  }
-}
 
 const leaf = ['#d8e7ad', '#bcdbac', '#849e85', '#9fb38d']
 export function paintPerimeter(k: Kit, edges: Edge[], cells: Map<string, Context>) {
@@ -138,7 +108,7 @@ export function paintPerimeter(k: Kit, edges: Edge[], cells: Map<string, Context
     // behind the rails, clear of a pedestrian walking along the verge.
     k.at(a[0], 0, a[1], yawOf(a, b), () => {
       sections([a, b], cells.values(), (start, d, kind) => {
-        if (kind === 'centre') {
+        if (kind === 'street') {
           // Low road studs mark the same limit as the dashed map line.
           const count = Math.ceil(d / 3.2)
           for (let i = 0; i < count; i++) {
@@ -148,7 +118,6 @@ export function paintPerimeter(k: Kit, edges: Edge[], cells: Map<string, Context
           }
           return
         }
-        if (kind === 'crossing') return k.at(start, 0, 0, 0, () => bollards(k, d))
         const field = kind === 'field',
           verge = kind === 'verge' || kind === 'pavement'
         const paint = field ? '#81715b' : iron

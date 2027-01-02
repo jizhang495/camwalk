@@ -1,0 +1,108 @@
+{
+  "id": "commons-154304273",
+  "url": "https://commons.wikimedia.org/wiki/File:Newmarket_Rd_-_geograph.org.uk_-_6891201.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6891201"
+  ],
+  "page": 154304273,
+  "photographer": "N Chadwick",
+  "date": "2020-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b39569823637d9e6e19adf98239cf13aa74dc627bccabb1c04bc37ab2a263847",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Newmarket_Rd_-_geograph.org.uk_-_6891201.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-rd-east/nre-ditton": {
+      "name": "East along Newmarket Road at the Ditton Lane signals",
+      "targets": [
+        "w834727229",
+        "w1059910095",
+        "w834731381",
+        "w49707554"
+      ],
+      "context": [
+        "w31159792",
+        "w1001494441",
+        "w1059967568",
+        "w492220678"
+      ],
+      "fit": "estimated",
+      "note": "Estimate fitted to near signal heights and lane widths on 5 October 2020. Elevated long lens from outside the current eastern edge. The county lists signal maintenance in June 2026. Positions, lamp housings and cycle surface today may differ. Source credit N Chadwick · Newmarket Rd - geograph.org.uk - 6891201 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3256.37,-930.79],
+        "view": [3267.2802524396147,-929.3877191066418],
+        "heading": 97.324,
+        "pitch": -0.02315,
+        "rollDeg": 0.623,
+        "vfov": 24.723,
+        "zoom": 3.501219363296433,
+        "viewSize": [1024,684],
+        "eyeHeight": 2.646401057243347,
+        "eyeY": 11.74
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b3d34d0f57ee5c41cf1f6d1f287272b1b063be1df99e971d3aff014d33de2bc",
+          "elevation": 9.093598942756653,
+          "absoluteEye": 11.74
+        },
+        {
+          "version": "after",
+          "sha256": "90f4e1e9c0df329a93999f89eab9fa83a51d3905f01513449540fc762383f6d6",
+          "elevation": 9.093598942756653,
+          "absoluteEye": 11.74
+        }
+      ]
+    },
+    "streets-rd-east/nre-ditton-path": {
+      "name": "Ditton Lane approach from the north pavement",
+      "targets": [
+        "w834727229",
+        "w1059910095",
+        "w834731381",
+        "w49707554"
+      ],
+      "role": "support",
+      "context": [
+        "w31159792",
+        "w1001494441",
+        "w1059967568",
+        "w492220678"
+      ],
+      "cameraBlock": "B402",
+      "status": "Walking control",
+      "note": "Walking-height check of the same signal approach, moved onto the playable pavement. Source credit N Chadwick · Newmarket Rd - geograph.org.uk - 6891201 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3279.6,-936.45],
+        "view": [3290.249624044159,-933.6958199554011],
+        "heading": 104.5,
+        "pitch": -0.029,
+        "rollDeg": 0,
+        "vfov": 50,
+        "zoom": 1.6455380360146354,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.808612713368895
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2763e7b549ea7a71c0696f13a4a142e1485df3a36a4a5f186b2b4ba4083db72",
+          "elevation": 9.188612713368894,
+          "absoluteEye": 10.808612713368895
+        },
+        {
+          "version": "after",
+          "sha256": "3c1792c57eda6ab8452c15c842231684173da6f78b9e90357bdd67d638ae4a48",
+          "elevation": 9.188612713368894,
+          "absoluteEye": 10.808612713368895
+        }
+      ]
+    }
+  }
+}

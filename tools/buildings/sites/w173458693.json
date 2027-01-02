@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Alliance Court · southern block beside Hills Road",
+      "source": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
+      "windows": "Narrow full-height panes turn the corner of the projecting wing. White spandrel panels and wider windows alternate along the return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
+      "description": "Cambridge City Council, Cambridge Suburbs and Approaches, Hills Road, March 2012, page 20, lower photograph. The image shows the open lawn, mature trees, red street name posts and the white-framed corner glazing. Capture date and photographer unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24060/131685FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, 13/1685/FUL, sections 1.4 and 8.9. The flats south of Hills Avenue stand well back in a large plot."
+    },
+    {
+      "url": "https://www.primelocation.com/for-sale/details/74080025/",
+      "description": "Alliance Court, Hills Avenue, 2026 listing. The ground-floor flat has a shared garden with mature trees and communal parking."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/sustainable-transport-programme/active-travel-projects/hills-road-and-cambridge-biomedical-campus",
+      "description": "Greater Cambridge Partnership, completed Hills Road cycle scheme. The 2012 photograph predates the current cycle tracks."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, local 2019 surface. The regional roof survey places the eaves near 8.6 m and the ridge near 10.8 m."
+    }
+  ],
+  "issues": [
+    "The previous model repeated the same dark square-paned windows, with no garden paths or planting.",
+    "Only the nearer corner is clear in the road view. Interior-facing wings, entrance positions, roof junctions and side windows are estimates. The private entrances are closed and the mapped garages remain separate."
+  ],
+  "photoViews": [
+    "ref-ce643893a066f044#streets-qe-south/hlq-alliance"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "587 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+      "windows": "Two shallow square bays with projecting pale hoods and divided casements flank the blank central wall. Brown-grey render and a dark slate hip sit behind low vertical boarding."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2019 roof surface and July 2017 photograph agree on a single storey. The door is estimated on the side facing the drive. The parked car on the public verge is omitted."
+  ],
+  "photoViews": [
+    "commons-138108952#streets-qd-east/abq-bungalows"
+  ]
+}

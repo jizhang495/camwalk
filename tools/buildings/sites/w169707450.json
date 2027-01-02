@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "623 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Rainclouds_over_Newmarket_Road_-_geograph.org.uk_-_8147646.jpg",
+      "windows": "A red tiled gable rises behind the light bay at 621. The sapling and tall hedge obscure the lower façade."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The gable and warm roof colour are estimates from the September 2025 photograph. The 2019 Environment Agency surface does not resolve this building. The entrance and rear wing are inferred from the current footprint."
+  ],
+  "photoViews": [
+    "commons-177052518#streets-qd-east/abq-malden"
+  ]
+}

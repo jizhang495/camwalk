@@ -1,0 +1,103 @@
+{
+  "id": "commons-138284383",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road_-_geograph.org.uk_-_5505739.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5505739"
+  ],
+  "page": 138284383,
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "33f4a36ea678f6c69cd3866ae2d4eaf125123da3417b3c95aaba370057c3ceea",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Houses_on_Milton_Road_-_geograph.org.uk_-_5505739.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/mtr-firs": {
+      "name": "Gabled fronts opposite Birch Close on Milton Road",
+      "targets": [
+        "w129911798",
+        "w176797228",
+        "w176797232",
+        "w176797229",
+        "w176797233"
+      ],
+      "context": [
+        "w574888169"
+      ],
+      "cameraBlock": "B246",
+      "fit": "estimated",
+      "note": "Estimated eastward view from near the original Geograph station across the drive and beech hedge. Align the near gable, grouped chimneys and main roof pitches with the Environment Agency survey. Use the 2017 photograph for the planted frontage and buildings. The cycle track and roadway have since changed. Source credit Mr Ignavy · Houses on Milton Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1218.48,-1977.61],
+        "view": [1228.5676608182364,-1973.2237602418222],
+        "heading": 113.5,
+        "pitch": 0.001,
+        "vfov": 51.4,
+        "zoom": 1.5943877144087695,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.539001741409307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c8f6ee4d1ed5cb064f5bd27dab38c40b0d11f1882991e2a41b27514795af7d8",
+          "elevation": 5.919001741409307,
+          "absoluteEye": 7.539001741409307
+        },
+        {
+          "version": "after",
+          "sha256": "c2ac1596b9e02862476584732c4ea1893ecaa5d46b57a5ece5169e1a9828f1cd",
+          "elevation": 5.919001741409307,
+          "absoluteEye": 7.539001741409307
+        }
+      ]
+    },
+    "streets-qc-north/mtr-firs-4x": {
+      "name": "Milton Road gable, hedge and covered entrance",
+      "targets": [
+        "w129911798",
+        "w176797228",
+        "w176797232",
+        "w176797229",
+        "w176797233"
+      ],
+      "role": "support",
+      "context": [
+        "w574888169"
+      ],
+      "cameraBlock": "B246",
+      "status": "Zoom control",
+      "note": "Fourfold control facing the near drive and side entrance. Camera and lens estimated as for the street view. Source credit Mr Ignavy · Houses on Milton Road · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1218.48,-1977.61],
+        "view": [1228.5676608182364,-1973.2237602418222],
+        "heading": 113.5,
+        "pitch": 0.001,
+        "vfov": 13.721341199743637,
+        "zoom": 6.377550857635078,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.539001741409307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a44f4a1babf88e387af4366746376d45581bf4e804e81a270fa576030684a6d8",
+          "elevation": 5.919001741409307,
+          "absoluteEye": 7.539001741409307
+        },
+        {
+          "version": "after",
+          "sha256": "066c861ae729043467f8d47437c8219d8ee0ed232e7303bca692c7ba4558c7ef",
+          "elevation": 5.919001741409307,
+          "absoluteEye": 7.539001741409307
+        }
+      ]
+    }
+  }
+}

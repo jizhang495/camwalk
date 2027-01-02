@@ -1,0 +1,58 @@
+{
+  "id": "commons-168886143",
+  "url": "https://commons.wikimedia.org/wiki/File:Nuffield_Health_-_geograph.org.uk_-_7856848.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856848",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b5/Nuffield_Health_-_geograph.org.uk_-_7856848.jpg"
+  ],
+  "page": 168886143,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f55a5b1f558c6dac33b284c55a7c396278e16cdf5905094a2ce32767c55662c6",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "streets-qe-south/trq-nuffield-pier": {
+      "name": "Nuffield Hospital, Trumpington Road drive and tower",
+      "targets": [
+        "w672500309",
+        "w4040834"
+      ],
+      "context": [
+        "w44848305",
+        "w1113730543"
+      ],
+      "cameraBlock": "B750-U1",
+      "fit": "estimated",
+      "note": "Tall frame aligned with the tower, the two-metre brick pier and the mouth of the drive. The camera is fitted from these features because the position tag is south of the drive. Source credit N Chadwick, Nuffield Health (Geograph 7856848), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [323.532,1554.574],
+        "view": [334.48500714111685,1555.5896941304559],
+        "heading": 95.298,
+        "pitch": 0.0269,
+        "vfov": 22.777,
+        "zoom": 3.809463851159427,
+        "viewSize": [684,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.3589622147083285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4464a58d892964e52b1851067e6945f751e051d6893a61bdd73d9155e0211300",
+          "elevation": 5.738962214708328,
+          "absoluteEye": 7.3589622147083285
+        },
+        {
+          "version": "after",
+          "sha256": "7f12efebf9b5cb8c74efbda758a1dec4ca7dd744249987d5571cbbaa1a655784",
+          "elevation": 5.738962214708328,
+          "absoluteEye": 7.3589622147083285
+        }
+      ]
+    }
+  }
+}

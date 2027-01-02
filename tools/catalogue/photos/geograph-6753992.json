@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6753992",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Business_Park_-_geograph.org.uk_-_6753992.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6753992"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fe3a8d72c56f334e36cf3902b8e1257e272b9d05c3fb74e62a5d514d13b9043b",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-rc-milton/mrp-wall": {
+      "name": "Cambridge Business Park · west approach and sloping entrance wall",
+      "targets": [
+        "w70520874",
+        "w366933816",
+        "w137409270"
+      ],
+      "context": [
+        "w62319111",
+        "w366933815",
+        "w993676860"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "N Chadwick, December 2019. Use the long view across Milton Road. Align the sloping end of the pale panel wall, the gatehouse canopy, the signals and the Byron House eaves. The 2026 masterplan is a proposal. Source credit N Chadwick · Cambridge Business Park · Geograph 6753992 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2169.964,-2958.113],
+        "view": [2176.738545304536,-2949.446654985128],
+        "heading": 141.985,
+        "pitch": 0.0172,
+        "vfov": 17.281,
+        "zoom": 5.049569771776607,
+        "viewSize": [1100,735],
+        "eyeHeight": 1.6412034884244209,
+        "eyeY": 5.086
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "feae1977cd8163b413a64aaf1d9f7fab9ce1e2697fc4affc80edfea7eea3ef5e",
+          "elevation": 3.4447965115755794,
+          "absoluteEye": 5.086
+        },
+        {
+          "version": "after",
+          "sha256": "47e57f2202b8a124ad60dc743d4f873418f3e14b692c9601a3347cc91fc7b2c2",
+          "elevation": 3.4447965115755794,
+          "absoluteEye": 5.086
+        }
+      ]
+    }
+  }
+}

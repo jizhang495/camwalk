@@ -465,7 +465,7 @@
     "type": "Feature",
     "id": "B457-02",
     "properties": {
-      "photoViews": ["commons-111149064#landmarks/johnswest-back","commons-111153123#heldout-100/h-w06-support-2","commons-13457420#heldout-100/h-w06-support-1","commons-142709896#streets-n/nu01","commons-142709896#streets-n/nu01-4x","commons-156748336#heldout-100/h-w06","commons-163163584#streets-l/lu01","commons-163163584#streets-l/lu01-4x","commons-163163611#collegelanes/ix-johns","commons-163163611#collegelanes/ix16","commons-163163611#collegelanes/ix16-4x","commons-163164506#frontages/fr-queens-tie","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10","ref-8c02b51f5e8ab145#streets-ce/granby-warehouse","ref-8c02b51f5e8ab145#streets-ce/granby-warehouse-4x"],
+      "photoViews": ["commons-111149064#landmarks/johnswest-back","commons-111153123#heldout-100/h-w06-support-2","commons-13457420#heldout-100/h-w06-support-1","commons-142709896#streets-n/nu01","commons-142709896#streets-n/nu01-4x","commons-156748336#heldout-100/h-w06","commons-163163584#streets-l/lu01","commons-163163584#streets-l/lu01-4x","commons-163163611#collegelanes/ix-johns","commons-163163611#collegelanes/ix16","commons-163163611#collegelanes/ix16-4x","commons-163164506#frontages/fr-queens-tie","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10","geograph-784836#streets-qb-madingley/mgr-round","ref-8c02b51f5e8ab145#streets-ce/granby-warehouse","ref-8c02b51f5e8ab145#streets-ce/granby-warehouse-4x"],
       "name": "St John’s College · Merton Hall and west bank",
       "category": "college",
       "group": "St John's College",

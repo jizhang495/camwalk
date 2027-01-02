@@ -1,0 +1,61 @@
+{
+  "id": "commons-139111486",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5560761.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5560761"
+  ],
+  "page": 139111486,
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3f2e4c589a5337ac98a67b1582c0c45fb10950b43998f8165afeeb87e749de44",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/56/Houses_on_Milton_Road%2C_Cambridge_-_geograph.org.uk_-_5560761.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 2304,
+  "height": 1728,
+  "views": {
+    "streets-rc-milton/mrn-lovell": {
+      "name": "The gabled semi-detached pair beside the Golden Hind",
+      "targets": [
+        "w128399156",
+        "w430251591",
+        "w127965084"
+      ],
+      "context": [
+        "w128399160",
+        "w876586033",
+        "w1024609794",
+        "w222346397"
+      ],
+      "cameraBlock": "B125",
+      "fit": "estimated",
+      "note": "Use the two front gables, side wall, repeated bay windows, shared downpipe and the pub turret behind. Estimate the 1.62 m eye from the garage gap and the exposed right flank. The 2017 road layout and signal equipment predate the recent Milton Road work. Keep private entrances closed, and estimate unseen rear openings. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1974.28,-2675.18],
+        "view": [1964.036635717653,-2679.1891754986705],
+        "heading": 291.375,
+        "pitch": 0.01734,
+        "vfov": 56.43,
+        "zoom": 1.4301596182647114,
+        "viewSize": [1248,936],
+        "eyeHeight": 1.62,
+        "eyeY": 5.900376183986665
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db13e96b07be91c941b05058c410144aea0577119810cfc4e66ea13f0c17d432",
+          "elevation": 4.2803761839866645,
+          "absoluteEye": 5.900376183986665
+        },
+        {
+          "version": "after",
+          "sha256": "b2609a10694682416f4d11923a2c2303fdcbb042ff02b0202b7d75a11c5610a3",
+          "elevation": 4.2803761839866645,
+          "absoluteEye": 5.900376183986665
+        }
+      ]
+    }
+  }
+}

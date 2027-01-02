@@ -83,7 +83,7 @@
     "type": "Feature",
     "id": "B212",
     "properties": {
-      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","geograph-8247206#streets-by/psf-lane","geograph-8247206#streets-by/psf-lane-4x","ref-3d6147bf30ef5696#streets-bv/pgi-17","ref-3d6147bf30ef5696#streets-bv/pgi-17-4x","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x","ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"],
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","geograph-1849525#streets-qc-north/gtr-wash","geograph-1849562#streets-qc-north/gtr-pylon","geograph-3536621#streets-qc-north/gtr-apron","geograph-3536623#streets-qc-north/gtr-forecourt","geograph-3536623#streets-qc-north/gtr-zoom","geograph-5151517#streets-qc-north/gtr-exchange","geograph-8247206#streets-by/psf-lane","geograph-8247206#streets-by/psf-lane-4x","ref-3d6147bf30ef5696#streets-bv/pgi-17","ref-3d6147bf30ef5696#streets-bv/pgi-17-4x","ref-af9e1f33577a8855#streets-bq-current/pay-court","ref-af9e1f33577a8855#streets-bq-current/pay-court-4x","ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"],
       "name": "Huntingdon Road · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -176,7 +176,7 @@
     "type": "Feature",
     "id": "B227",
     "properties": {
-      "photoViews": ["ref-28a50030d12b36bb#streets-cf/phf-render","ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-6c83d38b370e5400#streets-cf/phf-yard","ref-6d0aca0254dda873#streets-cf/phf-sheds","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x","ref-77c57f22a522d4b7#streets-cg/phf-barn-two","ref-78fa810e365dbc98#streets-cf/phf-brick","ref-78fa810e365dbc98#streets-cf/phf-brick-4x","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open-4x","ref-d77a76cce3431e0e#streets-bo/pyf-hall","ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x","ref-db555a8a104d4914#streets-cg/phf-pens","ref-ec7eba5a2819e753#streets-cf/phf-row","ref-f260c5cb7ce70a1a#streets-cg/phf-barn-one"],
+      "photoViews": ["geograph-3185401#streets-qa-huntingdon/hbq-approach","geograph-5343321#streets-qa-huntingdon/hbq-path","geograph-5343321#streets-qa-huntingdon/hbq-path-4x","geograph-7652754#streets-qa-huntingdon/hbq-eastbound","ref-28a50030d12b36bb#streets-cf/phf-render","ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-589ce12f606a37a7#streets-qa-huntingdon/nwh-grange","ref-6c83d38b370e5400#streets-cf/phf-yard","ref-6d0aca0254dda873#streets-cf/phf-sheds","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x","ref-77c57f22a522d4b7#streets-cg/phf-barn-two","ref-78fa810e365dbc98#streets-cf/phf-brick","ref-78fa810e365dbc98#streets-cf/phf-brick-4x","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open-4x","ref-d77a76cce3431e0e#streets-bo/pyf-hall","ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x","ref-db555a8a104d4914#streets-cg/phf-pens","ref-ec7eba5a2819e753#streets-cf/phf-row","ref-f260c5cb7ce70a1a#streets-cg/phf-barn-one"],
       "name": "North West Cambridge research station",
       "category": "university",
       "description": "Research buildings, stables, animal pens and stores near Huntingdon Road.",
@@ -215,7 +215,7 @@
     "type": "Feature",
     "id": "B227-U1",
     "properties": {
-      "photoViews": ["commons-134660006#heldout-100/r-n19","commons-155223079#heldout-100/r-n19-support-1","ref-589ce12f606a37a7#streets-bo/pvr-33","ref-589ce12f606a37a7#streets-bo/pvr-33-4x","ref-e6e79f9f04d23e14#streets-bo/pvr-33a","ref-e6e79f9f04d23e14#streets-bo/pvr-33a-4x"],
+      "photoViews": ["commons-134660006#heldout-100/r-n19","commons-155223079#heldout-100/r-n19-support-1","ref-589ce12f606a37a7#streets-bo/pvr-33","ref-589ce12f606a37a7#streets-bo/pvr-33-4x","ref-e6e79f9f04d23e14#streets-bo/pvr-33a","ref-e6e79f9f04d23e14#streets-bo/pvr-33a-4x","ref-e6e79f9f04d23e14#streets-qa-huntingdon/nwh-west"],
       "name": "Huntingdon Road and Ridgeway homes · 1",
       "category": "residential",
       "group": "Huntingdon Road and Ridgeway homes",
@@ -538,7 +538,7 @@
     "type": "Feature",
     "id": "B254",
     "properties": {
-      "photoViews": ["commons-116662619#heldout-100/r-n09","commons-118107809#photo-first/p018","commons-139467956#heldout-100/r-n09-support-1","geograph-3535963#streets-bh/pgr-door","geograph-5151238#streets-bh/pgr-front","geograph-5151238#streets-bh/pgr-front-4x","ref-2001ef5dafc68d33#streets-bh/pgr-road","ref-2cae3e5b9f94857b#heldout-100/r-n09-support-3","ref-7d6d7af26937ed1d#streets-bi/pgr-ramp","ref-b87a7497b15b85f6#heldout-100/r-n09-support-2","ref-ea91e96bd4268837#streets-bh/pgr-stair","ref-eaf96a166aac9910#streets-bh/pgr-hotel"],
+      "photoViews": ["commons-116662619#heldout-100/r-n09","commons-118107809#photo-first/p018","commons-139467956#heldout-100/r-n09-support-1","geograph-3535963#streets-bh/pgr-door","geograph-3536019#streets-qa-huntingdon/how-lights","geograph-3536028#streets-qa-huntingdon/how-court","geograph-3536077#streets-qa-huntingdon/how-lane","geograph-5151238#streets-bh/pgr-front","geograph-5151238#streets-bh/pgr-front-4x","ref-2001ef5dafc68d33#streets-bh/pgr-road","ref-2cae3e5b9f94857b#heldout-100/r-n09-support-3","ref-7d6d7af26937ed1d#streets-bi/pgr-ramp","ref-b87a7497b15b85f6#heldout-100/r-n09-support-2","ref-ea91e96bd4268837#streets-bh/pgr-stair","ref-eaf96a166aac9910#streets-bh/pgr-hotel"],
       "name": "Five Acres · Huntingdon Road",
       "category": "residential",
       "buildings": {
@@ -937,6 +937,7 @@
     "type": "Feature",
     "id": "B341",
     "properties": {
+      "photoViews": ["geograph-8297952#streets-qa-huntingdon/sty-junction","ref-2bff5b99071e7f89#streets-qa-huntingdon/fzh-across","ref-f8f1ad738705368e#streets-qa-huntingdon/fzh-approach"],
       "name": "Trinity Hall Sports Ground",
       "category": "sportsground",
       "description": "The Wychfield pavilion serves Trinity Hall’s 3.93 ha sports ground off Storey’s Way.",
@@ -950,7 +951,7 @@
     "type": "Feature",
     "id": "B357-01",
     "properties": {
-      "photoViews": ["commons-114545498#landmarks/p081","commons-114545498#landmarks/p081-1x","commons-114545498#landmarks/p081-4x","commons-114545498#landmarks/p081-reverse","commons-114545498#photo-first/p081","commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-140585646#photo-first/p025","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
+      "photoViews": ["commons-111150192#streets-qb-madingley/chu-east-fit","commons-114545498#landmarks/p081","commons-114545498#landmarks/p081-1x","commons-114545498#landmarks/p081-4x","commons-114545498#landmarks/p081-reverse","commons-114545498#photo-first/p081","commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-140585646#photo-first/p025","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
       "name": "Churchill College",
       "category": "college",
       "description": "Churchill’s courts, library and Møller Institute.",
@@ -1073,7 +1074,7 @@
     "type": "Feature",
     "id": "B357-04",
     "properties": {
-      "photoViews": ["commons-116063430#finishes/f12","commons-116063430#finishes/f12-4x","commons-116063431#streets-k/kx08","commons-116063431#streets-k/kx08-4x","commons-116063432#architecture/a10","commons-133542927#heldout-100/r-w21-support-3","commons-140583388#photo-first/p097","ref-5793e2524e07c885#heldout-100/r-w21","ref-a52d68fc7265a93d#heldout-100/r-w21-support-1","ref-f0873dfda623d054#heldout-100/r-w21-support-2"],
+      "photoViews": ["commons-116063430#finishes/f12","commons-116063430#finishes/f12-4x","commons-116063431#streets-k/kx08","commons-116063431#streets-k/kx08-4x","commons-116063432#architecture/a10","commons-133542927#heldout-100/r-w21-support-3","commons-13375292#streets-qb-madingley/wmq-transport","commons-140583388#photo-first/p097","geograph-1614407#streets-ra-west/mdr-lansdowne","geograph-6402252#streets-ra-west/mdr-path","ref-41149898586ce1b6#streets-qb-madingley/wmq-dean2","ref-51193cca68b8928f#streets-qb-madingley/wmq-fray2","ref-5793e2524e07c885#heldout-100/r-w21","ref-a52d68fc7265a93d#heldout-100/r-w21-support-1","ref-f0873dfda623d054#heldout-100/r-w21-support-2"],
       "name": "Lansdowne Road and Conduit Head Road",
       "category": "residential",
       "description": "Houses along Lansdowne Road, Conduit Head Road and Bradrushe Fields, including the cottages on Madingley Road.",
@@ -1182,7 +1183,7 @@
     "type": "Feature",
     "id": "B357-05",
     "properties": {
-      "photoViews": ["commons-159800146#cambridgewalks/jx15","commons-159800146#cambridgewalks/jx15-4x"],
+      "photoViews": ["commons-159800146#cambridgewalks/jx15","commons-159800146#cambridgewalks/jx15-4x","geograph-6788230#streets-qa-huntingdon/sty-stop"],
       "name": "Storey’s Way and Huntingdon Road",
       "category": "residential",
       "description": "Detached homes around Storey’s Way, All Souls Lane and the Huntingdon Road frontage.",
@@ -1298,6 +1299,7 @@
     "type": "Feature",
     "id": "B395-01",
     "properties": {
+      "photoViews": ["geograph-5151181#streets-qa-huntingdon/fzh-lodge","geograph-5151181#streets-qa-huntingdon/fzh-lodge-4x"],
       "name": "Wychfield (Trinity Hall)",
       "category": "college",
       "group": "Trinity Hall",
@@ -1339,7 +1341,7 @@
     "type": "Feature",
     "id": "B395-02",
     "properties": {
-      "photoViews": ["commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-200442792#streets-n/nu04","commons-200442792#streets-n/nu04-4x"],
+      "photoViews": ["commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-200442792#streets-n/nu04","commons-200442792#streets-n/nu04-4x","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-3x","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-low","ref-314ca95cc911c68d#streets-ra-west/hri-sixty-two-low-3x","ref-410e0f8dba6efb99#streets-ra-west/hri-dormer"],
       "name": "Murray Edwards College",
       "category": "college",
       "description": "College buildings including Pearl House and Buckingham House.",
@@ -1377,7 +1379,7 @@
     "type": "Feature",
     "id": "B395-03",
     "properties": {
-      "photoViews": ["commons-82682519#streets-bc/pmp-approach","commons-82682519#streets-bc/pmp-approach-4x","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x","ref-42f2ceb56811a09b#streets-bc/pmp-court","ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"],
+      "photoViews": ["commons-82682519#streets-bc/pmp-approach","commons-82682519#streets-bc/pmp-approach-4x","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x","geograph-6674874#streets-qa-huntingdon/cas-allways","geograph-6674874#streets-qa-huntingdon/cas-allways-4x","ref-03349069fac36e5b#streets-qa-huntingdon/mph-reveals","ref-42f2ceb56811a09b#streets-bc/pmp-court","ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner-4x","ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews","ref-ffc99d0d20d8d7fc#streets-qa-huntingdon/mph-service"],
       "name": "St Edmund's College",
       "category": "college",
       "description": "The St Edmund’s site includes the White Cottage, Benet House and maisonettes.",
@@ -1415,7 +1417,7 @@
     "type": "Feature",
     "id": "B395-04",
     "properties": {
-      "photoViews": ["commons-163893382#streets-n/nu03","commons-163893382#streets-n/nu03-4x"],
+      "photoViews": ["commons-163893382#streets-n/nu03","commons-163893382#streets-n/nu03-4x","ref-2552a1483335547a#streets-ra-west/hri-eighty-two","ref-2552a1483335547a#streets-ra-west/hri-eighty-two-3x"],
       "name": "Fitzwilliam College",
       "category": "college",
       "description": "Fitzwilliam’s college buildings, Wilson Court, lecture theatre and squash courts.",
@@ -1552,7 +1554,7 @@
     "type": "Feature",
     "id": "B395-09",
     "properties": {
-      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays"],
+      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays","commons-152199237#streets-qa-huntingdon/mur-gate","commons-152199237#streets-qa-huntingdon/mur-surgery"],
       "name": "Huntingdon Road Surgery",
       "category": "health",
       "description": "Medical practice on the Huntingdon Road frontage.",
@@ -1569,7 +1571,7 @@
     "type": "Feature",
     "id": "B403",
     "properties": {
-      "photoViews": ["commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-143536305#streets-o/ou10","commons-143536305#streets-o/ou10-4x","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168358405#grantchester-and-streets/cowan","commons-168358405#grantchester-and-streets/cowan-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
+      "photoViews": ["commons-111150192#streets-qb-madingley/chu-east-fit","commons-128243060#streets-qb-madingley/chu-verge-fit","commons-128243108#streets-qb-madingley/chu-bend","commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-143536305#streets-o/ou10","commons-143536305#streets-o/ou10-4x","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-165638441#streets-qb-madingley/chu-ditch-fit","commons-168358405#grantchester-and-streets/cowan","commons-168358405#grantchester-and-streets/cowan-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near","geograph-6067690#streets-qb-madingley/clm-verge"],
       "name": "Churchill College (University of Cambridge)",
       "category": "college",
       "group": "Churchill College",
@@ -1588,7 +1590,7 @@
     "type": "Feature",
     "id": "B404",
     "properties": {
-      "photoViews": ["commons-166108663#collegelanes/ix12","commons-166108663#collegelanes/ix12-4x"],
+      "photoViews": ["commons-166108663#collegelanes/ix12","commons-166108663#collegelanes/ix12-4x","ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton","ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton-3x","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner-4x"],
       "name": "Shelly Garden",
       "category": "residential",
       "buildings": {
@@ -1794,7 +1796,7 @@
     "type": "Feature",
     "id": "B430",
     "properties": {
-      "photoViews": ["commons-106074561#photo-first/p005","commons-155489890#cambridgewalks/jx12","commons-155489890#cambridgewalks/jx12-4x","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr13","commons-176437094#cambridgewalks/jx-oldham","commons-176437094#cambridgewalks/jx-oldham-4x"],
+      "photoViews": ["commons-106074561#photo-first/p005","commons-155489890#cambridgewalks/jx12","commons-155489890#cambridgewalks/jx12-4x","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr13","commons-176437094#cambridgewalks/jx-oldham","commons-176437094#cambridgewalks/jx-oldham-4x","geograph-6535782#streets-qb-madingley/mgr-lady"],
       "name": "Westminster College",
       "category": "college",
       "description": "Westminster’s main building and Pound Hill range sit alongside the Woolf Institute.",
@@ -1920,6 +1922,7 @@
     "type": "Feature",
     "id": "G048",
     "properties": {
+      "photoViews": ["geograph-3185401#streets-qa-huntingdon/hbq-approach","geograph-5343321#streets-qa-huntingdon/hbq-path","geograph-5343321#streets-qa-huntingdon/hbq-path-4x","geograph-7652754#streets-qa-huntingdon/hbq-eastbound"],
       "name": "North West Cambridge proposed development · Washpit Brook",
       "category": "residential",
       "group": "North West Cambridge proposed development",
@@ -1932,6 +1935,7 @@
     "type": "Feature",
     "id": "G052",
     "properties": {
+      "photoViews": ["geograph-372585#streets-ra-west/mdr-drive","geograph-372588#streets-ra-west/mdr-pillar","geograph-385373#streets-ra-west/mdr-observatory"],
       "name": "Grassland near Madingley Road",
       "category": "green",
       "description": "Mapped here as grassland and woodland.",
@@ -1956,6 +1960,7 @@
     "type": "Feature",
     "id": "G076",
     "properties": {
+      "photoViews": ["geograph-4811603#streets-qb-madingley/mbq-south"],
       "name": "Woodland near M11 · 4",
       "category": "green",
       "description": "Mapped here as woodland.",

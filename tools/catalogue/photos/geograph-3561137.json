@@ -1,0 +1,57 @@
+{
+  "id": "geograph-3561137",
+  "url": "https://www.geograph.org.uk/photo/3561137",
+  "photographer": "M J Richardson",
+  "date": "2013-07-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bf3e613ec01a93a29f8a5f55819deb6505c8015a32c66d1126455d2f8e8ceb5a",
+  "download": "https://s0.geograph.org.uk/geophotos/03/56/11/3561137_3bec77c7.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qb-madingley/pnr-entry": {
+      "name": "Madingley Park & Ride access from the junction",
+      "targets": [
+        "w4678942",
+        "w53600501",
+        "w370858794",
+        "w658510327",
+        "w1509663858"
+      ],
+      "context": [
+        "w694582831",
+        "w971237389"
+      ],
+      "cameraBlock": "B416",
+      "fit": "estimated",
+      "note": "Match the outbound stop line, the lane split, the side entrance and the kerb return. The viewpoint and focal length are estimated. The older photograph predates the 2016 traffic signal works. Check the crossing and Cambridge Park & Ride entrance with newer evidence before relying on its signal layout. Source credit M J Richardson · Geograph 3561137 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2366.8,-1053.2],
+        "view": [-2366.1093042851776,-1064.178294012711],
+        "heading": 3.6,
+        "pitch": -0.006,
+        "vfov": 43.3,
+        "zoom": 1.9331163425216762,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.248751893043515
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f63afcab025a3f57ca9429cc157762648fe6ab5968395408c06df1f2550d2d62",
+          "elevation": 13.628751893043514,
+          "absoluteEye": 15.248751893043515
+        },
+        {
+          "version": "after",
+          "sha256": "900f3fe28a404a3951a922e13c1d579a288ee33f2e0a02964187a914ac9d33c5",
+          "elevation": 13.628751893043514,
+          "absoluteEye": 15.248751893043515
+        }
+      ]
+    }
+  }
+}

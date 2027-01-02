@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "20 Trumpington Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272465o.html",
+      "windows": "A sage-framed glazed entrance rises between a balcony over a timber garage door and a projecting timber upper floor with a reversed slope. Narrow floor-height lights pierce the brick base."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272465o.html",
+      "date": "2023-03-27",
+      "description": "Cambridge 2000 Project, reference only. The 2023 view shows the balcony from the north, garage panel, timber gate, block paving and evergreen screen."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2012/P41256110e.html",
+      "date": "2012-04-12",
+      "description": "Cambridge 2000 Project, reference only. A frontal view taken after the 2011–12 remodelling by Graham Handley Architects shows the opposite roof slopes, entrance mullions, low wing and door lights."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA 1 m composite TL4555. Last returns above terrain indicate about 5.2 to 6.7 m on the timber wing, 3 m on the low return and a rise away from the drive on the garage roof."
+    }
+  ],
+  "issues": [
+    "The mapped entrance projects further than the roof edge in the survey. The model estimates a shallow projection for the garage below the balcony. Gate position, rear and side openings and planting are estimates. The private home and garage stay closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "ref-3cdcc3ba3d171694#streets-qe-south/trq-balcony",
+    "ref-a696bdd58cd4c0e2#streets-qe-south/trq-cedar"
+  ]
+}

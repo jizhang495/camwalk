@@ -1,0 +1,49 @@
+{
+  "id": "ref-41149898586ce1b6",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2020/PB0720254m.html",
+  "date": "2020-11-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "530e368c7e73644cb676c93c65cbe9456ffadf4910f0c3821f4b4e0e9b85b920",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qb-madingley/wmq-dean2": {
+      "name": "Dean House behind the timber cycle store at 36 Madingley Road",
+      "targets": [
+        "w860345525"
+      ],
+      "context": [
+        "w135602861"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "View across the road to the west return and stepped balconies. Fit to the December 2019 roof survey corrected for the slope. Roof profile, entrance and focal length are estimates. Omit the temporary sales banner. Source credit © cambridge2000.com · Dean House, 36 Madingley Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2045.2,-1036.52],
+        "view": [-2039.8084238175381,-1046.1080606104003],
+        "heading": 29.35,
+        "pitch": 0.026,
+        "vfov": 37.97,
+        "zoom": 2.2303760719414925,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.382870085239414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "874469992f0cccf8b43f0ff5c25d70d3ccae3593c07c3193acc7c89a6072fc55",
+          "elevation": 13.762870085239413,
+          "absoluteEye": 15.382870085239414
+        },
+        {
+          "version": "after",
+          "sha256": "3a9fb06e3a9a9bb2655a0cb36c2178bd65e91b2da2118d72db761a8b93ada872",
+          "elevation": 13.762870085239413,
+          "absoluteEye": 15.382870085239414
+        }
+      ]
+    }
+  }
+}

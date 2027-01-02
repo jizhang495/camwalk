@@ -1,0 +1,51 @@
+{
+  "id": "ref-9fa29cc89e671fd9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0fdf1fe7-bfbe-44a0-900f-4afa680c595b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/85b286afa/150556247/85b286afa7e833803ab804de93ae9b43.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "405b7e07cc7a2529064d435960f18a5b3b46ca0a65bf4f535cb691e0b765bdd2",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ra-west/hri-thirty-four": {
+      "name": "No. 34 and its neighbours by Benson Street",
+      "targets": [
+        "w158290758"
+      ],
+      "context": [
+        "w128541167"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "Fit to the raised central eaves, paired stacks, two sash windows and white gateposts. The listing photograph is undated. The slate caps and flowering front gardens extend to both adjoining houses. Source credit Rightmove · 34 Huntingdon Road, Cambridge CB3 0HH.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-613.3967,-1234.4075],
+        "view": [-606.3546673401506,-1242.8579305226192],
+        "heading": 39.8056,
+        "pitch": 0.102,
+        "vfov": 36.7,
+        "zoom": 2.3134084720301105,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.965516207957265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cea9e5f8f51b428f4636b9c069bdd9423f314af82b3bf687fdaa7013af5cad94",
+          "elevation": 15.345516207957264,
+          "absoluteEye": 16.965516207957265
+        },
+        {
+          "version": "after",
+          "sha256": "febd6182f1829406862e73c06161c6c6876177494951210b74f42c81eb19467a",
+          "elevation": 15.345516207957264,
+          "absoluteEye": 16.965516207957265
+        }
+      ]
+    }
+  }
+}

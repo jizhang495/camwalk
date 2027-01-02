@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Newmarket Road, third pair uphill from Ditton Walk",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+      "windows": "Another shared hipped roof and stack rise behind the timbered gables. White-framed casements project under a small hip."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The parked cars and tree hide the door and most of the ground floor. The entrance, hedging and colour of the brickwork are estimates from the preceding pairs."
+  ],
+  "photoViews": [
+    "commons-140402919#streets-qd-east/abq-pairs",
+    "commons-140402919#streets-qd-east/abq-pairs-4x"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "geograph-7648651",
+  "url": "https://www.geograph.org.uk/photo/7648651",
+  "photographer": "Chris Heaton",
+  "date": "2023-10-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eff31710ff7573a9ba2aea8b6696e1839fa2502b8a7efc0300f7c02b89044746",
+  "download": "https://s0.geograph.org.uk/geophotos/07/64/86/7648651_b0567f3e.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-qe-south/hlq-luard": {
+      "name": "Hills Road approaching Luard Road",
+      "targets": [
+        "w566807933",
+        "w172152118"
+      ],
+      "context": [
+        "w178352217",
+        "w193515058",
+        "w193515059",
+        "w193515060",
+        "w566807934",
+        "w566807935"
+      ],
+      "cameraBlock": "B780",
+      "fit": "estimated",
+      "note": "Estimated telephoto view from the east cycle strip north of Hills Avenue. Match the Luard Road mouth and the rendered gable above it. This view records the narrow verge, white posts and tree screens. Lamp and post positions are estimates. Source credit Chris Heaton · Hills Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1505.38,2260.25],
+        "view": [1500.7660270930921,2250.264447736138],
+        "heading": 335.2,
+        "pitch": 0.074,
+        "vfov": 16.983,
+        "zoom": 5.139520358089479,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.707918543463077
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77cb7868fd42adee9a3573d7097c5d2907354e10addae86fba8a1d1429e3064a",
+          "elevation": 10.087918543463076,
+          "absoluteEye": 11.707918543463077
+        },
+        {
+          "version": "after",
+          "sha256": "6513d07d386c620504d0b7ece4ffc33e8fe0559a5bf19381d72a93b1b94b153a",
+          "elevation": 10.087918543463076,
+          "absoluteEye": 11.707918543463077
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-781936dae7dc2ff1",
+  "url": "https://grimshaw.global/projects/education-and-science/whittle-laboratory/",
+  "aliases": [
+    "https://grimshaw.global/assets/crops/Crop.3a22dbc1.18012_n16_a3.jpg"
+  ],
+  "photographer": "Hufton + Crow",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f0a5da19f89778ff8d203868ef3f027aca4eda147bd95f2d2bc6b965625a857",
+  "width": 1408,
+  "height": 1654,
+  "views": {
+    "streets-qb-madingley/clm-portal": {
+      "name": "New Whittle Laboratory, western display window on J J Thomson Avenue",
+      "targets": [
+        "r2192012"
+      ],
+      "context": [
+        "w1104719925",
+        "w164348396"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Architect’s photograph of the finished building. Estimate the camera beside the avenue cycle path from the panel rhythm, display window and two lines of letters. The photograph appears to have corrected verticals, so match the sign and window first. Source credit Hufton + Crow · Grimshaw Architects.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1763.55,-909.8],
+        "view": [-1755.2481946175494,-917.0166493188956],
+        "heading": 49,
+        "pitch": 0.437,
+        "vfov": 74.2,
+        "zoom": 1.0145881457132189,
+        "viewSize": [984,1156],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.657185875773429
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "967e02bb7b2eafb5a38861252f5c543a6293daa2be2f81da04a4760429df7843",
+          "elevation": 12.037185875773428,
+          "absoluteEye": 13.657185875773429
+        },
+        {
+          "version": "after",
+          "sha256": "14515f61786749169de6251b4475a7ecfae9675b1516314439f7cbbe579f3db3",
+          "elevation": 12.037185875773428,
+          "absoluteEye": 13.657185875773429
+        }
+      ]
+    }
+  }
+}

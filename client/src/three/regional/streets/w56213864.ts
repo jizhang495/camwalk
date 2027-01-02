@@ -32,6 +32,19 @@ const brick = 'brick:#6f4e42'
 const plain = (colour: `render:#${string}`) => ({ wall: colour, upper: colour, quoins: false as const })
 
 export default {
+  surface: 'asphalt:#989796',
+  tarmac: true,
+  posts: [
+    [0, 1, 37.9, 'lamp', 0.31, 8.2],
+    [0, -1, 96.3, 'lamp', 0.29, 8.3],
+    [0, 1, 133.8, 'lamp', 0.31, 8.3],
+    [1, 1, 20.2, 'lamp', 0.28, 8.2],
+    [1, -1, 54.1, 'lamp', 0.29, 8.2],
+    [1, 1, 91.1, 'lamp', 0.31, 8.3],
+    [1, -1, 127.1, 'lamp', 0.31, 8.3],
+    [1, 1, 163.8, 'lamp', 0.31, 8.3],
+    [2, -1, 16.2, 'lamp', 0.31, 8.3],
+  ],
   // Limes on both verges, 6.4 m from the middle of the road. The survey shows
   // where they stand. In its bare crowns the thin ones read too low. Those are
   // drawn 9.5 m high, and the first two on each side follow photographs:
@@ -53,6 +66,7 @@ export default {
     [0, 121.1, 6.4, 9.5],
     [0, 93.1, 6.4, 9.5],
     [0, 42.1, 6.4, 9.5],
+    [0, 25.3, 6.4, 10.7], // Intermediate stem in the February 2024 view (7714534).
     [0, 12.1, 6.4, 9.5],
     [2, 41.8, -6.4, 11],
     [2, 5.8, -6.4, 11],
@@ -91,14 +105,22 @@ export default {
       porch: 'none',
       doorStyle: 'tall',
       paint: '#33373b',
-      lower: [[0.72, 1.55, 2]],
-      upperWindows: [[0.72, 1.55, 2]],
+      // 7649535 shows an open pale court across both entrances.
+      garden: 'open',
+      drive: 'full',
+      footway: 9.84,
+      crossing: 6,
+      paving: 'concrete',
+      screen: false,
+      lower: [[0.72, 1.72, 3]],
+      upperWindows: [[0.72, 1.72, 3]],
       homes: [
         [
           'w177351283',
           'R',
           {
             roofLights: [0.29, 0.52, 0.75],
+            walls: { left: { lower: [[0.58, 0.61, 1, 1.83, 0.9]], upper: [[0.58, 0.61, 1, 4.51, 0.91]] } },
             add: [
               {
                 at: [5.07, 6.67, -0.18, 0],
@@ -157,7 +179,12 @@ export default {
       ],
       homes: [
         ['w177351262', 'L'],
-        ['w172667510', 'R'],
+        // Low timber return beside the paved approach to the flats (7649535).
+        [
+          'w172667510',
+          'R',
+          { footway: 9.84, crossing: 6, garden: 'open', drive: 'full', paving: 'concrete', screen: false },
+        ],
       ],
     },
     // Large white house. The survey shows a slope to the road, a flat top at
@@ -523,6 +550,282 @@ export default {
       homes: [
         ['w172667473', 'R'],
         ['w177351270', 'L', { edge: 0 }],
+      ],
+    },
+
+    // West from Glebe Road. The walk runs behind a wide lime verge,
+    // crossed by the drives. Roof profiles from the TL4555 height grid:
+    // first the detached cross-roof, then eight hips with stacks at the
+    // party walls. Keep the two rows of fronts on their mapped lines.
+    // 5170523, 5693007 and 5348397 show brick corners, tall white bays
+    // and several different low boundaries. Individual finishes and the
+    // porches hidden by trees are estimates from that stretch.
+    {
+      type: 'detached',
+      edge: 0,
+      footway: 10,
+      crossing: 6,
+      eaves: 5.36,
+      ridge: 7.75,
+      ridges: 'across',
+      main: [2.45, 9.91],
+      side: { eaves: 5.28, walls: { front: { lower: [[0.5, 1.63, 3]], upper: [[0.5, 1.21, 2]] } } },
+      stack: 'none',
+      wall: 'brick:#8d5b47',
+      upper: 'render:#ebe6d9',
+      split: 2.71,
+      cover: 'plain:#695448',
+      crest: '#695448',
+      gutter: '#47433c',
+      bay: false,
+      porch: 'hood',
+      door: 4.06,
+      lower: [[0.733, 2.35, 4]],
+      upperWindows: [
+        [0.387, 0.96, 2],
+        [0.647, 1.26, 2],
+        [0.832, 1.27, 2],
+      ],
+      garden: 'open',
+      flank: 'fence',
+      drive: 'full',
+      paving: 'concrete',
+      paint: '#efede7',
+      homes: [['w172667570', 'L']],
+    },
+    {
+      type: 'tallBaySemi',
+      edge: 0,
+      footway: 10,
+      crossing: 6,
+      garden: 'wall',
+      drive: 'front',
+      cover: 'plain:#755346',
+      crest: '#704b3c',
+      stackWall: 'brick:#765344',
+      stackBand: 'brick:#63483c',
+      gutter: '#433e38',
+      wall: 'brick:#8d5945',
+      upper: 'dash:#dfd6c4',
+      split: 2.72,
+      quoins: false,
+      bay: { wide: 2.64, out: 0.67, apron: 'render:#e7e4da' },
+      porch: 'arch',
+      doorStyle: 'stained',
+      homes: [
+        [
+          'w172667460',
+          'L',
+          { ridge: 7.98, upper: 'render:#eee9dd', paint: '#3b4548', paving: 'gravel', garden: 'privet' },
+        ],
+        [
+          'w177345939',
+          'R',
+          {
+            ridge: 7.98,
+            paint: '#ebede6',
+            garden: 'open',
+            drive: 'side',
+            add: [{ at: [5.51, 7.83, 0.45, 7.6], wing: { eaves: 2.49, garage: true, paint: '#d7d6cf' } }],
+          },
+        ],
+        // Flat-roofed side of the wider south half, tile roof across the rest.
+        [
+          'w177345933',
+          'L',
+          {
+            main: [2.47, 8.57],
+            door: 3.58,
+            upperWindows: [[0.417, 1.06, 2]],
+            side: { eaves: 2.69, garage: true, paint: '#625447' },
+            ridge: 8.1,
+            drive: 'side',
+            paving: 'concrete',
+            garden: 'hedge',
+            paint: '#805448',
+          },
+        ],
+        [
+          'w172667531',
+          'R',
+          { ridge: 8.1, upper: 'render:#efede6', paint: '#344c56', garden: 'fence', bins: true },
+        ],
+        [
+          'w177345950',
+          'L',
+          { ridge: 8.2, cover: 'plain:#624d42', paint: '#eae7e2', paving: 'block', garden: 'wall' },
+        ],
+        [
+          'w172667492',
+          'R',
+          {
+            ridge: 8.2,
+            upper: 'dash:#d2c1a1',
+            cover: 'plain:#624d42',
+            paint: '#234341',
+            drive: 'side',
+            garden: 'privet',
+            add: [{ at: [0.16, 5.72, 7.58, 10.83], wing: 2.86 }],
+          },
+        ],
+      ],
+    },
+    // Beyond the break the houses stand six metres further back, with
+    // drives long enough for a full car behind the front wall.
+    {
+      type: 'tallBaySemi',
+      edge: 0,
+      footway: 10,
+      crossing: 6,
+      drive: 'front',
+      garden: 'wall',
+      divider: 'wall',
+      dividerHigh: 0.68,
+      paving: 'gravel',
+      wall: 'render:#e7e2d7',
+      quoins: 'brick:#925f48',
+      stackWall: 'brick:#795344',
+      stackBand: 'brick:#69483a',
+      cover: 'plain:#795547',
+      crest: '#7d5241',
+      gutter: '#474039',
+      bay: { wide: 2.63, apron: 'render:#edeae4', base: 'brick:#915843' },
+      doorStyle: 'stained',
+      homes: [
+        ['w177345954', 'L', { garden: 'hedge', paint: '#384e43', drive: 'side' }],
+        ['w172667470', 'R', { garden: 'open', wall: 'dash:#d2c3aa', paint: '#e9e6e0', paving: 'block' }],
+        // A broad, flat area at ridge height on the rear slope.
+        [
+          'w177345956',
+          'L',
+          {
+            ridge: 8.4,
+            loft: ['box'],
+            main: [2.36, 8.35],
+            door: 3.47,
+            upperWindows: [[0.416, 0.98, 2]],
+            side: { eaves: 2.67, garage: true, paint: '#d6d4cb' },
+            drive: 'side',
+            garden: 'wall',
+            paving: 'concrete',
+            paint: '#263943',
+          },
+        ],
+        ['w172667520', 'R', { ridge: 8.4, garden: 'privet', paint: '#74332d', bins: true }],
+        ['w177345946', 'L', { cover: 'plain:#694f41', garden: 'fence', paint: '#e8eae5', bins: true }],
+        ['w172667453', 'R', { cover: 'plain:#694f41', garden: 'wall', paint: '#2d3b3d', paving: 'block' }],
+        [
+          'w177345936',
+          'L',
+          {
+            ridge: 8.2,
+            cover: 'plain:#80533f',
+            wall: 'dash:#ded4c1',
+            garden: 'fence',
+            drive: 'side',
+            paint: '#384d55',
+          },
+        ],
+        [
+          'w172667494',
+          'R',
+          { ridge: 8.2, cover: 'plain:#80533f', garden: 'wall', paint: '#733733', paving: 'block' },
+        ],
+        [
+          'w177345957',
+          'L',
+          {
+            ridge: 8.5,
+            wall: 'render:#e4ddcc',
+            quoins: 'brick:#95573d',
+            gardenWall: 'brick:#81533e',
+            garden: 'wall',
+            drive: 'side',
+            paint: '#ece8db',
+          },
+        ],
+        [
+          'w172667478',
+          'R',
+          {
+            ridge: 8.5,
+            garden: 'wall',
+            gardenWall: 'brick:#855742',
+            wall: 'brick:#8a5948',
+            upper: 'dash:#e5dece',
+            split: 2.7,
+            quoins: false,
+            paint: '#465a54',
+          },
+        ],
+      ],
+    },
+
+    // The narrow front gable is a projection of a deeper detached
+    // house. The grid has a cross-ridge behind the step, then a
+    // sharp fall before the back of the mapped outline.
+    {
+      type: 'detached',
+      edge: [0, 2],
+      footway: 10,
+      crossing: 6,
+      ridges: 'across',
+      eaves: 5.43,
+      ridge: 8.48,
+      depth: 6.34,
+      rear: 2.7,
+      front: {
+        eaves: 5.32,
+        ridge: 7.53,
+        roof: 'gable',
+        walls: { front: { lower: [[0.5, 2.1, 3]], upper: [[0.5, 1.87, 3]] } },
+      },
+      wall: 'render:#e6dfd2',
+      cover: 'plain:#6d5142',
+      crest: '#6f5346',
+      stack: 'none',
+      bay: false,
+      door: 1.81,
+      porch: 'hood',
+      paint: '#39494c',
+      upperWindows: [[0.234, 1.36, 2]],
+      garden: 'beds',
+      divider: 'wall',
+      dividerHigh: 0.72,
+      drive: 'front',
+      paving: 'block',
+      homes: [['w172667557', 'R']],
+    },
+
+    // The pair set diagonally across the fork. Red brick, pale upper
+    // storey and a low wall towards the junction in 7714534. Estimate
+    // the obscured southern return and the length of the shared roof.
+    {
+      type: 'paleSemi',
+      edge: 3,
+      plot: 9.62,
+      eaves: 5.3,
+      ridge: 8.6,
+      wall: 'brick:#805343',
+      upper: 'render:#e7e5df',
+      split: 2.71,
+      cover: 'plain:#534a42',
+      crest: '#584b42',
+      stackWall: 'brick:#765044',
+      stackBand: 'brick:#704939',
+      gutter: '#383737',
+      garden: 'wall',
+      gardenWall: 'brick:#8a5544',
+      drive: 'none',
+      bay: { shape: 'square', top: 'hood', wide: 2.46, out: 0.51, lights: 3 },
+      porch: 'hood',
+      upperWindows: [
+        [0.2, 1, 2],
+        [0.72, 1.97, 3],
+      ],
+      homes: [
+        ['w172927822', 'L', { paint: '#473731' }],
+        ['w177306023', 'R', { paint: '#f0ebe3', garden: 'hedge' }],
       ],
     },
 

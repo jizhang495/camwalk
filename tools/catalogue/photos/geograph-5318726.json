@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5318726",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Rd,_A1134_-_geograph.org.uk_-_5318726.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5318726",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9e/Long_Rd%2C_A1134_-_geograph.org.uk_-_5318726.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a3779aab3124ae855b2a7cb769b5443ea2128645389840c38ecf1678a5ad319a",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-re-south/lre-west": {
+      "name": "Long Road, from Hills Road towards Adrian Way",
+      "targets": [
+        "w52161483"
+      ],
+      "context": [
+        "w215386040",
+        "w49200359",
+        "w1392352803"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Commons 136412049. High view down the approach. Paired lights, verge lines and three traffic lanes place the camera. The 2016 photo predates the cycle junction changes in 2021 and does not establish the current crossing layout. Source credit N Chadwick, Long Rd, A1134 (Geograph 5318726), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1706.788,2805.135],
+        "view": [1695.790049340831,2804.922676429742],
+        "heading": 271.106,
+        "pitch": -0.02845,
+        "vfov": 37.123,
+        "zoom": 2.2851442823068147,
+        "viewSize": [1088,724],
+        "eyeHeight": 3.1131761724352938,
+        "eyeY": 13.766
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e247b2c4b04555b3a27501c78e1137687d9ec52d5202b363b4935b1ce7b539f",
+          "elevation": 10.652823827564706,
+          "absoluteEye": 13.766
+        },
+        {
+          "version": "after",
+          "sha256": "851df69a9ecb836894203be5ccdd95ab6bcc2cb186bec7aa094fbe3d820fa708",
+          "elevation": 10.652823827564706,
+          "absoluteEye": 13.766
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "geograph-5289306",
+  "url": "https://www.geograph.org.uk/photo/5289306",
+  "photographer": "JThomas",
+  "date": "2017-02-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "071f717f2432c13e8dcf2774d8ba45b396b264ec362434f0d5b5e70aae5428c3",
+  "download": "https://s0.geograph.org.uk/geophotos/05/28/93/5289306_42f785f9.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-rd-east/ger-corner": {
+      "name": "Green End Road opposite the Milton Road stop",
+      "targets": [
+        "w131202557",
+        "w875921295",
+        "w131202559",
+        "w911510477"
+      ],
+      "cameraBlock": "B148",
+      "fit": "estimated",
+      "note": "Align the paired pebble-dashed fronts of Nos 1 and 3 and the white bay and timber gable of No 5 from the opposite pavement. Use roof and corner alignments for scale. The cycle scheme and adjoining junction have since changed. Position, field of view and lens height estimated. Source credit JThomas · Houses on Green End Road · 18 February 2017 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1954.64,-2559.12],
+        "view": [1952.9002612602008,-2548.25844812574],
+        "heading": 189.1,
+        "pitch": 0.03097,
+        "vfov": 44.889,
+        "zoom": 1.8575785340076167,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.253499126434325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b79fc6f0510759edb9b26d8a4838cb7eb4b9103907402aa0c3468693f29384f5",
+          "elevation": 4.633499126434325,
+          "absoluteEye": 6.253499126434325
+        },
+        {
+          "version": "after",
+          "sha256": "e7bf76978cb69be5c1776efdd73b9b60c1dafbacdff69f17b33574379d35257c",
+          "elevation": 4.633499126434325,
+          "absoluteEye": 6.253499126434325
+        }
+      ]
+    },
+    "streets-rd-east/ger-corner-detail": {
+      "name": "Nos 1-5 Green End Road, upper and lower bays",
+      "targets": [
+        "w131202557",
+        "w875921295",
+        "w131202559",
+        "w911510477"
+      ],
+      "role": "support",
+      "cameraBlock": "B148",
+      "status": "Detail control",
+      "note": "Closer control from the same pavement for the two shallow lower bays and the white projecting front beside them. Front gardens, paintwork and paving may have changed since the 2017 photo. Source credit JThomas · Houses on Green End Road · 18 February 2017 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1954.64,-2559.12],
+        "view": [1952.1019800309791,-2548.416801663201],
+        "heading": 193.34,
+        "pitch": 0.02058,
+        "vfov": 29.151,
+        "zoom": 2.9509861395178465,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.253499126434325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60150133561d89d6cb25af59e88be608555c45848339cd61b12b081d54d34ddb",
+          "elevation": 4.633499126434325,
+          "absoluteEye": 6.253499126434325
+        },
+        {
+          "version": "after",
+          "sha256": "f5f518d037bbca8f006beb316ee159e9a5fdcfb56ad8547dccbeaab7d0b42bf6",
+          "elevation": 4.633499126434325,
+          "absoluteEye": 6.253499126434325
+        }
+      ]
+    }
+  }
+}

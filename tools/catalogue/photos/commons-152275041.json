@@ -1,0 +1,89 @@
+{
+  "id": "commons-152275041",
+  "url": "https://commons.wikimedia.org/wiki/File:Lutheran_Church_-_geograph.org.uk_-_6674891.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6674891"
+  ],
+  "page": 152275041,
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "875321726c672301d2827348343c81bff77382d6a59c3d55e8332ff357785ef3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Lutheran_Church_-_geograph.org.uk_-_6674891.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qa-huntingdon/mur-westfield": {
+      "name": "Westfield House, Huntingdon Road",
+      "targets": [
+        "w158290691"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "Align the corner of Westfield House and the two gables behind the roadside board. The photograph is titled Lutheran Church but shows the villa. The church itself is behind the house. Eye position and tree cover are estimates. Source credit N Chadwick · Westfield House, Huntingdon Road · 24 September 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-582.7,-1223.1],
+        "view": [-581.6648085534964,-1234.0511816106339],
+        "heading": 5.4,
+        "pitch": 0.266,
+        "vfov": 51.83,
+        "zoom": 1.579195245679128,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.083110972642903
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "369d20e4d246a1a6b92e0963c7e53f7fe4df77506a8447297f32ba13e81e9443",
+          "elevation": 15.463110972642902,
+          "absoluteEye": 17.083110972642903
+        },
+        {
+          "version": "after",
+          "sha256": "d3519dc3ec9e96dc7514141cd8a04025e3f617dda664832a9e261f6c887f0fa1",
+          "elevation": 15.463110972642902,
+          "absoluteEye": 17.083110972642903
+        }
+      ]
+    },
+    "streets-qa-huntingdon/mur-board": {
+      "name": "Westfield House roadside sign and picket fence",
+      "targets": [
+        "w158290691"
+      ],
+      "role": "support",
+      "cameraBlock": "B366",
+      "status": "Detail control",
+      "note": "Detail control near the Huntingdon Road boundary. Check the fence, shrubbery, identifying board, and the view through to Westfield House. Source credit N Chadwick · Westfield House, Huntingdon Road · 24 September 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-582.7,-1223.1],
+        "view": [-584.7988989491421,-1233.8978990179241],
+        "heading": 349,
+        "pitch": 0.093,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.083110972642903
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc162813e5671eda34ecac572d1832ce46ca0861dee5d79f0f763e24a1091456",
+          "elevation": 15.463110972642902,
+          "absoluteEye": 17.083110972642903
+        },
+        {
+          "version": "after",
+          "sha256": "0b5ad255d46ce38475f613b2178dbf4f78708c0dc242b95e7b6509d1052fff3a",
+          "elevation": 15.463110972642902,
+          "absoluteEye": 17.083110972642903
+        }
+      ]
+    }
+  }
+}

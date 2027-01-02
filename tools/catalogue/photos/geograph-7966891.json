@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7966891",
+  "url": "https://commons.wikimedia.org/wiki/File:Byron_House,_Cambridge_Business_Park_-_geograph.org.uk_-_7966891.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7966891"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-01-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ee54569b2978a2f14f1837a2cdab0cad3076fc31ed2e8a20145c892fc31d4966",
+  "width": 5254,
+  "height": 3348,
+  "views": {
+    "streets-rc-milton/mrp-byron": {
+      "name": "Byron House from the guideway",
+      "targets": [
+        "w62319111"
+      ],
+      "context": [
+        "w464098914",
+        "w472244930"
+      ],
+      "cameraBlock": "B125",
+      "fit": "estimated",
+      "note": "Fit the south corner and both ends of the projecting eaves. Hugh Venables, 30 January 2025. The glass stair, banded brick and long upper light strip are clear. The bank hides the plinth. Source credit Hugh Venables · Byron House, Cambridge Business Park · Geograph 7966891 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2182.369,-2806.33],
+        "view": [2182.70089379269,-2817.3249918831425],
+        "heading": 1.729,
+        "pitch": 0.1377,
+        "vfov": 47.65,
+        "zoom": 1.7377092534306697,
+        "viewSize": [1100,701],
+        "eyeHeight": 1.6009016087502257,
+        "eyeY": 5.131
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c290492b208e3a52c76f94721d850ffca0bec5d3ab34da7cc3de9fda17e9a65e",
+          "elevation": 3.5300983912497745,
+          "absoluteEye": 5.131
+        },
+        {
+          "version": "after",
+          "sha256": "d094ab2798d039cbde2b03bf0005dee0a3192947c7aadaed78a9c15cb583a2a2",
+          "elevation": 3.5300983912497745,
+          "absoluteEye": 5.131
+        }
+      ]
+    }
+  }
+}

@@ -32,6 +32,11 @@ export const columns: Vec2[] = [
   [4.2, -11.4],
 ]
 export const totem: Vec2 = [18.3, 20.8]
+/** The sign and poster cases face along the shop. https://www.geograph.org.uk/photo/1849562 */
+export const posters: Vec2[] = [
+  [18.3, 19.02],
+  [18.3, 17.66],
+]
 /** Lamp columns stand at the back of the verges. The sign is the side they reach from. */
 export const lamps: Vec2[] = [
   [29, -2.55],
@@ -153,7 +158,12 @@ export default {
   ],
   solids: [
     ...columns.map(([u, v], i): [string, Outline, number] => ['pump-' + i, box(canopy, u, v, 3.3, 1.42), 1.9]),
-    ['totem', box(forecourt, ...totem, 1.6, 0.6), 5],
+    ['totem', box(forecourt, ...totem, 0.54, 1.84), 5],
+    ...posters.map(([u, v], i): [string, Outline, number] => [
+      'poster-' + i,
+      box(forecourt, u, v, 0.28, 1.1),
+      2.3,
+    ]),
     ['display', box(forecourt, -4.3, 0.55, 6.2, 1), 1],
     ['stores', box(forecourt, 8.75, -2.9, 1, 3), 1.8],
     ...lamps.map(([s, r], i): [string, Outline, number] => ['lamp-' + i, box(road, s, r, 0.18, 0.18), 3]),

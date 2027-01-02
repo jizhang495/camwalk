@@ -1,0 +1,56 @@
+{
+  "frontages": [
+    {
+      "name": "St Faith’s School, School House",
+      "source": "https://www.stfaiths.co.uk/wp-content/uploads/2025/06/Activities-Booklet-2024-2025-Summer-Update.pdf#page=8",
+      "windows": "The broad brick gable, the flat-topped dormer and a two-storey projecting side bay have white sashes. Two banks of arched lights surround the entrance in a tiled brick porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_8059094.jpg",
+      "date": "2025-05-27",
+      "photographer": "Mr Ignavy",
+      "description": "CC BY-SA 2.0. The May 2025 view shows the white frames and leaded panes, patterned terracotta over the entrance, the blue blind, planting, site map and marked court."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856814.jpg",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "CC BY-SA 2.0. View through the ironwork towards the tiled roof, white gutter and end bay."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856824.jpg",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "CC BY-SA 2.0. The gate signs, hedge and approaches seen across Trumpington Road."
+    },
+    {
+      "url": "https://www.stfaiths.co.uk/wp-content/uploads/2025/06/Activities-Booklet-2024-2025-Summer-Update.pdf#page=8",
+      "description": "The 2025 school plan places the main entrance at Gate 1, north of the playing field."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/subjects_education_slatter/",
+      "description": "Howard Slatter describes the origins of School House and the ornamental iron gates."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4555. Last returns over terrain suggest 7.3 m eaves, ridges near 11 m and a much lower rear range."
+    }
+  ],
+  "issues": [
+    "A generic block on open grass omitted the glazed porch, court and ornamental gate. The ironwork follows the branching outline in the photograph. Individual stems, the planting and the positions of the gate leaves are estimates.",
+    "The gate stands beyond the mapped end of w151769620. The short pedestrian leaf is shown open. The school door remains closed. Rear windows and roof junctions are estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-168885767#streets-qe-south/trq-iron",
+    "commons-168885882#streets-qe-south/trq-school",
+    "commons-172605438#streets-qe-south/trq-porch"
+  ]
+}

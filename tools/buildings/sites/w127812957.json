@@ -1,13 +1,31 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Sir Isaac Newton",
       "address": "84 Castle Street, Cambridge CB3 0AJ",
       "source": "https://www.sirisaacnewton-cambridge.co.uk/",
-      "windows": "The pub exterior shows a painted green frontage, pale window frames, dark fascia and a central round feature. The 2012 Castle and Victoria Road conservation appraisal, p. 17, identifies its Dutch gable. The recessed western wing follows the OSM return. https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=18"
+      "windows": "The operator's exterior and the Pubs Galore views show a blue two-storey front with three window groups, a narrow green fascia and brick piers below a curved pediment. A white ring sits in the middle ground-floor window. The clock is on the recessed west wing above an awning."
+    },
+    {
+      "name": "Front bar",
+      "source": "https://www.sirisaacnewton-cambridge.co.uk/gallery/",
+      "windows": "The interior view toward the circular glazing detail shows dark tables, iron posts, red upholstery and pale window bars. The street views show tables in the recess beside the entrance. The door stays closed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.pubsgalore.co.uk/pubpictures/2705/#457121",
+      "photographer": "paulof horsham",
+      "description": "Closer angle on the brick piers, painted stacks, eaves and wing clock. Pictures 457120 and 457121 were posted in October 2025. Their capture dates are unknown."
     }
   ],
   "issues": [
-    "OSM w127812957 at 774e0cc2a and regional EA heights 4.2 / 6.9 m. The gable curve, clock, sash spacing, sign lettering, colour values, return and rear roof are interpretations. The pub photographs are undated. No benches on the mapped footway."
+    "Main eaves and openings are scaled to the mapped frontage. The lower wing and ridge follow the approximate 4.2 and 6.9 m roof ranges. Rear roof slopes, the entrance return and positions of the indoor fittings are estimates.",
+    "The tree position and height are estimates from the crown above the clock wing. The movable boards in the street photograph are omitted to keep the footway clear."
+  ],
+  "photoViews": [
+    "ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton",
+    "ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton-3x"
   ]
 }

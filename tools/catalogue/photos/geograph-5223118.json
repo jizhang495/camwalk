@@ -1,0 +1,62 @@
+{
+  "id": "geograph-5223118",
+  "url": "https://www.geograph.org.uk/photo/5223118",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Histon_Rd_-_geograph.org.uk_-_5223118.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bc53f46800d56cfeb03fb48824591006c4f0b86ede8559c47d5e9af364d51084",
+  "download": "https://s0.geograph.org.uk/geophotos/05/22/31/5223118_52b2a626.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/hsq-roseford": {
+      "name": "South past Roseford Road and the west-side bay windows",
+      "targets": [
+        "w176165648",
+        "w176165649",
+        "w170089167",
+        "w176165643",
+        "w176165650",
+        "w176165644",
+        "w993329351"
+      ],
+      "context": [
+        "w4076125",
+        "w4072398"
+      ],
+      "cameraBlock": "B147",
+      "fit": "estimated",
+      "note": "Elevated historical street view. Estimate height and lens from the houses and road width. Use the window rhythm, greenery and utility poles, retaining the later cycle lanes. Source credit N Chadwick · Histon Rd · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-387.33,-2572.8],
+        "view": [-387.21481037472125,-2561.8006031369796],
+        "heading": 179.4,
+        "pitch": 0.005,
+        "vfov": 24.8,
+        "zoom": 3.4900032866676605,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.5187850773334493,
+        "eyeY": 11.35
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a72233069d8f6f9b72e302e478bd4c4af74bbbd939b13cbf71b4ba36c4ae0142",
+          "elevation": 7.83121492266655,
+          "absoluteEye": 11.35
+        },
+        {
+          "version": "after",
+          "sha256": "f3e06906fb3353b91d188b3f004265779a10bbf6d42d06e840ba5f5a94c4384d",
+          "elevation": 7.83121492266655,
+          "absoluteEye": 11.35
+        }
+      ]
+    }
+  }
+}

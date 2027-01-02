@@ -1,0 +1,81 @@
+{
+  "id": "ref-c7c4191f897343f0",
+  "url": "https://fs-03.apex27.co.uk/data_7d10/listing_301321_0025_fc5deb0e.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6dc61ac9dfd5936f54d9203c78c608635f0a9109dcfb4cdc6eaee5d26f87e127",
+  "width": 2000,
+  "height": 1331,
+  "views": {
+    "streets-rb-arbury/arw-albemarle": {
+      "name": "Albemarle Way towards Arbury Road, 7–12 and adjoining balconies",
+      "targets": [
+        "w881965827"
+      ],
+      "cameraBlock": "B106",
+      "fit": "estimated",
+      "note": "The PDF was created on 5 April 2024, no photo date given. Fit the brick pier to the right of the open stair, the address plate and cream panels. Predominantly vertical lines in the photograph suggest perspective correction. The walk-up end is nearer the road, the garage edge behind the screen fixes the side. Source credit Pocock + Shaw · Albemarle Way, Cambridge · particulars, cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [405.45,-2775.3],
+        "view": [409.8362397581777,-2765.212339181764],
+        "heading": 156.5,
+        "pitch": 0.145,
+        "vfov": 72.4,
+        "zoom": 1.0484193763855698,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.313124463856223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "24d36de18132d13ecc5aeff3050454c0e38208abc88ef2812d21d93de458396a",
+          "elevation": 7.693124463856222,
+          "absoluteEye": 9.313124463856223
+        },
+        {
+          "version": "after",
+          "sha256": "44378968428bd35e88901b8a754f7fe15173c5ee9d82ab5164ccde7274fca10b",
+          "elevation": 7.693124463856222,
+          "absoluteEye": 9.313124463856223
+        }
+      ]
+    },
+    "streets-rb-arbury/arw-albemarle-4x": {
+      "name": "Albemarle Way, perforated stair enclosure and address plate · 4×",
+      "targets": [
+        "w881965827"
+      ],
+      "role": "support",
+      "cameraBlock": "B106",
+      "status": "Zoom control",
+      "note": "Diagnostic from the same camera turned towards the left edge of the cover photograph, showing the stair and sign. Source credit Pocock + Shaw · Albemarle Way, Cambridge · particulars, cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [405.45,-2775.3],
+        "view": [415.5178943195376,-2770.8685776582884],
+        "heading": 113.75687876021816,
+        "pitch": 0.12551649442310014,
+        "vfov": 20.737691493891916,
+        "zoom": 4.193677505542279,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.313124463856223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "978b7635343003d1eb8fc6621c4174465d6e75d7117753d1d3efe74e7fb8217f",
+          "elevation": 7.693124463856222,
+          "absoluteEye": 9.313124463856223
+        },
+        {
+          "version": "after",
+          "sha256": "28c0b21dcef12f8d8eb4ae6e55dfd3676e3ac6c0f7665a22512907394ff4b5d7",
+          "elevation": 7.693124463856222,
+          "absoluteEye": 9.313124463856223
+        }
+      ]
+    }
+  }
+}

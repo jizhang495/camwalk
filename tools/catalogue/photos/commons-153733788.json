@@ -1,0 +1,59 @@
+{
+  "id": "commons-153733788",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_6828561.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6828561"
+  ],
+  "page": 153733788,
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6f159ca7ce92994ecbb923ee3f7e3d2cd48a7594a3064707c192778aa91455dd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Houses_on_Milton_Road%2C_Cambridge_-_geograph.org.uk_-_6828561.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-rc-milton/mrs-stock": {
+      "name": "Houses facing Milton Road by Union Lane",
+      "targets": [
+        "w430319385",
+        "w1286884086",
+        "w26986895"
+      ],
+      "context": [
+        "w768799137",
+        "w1327291380"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Fit to the eaves, hip, pipe and door. Position is approximate. The old pavement, lamp and bollard predate the rebuilt tracks and bypass stop. Source credit David Howard · Houses on Milton Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1072.47,-1767.5],
+        "view": [1081.0762989163425,-1760.6493344146309],
+        "heading": 128.52,
+        "pitch": 0.057,
+        "vfov": 40.3,
+        "zoom": 2.0911631925523104,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 6.434447559118268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ab121f4ac80ecfa8cdf07453a519d22885a2ec1bb0d71224e3e7b63fe168a5a",
+          "elevation": 4.814447559118268,
+          "absoluteEye": 6.434447559118268
+        },
+        {
+          "version": "after",
+          "sha256": "f36bfaf43d9031a79aa3971d337adaab50c3da9630b36e02b722e8de04724a34",
+          "elevation": 4.814447559118268,
+          "absoluteEye": 6.434447559118268
+        }
+      ]
+    }
+  }
+}

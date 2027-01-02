@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "19 Barton Road",
+      "address": "19 Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=16",
+      "windows": "A white three-light window is visible under the front eaves. The smaller side lights and lower casements follow the proportions at no. 21."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Croft_Gardens_gone_-_geograph.org.uk_-_6539797.jpg",
+      "photographer": "John Sutton",
+      "date": "2020-07-17",
+      "description": "The left edge shows part of the front casement and sloping tiled roof. The adjacent house, no. 21, supplies the closer window detail. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The previous model had plain sashes, a slate roof and no garden enclosure. The 2019 Environment Agency TL4055 roof returns show a lower hip over the projecting front and a higher transverse ridge, mirroring the plan of no. 21.",
+    "Only the upper front is visible in the photograph. The entrance, lower and rear windows, brick colour, drive and hedge openings are estimates. The house remains private."
+  ],
+  "photoViews": [
+    "commons-151136626#streets-qe-south/bri-casements",
+    "commons-151136626#streets-qe-south/bri-hips",
+    "commons-156480121#streets-qe-south/bri-pair"
+  ]
+}

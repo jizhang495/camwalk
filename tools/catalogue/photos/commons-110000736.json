@@ -1,0 +1,59 @@
+{
+  "id": "commons-110000736",
+  "url": "https://commons.wikimedia.org/wiki/File:Mowbray_Road,_striped_houses_-_geograph.org.uk_-_2616961.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2616961"
+  ],
+  "page": 110000736,
+  "photographer": "John Sutton",
+  "date": "2011-09-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f3b46171371e0c98a657999eed73debd8c66d43a405100394161d30b18201f6a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Mowbray_Road%2C_striped_houses_-_geograph.org.uk_-_2616961.jpg",
+  "width": 1024,
+  "height": 779,
+  "views": {
+    "streets-re-south/mws-return": {
+      "name": "Mowbray Road from the north, before the yellow repaint",
+      "targets": [
+        "w177503122",
+        "w177503127",
+        "w177503133",
+        "w172927746"
+      ],
+      "role": "support",
+      "context": [
+        "w833581035"
+      ],
+      "status": "Walking control",
+      "note": "Oblique control for the north return, horizontal pink bands and fences. Later views establish the repaint from cream to yellow on the nearest pair. Source credit John Sutton, Mowbray Road, striped houses, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2226.01,2497.67],
+        "view": [2225.3633794284956,2508.650978182134],
+        "heading": 183.37,
+        "pitch": 0.037,
+        "vfov": 25.67,
+        "zoom": 3.367878290296305,
+        "viewSize": [1120,852],
+        "eyeHeight": 1.62,
+        "eyeY": 5.538307556665589
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df6b798b74eca89ea0cafdc65e51c0101541ced68c00bd14b6e512a63eccfd98",
+          "elevation": 3.9183075566655887,
+          "absoluteEye": 5.538307556665589
+        },
+        {
+          "version": "after",
+          "sha256": "f145564806f0f61a5ab4cacbacc027be15146de0422e01d8923465438196a00e",
+          "elevation": 3.9082068489930712,
+          "absoluteEye": 5.538307556665589
+        }
+      ]
+    }
+  }
+}

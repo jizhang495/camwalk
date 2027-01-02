@@ -2,14 +2,19 @@
   "frontages": [
     {
       "name": "Westfield Lane front",
-      "address": "Westfield Lane, Cambridge",
+      "address": "25 Westfield Lane, Cambridge",
       "source": "https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf",
-      "windows": "Appraisal of June 2012: a striking small church of painted blockwork, entered from the lane."
+      "windows": "The June 2012 appraisal describes painted blockwork. Ben Harris’s photograph of 8 June 2008 shows three round-headed windows in square surrounds. The recessed entrance has a pair of red doors, diagonal glazing, three tall sidelights and a stone cross."
     }
   ],
+  "assessment": { "exterior": "detailed", "materials": "customised" },
   "issues": [
-    "No photograph was found. The two pointed roofs follow the octagons of the outline and the 7.3 m ridge of the height survey of 2019.",
-    "The windows, the door, the cross and the name are estimates."
+    "The church directory gives the Westfield Lane address at https://lutheranchurch.org.uk/directory/cambridge/. The photographed colours, planting and bay markings may have changed since 2008.",
+    "The roof levels follow the December 2019 Environment Agency survey and the view from the lane. Roof edges, unseen elevations, steps, ramp and kerb positions are estimates."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "commons-13519082#streets-qa-huntingdon/mur-chapel",
+    "commons-13519082#streets-qa-huntingdon/mur-church"
+  ]
 }

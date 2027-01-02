@@ -1,0 +1,50 @@
+{
+  "id": "geograph-6535782",
+  "url": "https://www.geograph.org.uk/photo/6535782",
+  "photographer": "John Sutton",
+  "date": "2020-07-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fdd82137253aee4f39492a8f63b3a7c7963d94eab82ea4f2226ed0568dc25fc1",
+  "download": "https://s0.geograph.org.uk/geophotos/06/53/57/6535782_0ee20779.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/mgr-lady": {
+      "name": "Madingley Road west across the Lady Margaret Road lights",
+      "targets": [
+        "w3373129",
+        "w1065951994"
+      ],
+      "cameraBlock": "B430",
+      "fit": "estimated",
+      "note": "The eastern verge on the north side. Match the split island, footway, westbound vanishing point, avenue and curved wall at Lady Margaret Road. Ignore temporary notices. Position and grade estimated from the 2020 crossing. Source credit John Sutton · Geograph 6535782 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-466.3,-724.9],
+        "view": [-477.1982262451859,-726.3928712967773],
+        "heading": 277.8,
+        "pitch": 0.119,
+        "vfov": 45,
+        "zoom": 1.852491221153703,
+        "viewSize": [1080,719],
+        "eyeHeight": 1.62,
+        "eyeY": 6.294785320105499
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1cf18a812d68be51fdc10040b75fb530825376a4e9ed41f90718012f948ce820",
+          "elevation": 4.6747853201054985,
+          "absoluteEye": 6.294785320105499
+        },
+        {
+          "version": "after",
+          "sha256": "afdcef724e167acef74e25190ae2c224d4aefd515b79af91f2caf9ec6cf83903",
+          "elevation": 4.6747853201054985,
+          "absoluteEye": 6.294785320105499
+        }
+      ]
+    }
+  }
+}

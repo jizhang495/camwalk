@@ -4,12 +4,18 @@
       "name": "Front towards Huntingdon Road",
       "address": "30 Huntingdon Road, Cambridge",
       "source": "https://www.waymarking.com/waymarks/WMAP2X_Evangelical_Lutheran_Church_of_England_28_Huntingdon_Road_Cambridge_Cambridgeshire_UK",
-      "windows": "30 January 2011: white windows under red brick arches, a pointed red door between two lancets and stone windows on both sides of it at ground level."
+      "windows": "The view from 30 January 2011 shows white windows under red brick arches and a pointed red door between two lancets. N Chadwick’s photograph of 24 September 2019 shows brown palings, a black and gold directory and a climber round the side of the house."
     }
   ],
+  "assessment": { "exterior": "detailed", "materials": "customised" },
   "issues": [
-    "The other three sides are estimates.",
-    "The lean-to at the left of the front lies within the mapped wall here."
+    "The side canopy, ivy and tree positions are estimated. The rear and west elevations are largely unseen. The left lean-to lies within the mapped wall.",
+    "Cycle parking to the right inside the iron gates is confirmed by https://www.cambridgepres.org.uk/activities/sunday-services. Stand type and count are estimates.",
+    "The directory retains its 2019 layout with current uses from https://www.westfield.cam.ac.uk/accommodation/ and https://lutheranchurch.org.uk/directory/cambridge/. Personal details, dated programme names and service times are omitted."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "commons-152275041#streets-qa-huntingdon/mur-board",
+    "commons-152275041#streets-qa-huntingdon/mur-westfield"
+  ]
 }

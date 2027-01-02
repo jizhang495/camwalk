@@ -1,0 +1,101 @@
+{
+  "id": "ref-b51652861de540cb",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/LongRoad_MillCottages_2018-352x257-1.jpg",
+  "photographer": "Howard Slatter",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fbe02336aa896b909234e541cb6a672822fdf932f59640ae5203260874546a97",
+  "width": 352,
+  "height": 257,
+  "views": {
+    "streets-re-south/lrw-mill": {
+      "name": "Mill Cottages across Long Road, eastern return",
+      "targets": [
+        "w171557631",
+        "w769787376",
+        "w769787377",
+        "w769787378",
+        "w3986538",
+        "w4040874"
+      ],
+      "context": [
+        "w171396421",
+        "w765103899",
+        "w171561818"
+      ],
+      "fit": "estimated",
+      "note": "Photograph credited to 2018, exact day unknown. Fit the two ends of the four mapped plots, sloping roof, five upper windows, far gate and cycle line. The separate status of the eastern return is uncertain. See https://trumpingtonlocalhistorygroup.org/streets/streets_longroad_west/ Source credit Howard Slatter · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.34,2616.54],
+        "view": [47.018084082200225,2607.5381457949893],
+        "heading": 324.92,
+        "pitch": 0.077,
+        "vfov": 47.44,
+        "zoom": 1.7463631240669344,
+        "viewSize": [1056,771],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.113183170557022
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff005eb1c97fe17e179b4cd44146fc9c5aee7364426b106fd134c97bf4d80fba",
+          "elevation": 12.493183170557021,
+          "absoluteEye": 14.113183170557022
+        },
+        {
+          "version": "after",
+          "sha256": "707de82391e3e1cd9b08b57920cb055d69e573e846b1255f25940fc1401d1927",
+          "elevation": 12.493183170557021,
+          "absoluteEye": 14.113183170557022
+        }
+      ]
+    },
+    "streets-re-south/lrw-mill-walk": {
+      "name": "Mill Cottages near the north cycle strip, playable side",
+      "targets": [
+        "w171557631",
+        "w769787376",
+        "w769787377",
+        "w769787378",
+        "w3986538",
+        "w4040874"
+      ],
+      "role": "support",
+      "context": [
+        "w171396421",
+        "w765103899",
+        "w171561818"
+      ],
+      "cameraBlock": "B791",
+      "status": "Walking control",
+      "note": "Inside the fixed perimeter. Closer view along the five upper bays, a control only. The original Slatter photograph is from the other side of Long Road. Source credit Howard Slatter · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [51.66,2608.45],
+        "view": [43.73393777151636,2600.8225798889657],
+        "heading": 313.9,
+        "pitch": 0.135,
+        "vfov": 57.8,
+        "zoom": 1.3900104408128051,
+        "viewSize": [1056,771],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.240094686746602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e50a988015e71fb9c96410bfcb5ac5702dc4670352dd58c522627fe71bf4365",
+          "elevation": 12.6200946867466,
+          "absoluteEye": 14.240094686746602
+        },
+        {
+          "version": "after",
+          "sha256": "b1cbe1856537ade08ddf806d18d9113af6a06f0b4d85cb1781018f85bd926971",
+          "elevation": 12.6200946867466,
+          "absoluteEye": 14.240094686746602
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-6ff432d12fe8e1af",
+  "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/0S7A0552A.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b27196657034215c884b49242eec3489924d035734c972cad591f1819c97e41b",
+  "width": 2000,
+  "height": 1333,
+  "views": {
+    "streets-rc-milton/mrs-westbrook-doors": {
+      "name": "Grey-panelled pair on Westbrook Drive",
+      "targets": [
+        "w485473184",
+        "w485473185"
+      ],
+      "context": [
+        "w485473187",
+        "w439772853"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "The pair near the bend has deep doors, single upper lights beside the window stacks and dark metal spandrels. Fit to the parapet, thresholds and the visible end of the next pair. Project and other photographs at https://www.nparchitects.co.uk/portfolios/21-23-milton-road/ Construction years only. Actual exposure date unknown. Source credit Nicholas Phillips Architects Ltd · 21–23 Milton Road, Cambridge (2016–2017 project) · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [506.32,-1304.4],
+        "view": [502.64631486261817,-1294.031584619076],
+        "heading": 199.51,
+        "pitch": 0.1724,
+        "vfov": 38.52,
+        "zoom": 2.196055566487173,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.62,
+        "eyeY": 5.513250102996828
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5794d59f2c2699ac6d64cd69fe7ef530f8e1b16cfa3ae53a4fb286ffa64d2db8",
+          "elevation": 3.893250102996828,
+          "absoluteEye": 5.513250102996828
+        },
+        {
+          "version": "after",
+          "sha256": "45f12ae5f25076f64e29b52fbf69e3a408e24000299c5e4744deb1810589a447",
+          "elevation": 3.893250102996828,
+          "absoluteEye": 5.513250102996828
+        }
+      ]
+    }
+  }
+}

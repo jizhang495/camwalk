@@ -1,0 +1,51 @@
+{
+  "id": "ref-c9e8d2c62e424136",
+  "url": "https://commons.wikimedia.org/wiki/File:BBC_Radio_Cambridgeshire,_Cambridge_Business_Park.jpg",
+  "photographer": "Smb1001",
+  "date": "2021-12-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "8907369fc98a7a8897d1359e00cbf6f90811f1a96d377e4edb1715cdbd67622d",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-rc-milton/mrp-pembroke": {
+      "name": "Pembroke House from Cowley Park Road",
+      "targets": [
+        "w62319106"
+      ],
+      "context": [
+        "w385855392"
+      ],
+      "cameraBlock": "B126",
+      "fit": "estimated",
+      "note": "Fit the glass corner, roof and first two projecting screen uprights. The photograph dates to December 2021. A recent letting calls this the former BBC building. The sign and parked cars are transient. Source credit Smb1001 · BBC Radio Cambridgeshire, Cambridge Business Park · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2235.923,-2909.498],
+        "view": [2238.5267273890045,-2898.8105960269227],
+        "heading": 166.308,
+        "pitch": 0.1,
+        "vfov": 55.811,
+        "zoom": 1.4488921504254675,
+        "viewSize": [1100,825],
+        "eyeHeight": 2.015518063813447,
+        "eyeY": 5.041
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5d272e3bbdb6d8555fb362f96b3f5d483c978d07fbf905cd24207fb3b6f7676",
+          "elevation": 3.0254819361865533,
+          "absoluteEye": 5.041
+        },
+        {
+          "version": "after",
+          "sha256": "c539de3f7eaa7d7debcd97acfefadc2c0234b10fb43cbd1a6eced60ef8700150",
+          "elevation": 3.0254819361865533,
+          "absoluteEye": 5.041
+        }
+      ]
+    }
+  }
+}

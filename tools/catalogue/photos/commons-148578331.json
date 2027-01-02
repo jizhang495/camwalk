@@ -1,0 +1,62 @@
+{
+  "id": "commons-148578331",
+  "url": "https://commons.wikimedia.org/wiki/File:Alfred_Close,_Queen_Edith%27s_Way_-_geograph.org.uk_-_6368639.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6368639"
+  ],
+  "page": 148578331,
+  "photographer": "John Sutton",
+  "date": "2020-01-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1d89549ae19a50e8008766446e515ca70fcac83a4d51045f7db6fa8fa7a2ad6f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Alfred_Close%2C_Queen_Edith%27s_Way_-_geograph.org.uk_-_6368639.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-re-south/mws-alfred": {
+      "name": "Alfred Close entrance and recessed court",
+      "targets": [
+        "w997208006",
+        "w997208007",
+        "w997208008",
+        "w997208016",
+        "w802704970"
+      ],
+      "context": [
+        "w997208012",
+        "w997208015",
+        "w802704971"
+      ],
+      "cameraBlock": "B801",
+      "fit": "estimated",
+      "note": "Perspective from the mouth of the housing court, fitted to the front gables, garage openings, eaves and far central gable. The fitted camera lies a little further north than the Commons geotag. Source credit John Sutton, Alfred Close, Queen Edith's Way, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1831.22,2781.13],
+        "view": [1830.4929027479932,2770.154056779205],
+        "heading": 356.21,
+        "pitch": 0.0759,
+        "vfov": 46.77,
+        "zoom": 1.7744624519957433,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.51258101940154
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e905226ce20586781a9e2b866583fd46646463bd45c637c881e150012320191",
+          "elevation": 7.89258101940154,
+          "absoluteEye": 9.51258101940154
+        },
+        {
+          "version": "after",
+          "sha256": "f4af12411fdcd3cd6c5745898f36508643970b224e9e2705c86f4a1ded1d6e06",
+          "elevation": 7.89258101940154,
+          "absoluteEye": 9.51258101940154
+        }
+      ]
+    }
+  }
+}

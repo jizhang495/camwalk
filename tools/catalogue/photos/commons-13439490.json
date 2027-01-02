@@ -1,0 +1,57 @@
+{
+  "id": "commons-13439490",
+  "url": "https://commons.wikimedia.org/wiki/File:Queen_Edith%27s_Way_-_geograph.org.uk_-_767042.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/767042"
+  ],
+  "page": 13439490,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0893cdbfa208a17ccb298ad56eb75b7d93a16713474c7d929cecba5ca463747",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/28/Queen_Edith%27s_Way_-_geograph.org.uk_-_767042.jpg",
+  "width": 640,
+  "height": 472,
+  "views": {
+    "streets-re-south/mws-hollies": {
+      "name": "Queen Edith’s Way opposite The Hollies",
+      "targets": [
+        "w723653652"
+      ],
+      "role": "support",
+      "context": [
+        "w1113730572",
+        "w1113730573"
+      ],
+      "status": "Detail control",
+      "note": "Older overview from beyond the playable edge. Alignment estimated from the mast, road and verge edges. Use only where the hedge and tall crowns persist on the 2019 survey. Do not infer present occupancy, boundaries or individual building uses from the image. Source credit Sebastian Ballard, Queen Edith's Way, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1907.45,2787.24],
+        "view": [1917.6104693663044,2783.0251616571463],
+        "heading": 67.47,
+        "pitch": 0.0187,
+        "vfov": 41.78,
+        "zoom": 2.01048357827515,
+        "viewSize": [960,708],
+        "eyeHeight": 1.62,
+        "eyeY": 7.3525451654875695
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eee431b38e4f985fb7c2d0f8211e287a6e73b5e3435e058c9b44477f29d2ad51",
+          "elevation": 5.732545165487569,
+          "absoluteEye": 7.3525451654875695
+        },
+        {
+          "version": "after",
+          "sha256": "f0517efefe9f99ea78fb3588a7f2d039e6d8a888a5d225b46b27898426019294",
+          "elevation": 5.732545165487569,
+          "absoluteEye": 7.3525451654875695
+        }
+      ]
+    }
+  }
+}

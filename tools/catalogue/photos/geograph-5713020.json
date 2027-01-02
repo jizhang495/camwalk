@@ -1,0 +1,52 @@
+{
+  "id": "geograph-5713020",
+  "url": "https://www.geograph.org.uk/photo/5713020",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/71/30/5713020_bf7dde0b.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2018-03-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ba677cfbc7764fc04debdf56fbb2e2f9b9d1403fe33256aab85f659add8a04fd",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-rb-arbury/arm-nicholson": {
+      "name": "Nicholson Way flats from Arbury Road",
+      "targets": [
+        "w881765398",
+        "w1572011569"
+      ],
+      "cameraBlock": "B153",
+      "fit": "estimated",
+      "note": "Fit from the first stepped bay, low roof and centre gallery across the road. Existing cycle tracks postdate the old hatching. Estimate hedge height and tree spread in leaf. Source credit John Sutton · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [640.5,-2482.6],
+        "view": [638.8702990284097,-2493.4786062867997],
+        "heading": 351.48,
+        "pitch": 0.134,
+        "vfov": 40.05,
+        "zoom": 2.1053548359490937,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.96499925494194
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ecf6ad20e95d742e1135d2aa77a314d13021de0a755de990225860cbc040756",
+          "elevation": 8.34499925494194,
+          "absoluteEye": 9.96499925494194
+        },
+        {
+          "version": "after",
+          "sha256": "daf0e09625ab0ed36db59ccd0d0649e8c8e645b9841946bf9adfba56adfb0d5c",
+          "elevation": 8.34499925494194,
+          "absoluteEye": 9.96499925494194
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "Papa Johns Pizza",
+      "address": "643 Newmarket Road, Cambridge CB5 8PB",
+      "source": "https://ratings.food.gov.uk/business/1472645/papa-johns-cambridge",
+      "windows": "The Food Standards Agency inspection of 25 November 2026 records Papa Johns at 643 Newmarket Road."
+    },
+    {
+      "name": "Papa Johns Pizza",
+      "address": "643 Newmarket Road, Cambridge CB5 8PB",
+      "source": "https://www.papajohns.co.uk/stores/cambridge-newmarket-road",
+      "windows": "The operator lists delivery and collection from this address. The fascia lettering identifies the current business."
+    },
+    {
+      "name": "Former Barnwell Post Office",
+      "address": "643 Newmarket Road, Cambridge CB5 8PB",
+      "source": "https://commons.wikimedia.org/wiki/File:Former_Barnwell_Post_Office_-_geograph.org.uk_-_746949.jpg",
+      "windows": "The 2008 image predates the pizza shop. It shows narrow brick piers, a broad fascia, a door left of the larger display window and a pillar box on the paved forecourt. The shutter, old blue paint and letting sign belong to the closed premises."
+    },
+    {
+      "name": "Pillar box beside 643 Newmarket Road",
+      "source": "https://www.theedkins.co.uk/postboxes/directory.htm",
+      "windows": "The entry for CB5 49 places the box on Newmarket Road. Its position at the eastern end of the frontage is estimated from the 2008 photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The low roof follows the December 2019 Environment Agency survey on TL4555. The historic photograph provides the frontage proportions only. The present colour scheme, sign, frame divisions, rear wall and position of the tree are estimates.",
+    "The glazed shop remains closed to players. The collection counter, pizza cartons and menu screens illustrate the current use. Their arrangement is inferred. The old median crossing furniture is beyond the playable road edge."
+  ],
+  "photoViews": [
+    "commons-13412614#streets-qd-east/abq-post",
+    "commons-13412614#streets-qd-east/abq-post-lane"
+  ]
+}

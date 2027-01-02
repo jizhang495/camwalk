@@ -49,6 +49,23 @@ const earlyRow = {
 } satisfies Omit<HomeRow, 'homes'>
 
 export default {
+  // Follow the rebuilt edge in Geograph 6754034 (1 Dec 2019). Geograph
+  // 4958057 (20 Feb 2016) shows the column beside 40b before the cycle
+  // tracks. Heights and offsets are estimates, clear of both tracks.
+  tarmac: true,
+  surface: 'asphalt:#afaead',
+  posts: [
+    [2, 1, 13.25, 'lamp', 0.33, 7.52],
+    [2, -1, 26.63, 'lamp', 0.27, 7.51],
+    [3, 1, 22.02, 'lamp', 0.31, 7.45],
+    [4, -1, 6.89, 'lamp', 0.29, 7.51],
+    [5, 1, 17.3, 'lamp', 0.26, 7.52],
+    [5, -1, 25.64, 'pole'],
+    [7, -1, 17.07, 'lamp', 0.29, 7.48],
+    [8, 1, 8.99, 'lamp', 0.32, 7.41],
+    [8, -1, 32.8, 'lamp', 0.31, 7.45],
+    [9, -1, 11.92, 'lamp', 0.27, 7.52],
+  ],
   homes: [
     // D10 B148, opposite Scarsdale Close. The view from the drive at 12
     // shows three low tiled bay roofs beneath a continuous rendered front.

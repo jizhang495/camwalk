@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6753994",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Business_Park_-_geograph.org.uk_-_6753994.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6753994"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "099432c404ed31f263bb2e07b4e9acb0d3fbecf1a9ec180a70cd03914c75f429",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-rc-milton/mrp-cowley": {
+      "name": "Cowley Park Road from Milton Road",
+      "targets": [
+        "w70520874",
+        "w366933816",
+        "w152437680"
+      ],
+      "context": [
+        "w62319117",
+        "w993676860",
+        "w131739906"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Fit the right edge of the arrival court to the stone wall beside the glazed lodge. Approximate camera setback on the north-west side of Milton Road. Temporary cones in December 2019 excluded. Source credit N Chadwick · Cambridge Business Park · Geograph 6753994 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2173.796,-2957.876],
+        "view": [2182.710284039797,-2951.4311927835024],
+        "heading": 125.866,
+        "pitch": -0.0213,
+        "vfov": 16.684,
+        "zoom": 5.232978183640305,
+        "viewSize": [1100,735],
+        "eyeHeight": 1.6016080373525625,
+        "eyeY": 5.009
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8208877128da67383c609129c92f9d89b18af67890c299746e8ff78e06b5adc7",
+          "elevation": 3.407391962647438,
+          "absoluteEye": 5.009
+        },
+        {
+          "version": "after",
+          "sha256": "1c63e3f6fb3183af731c35b2b573bd68c77583b19c2d9c5c7196ac6d4ba360f0",
+          "elevation": 3.407391962647438,
+          "absoluteEye": 5.009
+        }
+      ]
+    }
+  }
+}

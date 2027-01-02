@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "357 Milton Road",
+      "address": "357 Milton Road, Cambridge CB4 1SP",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_on_Milton_Road,_Cambridge_-_geograph.org.uk_-_5560761.jpg",
+      "windows": "A low bay sits below a wide white window in a buff gable. The hedge hides the outer doorway. The Golden Hind clock tower rises above the left pitch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. The common hip reaches about 8.1 m and the single chimney about 9 m. The forward peaks and side returns are less distinct."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/128399156",
+      "description": "The mapped address identifies no. 357 between the Golden Hind and Lovell Road. The outline retains a two-storey house under a side hip."
+    }
+  ],
+  "issues": [
+    "The old plain brick shell had a separate hip, an outside stack and a row of uniform windows. Keep the shared chimney and use the adjacent half for the hidden doorway. Rear openings and planting are estimates.",
+    "David Howard, 5 October 2017, CC BY-SA 2.0. The photograph predates the changes to Milton Road. Preserve the newer separated cycle track and leave the house private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "photoViews": [
+    "commons-139111486#streets-rc-milton/mrn-lovell"
+  ]
+}

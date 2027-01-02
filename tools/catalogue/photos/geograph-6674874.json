@@ -1,0 +1,97 @@
+{
+  "id": "geograph-6674874",
+  "url": "https://www.geograph.org.uk/photo/6674874",
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9a99d755aabd125547c7ab4a74acb187d671f0c08b34031096d91edef2a5b8e0",
+  "download": "https://s0.geograph.org.uk/geophotos/06/67/48/6674874_8accf450.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-qa-huntingdon/cas-allways": {
+      "name": "No. 102 Castle Street and the Titan House stair",
+      "targets": [
+        "w141699674",
+        "w48630013"
+      ],
+      "context": [
+        "w48630040",
+        "w141699657",
+        "w1032682169"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Fitted to the street corners of Allways House, including the small gate on its left, with the single remaining Titan House stair at right. The left tower belongs to the former Babbage House and its redevelopment supersedes that part of the view. The signal and railing at right sit beside the staggered crossing. Source credit N Chadwick · 102, Castle St · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-429.8883,-1067.7621],
+        "view": [-422.9404419833319,-1076.290128434534],
+        "heading": 39.17,
+        "pitch": 0.09,
+        "vfov": 44.843,
+        "zoom": 1.8596937886139302,
+        "viewSize": [1120,749],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.183152207517622
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d7c8ddf7194130a00905b9c21a9a3fcd8bd4a55bbb396567e8926c5ed5c9259",
+          "elevation": 15.563152207517621,
+          "absoluteEye": 17.183152207517622
+        },
+        {
+          "version": "after",
+          "sha256": "6e5f55e465a7c6c16259b0d724c09b01f93118f2af0f43b902e71f77bb976d10",
+          "elevation": 15.563152207517621,
+          "absoluteEye": 17.183152207517622
+        }
+      ]
+    },
+    "streets-qa-huntingdon/cas-allways-4x": {
+      "name": "No. 102 Castle Street, entrance and blind opening",
+      "targets": [
+        "w141699674",
+        "w48630013"
+      ],
+      "role": "support",
+      "context": [
+        "w48630040",
+        "w141699657",
+        "w1032682169"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Zoom control",
+      "note": "Fourfold detail on the centre of the façade. No inference about access. Source credit N Chadwick · 102, Castle St · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-429.8883,-1067.7621],
+        "view": [-422.9404419833319,-1076.290128434534],
+        "heading": 39.17,
+        "pitch": 0.09,
+        "vfov": 11.778727368497163,
+        "zoom": 7.438775154455721,
+        "viewSize": [1120,749],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.183152207517622
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9fbe27bf3c2a69b826546eb3379fffba451a88fc61b258474f5f804636a6362c",
+          "elevation": 15.563152207517621,
+          "absoluteEye": 17.183152207517622
+        },
+        {
+          "version": "after",
+          "sha256": "91e86caa0d5c55eacc1e1f8e4a9a7bc31300b5e4329ae3d8240957609b07a8dc",
+          "elevation": 15.563152207517621,
+          "absoluteEye": 17.183152207517622
+        }
+      ]
+    }
+  }
+}

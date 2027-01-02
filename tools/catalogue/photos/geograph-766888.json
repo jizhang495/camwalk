@@ -1,0 +1,59 @@
+{
+  "id": "geograph-766888",
+  "url": "https://commons.wikimedia.org/wiki/File:Long_Road_-_geograph.org.uk_-_766888.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/766888",
+    "https://upload.wikimedia.org/wikipedia/commons/0/03/Long_Road_-_geograph.org.uk_-_766888.jpg"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "130b695279b916fd84490a06a33a553f73cdd4a883fe32461fa05b0a344f56c1",
+  "width": 640,
+  "height": 474,
+  "views": {
+    "streets-re-south/lre-perse": {
+      "name": "Long Road across the villa drives to the signal crossing",
+      "targets": [
+        "w24270501",
+        "w52161482",
+        "w1292067602"
+      ],
+      "context": [
+        "w1562947904",
+        "w215386040",
+        "w49200359",
+        "w967716185"
+      ],
+      "fit": "estimated",
+      "note": "Commons 13437624. Fitted to n7592091615, the villa driveway w1562947904 and the nearer double yellows. The camera stands on the southern path outside playable bounds. The April 2008 scene predates the Perse Sports Centre. Keep current mapped access and no central island. Source credit Sebastian Ballard, Long Road (Geograph 766888), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1349.445,2770.051],
+        "view": [1360.0063538860418,2766.975645696218],
+        "heading": 73.765,
+        "pitch": -0.03846,
+        "vfov": 50.116,
+        "zoom": 1.641198456096652,
+        "viewSize": [1088,806],
+        "eyeHeight": 1.643622219562527,
+        "eyeY": 13.835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcb791d7da59ca3b3b73eb6a1c64ed1dcd1e580e4cc6596df02d21432c83aba6",
+          "elevation": 12.191377780437474,
+          "absoluteEye": 13.835
+        },
+        {
+          "version": "after",
+          "sha256": "296a64cbe84db95c26213ac67a7c9a87fb27686e84d625971503f784a25cdf35",
+          "elevation": 12.191377780437474,
+          "absoluteEye": 13.835
+        }
+      ]
+    }
+  }
+}

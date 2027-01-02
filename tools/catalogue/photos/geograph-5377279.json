@@ -1,0 +1,49 @@
+{
+  "id": "geograph-5377279",
+  "url": "https://www.geograph.org.uk/photo/5377279",
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8a266a41807a95853a625b619114e6afe19a47b97e22799a306b51b1ae43bf32",
+  "download": "https://s0.geograph.org.uk/geophotos/05/37/72/5377279_64f47ce8.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/mgr-grange": {
+      "name": "Madingley Road, westbound at the Grange Road signals",
+      "targets": [
+        "w169131674"
+      ],
+      "cameraBlock": "B433",
+      "fit": "estimated",
+      "note": "Elevated westbound view from the left lane. Estimate lens and eye height from the posts, cycle box and kerb. January 2017 shows the existing junction rather than proposed improvements. Source credit N Chadwick · Geograph 5377279 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-727.09,-787.6],
+        "view": [-737.5093130552063,-791.1267428964425],
+        "heading": 288.7,
+        "pitch": -0.045,
+        "vfov": 30.6,
+        "zoom": 2.8048750667607343,
+        "viewSize": [1080,719],
+        "eyeHeight": 3.2009073930978778,
+        "eyeY": 9.09
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "22032dad6a28092e40cac4dc81bd9b015db024aca114b043a299a51d6c8c4957",
+          "elevation": 5.889092606902122,
+          "absoluteEye": 9.09
+        },
+        {
+          "version": "after",
+          "sha256": "db9ca5fd17ff789eb35cdbbdd0a17fbae39128a0c57082657ea13f9cafd69341",
+          "elevation": 5.889092606902122,
+          "absoluteEye": 9.09
+        }
+      ]
+    }
+  }
+}

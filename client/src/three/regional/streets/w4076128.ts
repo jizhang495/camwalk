@@ -18,11 +18,12 @@ export default {
   // signed 20 mph limit and nine trees n14116167253 through n14116167261.
   // Keep the original stems and leave the crossing w971155028 clear.
   tarmac: true,
-  // The Histon Road junction drops the kerb for 4.6 m. Keep its 1.5 m
-  // ramp and the separate crossing free of the grass strip.
+  // The Histon Road junction drops the kerb for 5.9 m. Keep its 1.5 m
+  // ramp and the separate crossing free of the grass strip. Stop
+  // before the wide driveway of No. 3 on the next stretch.
   verges: [
-    [0, -1, 6.12, 11.52],
-    [1, -1, 1.28, 10.02],
+    [0, -1, 7.6, 11.52],
+    [1, -1, 1.28, 6.19],
   ],
   walks: [
     [2, -1, grass],
@@ -115,6 +116,44 @@ export default {
             ],
           },
         ],
+      ],
+    },
+    // Three detached bungalows on the south side of the bend. The ridge
+    // runs back from each front gable in the EA 1 m surface. No. 3 has a
+    // paved apron and plain end. Estimate the partially hidden openings.
+    // https://www.geograph.org.uk/photo/5339775
+    // https://www.geograph.org.uk/photo/5223120
+    {
+      type: 'lowBungalow',
+      edge: 1,
+      eaves: 2.59,
+      ridge: 4.97,
+      ridges: 'across',
+      wall: 'brick:#ad7357',
+      cover: 'concrete:#57504c',
+      overhang: 0.17,
+      gutter: white,
+      trim: white,
+      frame: white,
+      doorStyle: 'tall',
+      door: 1.28,
+      porch: 'none',
+      glazing: 'top',
+      lower: [[0.67, 3.01, 4, 2.28, 1.24]],
+      paving: 'concrete',
+      drive: 'front',
+      homes: [
+        [
+          'w170091667',
+          'R',
+          { garden: 'open', drive: 'side', ridge: 4.91, paint: '#58636a', wall: 'brick:#b68a6b' },
+        ],
+        [
+          'w170091664',
+          'R',
+          { garden: 'open', drive: 'full', lower: [], ridge: 4.97, paint: '#3f4540', wall: 'gault:#bb966b' },
+        ],
+        ['w170091639', 'L', { garden: 'beds', ridge: 5.15, paint: '#5a4843', wall: 'brick:#b37b5c' }],
       ],
     },
   ],

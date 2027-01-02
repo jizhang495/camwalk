@@ -14,7 +14,7 @@ import type { BlockOptions } from '../homeBlocks'
 const iron = '#222c34'
 const red = 'brick:#9e533d:#d6b599:0.95'
 const court = 'gault:#b4a48f:#eedfca:1'
-const street = 'gault:#766657:#d1bfa7:1'
+const street = 'gault:#897d6c:#dbd0bd:1'
 const cream = 'painted:#e6d7bc'
 const reveal = { deep: 0.204, sill: 0.02 }
 const sizes = {
@@ -48,7 +48,7 @@ const rooms = {
 const timber = {
   ...rooms,
   floors: 1,
-  wall: 'board:#916b52',
+  wall: 'board:#5e4539',
   above: 14.172,
   eaves: 17.171,
   ridge: 17.171,
@@ -70,15 +70,15 @@ export default {
         ground: 2.991,
         head: 2.426,
         wall: red,
-        // Six bays on both long sides. The west ground floor, including
-        // its narrow lights, turns into the blank end under the brick.
+        // The six windows facing the seats stop a full bay short of
+        // the corner. A dark grille turns the end below the brick.
         walls: {
           0: ['..'],
           1: ['wwwwww', 'DFDFDF'],
           2: ['.'],
-          3: ['wwwwww', 'D.....'],
+          3: ['..wwwwww', '.D......'],
         },
-        widths: { 0: [1.34, 6.76] },
+        widths: { 0: [1.34, 6.76], 3: [1.53, 2.02, ...Array(6).fill(2.21)] },
         finishes: { a: 'zinc:#343335' },
         clad: { 0: ['..', 'a.'], 3: ['.', 'a'] },
       },
@@ -128,41 +128,60 @@ export default {
         ridge: 14.191,
         floors: 5,
         ground: 2.834,
-        head: 2.438,
+        head: 2.31,
         wall: street,
-        sizes: { ...sizes, g: [0.465, 2.17, 1], W: [4.097, 2.283, 4] },
+        sizes: {
+          ...sizes,
+          g: [0.465, 2.17, 1],
+          W: [4.097, 2.283, 4],
+          F: [2.755, 2.31, 3],
+          s: [4.49, 2.066, 1],
+          I: [4.49, 4.21, 1],
+        },
         recesses: { ...rooms.recesses, 4: reveal, 5: reveal, 6: reveal, 7: reveal },
-        // The pale framed lights and the slot overlook the arrival
-        // court. No entrance here. Estimate doors along the other arms.
+        // The pale stair cores frame the arrival court. Block C has
+        // a second, lower strip of four lights facing Block G.
         walls: {
-          0: ['wwwwwwwww', 'wDwXwwwww'],
+          0: ['..wwwwwww', '..wwwwwww', '..wwwwwww', 'W.wwwwwww', '..wDwXwww'],
           1: ['wwwwwwww', 'wwXDDXww'],
           2: ['.wwwwww..', '.wDwDwD..'],
           3: ['.W.....', '.W...g.', '.W...g.', '.....g.', '.W.....'],
-          4: ['.nwwwwwwwwwwww.', '...............'],
-          5: ['.wwwwwwwwwwwwn.', '...............'],
+          // The three lights between the pale fins face Mount Pleasant.
+          // The two recessed lobbies on Huntingdon Road span the lower
+          // floors, with ribbed infill and a vent above each entrance.
+          4: ['.nwwwwwwwwww.F.', '.nwwwwwwwwww.F.', '.nwwwwwwwwww.F.', '.nwwwwwwwwww...', '...............'],
+          5: [
+            '.wnswwwwwwwwsnw.',
+            '.wnswwwwwwwwsnw.',
+            '.wnswwwwwwwwsnw.',
+            '.w.IwwwwwwwwI.w.',
+            '...I........I...',
+          ],
           6: ['wwwwwwwwwwwww', 'wwwwwwwDwwwww'],
-          7: ['.nn..', '.Dn..'],
+          7: ['..W.', '..W.', '..W.', '....', '..W.'],
         },
         widths: {
+          0: [5.84, 2.23, ...Array(7).fill(2.85)],
           2: [1.45, 3.05, 3.05, 3.05, 3.05, 3.05, 3.05, 1.22, 6.96],
           3: [0.82, 4.48, 0.85, 1.27, 3.16, 0.86, 0.57],
-          4: [3.75, 1.92, 2.83, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 0.95],
+          4: [3.75, 1.92, ...Array(10).fill(3.1), 1.22, 3.2, 0.88],
+          5: [3.53, 2.79, 1.2, 5.65, ...Array(8).fill(3.04), 5.65, 1.2, 2.79, 2.6],
+          7: [8.51, 0.84, 4.48, 0.85],
         },
         finishes: { a: court, b: cream, c: 'gault:#65584d:#a89781:0.9' },
         clad: {
-          0: ['a'],
+          0: ['bcaaaaaaa'],
           1: ['a'],
           2: ['aaaaaaaab', 'aaaaaaaab', 'aaaaaaaab', 'abbabbabb', 'abbabbabb'],
           3: ['bbbc...'],
-          7: ['bbbaa'],
+          7: ['cbbb'],
         },
         add: [
-          { ...timber, at: [18.54, 29.37, 1.61, 10.54], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
-          { ...timber, at: [18.54, 29.37, 36.96, 48.43], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
+          { ...timber, at: [18.54, 29.37, 2.99, 10.54], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
+          { ...timber, at: [18.54, 29.37, 36.96, 47.12], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
           {
             ...timber,
-            at: [29.37, 40.43, 1.61, 48.43],
+            at: [29.37, 39.08, 2.99, 47.12],
             walls: { 0: ['wwww'], 1: ['wwwwwwwwwwwwwww'], 2: ['wwww'], 3: ['....wwwwwwww...'] },
           },
         ],

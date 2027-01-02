@@ -1,0 +1,100 @@
+{
+  "id": "commons-148468106",
+  "url": "https://commons.wikimedia.org/wiki/File:Papermills,_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_6351753.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6351753"
+  ],
+  "page": 148468106,
+  "photographer": "Alan Murray-Rust",
+  "date": "2019-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "19a1a0748aed6596fb8e0f2421c71ac5ae539600163b91751f29bd0e33dcd2ab",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Papermills%2C_Newmarket_Road%2C_Cambridge_-_geograph.org.uk_-_6351753.jpg/960px-Papermills%2C_Newmarket_Road%2C_Cambridge_-_geograph.org.uk_-_6351753.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "streets-rd-east/nrb-mill": {
+      "name": "Papermills and the old Globe shopfront from Newmarket Road",
+      "targets": [
+        "w1418683482",
+        "w169741628"
+      ],
+      "context": [
+        "w54202529",
+        "w43923510",
+        "w1010295551"
+      ],
+      "cameraBlock": "G028",
+      "fit": "estimated",
+      "note": "Estimate from the gable end at Papermills, the brick boundary and the adjoining canted shopfront. The tenant occupying the bay has changed since 2019. Source credit Alan Murray-Rust · Geograph 6351753 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2490.2,-1040.98],
+        "view": [2496.2151608051913,-1050.189660172215],
+        "heading": 33.15,
+        "pitch": 0.1374,
+        "vfov": 36.99,
+        "zoom": 2.2939638856206575,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.577629193365573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a5a11e9c0d76d48768ea00b495e49a8d0cfea0554b7c2f2b53475432738cd57",
+          "elevation": 2.957629193365573,
+          "absoluteEye": 4.577629193365573
+        },
+        {
+          "version": "after",
+          "sha256": "4b9be1f2e0575d90d8a2370359e829db5ad4de1089663eaa83a71a0fd333fb32",
+          "elevation": 2.957629193365573,
+          "absoluteEye": 4.577629193365573
+        }
+      ]
+    },
+    "streets-rd-east/nrb-paper": {
+      "name": "The Papermills chimney and west wing from the entrance opposite",
+      "targets": [
+        "w1418683482",
+        "w169741628"
+      ],
+      "context": [
+        "w54202529",
+        "w43923510",
+        "w1010295551"
+      ],
+      "cameraBlock": "G028",
+      "fit": "estimated",
+      "note": "Longer lens on the brick chimney and projecting attic light. The former betting office is now a local store. Source credit Alan Murray-Rust · Geograph 6351753 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2486.97,-1035.99],
+        "view": [2492.9722958344983,-1045.2080499410213],
+        "heading": 33.07,
+        "pitch": 0.1106,
+        "vfov": 29.92,
+        "zoom": 2.8717211649317167,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.638749917894602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "742feaf9efa4feb5638160cc7e80b9d2dc989326051b605d96494dc0ba420db4",
+          "elevation": 3.018749917894602,
+          "absoluteEye": 4.638749917894602
+        },
+        {
+          "version": "after",
+          "sha256": "65397f6a4b96842cb03fc17b7483d6e5ce517217e8b07303be338ed7fd94348f",
+          "elevation": 3.018749917894602,
+          "absoluteEye": 4.638749917894602
+        }
+      ]
+    }
+  }
+}

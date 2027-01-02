@@ -1,0 +1,59 @@
+{
+  "id": "geograph-7953768",
+  "url": "https://www.geograph.org.uk/photo/7953768",
+  "photographer": "John Sutton",
+  "date": "2025-01-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ca887adf6405eea994386025f93b08a929bd0dc381a6f6f2f5e920d124e3511c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/95/37/7953768_e30ff165.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-re-south/hro-glebe": {
+      "name": "Hills Road north across Glebe Road after rain",
+      "targets": [
+        "w566807933",
+        "w172919392",
+        "w172919311"
+      ],
+      "context": [
+        "w3292166",
+        "w566807935",
+        "w1548726711",
+        "w178351577",
+        "w172139007",
+        "w172138954"
+      ],
+      "cameraBlock": "B794",
+      "fit": "estimated",
+      "note": "Looking north on the east pavement at Glebe Road. Fit the corner sign, bins, cycle-edge posts and lamp heights to the gables and bus shelter across the road. The January 2025 view updates the 2015 bypass image. Positions and focal length estimated. Source credit John Sutton - Hills Road after a wet morning - CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1587.44,2467.76],
+        "view": [1582.899348322936,2457.7408941343265],
+        "heading": 335.62,
+        "pitch": 0.052,
+        "vfov": 37.41,
+        "zoom": 2.2663186729249922,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.019255776405323
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9d2c558b1d5036c6e11c3a692b5622c74f89507ffc06323125b725c69ce8eab",
+          "elevation": 9.399255776405322,
+          "absoluteEye": 11.019255776405323
+        },
+        {
+          "version": "after",
+          "sha256": "85a83e0b6460a519bb45dc1a2cf206fbcecac39e44c0c7cd747cca2eb49d2ce3",
+          "elevation": 9.399255776405322,
+          "absoluteEye": 11.019255776405323
+        }
+      ]
+    }
+  }
+}

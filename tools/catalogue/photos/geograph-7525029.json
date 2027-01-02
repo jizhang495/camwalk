@@ -1,0 +1,99 @@
+{
+  "id": "geograph-7525029",
+  "url": "https://www.geograph.org.uk/photo/7525029",
+  "photographer": "David Howard",
+  "date": "2023-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "44affc0466db212451771fce935687dbef7aff4cf2cb13f2307881139099a9f1",
+  "download": "https://s0.geograph.org.uk/geophotos/07/52/50/7525029_a6e7560f.jpg",
+  "width": 640,
+  "height": 416,
+  "views": {
+    "streets-qb-madingley/pnr-crossing": {
+      "name": "Madingley Road east crossing at Eddington Avenue",
+      "targets": [
+        "w1373382613",
+        "w1051341740",
+        "w527098188",
+        "w75894526"
+      ],
+      "context": [
+        "w1051341739",
+        "w694582833"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Face the northern half of the staggered crossing. The tactile strip runs to the shared path, with a post-and-rail boundary and a tall gateway marker behind. Estimate the framing from the central island and the offset crossing. The advertisement banners are transient. The grid reference is approximate. Source credit David Howard · Geograph 7525029 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2218.36,-1049.19],
+        "view": [-2218.5711718663965,-1060.187972833338],
+        "heading": 358.9,
+        "pitch": -0.05,
+        "vfov": 38,
+        "zoom": 2.2284793852227223,
+        "viewSize": [1280,832],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.685003699064257
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "354f123b2cad63888d82899fd516adeb6c7414380a32ff0421f0383bca9c9210",
+          "elevation": 14.065003699064256,
+          "absoluteEye": 15.685003699064257
+        },
+        {
+          "version": "after",
+          "sha256": "edd0e3458c78d8116ea4732b8e14f7162e5f25b0207953d600380b1f4f4a7acd",
+          "elevation": 14.065003699064256,
+          "absoluteEye": 15.685003699064257
+        }
+      ]
+    },
+    "streets-qb-madingley/pnr-island": {
+      "name": "Eddington Avenue eastern refuge from the south carriageway",
+      "targets": [
+        "w1373382613",
+        "w1051341740",
+        "w527098188",
+        "w694582833"
+      ],
+      "context": [
+        "w75894526",
+        "w1051341739",
+        "w971237388"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Alternative crossing match. Framed on the tactile strip at the back of the island using the apparent width of the refuge and the apparent height of the nearest bollard. Estimated camera position. Temporary banners omitted. Source credit David Howard · Geograph 7525029 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2217.43,-1049.48],
+        "view": [-2217.66996373538,-1060.477382297879],
+        "heading": 358.75,
+        "pitch": -0.084,
+        "vfov": 43.7,
+        "zoom": 1.9136095654784557,
+        "viewSize": [1280,832],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.69774924993515
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7389d939df4c27df5509a34a316a388dbb42589a15a4ec8db03299cb8e7d3a56",
+          "elevation": 14.077749249935149,
+          "absoluteEye": 15.69774924993515
+        },
+        {
+          "version": "after",
+          "sha256": "0cf852388b667feb694c430d261c408be5b40257a5a560bffd905311c5830bd9",
+          "elevation": 14.077749249935149,
+          "absoluteEye": 15.69774924993515
+        }
+      ]
+    }
+  }
+}

@@ -149,14 +149,18 @@ test('Surveyed cycle tracks cross dropped pavements, and leave those beside them
     assert.ok(spots.length > 1, street)
     for (const [x, z] of spots) assert.equal(pavementLift(x, z), 0, `${street} at ${x}, ${z}`)
   }
-  // w1113776304 runs along the north side of Madingley Road for 90 m here.
+  // w1113776304 runs beside Madingley Road. Its link to the refuge
+  // at n13333546542 crosses both kerbs 40 m from the start of the way.
   const beside = ways.get('w44143174')!,
     { stations } = profiles.get(beside)!
-  for (let s = 40; s < 120; s += 5) {
+  for (let s = 35; s < 120; s += 5) {
     const i = stations.findIndex((end) => end > s) - 1,
-      { point, d, half } = roadSection(beside, i),
-      [x, , z] = point((s - stations[i]) / d, half + 0.7, 0)
-    assert.ok(pavementLift(x, z) > 0.03, s + ' m')
+      { point, d, half } = roadSection(beside, i)
+    for (const side of [-1, 1]) {
+      const [x, , z] = point((s - stations[i]) / d, side * (half + 0.7), 0)
+      if (s === 40) assert.equal(pavementLift(x, z), 0, 'Refuge crossing')
+      else assert.ok(pavementLift(x, z) > 0.03, s + ' m, side ' + side)
+    }
   }
 })
 

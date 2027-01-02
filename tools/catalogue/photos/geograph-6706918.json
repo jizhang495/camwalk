@@ -1,0 +1,49 @@
+{
+  "id": "geograph-6706918",
+  "url": "https://www.geograph.org.uk/photo/6706918",
+  "photographer": "John Sutton",
+  "date": "2020-12-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7c5c08e4ef9c0a9b4b34c169dc340f81648ba2852ba390ba599fcb7aad11e9cd",
+  "download": "https://s0.geograph.org.uk/geophotos/06/70/69/6706918_587c6062.jpg",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-qb-madingley/mgr-path": {
+      "name": "Madingley Road mistletoe, from the south footway",
+      "targets": [
+        "w1065951994"
+      ],
+      "cameraBlock": "B460",
+      "fit": "estimated",
+      "note": "Winter view west towards Grange Road. Match the path, the black and white marker posts, clipped hedge, lamps and refuge on the corner. Position and lens estimated under a canopy which is in leaf in the game. Source credit John Sutton · Geograph 6706918 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-506.9,-726],
+        "view": [-516.8284381278485,-730.7356220648912],
+        "heading": 295.5,
+        "pitch": 0.113,
+        "vfov": 53,
+        "zoom": 1.5390198426587935,
+        "viewSize": [832,1040],
+        "eyeHeight": 1.62,
+        "eyeY": 6.479058023691178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e944c284b81856394728196f733bf92f99583cc203e59493b2dc5ec06dcc8557",
+          "elevation": 4.859058023691178,
+          "absoluteEye": 6.479058023691178
+        },
+        {
+          "version": "after",
+          "sha256": "014507f37e008c39377f617efa84971e443537db44ad0601a0007596e3775fb4",
+          "elevation": 4.859058023691178,
+          "absoluteEye": 6.479058023691178
+        }
+      ]
+    }
+  }
+}

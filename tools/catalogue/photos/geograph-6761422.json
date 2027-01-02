@@ -1,0 +1,58 @@
+{
+  "id": "geograph-6761422",
+  "url": "https://www.geograph.org.uk/photo/6761422",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/76/14/6761422_84bd9c95.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-01-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6c77969c21d110ef6282d65c8848cd95c34909a61690e67ae7d40cb61dc9bc0e",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ra-west/mdr-east": {
+      "name": "Madingley Road from the veterinary school drive",
+      "targets": [
+        "w135602861",
+        "w164365631",
+        "w740973795",
+        "w164365621"
+      ],
+      "context": [
+        "w860345525",
+        "w270695246"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "East along the road at the southern footway. Use the verge, lamp before twin conifers and sloping treeline opposite to check framing. Redwoods has opened since this January 2019 view. Omit crane, site fencing and temporary notices. The near lamp and both verges are the principal subjects. Source credit Crane over Madingley Road, Hugh Venables, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2073.4,-1041.48],
+        "view": [-2062.5083913572635,-1043.0204094174815],
+        "heading": 81.95,
+        "pitch": 0.094,
+        "vfov": 38.1,
+        "zoom": 2.222177872239506,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.651707549837866
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3b6862f6dfa15b657f79388af38177a6037c2eb74f0f74c384d18905bf10d10",
+          "elevation": 14.031707549837865,
+          "absoluteEye": 15.651707549837866
+        },
+        {
+          "version": "after",
+          "sha256": "a54a286c9797f1f74d6da76e1ff42ed36b31903aacf1b485676ff69cbeb61650",
+          "elevation": 14.031707549837865,
+          "absoluteEye": 15.651707549837866
+        }
+      ]
+    }
+  }
+}

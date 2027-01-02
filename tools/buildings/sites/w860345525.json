@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "The Redwoods, Dean House",
+      "address": "36 Madingley Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2020/PB0720254m.html",
+      "windows": "Cambridge 2000, 7 November 2020. West block by DPA Architects. Two pairs of glass-fronted balconies flank the short horizontal windows. The upper storey in standing-seam metal steps back behind a terrace. The slatted timber enclosure on the street has a planted roof. The sales banner was temporary."
+    },
+    {
+      "name": "The Redwoods, Fray House",
+      "address": "34 Madingley Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2020/PA0720093.html",
+      "windows": "Cambridge 2000, 7 October 2020. Two rows of four long lights below a stepped parapet, with a metal hood over the western pair. Low white walls with dark copings curve around the drive. Wadys confirms two separate blocks, undercroft parking, communal gardens and cycle storage. https://www.wadys.co.uk/residential-the-redwoods/"
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The single mapped outline spans the open court. The two collision footprints follow the roof plates visible in the December 2019 EA surface and the separation shown in the 2020 photographs. The survey predates completion. Heights, setbacks, hidden elevations, lobby steps, planting and the parking shutter are estimates.",
+    "Cambridge 2000 identifies the two dawn redwoods. Their positions in the rear garden and present heights are estimated. The car park approach follows the surface slope to a closed gate beyond the mapped lane. The underground level and private apartments are not playable. The 2025 City Council schedule confirms the layout of the entrance. https://www.cambridge.gov.uk/media/bhqnamhg/tree-work-schedule-2489-cambridge-city-council.pdf#page=11"
+  ],
+  "photoViews": [
+    "ref-41149898586ce1b6#streets-qb-madingley/wmq-dean2",
+    "ref-51193cca68b8928f#streets-qb-madingley/wmq-fray2"
+  ]
+}
