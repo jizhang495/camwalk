@@ -156,7 +156,315 @@ const gabled: HomeRow[] = [
   },
 ]
 
+// 244–256 on the east. The gables and the casements with lights at the
+// head are most legible on the two pairs nearest 205. Use the stepped
+// outlines for their recessed entrances and the EA roof survey for
+// heights. Estimate the less visible bays at 244–248, tiling and colours.
+// Gardens follow the new paths in miltonBirch.
+// https://www.geograph.org.uk/photo/5134413
+// https://www.geograph.org.uk/photo/4831278
+const paired = {
+  type: 'wingPair',
+  roof: 'hip',
+  wall: 'render:#e2dfd3',
+  upper: 'render:#e2dfd3',
+  sides: 'brick:#a8795f',
+  cover: 'agedClay:#715341',
+  frame: white,
+  sill: '#dad6c9',
+  trim: '#e1ded4',
+  gutter: '#443d36',
+  stack: 'far',
+  stackWall: 'brick:#995e47',
+  stackHigh: 0.95,
+  pots: 3,
+  porch: 'arch',
+  porchSize: [1.16, 0.37],
+  door: 0.81,
+  paint: '#31554c',
+  upperWindows: [[0.133, 0.83, 2, 4.88, 1.14]],
+  garden: 'none',
+  drive: 'none',
+  screen: false,
+  bins: false,
+  quoins: false,
+  flatBacks: true,
+  rear: [2.67, 3.7, 'lean'],
+} satisfies Omit<HomeRow, 'homes'>
+
+const projection = (eaves: number, ridge: number, wide: number): Wing => ({
+  eaves,
+  ridge,
+  roof: 'gable',
+  walls: {
+    front: {
+      bay: { shape: 'canted', storeys: 2, wide, out: 0.52, top: 'flat', lights: 3, apron: 'render:#e4e2d9' },
+      lower: [],
+      upper: [],
+    },
+    left: {},
+    right: {},
+  },
+})
+
+const eastPairs: HomeRow[] = [
+  {
+    ...paired,
+    eaves: 6.05,
+    ridge: 8.35,
+    depth: 8.57,
+    wall: 'brick:#ab7659',
+    sides: 'gault:#b99b77',
+    cover: 'plain:#5e473d',
+    front: projection(5.81, 8.02, 3.47),
+    homes: [
+      ['w176796646', 'R', { edge: [4, 6], door: 1.41, paint: '#434d5d' }],
+      ['w176796647', 'L', { edge: [4, 6], door: 1.19, paint: '#862f27' }],
+    ],
+  },
+  {
+    type: 'detached',
+    edge: 2,
+    roof: 'gable',
+    eaves: 5.8,
+    ridge: 7.5,
+    depth: 8.73,
+    rear: [3.23, 4.15, 'hip'],
+    wall: 'render:#ebe4d3',
+    sides: 'brick:#94644e',
+    cover: 'plain:#55463e',
+    porch: 'lean',
+    door: 1.76,
+    doorStyle: 'stained',
+    stack: 'left',
+    stackWall: 'brick:#93604a',
+    pots: 3,
+    bay: { shape: 'square', top: 'hip', wide: 3.05, out: 0.64, lights: 4, at: 0.68 },
+    upperWindows: [
+      [0.24, 1.41, 2],
+      [0.68, 2.25, 3],
+    ],
+    garden: 'none',
+    drive: 'none',
+    screen: false,
+    bins: false,
+    flatBacks: true,
+    homes: [['w129912039', 'R']],
+  },
+  {
+    ...paired,
+    eaves: 5.5,
+    ridge: 7.6,
+    depth: 8.27,
+    front: projection(5.31, 7.41, 3.58),
+    homes: [
+      ['w176796643', 'R', { edge: [4, 0], door: 0.94 }],
+      ['w176796649', 'L', { edge: [4, 6], paint: '#654634', wall: 'dash:#d7cfb8' }],
+    ],
+  },
+  {
+    ...paired,
+    eaves: 5.4,
+    ridge: 7.45,
+    depth: 8.62,
+    cover: 'plain:#754b39',
+    sides: 'brick:#ad7858',
+    trim: '#493933',
+    front: projection(5.28, 7.32, 3.51),
+    homes: [
+      ['w176796640', 'R', { edge: [4, 0], paint: '#3c4254' }],
+      ['w176796650', 'L', { edge: [2, 4], paint: '#763b32', wall: 'render:#e2ddcc' }],
+    ],
+  },
+]
+
+// The two low gault fronts then Parisian House and the deeper gable
+// beside the old post box. The Geograph camera grid for 5134785 falls
+// further south. The gable and both low roofs place the view, with the
+// eaves and ridge directions in the EA survey. Side doors and less
+// visible casements are estimates. Keep garden access from the footway.
+// https://www.geograph.org.uk/photo/5134785
+// https://www.geograph.org.uk/photo/4831282
+const west = {
+  type: 'detached',
+  edge: 0,
+  garden: 'none',
+  drive: 'none',
+  bins: false,
+  screen: false,
+  bay: false,
+  roof: 'gable',
+  porch: 'none',
+  stack: 'none',
+  stackWall: 'brick:#76453a',
+  frame: white,
+  sill: '#edece4',
+  gutter: '#52483d',
+  trim: '#e1dfd5',
+  flatBacks: true,
+  glazing: 'top',
+} satisfies Omit<HomeRow, 'homes'>
+const byCourt = {
+  ...west,
+  wall: 'gault:#9f7151',
+  sides: 'gault:#a67c55',
+  cover: 'concrete:#5d554e',
+  overhang: 0.29,
+  doorStyle: 'half',
+  door: 1.74,
+  porch: 'canopy',
+  porchSize: [3.48, 1.23],
+  upperWindows: [
+    [0.22, 1.24, 2, 4.9, 1.28],
+    [0.56, 1.85, 3, 4.9, 1.28],
+    [0.81, 1.23, 2, 4.9, 1.28],
+  ],
+  lower: [[0.63, 2.98, 4, 2.29, 1.41]],
+} satisfies Omit<HomeRow, 'homes'>
+
+const byDownhams: HomeRow[] = [
+  {
+    ...byCourt,
+    eaves: 5.1,
+    ridge: 6.9,
+    homes: [['w171883030', 'L', { paint: '#4f4638' }]],
+  },
+  {
+    ...byCourt,
+    eaves: 5.3,
+    ridge: 7,
+    homes: [['w171883057', 'R', { paint: '#283640' }]],
+  },
+  {
+    ...west,
+    ridges: 'across',
+    eaves: 5.92,
+    ridge: 8.54,
+    wall: 'brick:#a55439',
+    upper: 'dash:#a28b68',
+    split: 2.99,
+    cover: 'plain:#553c35',
+    trim: '#4f4035',
+    overhang: 0.15,
+    doorStyle: 'none',
+    paint: '#382d29',
+    // The two stacks along the short ridge are in miltonBirch.
+    potColour: '#97492c',
+    stackHead: 'corbel',
+    plinth: 'render:#524a43',
+    sill: '#95433c',
+    heads: [2.44, 5.29],
+    tall: [1.72, 1.48],
+    lower: [[0.224, 1.62, 3, 2.44, 1.57]],
+    upperWindows: [
+      [0.224, 1.52, 3, 5.29, 1.48],
+      [0.709, 1.71, 3, 5.29, 1.48],
+    ],
+    walls: { right: { lower: [], upper: [[0.56, 0.75, 1, 5.26, 1.47]], door: 0.58 } },
+    bay: {
+      shape: 'square',
+      storeys: 1,
+      at: 0.706,
+      wide: 3.45,
+      out: 0.79,
+      top: 'flat',
+      lights: 2,
+      base: 'brick:#a6553a',
+      walls: 'brick:#a65d43',
+      brick: 'brick:#8b4635',
+    },
+    homes: [['w171882992', 'L']],
+  },
+  {
+    ...west,
+    ridges: 'across',
+    eaves: 4.4,
+    ridge: 7.8,
+    wall: 'dash:#9d9179',
+    cover: 'agedClay:#665044',
+    doorStyle: 'none',
+    paint: '#743f30',
+    stack: 'left',
+    stackHigh: 0.52,
+    pots: 2,
+    roof: 'half',
+    glazing: 'bars',
+    lower: [[0.51, 3.36, 5, 2.21, 1.33]],
+    upperWindows: [[0.51, 3.31, 5, 4.9, 1.31]],
+    gableWindows: [[0.5, 0.87, 2, 6.58, 0.77]],
+    walls: { left: { lower: [[0.52, 0.94, 2, 1.87, 0.81]], upper: [], door: 0.26 } },
+    homes: [['w171883021', 'L']],
+  },
+]
+
+// Paired white gables and dark chimneys beyond Middleton Close. The
+// photograph catches 298–300 between the trees. The EA eaves include the
+// gable tops further back at 292–294. Estimate the projection and
+// recessed door, taking the tile colour from the unshaded slopes.
+// https://www.geograph.org.uk/photo/5134408
+const middletonPair = {
+  type: 'tallBaySemi',
+  edge: 2,
+  garden: 'none',
+  drive: 'none',
+  screen: false,
+  bins: false,
+  flatBacks: true,
+  wall: 'render:#e5e0ce',
+  sides: 'brick:#9a7255',
+  frame: white,
+  trim: '#e3ded5',
+  sill: '#d8d9cf',
+  gutter: '#443d38',
+  glazing: 'top',
+  porch: 'arch',
+  porchSize: [1.32, 0.56],
+  stack: 'far',
+  stackWall: 'brick:#784937',
+  stackHigh: 1.14,
+  pots: 4,
+  cover: 'plain:#563f36',
+  bay: { shape: 'canted', top: 'gable', wide: 3.39, out: 0.79, lights: 3, at: 0.66, gable: 'render:#ede9d9' },
+  upperWindows: [[0.23, 1.03, 2, 5.17, 1.21]],
+  door: 1.31,
+} satisfies Omit<HomeRow, 'homes'>
+const byMiddleton: HomeRow[] = [
+  {
+    ...middletonPair,
+    roof: 'gable',
+    eaves: 6.21,
+    ridge: 8.5,
+    depth: 8.1,
+    homes: [
+      ['w128504783', 'R', { paint: '#6c2e24' }],
+      ['w430102270', 'L', { paint: '#43574b' }],
+    ],
+  },
+  {
+    ...middletonPair,
+    roof: 'hip',
+    eaves: 5.8,
+    ridge: 8.45,
+    depth: 8.63,
+    homes: [
+      [
+        'w128504774',
+        'R',
+        {
+          door: 2.2,
+          bay: { wide: 3.47, at: 0.71 },
+          paint: '#394953',
+          upperWindows: [[0.24, 1.33, 2, 5.28, 1.34]],
+        },
+      ],
+      ['w430102291', 'L', { paint: '#804d37', cover: 'plain:#705441' }],
+    ],
+  },
+]
+
 export default {
+  // Keep the road finish when the full street in miltonBirch is distant.
+  surface: 'asphalt:#6d7072',
   // The pedestrian surfaces were relaid with the cycle tracks.
   // https://www.greatercambridge.org.uk/news/milton-road-update-december-2023
   // https://www.greatercambridge.org.uk/news/milton-road-update-july-2024
@@ -203,5 +511,8 @@ export default {
       ],
     },
     ...gabled,
+    ...eastPairs,
+    ...byDownhams,
+    ...byMiddleton,
   ],
 } satisfies StreetStudy
