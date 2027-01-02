@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Byron House",
+      "address": "7 Cambridge Business Park, Milton Road",
+      "source": "https://www.geograph.org.uk/photo/7966891",
+      "windows": "Hugh Venables, 30 January 2025. The wing beside the guided busway has alternating bands of brick, pale frames, tall glazed stair bays, six groups of four first-floor lights and a continuous strip of glass just under the eaves."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7818167",
+      "photographer": "Hugh Venables",
+      "date": "2024-06-23",
+      "description": "The same corner in summer, with a densely planted bank and a transition between the guide kerbs and the painted centre line."
+    },
+    {
+      "url": "https://www.cambridgebusinesspark.co.uk/site-plan",
+      "description": "The business park identifies the building as No. 7, with NEC Forge and NEC Charity Hub."
+    },
+    {
+      "url": "https://engage.zencity.io/the-crown-estate-commissioners/en-GB/projects/cambridgebusinesspark",
+      "description": "The Crown Estate identifies the Urban Room at Byron House. The wider redevelopment is a proposal."
+    }
+  ],
+  "issues": [
+    "The Environment Agency TL4560 survey shows lower hipped roofs between the guideway wing and the lodge. The office plan follows the mapped footprint. The hidden joins, rear windows, roof plant and planting are approximate.",
+    "Access to the office and to the separate guideway remains unchanged. No interior is open in the game."
+  ]
+}

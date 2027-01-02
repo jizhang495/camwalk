@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Pembroke House",
+      "address": "8 Cambridge Business Park, Milton Road",
+      "source": "https://commons.wikimedia.org/wiki/File:BBC_Radio_Cambridgeshire,_Cambridge_Business_Park.jpg",
+      "windows": "Smb1001, 2 December 2021. The glazed corner wraps around the end of a long silver-clad block. Dark steel uprights carry an open louvred canopy in front of the glass. A narrow terracotta panel rises above the entry."
+    },
+    {
+      "name": "Former BBC building",
+      "source": "https://www.carterjonas.co.uk/commercial-property/to-rent/cambridge/20020137",
+      "windows": "The letting photograph shows three plain dark squares where letters stood on the pale fascia. The listing uses Darwin House. The operator and map use Pembroke House."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4276405",
+      "photographer": "Hugh Venables",
+      "date": "2014-12-12",
+      "description": "The steel screen, full-height glazing and approach from Cowley Park Road. The parking behind the security lodge appears on the right."
+    },
+    {
+      "url": "https://www.cambridgebusinesspark.co.uk/site-plan",
+      "description": "The operator identifies this site as No. 8, Pembroke House."
+    }
+  ],
+  "issues": [
+    "The letting image is undated. Its empty sign and operator listing suggest a change of occupancy. No lettering has been reinstated.",
+    "The return elevations, structure of the canopy and bay spacing are estimates. The screens and planting leave the mapped paths open. No interior is open in the game."
+  ]
+}

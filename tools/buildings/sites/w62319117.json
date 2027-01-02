@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Robinson House",
+      "address": "1 Cambridge Business Park, Milton Road",
+      "source": "https://www.geograph.org.uk/photo/5505723",
+      "windows": "Mr Ignavy, 20 February 2017. A wide overhanging silver hip shelters a dark continuous upper window band. Pale masonry with thin horizontal courses rises behind the clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridgebusinesspark.co.uk/site-plan",
+      "description": "The operator identifies Robinson House as No. 1. EY is absent from its list of occupiers."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s70057/25-02022-ful-Robinson_house.pdf",
+      "description": "Cambridge City Council report for 25/02022/FUL, August 2025. Proposed refurbishment and extension of the existing two-storey building."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s71032/25.02022.FUL%20CBP%20update%20report%20JDMC%20Nov%202025.pdf",
+      "description": "November 2025 update following the committee resolution to approve."
+    }
+  ],
+  "issues": [
+    "The former EY lettering is omitted. Completion of the proposed laboratory conversion and roof garden has not been confirmed. The older photograph guides the street elevation only.",
+    "The entrance return, rear elevations and hedge depth are estimates. No interior is open in the game."
+  ]
+}

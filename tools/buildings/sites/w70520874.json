@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Cambridge Business Park security lodge",
+      "address": "Cowley Park Road at Milton Road",
+      "source": "https://www.geograph.org.uk/photo/6753994",
+      "windows": "N Chadwick, 1 December 2019. Low glazing and a silver canopy meet the tall end of the entrance wall. The steel frame further along the same sightline belongs to Pembroke House."
+    },
+    {
+      "name": "Milton Road entrance wall",
+      "source": "https://www.geograph.org.uk/photo/6753992",
+      "windows": "A pale panelled wall falls towards the south. Dark metal lettering sits below a three-part motif, with low planting beside the crossing."
+    },
+    {
+      "name": "Left turn from Milton Road",
+      "source": "https://www.geograph.org.uk/photo/1994255",
+      "windows": "Sandy B, 2 August 2010. Two posts carry a white direction board with black chevrons on the island between the turn and through lanes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4965803",
+      "photographer": "N Chadwick",
+      "date": "2016-02-20",
+      "description": "Close view of the panel joints, the letter spacing and the planted strip."
+    },
+    {
+      "url": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2021-11/NECAAPEBTownscapeAssessmentNov21V1.pdf#page=54",
+      "description": "North East Cambridge Townscape Strategy, 2021, page 54. The view along the road separates the lodge roof from the taller office screen behind it."
+    },
+    {
+      "url": "https://www.cambridgebusinesspark.co.uk/site-plan",
+      "description": "The operator locates the security lodge at the entrance between Robinson and Byron Houses."
+    }
+  ],
+  "issues": [
+    "The older photographs predate some crossing equipment. Track alignments follow the mapped paths. The exact kerbs, sign positions and heights of the sloping wall and glazed lodge are estimates.",
+    "The temporary cones and letting notice are omitted. The rear elevation is inferred. No interior is open in the game."
+  ]
+}
