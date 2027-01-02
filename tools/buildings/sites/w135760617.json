@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "218 and 220 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/509e9a47-40e3-4582-a7a3-365b01578498",
+      "windows": "Three-light first-floor casement and projecting red-brick porch at 218, next to a tall sash, painted brick and glazed door at 220. Clipped shrubs stand behind the low garden walls."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/509e9a47-40e3-4582-a7a3-365b01578498",
+      "description": "haart Cambridge via Rightmove. The 218 gallery shows a brown glazed porch under a tiled slope, capped wall, shrub and the closed side gate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2e2081d9-3e64-4313-af99-cb6282c8eb68",
+      "description": "Rightmove gallery for 220. The hedge masks the lower sash. The neighbouring porch has a different finish in this view."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40bd79d6-5d0d-4b11-81e9-b0a31ddad663",
+      "description": "The gallery for 222 shows the plain return, slate slopes, chimneys and hedge at the opposite end of 220."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/1490375659",
+      "description": "The December 2026 map retains the zebra at Peterhouse Mews, with tactile paving and flush kerbs on both sides."
+    }
+  ],
+  "issues": [
+    "Neither porch view is dated. The frontal view at 218 supplies the timber finish, the other photograph supplies the side light and the path at 220. Gate width is constrained by the mapped gap and the rear is estimated. The gate and both homes stay private.",
+    "Crossing markings, beacon positions and the lengths of the approaches are estimated from the mapped centre and measured road profile. The raised table is represented by a flush crossing."
+  ]
+}

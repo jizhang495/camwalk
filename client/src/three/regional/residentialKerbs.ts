@@ -22,6 +22,21 @@ export const flushKerbs: Record<string, KerbFit | undefined> = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Chesterton High Street, Nos. 194–220. The EA TL4555 and TL4560
+  // crossfalls bottom out about 6 m south of the mapped axis. The
+  // photographs at 204 and 212 show a parking lane against that kerb.
+  // Return to the existing line before the Water Lane stop.
+  w42222556: {
+    kerbs: [undefined, undefined, [0, 0], [-3.38, 0], [-3.55, 0]],
+    fade: 12.6,
+    bends: {
+      3: [
+        [18.2, -3.36, 0],
+        [34.6, -3.22, 0],
+        [42, -3.49, 0],
+      ],
+    },
+  },
   // At Benson Place the mapped centre line passes 2.28 m from the
   // corner of w166456176. The footway follows the flats round the
   // turn into Westfield Lane. Both roads share the same mitre there.

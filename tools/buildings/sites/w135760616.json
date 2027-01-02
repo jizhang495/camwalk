@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "210–216 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/03721eab-1632-4f77-acef-c0062c983dfd",
+      "windows": "Four narrow cottages stand directly on the pavement. Single upper sashes and red brick heads above the ground openings. A closed wooden passage door beside the blue leaf of 212. White paint at 214 and a red roughcast return at 216."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03721eab-1632-4f77-acef-c0062c983dfd",
+      "description": "Rightmove gallery associated with the 2026 sale at 210. Burgundy door, blue neighbour, red brick heads, chimney and lamp against the wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/826018f6-b881-4d03-af70-41529f034d6d",
+      "description": "Rightmove gallery for 212. Same timber leaf and sashes, with the painted front at 214 visible beyond."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/509e9a47-40e3-4582-a7a3-365b01578498",
+      "description": "The haart Cambridge gallery for No. 218 shows the red return, contrasting corner blocks and white door of No. 216."
+    }
+  ],
+  "issues": [
+    "The four frontages are fitted into a single mapped outline. The angles and party lines are approximate, especially at 216. Lamp height and the partly obscured side and rear openings are estimated. The passage and houses remain closed."
+  ]
+}
