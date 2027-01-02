@@ -56,6 +56,7 @@ import { chimneyGate, churchGate } from '../three/regional/jesusLaneWalls'
 import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
 import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
+import { south as chestertonSouth } from '../three/regional/places/plans/chestertonZebra'
 import { pavement as johnsPavement } from '../three/regional/places/plans/johnsRoad'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
@@ -995,6 +996,11 @@ const gardenWalks = new Set([
   'w881757760',
   'w881765392',
   'w1113762778',
+  // The turn at the store doorway on the path from Hazelwood Close.
+  'w891095792',
+  // Diagonal gravel accesses behind Green End Road and 1A–1E Arbury Road.
+  'w746010820',
+  'w1238541725',
   // The delivery lane passes within 64 cm of the Co-op corner on Milton Road.
   'w764420513',
   // St Mary's, Fen Ditton. Through the churchyard gate to the porch,
@@ -1400,6 +1406,9 @@ function grid() {
   )
   // The pavements beside the parked cars of Warkworth Street and St John's Road, as narrow.
   for (const line of [warkworthPavement, johnsPavement]) stroke(line, 1, false, 'fitted')
+  // Chesterton High Street. Follow the 1.48 m footway behind the lay-by
+  // to the garden gates of the south terrace.
+  stroke([chestertonSouth(34, 7.3), chestertonSouth(69, 7.3)], 0.74, false, 'fitted')
   // Gates that stand open, also at an angle: the way to the river at Magdalene,
   // its village, the Chimney at Jesus, the churchyard of All Saints, the
   // garden behind Emmanuel, the gravel of Park Lodge, the Kitchen Bridge of
