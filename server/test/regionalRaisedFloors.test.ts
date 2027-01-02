@@ -3,16 +3,18 @@ import { test } from 'node:test'
 import RAPIER from '@dimforge/rapier3d-compat'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
+import { distance, physicalPosition, resolveWaypoint, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { followRoute, safeLanding } from '../../client/src/three/navigation'
 import { placedFloors, placedWays } from '../../client/src/three/regional/bridgeDecks'
 import { overhead } from '../../client/src/three/regional/openings'
 import { places } from '../../client/src/three/regional/places'
+import { pavement } from '../../client/src/three/regional/places/plans/huntingdonCrossing'
+import { landing, road } from '../../client/src/three/regional/places/plans/mountPleasantHalls'
 import { landingLevel, on as polar } from '../../client/src/three/regional/places/plans/unionRoad'
 import { piazza, stair, toMap, type UV } from '../../client/src/three/regional/rayDolbyDecks'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
 
 /** A point of the Ray Dolby plan, and the level to land on where two share it. */
@@ -75,7 +77,7 @@ function makeWalker(world: RAPIER.World) {
       }
       assert.ok(Math.abs(p.y - end.y) < 0.15, name + ' ends on the wrong level')
       assert.ok(distance([p.x, p.z], [end.x, end.z]) < 1.5, name + ' stops short')
-      return { metres: length(route), top }
+      return { metres: length(route), top, route }
     },
     /** Sprint in one direction with the longest jumps. */
     leap(from: Vec2, [x, z]: Vec2, level: number) {
@@ -112,6 +114,47 @@ test('Raised squares and flights face up and keep both levels open', () => {
   assert.ok(!streetClear(...planter, 0.33, false, piazza.level))
   assert.ok(!streetClear(...rack) && !streetClear(...planter), 'Both count without a level')
 })
+
+test('The Mount Pleasant Halls stair connects the court and cycle stands but stops at the gate', () =>
+  streets(({ walk }) => {
+    const court = road(31.28, -16.44)
+    const inside = road(31.28, 9.47)
+    for (const [a, b] of [
+      [court, inside],
+      [inside, court],
+    ]) {
+      const { top, metres } = walk('Mount Pleasant Halls', a, b)
+      assert.ok(metres < 29, 'must use the covered stair')
+      assert.ok(Math.abs(top - landing) < 0.12, 'the route must reach the upper landing')
+    }
+    assert.ok(!streetClear(...road(31.28, 10.72), radius), 'closed gate')
+    assert.ok(!streetClear(...road(28.58, -2.61), radius), 'closed lobby')
+    assert.ok(!streetClear(...road(33.65, -9.5), radius), 'seating beside stair')
+  }))
+
+test('MPH and 1 Huntingdon Road lead to the public pavement facing the correct entrances', () =>
+  streets(({ land, walk }) => {
+    const halls = resolveWaypoint('MPH')
+    const practice = resolveWaypoint('1 Huntingdon Road')
+    assert.ok(halls && practice)
+    assert.equal(halls.name, 'Mount Pleasant Halls')
+    assert.equal(practice.name, 'Huntingdon Road Surgery')
+    assert.ok(distance(physicalPosition(halls), road(31.26, 10.72)) < 1)
+    for (const stop of [halls, practice]) {
+      const p = land(stop.pos)
+      assert.ok(!p.snapped, stop.name)
+      assert.ok(distance([p.x, p.z], stop.pos) < 0.1)
+    }
+    for (const { route } of [
+      walk('To the surgery', halls.pos, practice.pos),
+      walk('To the gate', practice.pos, halls.pos),
+    ])
+      for (const [x, z] of route)
+        assert.ok(
+          pavement.some((p, i) => i > 0 && nearest(x, z, pavement[i - 1], p) < 1),
+          'left the pavement at ' + [x, z]
+        )
+  }))
 
 test('The Polar Museum steps and ramp rise to the same unobstructed landing', () => {
   for (const [side, foot] of [

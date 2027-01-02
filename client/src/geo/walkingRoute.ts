@@ -57,6 +57,7 @@ import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
 import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
 import { south as chestertonSouth } from '../three/regional/places/plans/chestertonZebra'
+import { pavement as huntingdonPavement } from '../three/regional/places/plans/huntingdonCrossing'
 import { pavement as johnsPavement } from '../three/regional/places/plans/johnsRoad'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
@@ -1406,6 +1407,8 @@ function grid() {
   )
   // The pavements beside the parked cars of Warkworth Street and St John's Road, as narrow.
   for (const line of [warkworthPavement, johnsPavement]) stroke(line, 1, false, 'fitted')
+  // From the gate of Mount Pleasant Halls to the surgery, clear of the cycle lane.
+  stroke(huntingdonPavement, 0.9, false, 'fitted')
   // Chesterton High Street. Follow the 1.48 m footway behind the lay-by
   // to the garden gates of the south terrace.
   stroke([chestertonSouth(34, 7.3), chestertonSouth(69, 7.3)], 0.74, false, 'fitted')
