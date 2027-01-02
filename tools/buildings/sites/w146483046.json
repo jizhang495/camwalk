@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "15 Ashvale",
+      "address": "15 Ashvale, Cambridge CB4 2SZ",
+      "source": "https://media.onthemarket.com/properties/3964296/doc_0_0.pdf#page=1",
+      "windows": "White weatherboarding runs across the first floor and under the upper vents. The right-hand entrance has a white door and a narrow side light. The sitting room has a large central light and narrower side panes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/3964296/doc_0_0.pdf#page=1",
+      "description": "Pocock & Shaw photographed the pair from the Arbury Road side for the sale of number 15. The brochure dates to July 2017. The capture date is unknown. The text also describes the front planting and the single-storey rear extension at 15."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4/ashvale.html",
+      "description": "The sales record places the marketing of number 15 in 2017. Current paint and planting may differ."
+    }
+  ],
+  "issues": [
+    "EA 1 m last returns for TL4560 indicate an approximately 7.35 m shared ridge and low shrubs near the path. The small garden openings onto w129263238, planting, rear windows and side boundary are estimates. The homes are private and remain closed.",
+    "The rear extension footprint and height are estimated from the low returns behind the main roof and the sales particulars."
+  ],
+  "lastVerified": "2027-01-01"
+}

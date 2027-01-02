@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Meadows Community Centre",
+      "address": "299 Arbury Road, Cambridge CB4 2JL",
+      "source": "https://cambridge.gov.uk/meadows-community-centre",
+      "windows": "The double-height hall has two groups of three tall dark-framed windows over a pale brick plinth. The coloured metal artwork wraps around the west corner towards the recessed entrance."
+    },
+    {
+      "name": "The Arbury Social",
+      "source": "https://www.cambridge.gov.uk/news/2026/09/25/new-community-caf-with-a-big-heart-launches-at-meadows-community-centre",
+      "windows": "The café is inside the centre. The council’s September 2026 photographs show a pale counter, vertical wood slats, stainless steel and four green-framed menu boards."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P6033258o.html",
+      "date": "2023-06-03",
+      "description": "Cambridge 2000 photographed the new centre across Arbury Road. The hall steps down towards the park. A zebra beacon, benches, timber posts, bike stands and new planting line the paths."
+    },
+    {
+      "url": "https://pollardthomasedwards.net/what-we-do/index/meadows-community-centre/",
+      "photographer": "Douglas Atfield",
+      "description": "The architect’s views show the window reveals, brick courses, both inscriptions, planted strip and the coloured pieces on the corner."
+    },
+    {
+      "url": "https://www.cfci.org.uk/awards/awards-winners/2025-2/the-meadows-community-centre-2/",
+      "description": "The 2025 construction award page shows the entrance court, pale paving, raised lift gates and twin recycling inlets. Photograph date unknown."
+    },
+    {
+      "url": "https://greatercambridgeplanning.org/media/uyvn0ner/infrastructure-funding-statement-investing-in-communities-2022-2023-accessible.pdf#page=9",
+      "description": "Page 9 of the 2022–23 funding statement shows the former café seating and layout. The operator and kitchen have since changed."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/news/2026/09/25/new-community-caf-with-a-big-heart-launches-at-meadows-community-centre",
+      "description": "Cambridge City Council’s 25 September 2026 report confirms the opening of The Arbury Social after refurbishment and shows the new counter."
+    }
+  ],
+  "issues": [
+    "Window positions and stepped heights of about 11.55, 8.33 and 4.42 m are estimates from photographs and the mapped footprint. The rear, roof finishes, simplified artwork, planting and furniture positions remain approximate.",
+    "The lobby and café show through closed glazing. The choice of window, room depths and tables are inferred. The 2026 counter photograph takes precedence over the earlier interior. Access, including the nursery, remains closed in the game.",
+    "The bench at the park path is offset from its mapped centre to keep the walk clear. Both parking arms are raised."
+  ],
+  "lastVerified": "2027-01-01"
+}

@@ -94,7 +94,14 @@ export const grounds: Yard = {
     { kind: 'hedge', line: [at(130.9, -13.09), at(151.7, -12.72)], height: 2.17, tint: '#647e39' },
     {
       kind: 'hedge',
-      line: [at(175.7, -10.43), at(207.5, -9.62), at(229.1, -9.42)],
+      line: [at(175.7, -10.43), at(196.16, -9.91)],
+      height: 2.18,
+      tint: '#516b35',
+    },
+    // The two pairs at 15–21 Ashvale have garden paths onto the Arbury Road footway.
+    {
+      kind: 'hedge',
+      line: [at(222.52, -9.48), at(229.1, -9.42)],
       height: 2.18,
       tint: '#516b35',
     },
@@ -137,8 +144,6 @@ export default {
     [...at(104.65, 34.53), 13.24, 10.45, 'Fagus'],
     [...at(91.97, -13.58), 7.39, 6.04],
     [...at(106.31, -13.2), 7.27, 5.64],
-    // In the strip between footway w146483050 and the side of w146483048.
-    [...at(158.93, -12.48), 7.51, 6.37],
     [...at(208.77, -11.12), 6.11, 5.15],
     [...at(243.2, -11.94), 6.74, 5.85],
     [...at(270.59, -16.11), 5.65, 4.63],

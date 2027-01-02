@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Albemarle Way flats",
+      "address": "1–42 Albemarle Way, Cambridge CB4 2SP",
+      "source": "https://www.hockeys.co.uk/properties/sale/uncategorized/cambridge/albemarle-way-cambridge-cb4/",
+      "windows": "A low horizontal window gives way to two-part casements and a deeper opening with an extra lower light. The gables flank the stair entrance. Cream panels and slim white rails front the second-floor balconies behind perforated garden walls."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.hockeys.co.uk/properties/sale/uncategorized/cambridge/albemarle-way-cambridge-cb4/",
+      "description": "The first exterior shows the 19–24 entrance from the lawn, four window levels, unequal roof pitches, balcony planters and the footway. The listing was posted on 11 September 2026. The capture date is unknown."
+    },
+    {
+      "url": "https://fs-03.apex27.co.uk/data_7d10/listing_301321_0025_fc5deb0e.pdf#page=1",
+      "description": "The Pocock + Shaw brochure cover shows the open stair, white gate and 7–12 address plate. The garden photographs show the brick screen and side gate. The particulars were prepared in April 2024. The photographs are undated."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5108078",
+      "date": "2016-04-09",
+      "photographer": "N Chadwick",
+      "description": "The approach along Arbury Road shows the smaller end windows behind the garages and letterbox."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s30080/LOT%203%20-%20Revised%20Table%203.pdf#page=1",
+      "description": "Cambridge City Council’s communal area schedule groups the flats in sixes."
+    }
+  ],
+  "issues": [
+    "The two photographed stairs and the seven pairs of mapped approaches inform the repeated sections. The park elevations, end returns, individual glazing, gates, planting and garden depths remain estimates.",
+    "The approximate 11.5 m ridges and 10.05 m eaves follow the EA TL4560 surface returns and the four photographed levels. The private stairs remain behind their gates. There is no interior access."
+  ],
+  "lastVerified": "2027-01-01"
+}

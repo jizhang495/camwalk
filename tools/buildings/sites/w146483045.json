@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "19 Ashvale",
+      "address": "19 Ashvale, Cambridge CB4 2SZ",
+      "source": "https://www.rightmove.co.uk/house-prices/details/17c4f5cb-5d0a-4dbc-a824-9ad749b1aaa0",
+      "windows": "White cladding, a glazed entrance with a white cross rail, and broad paired windows. Both upper windows have a top vent over their right-hand pane."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/17c4f5cb-5d0a-4dbc-a824-9ad749b1aaa0",
+      "description": "The house was marketed from July to September 2025. The winter photograph shows the pale screen door, clipped beech, short front path and the gable-end dish. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/752fdb10-14e2-4ebb-ad07-104eca823e6c",
+      "description": "The adjoining half at 21 Ashvale gives the opposite view of the shared roof and gardens."
+    }
+  ],
+  "issues": [
+    "EA 1 m last returns for TL4560 indicate an approximate ridge of 7.35 m and low planting along the public path. The model follows the mapped footprint. The actual frontage may stand farther back.",
+    "The side and rear elevations, paths to w129263238 and garden planting are estimates. Paint, fixtures and planting may have changed. Both homes remain private and closed."
+  ],
+  "lastVerified": "2027-01-01"
+}

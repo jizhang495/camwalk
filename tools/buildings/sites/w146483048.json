@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "27 Ashvale",
+      "address": "27 Ashvale, Cambridge CB4 2SZ",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d80ca8e6-e28d-42ff-80ce-dd374474ab70",
+      "windows": "A gabled brick porch stands beside a three-light window. Two upstairs casements have different mullion spacing. The side facing Arbury Road has a satellite dish and a closed timber fence."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d80ca8e6-e28d-42ff-80ce-dd374474ab70",
+      "description": "Three exterior photographs of 27 Ashvale and the adjacent houses above the public path. The property was marketed from August to October 2025. Capture dates are unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/62f269f3f/165419945/62f269f3f4dbc9f30db9c178e7de2918.jpeg",
+      "description": "A second angle in the same listing shows the pitched porch, white weatherboarding on the adjacent pair, hedge openings, pavement, lantern and cycle track."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/c18a94441/165419945/c18a9444186d7e9cf079d16280aac2b2.jpeg",
+      "description": "A view from the west in the same listing shows the side glazing, brown timber gate, blue bin and separate garden paths."
+    }
+  ],
+  "issues": [
+    "The EA 1 m last returns across TL4060 and TL4560 suggest eaves near 5.2 m and ridges near 7.2 m. The homes face the path from Ashvale to Arbury Road and remain private.",
+    "Porch depth, rear conservatory, garden gate and seasonal planting are estimated. The path, cycleway and side fence follow the available mapped widths."
+  ],
+  "lastVerified": "2027-01-02"
+}

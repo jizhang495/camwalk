@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Dykes Bower Court",
+      "address": "Arbury Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2023/P6033256o.html",
+      "windows": "Tall dark-framed lights stagger above a red entrance. The triangular turn in the plan separates the balcony stack from the paired lights on the north side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P6033256o.html",
+      "date": "2023-06-03",
+      "description": "Cambridge 2000 shows the first six-storey block, changing brick bands and pale balcony slabs with dark and light railings on the shared court."
+    },
+    {
+      "url": "https://pollardthomasedwards.net/what-we-do/index/meadows-community-centre/",
+      "description": "Pollard Thomas Edwards describe the Meadows housing and community hub scheme. The adjacent lower buildings are distinct from this block."
+    },
+    {
+      "url": "https://www.cfci.org.uk/awards/awards-winners/2025-2/the-meadows-community-centre-2/",
+      "description": "The CFCI 2025 award view shows the paved forecourt looking towards the centre entrance."
+    }
+  ],
+  "issues": [
+    "The roof at about 19.15 m, returns away from the court, west balcony positions and interior blinds are estimates from the east facade and mapped six storeys. Private entrance closed. The lifting equipment in the 2023 photo was temporary."
+  ],
+  "lastVerified": "2027-01-01"
+}
