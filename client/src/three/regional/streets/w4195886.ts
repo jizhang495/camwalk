@@ -26,9 +26,9 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge2000.com/cambridge2000/html/0003/P3310394.html
 //
 // Eaves and ridges follow the Environment Agency 1 m survey of 11 December
-// 2019 where available. It has no heights for Clover House. The finishes and
-// openings of the college buildings, the openings of the surgery additions
-// and everything about the last two houses are estimates.
+// 2019 where available. It has no heights for Clover House. The 2024
+// practice photograph locates the surgery porch and gable. The college
+// finishes and openings and the last two houses are estimates.
 const white = 'gault:#d3ccba',
   red = 'brick:#97573f',
   tile = 'plain:#74483a',
@@ -66,19 +66,28 @@ export default {
           W: [1.8, 1.4, 3],
         },
         bars: [
-          { at: [0, 5.95, 0, 12.9], ridge: 8.7 },
-          { at: [9.1, 14.25, 0, 12.9], ridge: 8.7 },
-          { at: [-0.1, 14.3, 1.1, 12.9], ridge: 9.4 },
-          { at: [14, 21.3, -1.25, 12.9], eaves: 5.6, ridge: 7.6 },
-          // The low flat part reaches behind the wing, to the mapped corner.
-          { at: [20, 26.6, 0, 16.4], roof: 'flat', eaves: 3.4, parapet: 0.3 },
+          // The two short hips sit below the longer ridge behind the dormer.
+          { at: [0, 5.95, 0, 12.9], ridge: 8.37 },
+          { at: [9.1, 14.25, 0, 12.9], ridge: 8.37 },
+          { at: [-0.1, 14.3, 1.1, 12.9], ridge: 9.4, crown: 4.75 },
+          // Four rooflights over the porch and a half-timbered gable to its right.
+          {
+            at: [14.12, 21.26, -1.25, 12.9],
+            roof: 'gable',
+            ridges: 'along',
+            eaves: 3.865,
+            ridgeAt: 2.35,
+            ridge: 5.89,
+          },
+          { at: [21.26, 26.55, 0.165, 13.67], roof: 'gable', ridges: 'across', eaves: 5.76, ridge: 8.32 },
+          { at: [20, 26.6, 12.6, 16.4], roof: 'flat', eaves: 3.4, parapet: 0.3 },
         ],
         walls: {
           3: ['.nn.', '.nn.'],
           5: ['n.n', 'sDs'],
           7: ['.nn.', '.nn.'],
-          9: ['WW', 'FF'],
-          11: ['.', 'F'],
+          9: ['.'],
+          11: ['.'],
           2: ['w.w', 'w.w'],
           12: ['....', 'W.WW'],
           1: ['w.w.w', 'w.w.w'],
