@@ -54,13 +54,14 @@ function makeWalker(world: RAPIER.World) {
   }
   return {
     land,
-    /** Follow the map route on foot. Returns its length and the highest level on the way. */
+    /** Follow the map route on foot. Record the actual positions, including turns between waypoints. */
     walk(name: string, from: Vec2, to: Vec2, low?: number, high?: number) {
       const p = place(from, low),
         end = land(to, high)
       const route = walkingRoute([p.x, p.z], [end.x, end.z], p.y, end.y)
       assert.ok(route.length, name + ' has no route')
       const guide = followRoute(p, [end.x, end.z], end.y, route)
+      const trail: Vec2[] = [[p.x, p.z]]
       let top = p.y
       for (let i = 0; ; i++) {
         assert.ok(i < 60 * 90, name + ' timed out at ' + [p.x, p.y, p.z])
@@ -73,11 +74,12 @@ function makeWalker(world: RAPIER.World) {
         world.step()
         const gap = p.y - walkHeight(p.x, p.z, p.y)
         assert.ok(gap > -0.04 && gap < 0.12, name + ' is ' + gap + ' m off the floor at ' + [p.x, p.z])
+        trail.push([p.x, p.z])
         top = Math.max(top, p.y)
       }
       assert.ok(Math.abs(p.y - end.y) < 0.15, name + ' ends on the wrong level')
       assert.ok(distance([p.x, p.z], [end.x, end.z]) < 1.5, name + ' stops short')
-      return { metres: length(route), top, route }
+      return { metres: length(route), top, trail }
     },
     /** Sprint in one direction with the longest jumps. */
     leap(from: Vec2, [x, z]: Vec2, level: number) {
@@ -145,15 +147,36 @@ test('MPH and 1 Huntingdon Road lead to the public pavement facing the correct e
       assert.ok(!p.snapped, stop.name)
       assert.ok(distance([p.x, p.z], stop.pos) < 0.1)
     }
-    for (const { route } of [
+    for (const { trail } of [
       walk('To the surgery', halls.pos, practice.pos),
       walk('To the gate', practice.pos, halls.pos),
     ])
-      for (const [x, z] of route)
+      for (const [x, z] of trail)
         assert.ok(
           pavement.some((p, i) => i > 0 && nearest(x, z, pavement[i - 1], p) < 1),
           'left the pavement at ' + [x, z]
         )
+  }))
+
+test('The Huntingdon Road and Victoria Road walks turn on the islands between the two rows of studs', () =>
+  streets(({ walk }) => {
+    for (const ids of [
+      ['w1032682167', 'w1032682168', 'w141699649'],
+      ['w141699652', 'w1587285895', 'w1587285896'],
+    ]) {
+      const legs = ids.map((id) => region.roads.find((f) => f.id === id)!.points)
+      const a = legs[0][1],
+        b = legs[2][0]
+      for (const [from, to] of [
+        [a, b],
+        [b, a],
+      ])
+        for (const [x, z] of walk(ids[0], from, to).trail)
+          assert.ok(
+            legs.some(([p, q]) => nearest(x, z, p, q) < 1.24 ** 2),
+            ids[0] + ' left the studs at ' + [x, z]
+          )
+    }
   }))
 
 test('The Polar Museum steps and ramp rise to the same unobstructed landing', () => {

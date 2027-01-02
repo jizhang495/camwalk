@@ -1015,6 +1015,20 @@ const gardenWalks = new Set([
   // Footpath through the gap beside Harvest House, Fen Ditton.
   'w607106571',
 ])
+
+// At Huntingdon Road and Victoria Road, keep the carriageways walkable at
+// ordinary ground cost. Give the six paths through the refuges the same
+// preference as the pavements so walkers turn between the rows of studs.
+const huntingdonLanes = new Set(['w136023186', 'w349325744', 'w3905471', 'w136023194'])
+const huntingdonCrossings = new Set([
+  'w1032682167',
+  'w1032682168',
+  'w141699649',
+  'w141699652',
+  'w1587285895',
+  'w1587285896',
+])
+
 function grid() {
   const graph = navigationGrid()
   const { stroke } = graph
@@ -1022,6 +1036,11 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
+    if (huntingdonLanes.has(f.id)) continue
+    if (huntingdonCrossings.has(f.id)) {
+      stroke(f.points, 1.24, false, 'fitted')
+      continue
+    }
     // The 80 cm gate at Ditton Meadows and the dogleg between the
     // maisonettes at Lisa Court are both narrower than a grid cell.
     // The staggered Castle Street refuge also runs diagonally between
