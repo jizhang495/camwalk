@@ -9,6 +9,7 @@ import { cellarTop, stepsOf } from './homeTerracePlan'
 import { cambridgeOven, davies, maisonClement, pizzaCentral, studio30, tawaBites } from './hillsShopRooms'
 import { hollandMerchant } from './hollandMerchant'
 import { cutPriceCarpets, hilarys } from './millOddDisplays'
+import { bananaLeaf, miltonRooms } from './miltonParadeRooms'
 import { novo } from './norfolkSalon'
 import { kimono } from './regentGableFittings'
 import { woodwindAndReed } from './russellMusic'
@@ -21,6 +22,7 @@ import { beautyRoom, salon21, salon29, stampRoom } from './victoriaRooms'
 // windows look into that same space. The glass sits 120 mm behind the brick.
 type ShopRoom = (k: Kit, w: number, h: number, door: number) => void
 const rooms: Record<string, ShopRoom> = {
+  ...miltonRooms,
   w151069266: woodwindAndReed,
   w133144746: arthurRank,
   w133641317: cutPriceCarpets,
@@ -105,6 +107,7 @@ export function paintShop(k: Kit, plan: HomePlan, opening: Hole, edge: Edge) {
   const { shop, paint: door = '#2a3a35' } = plan.options
   if (!shop) return
   if (plan.id === 'w136615543' && !plan.far) return hollandMerchant(k, opening, edge, shop)
+  if (plan.id === 'w1286884079-14' && !plan.far) return bananaLeaf(k, opening, shop)
   const { x, w, low, top, deep } = opening
   const { face, splay } = edge
   const { paint = '#e4e0d4', fascia = paint, stall = 0.55, ink = '#e8e4d8', text, awning } = shop
