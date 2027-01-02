@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7053179",
+      "date": "2021-09-12",
+      "photographer": "David Howard",
+      "description": "Arbury Road looking northwest across the timber boards. The photograph shows a white double garage, broad shallow gable, green verge trim and a low rendered boundary. A tree stands beside the church approach."
+    }
+  ],
+  "issues": [
+    "The original flat roof, bare brick and red and blue garage doors conflicted with the street view. The rebuilt garage stands behind the short rendered wall and timber fence. The lower door details, extent of the boards and tree spread are estimates.",
+    "The private garage stays closed. The driveway to The Limehouse and the separate cycle route w4047745 remain open."
+  ]
+}

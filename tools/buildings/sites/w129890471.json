@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6351290",
+      "date": "2019-12-23",
+      "photographer": "Alan Murray-Rust",
+      "description": "The Limehouse from Arbury Road. The winter view shows the broad curved roof, two glazed balconies and small folding chairs behind the lower glass. The painted store bears the building name. A drive runs between it and a smaller pitched-roof garage."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7053179",
+      "date": "2021-09-12",
+      "photographer": "David Howard",
+      "description": "Oblique view over garage w162261072. Foliage covers much of the elevation, but the white roof edge is visible above it."
+    }
+  ],
+  "issues": [
+    "The original red-brick building had a shallow hipped roof and repeated windows. The white frontage and balcony doors follow the front view. The length of the curved section and height of the rear return follow the Environment Agency surface model for TL4560. Side openings, roof finish and rear elevation remain estimates.",
+    "The detached store and small garage in the drive are estimated from the front photograph. The separate cycle path w4047745 stays open to the west. The apartments, ancillary buildings and garden are private."
+  ]
+}
