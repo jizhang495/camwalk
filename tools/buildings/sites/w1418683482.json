@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Papermills",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126145",
+      "windows": "The principal six-window elevation faces the garden. The two dormers and shuttered upper sashes sit behind a trellis porch. The end chimney faces Newmarket Road. The mill to the north has weatherboarding, brick and slate."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The chimney shoulders and projecting attic light follow the south-west view. The wall obscures the lower sashes. The garden door, west windows and rear mill openings are estimated from the list entry and the Environment Agency 1 m survey.",
+    "The private grounds remain closed. The former mill’s rear hoist and roof vent have not been confirmed on the converted building."
+  ]
+}

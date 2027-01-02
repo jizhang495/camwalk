@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "The Round House",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1084402",
+      "windows": "Historic England describes a former turnpike toll house. The single-storey road front has a semi-octagonal bay, sash windows, a low slate roof on cast-iron supports and a central stack. The two-storey addition stands behind it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The Environment Agency 1 m survey distinguishes the low front from the rear wing. The bay angles, the depth of the roof overhang, the door arch and the garden boundary are estimates. The house stays private.",
+    "The winter photograph predates the Chisholm Trail works. Temporary decorations and personal markings are omitted."
+  ]
+}
