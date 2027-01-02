@@ -1,0 +1,61 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Trunks Telephone Exchange · Long Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292181.jpg",
+      "windows": "The road end has a narrow stair light between large panels of warm brick. The long return has recessed bands of glazing, white structural piers and a blue door beneath the first upper window."
+    },
+    {
+      "name": "Telephone exchange · east drive",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292179.jpg",
+      "windows": "A low loading wing projects below the office windows and tall brick stack. The upper windows on the concrete hall form a continuous band above the pairs of recessed vertical lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292181.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292181, CC BY-SA 2.0. Main brick wing, white frame, blue door, separate entrance behind it and bollards along the drive."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Telephone_Exchange_-_Long_Road_-_geograph.org.uk_-_8292179.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292179, CC BY-SA 2.0. Rear exchange hall, chimney, planting, parked cars, lamps and open eastern gates."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Long_Road_(A1134)_-_geograph.org.uk_-_8292180.jpg",
+      "date": "2026-04-10",
+      "photographer": "Mr Ignavy",
+      "description": "Geograph 8292180, CC BY-SA 2.0. Westward view from the drive showing the grass strip, asphalt cycleway, hedges and black railings."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:BT_Telephone_Exchange_-_geograph.org.uk_-_6531757.jpg",
+      "date": "2019-02-16",
+      "photographer": "N Chadwick",
+      "description": "Geograph 6531757, CC BY-SA 2.0. Direct view of the shallow gable, off-centre stair light, railings and yard from across Long Road."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Telephone_Exchange_-_geograph.org.uk_-_6531759.jpg",
+      "date": "2019-02-16",
+      "photographer": "N Chadwick",
+      "description": "Geograph 6531759, CC BY-SA 2.0. Close view of the rear concrete hall, exposed rainwater pipes and roof plant."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite surface and terrain models, TL4555. The front roof is about 9.5 m high with a lower wing to the west. The concrete hall rises about 16 m and the tall chimney about 22 m."
+    }
+  ],
+  "issues": [
+    "The previous site was a single low red plant building on open lawn. The principal change is the stepped skyline with a separate office, service wing, hall and chimney behind the two-storey road end.",
+    "The street gates stand open in April 2026. The service ways remain open and all building doors stay private. The earlier photograph shows a lowered barrier farther inside the site. Its current position is uncertain so the model leaves the route clear.",
+    "The far western and northern walls, rear roof details and exact window spacing are estimates. Drive widths follow the map. The position and number of cars, young trees and shrubs are approximate."
+  ]
+}
