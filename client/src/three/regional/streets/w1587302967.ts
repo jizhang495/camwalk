@@ -1,4 +1,69 @@
+import type { BlockOptions } from '../homeBlocks'
 import type { StreetStudy } from '../streetStudies'
+
+// The development at 21–23 Milton Road turns onto Westbrook Drive.
+// https://www.nparchitects.co.uk/portfolios/21-23-milton-road/
+// The flat roofs sit behind the high brickwork. The windows above it
+// remain visible from across both roads, including in the 2024 GCP view.
+// Treat each half of a pair separately to retain both front doors.
+const westbrook: BlockOptions = {
+  front: 1,
+  floors: 2,
+  eaves: 5.85,
+  parapet: 1.04,
+  roof: 'flat',
+  wall: 'gault:#b6ab9f',
+  cover: 'zinc:#474340',
+  frame: '#343739',
+  trim: '#57524c',
+  gutter: '#363331',
+  door: '#242323',
+  sill: '#464342',
+  canopy: 'none',
+  paths: undefined,
+  sizes: { n: [0.94, 1.39, 1], d: [1.12, 2.21, 1] },
+  sheetFrames: true,
+  openProfiles: true,
+}
+
+// Dark metal spandrels link the windows vertically. The flats have
+// deeper bronze bays, the houses have slim charcoal panels with a
+// taller kick panel below the ground floor lights.
+function windowStack(left: number, bay: boolean): NonNullable<BlockOptions['add']>[number] {
+  return {
+    at: [left, left + (bay ? 2.85 : 1.82), bay ? -0.62 : -0.15, 0.13],
+    floors: 2,
+    overhang: 0.01,
+    eaves: bay ? 6.44 : 5.25,
+    ground: bay ? 2.97 : 2.76,
+    head: bay ? 2.72 : 2.23,
+    wall: bay ? 'zinc:#6c564b' : 'zinc:#4e4f4d',
+    walls: { 0: ['W', 'w'] },
+    glazing: 'top',
+    sizes: { W: [bay ? 2.03 : 1.52, 2.13, 2], w: [bay ? 2.03 : 1.52, bay ? 2.13 : 1.16, 2] },
+  }
+}
+
+function driveHouse(width: number, door: 'L' | 'R'): BlockOptions {
+  const left = door === 'L'
+  return {
+    ...westbrook,
+    head: 2.24,
+    widths: { 1: left ? [1.64, width - 1.64] : [width - 1.64, 1.64] },
+    walls: { 1: left ? ['n.', 'd.'] : ['.n', '.d'], 3: ['Ww'] },
+    add: [windowStack(left ? width - 3.21 : 1.39, false)],
+    fences: [['beds', [left ? 1.68 : 0.14, -0.85], [width - (left ? 0.14 : 1.68), -0.85], 0.44]],
+    top: {
+      back: 1.03,
+      high: 2.48,
+      overhang: 0.72,
+      wall: 'zinc:#504842',
+      keep: [left ? 0 : 2],
+      walls: { 1: ['XX'], 3: ['XX'] },
+      usual: ['.'],
+    },
+  }
+}
 
 // Milton Road west side, between the student courts and Westbrook Drive.
 // OSM gives paired rear wings and gabled and side-hipped ends, with
@@ -107,55 +172,45 @@ export default {
         ],
       ],
     },
-    // Two pairs on the south side of Westbrook Drive. The third level
-    // in the map is treated as an attic in view of the low ridge returns.
-    {
-      type: 'lintelRow',
-      edge: 1,
-      road: 'w439772853',
-      eaves: 7.28,
-      ridge: 8.25,
-      wall: 'brick:#a5765d',
-      frame: '#383f43',
-      glazing: 'plain',
-      stack: 'none',
-      porch: 'hood',
-      heads: [2.86, 5.97],
-      tall: [2.03, 1.97],
-      lower: [[0.66, 2.26, 3]],
-      upperWindows: [
-        [0.22, 1.04, 1],
-        [0.67, 1.92, 2],
-      ],
-      drive: 'front',
-      garden: 'open',
-      paving: 'block',
-      outrigger: false,
-      loft: ['lights'],
-      homes: [
-        ['w485473185', 'L', { paint: '#31483e', eaves: 6.86, ridge: 8.24 }],
-        ['w485473184', 'R', { paint: '#344b60', eaves: 6.86, ridge: 8.24 }],
-        ['w485473187', 'L', { paint: '#473c35', upper: 'render:#ddcfb6', split: 3.32 }],
-        ['w485473188', 'R', { paint: '#623b22', upper: 'render:#ddcfb6', split: 3.32 }],
-      ],
-    },
   ],
   blocks: [
+    ['w485473184', 'store', driveHouse(5.89, 'R')],
+    ['w485473185', 'store', driveHouse(5.35, 'L')],
+    ['w485473187', 'store', driveHouse(5.57, 'L')],
+    ['w485473188', 'store', driveHouse(5.76, 'R')],
     [
       'w485473186',
       'store',
       {
-        front: 1,
-        floors: 2,
-        roof: 'hip',
-        eaves: 6.4,
-        ridge: 8.8,
-        cover: 'slate:#645f5a',
-        wall: 'gault:#bdae8b',
-        frame: '#ebe8da',
-        canopy: 'gable',
-        door: '#375445',
-        walls: { 1: ['WwgWw', 'WwDWw'], 0: ['WwwW'], 2: ['s..s'], 3: ['wwWww'] },
+        ...westbrook,
+        front: 0,
+        eaves: 6.48,
+        // Raise the stacks above the setback. The flat roof stays at the eaves.
+        ridge: 8.65,
+        parapet: 1.05,
+        ground: 2.97,
+        head: 2.71,
+        glazing: 'top',
+        sizes: { n: [0.72, 2.15, 1], F: [0.94, 2.16, 1] },
+        widths: { 0: [2.78, 3.47, 2.87, 3.38] },
+        walls: { 0: ['n.n.'], 1: ['FnFnw', 'FnDnw'], 2: ['wwWww'], 3: ['s..s'] },
+        add: [windowStack(2.37, true), windowStack(8.86, true)],
+        top: {
+          back: 1.18,
+          high: 2.56,
+          overhang: 0.71,
+          wall: 'zinc:#504842',
+          walls: { 0: ['XXXXX'], 1: ['XXXX'], 2: ['XXwX'] },
+        },
+        stacks: [
+          [1.14, 3.42],
+          [11.39, 3.49],
+        ],
+        fences: [
+          ['wall', [-0.42, -2.68], [15.75, -2.68], 1.08, '#8d8278'],
+          ['wall', [15.75, -2.68], [15.75, 6.1], 1.08, '#8d8278'],
+          ['wall', [15.75, 9.17], [15.75, 15.19], 1.08, '#8d8278'],
+        ],
       },
     ],
   ],

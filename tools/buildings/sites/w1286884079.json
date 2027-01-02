@@ -1,0 +1,70 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "references": [
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update",
+      "description": "Greater Cambridge Partnership, October 2023 update. The comparison looks north from the clinic towards the café, takeaway and houses above the parade. The new paving replaces a painted lane. Photographs undated."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-november-2023",
+      "description": "Greater Cambridge Partnership, November 2023. The southward view along the stands shows the narrow dark pavement, separate cycle track and shopfronts including Subway. Photographs undated."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-january-2024",
+      "description": "Greater Cambridge Partnership, January 2024. The near boundary wall gives way to shop windows beside Westbrook Centre. Photographs undated."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/9ea629e1e/174947339/9ea629e1e177264243ee7d0bbfdf96d0.pdf#page=1",
+      "description": "Cheffins, 24 Milton Road. The marketed property has a dormer, white upper storey and blue fascia. The restaurant was advertised vacant so the earlier name is omitted."
+    },
+    {
+      "url": "https://restaurants.subway.com/united-kingdom/en/cambridge/18-milton-road",
+      "description": "The operator lists this shop at 18 Milton Road."
+    },
+    {
+      "url": "https://vloungebeauty.com/",
+      "description": "The salon lists 28 Milton Road."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1472585",
+      "description": "Food Standards Agency, Cafe Bread & Butter, 6 Milton Road, inspection 2025-05-17."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1472934",
+      "description": "Food Standards Agency, Four Seasons Takeaway, 8 Milton Road, inspection 2026-01-24."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473338",
+      "description": "Food Standards Agency, Pink Elephant, 16 Milton Road, inspection 2026-09-26."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1472992",
+      "description": "Food Standards Agency, Subway, 18 Milton Road, inspection 2025-04-10."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1473458",
+      "description": "Food Standards Agency, Banana Leaf, 20 Milton Road, inspection 2026-01-24."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1644762",
+      "description": "Food Standards Agency, USA Chicken, 22 Milton Road, inspection 2025-10-24."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1974237",
+      "description": "Food Standards Agency, Renu’s, 26 Milton Road, inspection 2026-09-16."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1472777",
+      "description": "Food Standards Agency, Pod Orlem, 36 Milton Road, inspection 2025-04-10."
+    }
+  ],
+  "issues": [
+    "The map combines this terrace into one outline. The 22 divisions and the rear wings remain estimates. Public shop locations place No. 6 at the southern end beside the separate clinic. The upper floors remain residential.",
+    "Colours, subdivisions, doors, dormers and uses between confirmed shops are approximate. Earlier site fencing, temporary signs and vehicle positions were excluded. The shopfronts are closed and their interiors are unmodelled."
+  ]
+}
