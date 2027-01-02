@@ -222,7 +222,7 @@ export default {
   id: 'w1186889586',
   name: 'Meadows Community Centre',
   aliases: ['The Meadows Community Centre', 'The Arbury Social'],
-  view: [153.27, -2971.41, 130, -2976.51, 1.62],
+  view: [153.27, -2971.41, 127.8, -2971.15, 3.8],
   eaves: hall,
   roofRise: 0,
   mass(k, site) {
