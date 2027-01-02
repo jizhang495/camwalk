@@ -9,14 +9,20 @@ export default {
   surface: 'asphalt:#999796',
   walks: [
     [1, -1, 'asphalt:#a5a19d'],
-    [1, 1, 'asphalt:#a6a399'],
+    [1, 1, 'asphalt:#b99c8d'],
     [2, -1, 'asphalt:#a5a19d'],
-    [2, 1, 'asphalt:#a6a399'],
+    [2, 1, 'asphalt:#b99c8d'],
+    [3, 1, 'asphalt:#b99c8d'],
   ],
   verges: [
     // Opposite Transport House, w164365667 lowers both kerbs. Stay
     // beyond the 4.6 m drop and 1.5 m ramp on each side of the bend.
     [1, 1, 16.58, 19.36],
-    [2, 1, 6.34, 13.62],
+    // East across Lansdowne Road, 10 December 2009, and the same
+    // verge in front of The Redwoods on 1 March 2020.
+    // https://www.geograph.org.uk/photo/1614407
+    // https://www.geograph.org.uk/photo/6402252
+    [2, 1, 6.34, 58.16],
+    [3, 1, 6.51, 45.12],
   ],
 } satisfies StreetStudy

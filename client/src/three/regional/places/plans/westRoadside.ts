@@ -194,7 +194,10 @@ export default {
     [-2008.56, -1094.21, 8.2, 6.1, 'Taxus'],
     [-1994.36, -1093.47, 15.35, 6.51, 'Metasequoia'],
     [-1987.19, -1091.8, 17.82, 7.26, 'Metasequoia'],
-    [-2021.25, -1051.14, 12.81, 8.59, 'Taxus'],
+    // Mature cedar west of the Redwoods entrance. Estimate the spread
+    // above the footway from https://www.geograph.org.uk/photo/6480931
+    // and https://www.geograph.org.uk/photo/6638976, both in 2020.
+    [-2021.25, -1051.14, 14.62, 10.54, 'Cedrus'],
     [-2014.08, -1049.73, 3.88, 1.55, 'Amelanchier'],
     [-1999.73, -1050.02, 8.95, 6.51, 'Salix'],
     [-1990.83, -1047.03, 11.12, 7.9, 'Taxus'],
