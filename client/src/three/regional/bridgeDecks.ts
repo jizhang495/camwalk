@@ -45,6 +45,7 @@ import { rampFloors } from './sidgwickHallsPlan'
 import { studioFloors } from './sturtonHallsPlan'
 import { wayFloors } from './teachingPlan'
 import { robinsonFloors } from './robinsonDecks'
+import { hallFloors } from './places/plans/mountPleasantHalls'
 import { stEdmundsFloors } from './stEdmundsAccess'
 
 type Point = [number, number, number]
@@ -777,6 +778,7 @@ export const placedFloors = [
   ...forumFloors,
   ...robinsonFloors,
   ...stEdmundsFloors,
+  ...hallFloors,
   ...polarFloors,
   ...typewriterFloors,
   ...shellyFloors,

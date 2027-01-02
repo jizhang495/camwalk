@@ -127,7 +127,12 @@ export default {
         eaves: 14.191,
         ridge: 14.191,
         floors: 5,
-        ground: 2.834,
+        ground: 3.225,
+        // Three upper rows above the street entrance, four on the
+        // courtyard. The stair takes the left side of the opening.
+        wallLevels: { 5: [0, 4.24, 7.41, 10.58, 13.89] },
+        passage: { offset: -1.51, soffit: 3.8 },
+        parking: 2.53,
         head: 2.31,
         wall: street,
         sizes: {
@@ -137,6 +142,8 @@ export default {
           F: [2.755, 2.31, 3],
           s: [4.49, 2.066, 1],
           I: [4.49, 4.21, 1],
+          U: [2.46, 3.99, 1],
+          T: [4.97, 3.99, 1],
         },
         recesses: { ...rooms.recesses, 4: reveal, 5: reveal, 6: reveal, 7: reveal },
         // The pale stair cores frame the arrival court. Block C has
@@ -147,16 +154,10 @@ export default {
           2: ['.wwwwww..', '.wDwDwD..'],
           3: ['.W.....', '.W...g.', '.W...g.', '.....g.', '.W.....'],
           // The three lights between the pale fins face Mount Pleasant.
-          // The two recessed lobbies on Huntingdon Road span the lower
-          // floors, with ribbed infill and a vent above each entrance.
           4: ['.nwwwwwwwwww.F.', '.nwwwwwwwwww.F.', '.nwwwwwwwwww.F.', '.nwwwwwwwwww...', '...............'],
-          5: [
-            '.wnswwwwwwwwsnw.',
-            '.wnswwwwwwwwsnw.',
-            '.wnswwwwwwwwsnw.',
-            '.w.IwwwwwwwwI.w.',
-            '...I........I...',
-          ],
+          // The September 2025 AccessAble view looks through the gate
+          // to the passage (TT) and the sheltered approach to Block D (U).
+          5: ['.wnswwwwwwwwsnw.', '.wnswwwwwwwwsnw.', '.wnswwwwwwwwsnw.', '.w.Iwwww.UTTI.w.'],
           6: ['wwwwwwwwwwwww', 'wwwwwwwDwwwww'],
           7: ['..W.', '..W.', '..W.', '....', '..W.'],
         },
@@ -165,7 +166,7 @@ export default {
           2: [1.45, 3.05, 3.05, 3.05, 3.05, 3.05, 3.05, 1.22, 6.96],
           3: [0.82, 4.48, 0.85, 1.27, 3.16, 0.86, 0.57],
           4: [3.75, 1.92, ...Array(10).fill(3.1), 1.22, 3.2, 0.88],
-          5: [3.53, 2.79, 1.2, 5.65, ...Array(8).fill(3.04), 5.65, 1.2, 2.79, 2.6],
+          5: [3.53, 2.79, 1.2, 5.65, ...Array(8).fill(2.8), 6.1, 1.2, 2.79, 4.36],
           7: [8.51, 0.84, 4.48, 0.85],
         },
         finishes: { a: court, b: cream, c: 'gault:#65584d:#a89781:0.9' },

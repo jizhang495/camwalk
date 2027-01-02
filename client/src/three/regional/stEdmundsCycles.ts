@@ -111,19 +111,28 @@ export function cycleRow(
   }
 }
 
-/** Black vertical-bar fence between two points in the local ground plane. */
-export function barFence(k: Kit, x: number, z: number, X: number, Z: number, top = 2.05, gap = 0.145) {
+/** Vertical-bar fence between two points in the local ground plane. */
+export function barFence(
+  k: Kit,
+  x: number,
+  z: number,
+  X: number,
+  Z: number,
+  top = 2.05,
+  gap = 0.145,
+  finish = black
+) {
   const d = Math.hypot(X - x, Z - z),
     yaw = Math.atan2(z - Z, X - x)
   terrain(k, () =>
     k.at((x + X) / 2, 0, (z + Z) / 2, yaw, () => {
       const n = Math.round(d / gap)
-      for (const y of [0.14, top - 0.16]) k.box(0, y, 0, d, 0.045, 0.02, black)
+      for (const y of [0.14, top - 0.16]) k.box(0, y, 0, d, 0.045, 0.02, finish)
       for (let i = 0; i < n; i++)
-        k.box(((i + 0.5) / n - 0.5) * d, top / 2 + 0.03, 0, 0.018, top - 0.06, 0.018, black)
+        k.box(((i + 0.5) / n - 0.5) * d, top / 2 + 0.03, 0, 0.018, top - 0.06, 0.018, finish)
       const posts = Math.max(1, Math.round(d / 2.7))
       for (let i = 0; i <= posts; i++)
-        k.box((i / posts - 0.5) * d, top / 2 - 0.1, 0, 0.075, top + 0.26, 0.075, black)
+        k.box((i / posts - 0.5) * d, top / 2 - 0.1, 0, 0.075, top + 0.26, 0.075, finish)
     })
   )
 }
