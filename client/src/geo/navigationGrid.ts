@@ -417,10 +417,10 @@ export function navigationGrid() {
       // diagonal and across a building corner, as at the end of Eden Street.
       const length2 = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2
       if (!from && !to && length2 > 2 * step ** 2 + 1e-6) {
-        // Check the centreline against building footprints. Touching sample
-        // discs cover the line. crossesWall already handles the garden gates.
+        // A stretched step can also straddle a lamp or a bollard between
+        // two clear cells. Cover the whole line with touching sample discs.
         const halfGap = Math.sqrt(length2) / (2 * stepParts)
-        return openStep(a, b, (x, z) => streetClear(x, z, halfGap, true))
+        return openStep(a, b, (x, z) => streetClear(x, z, halfGap))
       }
       return (!from || clearGuide(p, q, from)) && (!to || to === from || clearGuide(p, q, to))
     })

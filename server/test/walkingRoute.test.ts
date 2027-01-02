@@ -82,6 +82,26 @@ test('The shared path behind Arbury Road goes through all four covered links in 
   }
 })
 
+test('Leaving the garden path on Blinco Grove clears the lamp in both directions', () => {
+  const path: Vec2 = [1542.4, 2027.6]
+  const pavement: Vec2 = [1531.2, 2030.4]
+  for (const [from, to] of [
+    [path, pavement],
+    [pavement, path],
+  ]) {
+    const route = walkingRoute(from, to)
+    assert.ok(route.length > 1 && distance(route.at(-1)!, to) < 1)
+    // The snapped path and the pavement are clear at both ends of a step.
+    // The line between them used to go through the lamp base.
+    for (let i = 1; i < route.length; i++) {
+      const [x, z] = route[i - 1],
+        [u, v] = route[i]
+      const n = Math.ceil(distance(route[i - 1], route[i]) / 0.1)
+      for (let j = 0; j < n; j++) assert.ok(streetClear(x + ((u - x) * j) / n, z + ((v - z) * j) / n, radius))
+    }
+  }
+})
+
 test('The directory contains real landmarks and omits invented venues and activities', () => {
   for (const name of [
     'The Lantern Pub',
