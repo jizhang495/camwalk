@@ -278,7 +278,18 @@ export default {
           {
             each: {
               0: { paint: '#c73028', garden: 'wall', divider: 'hedge', drive: 'none' },
-              1: { paint: '#48494a', frame: '#e2dfd4', crossing: 5.7 },
+              1: {
+                paint: '#48494a',
+                frame: '#e2dfd4',
+                // A foot gate beside the Halifax Road return leads to the steps.
+                door: 1.96,
+                upperWindows: [
+                  [0.22, 1.06, 1],
+                  [0.65, 1.12, 1],
+                ],
+                drive: 'none',
+                crossing: 5.7,
+              },
             },
           },
         ],

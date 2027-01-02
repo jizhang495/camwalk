@@ -11,7 +11,7 @@ export const yaw = Math.atan2(6, 5)
 
 // The north-west wall rises to the flank of w158280924. Stop both
 // returns at the existing privet behind w1292714667 and w1292714666.
-export const corner = [at(10.9, -5.24), at(11.08, -4.02)]
+export const corner = [at(10.82, -4.45), at(11.08, -4.02)]
 export const low = [corner[1], at(15.35, -4.1)]
 export const slope = [low[1], at(20.86, -4.32)]
 export const high = [slope[1], at(23.61, -4.39)]
@@ -23,23 +23,26 @@ export const piers: [Vec2, number][] = [
   [high[0], 2.18],
 ]
 export const planting: [Vec2[], number][] = [
-  [[at(17.35, -4.83), at(21.83, -4.98)], 2.04],
+  [[at(17.35, -6.87), at(21.83, -7.02)], 2.04],
   [[at(12.14, 5.24), at(16.5, 5.34)], 1.31],
   [[at(20.88, 5.42), at(26.52, 5.54)], 1.12],
 ]
 
-// Open leaves on the garden side of the piers. The two gravel
-// approaches to Huntingdon Road retain their full widths.
+// Open leaves on the garden side of the piers. The path at 102 runs
+// between the planting and the wall, straight to the raised entrance.
 export const gates = [
-  [11.17, -8.46],
-  [11.17, -12.01],
+  [10.82, -4.45, 0.6],
+  [10.82, -5.96, 0.6],
   [11.49, 7.31],
   [11.49, 10.84],
-].map(([s, r]) => ({ pier: [at(s - 0.15, r), at(s + 0.15, r)], leaf: [at(s + 0.15, r), at(s + 1.59, r)] }))
+].map(([s, r, width = 1.44]) => ({
+  pier: [at(s - 0.15, r), at(s + 0.15, r)],
+  leaf: [at(s + 0.15, r), at(s + 0.15 + width, r)],
+}))
 
 type Wall = NonNullable<PlacePlan['walls']>[number]
 export default {
-  bounds: [-828, -1438, -803, -1417],
+  bounds: [-824, -1438, -803, -1417],
   walls: [
     ['corner', corner, 0.25, 1],
     ['low', low, 0.26, 1],
@@ -55,7 +58,7 @@ export default {
     ]),
   ],
   trees: [
-    [...at(14.6, -6.43), 8.4, 4.15],
+    [...at(14.6, -8.68), 8.4, 4.15],
     [...at(18.65, 6.37), 5.5, 2.35],
   ],
 } satisfies PlacePlan
