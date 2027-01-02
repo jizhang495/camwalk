@@ -46,13 +46,13 @@ export const yard: Yard = {
     [...court(3.079, 2.811), yardYaw, '#2f465a'],
   ],
   edges: [
-    // The clipped divider runs between the adjoining paths of
-    // 194 and 196. The other two hedges rise behind low walls.
+    // The clipped divider between 194 and 196 leaves a little
+    // over 0.56 m to the centre of each adjoining path.
     {
       kind: 'privet',
       line: [firstRow(16.16, 0.623), firstRow(16.16, 2.04)],
       height: 1.833,
-      depth: 0.666,
+      depth: 0.452,
       tint: '#8da369',
     },
     {

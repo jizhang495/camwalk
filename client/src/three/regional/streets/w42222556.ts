@@ -416,6 +416,8 @@ export default {
       upperLintel: 'render:#e6dfd3',
       doorStyle: 'none',
       door: -0.635,
+      // The blank return runs into the two-storey entrance wing.
+      walls: { left: {} },
       stack: 'both',
       stackRows: 1,
       pots: 2,
