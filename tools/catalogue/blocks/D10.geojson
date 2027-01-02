@@ -5810,7 +5810,7 @@
     "type": "Feature",
     "id": "B349",
     "properties": {
-      "photoViews": ["commons-156717195#streets-rc-milton/mrs-hip","commons-156717198#streets-rc-milton/mrs-gable","geograph-3104745#streets-au/cambridge-manor","geograph-3104745#streets-au/cambridge-manor-4x","ref-579aa9f1b3726524#streets-rc-milton/mrs-westbrook-cafe","ref-668c0e45d0130af5#streets-rc-milton/mrs-westbrook-racks","ref-75a571151317a40e#streets-rc-milton/mrs-westbrook-flat","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x","ref-d2dd96cce7696b48#streets-rc-milton/mrs-westbrook"],
+      "photoViews": ["commons-156717195#streets-rc-milton/mrs-hip","commons-156717198#streets-rc-milton/mrs-gable","geograph-3104745#streets-au/cambridge-manor","geograph-3104745#streets-au/cambridge-manor-4x","ref-4e2350d8f3a809f5#streets-sf-westbrook/wbs-arches","ref-579aa9f1b3726524#streets-rc-milton/mrs-westbrook-cafe","ref-579aa9f1b3726524#streets-sf-westbrook/wbs-cafe","ref-668c0e45d0130af5#streets-rc-milton/mrs-westbrook-racks","ref-668c0e45d0130af5#streets-sf-westbrook/wbs-racks","ref-75a571151317a40e#streets-rc-milton/mrs-westbrook-flat","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x","ref-d2dd96cce7696b48#streets-rc-milton/mrs-westbrook"],
       "name": "Milton Road · Springfield Road",
       "category": "residential",
       "buildings": {

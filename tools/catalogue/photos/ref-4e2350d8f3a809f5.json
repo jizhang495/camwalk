@@ -1,0 +1,49 @@
+{
+  "id": "ref-4e2350d8f3a809f5",
+  "url": "https://www.sluurpy.co.uk/cambridge/restaurant/1696526/banana-leaf",
+  "aliases": [
+    "https://foto1.sluurpy.com/locali/gb/1696526/63985063.thumb.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fb351253aee80a48f33f2af239aa5a5441332820de67e5e3bc471b98cb7a8cc6",
+  "width": 294,
+  "height": 400,
+  "views": {
+    "streets-sf-westbrook/wbs-arches": {
+      "name": "The red arches of Banana Leaf at 20 Milton Road",
+      "targets": [
+        "w1286884079"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Undated view across Milton Road. Fit the red brick arches, upper sash windows, separate domestic entrance and projecting Subway sign. The road project photograph in November 2023 confirms the arches. Vehicle and temporary signs omitted. The shop frontage and upper sashes anchor the fit. A passing vehicle partly masks the neighbouring house. The room depth is estimated. Source credit Sluurpy · Banana Leaf, Cambridge · street frontage, photo 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [551.1716,-1252.8562],
+        "view": [561.7830982446081,-1249.9585966792054],
+        "heading": 105.273,
+        "pitch": 0.061,
+        "rollDeg": 0.99,
+        "vfov": 46.88,
+        "zoom": 1.7697971602601132,
+        "viewSize": [882,1200],
+        "eyeHeight": 1.626794458776713,
+        "eyeY": 5.167146055504682
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8e7bd2a690771a50ac2fdda4b9f7b451fee9675ab9c8a34b3592f2d78fc08e0c",
+          "elevation": 3.5403515967279695,
+          "absoluteEye": 5.167146055504682
+        },
+        {
+          "version": "after",
+          "sha256": "a02ccc30016ce9ab338b80969ab33a9f6a1c83edd71095711be9081b1d402c85",
+          "elevation": 3.5403515967279695,
+          "absoluteEye": 5.167146055504682
+        }
+      ]
+    }
+  }
+}

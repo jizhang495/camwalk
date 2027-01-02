@@ -48,6 +48,58 @@
           "absoluteEye": 5.310594397932291
         }
       ]
+    },
+    "streets-sf-westbrook/wbs-racks": {
+      "name": "Southbound bypass and cycle parking on the way to Mitcham’s Corner",
+      "targets": [
+        "n11933981017",
+        "n11933981006",
+        "w37632868",
+        "w126946587"
+      ],
+      "context": [
+        "w1286884079",
+        "w176772095",
+        "n533791432"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Fit to the first stand, shop-side line, eastern lamp and shop row. The far side was under construction. Ignore temporary works and traffic. Monthly update at https://www.greatercambridge.org.uk/news/milton-road-update-november-2023. Exposure date unknown. The visible room depths are estimates. Individual tenants follow the site record. Source credit Greater Cambridge Partnership · November 2023 Milton Road update · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          561.87,
+          -1267.69
+        ],
+        "view": [
+          555.8950810505427,
+          -1258.4541814901215
+        ],
+        "heading": 212.9,
+        "pitch": -0.1364,
+        "vfov": 57.36,
+        "zoom": 1.4027136104230389,
+        "viewSize": [
+          1152,
+          864
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 5.310594397932291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "161da020b4d6acb6c7c02f5ffd71f57633c4506285c7a6026b37f3bed903f506",
+          "elevation": 3.6905943979322906,
+          "absoluteEye": 5.310594397932291
+        },
+        {
+          "version": "after",
+          "sha256": "be7d88bd8f67f50535387e5438793bb0e7c5b042bd98e04ad94782b71d8e0b6a",
+          "elevation": 3.6905943979322906,
+          "absoluteEye": 5.310594397932291
+        }
+      ]
     }
   }
 }
