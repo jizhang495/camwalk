@@ -1,0 +1,31 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Technopark",
+      "address": "Newmarket Road, Cambridge CB5 8PB",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Technopark_on_Newmarket_Road_-_geograph.org.uk_-_6655199.jpg",
+      "windows": "Hugh Venables photographed the south elevation on 13 October 2020. A projecting two-storey end faces the road. The taller brick workshop fronts have red-brown piers, pale caps and dark windows confined to the lower wall. The forecourt has a freestanding directory, bow-topped fence and planted margins."
+    },
+    {
+      "name": "Units 2, 3 and 4, Cambridge Technopark",
+      "address": "Newmarket Road, Cambridge CB5 8PB",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/e0c3602b13dcfa6372c4b1b1f77bb089-unit-2-3-4-technopark-2.pdf#page=1",
+      "windows": "The November 2025 Bidwells particulars show dark entrance signs with gold unit numbers, low dark-framed windows and marked spaces in the front car park."
+    },
+    {
+      "name": "Cambridge Technopark",
+      "source": "https://www.bidwells.co.uk/properties/unit-2-3-and-4-technopark-newmarket/301924/",
+      "windows": "The agent lists the three adjoining units as office and laboratory space with parking. Their private work areas remain closed."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The three workshop ridges and the projecting west office follow the December 2019 Environment Agency surface on TL4555. Wall heights, the western return and the divisions behind foreground trees and cars are approximate. The rear openings and rainwater goods are inferred.",
+    "The low planting, trees, directory and fence are in the Ditton Lane roadside plan. Occupiers and the street equipment on the verge may have changed since 2020. Only unit numbers corroborated by the 2025 particulars are shown above entrances."
+  ]
+}
