@@ -57,6 +57,7 @@ import { riverDoor } from '../three/regional/magdalenePlan'
 import { lodgeGate } from '../three/regional/parkerPlan'
 import { guardRail as hillsRail } from '../three/regional/places/plans/botanicCorner'
 import { south as chestertonSouth } from '../three/regional/places/plans/chestertonZebra'
+import { pavement as huntingdonPavement } from '../three/regional/places/plans/huntingdonCrossing'
 import { pavement as johnsPavement } from '../three/regional/places/plans/johnsRoad'
 import { kitchenGate } from '../three/regional/places/plans/kitchenBridge'
 import { guardRail as stationRail } from '../three/regional/places/plans/stationRoad'
@@ -1014,6 +1015,20 @@ const gardenWalks = new Set([
   // Footpath through the gap beside Harvest House, Fen Ditton.
   'w607106571',
 ])
+
+// At Huntingdon Road and Victoria Road, keep the carriageways walkable at
+// ordinary ground cost. Give the six paths through the refuges the same
+// preference as the pavements so walkers turn between the rows of studs.
+const huntingdonLanes = new Set(['w136023186', 'w349325744', 'w3905471', 'w136023194'])
+const huntingdonCrossings = new Set([
+  'w1032682167',
+  'w1032682168',
+  'w141699649',
+  'w141699652',
+  'w1587285895',
+  'w1587285896',
+])
+
 function grid() {
   const graph = navigationGrid()
   const { stroke } = graph
@@ -1021,6 +1036,11 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
+    if (huntingdonLanes.has(f.id)) continue
+    if (huntingdonCrossings.has(f.id)) {
+      stroke(f.points, 1.24, false, 'fitted')
+      continue
+    }
     // The 80 cm gate at Ditton Meadows and the dogleg between the
     // maisonettes at Lisa Court are both narrower than a grid cell.
     // The staggered Castle Street refuge also runs diagonally between
@@ -1406,6 +1426,8 @@ function grid() {
   )
   // The pavements beside the parked cars of Warkworth Street and St John's Road, as narrow.
   for (const line of [warkworthPavement, johnsPavement]) stroke(line, 1, false, 'fitted')
+  // From the gate of Mount Pleasant Halls to the surgery, clear of the cycle lane.
+  stroke(huntingdonPavement, 0.9, false, 'fitted')
   // Chesterton High Street. Follow the 1.48 m footway behind the lay-by
   // to the garden gates of the south terrace.
   stroke([chestertonSouth(34, 7.3), chestertonSouth(69, 7.3)], 0.74, false, 'fitted')

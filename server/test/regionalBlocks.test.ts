@@ -193,6 +193,43 @@ test('A passage runs right through and the parking stays open', () => {
   assert.ok(p.volumes[0].walls.some((w) => w.openings.some((o) => o.letter === 'O')))
 })
 
+test('A wide passage under two window bays cuts both walls and leaves a single clear walk', () => {
+  const p = plan('w132630019', 'courtFlats', {
+    front: 3,
+    walls: { 3: ['wwwwww', 'wwTTww'] },
+    wallLevels: { 3: [0, 3.92, 6.58] },
+    sizes: { T: [4.6, 3.62, 1] },
+    passage: { offset: -0.72, soffit: 3.44 },
+  })
+  const holes = p.volumes[0].walls.flatMap((wall) =>
+    wall.openings.filter((o) => o.letter === 'T' || o.letter === 'O')
+  )
+  assert.equal(holes.length, 2)
+  assert.ok(holes.every((o) => Math.abs(o.w - 4.6) < 0.001))
+  const { walks, solid, soffit } = openFloorOf(p)!
+  assert.equal(soffit, 3.44)
+  assert.ok(holes.every((o) => Math.abs(o.top - 3.62) < 0.001))
+  assert.equal(walks.length, 1)
+  const [[a, b]] = walks
+  const front = p.volumes[0].walls.find((w) => w.source.includes(3))!
+  const entrance = front.openings.find((o) => o.letter === 'T')!
+  const start = beside(front, entrance.x - 0.72, 1.2)
+  const local = toLocal(p.frame, a)
+  assert.ok(Math.hypot(start[0] - local[0], start[1] - local[1]) < 0.001)
+  assert.equal(front.openings.filter((o) => o.letter === 'w' && o.low >= 3.92).length, 6)
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+  for (const side of [-1.2, 0, 1.2]) {
+    for (let step = 0; step <= 20; step++) {
+      const t = step / 20
+      const at: Vec2 = [
+        a[0] + t * (b[0] - a[0]) - (side * (b[1] - a[1])) / d,
+        a[1] + t * (b[1] - a[1]) + (side * (b[0] - a[0])) / d,
+      ]
+      assert.ok(!solid.some((ring) => within(at, ring)))
+    }
+  }
+})
+
 test('Parts of two heights have a wall between them and a small gable rises over its bay', () => {
   const p = plan('w48472492', 'councilFlats', {
     front: 0,

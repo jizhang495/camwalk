@@ -1,0 +1,49 @@
+{
+  "id": "ref-3ffd7eab1558b7ef",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/69d3c086-3a8b-4d9e-affb-a898040a6a1d",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "860c036e0541cdba283530b1a0a1ad19819689f8611990a8603442e3e426c490",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-huntingdon-entrances/mph-lobby": {
+      "name": "Mount Pleasant Halls, Block D door from the approach",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Facing the dark framed door from the edge of the path. Recess depth, side light and viewing height are estimates. AccessAble, Outside Access, Block D level 1, Entrance. No capture date given. Source credit AccessAble · St Edmund’s College · Outside Access, Block D, Entrance. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.171,-1085.217],
+        "view": [-480.2758858462137,-1076.066570020775],
+        "heading": 213.71,
+        "pitch": -0.044,
+        "vfov": 57.13,
+        "zoom": 1.409425115077038,
+        "viewSize": [1195,900],
+        "eyeHeight": 2.169882155716408,
+        "eyeY": 16.611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "638608255ab792f01dd7325823c93a6e2245e637048ff76af8a4d612c078f90a",
+          "elevation": 14.441117844283593,
+          "absoluteEye": 16.611
+        },
+        {
+          "version": "after",
+          "sha256": "29055e0c93be7380fb117c60cdc091bcb4ca55c413250248719b828a21f43702",
+          "elevation": 15.180001068115235,
+          "absoluteEye": 16.611
+        }
+      ]
+    }
+  }
+}

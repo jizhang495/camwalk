@@ -1,0 +1,128 @@
+{
+  "id": "ref-7173baf4c24b6612",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/620306ca-830c-4d6e-a14c-a2f3baa8dff3",
+  "date": "2025-09-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "26976fa37c89e9ec34366a85b33f2fc73eacbf6adc868114c37ca55d7a1c5cf0",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-huntingdon-entrances/mph-gate": {
+      "name": "Mount Pleasant Halls, Huntingdon Road pedestrian gate",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Street view fitted to the gateposts, corner of the cycle court, first-floor lights and central opening. Photographer height and the setback from the pavement are estimated. AccessAble, Getting To and Around St Edmund’s College, photograph 3. Camera date 9 September 2025. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 3. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-469.622,-1097.39],
+        "view": [-475.60336531056674,-1088.1583550208238],
+        "heading": 212.94,
+        "pitch": -0.195,
+        "vfov": 47.61,
+        "zoom": 1.7393520656949595,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.6295043568610978,
+        "eyeY": 16.709
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47f8d05eb8899894fba4b366caf8ecdc1a0fdbb9caf64da7a7bc8a3d39dc28bd",
+          "elevation": 15.079495643138902,
+          "absoluteEye": 16.709
+        },
+        {
+          "version": "after",
+          "sha256": "a0918a2f550038095d3ae0df283601f987fdb12e2748e6dad5e50e910f932a07",
+          "elevation": 15.079495643138902,
+          "absoluteEye": 16.709
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/mph-reader": {
+      "name": "Reader at walking height",
+      "targets": [
+        "w695857783"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Detail control",
+      "note": "Intercom and request button on the street side, with the closed gate and the cycle stands. Control from the pavement. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 3. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-469.882,-1094.58],
+        "view": [-479.5734333174081,-1089.3765280577068],
+        "heading": 241.768,
+        "pitch": -0.25,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.62,
+        "eyeY": 16.593962806820866
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "874f54886c383eef12a527253d17491071340b59fe0a3236a6722bb3c26517e7",
+          "elevation": 14.973962806820865
+        },
+        {
+          "version": "after",
+          "sha256": "84e44824f57d680a9904d08834919e1b37e9aeb685be55c515143b3114da7f47",
+          "elevation": 14.973962806820865,
+          "absoluteEye": 16.593962806820866
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/mph-arrival": {
+      "name": "MPH, map arrival at the Huntingdon Road gate",
+      "targets": [
+        "w695857783"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Walking control",
+      "note": "Public map arrival. Check the view at standing height when searching for MPH. The gate stays closed. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 3. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-469.18,-1097.73],
+        "view": [-475.6042998477644,-1088.80092549779],
+        "heading": 215.7343,
+        "pitch": -0.123,
+        "vfov": 75,
+        "zoom": 1,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.62,
+        "eyeY": 16.72637427985669
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b18abe6da05f192465a17eed3ff5e5c43763fd31efda9407d741b50ac9239e6",
+          "elevation": 15.106374279856688
+        },
+        {
+          "version": "after",
+          "sha256": "ef059d58e2591e30a9fbd4c59d6ec012fb89a9f98956e9e15725ce9ac023ed20",
+          "elevation": 15.106374279856688,
+          "absoluteEye": 16.72637427985669
+        }
+      ]
+    }
+  }
+}

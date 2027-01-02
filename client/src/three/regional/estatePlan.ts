@@ -427,7 +427,7 @@ for (const site of region.buildings)
  * Cripps Building has its own plan.
  */
 export const openGround = {
-  get: (site: Feature) => floorOf(site) ?? openHomes.get(site) ?? openBlocks.get(site),
+  get: (site: Feature): OpenFloor | undefined => floorOf(site) ?? openHomes.get(site) ?? openBlocks.get(site),
   *[Symbol.iterator](): Generator<[Feature, OpenFloor]> {
     yield* openHomes
     yield* openBlocks

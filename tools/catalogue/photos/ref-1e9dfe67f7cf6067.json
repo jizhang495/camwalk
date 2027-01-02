@@ -1,0 +1,95 @@
+{
+  "id": "ref-1e9dfe67f7cf6067",
+  "url": "https://www.youtube.com/watch?v=cHiWlnAOqF8&t=5s",
+  "photographer": "Traffic Signal Channel",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "views": {
+    "streets-huntingdon-entrances/mph-kerb": {
+      "name": "Looking across the junction to Victoria Road",
+      "targets": [
+        "w141699652",
+        "w1587285895",
+        "w1587285896"
+      ],
+      "role": "support",
+      "context": [
+        "w386908772",
+        "w136023194",
+        "w3905471",
+        "w695857783"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Walking control",
+      "note": "Opposite sightline from the pavement by the hall. Check the short splitter by the advanced stop line and the signal heads at the mouth of Victoria Road. The office to the right postdates the footage. Source credit Traffic Signal Channel · Huntingdon Road at Victoria Road · published 20 September 2023, 5 s. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-469.013,-1098.258],
+        "view": [-463.0375974724068,-1107.4935056511938],
+        "heading": 32.903,
+        "pitch": -0.085,
+        "vfov": 56,
+        "zoom": 1.4431321738665175,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 16.75026693969965
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb249c33ee195e40c229be74c08336c9fd974775c3e9de31cc87b34a45074f68",
+          "elevation": 15.130266939699649
+        },
+        {
+          "version": "after",
+          "sha256": "01d5eae5eff7e9198ef0259fa63faf116585dc54f865f4f5395792cc17e98b79",
+          "elevation": 15.130266939699649,
+          "absoluteEye": 16.75026693969965
+        }
+      ]
+    },
+    "streets-huntingdon-entrances/mph-fork": {
+      "name": "Huntingdon Road stagger from the signal island towards the city",
+      "targets": [
+        "w1032682167",
+        "w1032682168",
+        "w141699649",
+        "w349325744"
+      ],
+      "context": [
+        "w136023185",
+        "w386908772",
+        "w349325745",
+        "w141699652",
+        "w1539062231"
+      ],
+      "cameraBlock": "B395-09",
+      "fit": "estimated",
+      "note": "Sightline past the keep-left bollard and twin lights towards the other junction. The office frontage on the left has changed since filming. Film published 20 September 2023. Camera and date of recording are estimates. Source credit Traffic Signal Channel · Huntingdon Road at Victoria Road · published 20 September 2023, 5 s. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-481.488,-1121.803],
+        "view": [-471.8942986024983,-1116.4214673655572],
+        "heading": 119.29,
+        "pitch": 0.027,
+        "vfov": 55.1,
+        "zoom": 1.4708860556458285,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 17.06139846223593
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e209c7d64569d4cd2e878282dc2be3f7477b02d35d442cc36661253aa14b73d",
+          "elevation": 15.441398462235927
+        },
+        {
+          "version": "after",
+          "sha256": "a0604fef864378bb6d395f48c5b36573d1cdea0fb7d403c17a4ada7e39cdacf1",
+          "elevation": 15.441398462235927,
+          "absoluteEye": 17.06139846223593
+        }
+      ]
+    }
+  }
+}

@@ -84,6 +84,49 @@
           "absoluteEye": 16.8141942346096
         }
       ]
+    },
+    "streets-huntingdon-entrances/hrs-front": {
+      "name": "Huntingdon Road Surgery",
+      "targets": [
+        "w130065907"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "The 2019 camera checks the old house, dormer, sash windows, hedge and oak gate. The visitor entrance beside the extension falls outside this crop. The pink banner is absent in the October 2024 street view. Source credit N Chadwick · Huntingdon Road Surgery · 24 September 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -488.45,
+          -1141.4
+        ],
+        "view": [
+          -495.7847191483551,
+          -1133.2023238039826
+        ],
+        "heading": 221.82,
+        "pitch": 0.0688,
+        "vfov": 28.04,
+        "zoom": 3.0730103089894607,
+        "viewSize": [
+          1024,
+          685
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 16.8141942346096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a984879ead4dacdc87e6f7beac7aedd3c01fe158a9e6dd185f8fc06e63c5d9c",
+          "elevation": 15.1941942346096
+        },
+        {
+          "version": "after",
+          "sha256": "0a537e731b55ebd1729faf69b1a27b970477baee9d109fe36df142ed44eea7d7",
+          "elevation": 15.1941942346096,
+          "absoluteEye": 16.8141942346096
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-197791f2402135d4",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/8fb71a82-1f82-41a4-a54d-624176bbf254",
+  "date": "2025-09-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "00048f718d36bd7d3e77e32ef2f274840a17aa3c6ae83f28808de6225a5817a7",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-huntingdon-entrances/mph-steps": {
+      "name": "Mount Pleasant Halls, covered stair seen from the courtyard",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w386908772"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Looking towards Huntingdon Road from the college court. Fit to the jambs and side of the terraced seating. The game terrain has a smaller change in level. AccessAble, Getting To and Around St Edmund’s College, photograph 6. Camera date 9 September 2025. Source credit AccessAble · St Edmund’s College · Getting To and Around St Edmund’s College, photograph 6. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-489.061,-1070.008],
+        "view": [-482.9993021638772,-1079.1870968697115],
+        "heading": 33.44,
+        "pitch": 0.034,
+        "vfov": 55.12,
+        "zoom": 1.4702602393870616,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.5973751111626697,
+        "eyeY": 15.061
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "01640bece8af9a23fc4ae5465d58eeecfa24e03ceb0b1b2bfcb1528e4c79b5e8",
+          "elevation": 13.46362488883733,
+          "absoluteEye": 15.061
+        },
+        {
+          "version": "after",
+          "sha256": "9e594ca8e20418a12fb766b04f672da0e31c5c2d7e2d03d40e70ef4067948d4f",
+          "elevation": 13.46362488883733,
+          "absoluteEye": 15.061
+        }
+      ]
+    }
+  }
+}

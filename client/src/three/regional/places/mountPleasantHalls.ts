@@ -4,12 +4,14 @@ import { length, yawOf } from '../../streetPlan'
 import { blockPlans, type Opening, type Wall } from '../homeBlockPlan'
 import { coat, panel, sheet } from '../homeFinish'
 import { toWorld } from '../homePlan'
+import { courtDoor, coveredStair, entrance } from '../mountPleasantEntrance'
 import type { Place } from '../placePainters'
 import { along, gardenWall, hedge, lampColumn, pave } from '../placeParts'
 import { frameAt } from '../solidSpans'
 import { barFence, cycleStand } from '../stEdmundsCycles'
 import { plot } from '../yardPlan'
 import {
+  arrivalLevel,
   board,
   borderHeight,
   borders,
@@ -18,10 +20,10 @@ import {
   column,
   courts,
   edge,
-  entries,
+  eastGate,
   fences,
-  gates,
   halls,
+  greenBox,
   handrails,
   hedgeDepth,
   hedgeHeight,
@@ -33,6 +35,7 @@ import {
   railYaw,
   ramp,
   road,
+  roadLights,
   sapling,
   seats,
   sign,
@@ -276,7 +279,9 @@ function cornerLights(k: Kit, wall: Wall) {
 function streetRooms(k: Kit, wall: Wall, edge: number) {
   if (edge === 4) cornerLights(k, wall)
   wall.openings.forEach((o, i) => {
-    if (o.letter === 'I') lobby(k, o)
+    if (o.letter === 'T') coveredStair(k, o, blockPlans.get('w695857783')!.datum)
+    else if (o.letter === 'U') courtDoor(k, o, blockPlans.get('w695857783')!.datum)
+    else if (o.letter === 'I') lobby(k, o)
     else if (o.letter === 's') pairedBay(k, o)
     else if (o.letter !== 'F') bedroom(k, o, i)
   })
@@ -304,8 +309,9 @@ function mainRange(k: Kit, wall: Wall, edge: number) {
   if (edge > 2) return
   for (let i = 1; i < wall.bays.length - 1; i += 2) {
     const u = wall.bays[i]
-    sheet(k, u - 0.038, u + 0.038, 0.04, 14.23, 0.046, '#877566')
-    k.box(u + 0.058, 7.141, 0.048, 0.084, 14.176, 0.068, '#bfae9b')
+    const base = wall.openings.find((o) => o.letter === 'O' && Math.abs(o.x - u) < o.w / 2)?.top ?? 0.04
+    sheet(k, u - 0.038, u + 0.038, base, 14.23, 0.046, '#877566')
+    k.box(u + 0.058, (14.22 + base) / 2, 0.048, 0.084, 14.22 - base, 0.068, '#bfae9b')
   }
 }
 
@@ -556,8 +562,7 @@ function lawn(k: Kit) {
   )
 }
 
-// The two marked gates are locked. Maintain the sloping routes inside
-// and the full width of the mapped pavements outside the railings.
+// Keep the public pavement continuous past the recessed gate.
 function forecourt(k: Kit) {
   const flags = 'flags:#b4a389'
   const f = halls
@@ -583,7 +588,8 @@ function forecourt(k: Kit) {
   )
   pave(k, [road(2.91, 3.4), road(47.79, 3.4), road(47.79, 5.84), road(2.91, 5.84)], -0.013, flags)
   pave(k, [f(6.64, -5.28), f(13.02, -5.28), f(13.02, -2.48), f(7.87, -2.48)], -0.016, flags)
-  for (const s of entries) {
+  {
+    const s = 10.44
     pave(
       k,
       [
@@ -608,13 +614,12 @@ function forecourt(k: Kit) {
   }
   for (const { at, yaw, bikes } of racks)
     pave(k, plot(at, yaw, bikes.length * 1.02 + 0.29, 2.23), -0.008, 'herringbone:#897764')
-  for (const line of courts)
-    gardenWall(k, line, 1.33, coat('gault:#776653:#bcaa8e:1').tint, 'stone:#e4d2ad', 0.235)
+  for (const [i, line] of courts.entries())
+    gardenWall(k, line, i > 2 ? 1.9 : 1.33, coat('gault:#776653:#bcaa8e:1').tint, 'stone:#e4d2ad', 0.235)
   for (const [i, line] of borders.entries()) {
     const h = borderHeight[i]
     hedge(k, line, h, 1.06, i ? '#6b874f' : '#567543')
-    // Lower beds face the road, with sightlines to the stands between
-    // the two gates. Coarser leaves break up the clipped corner hedge.
+    // Coarser leaves break up the clipped corner hedge.
     along(k, line, i ? 0.69 : 1.07, (_, j) => {
       rigid(k, k.ground(0, 0), () =>
         clump(
@@ -633,37 +638,40 @@ function forecourt(k: Kit) {
 function* perimeter(k: Kit) {
   for (const line of fences) {
     for (let i = 1; i < line.length; i++) {
-      barFence(k, ...line[i - 1], ...line[i], railHeight)
+      barFence(k, ...line[i - 1], ...line[i], railHeight, 0.145, 'metal:#707884')
       yield
     }
   }
-  for (const line of gates) {
-    along(k, line, 2, (wide) => {
-      const w = wide / 2
-      for (const x of [-w + 0.081, -0.044, 0.044, w - 0.081]) k.box(x, 0.93, 0, 0.067, 1.68, 0.077, dark)
-      for (const y of [0.125, 0.851, 1.728]) k.box(0, y, 0, wide - 0.168, 0.067, 0.074, dark)
-      for (const side of [-1, 1]) {
-        for (let j = 1; j <= 6; j++) k.box(side * (0.058 + j * 0.127), 0.92, 0, 0.022, 1.563, 0.023, dark)
-        k.box(side * 0.174, 0.994, 0.055, 0.209, 0.248, 0.038, dark)
-        k.rod(side * 0.182, 0.913, 0.114, side * 0.182, 1.092, 0.114, 0.014, 'metal:#9aa09d', 6)
-      }
-      // Reader and call button on the approach side of the gate.
-      k.box(-w, 1.073, 0.084, 0.144, 0.309, 0.082, 'metal:#b0b2b0')
-      k.box(-w, 0.99, 0.137, 0.09, 0.103, 0.043, '#171c1f')
-      k.box(-w, 0.9, -0.064, 0.113, 0.133, 0.083, '#305848')
-      k.cyl(-w, 1.14, 0.139, 0.023, 0.023, 0.031, '#575b58', 8, Math.PI / 2)
-    })
-    yield
-  }
+  // Retain the smaller locked approach by Block E.
+  along(k, eastGate, 2, (wide) => {
+    const w = wide / 2
+    for (const x of [-w + 0.081, -0.044, 0.044, w - 0.081]) k.box(x, 0.93, 0, 0.067, 1.68, 0.077, dark)
+    for (const y of [0.125, 0.851, 1.728]) k.box(0, y, 0, wide - 0.168, 0.067, 0.074, dark)
+    for (const side of [-1, 1]) {
+      for (let j = 1; j <= 6; j++) k.box(side * (0.058 + j * 0.127), 0.92, 0, 0.022, 1.563, 0.023, dark)
+      k.box(side * 0.174, 0.994, 0.055, 0.209, 0.248, 0.038, dark)
+      k.rod(side * 0.182, 0.913, 0.114, side * 0.182, 1.092, 0.114, 0.014, 'metal:#9aa09d', 6)
+    }
+    // Reader and call button on the approach side of the gate.
+    k.box(-w, 1.073, 0.084, 0.144, 0.309, 0.082, 'metal:#b0b2b0')
+    k.box(-w, 0.99, 0.137, 0.09, 0.103, 0.043, '#171c1f')
+    k.box(-w, 0.9, -0.064, 0.113, 0.133, 0.083, '#305848')
+    k.cyl(-w, 1.14, 0.139, 0.023, 0.023, 0.031, '#575b58', 8, Math.PI / 2)
+  })
+  yield
+  entrance(k)
+  yield
   for (const {
     at: [x, z],
     yaw,
     bikes,
+    forecourt,
   } of racks) {
     const frame = frameAt([x, z], yaw)
     for (const [i, parked] of bikes.entries()) {
-      const [u, v] = frame((i - (bikes.length - 1) / 2) * 1.02, 0)
-      rigid(k, k.ground(u, v), () =>
+      const along = (i - (bikes.length - 1) / 2) * 1.02
+      const [u, v] = frame(along, 0)
+      rigid(k, forecourt ? arrivalLevel(forecourt[0], forecourt[1] - along) : k.ground(u, v), () =>
         k.at(u, 0, v, yaw + Math.PI / 2, () => cycleStand(k, Math.abs(Math.round(x)) + i * 5, parked))
       )
       yield
@@ -687,7 +695,37 @@ function utilities(k: Kit) {
       })
     )
   }
-  lampColumn(k, ...column, railYaw, 10.45, 'metal:#bbb6a8')
+  // The green enclosure on the paved apron has an arched front and a
+  // sloping lid. Keep the gate and the public footway to either side clear.
+  const [gx, gz] = greenBox
+  rigid(k, k.ground(gx, gz), () =>
+    k.at(gx, 0, gz, railYaw, () => {
+      const green = 'enamel:#29533f'
+      k.box(0, 0.49, 0, 1.43, 1.11, 1.11, green)
+      k.box(0, 1.093, 0, 1.48, 0.178, 1.15, 'enamel:#37624e', 0.164)
+      k.box(0, 0.305, 0.56, 0.94, 0.42, 0.083, green)
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 10,
+          b = a + Math.PI / 10
+        k.rod(
+          0.466 * Math.cos(a),
+          0.496 + 0.466 * Math.sin(a),
+          0.58,
+          0.466 * Math.cos(b),
+          0.496 + 0.466 * Math.sin(b),
+          0.58,
+          0.019,
+          '#173529',
+          5
+        )
+      }
+      k.box(0, 0.5, 0.608, 0.98, 0.032, 0.031, '#193826')
+      k.box(0.51, 0.843, 0.564, 0.226, 0.164, 0.017, '#225489')
+      for (const y of [0.808, 0.851, 0.876]) k.box(0.51, y, 0.58, 0.157, 0.013, 0.012, '#ddddda')
+      k.box(-0.536, 0.849, 0.569, 0.109, 0.09, 0.016, '#d4d5cb')
+    })
+  )
+  for (const p of [column, ...roadLights]) lampColumn(k, ...p, railYaw, 10.35, 'metal:#bbb6a8')
   // The blue restriction plate faces approaching traffic. Only its
   // location heading is readable in the junction photograph.
   const [x, z] = sign
@@ -724,12 +762,14 @@ function utilities(k: Kit) {
   rigid(k, k.ground(u, v), () =>
     k.at(u, 0, v, railYaw, () => {
       for (const s of [-1, 1]) k.box(s * 0.628, 1.152, 0, 0.053, 2.534, 0.067, steel)
-      // Back of the plate. The two fixing rails face the road.
-      k.box(0, 2.072, 0.059, 1.392, 0.675, 0.043, 'matte:#e2dfd2')
-      for (const y of [1.877, 2.267]) {
-        k.box(0, y, 0.091, 1.342, 0.038, 0.025, 'metal:#bab9b0')
-        for (const s of [-1, 1]) k.box(s * 0.628, y, 0.115, 0.108, 0.062, 0.026, steel)
-      }
+      // The pale blue information panel is visible in the view from
+      // Victoria Road. Its small print is indistinct.
+      k.box(0, 2.024, 0.059, 1.392, 0.774, 0.044, 'metal:#a4b2ac')
+      k.box(0, 2.024, 0.085, 1.361, 0.741, 0.015, 'matte:#8ab1bf')
+      k.box(-0.013, 2.278, 0.099, 1.227, 0.062, 0.013, '#467889')
+      for (let j = 0; j < 4; j++)
+        k.box(-0.237, 2.163 - j * 0.093, 0.099, 0.742 - (j % 2) * 0.139, 0.018, 0.009, '#698a92')
+      k.box(0.384, 2.018, 0.099, 0.377, 0.36, 0.011, '#a0bfc4')
     })
   )
 }

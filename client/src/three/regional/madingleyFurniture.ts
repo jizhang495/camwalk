@@ -83,12 +83,12 @@ export function column(k: Kit, x: number, z: number, yaw: number) {
 }
 
 /** Its foot sinks a little into the paving of an island. */
-export function bollard(k: Kit, x: number, z: number, yaw: number) {
+export function bollard(k: Kit, x: number, z: number, yaw: number, singleSided = false) {
   k.at(x, 0.018, z, yaw, () => {
     k.box(0, 0.05, 0, 0.36, 0.14, 0.26, 'matte:#45484a')
     k.box(0, 0.55, 0, 0.3, 0.88, 0.17, 'enamel:#e5ae1b')
     k.box(0, 1.01, 0, 0.25, 0.05, 0.13, 'enamel:#d59f16')
-    for (const s of [-1, 1]) {
+    for (const s of singleSided ? [1] : [-1, 1]) {
       k.cyl(0, 0.72, s * 0.088, 0.115, 0.115, 0.012, 'enamel:#1d58a6', 16, Math.PI / 2)
       k.box(s * -0.012, 0.732, s * 0.097, 0.028, 0.14, 0.004, '#f2f0e8', 0, 0, s * -0.78)
       k.box(s * -0.055, 0.69, s * 0.097, 0.03, 0.085, 0.004, '#f2f0e8')

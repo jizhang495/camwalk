@@ -1379,7 +1379,7 @@
     "type": "Feature",
     "id": "B395-03",
     "properties": {
-      "photoViews": ["commons-82682519#streets-bc/pmp-approach","commons-82682519#streets-bc/pmp-approach-4x","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x","geograph-6674874#streets-qa-huntingdon/cas-allways","geograph-6674874#streets-qa-huntingdon/cas-allways-4x","ref-03349069fac36e5b#streets-qa-huntingdon/mph-reveals","ref-42f2ceb56811a09b#streets-bc/pmp-court","ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner-4x","ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews","ref-ffc99d0d20d8d7fc#streets-qa-huntingdon/mph-service"],
+      "photoViews": ["commons-82682519#streets-bc/pmp-approach","commons-82682519#streets-bc/pmp-approach-4x","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x","geograph-6674874#streets-qa-huntingdon/cas-allways","geograph-6674874#streets-qa-huntingdon/cas-allways-4x","ref-03349069fac36e5b#streets-qa-huntingdon/mph-reveals","ref-197791f2402135d4#streets-huntingdon-entrances/mph-steps","ref-1e9dfe67f7cf6067#streets-huntingdon-entrances/mph-kerb","ref-3ffd7eab1558b7ef#streets-huntingdon-entrances/mph-lobby","ref-42f2ceb56811a09b#streets-bc/pmp-court","ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-arrival","ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-gate","ref-7173baf4c24b6612#streets-huntingdon-entrances/mph-reader","ref-7c591cbcc8b6e171#streets-huntingdon-entrances/mph-victoria","ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner","ref-a137bc3cf4d8746f#streets-qa-huntingdon/mph-corner-4x","ref-a207cd544677869f#streets-huntingdon-entrances/mph-push","ref-a207cd544677869f#streets-huntingdon-entrances/mph-release","ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews","ref-f071d2dfe89a6ce9#streets-huntingdon-entrances/mph-stands","ref-ffc99d0d20d8d7fc#streets-qa-huntingdon/mph-service"],
       "name": "St Edmund's College",
       "category": "college",
       "description": "The St Edmund’s site includes the White Cottage, Benet House and maisonettes.",
@@ -1554,7 +1554,7 @@
     "type": "Feature",
     "id": "B395-09",
     "properties": {
-      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays","commons-152199237#streets-qa-huntingdon/mur-gate","commons-152199237#streets-qa-huntingdon/mur-surgery"],
+      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays","commons-152199237#streets-huntingdon-entrances/hrs-front","commons-152199237#streets-qa-huntingdon/mur-gate","commons-152199237#streets-qa-huntingdon/mur-surgery","ref-1e9dfe67f7cf6067#streets-huntingdon-entrances/mph-fork","ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-arrival","ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-board","ref-6dfcfe8a8b19239c#streets-huntingdon-entrances/hrs-plaque","ref-8fe1eadd0b6b433f#streets-huntingdon-entrances/hrs-crossing"],
       "name": "Huntingdon Road Surgery",
       "category": "health",
       "description": "Medical practice on the Huntingdon Road frontage.",

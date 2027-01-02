@@ -19,7 +19,7 @@ import type { Cover, Finish } from './homeTypes'
  *     C  canted bay      g  glazed stair     X  all glass
  *     I  stair set back between the walls, boarded in the finish of `panel`
  *     D  shared door     d  front door       G  garage           L  louvred store doors
- *     U  open parking    T  passage right through
+ *     U  open bay       T  passage right through (repeat T to span bays)
  */
 export type Picture = string[]
 export const letters = '.wWnsFJPBRACgIXDdGLUT'
@@ -145,6 +145,8 @@ export type BlockOptions = RoofOptions & {
   usual?: Picture
   /** Width of a bay where a picture is repeated along a wall. */
   pitch?: number
+  /** Floor boundaries for an elevation on a split-level site, from base to eaves. */
+  wallLevels?: Record<number, number[]>
   /** Share of the width for each bay of a named wall. */
   widths?: Record<number, number[]>
   /** Sizes of the openings by letter. */
@@ -174,7 +176,10 @@ export type BlockOptions = RoofOptions & {
   arch?: boolean
   door?: string
   garageDoor?: string
-  /** How far the parking runs in under the block. */
+  /** A passage shared with steps or seating. Offset the walk along the wall, and measure
+   * the common soffit of the open bays from the building datum. */
+  passage?: { offset: number; soffit: number }
+  /** How far the open bay runs in under the block. */
   parking?: number
 
   /** Number of solar panels. On slopes they are on the one nearest south. */

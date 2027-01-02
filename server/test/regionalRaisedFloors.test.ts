@@ -3,16 +3,18 @@ import { test } from 'node:test'
 import RAPIER from '@dimforge/rapier3d-compat'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
-import { distance, walkingRoute } from '../../client/src/geo/walkingRoute'
+import { distance, physicalPosition, resolveWaypoint, walkingRoute } from '../../client/src/geo/walkingRoute'
 import { cityCollision } from '../../client/src/three/CitySurface'
 import { halfHeight, pedestrian, radius } from '../../client/src/three/motor'
 import { followRoute, safeLanding } from '../../client/src/three/navigation'
 import { placedFloors, placedWays } from '../../client/src/three/regional/bridgeDecks'
 import { overhead } from '../../client/src/three/regional/openings'
 import { places } from '../../client/src/three/regional/places'
+import { pavement } from '../../client/src/three/regional/places/plans/huntingdonCrossing'
+import { landing, road } from '../../client/src/three/regional/places/plans/mountPleasantHalls'
 import { landingLevel, on as polar } from '../../client/src/three/regional/places/plans/unionRoad'
 import { piazza, stair, toMap, type UV } from '../../client/src/three/regional/rayDolbyDecks'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { nearest, streetClear } from '../../client/src/three/streetPlan'
 import { regionalFloor, walkHeight } from '../../client/src/three/walkHeight'
 
 /** A point of the Ray Dolby plan, and the level to land on where two share it. */
@@ -52,13 +54,14 @@ function makeWalker(world: RAPIER.World) {
   }
   return {
     land,
-    /** Follow the map route on foot. Returns its length and the highest level on the way. */
+    /** Follow the map route on foot. Record the actual positions, including turns between waypoints. */
     walk(name: string, from: Vec2, to: Vec2, low?: number, high?: number) {
       const p = place(from, low),
         end = land(to, high)
       const route = walkingRoute([p.x, p.z], [end.x, end.z], p.y, end.y)
       assert.ok(route.length, name + ' has no route')
       const guide = followRoute(p, [end.x, end.z], end.y, route)
+      const trail: Vec2[] = [[p.x, p.z]]
       let top = p.y
       for (let i = 0; ; i++) {
         assert.ok(i < 60 * 90, name + ' timed out at ' + [p.x, p.y, p.z])
@@ -71,11 +74,12 @@ function makeWalker(world: RAPIER.World) {
         world.step()
         const gap = p.y - walkHeight(p.x, p.z, p.y)
         assert.ok(gap > -0.04 && gap < 0.12, name + ' is ' + gap + ' m off the floor at ' + [p.x, p.z])
+        trail.push([p.x, p.z])
         top = Math.max(top, p.y)
       }
       assert.ok(Math.abs(p.y - end.y) < 0.15, name + ' ends on the wrong level')
       assert.ok(distance([p.x, p.z], [end.x, end.z]) < 1.5, name + ' stops short')
-      return { metres: length(route), top }
+      return { metres: length(route), top, trail }
     },
     /** Sprint in one direction with the longest jumps. */
     leap(from: Vec2, [x, z]: Vec2, level: number) {
@@ -112,6 +116,68 @@ test('Raised squares and flights face up and keep both levels open', () => {
   assert.ok(!streetClear(...planter, 0.33, false, piazza.level))
   assert.ok(!streetClear(...rack) && !streetClear(...planter), 'Both count without a level')
 })
+
+test('The Mount Pleasant Halls stair connects the court and cycle stands but stops at the gate', () =>
+  streets(({ walk }) => {
+    const court = road(31.28, -16.44)
+    const inside = road(31.28, 9.47)
+    for (const [a, b] of [
+      [court, inside],
+      [inside, court],
+    ]) {
+      const { top, metres } = walk('Mount Pleasant Halls', a, b)
+      assert.ok(metres < 29, 'must use the covered stair')
+      assert.ok(Math.abs(top - landing) < 0.12, 'the route must reach the upper landing')
+    }
+    assert.ok(!streetClear(...road(31.28, 10.72), radius), 'closed gate')
+    assert.ok(!streetClear(...road(28.58, -2.61), radius), 'closed lobby')
+    assert.ok(!streetClear(...road(33.65, -9.5), radius), 'seating beside stair')
+  }))
+
+test('MPH and 1 Huntingdon Road lead to the public pavement facing the correct entrances', () =>
+  streets(({ land, walk }) => {
+    const halls = resolveWaypoint('MPH')
+    const practice = resolveWaypoint('1 Huntingdon Road')
+    assert.ok(halls && practice)
+    assert.equal(halls.name, 'Mount Pleasant Halls')
+    assert.equal(practice.name, 'Huntingdon Road Surgery')
+    assert.ok(distance(physicalPosition(halls), road(31.26, 10.72)) < 1)
+    for (const stop of [halls, practice]) {
+      const p = land(stop.pos)
+      assert.ok(!p.snapped, stop.name)
+      assert.ok(distance([p.x, p.z], stop.pos) < 0.1)
+    }
+    for (const { trail } of [
+      walk('To the surgery', halls.pos, practice.pos),
+      walk('To the gate', practice.pos, halls.pos),
+    ])
+      for (const [x, z] of trail)
+        assert.ok(
+          pavement.some((p, i) => i > 0 && nearest(x, z, pavement[i - 1], p) < 1),
+          'left the pavement at ' + [x, z]
+        )
+  }))
+
+test('The Huntingdon Road and Victoria Road walks turn on the islands between the two rows of studs', () =>
+  streets(({ walk }) => {
+    for (const ids of [
+      ['w1032682167', 'w1032682168', 'w141699649'],
+      ['w141699652', 'w1587285895', 'w1587285896'],
+    ]) {
+      const legs = ids.map((id) => region.roads.find((f) => f.id === id)!.points)
+      const a = legs[0][1],
+        b = legs[2][0]
+      for (const [from, to] of [
+        [a, b],
+        [b, a],
+      ])
+        for (const [x, z] of walk(ids[0], from, to).trail)
+          assert.ok(
+            legs.some(([p, q]) => nearest(x, z, p, q) < 1.24 ** 2),
+            ids[0] + ' left the studs at ' + [x, z]
+          )
+    }
+  }))
 
 test('The Polar Museum steps and ramp rise to the same unobstructed landing', () => {
   for (const [side, foot] of [

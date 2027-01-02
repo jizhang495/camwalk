@@ -38,6 +38,7 @@ export const regionalAddresses: Record<string, string> = {
   Fu: '12 Norfolk Street',
   'Prime Barbers': '16 Norfolk Street',
   'Day 1': '20 Norfolk Street',
+  'Huntingdon Road Surgery': '1 Huntingdon Road',
   'Norfolk Street Dental Surgery': '24 Norfolk Street',
   'Kings Head, Fen Ditton': '50 High Street, Fen Ditton',
   'Fen Ditton Village Hall': '3 Church Street, Fen Ditton',
@@ -207,6 +208,16 @@ function stationShop(name: string, pos: Vec2, view: Vec2, ...aliases: string[]):
 // teleporting to that pin all use the street-side camera (pos).
 type WayView = Viewpoint & { address: string }
 export const regionalCourtViews: WayView[] = [
+  // Face the gate of w695857783 from w1539062231. Keep the player
+  // outside the readers and off both the cycle lane and the crossing.
+  {
+    name: 'Mount Pleasant Halls',
+    address: 'St Edmund’s College · Huntingdon Road gate',
+    pos: [-469.18, -1097.73],
+    view: [-471.95, -1093.88],
+    pitch: -0.123,
+    aliases: ['MPH', 'Mount Pleasant Hall', 'St Edmund’s College Mount Pleasant Halls'],
+  },
   // Robinson College. The ramp w106337100 is private and High Court is
   // upstairs. Face the entrance corner from Herschel Road and Grange Road.
   {

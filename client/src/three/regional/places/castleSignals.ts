@@ -2,7 +2,7 @@ import type { Vec2 } from '../../../geo'
 import { terrain, type Kit } from '../../kit'
 import { guardRail } from '../huntingdonFurniture'
 import { arrow, bollard, cycle, signal } from '../madingleyFurniture'
-import { bend, blisters, kerb, seg, stripe } from '../madingleyRoad'
+import { bend, blisters, crossing, kerb, seg, stripe } from '../madingleyRoad'
 import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { frameAt, type Frame } from '../solidSpans'
@@ -15,10 +15,6 @@ const white = 'marking:#d1cfc4'
 function refuge(k: Kit, ring: Vec2[]) {
   pave(k, ring, 0.003, paving)
   kerb(k, { line: ring, lift: ring.map(() => 0.31) }, 1, true)
-}
-
-function crossing(k: Kit, a: Vec2, b: Vec2) {
-  for (const side of [-1, 1]) stripe(k, [a, b], 1.24 * side, 0.11, white, 0.115, 0.42)
 }
 
 function islands(k: Kit) {

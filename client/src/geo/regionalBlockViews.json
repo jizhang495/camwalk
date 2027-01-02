@@ -430,7 +430,7 @@
   {"id":"w1298162135","name":"Grange Road gables beside the rugby ground","pos":[-817.832,136.668],"view":[-825.7,132.55],"pitch":0.0551,"aliases":[],"connected":true,"partOf":"w1298162134"},
   {"id":"w129857426","name":"The Queen's Veterinary School Hospital","pos":[-1967.2,-777],"view":[-1993,-780.6],"pitch":0.0583,"aliases":["QVSH","Small Animal Hospital Reception"],"connected":true},
   {"id":"w129889892","name":"Arbury Road Baptist Church","pos":[1087.253,-1971.013],"view":[1096.796,-1966.54],"pitch":0.3585,"aliases":["20 Arbury Road"],"connected":true},
-  {"id":"w130065907","name":"Huntingdon Road Surgery","pos":[-499,-1130],"view":[-505.35,-1123.65],"pitch":0.1892,"aliases":[],"connected":true},
+  {"id":"w130065907","name":"Huntingdon Road Surgery","pos":[-506.84,-1138.32],"view":[-515.17,-1134.45],"pitch":0.1041,"aliases":[],"connected":true},
   {"id":"w130065911","name":"6 Shelly Row","pos":[-374.7,-912.4],"view":[-369.4,-919],"pitch":0.1547,"aliases":[],"connected":true},
   {"id":"w130065915","name":"Buckingham House","pos":[-552.4,-1110.3],"view":[-545.35,-1104.7],"pitch":0.3533,"aliases":[],"connected":true,"partOf":"w155165981"},
   {"id":"w130065916","name":"2 Shelly Row","pos":[-357.2,-887.8],"view":[-352.7,-894.9],"pitch":0.1558,"aliases":[],"connected":true,"partOf":"w130065911"},

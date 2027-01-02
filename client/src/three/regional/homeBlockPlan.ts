@@ -77,6 +77,7 @@ export type Wall = {
   /** Lines between the bays. */
   bays: number[]
   recess?: Recess
+  levels?: number[]
 }
 export type Volume = {
   ring: Vec2[]
@@ -583,11 +584,12 @@ function openingsOf(
       const l = bays[i]
       let r = bays[i + 1]
       const [w0, h0, lights] = o.sizes?.[letter] ?? usualSize[letter]
-      // A continuous screen or car park can span several upstairs bays.
+      // One passage can span several upstairs bays. Keep its specified
+      // opening width, unlike a screen or car park that fills the run.
       const screen = letter === 'X' ? wall.recess?.screen : undefined
       const joined = letter === 'U' || !!screen
       let wide = 1
-      if (joined) while (row[i + 1] === letter) [r, wide] = [bays[++i + 1], wide + 1]
+      if (joined || letter === 'T') while (row[i + 1] === letter) [r, wide] = [bays[++i + 1], wide + 1]
       let x = (l + r) / 2
       const w = Math.min(joined ? Infinity : w0, r - l - (/[XUgIT]/.test(letter) ? 0.34 : 0.3))
       let storey = 1
@@ -697,6 +699,7 @@ function planVolume(
     ['clad', o.clad],
     ['boxes', o.boxes],
     ['widths', o.widths],
+    ['wallLevels', o.wallLevels],
     ['recesses', o.recesses],
   ] as const) {
     const taken = new Set<Run>()
@@ -724,11 +727,19 @@ function planVolume(
     const wall: Wall = { ...run, kind, stretches, foot: about.foot, openings: [], patches: [], bays: [] }
     if (o.recesses) wall.recess = of(o.recesses, run)
     result.walls.push(wall)
+    if (o.wallLevels) wall.levels = of(o.wallLevels, run)
+    const levels = wall.levels ?? floors
+    const rowsHigh = levels.length - 1
+    if (
+      wall.levels &&
+      (rowsHigh < 1 || levels[0] !== base || levels.some((y, i) => i > 0 && y <= levels[i - 1]))
+    )
+      throw new Error(where + ': floor boundaries must increase from the base')
     const cladding = of(o.clad, run)
     if (kind === 'party' && !own) continue
     const front = run === about.street
     const template = own ?? (front ? o.street : o.usual)
-    let rows = template && storeys(template, count, where)
+    let rows = template && storeys(template, rowsHigh, where)
     if (rows && !own) {
       if (long < 1.7) rows = undefined
       else rows = fitted(rows, Math.max(1, Math.round(long / (o.pitch ?? 3.3))))
@@ -739,10 +750,10 @@ function planVolume(
     const total = shares.reduce((s, n) => s + n, 0)
     wall.bays = [0]
     for (const n of shares) wall.bays.push(wall.bays.at(-1)! + (long * n) / total)
-    if (rows) wall.openings = openingsOf(wall, rows, wall.bays, o, floors, own ? [] : blocked, about.foot ?? 0)
+    if (rows) wall.openings = openingsOf(wall, rows, wall.bays, o, levels, own ? [] : blocked, about.foot ?? 0)
     const boxes = of(o.boxes, run)
     if (boxes) {
-      const lines = storeysOfPanels(boxes, count, where)
+      const lines = storeysOfPanels(boxes, rowsHigh, where)
       if (lines[0].length !== bays) throw new Error(`${where}: boxes need the same bays as the wall`)
       for (const opening of wall.openings) {
         const letter = lines[opening.floor]?.[wall.bays.indexOf(opening.cell[0])] ?? '.'
@@ -752,11 +763,11 @@ function planVolume(
     }
     const panels = cladding ?? (long < 1.7 ? undefined : front ? o.streetClad : o.usualClad)
     if (panels) {
-      let lines = storeysOfPanels(panels, count, where)
+      let lines = storeysOfPanels(panels, rowsHigh, where)
       // One letter stands for the whole wall.
       if ((!cladding || lines[0].length === 1) && lines[0].length !== bays) lines = fitted(lines, bays)
       if (lines[0].length !== bays) throw new Error(`${where}: clad needs the same bays as the wall`)
-      wall.patches = patchesOf(lines, wall.bays, o, floors, stretches)
+      wall.patches = patchesOf(lines, wall.bays, o, levels, stretches)
     }
   }
   // Walls between two parts of different height.
@@ -1165,6 +1176,7 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
       bands: undefined,
       piers: undefined,
       recesses: undefined,
+      wallLevels: undefined,
       walls: top.walls,
       street: undefined,
       clad: undefined,
@@ -1246,8 +1258,11 @@ export function planBlock([id, type, changes]: BlockRow, street: Feature[]): Blo
             while (deep < 40 && within(beside(wall, o.x, -deep), outline)) deep += 0.05
             passageExit(main.walls, wall, o, beside(wall, o.x, -deep - 0.05))
             o.deep = deep
+            const centre = o.x + (options.passage?.offset ?? 0)
             plan.paths.push({
-              line: [beside(wall, o.x, 1.2), beside(wall, o.x, -deep - 1.2)].map((p) => toWorld(frame, p)),
+              line: [beside(wall, centre, 1.2), beside(wall, centre, -deep - 1.2)].map((p) =>
+                toWorld(frame, p)
+              ),
               wide: 0,
               door: false,
             })
@@ -1412,6 +1427,7 @@ export function openFloorOf(plan: BlockPlan): OpenFloor | undefined {
   return {
     solid: solid.map(world),
     ceilings: plan.under.map(({ ring }) => world(ring)),
+    soffit: plan.options.passage?.soffit,
     walks: plan.paths.filter((p) => !p.wide).map((p) => p.line),
   }
 }
