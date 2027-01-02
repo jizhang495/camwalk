@@ -1,4 +1,4 @@
-import { ruler } from '../../laidStreet'
+import { ruler, type Corners } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
 
 // D11 B081. Facing 27 Ashvale from w146483050, x runs towards the
@@ -24,7 +24,7 @@ export const post = at(7.48, 5.37)
 export const strip = [at(10.24, -16.31), at(10.58, -7.87), at(10.93, 1.79), at(11.09, 5.07)]
 export const lamp = at(10.58, -7.87)
 export const gate = [at(-2.187, -0.51), at(-0.014, -0.03)]
-const area = (l: number, r: number, a: number, b: number) => [at(l, a), at(l, b), at(r, b), at(r, a)]
+const area = (l: number, r: number, a: number, b: number): Corners => [at(l, a), at(l, b), at(r, b), at(r, a)]
 export default {
   homes: ['w146483048', 'w146483056', 'w430051680'],
   bounds: [268, -2886, 294, -2847],
