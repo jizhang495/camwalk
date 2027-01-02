@@ -1986,7 +1986,13 @@ export function carportPosts(ring: Vec2[]): Vec2[] {
 }
 
 /** Ground floor with a way through it, in map metres. The outline itself is the storey above. */
-export type OpenFloor = { solid: Vec2[][]; ceilings: Vec2[][]; walks: Vec2[][] }
+export type OpenFloor = {
+  solid: Vec2[][]
+  ceilings: Vec2[][]
+  walks: Vec2[][]
+  /** Height above the foundation when a raised walk needs a taller passage. */
+  soffit?: number
+}
 /** The parts of a ring on both sides of a passage, and behind it where it ends at a wall. */
 function besidePassage({ u, w, deep, through }: NonNullable<ReturnType<typeof passageOf>>, ring: Vec2[]) {
   const [l, r] = [u - w / 2, u + w / 2]

@@ -323,9 +323,10 @@ export function collisionTrimesh(fields?: TerrainField[]) {
     const open = openGround.get(f)
     if (open) {
       open.solid.forEach((ring) => regionalRing(ring))
+      const soffit = open.soffit ?? headroom
       if (open.ceilings.length)
-        for (const [i, a] of f.points.entries()) wall(a, f.points[(i + 1) % f.points.length], 5, headroom)
-      const y = foundationLevel(f) + headroom
+        for (const [i, a] of f.points.entries()) wall(a, f.points[(i + 1) % f.points.length], 5, soffit)
+      const y = foundationLevel(f) + soffit
       for (const ring of open.ceilings) level(ring, y)
       continue
     }

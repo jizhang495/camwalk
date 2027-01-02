@@ -589,7 +589,14 @@ function paintOpening(
     const screen = letter === 'X' ? wall.recess?.screen : undefined
     if (screen) return recessedScreen(k, h, step, screen)
     reveals(k, h, under)
-    curtain(k, h, volume.floors, options.frame ?? '#50565a', plan.seed + Math.round(o.x), f.sheetFrames)
+    curtain(
+      k,
+      h,
+      wall.levels ?? volume.floors,
+      options.frame ?? '#50565a',
+      plan.seed + Math.round(o.x),
+      f.sheetFrames
+    )
     return
   }
   if (letter === 'I') {
@@ -597,7 +604,7 @@ function paintOpening(
     const [l, r] = [h.x - h.w / 2, h.x + h.w / 2]
     panel(k, l, r, h.low, h.top, -h.deep, coat(options.panel ?? 'board:#8c9296'), h.x)
     for (let s = 0; s < (o.storeys ?? 1); s++) {
-      const y = volume.floors[o.floor + s] + 0.95
+      const y = (wall.levels ?? volume.floors)[o.floor + s] + 0.95
       pane(k, h.x, y, Math.min(1.2, h.w - 0.3), Math.min(1.15, h.top - y - 0.15), 0.02 - h.deep, 2, {
         ...f,
         close: false,
