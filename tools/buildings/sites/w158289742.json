@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "40–66 Huntingdon Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/35672f7d-bb1f-4e04-9199-de3627ea8348",
+      "windows": "The March to June 2026 sale listing at 62 shows a pale painted double bay, stepped parapet and attic gable. There are steps to a red door at 64 beside the taller brick bay, then a shorter, flat-fronted house in the other direction at 60. The low end of the terrace has painted and exposed fronts with distinct sash widths, roof windows and boundary walls."
+    }
+  ],
+  "issues": [
+    "Listing periods refer to publication. The photographs are undated. The red front door at 64 follows the view published with 62 in 2026.",
+    "The middle houses from 52 to 58 and rear elevations are less certain. The paired steps and cellar lights are shallower than in the photographs to keep the mapped pavement clear. The interiors remain private."
+  ],
+  "references": [
+    {
+      "url": "https://www.primelocation.com/for-sale/details/72133406/",
+      "description": "PrimeLocation, listing 72133406. The raised end pair and the lower painted house at 62."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/10db75da-9c55-4470-b946-f6bba705bcc2",
+      "description": "Rightmove, May to September 2008 sale listing. Earlier view of the raised brick pair with dormers, basement lights and front steps."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e8046ac6-3dc9-4bcd-817f-3c8764c4de4b",
+      "description": "Rightmove, August to September 2019 rental listing. A dark flat dormer and iron railing at 48. The broad sash at 46 also appears in the view from 44."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/db4fa9ee-77ee-4f81-9f0c-c003e1d56c93",
+      "description": "Rightmove, January to September 2024 sale listing. White, pink and yellow fronts at 46, 44 and 42 with the dark brick corner at 40."
+    }
+  ]
+}

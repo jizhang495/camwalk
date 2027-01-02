@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "82–92 Huntingdon Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/35e749ac-407a-40a0-9cc5-fef1116fa18a",
+      "windows": "The Rightmove listing for 82 ran from December 2025 to July 2026. Its grey painted brick, slate hip, tall white bay and arched taupe door contrast with the red door and cream paint at 84. Both bays rise through two storeys. The three adjoining houses to the west have single bays under shallow hipped roofs. Doors face in pairs, with a separate entrance at each end."
+    }
+  ],
+  "issues": [
+    "The photographs are undated. The earlier exterior views show door colours and vegetation that may have changed. No clear view of 92, rear wings or yard elevations.",
+    "The front plots are compressed between the mapped walls and w1292714665. Depths, party lines and roof heights are estimates. These are closed private homes."
+  ],
+  "references": [
+    {
+      "url": "https://a474e529956d3f647bbe-176bf680c52b8eef039a9b1f404db0cb.ssl.cf3.rackcdn.com/production/120741/image/1660x1110_CAM250105_20.jpg",
+      "description": "Strutt & Parker, CAM250105 view 20. Roof step, low brick wall, green side gate and two neighbouring double bays."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86ab160a-9f1b-4d0a-8279-0a389b1b6327",
+      "description": "Rightmove, November 2011 to March 2012 rental listing. The older entrance and adjoining front confirm the double bay and climbing plants."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e709d4-05ca-4e3f-bf23-e73f35f94ca0",
+      "description": "Rightmove, June 2019 to January 2020 sale listing. Green door, roses and the transition to a full-height bay at 84."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e548d63e-ca13-4460-9301-8e076f4f428d",
+      "description": "Rightmove, September 2017 to July 2018 sale listing. Low brickwork, blue and dark grey doors and three shallow hips."
+    }
+  ]
+}

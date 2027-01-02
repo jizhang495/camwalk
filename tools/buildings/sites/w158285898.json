@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "106–114 Huntingdon Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/747e05e0-176a-472f-bab6-ad0cada5470a",
+      "windows": "The February to September 2020 sale listing for 108 shows five linked roof slopes and stone bays rising to the gault gables. Single attic sashes, red bands, paired doors and the clipped box garden at 108 distinguish the row. The earlier view along the path to 106 confirms dark bargeboards, white doors and hedges."
+    }
+  ],
+  "issues": [
+    "The photographs are undated and the westernmost house is outside the main views. Colours, garden layout, gable dimensions and rear extensions remain estimates. All five houses remain private."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d8b24d66-948f-48df-9f0a-d1df56973d69",
+      "description": "Rightmove, January to April 2019 sale listing. A shallow bay roof, stone piers, narrow front garden and the pair of entrances at the east end."
+    }
+  ]
+}

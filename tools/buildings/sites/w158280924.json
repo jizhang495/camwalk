@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "102 and 104 Huntingdon Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9b55d09b-bc49-40c8-b8de-aee2604bec5d",
+      "windows": "The July to September 2026 rental listing of 104 shows a bright red door high above street level. Red brick courses run between cream window heads and across the gault front under a shared hip. Tall sashes and pierced parapets finish the stone bays. A second listing shows the darker door and right-hand steps at 102."
+    }
+  ],
+  "issues": [
+    "Photographs undated. The basement lights and steps suggest the level change without a sunken garden. Heights, upper-floor divisions, rear elevation and planting are estimated. The return wall and gate on Halifax Road are a separate street detail. Private flats remain closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/983cf390-3c93-4da2-8ee5-03d6d10850af",
+      "description": "Rightmove, April to May 2022 rental listing. The two-storey bays and the outer stairs at the corner with Halifax Road."
+    }
+  ]
+}
