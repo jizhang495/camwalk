@@ -89,7 +89,7 @@ function* kerbs(k: Kit) {
       terrain(k, () => {
         kerb(
           k,
-          low(dropped(line, [stop, line.at(-1)!], 'outside' in arm ? 2.43 : 3), 0.48),
+          low(dropped(line, [stop, line.at(-1)!], 'outside' in arm ? 2.43 : 3), 1 / 3),
           side,
           false,
           concrete
@@ -106,7 +106,7 @@ function* kerbs(k: Kit) {
     const finish = (angles[j + 1] ?? angles[0] + Math.PI * 2) - 0.613
     const line = Array.from({ length: 7 }, (_, i) => polar(start + ((finish - start) * i) / 6, 22))
     terrain(k, () => {
-      kerb(k, { line, lift: line.map(() => 0.48) }, -1, false, concrete)
+      kerb(k, { line, lift: line.map(() => 1 / 3) }, -1, false, concrete)
       strip(k, line, -2.19, -0.11, -0.009, -0.009, 'grass:#798146')
     })
     yield

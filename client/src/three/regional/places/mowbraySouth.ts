@@ -170,7 +170,8 @@ function island(k: Kit) {
   const edge = Array.from({ length: 96 }, (_, i) => orbit(11.99, (i * Math.PI) / 48))
   terrain(k, () => {
     strip(k, edge, -3.38, 4.11, -0.008, -0.008, lane, true)
-    strip(k, edge, 4.09, 4.25, -0.012, 0.089, kerb, true)
+    strip(k, edge, 4.09, 4.23, -0.012, 0.022, kerb, true)
+    strip(k, edge, 4.23, 4.25, 0.022, 0.089, kerb, true)
     strip(k, edge, 4.25, 6.46, 0.089, 0.51, 'setts:#fff9e9', true)
     for (let i = 0; i < 2; i++) {
       const upper = i === 0

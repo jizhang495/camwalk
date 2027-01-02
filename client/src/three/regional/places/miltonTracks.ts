@@ -203,7 +203,7 @@ function* margin(k: Kit, road: Ruler, v: Verge) {
           outer,
           gaps.map((s) => road.at(s, offsetAt(kerbLine, s)))
         ),
-        0.46
+        1 / 3
       ),
       side,
       false,

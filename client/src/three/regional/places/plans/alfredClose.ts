@@ -47,7 +47,7 @@ export const court: Yard = {
       y: -0.01,
     },
     { ring: [at(21.64, -2.55), at(21.52, 1.85), at(43.75, 1.68), at(43.75, -2.49)], finish: blocks, y: -0.011 },
-    { ring: [at(22.78, 2.3), at(22.76, 3.05), at(27.16, 3.05), at(27.15, 2.28)], finish: approach },
+    { ring: [at(22.78, 2.3), at(22.76, 3.05), at(27.16, 3.05), at(27.15, 2.28)], finish: approach, y: -0.014 },
     {
       ring: [
         at(23.52, -3.46),
@@ -59,6 +59,7 @@ export const court: Yard = {
         at(30.28, -3.4),
       ],
       finish: blocks,
+      y: -0.014,
     },
     {
       ring: [
