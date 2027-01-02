@@ -81,6 +81,26 @@ export function giveWay(k: Kit, [a, b]: [Vec2, Vec2]) {
     for (const offset of [-0.15, 0.15]) stripe(k, [mix(inset), mix(1 - inset)], offset, 0.13, white, 0.6, 0.3)
   })
 }
+/** Painted centre and clockwise arrows of a small roundabout. */
+export function miniRoundabout(k: Kit, [x, z]: Vec2) {
+  const at = (t: number, r: number): Vec2 => [x + Math.cos(t) * r, z + Math.sin(t) * r]
+  tiled(
+    k,
+    Array.from({ length: 24 }, (_, i) => at((-i * Math.PI) / 12, 1.55)),
+    0.004,
+    white
+  )
+  for (let i = 0; i < 3; i++) {
+    const turn = 0.5 + (i * Math.PI * 2) / 3
+    mark(
+      k,
+      Array.from({ length: 7 }, (_, j) => at(turn + j * 0.17, 2.45)),
+      0.16
+    )
+    tiled(k, [at(turn + 1.02, 2.1), at(turn + 1.02, 2.8), at(turn + 1.36, 2.45)], 0.0005, white)
+  }
+}
+
 /** One line of long dashes across the lane that enters a small roundabout, from its middle to the kerb. */
 export function entry(k: Kit, middle: Vec2, kerbside: Vec2) {
   const t = 1 - 0.55 / Math.hypot(kerbside[0] - middle[0], kerbside[1] - middle[1])

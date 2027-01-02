@@ -8,6 +8,26 @@ const dark = '#383128'
 const white = '#edece7'
 
 export default {
+  // Asphalt walks, telegraph poles and columns on the approaches to the
+  // school, Frank's Lane and the park. Locations and heights estimated
+  // from Geograph 4958049 (20 Feb 2016), 6712148 (9 May 2017), 6754198
+  // and 6754197 (1 Dec 2019). The island has a wider walk behind the stop.
+  tarmac: true,
+  surface: 'asphalt:#aba9a5',
+  posts: [
+    [3, -1, 8.42, 'lamp', 0.26, 7.4],
+    [6, -1, 30.7, 'pole'],
+    [6, 1, 29.24, 'limit', 0.3, 7.54],
+    [6, 1, 49.65, 'lamp', 0.28, 7.42],
+    [7, -1, 8.85, 'lamp', 0.29, 7.52],
+    [8, 1, 7.48, 'lamp', 0.29, 7.48],
+    [10, -1, 3.34, 'lamp', 0.31, 7.48],
+    [12, -1, 9.32, 'pole'],
+    [13, 1, 22.3, 'lamp', 0.29, 7.64],
+    [13, -1, 38.7, 'lamp', 0.28, 7.56],
+    [13, 1, 60.2, 'lamp', 0.29, 7.53],
+    [14, -1, 19.84, 'lamp', 0.28, 7.51],
+  ],
   homes: [
     // D10 B185. The front at 77 has two windows, with the door in the
     // return beside the gate. The later sale next door still shows this face.

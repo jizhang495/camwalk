@@ -149,8 +149,15 @@ function ribbon(k: Kit, span: Span) {
   const millParade =
     f.id === 'w1530338643' &&
     [a, b].some(([x, z]) => (x === 1072.5 && z === 262) || (x === 1349.8 && z === 439.1))
+  // Green End Road has an unmarked centre between the cycle lanes.
+  // https://www.geograph.org.uk/photo/6754034
   const dashed =
-    !millParade && arterial && half > 2.64 && tags.oneway !== 'yes' && tags.junction !== 'roundabout'
+    !millParade &&
+    f.id !== 'w53019315' &&
+    arterial &&
+    half > 2.64 &&
+    tags.oneway !== 'yes' &&
+    tags.junction !== 'roundabout'
   if (bridge && bridgeRibbon(k, f, index, section, finish, dashed)) return
   // The asphalt service lane at the south end of the ticket hall is
   // separately mapped across the paved area. The walking paths are flush.
@@ -181,7 +188,7 @@ function ribbon(k: Kit, span: Span) {
         const limit = side === 1 && index === points.length - 2 ? 1 - 2.45 / d : 1
         band(r - 0.025, r + 0.025, 0.001, 'marking:#d7b653', 0, limit)
       }
-  } else if (dashed && f.tags.lane_markings !== 'no') {
+  } else if (dashed && tags.lane_markings !== 'no') {
     // The short worn runs on Broadway and by Lacies Farm are still
     // visible in the 2026 views cited in their street studies.
     const worn =
