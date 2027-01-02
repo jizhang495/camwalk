@@ -398,6 +398,9 @@ export default {
       type: 'roughcastVilla',
       footway: 9.18,
       crossing: 6.04,
+      // The mapped party wall ends 10.85 m behind the entrance of
+      // w172919300. Keep the extra 5.21 m of w172919369 under its rear hip.
+      depth: 10.85,
       eaves: 6.84,
       ridge: 10.42,
       cover: 'plain:#664941',

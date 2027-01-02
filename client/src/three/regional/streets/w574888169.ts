@@ -213,6 +213,10 @@ const eastPairs: HomeRow[] = [
     eaves: 6.05,
     ridge: 8.35,
     depth: 8.57,
+    // The ridge centres of 244 and 246 are staggered by 0.84 m.
+    // One long party stack spans both slopes.
+    stackLong: 1.96,
+    pots: 5,
     wall: 'brick:#ab7659',
     sides: 'gault:#b99b77',
     cover: 'plain:#5e473d',
@@ -385,7 +389,7 @@ const byDownhams: HomeRow[] = [
     doorStyle: 'none',
     paint: '#743f30',
     stack: 'left',
-    stackHigh: 0.52,
+    stackHigh: 0.84,
     pots: 2,
     roof: 'half',
     glazing: 'bars',
