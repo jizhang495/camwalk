@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "333 Milton Road",
+      "address": "333 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Milton_Road,_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+      "windows": "A simple tiled roof and chimney stand over closely spaced dark-framed windows, tile hanging and pale ground-floor render. Brown timber panels separate the garden from the neighbouring drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 gives a shared roof ridge close to eight metres and eaves near 5.4 m. Roof separations and changes of height inform the returns."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-may-2024",
+      "description": "The update confirms new northbound and southbound Kendal Way stops outside 319 and 374, plus completed continuous crossings at Kendal Way, Ramsden Square and Cook Close."
+    }
+  ],
+  "issues": [
+    "The pale commercial-looking grid lacked the dark upper windows and garden screen. The fence follows the 2022 photograph but stops short of the two mapped accesses. Its posts, planting and long low rear wing are estimates.",
+    "David Howard, 13 February 2022, CC BY-SA 2.0. The photograph predates the 2024 road works. Keep the newer paths and crossings. Rear windows are estimated and the house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

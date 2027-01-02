@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Tile-hung house with a recessed side wing",
+      "address": "King’s Hedges Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:The_junction_with_Kings_Hedges_Road_-_geograph.org.uk_-_7980071.jpg",
+      "windows": "Cream render under red tile hanging, narrow top lights, a dark red entrance and a low bay. The side wing starts behind the principal front."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 places eaves near 5.4 metres and the common ridge at about eight metres."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-september-2024",
+      "description": "The updated junction has segregated crossings. The 2025 photograph shows black footways, reddish tracks, two control cabinets, the cycle zebra and crossing signals. Kerbs and individual pole positions are estimates between mapped paths."
+    },
+    {
+      "url": "https://assets.publishing.service.gov.uk/media/6a6c4638bf4a7aca8f897759/active-travel-england-rural-design-guide.pdf#page=148",
+      "description": "Active Travel England illustrates the Milton Road junction with separate studded crossings and tactile paving on the refuge islands."
+    }
+  ],
+  "issues": [
+    "A tall, fully glazed box filled the recess and the hip stopped at a party wall. The stepped plan, shared ridge and two-storey return follow the outline and surface heights. Hedge depth and the windows behind it are estimates.",
+    "Malcolm Neal, 21 February 2025, CC BY-SA 2.0. The view is from across the rebuilt junction. Rear windows are estimated. The house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

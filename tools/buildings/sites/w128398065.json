@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "325 Milton Road",
+      "address": "325 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Milton_Road,_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+      "windows": "A shared hipped roof above white-framed upper windows faces the track beyond Ramsden Square. The pale ground floor and bay are estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 gives a shared roof ridge close to eight metres and eaves near 5.4 m. Roof separations and changes of height inform the returns."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-may-2024",
+      "description": "The update confirms new northbound and southbound Kendal Way stops outside 319 and 374, plus completed continuous crossings at Kendal Way, Ramsden Square and Cook Close."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bus_stop,_Milton_Road,_Chesterton_-_geograph.org.uk_-_5972193.jpg",
+      "description": "David Smith, 16 September 2018, CC BY-SA 2.0. Temporary scaffolding obscures the distant roofline."
+    }
+  ],
+  "issues": [
+    "The older photograph shows temporary scaffolding near this part of the row. Use the modern outline and height survey, with the closer houses as references for the finishes. The back and corner returns are estimates.",
+    "David Howard, 13 February 2022, CC BY-SA 2.0. The photograph predates the 2024 road works. Keep the newer paths and crossings. Rear windows are estimated and the house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

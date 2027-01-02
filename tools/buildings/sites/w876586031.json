@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "331 Milton Road",
+      "address": "331 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Milton_Road,_Cambridge_-_geograph.org.uk_-_7097441.jpg",
+      "windows": "Deep red tiles continue around the upper end wall. The cream ground floor has a white door, narrow casements and a low hood."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 gives a shared roof ridge close to eight metres and eaves near 5.4 m. Roof separations and changes of height inform the returns."
+    }
+  ],
+  "issues": [
+    "The gault shell had large grids on the end. Follow the tiled end wall and displaced secondary roof in the survey, retaining the neighbouring service entrance.",
+    "David Howard, 13 February 2022, CC BY-SA 2.0. The photograph predates the 2024 road works. Keep the newer paths and crossings. Rear windows are estimated and the house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

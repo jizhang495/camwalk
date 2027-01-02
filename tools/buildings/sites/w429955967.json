@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "323 Milton Road",
+      "address": "323 Milton Road, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Bus_stop,_Milton_Road,_Chesterton_-_geograph.org.uk_-_5972193.jpg",
+      "windows": "Red tile hanging, a dark tiled hip and short white casements. An outside entrance and low projecting bay continue the pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 gives a shared roof ridge close to eight metres and eaves near 5.4 m. Roof separations and changes of height inform the returns."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s67898/24-04016-FUL%2BLand%2BRear%2Bof%2B321%2Band%2B323%2BMilton%2BRoad.pdf",
+      "description": "The 2025 report concerns land behind 321 and 323, facing Ramsden Square. It describes local brick, render and hung tiles. Do not infer a replacement of the houses fronting Milton Road."
+    }
+  ],
+  "issues": [
+    "The house and drive opposite the bus stop had no garden boundary and separate roofs. The window widths and entrance are estimates based on the visible end and nearby houses.",
+    "David Smith, 16 September 2018, CC BY-SA 2.0. The photograph predates the 2024 road works. Keep the newer paths and crossings. Rear windows are estimated and the house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
