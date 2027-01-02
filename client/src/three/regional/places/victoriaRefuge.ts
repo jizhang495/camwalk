@@ -1,7 +1,10 @@
 import { terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
 import { raisedFootway } from '../footways'
-import { bollard, cycle, signal } from '../madingleyFurniture'
+import { signalPost } from '../coleridgeRoadParts'
+import { pedestrianControl } from '../crossingSignals'
+import { bollard, cycle } from '../madingleyFurniture'
+import { blisters, crossing } from '../madingleyRoad'
 import { streetParking } from '../parking'
 import type { Place } from '../placePainters'
 import { strip } from '../ruralParts'
@@ -13,7 +16,7 @@ import { at, keepLeft, posts, yaw } from './plans/victoriaRefuge'
 // The September 2011 Transport Assessment proposed widening the island.
 // https://eddington-cambridge.co.uk/wp-content/uploads/o1_8_1_assessment_and_figures.pdf#page=171
 // Dark surface, pink blister paving, pale nose, yellow-backed bollard,
-// three signals and red cycle box seen from 52.2140787, 0.1108504 facing
+// three island signals and red cycle box seen from 52.2140787, 0.1108504 facing
 // south-west in October 2024. Positions and dimensions are estimates.
 const asphalt = 'asphalt:#c6c1b7'
 const road = -0.009
@@ -93,6 +96,17 @@ function refuge(k: Kit) {
   }
 }
 
+// The two outer lips face different directions. The pavement on the
+// north corner turns away just beyond the signal. Both lines of studs
+// carry on to the tactile pads moulded into the island above.
+// https://www.youtube.com/watch?v=cHiWlnAOqF8&t=76s
+function approaches(k: Kit) {
+  crossing(k, at(0.84, 2.32), at(3.65, 10.27))
+  crossing(k, at(6.1, -0.74), at(7.04, -8.74))
+  blisters(k, at(2.43, 10.96), at(4.87, 10.1), 0.89)
+  blisters(k, at(5.82, -8.89), at(8.26, -8.93), -0.89)
+}
+
 export default {
   ribbon(k, f, i, section) {
     streetParking(k, f.id, i)
@@ -117,12 +131,26 @@ export default {
       raisedFootway(f, i, 1, section, k)
   },
   *paint(k) {
-    terrain(k, () => refuge(k))
+    terrain(k, () => {
+      refuge(k)
+      approaches(k)
+    })
     yield
     terrain(k, () => {
-      bollard(k, ...keepLeft, yaw - Math.PI / 2)
-      posts.forEach((p, i) => signal(k, ...p, yaw + ((i === 2 ? -1 : 1) * Math.PI) / 2))
+      bollard(k, ...keepLeft[0], yaw - Math.PI / 2, true)
+      bollard(k, ...keepLeft[1], yaw + Math.PI / 2, true)
     })
+    const inbound = yaw + Math.PI / 2
+    const outbound = yaw - Math.PI / 2
+    signalPost(k, posts[0], [outbound], 'left', 'stop')
+    for (const i of [1, 3]) signalPost(k, posts[i], [inbound], 'stop')
+    for (const i of [2, 4]) signalPost(k, posts[i], [outbound], 'go')
+    yield
+    pedestrianControl(k, posts[0], inbound)
+    pedestrianControl(k, posts[1], outbound)
+    pedestrianControl(k, posts[3], outbound)
+    pedestrianControl(k, posts[2], outbound)
+    pedestrianControl(k, posts[4], outbound)
     yield
   },
 } satisfies Place

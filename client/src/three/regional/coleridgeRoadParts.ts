@@ -14,37 +14,51 @@ const steel = 'metal:#8d9292',
   white = '#e9e8e2'
 const both = [-1, 1]
 
-/** Signals on a grey pole, green or red. Each head has a white edge and looks along its yaw. */
-export function signal(k: Kit, at: Vec2, faces: number[], go: boolean) {
+// A static phase. The green filters are arrows inside unlit lenses.
+type Aspect = 'stop' | 'go' | 'ahead' | 'left'
+function head(k: Kit, x: number, aspect: Aspect) {
+  k.box(x, 3.05, 0.1, 0.5, 1.16, 0.02, white)
+  k.box(x, 3.05, 0.115, 0.44, 1.1, 0.02, dark)
+  k.box(x, 3.05, 0.19, 0.29, 0.94, 0.14, dark)
+  const green = '!#46c98a'
+  const lenses = [aspect === 'stop' ? '!#d8452f' : '#4a1c17', '#4a3512', aspect === 'go' ? green : '#16322b']
+  for (const [j, tint] of lenses.entries()) {
+    const y = 3.35 - j * 0.3
+    k.cyl(x, y, 0.265, 0.1, 0.1, 0.012, tint, 14, Math.PI / 2)
+    k.box(x, y + 0.115, 0.33, 0.24, 0.02, 0.15, dark)
+  }
+  if (aspect === 'stop' || aspect === 'go') return
+  if (aspect === 'ahead') {
+    k.box(x, 2.75, 0.275, 0.031, 0.141, 0.006, green)
+    for (const s of both) k.box(x + s * 0.027, 2.791, 0.275, 0.03, 0.083, 0.006, green, 0, 0, (s * Math.PI) / 4)
+  } else {
+    k.box(x, 2.75, 0.275, 0.141, 0.031, 0.006, green)
+    for (const s of both)
+      k.box(x - 0.041, 2.75 + s * 0.027, 0.275, 0.083, 0.03, 0.006, green, 0, 0, (s * Math.PI) / 4)
+  }
+}
+
+/** One or two signal heads on a pole, seen along local +Z. */
+export function signalPost(k: Kit, at: Vec2, faces: number[], main: Aspect, second?: Aspect) {
   stand(k, at, 0, () => {
     k.cyl(0, 1.9, 0, 0.055, 0.058, 4, steel, 10)
     k.cyl(0, 3.92, 0, 0.06, 0.03, 0.06, steel, 10)
     for (const yaw of faces)
       k.at(0, 0, 0, yaw, () => {
-        k.box(0, 3.05, 0.1, 0.5, 1.16, 0.02, white)
-        k.box(0, 3.05, 0.115, 0.44, 1.1, 0.02, dark)
-        k.box(0, 3.05, 0.19, 0.29, 0.94, 0.14, dark)
-        const lit = go ? 2 : 0
-        for (const [j, tint] of ['#4a1c17', '#4a3512', '#17402c'].entries()) {
-          const y = 3.35 - j * 0.3
-          k.cyl(
-            0,
-            y,
-            0.265,
-            0.1,
-            0.1,
-            0.012,
-            j === lit ? ['!#d8452f', '', '!#46c98a'][j] : tint,
-            14,
-            Math.PI / 2
-          )
-          k.box(0, y + 0.115, 0.33, 0.24, 0.02, 0.15, dark)
-        }
+        if (second) {
+          k.box(0, 3.05, 0.065, 0.65, 0.072, 0.052, steel)
+          head(k, -0.261, main)
+          head(k, 0.261, second)
+        } else head(k, 0, main)
       })
-    k.at(0, 0, 0, (faces[0] ?? 0) + Math.PI / 2, () => {
-      k.box(0, 1.06, 0.09, 0.15, 0.32, 0.1, 'enamel:#e0a81c')
-      k.box(0, 1.13, 0.146, 0.1, 0.1, 0.012, dark)
-    })
+  })
+}
+
+export function signal(k: Kit, at: Vec2, faces: number[], go: boolean) {
+  signalPost(k, at, faces, go ? 'go' : 'stop')
+  stand(k, at, (faces[0] ?? 0) + Math.PI / 2, () => {
+    k.box(0, 1.06, 0.09, 0.15, 0.32, 0.1, 'enamel:#e0a81c')
+    k.box(0, 1.13, 0.146, 0.1, 0.1, 0.012, dark)
   })
 }
 

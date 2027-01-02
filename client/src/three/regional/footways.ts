@@ -40,6 +40,13 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
     [1774, 2725],
     [1774, 2725],
   ],
+  // Huntingdon Road at Mount Pleasant Halls. Drop only the outside kerbs
+  // where the staggered footways w1032682167 and w141699649 meet them.
+  w349325744: [[247, 283], []],
+  w136023186: [[176, 211], []],
+  // Both outer lips of Victoria Road, opposite the college gate.
+  w136023194: [[454, 489], []],
+  w3905471: [[98, 135], []],
   // Madingley Road refuge n13333546542. Keep the separate drive drop
   // at the Observatory entrance from the side-road survey.
   w44143174: [

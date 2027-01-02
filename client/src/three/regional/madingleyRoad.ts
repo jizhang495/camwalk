@@ -147,6 +147,11 @@ export function stripe(k: Kit, line: Vec2[], offset: number, width: number, fini
     strip(k, part(line, s, s + on), offset - width / 2, offset + width / 2, paint, paint, finish)
 }
 
+/** The two rows of square road studs at a signal crossing. */
+export function crossing(k: Kit, a: Vec2, b: Vec2, white = 'marking:#d1cfc4') {
+  for (const side of [-1, 1]) stripe(k, [a, b], 1.24 * side, 0.11, white, 0.115, 0.42)
+}
+
 export type Edge = { line: Vec2[]; lift: number[] }
 /** Drop a kerb over 3.2 m where a crossing meets it. */
 export function dropped(line: Vec2[], spots: Vec2[] = [], half = 1.6): Edge {
